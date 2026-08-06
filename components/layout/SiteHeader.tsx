@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { site } from "@/lib/site";
+import { SearchOverlay } from "@/components/search/SearchOverlay";
 import { CartLink } from "./CartLink";
 import { FavoritesLink } from "./FavoritesLink";
 
@@ -86,6 +87,7 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
+          <SearchOverlay onOpen={() => setOpen(false)} />
           <FavoritesLink />
           <CartLink />
         </div>

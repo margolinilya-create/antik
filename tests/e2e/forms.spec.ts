@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { firstItemPath } from "./helpers";
 
 // Dismiss the cookie banner so it never overlays form controls.
 test.beforeEach(async ({ page }) => {
@@ -27,8 +28,8 @@ test("sell form requires consent, then submits", async ({ page }) => {
 });
 
 test("make-offer submits with consent", async ({ page }) => {
-  await page.goto("/item/samovar-ryumka-batashev");
-  await page.getByRole("button", { name: "Сделать предложение" }).click();
+  await page.goto(await firstItemPath(page));
+  await page.getByRole("button", { name: "Предложи свою цену" }).click();
   await page.locator('input[name="offer_amount"]').fill("65000");
   await page.locator('input[name="customer_name"]').fill("E2E Тест");
   await page.locator('input[name="phone"]').fill("+70000000000");

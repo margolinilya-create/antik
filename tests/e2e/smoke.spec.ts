@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { firstItemPath, searchableTerm } from "./helpers";
 
 test("home renders hero, nav and item cards", async ({ page }) => {
   await page.goto("/");
@@ -18,13 +19,15 @@ test("catalog lists items", async ({ page }) => {
 });
 
 test("item page has price and valid Product JSON-LD", async ({ page }) => {
-  await page.goto("/item/samovar-ryumka-batashev");
+  await page.goto(await firstItemPath(page));
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
   const joined = blocks.join("\n");
   expect(joined).toContain('"Product"');
-  expect(joined).toContain('"Offer"');
   expect(joined).toContain('"BreadcrumbList"');
+  // Offer требует цены: у предметов «цена по запросу» его намеренно нет.
+  const onRequest = await page.getByText("Цена по запросу").count();
+  if (onRequest === 0) expect(joined).toContain('"Offer"');
 });
 
 test("brands index lists 20 brands", async ({ page }) => {
@@ -43,16 +46,27 @@ test("brand page renders story and Brand JSON-LD", async ({ page }) => {
 });
 
 test("search returns results for a Russian query", async ({ page }) => {
-  await page.goto("/search?q=самовар");
+  const term = await searchableTerm(page);
+  await page.goto(`/search?q=${encodeURIComponent(term)}`);
   await expect(page.locator('a[href^="/item/"]').first()).toBeVisible();
 });
 
-test("cart: add an item then see it in the подборка", async ({ page }) => {
-  await page.goto("/item/chashka-kuznetsov-modern");
-  await page.getByRole("button", { name: "Добавить в подборку" }).click();
-  await page.goto("/cart");
+test("«Приобрести» puts the item in the cart and opens оформление", async ({ page }) => {
+  await page.goto(await firstItemPath(page));
+  await page.getByRole("button", { name: "Приобрести" }).click();
+  await page.waitForURL("**/cart");
   await expect(page.locator('a[href^="/item/"]').first()).toBeVisible();
   await expect(page.getByRole("button", { name: "Отправить заявку" })).toBeVisible();
+});
+
+test("site search: header overlay finds items and journal posts", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Поиск по сайту" }).click();
+  await page.getByLabel("Поисковый запрос").fill("гжель");
+  await page.getByLabel("Поисковый запрос").press("Enter");
+  await page.waitForURL("**/search?q=*");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("гжель");
+  await expect(page.locator('a[href^="/journal/"]').first()).toBeVisible();
 });
 
 test("admin is gated to the login page", async ({ page }) => {

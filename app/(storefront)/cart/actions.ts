@@ -32,7 +32,7 @@ function parseSlugs(raw: unknown): string[] {
   }
 }
 
-/** Multi-item lead from the cart ("подборка"). */
+/** Multi-item lead from the cart — the single оформление path on the site. */
 export async function submitCartInquiry(
   _prev: CartInquiryState,
   formData: FormData,
@@ -59,7 +59,7 @@ export async function submitCartInquiry(
   }
 
   const slugs = parseSlugs(formData.get("snapshot"));
-  if (slugs.length === 0) return { error: "Подборка пуста" };
+  if (slugs.length === 0) return { error: "Корзина пуста" };
 
   if (!isSupabaseConfigured) {
     return { error: "Сервер не настроен. Подключите Supabase." };
@@ -107,7 +107,7 @@ export async function submitCartInquiry(
   await notifyNewInquiry({
     name: parsed.data.customer_name,
     contact: parsed.data.phone ?? parsed.data.email ?? parsed.data.telegram ?? "",
-    item: `подборка: ${snapshot.length} предм.`,
+    item: `корзина: ${snapshot.length} предм.`,
   });
 
   return { ok: true };

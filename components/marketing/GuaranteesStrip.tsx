@@ -1,11 +1,11 @@
-import { ShieldCheck, BadgeCheck, Truck, Search } from "lucide-react";
+import { ShieldCheck, BadgeCheck, Search } from "lucide-react";
 import { guarantees } from "@/lib/site";
 
-const icons = [ShieldCheck, BadgeCheck, Truck, Search];
+const icons = [ShieldCheck, BadgeCheck, Search];
 
 export function GuaranteesStrip() {
   return (
-    <section className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+    <section className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
       {guarantees.map((g, i) => {
         const Icon = icons[i] ?? ShieldCheck;
         return (

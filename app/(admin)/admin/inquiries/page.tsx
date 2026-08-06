@@ -65,7 +65,7 @@ export default async function AdminInquiriesPage() {
                   </p>
                 )}
 
-                {/* Cart snapshot for multi-item ("подборка") leads */}
+                {/* Cart snapshot for multi-item leads */}
                 {q.items_snapshot && q.items_snapshot.length > 0 && (
                   <div className="mt-2 text-sm text-stone-700">
                     <p className="text-xs uppercase tracking-wide text-stone-400">

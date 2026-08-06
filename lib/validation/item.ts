@@ -43,6 +43,7 @@ export const itemSchema = z.object({
   year_made_text: optStr,
   year_made_from: optInt,
   year_made_to: optInt,
+  length_mm: optInt,
   height_mm: optInt,
   width_mm: optInt,
   depth_mm: optInt,

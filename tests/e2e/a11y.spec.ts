@@ -1,8 +1,10 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { firstItemPath } from "./helpers";
 
 // Automated WCAG 2 A/AA scan of key pages. Fails on serious/critical issues.
-const PAGES = ["/", "/catalog", "/item/samovar-ryumka-batashev", "/sell", "/faq"];
+// The item page is resolved from the catalog — slugs are live data.
+const PAGES = ["/", "/catalog", "item", "/sell", "/faq"];
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
@@ -16,7 +18,7 @@ test.beforeEach(async ({ page }) => {
 
 for (const path of PAGES) {
   test(`a11y: ${path}`, async ({ page }) => {
-    await page.goto(path);
+    await page.goto(path === "item" ? await firstItemPath(page) : path);
     await page.waitForLoadState("networkidle");
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa"])

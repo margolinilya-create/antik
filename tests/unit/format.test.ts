@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   formatPrice,
   formatDimensions,
+  formatDating,
   conditionLabel,
   statusLabel,
 } from "@/lib/format";
@@ -28,11 +29,19 @@ describe("formatPrice", () => {
 });
 
 describe("formatDimensions", () => {
-  it("converts mm to cm and labels them", () => {
+  it("converts mm to cm without letter prefixes", () => {
     const s = formatDimensions({ height_mm: 450, width_mm: 200 });
-    expect(s).toContain("В 45");
-    expect(s).toContain("Ш 20");
-    expect(s).toContain("см");
+    expect(s).toBe("20 × 45 см");
+  });
+
+  it("orders as длина × ширина × высота × глубина", () => {
+    const s = formatDimensions({
+      length_mm: 1200,
+      width_mm: 600,
+      height_mm: 750,
+      depth_mm: 400,
+    });
+    expect(s).toBe("120 × 60 × 75 × 40 см");
   });
 
   it("returns null when no dimensions given", () => {
@@ -41,6 +50,22 @@ describe("formatDimensions", () => {
 
   it("handles diameter", () => {
     expect(formatDimensions({ diameter_mm: 340 })).toContain("⌀ 34");
+  });
+});
+
+describe("formatDating", () => {
+  it("prefers the explicit year over the era", () => {
+    expect(
+      formatDating({ year_made_text: "около 1890", era: { name_ru: "Российская империя" } }),
+    ).toBe("около 1890");
+  });
+
+  it("falls back to the era when no year is set", () => {
+    expect(formatDating({ year_made_text: null, era: { name_ru: "Модерн" } })).toBe("Модерн");
+  });
+
+  it("returns null when neither is known", () => {
+    expect(formatDating({ year_made_text: "  ", era: null })).toBeNull();
   });
 });
 

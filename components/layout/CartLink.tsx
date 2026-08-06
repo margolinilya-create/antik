@@ -12,7 +12,7 @@ export function CartLink() {
   return (
     <Link
       href="/cart"
-      aria-label="Подборка"
+      aria-label="Корзина"
       className="relative flex items-center text-muted transition-colors hover:text-ink"
     >
       <ShoppingBag className="size-5" aria-hidden />

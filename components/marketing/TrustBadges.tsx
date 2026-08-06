@@ -1,8 +1,8 @@
-import { ShieldCheck, Truck, Search } from "lucide-react";
+import { ShieldCheck, BadgeCheck, Search } from "lucide-react";
 
 const badges = [
   { Icon: ShieldCheck, label: "Подлинность гарантирована" },
-  { Icon: Truck, label: "Страховка и доставка" },
+  { Icon: BadgeCheck, label: "Экспертиза и провенанс" },
   { Icon: Search, label: "Персональный подбор" },
 ];
 

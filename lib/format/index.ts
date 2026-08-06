@@ -20,21 +20,37 @@ export function formatPrice(
   }).format(price);
 }
 
-/** Dimensions in mm -> human "В 45 × Ш 20 см" (converted to cm). */
+/**
+ * Dimensions in mm -> "52 × 30 × 18 см" (converted to cm).
+ * Order is длина × ширина × высота × глубина; only filled values appear.
+ * Буквенные префиксы не используются — диаметр помечен знаком ⌀, иначе
+ * одинокое число было бы неоднозначным.
+ */
 export function formatDimensions(d: {
-  height_mm?: number | null;
+  length_mm?: number | null;
   width_mm?: number | null;
+  height_mm?: number | null;
   depth_mm?: number | null;
   diameter_mm?: number | null;
 }): string | null {
-  const parts: string[] = [];
   const cm = (mm: number) => (mm / 10).toLocaleString("ru-RU");
-  if (d.height_mm) parts.push(`В ${cm(d.height_mm)}`);
-  if (d.width_mm) parts.push(`Ш ${cm(d.width_mm)}`);
-  if (d.depth_mm) parts.push(`Г ${cm(d.depth_mm)}`);
+  const parts = [d.length_mm, d.width_mm, d.height_mm, d.depth_mm]
+    .filter((mm): mm is number => Boolean(mm))
+    .map(cm);
   if (d.diameter_mm) parts.push(`⌀ ${cm(d.diameter_mm)}`);
   if (parts.length === 0) return null;
   return `${parts.join(" × ")} см`;
+}
+
+/**
+ * «Датировка» — одна строка вместо пары «Эпоха» / «Год создания».
+ * Год точнее, поэтому он в приоритете; эпоха — запасной вариант.
+ */
+export function formatDating(d: {
+  year_made_text?: string | null;
+  era?: { name_ru: string } | null;
+}): string | null {
+  return d.year_made_text?.trim() || d.era?.name_ru || null;
 }
 
 export const conditionLabel: Record<ConditionGrade, string> = {

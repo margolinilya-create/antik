@@ -27,7 +27,8 @@ sold | archived`). Проданные предметы **не удаляем** �
 
 ## Структура
 - `app/(storefront)/` — публичная витрина (SSG/ISR): главная, каталог, карточка
-  `item/[slug]`, лендинги `category/[slug]` и `era/[slug]`, поиск, checkout.
+  `item/[slug]`, лендинги `category/[slug]` и `era/[slug]`, поиск, корзина
+  (`/cart` — она же оформление заявки; отдельного шага checkout нет).
 - `app/api/revalidate` — on-demand ISR по Supabase DB-webhook.
 - `lib/supabase/` — `server.ts` (RLS), `client.ts` (браузер), `admin.ts`
   (service-role, только сервер), `storage.ts` (URL изображений).
@@ -38,16 +39,23 @@ sold | archived`). Проданные предметы **не удаляем** �
 - `proxy.ts` — обновление сессии Supabase + гейт `/admin` (Next 16 proxy).
 
 ## Поиск
-Нативный Postgres: `tsvector` (конфиг `russian`) + `pg_trgm` (опечатки), единая
-RPC `search_items(filters jsonb)` → `{ items, total, facets }`. Слой `lib/queries`
-изолирует будущий своп на Meilisearch.
+Нативный Postgres: `tsvector` (конфиг `russian`) + `pg_trgm` (опечатки). Предметы —
+единая RPC `search_items(filters jsonb)` → `{ items, total, facets }`; журнал —
+колонка `journal_posts.search_tsv` напрямую. Точка входа — лупа в шапке
+(`SearchOverlay`) → `/search`, где выдача делится на предметы и статьи. Слой
+`lib/queries` изолирует будущий своп на Meilisearch.
+
+## Разделы коллекции
+Набор разделов живёт в БД. `categories.is_visible` отделяет «раздел существует»
+от «раздел показан на витрине»: скрытый раздел исчезает с главной и из меню, но
+его предметы и лендинг `/category/<slug>` продолжают работать.
 
 ## Команды
 `pnpm dev` · `pnpm build` (сборка + типы) · `pnpm start` · `pnpm lint`
 
 ## Настройка БД
 1. Создать проект Supabase, заполнить `.env` по `.env.example`.
-2. Применить `0001_init.sql`, затем `0002_search.sql`, затем `seed.sql`.
+2. Применить миграции `supabase/migrations/` по порядку, затем `seed.sql`.
 3. Создать публичный bucket `item-images` в Storage.
 4. Админ: зарегистрировать пользователя в Auth → вставить строку в `profiles`
    с `role = 'owner'`.
@@ -58,4 +66,5 @@ RPC `search_items(filters jsonb)` → `{ items, total, facets }`. Слой `lib/
 ## Дорожная карта
 0. ✅ Фундамент · 1. ✅ Каталог+SEO · 2. ✅ Поиск ·
 3. ⬜ Админка (Auth, CRUD, фото, статусы) ·
-4. 🟡 Заявки→`inquiries`+Telegram; далее корзина-лайт, оплата ЮKassa.
+4. ✅ Заявки→`inquiries`+Telegram, корзина на несколько предметов ·
+5. ⬜ Онлайн-оплата ЮKassa (сейчас условия согласуются по заявке).

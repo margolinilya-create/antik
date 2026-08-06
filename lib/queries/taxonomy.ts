@@ -50,7 +50,23 @@ export interface TaxonomyLink {
   name_ru: string;
 }
 
-/** Ordered taxonomy terms (slug + name) for nav grids, e.g. «Магазин по эпохам». */
+/**
+ * Разделы коллекции для витрины — только помеченные `is_visible`.
+ * Скрытый раздел остаётся в БД: его предметы и лендинг /category/<slug>
+ * продолжают работать, он просто не показывается в списках и меню.
+ */
+export async function listVisibleCategories(): Promise<TaxonomyLink[]> {
+  if (!isSupabaseConfigured) return [];
+  const supabase = createStaticClient();
+  const { data } = await supabase
+    .from("categories")
+    .select("slug, name_ru")
+    .eq("is_visible", true)
+    .order("sort_order");
+  return (data as TaxonomyLink[]) ?? [];
+}
+
+/** Ordered taxonomy terms (slug + name) for nav grids. */
 export async function listTaxonomyTerms(
   table: TaxonomyTable,
 ): Promise<TaxonomyLink[]> {

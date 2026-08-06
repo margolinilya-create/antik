@@ -3,13 +3,20 @@
 -- Safe to run on a fresh DB. Uses fixed slugs; re-runnable via on conflict.
 -- =====================================================================
 
-insert into categories (slug, name_ru, name_en, sort_order) values
-  ('samovary',  'Самовары',  'Samovars', 1),
-  ('ikony',     'Иконы',     'Icons', 2),
-  ('farfor',    'Фарфор',    'Porcelain', 3),
-  ('mebel',     'Мебель',    'Furniture', 4),
-  ('monety',    'Монеты',    'Coins', 5),
-  ('zhivopis',  'Живопись',  'Paintings', 6)
+-- Разделы витрины. Самовары и Монеты существуют ради исторических предметов
+-- и старых ссылок, но в витринных списках не показываются (is_visible = false).
+insert into categories (slug, name_ru, name_en, sort_order, is_visible) values
+  ('zhivopis',               'Живопись',               'Paintings',          1, true),
+  ('ikony',                  'Иконы',                  'Icons',              2, true),
+  ('skulptura',              'Скульптура',             'Sculpture',          3, true),
+  ('farfor',                 'Фарфор',                 'Porcelain',          4, true),
+  ('steklo',                 'Стекло',                 'Glass',              5, true),
+  ('serebro-i-metally',      'Серебро и металлы',      'Silver & Metalwork', 6, true),
+  ('mebel',                  'Мебель',                 'Furniture',          7, true),
+  ('kovry-i-gobeleny',       'Ковры и гобелены',       'Rugs & Tapestries',  8, true),
+  ('kollekcionnye-predmety', 'Коллекционные предметы', 'Collectibles',       9, true),
+  ('samovary',               'Самовары',               'Samovars',          90, false),
+  ('monety',                 'Монеты',                 'Coins',             90, false)
 on conflict (slug) do nothing;
 
 insert into eras (slug, name_ru, name_en, year_from, year_to, sort_order) values

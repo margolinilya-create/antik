@@ -9,6 +9,20 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/**" },
     ],
   },
+  /**
+   * Разделы, снятые с витрины. Постоянные редиректы вместо 404 — внешние
+   * ссылки и выдача поисковиков переезжают на живые страницы.
+   */
+  async redirects() {
+    return [
+      // Оформление живёт в корзине; отдельного шага checkout больше нет.
+      { source: "/checkout", destination: "/cart", permanent: true },
+      // «Архив проданного» убран — сами страницы проданных предметов остались.
+      { source: "/prodano", destination: "/catalog", permanent: true },
+      // Кураторские подборки убраны целиком.
+      { source: "/collection/:slug", destination: "/catalog", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

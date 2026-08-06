@@ -4,12 +4,10 @@ import Image from "next/image";
 import { Sparkles, Landmark, KeyRound } from "lucide-react";
 import { searchItems } from "@/lib/queries/items";
 import { listTestimonials, listFeaturedJournalPosts } from "@/lib/queries/content";
-import { listFeaturedCollections } from "@/lib/queries/collections";
-import { listTaxonomyTerms } from "@/lib/queries/taxonomy";
+import { listVisibleCategories } from "@/lib/queries/taxonomy";
 import { listBrands } from "@/lib/queries/makers";
 import { ItemCard } from "@/components/catalog/ItemCard";
 import { JournalCard } from "@/components/journal/JournalCard";
-import { CollectionCard } from "@/components/marketing/CollectionCard";
 import { MakerSpotlight } from "@/components/marketing/MakerSpotlight";
 import { GuaranteesStrip } from "@/components/marketing/GuaranteesStrip";
 import { Testimonials } from "@/components/marketing/Testimonials";
@@ -21,15 +19,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const CATEGORIES = [
-  { slug: "zhivopis", name: "Живопись" },
-  { slug: "ikony", name: "Иконы" },
-  { slug: "farfor", name: "Фарфор" },
-  { slug: "mebel", name: "Мебель" },
-  { slug: "samovary", name: "Самовары" },
-  { slug: "monety", name: "Монеты" },
-];
-
 const MARKERS = [
   { Icon: Sparkles, title: "Кураторский отбор" },
   { Icon: Landmark, title: "Европейское наследие" },
@@ -37,13 +26,12 @@ const MARKERS = [
 ];
 
 export default async function HomePage() {
-  const [{ items }, testimonials, posts, collections, eras, makers] =
+  const [{ items }, testimonials, posts, categories, makers] =
     await Promise.all([
       searchItems({ limit: 8, sort: "newest" }),
       listTestimonials(3),
       listFeaturedJournalPosts(3),
-      listFeaturedCollections(4),
-      listTaxonomyTerms("eras"),
+      listVisibleCategories(),
       listBrands(),
     ]);
   const spotlightMakers = makers.filter((m) => m.tagline_ru).slice(0, 3);
@@ -68,10 +56,6 @@ export default async function HomePage() {
           <h1 className="mt-5 font-display text-4xl font-medium leading-[1.08] tracking-wide sm:text-6xl">
             Предметы с историей
           </h1>
-          <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-[#ece4d4] sm:text-base">
-            Курируемое собрание антиквариата — каждый предмет уникален,
-            атрибутирован и представлен в единственном экземпляре.
-          </p>
           <div className="mt-8 flex justify-center">
             <Link
               href="/catalog"
@@ -112,41 +96,24 @@ export default async function HomePage() {
       {/* Trust */}
       <GuaranteesStrip />
 
-      {/* Categories */}
-      <section>
-        <div className="mb-8 flex items-center gap-6">
-          <p className="eyebrow">Разделы коллекции</p>
-          <div className="gold-rule flex-1" />
-        </div>
-        <div className="grid grid-cols-2 gap-px overflow-hidden border border-line bg-line sm:grid-cols-3 lg:grid-cols-6">
-          {CATEGORIES.map((c) => (
-            <Link
-              key={c.slug}
-              href={`/catalog?category=${c.slug}`}
-              className="group bg-bg px-5 py-10 text-center transition-colors hover:bg-surface"
-            >
-              <span className="text-sm font-medium uppercase tracking-[0.16em] text-muted transition-colors group-hover:text-accent">
-                {c.name}
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Curated collections */}
-      {collections.length > 0 && (
+      {/* Categories — driven by the DB so the storefront set is editable. */}
+      {categories.length > 0 && (
         <section>
-          <div className="mb-8 flex items-end justify-between">
-            <div>
-              <p className="eyebrow text-accent">В подборках</p>
-              <h2 className="mt-2 font-display text-2xl font-medium tracking-tight sm:text-3xl">
-                Кураторские подборки
-              </h2>
-            </div>
+          <div className="mb-8 flex items-center gap-6">
+            <p className="eyebrow">Разделы коллекции</p>
+            <div className="gold-rule flex-1" />
           </div>
-          <div className="grid gap-5 sm:grid-cols-2">
-            {collections.map((c) => (
-              <CollectionCard key={c.slug} collection={c} />
+          <div className="grid grid-cols-2 gap-px overflow-hidden border border-line bg-line sm:grid-cols-3">
+            {categories.map((c) => (
+              <Link
+                key={c.slug}
+                href={`/catalog?category=${c.slug}`}
+                className="group bg-bg px-5 py-10 text-center transition-colors hover:bg-surface"
+              >
+                <span className="text-sm font-medium uppercase tracking-[0.16em] text-muted transition-colors group-hover:text-accent">
+                  {c.name_ru}
+                </span>
+              </Link>
             ))}
           </div>
         </section>
@@ -181,29 +148,6 @@ export default async function HomePage() {
           </p>
         )}
       </section>
-
-      {/* Shop by era */}
-      {eras.length > 0 && (
-        <section>
-          <div className="mb-8 flex items-center gap-6">
-            <p className="eyebrow">Магазин по эпохам</p>
-            <div className="gold-rule flex-1" />
-          </div>
-          <div className="grid grid-cols-2 gap-px overflow-hidden border border-line bg-line sm:grid-cols-3 lg:grid-cols-4">
-            {eras.map((e) => (
-              <Link
-                key={e.slug}
-                href={`/era/${e.slug}`}
-                className="group bg-bg px-5 py-9 text-center transition-colors hover:bg-surface"
-              >
-                <span className="text-sm font-medium uppercase tracking-[0.14em] text-muted transition-colors group-hover:text-accent">
-                  {e.name_ru}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* Social proof */}
       <Testimonials items={testimonials} />

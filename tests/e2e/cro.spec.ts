@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { firstItemPath } from "./helpers";
 
 test("about page renders trust content", async ({ page }) => {
   await page.goto("/about");
@@ -30,16 +31,17 @@ test("sell page has a valuation form", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Отправить на оценку" })).toBeVisible();
 });
 
-test("guarantees and sold archive pages render", async ({ page }) => {
+test("guarantees page renders and the sold archive is redirected away", async ({ page }) => {
   await page.goto("/guarantees");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Гарантии");
   await page.goto("/prodano");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Архив проданного");
+  await expect(page).toHaveURL(/\/catalog$/);
 });
 
-test("item page shows make-offer, trust badges and related items", async ({ page }) => {
-  await page.goto("/item/chashka-kuznetsov-modern");
-  await expect(page.getByRole("button", { name: "Сделать предложение" })).toBeVisible();
+test("item page shows the buy CTA, secondary links and trust badges", async ({ page }) => {
+  await page.goto(await firstItemPath(page));
+  await expect(page.getByRole("button", { name: "Приобрести" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Предложи свою цену" })).toBeVisible();
   await expect(page.getByText("Подлинность гарантирована")).toBeVisible();
   await expect(page.getByText("Единственный экземпляр").first()).toBeVisible();
 });

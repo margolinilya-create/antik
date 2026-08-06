@@ -5,8 +5,7 @@ import { getItemBySlug, getPublishedSlugs } from "@/lib/queries/items";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Gallery } from "@/components/item/Gallery";
-import { ReserveButton } from "@/components/item/ReserveButton";
-import { AddToCartButton } from "@/components/item/AddToCartButton";
+import { BuyButton } from "@/components/item/BuyButton";
 import { MakeOffer } from "@/components/item/MakeOffer";
 import { RequestMedia } from "@/components/item/RequestMedia";
 import { FavoriteButton } from "@/components/item/FavoriteButton";
@@ -20,6 +19,7 @@ import type { ItemListRow } from "@/types/database";
 import {
   formatPrice,
   formatDimensions,
+  formatDating,
   conditionLabel,
   statusLabel,
 } from "@/lib/format";
@@ -100,16 +100,13 @@ export default async function ItemPage({
   };
 
   const dimensions = formatDimensions(item);
+  const dating = formatDating(item);
   const specs: { label: string; value: React.ReactNode }[] = [
     item.maker && {
       label: "Мастер / автор",
       value: <Link href={`/maker/${item.maker.slug}`} className="text-accent transition-colors hover:text-accent-soft">{item.maker.name_ru}</Link>,
     },
-    item.era && {
-      label: "Эпоха",
-      value: <Link href={`/catalog?era=${item.era.slug}`} className="hover:underline">{item.era.name_ru}</Link>,
-    },
-    item.year_made_text && { label: "Год создания", value: item.year_made_text },
+    dating && { label: "Датировка", value: dating },
     item.materials.length > 0 && {
       label: "Материал",
       value: item.materials.map((m) => m.name_ru).join(", "),
@@ -170,32 +167,29 @@ export default async function ItemPage({
             )}
           </div>
 
-          {/* CTA hierarchy: one solid primary, then secondary actions grouped. */}
-          <div className="space-y-2.5">
-            <ReserveButton slug={item.slug} status={item.status} />
-            {item.status !== "sold" ? (
-              <>
+          {/* CTA hierarchy: one solid primary, secondary actions as quiet links. */}
+          <div className="space-y-4">
+            <BuyButton
+              status={item.status}
+              item={{
+                slug: item.slug,
+                title: item.title_ru,
+                price: item.price,
+                currency: item.currency,
+                price_on_request: item.price_on_request,
+                image: item.images[0]
+                  ? imageUrl(item.images[0].storage_path, { width: 200 })
+                  : null,
+              }}
+            />
+            {item.status !== "sold" && (
+              // Links sit side by side; an opened form takes the full row.
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                 <MakeOffer slug={item.slug} />
                 <RequestMedia slug={item.slug} />
-                <div className="grid grid-cols-2 gap-2.5">
-                  <AddToCartButton
-                    item={{
-                      slug: item.slug,
-                      title: item.title_ru,
-                      price: item.price,
-                      currency: item.currency,
-                      price_on_request: item.price_on_request,
-                      image: item.images[0]
-                        ? imageUrl(item.images[0].storage_path, { width: 200 })
-                        : null,
-                    }}
-                  />
-                  <FavoriteButton item={row} variant="full" />
-                </div>
-              </>
-            ) : (
-              <FavoriteButton item={row} variant="full" />
+              </div>
             )}
+            <FavoriteButton item={row} variant="full" />
           </div>
 
           <TrustBadges />

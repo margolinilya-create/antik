@@ -88,6 +88,44 @@ export async function listFeaturedJournalPosts(limit = 3): Promise<JournalPost[]
   return listJournalPosts(limit);
 }
 
+const POST_LIST_COLS =
+  "id, slug, title_ru, excerpt_ru, cover_path, published_at, is_featured";
+
+/**
+ * Журнальная половина «поиска по всему сайту». Основной проход — русский
+ * tsvector (колонка search_tsv), запасной — подстрока в заголовке, чтобы
+ * опечатки и обрывки слов не давали пустую выдачу.
+ */
+export async function searchJournalPosts(
+  q: string,
+  limit = 8,
+): Promise<JournalPost[]> {
+  const term = q.trim();
+  if (!isSupabaseConfigured || !term) return [];
+  const supabase = createStaticClient();
+
+  const { data } = await supabase
+    .from("journal_posts")
+    .select(POST_LIST_COLS)
+    .not("published_at", "is", null)
+    .textSearch("search_tsv", term, { type: "websearch", config: "russian" })
+    .order("published_at", { ascending: false })
+    .limit(limit);
+  const hits = (data as JournalPost[]) ?? [];
+  if (hits.length > 0) return hits;
+
+  // `%` и `_` в запросе — обычные символы, а не подстановочные знаки.
+  const pattern = `%${term.replace(/[\\%_]/g, (m) => `\\${m}`)}%`;
+  const { data: fuzzy } = await supabase
+    .from("journal_posts")
+    .select(POST_LIST_COLS)
+    .not("published_at", "is", null)
+    .ilike("title_ru", pattern)
+    .order("published_at", { ascending: false })
+    .limit(limit);
+  return (fuzzy as JournalPost[]) ?? [];
+}
+
 export async function getJournalPost(slug: string): Promise<JournalPost | null> {
   if (!isSupabaseConfigured) return null;
   const supabase = createStaticClient();

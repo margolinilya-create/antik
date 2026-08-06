@@ -119,8 +119,8 @@ export function ItemForm({
       </Section>
 
       <Section title="Размеры (мм)">
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
-          {(["height_mm", "width_mm", "depth_mm", "diameter_mm", "weight_g"] as const).map((k) => (
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {(["length_mm", "width_mm", "height_mm", "depth_mm", "diameter_mm", "weight_g"] as const).map((k) => (
             <Field key={k} label={dimLabel[k]}>
               <input name={k} type="number" defaultValue={item?.[k] ?? ""} className={input} />
             </Field>
@@ -193,6 +193,7 @@ export function ItemForm({
 }
 
 const dimLabel: Record<string, string> = {
+  length_mm: "Длина",
   height_mm: "Высота",
   width_mm: "Ширина",
   depth_mm: "Глубина",

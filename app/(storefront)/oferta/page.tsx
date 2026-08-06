@@ -70,7 +70,7 @@ export default function OfferPage() {
           Продавец гарантирует подлинность и соответствие предмета описанию.
           Подробнее — в разделе{" "}
           <Link href="/guarantees" className="text-accent hover:underline">
-            «Гарантии и доставка»
+            «Гарантии»
           </Link>
           .
         </p>

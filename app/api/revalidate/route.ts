@@ -20,7 +20,6 @@ export async function POST(req: NextRequest) {
   // Listing surfaces that aggregate items (always refresh on any item change).
   revalidatePath("/");
   revalidatePath("/catalog");
-  revalidatePath("/prodano");
   revalidatePath("/journal");
   revalidatePath("/sitemap.xml");
   // Specific entity pages, when the webhook supplies their slugs.

@@ -8,7 +8,6 @@ const COLS = [
     links: [
       { href: "/catalog", label: "Весь каталог" },
       { href: "/brands", label: "Бренды" },
-      { href: "/prodano", label: "Архив проданного" },
       { href: "/favorites", label: "Избранное" },
     ],
   },
@@ -16,7 +15,7 @@ const COLS = [
     title: "Галерея",
     links: [
       { href: "/about", label: "О галерее" },
-      { href: "/guarantees", label: "Гарантии и доставка" },
+      { href: "/guarantees", label: "Гарантии" },
       { href: "/concierge", label: "Подбор под запрос" },
       { href: "/sell", label: "Продать / оценка" },
       { href: "/journal", label: "Журнал" },

@@ -29,7 +29,7 @@ export function CartView() {
   if (state.ok) {
     return (
       <div className="border border-accent/40 bg-surface px-4 py-8 text-center">
-        <p className="font-medium text-ink">Заявка по подборке отправлена</p>
+        <p className="font-medium text-ink">Заявка отправлена</p>
         <p className="mt-1 text-sm text-muted">Мы свяжемся с вами в ближайшее время.</p>
         <Link href="/catalog" className="mt-4 inline-block text-xs uppercase tracking-[0.16em] text-accent link-underline pb-1">
           Вернуться в каталог
@@ -41,7 +41,7 @@ export function CartView() {
   if (items.length === 0) {
     return (
       <p className="border border-dashed border-line px-4 py-14 text-center text-sm text-muted">
-        Подборка пуста.{" "}
+        Корзина пуста.{" "}
         <Link href="/catalog" className="text-accent link-underline pb-0.5">
           Перейти в каталог
         </Link>
@@ -89,7 +89,7 @@ export function CartView() {
 
       <form action={formAction} className="space-y-3 border border-line p-5">
         <input type="hidden" name="snapshot" value={JSON.stringify(items)} />
-        <p className="eyebrow mb-1">Оставить заявку по подборке</p>
+        <p className="eyebrow mb-1">Оформление заявки</p>
         <input name="customer_name" required placeholder="Имя *" className={input} />
         <div className="grid gap-3 sm:grid-cols-2">
           <input name="phone" type="tel" placeholder="Телефон" className={input} />

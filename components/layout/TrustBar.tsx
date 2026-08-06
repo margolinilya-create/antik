@@ -1,12 +1,10 @@
 /**
- * Thin site-wide trust strip ("authenticated · insured · delivered"),
- * shown above the header on every storefront page. Compact echo of the
- * homepage GuaranteesStrip — kept to one line.
+ * Thin site-wide trust strip, shown above the header on every storefront
+ * page. Compact echo of the homepage GuaranteesStrip — kept to one line.
  */
 const POINTS = [
   "Гарантия подлинности",
-  "Страхование и музейная упаковка",
-  "Доставка по РФ и миру",
+  "Экспертиза и провенанс",
   "Персональный подбор",
 ];
 
