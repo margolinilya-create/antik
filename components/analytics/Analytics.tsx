@@ -49,15 +49,19 @@ export function Analytics({ siteHost }: { siteHost: string }) {
     // каждой загрузке (отзыв в другой вкладке, отзыв до появления чистки) и сразу
     // при отзыве — до перезагрузки. Согласие читаем из хранилища, а не из рендера:
     // при гидратации рендер видит серверный снимок (выбора нет) и стёр бы куки тем,
-    // кто разрешил всё.
-    if (readConsent() !== "all") clearAnalyticsCookies();
+    // кто разрешил всё. Только на боевом хосте: у другого хоста того же домена (www без
+    // редиректа, поддомен) свой localStorage без выбора, а куки с Domain=.reliqua.ru
+    // общие — там чистка обнулила бы посетителя, разрешившего всё на боевом.
+    if (analyticsAllowed(siteHost, window.location.host) && readConsent() !== "all") {
+      clearAnalyticsCookies();
+    }
     // «Только необходимые» после «Принять все» (здесь или в другой вкладке)
     // загруженные счётчики не выгрузит — нужна перезагрузка.
     if (countersLoaded) {
       countersLoaded = false;
       reloadPage();
     }
-  }, [on]);
+  }, [on, siteHost]);
 
   if (!on) return null;
   return (

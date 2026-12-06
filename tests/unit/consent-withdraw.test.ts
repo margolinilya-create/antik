@@ -80,6 +80,7 @@ const click = (el: HTMLElement | undefined) => {
   act(() => el.click());
 };
 const storageKeys = (s: Storage) => Array.from({ length: s.length }, (_, i) => s.key(i));
+const sorted = <T,>(xs: T[]) => [...xs].sort();
 const cookieNames = () =>
   document.cookie
     .split("; ")
@@ -115,7 +116,7 @@ beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
   document.cookie = `${FT}=; Path=/; Max-Age=0`;
-  reloadPage.mockClear();
+  reloadPage.mockReset(); // и подменённую реализацию, если тест упал до перезагрузки
   host = document.createElement("div");
   document.body.appendChild(host);
 });
@@ -297,8 +298,8 @@ describe("«Настройки cookie» в подвале", () => {
 
 describe("Отзыв согласия стирает идентификаторы Метрики и GA", () => {
   /** Как загружается страница на самом деле: серверный HTML, затем гидратация. */
-  async function hydrateLayout() {
-    const { tree } = await loadLayout();
+  async function hydrateLayout(siteHost?: string) {
+    const { tree } = await loadLayout(siteHost);
     host.innerHTML = renderToString(tree);
     act(() => {
       root = hydrateRoot(host, tree);
@@ -345,15 +346,42 @@ describe("Отзыв согласия стирает идентификатор�
     expect(reloadPage).toHaveBeenCalledTimes(1);
   });
 
-  it("стирает и host-only куки", async () => {
+  it("clearAnalyticsCookies стирает и host-only куки", async () => {
     // jsdom хранит host-only и Domain=<тот же хост> как одну куку; у localhost вариантов
     // с Domain нет вовсе — кука уйдёт, только если удаление без Domain тоже есть.
     jsdom.reconfigure({ url: "http://localhost:3000/" });
-    localStorage.setItem(KEY, "necessary");
     document.cookie = "_ym_uid=1765000000123456789; Path=/";
     document.cookie = "_ga=GA1.1.123456789.1765000000; Path=/";
-    await renderLayout();
+    const { clearAnalyticsCookies } = await import("@/lib/analytics-cookies");
+    clearAnalyticsCookies();
     expect(cookieNames()).toEqual([]);
+  });
+
+  it.each([
+    ["www.reliqua.ru без редиректа на боевой reliqua.ru", "https://www.reliqua.ru/", "reliqua.ru"],
+    ["поддомен", "https://staging.reliqua.ru/", "reliqua.ru"],
+  ])(
+    "не на боевом хосте (%s) не трогает куки, которые счётчики поставили на боевом",
+    async (_, url, siteHost) => {
+      // У другого origin свой localStorage — выбора там нет, но куки с Domain=.reliqua.ru
+      // общие: стереть их значило бы обнулить посетителя, разрешившего всё на боевом хосте.
+      jsdom.reconfigure({ url });
+      for (const c of COUNTER_COOKIES) document.cookie = `${c}; Path=/; Domain=.reliqua.ru`;
+      const cookies = cookieNames();
+      await hydrateLayout(siteHost);
+      expect(scripts()).toEqual([]);
+      expect(cookieNames()).toEqual(cookies);
+      expect(reloadPage).not.toHaveBeenCalled();
+    },
+  );
+
+  it("локально не трогает куки счётчиков других проектов на localhost", async () => {
+    // Куки не делятся по портам: _ga соседнего проекта на localhost видна и здесь.
+    jsdom.reconfigure({ url: "http://localhost:3000/" });
+    localStorage.setItem(KEY, "necessary");
+    document.cookie = "_ga=GA1.1.123456789.1765000000; Path=/";
+    await renderLayout("localhost:3000");
+    expect(cookieNames()).toEqual(["_ga"]);
   });
 
   it.each(["reliqua.ru", "antik-one.vercel.app"])(
@@ -366,7 +394,7 @@ describe("Отзыв согласия стирает идентификатор�
       click(button("Настройки cookie"));
       click(button("Принять все"));
       expect(cookieNames()).toEqual(expect.arrayContaining(cookies));
-      expect(storageKeys(localStorage)).toEqual([KEY, ...COUNTER_KEYS]);
+      expect(sorted(storageKeys(localStorage))).toEqual(sorted([KEY, ...COUNTER_KEYS]));
       expect(reloadPage).not.toHaveBeenCalled();
     },
   );
@@ -380,7 +408,7 @@ describe("Отзыв согласия стирает идентификатор�
     await hydrateLayout();
     expect(scripts()).toContain("yandex-metrica");
     expect(cookieNames()).toEqual(expect.arrayContaining(cookies));
-    expect(storageKeys(localStorage)).toEqual([KEY, ...COUNTER_KEYS]);
+    expect(sorted(storageKeys(localStorage))).toEqual(sorted([KEY, ...COUNTER_KEYS]));
   });
 
   it("загрузка страницы с уже сохранённым «Только необходимые» стирает оставшееся — без перезагрузки", async () => {
@@ -407,16 +435,18 @@ describe("Отзыв согласия стирает идентификатор�
     expect(reloadPage).toHaveBeenCalledTimes(1);
   });
 
-  it("чужие куки и ключи не трогает: сессия владельца, корзина, избранное", async () => {
+  it("чужие куки и ключи не трогает: сессия владельца, корзина, избранное, похожие имена", async () => {
+    // Соседи с подчёркиванием и похожими префиксами: чистка не должна разрастись до «всё на _».
+    const foreignCookies = ["sb-127-auth-token", "_vercel_jwt", "_gads", "_gaexp", "_gidx"];
+    const foreignKeys = ["antik-cart", "antik-favorites", "_grecaptcha", "_ga_local"];
     localStorage.setItem(KEY, "all");
-    localStorage.setItem("antik-cart", "{}");
-    localStorage.setItem("antik-favorites", "{}");
-    document.cookie = "sb-127-auth-token=base64-x; Path=/";
+    for (const k of foreignKeys) localStorage.setItem(k, "1");
+    for (const c of foreignCookies) document.cookie = `${c}=x; Path=/`;
     plantCounterIds();
     await renderLayout();
     click(button("Настройки cookie"));
     click(button("Только необходимые"));
-    expect(cookieNames()).toEqual(["sb-127-auth-token"]);
-    expect(storageKeys(localStorage)).toEqual([KEY, "antik-cart", "antik-favorites"]);
+    expect(sorted(cookieNames())).toEqual(sorted(foreignCookies));
+    expect(sorted(storageKeys(localStorage))).toEqual(sorted([KEY, ...foreignKeys]));
   });
 });
