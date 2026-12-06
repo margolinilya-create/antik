@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { requestInfo, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
-import { secondaryLink } from "./MakeOffer";
+import { secondaryLink } from "./styles";
+import { REQUEST_MEDIA_EVENT, REQUEST_MEDIA_ID } from "./anchors";
 import { useGoalOnSuccess } from "@/lib/analytics";
 
 // ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
@@ -15,9 +16,27 @@ export function RequestMedia({ slug }: { slug: string }) {
   const [state, action, pending] = useActionState<LeadState, FormData>(requestInfo, {});
   useGoalOnSuccess(state.ok, "lead_media");
 
+  // Ссылка «Запросить фото и отчёт о состоянии» (блок «Состояние») открывает эту форму.
+  useEffect(() => {
+    const openForm = () => {
+      setOpen(true);
+      // Переход по якорю после клика сбрасывает фокус, поэтому ставим его ещё раз, когда форма уже на странице.
+      window.setTimeout(() => {
+        document.querySelector<HTMLInputElement>(`#${REQUEST_MEDIA_ID} input[name="customer_name"]`)?.focus();
+      }, 50);
+    };
+    window.addEventListener(REQUEST_MEDIA_EVENT, openForm);
+    return () => window.removeEventListener(REQUEST_MEDIA_EVENT, openForm);
+  }, []);
+
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)} className={secondaryLink}>
+      <button
+        type="button"
+        id={REQUEST_MEDIA_ID}
+        onClick={() => setOpen(true)}
+        className={`${secondaryLink} scroll-mt-28`}
+      >
         Запросить фото / видео
       </button>
     );
@@ -25,20 +44,20 @@ export function RequestMedia({ slug }: { slug: string }) {
 
   if (state.ok) {
     return (
-      <p className="w-full border border-accent/40 bg-surface px-4 py-4 text-center text-sm text-ink">
+      <p id={REQUEST_MEDIA_ID} className="scroll-mt-28 w-full border border-accent/40 bg-surface px-4 py-4 text-center text-sm text-ink">
         Запрос отправлен. Пришлём дополнительные материалы.
       </p>
     );
   }
 
   return (
-    <form action={action} className="ym-hide-content w-full space-y-2.5 border border-line p-4">
+    <form id={REQUEST_MEDIA_ID} action={action} className="ym-hide-content scroll-mt-28 w-full space-y-2.5 border border-line p-4">
       <input type="hidden" name="item_slug" value={slug} />
       <p className="eyebrow mb-1">Доп. материалы</p>
       <p className="text-xs leading-relaxed text-muted">
         Пришлём дополнительные фото, видео-обзор и подробный отчёт о состоянии.
       </p>
-      <input name="customer_name" required placeholder="Имя" aria-label="Имя" className={input} />
+      <input name="customer_name" required autoFocus placeholder="Имя" aria-label="Имя" className={input} />
       <div className="grid gap-2.5 sm:grid-cols-2">
         <input name="phone" type="tel" placeholder="Телефон" aria-label="Телефон" className={input} />
         <input name="telegram" placeholder="Telegram" aria-label="Telegram" className={input} />

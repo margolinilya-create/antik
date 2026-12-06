@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import { waitlistRequest, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
-import { secondaryLink } from "./MakeOffer";
+import { secondaryLink } from "./styles";
 import { useGoalOnSuccess } from "@/lib/analytics";
 
 // ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.

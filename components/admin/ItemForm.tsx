@@ -112,8 +112,14 @@ export function ItemForm({
               ))}
             </select>
           </Field>
-          <Field label="Заметка о состоянии">
-            <input name="condition_note_ru" defaultValue={item?.condition_note_ru ?? ""} className={input} />
+          <Field label="Описание состояния (видно на витрине)">
+            <textarea
+              name="condition_note_ru"
+              rows={3}
+              aria-label="Описание состояния"
+              defaultValue={item?.condition_note_ru ?? ""}
+              className={input}
+            />
           </Field>
         </div>
       </Section>

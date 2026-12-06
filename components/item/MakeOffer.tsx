@@ -4,14 +4,11 @@ import { useActionState, useState } from "react";
 import { makeOffer, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
 import { useGoalOnSuccess } from "@/lib/analytics";
+import { secondaryLink } from "./styles";
 
 // ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
 const input =
   "ym-disable-keys w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
-
-/** Secondary action under «Приобрести» — a quiet link, not a competing button. */
-export const secondaryLink =
-  "link-underline pb-0.5 text-[0.7rem] font-medium uppercase tracking-[0.16em] text-muted transition-colors hover:text-ink";
 
 export function MakeOffer({ slug }: { slug: string }) {
   const [open, setOpen] = useState(false);

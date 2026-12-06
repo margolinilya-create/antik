@@ -37,3 +37,11 @@ test("make-offer submits with consent", async ({ page }) => {
   await page.getByRole("button", { name: "Отправить" }).click();
   await expect(page.getByText("Предложение отправлено")).toBeVisible();
 });
+
+test("«Состояние»: ссылка открывает запрос фото и ставит фокус в «Имя»", async ({ page }) => {
+  await page.goto(await firstItemPath(page));
+  const section = page.getByRole("region", { name: "Состояние" });
+  test.skip((await section.count()) === 0, "у первого предмета не заполнено состояние");
+  await section.getByRole("link", { name: "Запросить фото и отчёт о состоянии" }).click();
+  await expect(page.locator('#zapros-media input[name="customer_name"]')).toBeFocused();
+});

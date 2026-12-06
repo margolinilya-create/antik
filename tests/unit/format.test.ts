@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   formatPrice,
   formatDimensions,
+  formatWeight,
   formatDating,
   conditionLabel,
   statusLabel,
@@ -76,5 +77,24 @@ describe("labels", () => {
     expect(statusLabel.in_stock).toBe("В наличии");
     expect(statusLabel.sold).toBe("Продано");
     expect(statusLabel.reserved).toBe("В резерве");
+  });
+});
+
+describe("formatWeight", () => {
+  it.each([
+    [850, "850 г"],
+    [999, "999 г"],
+    [1000, "1 кг"],
+    [1234, "1,234 кг"],
+    [2000, "2 кг"],
+    [12500, "12,5 кг"],
+  ])("%i г → %s", (g, expected) => {
+    expect(formatWeight(g)).toBe(expected);
+  });
+
+  it("нет веса — null", () => {
+    expect(formatWeight(null)).toBeNull();
+    expect(formatWeight(undefined)).toBeNull();
+    expect(formatWeight(0)).toBeNull();
   });
 });

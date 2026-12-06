@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getItemBySlug, getPublishedSlugs } from "@/lib/queries/items";
+import { ConditionReport } from "@/components/item/ConditionReport";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Gallery } from "@/components/item/Gallery";
@@ -19,6 +20,7 @@ import type { ItemListRow } from "@/types/database";
 import {
   formatPrice,
   formatDimensions,
+  formatWeight,
   formatDating,
   conditionLabel,
   statusLabel,
@@ -101,6 +103,7 @@ export default async function ItemPage({
 
   const dimensions = formatDimensions(item);
   const dating = formatDating(item);
+  const weight = formatWeight(item.weight_g);
   const specs: { label: string; value: React.ReactNode }[] = [
     item.maker && {
       label: "Мастер / автор",
@@ -117,6 +120,7 @@ export default async function ItemPage({
     },
     item.condition && { label: "Состояние", value: conditionLabel[item.condition] },
     dimensions && { label: "Размеры", value: dimensions },
+    weight && { label: "Вес", value: weight },
   ].filter(Boolean) as { label: string; value: React.ReactNode }[];
 
   return (
@@ -218,6 +222,8 @@ export default async function ItemPage({
           </p>
         </section>
       )}
+
+      <ConditionReport grade={item.condition} note={item.condition_note_ru} status={item.status} />
 
       {item.provenance_ru && (
         <section className="max-w-3xl">

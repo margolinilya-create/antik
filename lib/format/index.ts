@@ -42,6 +42,13 @@ export function formatDimensions(d: {
   return `${parts.join(" × ")} см`;
 }
 
+/** Вес: до килограмма — в граммах, дальше — в килограммах с запятой: «850 г», «1,234 кг». */
+export function formatWeight(g: number | null | undefined): string | null {
+  if (!g || g <= 0) return null;
+  if (g < 1000) return `${g.toLocaleString("ru-RU")} г`;
+  return `${(g / 1000).toLocaleString("ru-RU", { maximumFractionDigits: 3 })} кг`;
+}
+
 /**
  * «Датировка» — одна строка вместо пары «Эпоха» / «Год создания».
  * Год точнее, поэтому он в приоритете; эпоха — запасной вариант.
