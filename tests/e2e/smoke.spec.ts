@@ -77,7 +77,11 @@ test("admin is gated to the login page", async ({ page }) => {
 test("robots.txt and sitemap.xml are served", async ({ request }) => {
   const robots = await request.get("/robots.txt");
   expect(robots.status()).toBe(200);
-  expect(await robots.text()).toContain("Disallow: /admin");
+  expect(robots.headers()["content-type"]).toContain("text/plain");
+  const robotsTxt = await robots.text();
+  expect(robotsTxt).toContain("Disallow: /admin");
+  expect(robotsTxt).toContain("Clean-param:");
+  expect(robotsTxt).toContain("Sitemap:");
 
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.status()).toBe(200);

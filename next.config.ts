@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { env } from "./lib/env";
+import { vercelNoindexHeaders } from "./lib/seo/robots";
 
 const nextConfig: NextConfig = {
   images: {
@@ -24,6 +26,10 @@ const nextConfig: NextConfig = {
       // Кураторские подборки убраны целиком.
       { source: "/collection/:slug", destination: "/catalog", permanent: true },
     ];
+  },
+  // Копии на *.vercel.app не индексируем, когда у сайта свой домен.
+  async headers() {
+    return vercelNoindexHeaders(env.siteUrl);
   },
 };
 
