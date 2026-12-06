@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { env } from "@/lib/env";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -8,19 +8,25 @@ import { buildWebsiteJsonLd } from "@/lib/seo/jsonld";
 const yandexVerification = process.env.NEXT_PUBLIC_YANDEX_VERIFICATION;
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION;
 
-// Body / UI — modern, Cyrillic-capable geometric sans.
-const sans = Manrope({
-  subsets: ["latin", "cyrillic"],
+// Шрифты лежат в репозитории (app/fonts, OFL 1.1): сборка не зависит от Google Fonts.
+// Body / UI — Manrope, вариативный 200–800.
+const sans = localFont({
+  src: "./fonts/manrope.woff2",
+  weight: "200 800",
+  style: "normal",
   variable: "--ff-sans",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
-// Display — classical high-contrast serif (Cyrillic) for headings & wordmark.
-const display = Playfair_Display({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700"],
+// Display — Playfair Display, переименованный в «Reliqua Display» (Reserved Font Name по OFL).
+const display = localFont({
+  src: "./fonts/reliqua-display.woff2",
+  weight: "400 700",
+  style: "normal",
   variable: "--ff-display",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 export const metadata: Metadata = {

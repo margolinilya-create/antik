@@ -151,3 +151,18 @@ test("картинки: фото предметов — прямо из Storage,
   const remote = encodeURIComponent("https://abc.supabase.co/storage/v1/object/public/item-images/x.jpg");
   expect((await request.get(`/_next/image?url=${remote}&w=640&q=75`)).status()).toBe(400);
 });
+
+test("шрифты свои: заголовок и текст набраны загруженными гарнитурами, не запасными", async ({ page }) => {
+  await page.goto("/");
+  const r = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const clean = (s: string) => s.replace(/["']/g, "").trim();
+    const loaded = [...document.fonts].filter((f) => f.status === "loaded").map((f) => clean(f.family));
+    const first = (el: Element) => clean(getComputedStyle(el).fontFamily.split(",")[0]);
+    return { loaded, h1: first(document.querySelector("h1")!), body: first(document.body) };
+  });
+  for (const family of [r.h1, r.body]) {
+    expect(family).not.toMatch(/Fallback/);
+    expect(r.loaded).toContain(family);
+  }
+});
