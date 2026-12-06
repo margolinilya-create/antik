@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ShareButtons } from "@/components/item/ShareButtons";
+import { site } from "@/lib/site";
 import { getJournalPost, getJournalSlugs } from "@/lib/queries/content";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { RichText } from "@/components/content/RichText";
@@ -129,10 +131,11 @@ export default async function JournalPostPage({
 
       <RichText text={post.body_ru} />
 
-      <footer className="border-t border-line pt-8">
+      <footer className="flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
         <Link href="/journal" className="text-xs uppercase tracking-[0.16em] text-accent link-underline pb-0.5">
           ← Все статьи
         </Link>
+        <ShareButtons url={new URL(`/journal/${post.slug}`, site.url).href} title={post.title_ru} />
       </footer>
     </article>
   );

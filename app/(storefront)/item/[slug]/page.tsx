@@ -11,6 +11,8 @@ import { StickyItemCta } from "@/components/item/StickyItemCta";
 import { ITEM_CTA_ID } from "@/components/item/anchors";
 import type { CartItem } from "@/lib/cart/store";
 import { MakeOffer } from "@/components/item/MakeOffer";
+import { ShareButtons } from "@/components/item/ShareButtons";
+import { site } from "@/lib/site";
 import { MessengerButtons } from "@/components/item/MessengerButtons";
 import { RequestMedia } from "@/components/item/RequestMedia";
 import { FavoriteButton } from "@/components/item/FavoriteButton";
@@ -215,6 +217,8 @@ export default async function ItemPage({
               ))}
             </dl>
           )}
+
+          <ShareButtons url={new URL(`/item/${item.slug}`, site.url).href} title={item.title_ru} />
         </div>
       </div>
 

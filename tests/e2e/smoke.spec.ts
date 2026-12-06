@@ -184,3 +184,24 @@ test("галерея: лайтбокс открывается, листаетс�
   await expect(box).toBeHidden();
   await expect(page.locator(`[data-slide="${total > 1 ? 1 : 0}"]`)).toBeFocused();
 });
+
+test("«Поделиться»: ссылки Telegram и ВКонтакте несут метку share", async ({ page }) => {
+  await page.goto(await firstItemPath(page));
+  test.skip(await page.evaluate(() => typeof navigator.share === "function"), "в браузере есть системное меню");
+  for (const [name, medium] of [["Поделиться в Telegram", "telegram"], ["Поделиться во ВКонтакте", "vk"]]) {
+    const href = await page.getByRole("link", { name }).getAttribute("href");
+    const shared = new URL(new URL(href!).searchParams.get("url")!);
+    expect(shared.pathname).toMatch(/^\/item\//);
+    expect(shared.searchParams.get("utm_source")).toBe("share");
+    expect(shared.searchParams.get("utm_medium")).toBe(medium);
+  }
+});
+
+test("OG-картинка предмета отдаётся", async ({ page, request }) => {
+  await page.goto(await firstItemPath(page));
+  // Next 16 добавляет к адресу OG-картинки хэш — берём адрес из мета-тега.
+  const og = await page.locator('meta[property="og:image"]').first().getAttribute("content");
+  const res = await request.get(new URL(og!).pathname);
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("image/png");
+});
