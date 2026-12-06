@@ -1,0 +1,113 @@
+// @vitest-environment jsdom
+// @vitest-environment-options {"url":"https://reliqua.ru/"}
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createElement, type ReactElement } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { renderToString } from "react-dom/server";
+import { act } from "react";
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+vi.mock("next/script", () => ({
+  default: (props: { id?: string; src?: string }) =>
+    createElement("i", { "data-script": props.id ?? props.src }),
+}));
+vi.mock("next/link", () => ({
+  default: (props: { href: string; children?: unknown }) =>
+    createElement("a", { href: props.href }, props.children as never),
+}));
+
+let root: Root | null = null;
+let host: HTMLDivElement;
+
+async function load() {
+  vi.resetModules();
+  vi.stubEnv("NEXT_PUBLIC_YANDEX_METRICA_ID", "114910294");
+  vi.stubEnv("NEXT_PUBLIC_GA_ID", "G-TEST123");
+  const { Analytics } = await import("@/components/analytics/Analytics");
+  const consent = await import("@/lib/consent");
+  const { CookieBanner } = await import("@/components/marketing/CookieBanner");
+  return { Analytics, CookieBanner, ...consent };
+}
+
+function mount(el: ReactElement) {
+  root = createRoot(host);
+  act(() => root!.render(el));
+}
+const scripts = () =>
+  [...host.querySelectorAll("[data-script]")].map((n) => n.getAttribute("data-script"));
+
+beforeEach(() => {
+  localStorage.clear();
+  host = document.createElement("div");
+  document.body.appendChild(host);
+});
+afterEach(() => {
+  act(() => root?.unmount());
+  root = null;
+  host.remove();
+  vi.unstubAllEnvs();
+});
+
+describe("<Analytics> — шлюз согласия", () => {
+  it("нет выбора — ничего", async () => {
+    const { Analytics } = await load();
+    mount(createElement(Analytics, { siteHost: "reliqua.ru" }));
+    expect(scripts()).toEqual([]);
+  });
+
+  it("«necessary» — ничего", async () => {
+    const { Analytics } = await load();
+    localStorage.setItem("antik-cookie-consent", "necessary");
+    mount(createElement(Analytics, { siteHost: "reliqua.ru" }));
+    expect(scripts()).toEqual([]);
+  });
+
+  it("старое «1» — счётчики", async () => {
+    const { Analytics } = await load();
+    localStorage.setItem("antik-cookie-consent", "1");
+    mount(createElement(Analytics, { siteHost: "reliqua.ru" }));
+    expect(scripts()).toContain("yandex-metrica");
+  });
+
+  it("«all» — Метрика и GA", async () => {
+    const { Analytics } = await load();
+    localStorage.setItem("antik-cookie-consent", "all");
+    mount(createElement(Analytics, { siteHost: "reliqua.ru" }));
+    expect(scripts()).toContain("yandex-metrica");
+    expect(scripts()).toContain("ga4");
+  });
+
+  it("«all», но хост не боевой — ничего", async () => {
+    const { Analytics } = await load();
+    localStorage.setItem("antik-cookie-consent", "all");
+    mount(createElement(Analytics, { siteHost: "antik-one.vercel.app" }));
+    expect(scripts()).toEqual([]);
+  });
+
+  it("выбор во время сессии включает счётчики", async () => {
+    const { Analytics, writeConsent } = await load();
+    mount(createElement(Analytics, { siteHost: "reliqua.ru" }));
+    expect(scripts()).toEqual([]);
+    act(() => writeConsent("all"));
+    expect(scripts()).toContain("yandex-metrica");
+  });
+});
+
+describe("<CookieBanner>", () => {
+  it("на сервере без выбора баннера нет", async () => {
+    const { CookieBanner } = await load();
+    expect(renderToString(createElement(CookieBanner))).not.toContain("Принять все");
+  });
+
+  it("на клиенте без выбора — две кнопки; «Только необходимые» сохраняет и скрывает", async () => {
+    const { CookieBanner } = await load();
+    mount(createElement(CookieBanner));
+    const btn = (t: string) =>
+      [...host.querySelectorAll("button")].find((b) => b.textContent === t);
+    expect(btn("Принять все")).toBeTruthy();
+    act(() => btn("Только необходимые")!.click());
+    expect(localStorage.getItem("antik-cookie-consent")).toBe("necessary");
+    expect(host.querySelector("button")).toBeNull();
+  });
+});
