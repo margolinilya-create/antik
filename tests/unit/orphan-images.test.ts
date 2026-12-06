@@ -3,7 +3,10 @@ import { spawnSync } from "node:child_process";
 import path from "node:path";
 import {
   MIN_ORPHAN_AGE_MS,
+  collectPages,
+  contentRangeTotal,
   deletionRefusal,
+  missingReferences,
   findOrphans,
   isManagedPath,
   parseArgs,
@@ -63,24 +66,82 @@ describe("orphan-images-lib", () => {
   });
 
   it("deletionRefusal: пустой набор ссылок или сбой запроса — удалять нельзя", () => {
-    const base = { remove: true, host: "127.0.0.1:54321", confirmHost: "127.0.0.1:54321", failed: false, referencedCount: 5 };
+    const base = {
+      remove: true,
+      host: "127.0.0.1:54321",
+      confirmHost: "127.0.0.1:54321",
+      failed: false,
+      referencedCount: 5,
+      missingCount: 0,
+    };
     expect(deletionRefusal(base)).toBeNull();
     expect(deletionRefusal({ ...base, referencedCount: 0 })).toMatch(/пуст/);
     expect(deletionRefusal({ ...base, failed: true })).toMatch(/запрос/);
   });
 
   it("deletionRefusal: пробный прогон ничего не удаляет — отказа нет", () => {
-    expect(deletionRefusal({ remove: false, host: "abc.supabase.co", confirmHost: null, failed: true, referencedCount: 0 })).toBeNull();
+    expect(deletionRefusal({ remove: false, host: "abc.supabase.co", confirmHost: null, failed: true, referencedCount: 0, missingCount: 0 })).toBeNull();
   });
 
   it("deletionRefusal: удаление — только с совпадающим --confirm-host (и локально тоже)", () => {
     expect(
-      deletionRefusal({ remove: true, host: "127.0.0.1:54321", confirmHost: null, failed: false, referencedCount: 5 }),
+      deletionRefusal({ remove: true, host: "127.0.0.1:54321", confirmHost: null, failed: false, referencedCount: 5, missingCount: 0 }),
     ).toContain("--confirm-host=127.0.0.1:54321");
-    const remote = { remove: true, host: "abc.supabase.co", failed: false, referencedCount: 5 };
+    const remote = { remove: true, host: "abc.supabase.co", failed: false, referencedCount: 5, missingCount: 0 };
     expect(deletionRefusal({ ...remote, confirmHost: null })).toContain("--confirm-host=abc.supabase.co");
     expect(deletionRefusal({ ...remote, confirmHost: "other.supabase.co" })).toContain("--confirm-host=abc.supabase.co");
     expect(deletionRefusal({ ...remote, confirmHost: "abc.supabase.co" })).toBeNull();
+  });
+});
+
+describe("полнота набора используемых путей", () => {
+  /** Сервер с max_rows: отдаёт не больше cap строк за запрос, сколько бы ни попросили. */
+  const server = (rows: string[], cap: number, total: number | null = rows.length) =>
+    async (offset: number, limit: number) => ({ rows: rows.slice(offset, offset + Math.min(limit, cap)), total });
+  const ROWS = Array.from({ length: 1234 }, (_, i) => `items/i${i}/a.webp`);
+
+  it("collectPages: короткая страница — не конец; читает до пустой страницы", async () => {
+    expect(await collectPages(server(ROWS, 500), 1000)).toEqual(ROWS);
+  });
+
+  it("collectPages: собрано меньше, чем сказал Content-Range, — ошибка (набор усечён)", async () => {
+    const lossy = async (offset: number, limit: number) => ({
+      rows: offset === 0 ? ROWS.slice(0, Math.min(limit, 500)) : [],
+      total: ROWS.length,
+    });
+    await expect(collectPages(lossy, 1000)).rejects.toThrow(/500 из 1234/);
+  });
+
+  it("collectPages: без total (Storage list) — до пустой страницы", async () => {
+    expect(await collectPages(server(ROWS, 300, null), 1000)).toEqual(ROWS);
+  });
+
+  it("contentRangeTotal: число после «/», иначе null", () => {
+    expect(contentRangeTotal("0-999/1342")).toBe(1342);
+    expect(contentRangeTotal("*/0")).toBe(0);
+    expect(contentRangeTotal("0-999/*")).toBeNull();
+    expect(contentRangeTotal(null)).toBeNull();
+  });
+
+  it("missingReferences: используемый путь, которого нет среди объектов, — подозрение на неполный список", () => {
+    const objects = [obj("items/i1/a.webp"), obj("items/i1/b.webp")];
+    expect(missingReferences({ objects, referenced: ["items/i1/a.webp"] })).toEqual([]);
+    expect(missingReferences({ objects, referenced: ["items/i1/a.webp", "items/i2/c.webp"] })).toEqual(["items/i2/c.webp"]);
+  });
+
+  it("deletionRefusal: есть используемые пути без объекта — удалять нельзя", () => {
+    const ok = { remove: true, host: "h", confirmHost: "h", failed: false, referencedCount: 5, missingCount: 0 };
+    expect(deletionRefusal(ok)).toBeNull();
+    expect(deletionRefusal({ ...ok, missingCount: 2 })).toMatch(/2 используемых пут/);
+  });
+
+  it("полный набор: сиротами считаются только файлы без ссылки", async () => {
+    const objects = [obj("items/i1/a.webp"), obj("items/i1/b.webp"), obj("collections-cover/x.webp")];
+    const referenced = await collectPages(server(["items/i1/a.webp"], 500), 1000);
+    expect(missingReferences({ objects, referenced })).toEqual([]);
+    expect(findOrphans({ objects, referenced, now: NOW }).orphans.map((o: { name: string }) => o.name)).toEqual([
+      "items/i1/b.webp",
+    ]);
   });
 });
 

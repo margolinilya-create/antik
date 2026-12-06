@@ -42,11 +42,46 @@ export function findOrphans({ objects, referenced, now }) {
   return { orphans, totalBytes, skippedFresh };
 }
 
+/**
+ * Все строки постранично. fetchPage(offset, limit) → { rows, total }; total — из Content-Range
+ * (Prefer: count=exact) или null, если сервер его не даёт (Storage list).
+ * Короткая страница — не конец: сервер может урезать её (max_rows у PostgREST), поэтому читаем до
+ * пустой страницы и сдвигаемся на число полученных строк. Собрано не столько, сколько сказал
+ * сервер, — ошибка: усечённый набор используемых путей превратил бы живые файлы в «сирот».
+ */
+export async function collectPages(fetchPage, pageSize) {
+  const all = [];
+  let total = null;
+  for (;;) {
+    const page = await fetchPage(all.length, pageSize);
+    if (page.total !== null && page.total !== undefined) total = page.total;
+    if (page.rows.length === 0) break;
+    all.push(...page.rows);
+  }
+  if (total !== null && all.length !== total) throw new Error(`получено ${all.length} из ${total} строк`);
+  return all;
+}
+
+// Content-Range «0-999/1342» → 1342; «*/0» → 0; без числа → null.
+export function contentRangeTotal(header) {
+  const m = /\/(\d+)$/.exec(String(header ?? ""));
+  return m ? Number(m[1]) : null;
+}
+
+/** Используемые пути, которых нет среди найденных объектов: признак неполного списка bucket. */
+export function missingReferences({ objects, referenced }) {
+  const names = new Set(objects.map((o) => o.name));
+  return [...new Set(referenced)].filter((p) => !names.has(p));
+}
+
 /** Причина не удалять (строка) или null. Пробный прогон ничего не удаляет — отказа нет. */
-export function deletionRefusal({ remove, host, confirmHost, failed, referencedCount }) {
+export function deletionRefusal({ remove, host, confirmHost, failed, referencedCount, missingCount }) {
   if (!remove) return null;
   if (confirmHost !== host) return `Удаление — только с подтверждением базы: добавьте --confirm-host=${host}`;
   if (failed) return "Один из запросов к базе или Storage не удался — удалять по неполным данным нельзя.";
   if (referencedCount === 0) return "Набор используемых путей пуст — это похоже на сбой, а не на пустую галерею. Удаление отменено.";
+  if (missingCount > 0) {
+    return `Для ${missingCount} используемых путей в bucket не найдено файла — список объектов может быть неполным. Удаление отменено.`;
+  }
   return null;
 }

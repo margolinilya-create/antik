@@ -578,10 +578,12 @@ node --env-file=.env.local scripts/backfill-blur.mjs [--dry-run] [--limit=N]
                       только с --confirm-host=<хост>
 SUPABASE_SERVICE_ROLE_KEY=… node --env-file=.env.local scripts/cleanup-orphan-images.mjs \
   [--delete --confirm-host=<хост>]
-                      файлы-сироты в items/ и journal/ (нет строки в item_images / journal_posts);
-                      по умолчанию только отчёт (число, размер); удаление — с --delete и
-                      совпадающим --confirm-host (и локально); файлы моложе суток не трогает,
-                      при пустом наборе путей или сбое запроса не удаляет ничего
+                      файлы-сироты в items/ и journal/ (на них не ссылается item_images,
+                      journal_posts или collections.cover_path); по умолчанию только отчёт
+                      (число, размер); удаление — с --delete и совпадающим --confirm-host (и
+                      локально); файлы моложе суток не трогает; страницы читает до пустой и сверяет
+                      число путей с Content-Range; не удаляет ничего при пустом или неполном наборе
+                      путей, сбое запроса или используемом пути без файла в bucket
 pnpm fixtures:dump    обновить supabase/seed.test.sql (читает .env.production,
                       только публичные данные через anon-ключ)
 npx supabase start    локальный стек (Docker)
