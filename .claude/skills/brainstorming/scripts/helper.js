@@ -1,3 +1,4 @@
+/* eslint-disable -- vendored third-party script (obra/superpowers brainstorming companion), not app code */
 (function() {
   const MIN_RECONNECT_MS = 500;
   const MAX_RECONNECT_MS = 30000;

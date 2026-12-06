@@ -99,8 +99,9 @@ export function buildOrganizationJsonLd(rating?: {
 }) {
   return {
     "@context": "https://schema.org",
-    "@type": "Store",
-    "@id": `${site.url}/#store`,
+    // RELIQUA — галерея-витрина, а не магазин (CLAUDE.md §2.6).
+    "@type": "ArtGallery",
+    "@id": `${site.url}/#gallery`,
     name: site.legalName,
     alternateName: site.name,
     url: site.url,

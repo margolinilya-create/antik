@@ -54,3 +54,6 @@ next-env.d.ts
 
 # Superpowers brainstorming (визуальный компаньон) — runtime
 .superpowers/
+
+# Supabase CLI: локальное состояние
+supabase/.temp/

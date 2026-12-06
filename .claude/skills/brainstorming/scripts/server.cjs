@@ -1,3 +1,4 @@
+/* eslint-disable -- vendored third-party script (obra/superpowers brainstorming companion), not app code */
 const crypto = require('crypto');
 const http = require('http');
 const fs = require('fs');

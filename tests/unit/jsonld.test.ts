@@ -3,6 +3,7 @@ import {
   buildProductJsonLd,
   buildBrandJsonLd,
   buildBreadcrumbJsonLd,
+  buildOrganizationJsonLd,
 } from "@/lib/seo/jsonld";
 import type { ItemDetail, ItemStatus } from "@/types/database";
 
@@ -102,5 +103,18 @@ describe("buildBreadcrumbJsonLd", () => {
     expect(ld.itemListElement).toHaveLength(2);
     expect(ld.itemListElement[0].position).toBe(1);
     expect(ld.itemListElement[1].position).toBe(2);
+  });
+});
+
+describe("buildOrganizationJsonLd", () => {
+  it("describes RELIQUA as an art gallery, not a store", () => {
+    const ld = buildOrganizationJsonLd() as Record<string, any>;
+    expect(ld["@type"]).toBe("ArtGallery");
+    expect(ld["@id"]).toMatch(/#gallery$/);
+  });
+
+  it("omits aggregateRating when there are no reviews", () => {
+    const ld = buildOrganizationJsonLd({ ratingValue: 0, reviewCount: 0 }) as Record<string, any>;
+    expect(ld.aggregateRating).toBeUndefined();
   });
 });
