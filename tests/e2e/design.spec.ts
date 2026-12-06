@@ -154,3 +154,21 @@ test("карточка на телефоне: элемент в фокусе н�
   });
   expect(linkBottom).toBeLessThanOrEqual(panelTop + 1);
 });
+
+test("фокус с клавиатуры: бронзовая обводка по умолчанию, свои стили полей не сломаны", async ({ page }) => {
+  await page.goto("/");
+  // Ссылка шапки без собственного стиля фокуса — берёт общий :focus-visible.
+  await page.keyboard.press("Tab");
+  const link = await page.evaluate(() => {
+    const s = getComputedStyle(document.activeElement!);
+    return { tag: document.activeElement!.tagName, style: s.outlineStyle, color: s.outlineColor, offset: s.outlineOffset };
+  });
+  expect(link.tag).toBe("A");
+  expect(link).toMatchObject({ style: "solid", color: "rgb(128, 102, 69)", offset: "2px" });
+  // Поле подписки задаёт focus-visible:outline-offset-1 — утилита перекрывает общий стиль.
+  const email = page.locator('footer input[name="email"]');
+  await email.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  expect(await email.evaluate((el) => getComputedStyle(el).outlineOffset)).toBe("1px");
+});
