@@ -82,6 +82,21 @@ describe("<AttributionCapture>", () => {
     expect(cookieValue()).toBeUndefined();
   });
 
+  it("«all» на самом *.vercel.app (боевой деплой до своего домена) — ничего", async () => {
+    localStorage.setItem("antik-cookie-consent", "all");
+    const real = window.location;
+    Object.defineProperty(window, "location", {
+      value: new URL("https://antik-one.vercel.app/item/vaza?utm_source=yandex"),
+      configurable: true,
+    });
+    try {
+      await mount("antik-one.vercel.app");
+      expect(cookieValue()).toBeUndefined();
+    } finally {
+      Object.defineProperty(window, "location", { value: real, configurable: true });
+    }
+  });
+
   it("согласие после перехода на другую страницу — landing и метки страницы входа", async () => {
     await mount("reliqua.ru");
     history.pushState(null, "", "/catalog");

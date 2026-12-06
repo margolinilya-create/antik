@@ -15,9 +15,13 @@ const EVENT = "reliqua:consent";
 let settingsRequest = 0;
 let settingsRequests = 0;
 
-/** «1» — согласие из старого баннера («для работы сайта и аналитики») = всё. */
+/**
+ * Старое «1» (баннер до 0.14.0: одна кнопка, «для работы сайта и аналитики») не
+ * покрывает Вебвизор и источник перехода в заявке — это не выбор, баннер
+ * спросит заново.
+ */
 export function parseConsent(raw: string | null): Consent | null {
-  if (raw === "all" || raw === "1") return "all";
+  if (raw === "all") return "all";
   if (raw === "necessary") return "necessary";
   return null;
 }

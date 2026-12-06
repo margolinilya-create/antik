@@ -13,7 +13,9 @@ import { analyticsAllowed } from "@/components/analytics/Analytics";
 beforeEach(() => localStorage.clear());
 
 describe("parseConsent", () => {
-  it("старое «1» — согласие на всё", () => expect(parseConsent("1")).toBe("all"));
+  // Старый баннер (одна кнопка, «для работы сайта и аналитики») не покрывал Вебвизор и
+  // источник перехода в заявке — такое согласие спрашиваем заново.
+  it("старое «1» — выбора нет, баннер спросит заново", () => expect(parseConsent("1")).toBeNull());
   it("новые значения", () => {
     expect(parseConsent("all")).toBe("all");
     expect(parseConsent("necessary")).toBe("necessary");
@@ -36,10 +38,10 @@ describe("write/readConsent", () => {
 });
 
 describe("needsConsent (снимок для баннера)", () => {
-  it("true, пока выбора нет; false после выбора и при старом «1»", () => {
+  it("true, пока выбора нет и при старом «1»; false после выбора", () => {
     expect(needsConsent()).toBe(true);
     localStorage.setItem(CONSENT_KEY, "1");
-    expect(needsConsent()).toBe(false);
+    expect(needsConsent()).toBe(true);
     localStorage.clear();
     writeConsent("all");
     expect(needsConsent()).toBe(false);
@@ -82,5 +84,12 @@ describe("analyticsAllowed", () => {
     expect(analyticsAllowed("reliqua.ru", "antik-abc.vercel.app")).toBe(false);
     expect(analyticsAllowed("localhost:3000", "localhost:3000")).toBe(false);
     expect(analyticsAllowed("127.0.0.1:3000", "127.0.0.1:3000")).toBe(false);
+  });
+
+  it("не на *.vercel.app: до своего домена аналитики нет, даже на боевом деплое", () => {
+    expect(analyticsAllowed("antik-one.vercel.app", "antik-one.vercel.app")).toBe(false);
+    expect(analyticsAllowed("antik-one.vercel.app:443", "antik-one.vercel.app:443")).toBe(false);
+    expect(analyticsAllowed("localhost", "localhost")).toBe(false);
+    expect(analyticsAllowed("vercel.app.reliqua.ru", "vercel.app.reliqua.ru")).toBe(true);
   });
 });

@@ -9,7 +9,7 @@ const PAGES = ["/", "/catalog", "item", "/sell", "/faq"];
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     try {
-      localStorage.setItem("antik-cookie-consent", "1");
+      localStorage.setItem("antik-cookie-consent", "all");
     } catch {
       /* ignore */
     }

@@ -63,11 +63,24 @@ describe("<Analytics> — шлюз согласия", () => {
     expect(scripts()).toEqual([]);
   });
 
-  it("старое «1» — счётчики", async () => {
+  it("старое «1» — ничего, пока посетитель не выберет заново", async () => {
     const { Analytics } = await load();
     localStorage.setItem("antik-cookie-consent", "1");
     mount(createElement(Analytics, { siteHost: "reliqua.ru" }));
-    expect(scripts()).toContain("yandex-metrica");
+    expect(scripts()).toEqual([]);
+  });
+
+  it("«all» на *.vercel.app — ничего (аналитика только на своём домене)", async () => {
+    const { Analytics } = await load();
+    localStorage.setItem("antik-cookie-consent", "all");
+    // Хост сайта на Vercel до привязки домена = VERCEL_PROJECT_PRODUCTION_URL.
+    Object.defineProperty(window, "location", { value: new URL("https://antik-one.vercel.app/"), configurable: true });
+    try {
+      mount(createElement(Analytics, { siteHost: "antik-one.vercel.app" }));
+      expect(scripts()).toEqual([]);
+    } finally {
+      Object.defineProperty(window, "location", { value: new URL("https://reliqua.ru/"), configurable: true });
+    }
   });
 
   it("«all» — Метрика и GA", async () => {
@@ -98,6 +111,34 @@ describe("<CookieBanner>", () => {
   it("на сервере без выбора баннера нет", async () => {
     const { CookieBanner } = await load();
     expect(renderToString(createElement(CookieBanner))).not.toContain("Принять все");
+  });
+
+  it("старое «1» — баннер спрашивает заново", async () => {
+    localStorage.setItem("antik-cookie-consent", "1");
+    const { CookieBanner } = await load();
+    mount(createElement(CookieBanner));
+    expect(host.textContent).toContain("Принять все");
+  });
+
+  it("называет всё, что включает «Принять все»: Метрику с Вебвизором, GA и источник перехода", async () => {
+    const { CookieBanner } = await load();
+    mount(createElement(CookieBanner));
+    const text = host.textContent ?? "";
+    expect(text).toContain("Яндекс Метрика");
+    expect(text).toContain("с записью действий на странице (Вебвизор), Google Analytics и источник перехода");
+    expect(text).toContain("Google Analytics");
+    expect(text).toContain("источник перехода");
+    const region = host.querySelector('[role="region"]');
+    expect(region?.getAttribute("aria-label")).toBe("Настройки cookie");
+  });
+
+  it("без NEXT_PUBLIC_GA_ID Google Analytics не упоминается", async () => {
+    vi.resetModules();
+    vi.stubEnv("NEXT_PUBLIC_GA_ID", "");
+    const { CookieBanner } = await import("@/components/marketing/CookieBanner");
+    mount(createElement(CookieBanner));
+    expect(host.textContent).toContain("Вебвизор");
+    expect(host.textContent).not.toContain("Google Analytics");
   });
 
   it("на клиенте без выбора — две кнопки; «Только необходимые» сохраняет и скрывает", async () => {

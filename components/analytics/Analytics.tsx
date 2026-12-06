@@ -10,11 +10,17 @@ import { GoogleAnalytics } from "./GoogleAnalytics";
 const YM_ID = process.env.NEXT_PUBLIC_YANDEX_METRICA_ID ?? "";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "";
 const HAS_YM = /^\d+$/.test(YM_ID);
-const HAS_GA = /^G-[A-Z0-9]+$/.test(GA_ID);
+/** GA подключён (баннер называет его, только если так). */
+export const HAS_GA = /^G-[A-Z0-9]+$/.test(GA_ID);
 
-/** Аналитика — только на боевом хосте (не локально, не на превью). */
+/**
+ * Аналитика — только на собственном домене сайта: не локально, не на превью и
+ * не на *.vercel.app, даже боевом (до привязки домена хост сайта —
+ * VERCEL_PROJECT_PRODUCTION_URL; тот же признак, что у noindex для копий).
+ */
 export function analyticsAllowed(siteHost: string, locationHost: string): boolean {
-  if (/^(localhost|127\.0\.0\.1)(:|$)/.test(siteHost)) return false;
+  const hostname = siteHost.replace(/:\d+$/, "");
+  if (hostname === "localhost" || hostname === "127.0.0.1" || hostname.endsWith(".vercel.app")) return false;
   return siteHost === locationHost;
 }
 

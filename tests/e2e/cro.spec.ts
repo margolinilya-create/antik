@@ -58,7 +58,7 @@ test("newsletter signup accepts an email", async ({ page }) => {
   // Dismiss the cookie banner so it doesn't overlay the footer form.
   await page.addInitScript(() => {
     try {
-      localStorage.setItem("antik-cookie-consent", "1");
+      localStorage.setItem("antik-cookie-consent", "all");
     } catch {
       /* ignore */
     }

@@ -9,6 +9,7 @@ import {
   writeConsent,
   type Consent,
 } from "@/lib/consent";
+import { HAS_GA } from "@/components/analytics/Analytics";
 
 const CURRENT: Record<Consent, string> = {
   all: "все cookie, включая аналитические",
@@ -16,8 +17,10 @@ const CURRENT: Record<Consent, string> = {
 };
 
 /**
- * Баннер согласия на cookie (152-ФЗ). Аналитика (Яндекс Метрика) включается
- * только после «Принять все». На сервере и при гидратации не рендерится —
+ * Баннер согласия на cookie (152-ФЗ). «Принять все» включает Яндекс Метрику с
+ * Вебвизором (запись действий на странице), Google Analytics (если задан
+ * NEXT_PUBLIC_GA_ID) и first-touch источник перехода в заявках — баннер
+ * называет всё это. На сервере и при гидратации не рендерится —
  * появляется на клиенте, если выбор ещё не сделан или посетитель открыл
  * «Настройки cookie» в подвале: тогда баннер показывает текущий выбор, фокус
  * переходит в баннер, а после нового выбора возвращается к кнопке в подвале.
@@ -55,8 +58,10 @@ export function CookieBanner() {
     >
       <div className="mx-auto flex max-w-[1280px] flex-col items-start gap-3 px-5 py-4 text-xs leading-relaxed text-muted sm:flex-row sm:items-center sm:justify-between sm:text-sm">
         <p>
-          Мы используем cookie: необходимые — для работы сайта; аналитические
-          (Яндекс Метрика и источник перехода, который сохраняется вместе с заявкой) — только с вашего согласия. Подробнее — в{" "}
+          Мы используем cookie: необходимые — для работы сайта; аналитические — только с
+          вашего согласия: Яндекс Метрика с записью действий на странице (Вебвизор)
+          {HAS_GA ? ", Google Analytics" : ""} и источник перехода, который сохраняется вместе
+          с заявкой. Подробнее — в{" "}
           <Link
             href="/politika-konfidencialnosti"
             className="text-accent hover:underline"
