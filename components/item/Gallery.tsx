@@ -4,6 +4,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import { imageUrl } from "@/lib/supabase/storage";
 import { reachGoal } from "@/lib/analytics";
+import { motionSafeBehavior } from "@/lib/gallery";
 import { Lightbox } from "./Lightbox";
 import type { ItemImage } from "@/types/database";
 
@@ -24,7 +25,7 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
   const show = (i: number, behavior: ScrollBehavior = "smooth") => {
     setActive(i);
     const el = track.current;
-    el?.scrollTo?.({ left: i * el.clientWidth, behavior });
+    el?.scrollTo?.({ left: i * el.clientWidth, behavior: motionSafeBehavior(behavior) });
   };
 
   // Текущий слайд — тот, что ближе к началу ленты после свайпа или прокрутки.

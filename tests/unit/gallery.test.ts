@@ -79,6 +79,27 @@ describe("Gallery", () => {
     expect(status.textContent).toBe("Фото 3 из 3");
   });
 
+  it.each([
+    [true, "instant"],
+    [false, "smooth"],
+  ])("миниатюра листает ленту; «меньше движения» = %s → %s", (reduce, behavior) => {
+    const matchMedia = vi.fn(() => ({ matches: reduce }) as MediaQueryList);
+    vi.stubGlobal("matchMedia", matchMedia);
+    const scrollTo = vi.fn();
+    const original = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "scrollTo");
+    HTMLElement.prototype.scrollTo = scrollTo as never;
+    try {
+      render([img("a"), img("b")]);
+      act(() => host.querySelector<HTMLButtonElement>('[aria-label="Показать фото 2 из 2"]')!.click());
+      expect(matchMedia).toHaveBeenCalledWith("(prefers-reduced-motion: reduce)");
+      expect(scrollTo).toHaveBeenLastCalledWith(expect.objectContaining({ behavior }));
+    } finally {
+      vi.unstubAllGlobals();
+      if (original) Object.defineProperty(HTMLElement.prototype, "scrollTo", original);
+      else delete (HTMLElement.prototype as { scrollTo?: unknown }).scrollTo;
+    }
+  });
+
   it("без фото — заглушка, без лайтбокса", () => {
     render([]);
     expect(host.querySelector("img")!.getAttribute("src")).toBe("/placeholder.svg");
