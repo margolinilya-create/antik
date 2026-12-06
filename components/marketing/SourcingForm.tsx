@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { sourcingRequest, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "./ConsentCheckbox";
+import { useGoalOnSuccess } from "@/lib/analytics";
 
 const input =
   "w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
@@ -13,6 +14,7 @@ export function SourcingForm() {
     sourcingRequest,
     {},
   );
+  useGoalOnSuccess(state.ok, "lead_sourcing");
 
   if (state.ok) {
     return (

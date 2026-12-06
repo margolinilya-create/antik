@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { sellRequest, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "./ConsentCheckbox";
+import { useGoalOnSuccess } from "@/lib/analytics";
 
 const input =
   "w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
@@ -10,6 +11,7 @@ const lbl = "mb-1.5 block text-[0.7rem] uppercase tracking-[0.14em] text-faint";
 
 export function SellForm() {
   const [state, action, pending] = useActionState<LeadState, FormData>(sellRequest, {});
+  useGoalOnSuccess(state.ok, "lead_sell");
 
   if (state.ok) {
     return (

@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { requestInfo, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
 import { secondaryLink } from "./MakeOffer";
+import { useGoalOnSuccess } from "@/lib/analytics";
 
 const input =
   "w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
@@ -11,6 +12,7 @@ const input =
 export function RequestMedia({ slug }: { slug: string }) {
   const [open, setOpen] = useState(false);
   const [state, action, pending] = useActionState<LeadState, FormData>(requestInfo, {});
+  useGoalOnSuccess(state.ok, "lead_media");
 
   if (!open) {
     return (

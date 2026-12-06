@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { makeOffer, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
+import { useGoalOnSuccess } from "@/lib/analytics";
 
 const input =
   "w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
@@ -14,6 +15,7 @@ export const secondaryLink =
 export function MakeOffer({ slug }: { slug: string }) {
   const [open, setOpen] = useState(false);
   const [state, action, pending] = useActionState<LeadState, FormData>(makeOffer, {});
+  useGoalOnSuccess(state.ok, "lead_offer");
 
   if (!open) {
     return (

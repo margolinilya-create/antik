@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { subscribeNewsletter, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "./ConsentCheckbox";
+import { useGoalOnSuccess } from "@/lib/analytics";
 
 export function Newsletter({
   source = "footer",
@@ -15,6 +16,7 @@ export function Newsletter({
     subscribeNewsletter,
     {},
   );
+  useGoalOnSuccess(state.ok, "subscribe");
 
   if (state.ok) {
     return (

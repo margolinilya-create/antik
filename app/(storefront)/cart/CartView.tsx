@@ -8,6 +8,7 @@ import { useMounted } from "@/lib/hooks/useMounted";
 import { formatPrice } from "@/lib/format";
 import { submitCartInquiry, type CartInquiryState } from "./actions";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
+import { useGoalOnSuccess } from "@/lib/analytics";
 
 export function CartView() {
   const items = useCart((s) => s.items);
@@ -19,6 +20,7 @@ export function CartView() {
     submitCartInquiry,
     {},
   );
+  useGoalOnSuccess(state.ok, "lead_cart");
 
   useEffect(() => {
     if (state.ok) clear();

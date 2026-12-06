@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { Newsletter } from "@/components/marketing/Newsletter";
+import { TrackedLink } from "@/components/analytics/TrackedLink";
 
 const COLS = [
   {
@@ -41,12 +42,12 @@ export function SiteFooter() {
             <ul className="mt-5 space-y-1.5 text-sm text-muted">
               {site.phone && site.phoneHref && (
                 <li>
-                  <a href={site.phoneHref} className="hover:text-ink">{site.phone}</a>
+                  <TrackedLink href={site.phoneHref} goal="phone_click" className="hover:text-ink">{site.phone}</TrackedLink>
                 </li>
               )}
               {site.email && site.emailHref && (
                 <li>
-                  <a href={site.emailHref} className="hover:text-ink">{site.email}</a>
+                  <TrackedLink href={site.emailHref} goal="email_click" className="hover:text-ink">{site.email}</TrackedLink>
                 </li>
               )}
               {site.address && <li>{site.address.city}, {site.address.street}</li>}
