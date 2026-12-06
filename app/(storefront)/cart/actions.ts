@@ -14,6 +14,7 @@ export interface CartInquiryState {
 }
 
 interface SnapshotItem {
+  item_id: string;
   slug: string;
   title: string;
   price: number | null;
@@ -73,10 +74,11 @@ export async function submitCartInquiry(
   // RLS limits rows to published items; only `in_stock` ones go into the заявка.
   const { data: rows } = await supabase
     .from("items")
-    .select("slug, title_ru, price, price_on_request, status")
+    .select("id, slug, title_ru, price, price_on_request, status")
     .in("slug", slugs);
 
   const found = (rows as {
+    id: string;
     slug: string;
     title_ru: string;
     price: number | null;
@@ -98,6 +100,7 @@ export async function submitCartInquiry(
   }
 
   const snapshot: SnapshotItem[] = inStock.map((r) => ({
+    item_id: r.id,
     slug: r.slug,
     title: r.title_ru,
     price: r.price_on_request ? null : r.price,
