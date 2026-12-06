@@ -38,6 +38,18 @@ test("make-offer submits with consent", async ({ page }) => {
   await page.locator("#offer-consent").check();
   await page.getByRole("button", { name: "Отправить" }).click();
   await expect(page.getByText("Предложение отправлено")).toBeVisible();
+  // Форма размонтирована — фокус на сообщении, а не в <body>.
+  await expect(page.getByRole("status").filter({ hasText: "Предложение отправлено" })).toBeFocused();
+});
+
+test("формы карточки: «Отмена» возвращает фокус на кнопку, подписи полей видны", async ({ page }) => {
+  await page.goto(await firstItemPath(page));
+  for (const name of ["Предложи свою цену", "Запросить фото / видео"]) {
+    await page.getByRole("button", { name, exact: true }).click();
+    await expect(page.getByLabel("Имя *").first()).toBeVisible();
+    await page.getByRole("button", { name: "Отмена" }).click();
+    await expect(page.getByRole("button", { name, exact: true })).toBeFocused();
+  }
 });
 
 test("«Состояние»: ссылка открывает запрос фото и ставит фокус в «Имя»", async ({ page }) => {

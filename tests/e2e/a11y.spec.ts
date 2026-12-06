@@ -50,6 +50,20 @@ test("a11y: лайтбокс фото", async ({ page }) => {
   await scan(page, "dialog[data-lightbox]");
 });
 
+test("a11y: открытые формы карточки", async ({ page }) => {
+  await page.goto(await firstItemPath(page));
+  await page.getByRole("button", { name: "Предложи свою цену" }).click();
+  await page.getByRole("button", { name: "Запросить фото / видео" }).click();
+  await expect(page.locator("form")).not.toHaveCount(0);
+  await scan(page, "main");
+});
+
+test("a11y: лента фото на телефоне (карусель)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(await firstItemPath(page));
+  await scan(page, '[aria-roledescription="карусель"]');
+});
+
 test("a11y: липкая панель на телефоне", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(await firstItemPath(page));
