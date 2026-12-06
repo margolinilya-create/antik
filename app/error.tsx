@@ -24,10 +24,15 @@ export default function GlobalError({
         Что-то пошло не так
       </h1>
       <p className="mt-3 text-sm leading-relaxed text-muted">
-        Мы уже разбираемся. Попробуйте обновить страницу или свяжитесь с нами:{" "}
-        <a href={site.phoneHref} className="text-accent hover:underline">
-          {site.phone}
-        </a>
+        Мы уже разбираемся. Попробуйте обновить страницу
+        {site.phone && site.phoneHref ? (
+          <>
+            {" "}или свяжитесь с нами:{" "}
+            <a href={site.phoneHref} className="text-accent hover:underline">
+              {site.phone}
+            </a>
+          </>
+        ) : null}
         .
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

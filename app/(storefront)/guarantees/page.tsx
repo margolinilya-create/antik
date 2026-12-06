@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { GuaranteesStrip } from "@/components/marketing/GuaranteesStrip";
 import { ContactChannels } from "@/components/marketing/ContactChannels";
+import { contactLinks } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Гарантии",
@@ -77,10 +78,12 @@ export default function GuaranteesPage() {
         ))}
       </div>
 
-      <section className="max-w-2xl">
-        <h2 className="mb-4 text-lg font-light tracking-tight">Остались вопросы?</h2>
-        <ContactChannels />
-      </section>
+      {contactLinks().length > 0 && (
+        <section className="max-w-2xl">
+          <h2 className="mb-4 text-lg font-light tracking-tight">Остались вопросы?</h2>
+          <ContactChannels />
+        </section>
+      )}
     </div>
   );
 }

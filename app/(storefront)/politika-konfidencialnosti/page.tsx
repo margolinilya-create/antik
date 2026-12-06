@@ -82,7 +82,7 @@ export default function PrivacyPolicyPage() {
         <p>
           Вы вправе запросить сведения об обработке ваших данных, потребовать их
           уточнения, блокирования или удаления, а также отозвать согласие,
-          направив обращение на {site.email}. Оператор рассмотрит обращение в
+          направив обращение на {site.email ?? "—"}. Оператор рассмотрит обращение в
           сроки, установленные законом.
         </p>
 
@@ -101,10 +101,14 @@ export default function PrivacyPolicyPage() {
 
         <h2>9. Контакты</h2>
         <p>
-          По вопросам обработки персональных данных: {site.email},{" "}
-          <a href={site.phoneHref} className="text-accent hover:underline">
-            {site.phone}
-          </a>
+          По вопросам обработки персональных данных: {site.email ?? "—"},{" "}
+          {site.phone && site.phoneHref ? (
+            <a href={site.phoneHref} className="text-accent hover:underline">
+              {site.phone}
+            </a>
+          ) : (
+            "—"
+          )}
           .
         </p>
       </div>

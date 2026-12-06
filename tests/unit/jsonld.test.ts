@@ -114,6 +114,16 @@ describe("buildOrganizationJsonLd", () => {
     expect(ld["@id"]).toMatch(/#gallery$/);
   });
 
+  it("без телефона, почты и адреса в разметке нет telephone, email, address, contactPoint, sameAs", () => {
+    const org = buildOrganizationJsonLd() as Record<string, any>;
+    expect(org.telephone).toBeUndefined();
+    expect(org.email).toBeUndefined();
+    expect(org.address).toBeUndefined();
+    expect(org.contactPoint).toBeUndefined();
+    expect(org.sameAs).toBeUndefined();
+    expect(JSON.stringify(org)).not.toContain("null");
+  });
+
   it("omits aggregateRating when there are no reviews", () => {
     const ld = buildOrganizationJsonLd({ ratingValue: 0, reviewCount: 0 }) as Record<string, any>;
     expect(ld.aggregateRating).toBeUndefined();

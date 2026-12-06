@@ -96,15 +96,23 @@ export default function OfferPage() {
           <li>Адрес: {site.legal.legalAddress}</li>
           <li>
             Эл. почта:{" "}
-            <a href={site.emailHref} className="text-accent hover:underline">
-              {site.email}
-            </a>
+            {site.email && site.emailHref ? (
+              <a href={site.emailHref} className="text-accent hover:underline">
+                {site.email}
+              </a>
+            ) : (
+              "—"
+            )}
           </li>
           <li>
             Телефон:{" "}
-            <a href={site.phoneHref} className="text-accent hover:underline">
-              {site.phone}
-            </a>
+            {site.phone && site.phoneHref ? (
+              <a href={site.phoneHref} className="text-accent hover:underline">
+                {site.phone}
+              </a>
+            ) : (
+              "—"
+            )}
           </li>
         </ul>
       </div>

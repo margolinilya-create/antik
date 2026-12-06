@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "check:launch": "node scripts/check-launch.mjs",
     "fixtures:dump": "node --env-file=.env.production scripts/dump-fixtures.mjs",
     "test": "vitest run",
     "test:watch": "vitest",

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { GuaranteesStrip } from "@/components/marketing/GuaranteesStrip";
 import { ContactChannels } from "@/components/marketing/ContactChannels";
-import { site } from "@/lib/site";
+import { contactLinks, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "О галерее — экспертиза и провенанс",
@@ -66,13 +66,20 @@ export default function AboutPage() {
 
       <GuaranteesStrip />
 
-      <section className="max-w-3xl">
-        <h2 className="mb-4 text-xl font-light tracking-tight">Связаться с нами</h2>
-        <ContactChannels />
-        <p className="mt-4 text-sm text-muted">
-          {site.address.city}, {site.address.street}. {site.hours}.
-        </p>
-      </section>
+      {(contactLinks().length > 0 || site.address || site.hours) && (
+        <section className="max-w-3xl">
+          <h2 className="mb-4 text-xl font-light tracking-tight">Связаться с нами</h2>
+          <ContactChannels />
+          {(site.address || site.hours) && (
+            <p className="mt-4 text-sm text-muted">
+              {[site.address && `${site.address.city}, ${site.address.street}`, site.hours]
+                .filter(Boolean)
+                .join(". ")}
+              .
+            </p>
+          )}
+        </section>
+      )}
     </div>
   );
 }

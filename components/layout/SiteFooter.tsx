@@ -37,16 +37,22 @@ export function SiteFooter() {
           </p>
           <div className="gold-rule my-4 max-w-[100px]" />
           <p className="text-sm leading-relaxed text-muted">{site.tagline}.</p>
-          <ul className="mt-5 space-y-1.5 text-sm text-muted">
-            <li>
-              <a href={site.phoneHref} className="hover:text-ink">{site.phone}</a>
-            </li>
-            <li>
-              <a href={site.emailHref} className="hover:text-ink">{site.email}</a>
-            </li>
-            <li>{site.address.city}, {site.address.street}</li>
-            <li className="text-faint">{site.hours}</li>
-          </ul>
+          {(site.phone || site.email || site.address || site.hours) && (
+            <ul className="mt-5 space-y-1.5 text-sm text-muted">
+              {site.phone && site.phoneHref && (
+                <li>
+                  <a href={site.phoneHref} className="hover:text-ink">{site.phone}</a>
+                </li>
+              )}
+              {site.email && site.emailHref && (
+                <li>
+                  <a href={site.emailHref} className="hover:text-ink">{site.email}</a>
+                </li>
+              )}
+              {site.address && <li>{site.address.city}, {site.address.street}</li>}
+              {site.hours && <li className="text-faint">{site.hours}</li>}
+            </ul>
+          )}
         </div>
 
         {COLS.map((c) => (

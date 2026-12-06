@@ -110,25 +110,33 @@ export function buildOrganizationJsonLd(rating?: {
     url: site.url,
     image: `${site.url}/opengraph-image`,
     description: site.tagline,
-    telephone: site.phone,
-    email: site.email,
+    ...(site.phone ? { telephone: site.phone } : {}),
+    ...(site.email ? { email: site.email } : {}),
     priceRange: "₽₽₽",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: site.address.street,
-      addressLocality: site.address.city,
-      postalCode: site.address.postalCode,
-      addressCountry: site.address.country,
-    },
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: site.phone,
-      email: site.email,
-      contactType: "sales",
-      areaServed: "RU",
-      availableLanguage: ["ru"],
-    },
-    sameAs: [site.telegramHref],
+    ...(site.address
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: site.address.street,
+            addressLocality: site.address.city,
+            postalCode: site.address.postalCode,
+            addressCountry: site.address.country,
+          },
+        }
+      : {}),
+    ...(site.phone || site.email
+      ? {
+          contactPoint: {
+            "@type": "ContactPoint",
+            ...(site.phone ? { telephone: site.phone } : {}),
+            ...(site.email ? { email: site.email } : {}),
+            contactType: "sales",
+            areaServed: "RU",
+            availableLanguage: ["ru"],
+          },
+        }
+      : {}),
+    ...(site.telegramHref ? { sameAs: [site.telegramHref] } : {}),
     // Aggregated from published AND verified testimonials; omitted below the threshold.
     ...(rating && rating.reviewCount >= MIN_REVIEWS_FOR_RATING
       ? {
