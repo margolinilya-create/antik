@@ -23,9 +23,7 @@ export function ShareButtons({ url, title }: { url: string; title: string }) {
     return () => clearTimeout(timer);
   }, [copied]);
 
-  const copy = async () => {
-    reachGoal("share_click", { network: "copy" });
-    const link = sharedUrl(url, "copy");
+  const copyLink = async (link: string) => {
     try {
       await navigator.clipboard.writeText(link);
       setCopied(true);
@@ -34,12 +32,21 @@ export function ShareButtons({ url, title }: { url: string; title: string }) {
     }
   };
 
+  const copy = async () => {
+    reachGoal("share_click", { network: "copy" });
+    await copyLink(sharedUrl(url, "copy"));
+  };
+
   const nativeShare = async () => {
-    reachGoal("share_click", { network: "native" });
     try {
       await navigator.share({ title, url: sharedUrl(url, "native") });
-    } catch {
-      /* посетитель закрыл меню — не ошибка */
+      reachGoal("share_click", { network: "native" });
+    } catch (e) {
+      // Закрытое меню — не ошибка и не поделились. Остальное (NotAllowedError во фрейме,
+      // вызов без жеста) — запасной путь: копируем ссылку.
+      if (e instanceof DOMException && e.name === "AbortError") return;
+      reachGoal("share_click", { network: "copy" });
+      await copyLink(sharedUrl(url, "copy"));
     }
   };
 
@@ -70,7 +77,7 @@ export function ShareButtons({ url, title }: { url: string; title: string }) {
         <Link2 className="size-3.5" strokeWidth={1.5} aria-hidden />
         Скопировать ссылку
       </button>
-      <span role="status" className="text-xs text-accent">
+      <span role="status" className={copied ? "text-xs text-accent" : "sr-only"}>
         {copied ? "Ссылка скопирована" : ""}
       </span>
     </div>
