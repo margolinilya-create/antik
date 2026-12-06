@@ -52,3 +52,18 @@ test("полоса преимуществ на телефоне: все пунк
     expect(box.right).toBeLessThanOrEqual(PHONE.width);
   }
 });
+
+test("главная на телефоне: стрелка в «Весь каталог →» и соседях не переносится на вторую строку", async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto("/");
+  for (const name of ["Весь каталог →", "Все имена →", "Все статьи →"]) {
+    const link = page.getByRole("link", { name, exact: true });
+    if ((await link.count()) === 0) continue; // раздела нет в снимке витрины
+    const lines = await link.evaluate((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+    });
+    expect(lines, name).toBe(1);
+  }
+});

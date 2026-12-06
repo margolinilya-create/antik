@@ -121,7 +121,7 @@ export default async function HomePage() {
 
       {/* Latest arrivals */}
       <section>
-        <div className="mb-8 flex items-end justify-between">
+        <div className="mb-8 flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow text-accent">В наличии</p>
             <h2 className="mt-2 font-display text-2xl font-medium tracking-tight sm:text-3xl">
@@ -130,7 +130,7 @@ export default async function HomePage() {
           </div>
           <Link
             href="/catalog"
-            className="link-underline pb-1 text-xs font-medium uppercase tracking-[0.18em] text-muted hover:text-ink"
+            className="link-underline shrink-0 whitespace-nowrap pb-1 text-xs font-medium uppercase tracking-[0.18em] text-muted hover:text-ink"
           >
             Весь каталог →
           </Link>
@@ -158,7 +158,7 @@ export default async function HomePage() {
       {/* Топ журнала */}
       {posts.length > 0 && (
         <section>
-          <div className="mb-8 flex items-end justify-between">
+          <div className="mb-8 flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow text-accent">Топ журнала</p>
               <h2 className="mt-2 font-display text-2xl font-medium tracking-tight sm:text-3xl">
@@ -167,7 +167,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/journal"
-              className="link-underline pb-1 text-xs font-medium uppercase tracking-[0.18em] text-muted hover:text-ink"
+              className="link-underline shrink-0 whitespace-nowrap pb-1 text-xs font-medium uppercase tracking-[0.18em] text-muted hover:text-ink"
             >
               Все статьи →
             </Link>
