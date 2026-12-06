@@ -70,6 +70,20 @@ describe("StickyItemCta", () => {
     expect(bar()!.className).toContain("invisible");
   });
 
+  it("прыжок мимо блока без колбэка наблюдателя: панель показывает событие scroll", async () => {
+    vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => {
+      cb(0);
+      return 0;
+    });
+    render("in_stock");
+    expect(bar()!.className).toContain("invisible");
+    cta.getBoundingClientRect = () => ({ bottom: -300, top: -500 }) as DOMRect;
+    act(() => {
+      window.dispatchEvent(new Event("scroll"));
+    });
+    expect(bar()!.className).not.toContain("invisible");
+  });
+
   it("«Приобрести»: цель, корзина, оформление", () => {
     render("in_stock");
     expect(bar()!.textContent).toContain("Ваза «Ирис»");

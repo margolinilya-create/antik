@@ -37,11 +37,8 @@ export async function firstJournalPath(page: Page): Promise<string> {
 
 /** Прокрутить карточку предмета так, чтобы блок кнопок (#item-cta) ушёл вверх за экран. */
 export async function scrollPastItemCta(page: Page): Promise<void> {
-  const cta = page.locator("#item-cta");
-  // Сначала блок в кадре, затем мимо него: IntersectionObserver срабатывает на смену пересечения.
-  await cta.scrollIntoViewIfNeeded();
-  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-  await cta.evaluate((el) => {
+  // Одиночный прыжок мимо блока: проверяет и случай, когда IntersectionObserver молчит.
+  await page.locator("#item-cta").evaluate((el) => {
     window.scrollTo(0, el.getBoundingClientRect().bottom + window.scrollY + 200);
   });
 }
