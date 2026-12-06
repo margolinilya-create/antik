@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { useConsent } from "@/lib/consent";
+import { readConsent, useConsent } from "@/lib/consent";
+import { clearAnalyticsCookies } from "@/lib/analytics-cookies";
 import { reloadPage } from "@/lib/reload";
 import { YandexMetrica } from "./YandexMetrica";
 import { GoogleAnalytics } from "./GoogleAnalytics";
@@ -28,7 +29,8 @@ let countersLoaded = false;
  * Загруженный счётчик из документа не выгрузить: next/script грузит скрипт один
  * раз на документ, а вебвизор Метрики и page_view GA по history API продолжили
  * бы работать при мягкой навигации. Поэтому отзыв согласия при загруженных
- * счётчиках — перезагрузка: следующий документ собирается уже без них.
+ * счётчиках — перезагрузка: следующий документ собирается уже без них. Куки и
+ * ключи счётчиков без согласия стираются (`clearAnalyticsCookies`).
  */
 export function Analytics({ siteHost }: { siteHost: string }) {
   const consent = useConsent();
@@ -38,12 +40,20 @@ export function Analytics({ siteHost }: { siteHost: string }) {
     typeof window !== "undefined" &&
     analyticsAllowed(siteHost, window.location.host);
 
-  // «Только необходимые» после «Принять все» (здесь или в другой вкладке)
-  // загруженные счётчики не выгрузит — нужна перезагрузка.
   useEffect(() => {
     if (on) {
       countersLoaded = true;
-    } else if (countersLoaded) {
+      return;
+    }
+    // Без «Принять все» идентификаторов счётчиков быть не должно: стираем их на
+    // каждой загрузке (отзыв в другой вкладке, отзыв до появления чистки) и сразу
+    // при отзыве — до перезагрузки. Согласие читаем из хранилища, а не из рендера:
+    // при гидратации рендер видит серверный снимок (выбора нет) и стёр бы куки тем,
+    // кто разрешил всё.
+    if (readConsent() !== "all") clearAnalyticsCookies();
+    // «Только необходимые» после «Принять все» (здесь или в другой вкладке)
+    // загруженные счётчики не выгрузит — нужна перезагрузка.
+    if (countersLoaded) {
       countersLoaded = false;
       reloadPage();
     }
