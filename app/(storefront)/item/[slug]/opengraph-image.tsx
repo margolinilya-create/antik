@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getItemBySlug } from "@/lib/queries/items";
 import { imageUrl } from "@/lib/supabase/storage";
-import { ogStatusLine } from "@/lib/seo/og";
+import { ogCoverSrc, ogStatusLine } from "@/lib/seo/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -17,7 +17,7 @@ export default async function Image({
   const title = item?.title_ru ?? "RELIQUA — антикварная галерея";
   const status = ogStatusLine(item?.status);
   const cover = item?.images?.[0]
-    ? imageUrl(item.images[0].storage_path, { width: 700 })
+    ? ogCoverSrc(imageUrl(item.images[0].storage_path, { width: 700 }))
     : null;
 
   return new ImageResponse(
