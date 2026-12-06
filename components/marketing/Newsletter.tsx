@@ -32,9 +32,6 @@ export function Newsletter({
       className={`ym-hide-content ${compact ? "space-y-2" : "space-y-3"}`}
     >
       <input type="hidden" name="source" value={source} />
-      {!compact && (
-        <p className="eyebrow">Новые поступления — первыми</p>
-      )}
       <div className="flex gap-2">
         {/* ym-disable-keys: Метрика не записывает нажатия в поле с почтой. */}
         <input

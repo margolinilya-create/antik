@@ -35,3 +35,8 @@ test("главная на телефоне: блок подписки не вы�
   const widths = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
   expect(widths[0]).toBeLessThanOrEqual(widths[1]);
 });
+
+test("главная: заголовок блока подписки не повторяется надписью над полем", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("main").getByText("Новые поступления — первыми", { exact: true })).toHaveCount(1);
+});
