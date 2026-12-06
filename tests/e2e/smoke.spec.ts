@@ -107,5 +107,12 @@ for (const path of [
       .evaluateAll((els) => els.map((e) => e.getAttribute("content") ?? ""));
     expect(robots.some((c) => c.includes("noindex"))).toBe(true);
     expect(robots.some((c) => /(^|,)\s*index\b/.test(c))).toBe(false);
+
+    // Сырой HTML (без JS): ровно один robots, и он noindex.
+    const raw = await page.request.get(path);
+    expect(raw.status()).toBe(404);
+    const tags = (await raw.text()).match(/<meta\s+name="robots"[^>]*>/g) ?? [];
+    expect(tags).toHaveLength(1);
+    expect(tags[0]).toContain("noindex");
   });
 }
