@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import {
   useConsent,
-  useConsentSettingsOpen,
+  useConsentSettingsRequest,
   useNeedsConsent,
   writeConsent,
   type Consent,
@@ -25,16 +25,17 @@ const CURRENT: Record<Consent, string> = {
 export function CookieBanner() {
   const show = useNeedsConsent();
   const current = useConsent();
-  const reopened = useConsentSettingsOpen();
+  // Номер открытия из подвала: каждое нажатие снова переводит фокус в баннер.
+  const request = useConsentSettingsRequest();
   const region = useRef<HTMLDivElement>(null);
   const returnTo = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    if (!reopened) return;
+    if (!request) return;
     const active = document.activeElement;
-    if (active instanceof HTMLElement && active !== region.current) returnTo.current = active;
+    if (active instanceof HTMLElement && !region.current?.contains(active)) returnTo.current = active;
     region.current?.focus();
-  }, [reopened]);
+  }, [request]);
 
   if (!show) return null;
 
@@ -50,7 +51,7 @@ export function CookieBanner() {
       role="region"
       aria-label="Настройки cookie"
       tabIndex={-1}
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-surface/95 outline-none backdrop-blur"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-surface/95 backdrop-blur focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
     >
       <div className="mx-auto flex max-w-[1280px] flex-col items-start gap-3 px-5 py-4 text-xs leading-relaxed text-muted sm:flex-row sm:items-center sm:justify-between sm:text-sm">
         <p>

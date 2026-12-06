@@ -7,10 +7,13 @@ export const CONSENT_KEY = "antik-cookie-consent";
 const EVENT = "reliqua:consent";
 
 /**
- * Открыты ли «Настройки cookie» из подвала. Живёт только в памяти документа:
- * новых ключей в хранилище нет, после перезагрузки настройки закрыты.
+ * «Настройки cookie» из подвала: номер последнего открытия, 0 — закрыты. Номер,
+ * а не флаг: повторное нажатие при уже открытом баннере тоже меняет снимок, и
+ * баннер снова забирает фокус. Живёт только в памяти документа: новых ключей в
+ * хранилище нет, после перезагрузки настройки закрыты.
  */
-let settingsOpen = false;
+let settingsRequest = 0;
+let settingsRequests = 0;
 
 /** «1» — согласие из старого баннера («для работы сайта и аналитики») = всё. */
 export function parseConsent(raw: string | null): Consent | null {
@@ -28,7 +31,7 @@ export function readConsent(): Consent | null {
 }
 
 export function writeConsent(c: Consent): void {
-  settingsOpen = false;
+  settingsRequest = 0;
   try {
     localStorage.setItem(CONSENT_KEY, c);
   } catch {
@@ -44,7 +47,7 @@ export function writeConsent(c: Consent): void {
  * событие `reliqua:consent`.
  */
 export function openConsentSettings(): void {
-  settingsOpen = true;
+  settingsRequest = ++settingsRequests;
   window.dispatchEvent(new Event(EVENT));
 }
 
@@ -63,16 +66,20 @@ export function useConsent(): Consent | null {
 
 /** Нужен ли баннер: выбор ещё не сделан или открыты «Настройки cookie» (снимок для баннера). */
 export function needsConsent(): boolean {
-  return settingsOpen || readConsent() === null;
+  return settingsRequest > 0 || readConsent() === null;
 }
 
-function isSettingsOpen(): boolean {
-  return settingsOpen;
+function getSettingsRequest(): number {
+  return settingsRequest;
 }
 
-/** Баннер открыт из «Настроек cookie», а не потому, что выбора нет. На сервере — false. */
-export function useConsentSettingsOpen(): boolean {
-  return useSyncExternalStore(subscribe, isSettingsOpen, () => false);
+/**
+ * Номер открытия «Настроек cookie»: меняется при каждом нажатии в подвале; 0 —
+ * настройки закрыты (баннер если и виден, то потому, что выбора ещё нет). На
+ * сервере — 0.
+ */
+export function useConsentSettingsRequest(): number {
+  return useSyncExternalStore(subscribe, getSettingsRequest, () => 0);
 }
 
 /**

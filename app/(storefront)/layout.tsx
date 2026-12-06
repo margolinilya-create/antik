@@ -25,10 +25,8 @@ export default async function StorefrontLayout({
       </main>
       <SiteFooter />
       <CookieBanner />
-      {/* Порядок важен: эффекты соседей идут по порядку — при отзыве согласия
-          кука атрибуции удаляется раньше, чем Analytics перезагрузит страницу. */}
-      <AttributionCapture siteHost={new URL(env.siteUrl).host} />
       <Analytics siteHost={new URL(env.siteUrl).host} />
+      <AttributionCapture siteHost={new URL(env.siteUrl).host} />
     </>
   );
 }

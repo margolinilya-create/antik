@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 import { firstItemPath } from "./helpers";
 
 test("about page renders trust content", async ({ page }) => {
@@ -82,48 +83,47 @@ test("cookie banner: «Только необходимые» скрывает б
   await expect(page.locator("script#yandex-metrica")).toHaveCount(0);
 });
 
-test("«Настройки cookie» в подвале: отзыв согласия — «Только необходимые»", async ({ browser, baseURL }) => {
+test("«Настройки cookie» в подвале: отзыв согласия — «Только необходимые»", async ({ page, context, baseURL }) => {
   // Посетитель раньше нажал «Принять все», у него есть кука first-touch атрибуции.
-  const context = await browser.newContext({
-    baseURL,
-    storageState: {
-      cookies: [],
-      origins: [{ origin: baseURL!, localStorage: [{ name: "antik-cookie-consent", value: "all" }] }],
-    },
+  // Скрипт срабатывает и на перезагрузке, поэтому пишет выбор, только пока его нет.
+  await page.addInitScript(() => {
+    try {
+      if (!localStorage.getItem("antik-cookie-consent")) localStorage.setItem("antik-cookie-consent", "all");
+    } catch {
+      /* ignore */
+    }
   });
   const ft = { landing: "/", ts: "2026-12-06T00:00:00.000Z", utm_source: "e2e" };
   await context.addCookies([
     { name: "reliqua_ft", value: encodeURIComponent(JSON.stringify(ft)), url: baseURL!, sameSite: "Lax" },
   ]);
-  const cookieNames = async () => (await context.cookies()).map((c) => c.name);
-  const page = await context.newPage();
-  const analytics: string[] = [];
-  page.on("request", (r) => {
-    if (/mc\.yandex\.ru|googletagmanager\.com|google-analytics\.com/.test(r.url())) analytics.push(r.url());
-  });
+  const hasFt = async () => (await context.cookies()).some((c) => c.name === "reliqua_ft");
+  const settings = page.getByRole("contentinfo").getByRole("button", { name: "Настройки cookie" });
+  const banner = page.getByRole("region", { name: "Настройки cookie" });
 
   await page.goto("/");
-  await expect(page.getByRole("button", { name: "Принять все" })).toHaveCount(0); // выбор уже сделан
-  expect(await cookieNames()).toContain("reliqua_ft");
-
-  const settings = page.getByRole("contentinfo").getByRole("button", { name: "Настройки cookie" });
+  expect(await hasFt()).toBe(true);
   await settings.click();
-  const banner = page.getByRole("region", { name: "Настройки cookie" });
   await expect(banner).toBeVisible();
   await expect(banner).toBeFocused();
   await expect(banner).toContainText("Сейчас разрешены все cookie, включая аналитические");
+  const axe = await new AxeBuilder({ page })
+    .include('[role="region"][aria-label="Настройки cookie"]')
+    .withTags(["wcag2a", "wcag2aa"])
+    .analyze();
+  expect(axe.violations.filter((v) => v.impact === "critical" || v.impact === "serious")).toEqual([]);
 
   await banner.getByRole("button", { name: "Только необходимые" }).click();
   await expect(banner).toBeHidden();
   await expect(settings).toBeFocused();
   expect(await page.evaluate(() => localStorage.getItem("antik-cookie-consent"))).toBe("necessary");
-  expect(await cookieNames()).not.toContain("reliqua_ft");
+  expect(await hasFt()).toBe(false);
 
-  // Следующая загрузка: баннера нет, счётчиков и куки атрибуции тоже.
+  // Следующая загрузка помнит отзыв, кука атрибуции не возвращается. Аналитика вне
+  // боевого хоста выключена при любом выборе, поэтому то, что после отзыва она не
+  // грузится, проверяет tests/unit/consent-withdraw.test.ts.
   await page.reload();
-  await expect(page.getByRole("button", { name: "Только необходимые" })).toHaveCount(0);
-  await expect(page.locator("script#yandex-metrica")).toHaveCount(0);
-  expect(await cookieNames()).not.toContain("reliqua_ft");
-  expect(analytics).toEqual([]);
-  await context.close();
+  await settings.click();
+  await expect(banner).toContainText("Сейчас разрешены только необходимые cookie");
+  expect(await hasFt()).toBe(false);
 });

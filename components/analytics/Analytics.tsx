@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { useConsent } from "@/lib/consent";
+import { reloadPage } from "@/lib/reload";
 import { YandexMetrica } from "./YandexMetrica";
 import { GoogleAnalytics } from "./GoogleAnalytics";
 
@@ -17,23 +18,19 @@ export function analyticsAllowed(siteHost: string, locationHost: string): boolea
 }
 
 /**
+ * Загружены ли счётчики в этом документе. Флаг модуля, а не компонента: скрипты
+ * живут в документе, а Analytics может размонтироваться и смонтироваться в нём
+ * же (корневые not-found и error, переход в админку и обратно).
+ */
+let countersLoaded = false;
+
+/**
  * Загруженный счётчик из документа не выгрузить: next/script грузит скрипт один
  * раз на документ, а вебвизор Метрики и page_view GA по history API продолжили
- * бы работать при мягкой навигации. Поэтому отзыв согласия — перезагрузка:
- * следующий документ собирается уже без счётчиков.
+ * бы работать при мягкой навигации. Поэтому отзыв согласия при загруженных
+ * счётчиках — перезагрузка: следующий документ собирается уже без них.
  */
-function reloadPage(): void {
-  window.location.reload();
-}
-
-export function Analytics({
-  siteHost,
-  onRevoke = reloadPage,
-}: {
-  siteHost: string;
-  /** Отзыв согласия при уже загруженных счётчиках. По умолчанию — перезагрузка; подменяется в тестах. */
-  onRevoke?: () => void;
-}) {
+export function Analytics({ siteHost }: { siteHost: string }) {
   const consent = useConsent();
   const on =
     consent === "all" &&
@@ -41,17 +38,16 @@ export function Analytics({
     typeof window !== "undefined" &&
     analyticsAllowed(siteHost, window.location.host);
 
-  // Были ли счётчики в этом документе: «Только необходимые» после «Принять все»
-  // (здесь или в другой вкладке) их не выгрузит — нужен onRevoke.
-  const loaded = useRef(false);
+  // «Только необходимые» после «Принять все» (здесь или в другой вкладке)
+  // загруженные счётчики не выгрузит — нужна перезагрузка.
   useEffect(() => {
     if (on) {
-      loaded.current = true;
-    } else if (loaded.current) {
-      loaded.current = false;
-      onRevoke();
+      countersLoaded = true;
+    } else if (countersLoaded) {
+      countersLoaded = false;
+      reloadPage();
     }
-  }, [on, onRevoke]);
+  }, [on]);
 
   if (!on) return null;
   return (
