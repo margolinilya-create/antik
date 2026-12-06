@@ -93,12 +93,12 @@ export function CartView() {
       <form action={formAction} className="ym-hide-content space-y-3 border border-line p-5">
         <input type="hidden" name="snapshot" value={JSON.stringify(items)} />
         <p className="eyebrow mb-1">Оформление заявки</p>
-        <input name="customer_name" required placeholder="Имя *" className={input} />
+        <input name="customer_name" autoComplete="name" required placeholder="Имя *" className={input} />
         <div className="grid gap-3 sm:grid-cols-2">
-          <input name="phone" type="tel" placeholder="Телефон" className={input} />
+          <input name="phone" autoComplete="tel" type="tel" placeholder="Телефон" className={input} />
           <input name="telegram" placeholder="Telegram" className={input} />
         </div>
-        <input name="email" type="email" placeholder="Email" className={input} />
+        <input name="email" autoComplete="email" type="email" placeholder="Email" className={input} />
         <textarea name="message_ru" rows={2} placeholder="Сообщение" className={input} />
         {state.error && <p className="text-sm text-red-600">{state.error}</p>}
         <ConsentCheckbox id="cart-consent" />

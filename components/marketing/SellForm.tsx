@@ -29,12 +29,12 @@ export function SellForm() {
     <form action={action} className="ym-hide-content space-y-4">
       <div>
         <label htmlFor="sell-name" className={lbl}>Имя *</label>
-        <input id="sell-name" name="customer_name" required className={input} />
+        <input id="sell-name" name="customer_name" autoComplete="name" required className={input} />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="sell-phone" className={lbl}>Телефон</label>
-          <input id="sell-phone" name="phone" type="tel" className={input} placeholder="+7…" />
+          <input id="sell-phone" name="phone" autoComplete="tel" type="tel" className={input} placeholder="+7…" />
         </div>
         <div>
           <label htmlFor="sell-telegram" className={lbl}>Telegram</label>
@@ -43,7 +43,7 @@ export function SellForm() {
       </div>
       <div>
         <label htmlFor="sell-email" className={lbl}>Email</label>
-        <input id="sell-email" name="email" type="email" className={input} />
+        <input id="sell-email" name="email" autoComplete="email" type="email" className={input} />
       </div>
       <div>
         <label htmlFor="sell-message" className={lbl}>Что продаёте</label>

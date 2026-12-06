@@ -41,12 +41,12 @@ export function MakeOffer({ slug }: { slug: string }) {
       </div>
       <div>
         <label htmlFor="offer-name" className={fieldLabel}>Имя *</label>
-        <input id="offer-name" name="customer_name" required className={input} />
+        <input id="offer-name" name="customer_name" autoComplete="name" required className={input} />
       </div>
       <div className="grid gap-2.5 sm:grid-cols-2">
         <div>
           <label htmlFor="offer-phone" className={fieldLabel}>Телефон</label>
-          <input id="offer-phone" name="phone" type="tel" placeholder="+7…" className={input} />
+          <input id="offer-phone" name="phone" autoComplete="tel" type="tel" placeholder="+7…" className={input} />
         </div>
         <div>
           <label htmlFor="offer-telegram" className={fieldLabel}>Telegram</label>

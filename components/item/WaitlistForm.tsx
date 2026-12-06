@@ -40,12 +40,12 @@ export function WaitlistForm({ itemSlug }: { itemSlug: string }) {
       </p>
       <div>
         <label htmlFor="wait-name" className={fieldLabel}>Имя *</label>
-        <input id="wait-name" name="customer_name" required autoFocus className={input} />
+        <input id="wait-name" name="customer_name" autoComplete="name" required autoFocus className={input} />
       </div>
       <div className="grid gap-2.5 sm:grid-cols-2">
         <div>
           <label htmlFor="wait-phone" className={fieldLabel}>Телефон</label>
-          <input id="wait-phone" name="phone" type="tel" placeholder="+7…" className={input} />
+          <input id="wait-phone" name="phone" autoComplete="tel" type="tel" placeholder="+7…" className={input} />
         </div>
         <div>
           <label htmlFor="wait-telegram" className={fieldLabel}>Telegram</label>

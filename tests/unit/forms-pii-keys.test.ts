@@ -89,3 +89,37 @@ describe("ym-disable-keys на полях с ПДн во всех формах �
     }
   });
 });
+
+/** Поля контактов подсказывают браузеру автозаполнение (WCAG 1.3.5). */
+const AUTOCOMPLETE: Record<string, string> = { customer_name: "name", phone: "tel", email: "email" };
+
+describe("autocomplete на полях имени, телефона и почты", () => {
+  it.each([
+    ["MakeOffer", MakeOffer, { slug: "vaza" }, "Предложи свою цену"],
+    ["RequestMedia", RequestMedia, { slug: "vaza" }, "Запросить фото / видео"],
+    ["WaitlistForm", WaitlistForm, { itemSlug: "vaza" }, "Сообщить, если освободится"],
+    ["SellForm", SellForm, {}, undefined],
+    ["SourcingForm", SourcingForm, {}, undefined],
+    ["Newsletter", Newsletter, { source: "footer" }, undefined],
+  ] as const)("%s", (_name, Form, props, toggle) => {
+    const fields = renderForm(Form as ComponentType<never>, props, toggle).filter(
+      (el) => (el.getAttribute("name") ?? "") in AUTOCOMPLETE,
+    );
+    expect(fields.length).toBeGreaterThan(0);
+    for (const el of fields) {
+      const name = el.getAttribute("name")!;
+      expect(el.getAttribute("autocomplete"), name).toBe(AUTOCOMPLETE[name]);
+    }
+  });
+
+  it("CartView", () => {
+    useCart.setState({
+      items: [{ slug: "vaza", title: "Ваза", price: null, currency: "RUB", price_on_request: true }],
+    });
+    const fields = renderForm(CartView as ComponentType<never>, {}).filter(
+      (el) => (el.getAttribute("name") ?? "") in AUTOCOMPLETE,
+    );
+    expect(fields).toHaveLength(3);
+    for (const el of fields) expect(el.getAttribute("autocomplete")).toBe(AUTOCOMPLETE[el.getAttribute("name")!]);
+  });
+});

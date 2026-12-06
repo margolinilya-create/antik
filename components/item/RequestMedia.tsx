@@ -60,12 +60,12 @@ export function RequestMedia({ slug }: { slug: string }) {
       </p>
       <div>
         <label htmlFor="media-name" className={fieldLabel}>Имя *</label>
-        <input id="media-name" name="customer_name" required autoFocus className={input} />
+        <input id="media-name" name="customer_name" autoComplete="name" required autoFocus className={input} />
       </div>
       <div className="grid gap-2.5 sm:grid-cols-2">
         <div>
           <label htmlFor="media-phone" className={fieldLabel}>Телефон</label>
-          <input id="media-phone" name="phone" type="tel" placeholder="+7…" className={input} />
+          <input id="media-phone" name="phone" autoComplete="tel" type="tel" placeholder="+7…" className={input} />
         </div>
         <div>
           <label htmlFor="media-telegram" className={fieldLabel}>Telegram</label>

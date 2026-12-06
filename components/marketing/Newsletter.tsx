@@ -36,6 +36,7 @@ export function Newsletter({
         {/* ym-disable-keys: Метрика не записывает нажатия в поле с почтой. */}
         <input
           name="email"
+          autoComplete="email"
           type="email"
           required
           placeholder="Ваш email"

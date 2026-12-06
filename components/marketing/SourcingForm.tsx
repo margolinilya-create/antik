@@ -32,12 +32,12 @@ export function SourcingForm() {
     <form action={action} className="ym-hide-content space-y-4">
       <div>
         <label htmlFor="src-name" className={lbl}>Имя *</label>
-        <input id="src-name" name="customer_name" required className={input} />
+        <input id="src-name" name="customer_name" autoComplete="name" required className={input} />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="src-phone" className={lbl}>Телефон</label>
-          <input id="src-phone" name="phone" type="tel" className={input} placeholder="+7…" />
+          <input id="src-phone" name="phone" autoComplete="tel" type="tel" className={input} placeholder="+7…" />
         </div>
         <div>
           <label htmlFor="src-telegram" className={lbl}>Telegram</label>
@@ -46,7 +46,7 @@ export function SourcingForm() {
       </div>
       <div>
         <label htmlFor="src-email" className={lbl}>Email</label>
-        <input id="src-email" name="email" type="email" className={input} />
+        <input id="src-email" name="email" autoComplete="email" type="email" className={input} />
       </div>
       <div>
         <label htmlFor="src-message" className={lbl}>Что ищете</label>
