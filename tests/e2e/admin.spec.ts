@@ -81,3 +81,34 @@ test("мастер: девиз из справочника виден на ст�
   await page.goto("/admin/taxonomy");
   await setTagline(before);
 });
+
+test("фото: PNG 3000×1000 уменьшается до 2560×853 и ложится в WebP; черновик удаляется", async ({ page }) => {
+  await loginAsOwner(page);
+  await page.goto("/admin/items/new");
+  await page.locator('input[name="title_ru"]').fill(`e2e-фото-${Date.now()}`);
+  await page.getByRole("button", { name: "Создать" }).click();
+  await page.waitForURL(/\/admin\/items\/[0-9a-f-]+\/edit$/);
+
+  const png = await page.evaluate(() => {
+    const c = document.createElement("canvas");
+    c.width = 3000;
+    c.height = 1000;
+    const ctx = c.getContext("2d")!;
+    ctx.fillStyle = "#8a6d3b";
+    ctx.fillRect(0, 0, 3000, 1000);
+    return c.toDataURL("image/png").split(",")[1];
+  });
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "big.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(png, "base64"),
+  });
+
+  const thumb = page.locator("[data-image-size]");
+  await expect(thumb).toHaveAttribute("data-image-size", "2560×853");
+  await expect(thumb.locator("img")).toHaveAttribute("src", /\.webp/);
+
+  await page.getByRole("button", { name: "Удалить черновик" }).click();
+  await page.getByRole("button", { name: "Да, удалить" }).click();
+  await page.waitForURL(/\/admin\/items$/);
+});

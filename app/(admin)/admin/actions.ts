@@ -14,6 +14,7 @@ import { slugify } from "@/lib/utils";
 import { pingIndexNow } from "@/lib/indexnow";
 import { itemSaveErrorMessage } from "@/lib/admin/errors";
 import { SEO_TAXONOMY, LANDING_TAXONOMY, type TaxonomyTable } from "@/lib/queries/admin";
+import { isBlurDataUrl } from "@/lib/images/blur";
 import type { ItemStatus } from "@/types/database";
 
 export interface ActionState {
@@ -151,6 +152,7 @@ export async function addItemImage(input: {
   alt_ru?: string | null;
   width?: number | null;
   height?: number | null;
+  blur_data_url?: string | null;
 }): Promise<ActionState> {
   try {
     await ensureAdmin();
@@ -176,6 +178,7 @@ export async function addItemImage(input: {
     alt_ru: input.alt_ru ?? null,
     width: input.width ?? null,
     height: input.height ?? null,
+    blur_data_url: isBlurDataUrl(input.blur_data_url) ? input.blur_data_url : null,
     sort_order: count ?? 0,
     is_primary: (count ?? 0) === 0,
   });

@@ -35,7 +35,7 @@ vi.mock("@/lib/supabase/server", () => {
   };
 });
 
-import { moveItemImage } from "@/app/(admin)/admin/actions";
+import { addItemImage, moveItemImage } from "@/app/(admin)/admin/actions";
 
 const IMAGES = [
   { id: "a", sort_order: 0, is_primary: false },
@@ -63,5 +63,21 @@ describe("moveItemImage — порядок как на витрине, одни�
   it("обложку левее некуда — запросов нет", async () => {
     await moveItemImage("i1", "b", "up");
     expect(rpcCalls()).toEqual([]);
+  });
+});
+
+describe("addItemImage — blur_data_url", () => {
+  const insertArg = () => calls.find(([n]) => n === "insert")?.[1][0] as Record<string, unknown>;
+
+  it("валидный data URL сохраняется", async () => {
+    db.result = { data: null, error: null };
+    await addItemImage({ item_id: "i1", storage_path: "items/i1/a.webp", blur_data_url: "data:image/webp;base64,UklGRg==" });
+    expect(insertArg().blur_data_url).toBe("data:image/webp;base64,UklGRg==");
+  });
+
+  it("мусор вместо data URL → null", async () => {
+    db.result = { data: null, error: null };
+    await addItemImage({ item_id: "i1", storage_path: "items/i1/a.webp", blur_data_url: "javascript:alert(1)" });
+    expect(insertArg().blur_data_url).toBeNull();
   });
 });

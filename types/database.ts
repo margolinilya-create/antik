@@ -27,6 +27,8 @@ export interface ItemImage {
   width: number | null;
   height: number | null;
   blurhash: string | null;
+  /** Размытое превью (0024); null — у фото до фазы 4 без бэкфилла. */
+  blur_data_url?: string | null;
   /** Есть у фото карточки предмета (getItemBySlug); в списках не выбирается. */
   sort_order?: number;
   is_primary?: boolean;

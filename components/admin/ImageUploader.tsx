@@ -4,6 +4,9 @@ import { useState, useTransition } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { prepareImage, UploadError } from "@/lib/images/prepare";
+import { browserCodec } from "@/lib/images/browser-codec";
+import { uploadPrepared } from "@/lib/images/upload";
 import { imageUrl } from "@/lib/supabase/storage";
 import {
   addItemImage,
@@ -47,23 +50,9 @@ interface ExistingImage {
   id: string;
   storage_path: string;
   alt_ru: string | null;
+  width: number | null;
+  height: number | null;
   is_primary: boolean;
-}
-
-function readDimensions(file: File): Promise<{ width: number; height: number }> {
-  return new Promise((resolve) => {
-    const url = URL.createObjectURL(file);
-    const img = new window.Image();
-    img.onload = () => {
-      resolve({ width: img.naturalWidth, height: img.naturalHeight });
-      URL.revokeObjectURL(url);
-    };
-    img.onerror = () => {
-      resolve({ width: 0, height: 0 });
-      URL.revokeObjectURL(url);
-    };
-    img.src = url;
-  });
 }
 
 export function ImageUploader({
@@ -76,36 +65,39 @@ export function ImageUploader({
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [progress, setProgress] = useState<string | null>(null);
 
   async function onFiles(e: React.ChangeEvent<HTMLInputElement>) {
-    const files = Array.from(e.target.files ?? []);
+    const input = e.currentTarget;
+    const files = Array.from(input.files ?? []);
     if (files.length === 0) return;
     setBusy(true);
     setError(null);
     const supabase = createClient();
+    const problems: string[] = [];
 
-    for (const file of files) {
-      const ext = file.name.split(".").pop() || "jpg";
-      const path = `items/${itemId}/${crypto.randomUUID()}.${ext}`;
-      const { error: upErr } = await supabase.storage
-        .from("item-images")
-        .upload(path, file, { cacheControl: "31536000", upsert: false });
-      if (upErr) {
-        setError("Ошибка загрузки. Проверьте доступ и формат файла.");
-        continue;
+    for (const [i, file] of files.entries()) {
+      setProgress(`${i + 1} из ${files.length}`);
+      try {
+        const img = await prepareImage(file, browserCodec);
+        const path = await uploadPrepared(supabase, `items/${itemId}`, img);
+        const res = await addItemImage({
+          item_id: itemId,
+          storage_path: path,
+          width: img.width,
+          height: img.height,
+          blur_data_url: img.blurDataUrl,
+        });
+        if (res.error) problems.push(`${file.name}: ${res.error}`);
+      } catch (err) {
+        problems.push(`${file.name}: ${err instanceof UploadError ? err.message : "не удалось загрузить"}`);
       }
-      const { width, height } = await readDimensions(file);
-      const res = await addItemImage({
-        item_id: itemId,
-        storage_path: path,
-        width: width || null,
-        height: height || null,
-      });
-      if (res.error) setError(res.error);
     }
 
     setBusy(false);
-    e.target.value = "";
+    setProgress(null);
+    if (problems.length > 0) setError(problems.join("\n"));
+    input.value = "";
     router.refresh();
   }
 
@@ -117,7 +109,11 @@ export function ImageUploader({
       <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
         {images.map((img, i) => (
           <div key={img.id} className="space-y-1">
-            <div className="relative aspect-square overflow-hidden rounded-md border border-stone-200 bg-surface">
+            <div
+              data-image-size={img.width && img.height ? `${img.width}×${img.height}` : undefined}
+              title={img.width && img.height ? `${img.width}×${img.height}` : undefined}
+              className="relative aspect-square overflow-hidden rounded-md border border-stone-200 bg-surface"
+            >
               <Image
                 src={imageUrl(img.storage_path, { width: 300 })}
                 alt={img.alt_ru ?? ""}
@@ -190,7 +186,7 @@ export function ImageUploader({
       </div>
 
       <label className="inline-block cursor-pointer rounded-md border border-dashed border-stone-400 px-4 py-2 text-sm text-stone-600 hover:bg-stone-50">
-        {busy ? "Загрузка…" : "+ Добавить фото"}
+        {busy ? `Загрузка… ${progress ?? ""}` : "+ Добавить фото"}
         <input
           type="file"
           accept="image/*"
@@ -200,7 +196,14 @@ export function ImageUploader({
           className="hidden"
         />
       </label>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      <p className="text-xs text-stone-500">
+        До 25 МБ. Фото уменьшаются до 2560 px и сохраняются в WebP целиком, без обрезки.
+      </p>
+      {error && (
+        <p className="whitespace-pre-line text-sm text-red-600" role="alert">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

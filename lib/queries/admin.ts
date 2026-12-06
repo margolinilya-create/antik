@@ -75,6 +75,8 @@ export interface AdminItemEdit {
     id: string;
     storage_path: string;
     alt_ru: string | null;
+    width: number | null;
+    height: number | null;
     sort_order: number;
     is_primary: boolean;
   }[];
@@ -128,7 +130,7 @@ export async function getItemForEdit(id: string): Promise<AdminItemEdit | null> 
       `*,
        material_ids:item_materials(material_id),
        technique_ids:item_techniques(technique_id),
-       images:item_images(id, storage_path, alt_ru, sort_order, is_primary)`,
+       images:item_images(id, storage_path, alt_ru, width, height, sort_order, is_primary)`,
     )
     .eq("id", id)
     .single();

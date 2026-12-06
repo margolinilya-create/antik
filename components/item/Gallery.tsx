@@ -4,6 +4,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import { imageUrl } from "@/lib/supabase/storage";
 import { reachGoal } from "@/lib/analytics";
+import { blurPlaceholder } from "@/lib/images/blur";
 import { motionSafeBehavior } from "@/lib/gallery";
 import { Lightbox } from "./Lightbox";
 import type { ItemImage } from "@/types/database";
@@ -113,6 +114,7 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
                   preload={i === 0}
                   sizes={SIZES}
                   className="object-contain"
+                  {...blurPlaceholder(img.blur_data_url)}
                 />
               </button>
             </div>

@@ -71,7 +71,7 @@ export async function getItemBySlug(slug: string): Promise<ItemDetail | null> {
        maker:makers(slug, name_ru),
        materials:item_materials(materials(slug, name_ru)),
        techniques:item_techniques(techniques(slug, name_ru)),
-       images:item_images(storage_path, alt_ru, width, height, blurhash, sort_order, is_primary)`,
+       images:item_images(storage_path, alt_ru, width, height, blurhash, blur_data_url, sort_order, is_primary)`,
     )
     .eq("slug", slug)
     .single();

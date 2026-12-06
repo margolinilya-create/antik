@@ -8,7 +8,8 @@ import { createRoot, type Root } from "react-dom/client";
 const { reachGoal } = vi.hoisted(() => ({ reachGoal: vi.fn() }));
 vi.mock("@/lib/analytics", () => ({ reachGoal }));
 vi.mock("next/image", () => ({
-  default: (p: { src: string; alt: string }) => createElement("img", { src: p.src, alt: p.alt }),
+  default: (p: { src: string; alt: string; placeholder?: string; style?: { objectFit?: string } }) =>
+    createElement("img", { src: p.src, alt: p.alt, "data-placeholder": p.placeholder, "data-fit": p.style?.objectFit }),
 }));
 
 import { Gallery } from "@/components/item/Gallery";
@@ -23,7 +24,7 @@ beforeAll(() => {
   };
 });
 
-const img = (p: string) => ({ storage_path: p, alt_ru: null, width: null, height: null, blurhash: null });
+const img = (p: string) => ({ storage_path: p, alt_ru: null, width: null, height: null, blurhash: null, blur_data_url: null as string | null });
 let root: Root;
 let host: HTMLDivElement;
 beforeEach(() => {
@@ -47,6 +48,14 @@ describe("Gallery", () => {
     expect(host.querySelector('[aria-label="Показать фото 2 из 3"]')).not.toBeNull();
     expect(host.querySelector('[data-slide="0"]')!.getAttribute("tabindex")).toBe("0");
     expect(host.querySelector('[data-slide="1"]')!.getAttribute("tabindex")).toBe("-1");
+  });
+
+  it("у фото с blur_data_url — размытый плейсхолдер с contain", () => {
+    render([{ ...img("a.webp"), blur_data_url: "data:image/webp;base64,UklGRiQAAABXRUJQ" }, img("b.webp")]);
+    const [first, second] = host.querySelectorAll("[data-slide] img");
+    expect(first.getAttribute("data-placeholder")).toBe("blur");
+    expect(first.getAttribute("data-fit")).toBe("contain");
+    expect(second.hasAttribute("data-placeholder")).toBe(false);
   });
 
   it("миниатюра делает фото текущим", () => {
