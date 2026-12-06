@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(5);
+select plan(6);
 
 select has_column('testimonials', 'is_verified', 'есть признак проверки');
 
@@ -20,10 +20,17 @@ select throws_ok(
   '23514', null, 'ссылка на источник только https'
 );
 
+insert into testimonials (author_name, text_ru, rating, is_published)
+values ('Скрытый', 'Скрытый отзыв для проверки RLS', 5, false);
+
 set local role anon;
 select is(
   (select count(*)::int from testimonials where is_published = false),
   0, 'аноним не видит снятые с публикации'
+);
+select is(
+  (select count(*)::int from testimonials where author_name = 'Тест'),
+  1, 'аноним видит опубликованный отзыв'
 );
 
 select * from finish();
