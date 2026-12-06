@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const MARKERS = [
   { Icon: Sparkles, title: "Кураторский отбор" },
   { Icon: Landmark, title: "Европейское наследие" },
-  { Icon: KeyRound, title: "Предметы с историей" },
+  { Icon: KeyRound, title: "Предметы с\u00a0историей" },
 ];
 
 export default async function HomePage() {
@@ -54,7 +54,7 @@ export default async function HomePage() {
             Антикварная галерея
           </p>
           <h1 className="mt-5 font-display text-4xl font-medium leading-[1.08] tracking-wide sm:text-6xl">
-            Предметы с историей
+            Предметы с{"\u00a0"}историей
           </h1>
           <div className="mt-8 flex justify-center">
             <Link

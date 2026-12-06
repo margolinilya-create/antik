@@ -117,3 +117,12 @@ test("карточка: «Похожие предметы» набраны те�
     page.getByRole("heading", { level: 2, name, exact: true }).evaluate((el) => getComputedStyle(el).fontFamily);
   expect(await font("Похожие предметы")).toBe(await font("Описание"));
 });
+
+test("главная: предлог «с» в герое не висит в конце строки", async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    const h1 = await page.getByRole("heading", { level: 1 }).textContent();
+    expect(h1).toContain("с историей");
+  }
+});
