@@ -145,7 +145,7 @@ e2e с админ-фикстурой: архив → 301, смена slug → 30
 - **Редактор отзывов** (нужен, чтобы заменить демо-отзывы реальными): `app/(admin)/admin/testimonials/page.tsx`,
   инлайн-редактор по образцу `components/admin/TaxonomyEditor.tsx`; поля `source`, `is_verified`.
 
-## Фаза 3 — витрина уровня топ-галерей (0.15.0)
+## Фаза 3 — витрина уровня топ-галерей (0.15.0) ✅
 
 - `components/item/Lightbox.tsx` на `<dialog>`: `object-contain` на `bg-surface`, зум, клавиши/свайп, полное разрешение;
   в `Gallery` — scroll-snap свайп на мобильном.
@@ -174,8 +174,8 @@ e2e с админ-фикстурой: архив → 301, смена slug → 30
 - **Пагинация**: `.range()` + `count:'exact'` в `listAdminItems`, `listInquiries`, подписчиках; фильтры заявок по
   статусу/типу; вынести каталожную пагинацию в `components/ui/Pagination.tsx`.
 - **Фото**: в `ImageUploader` ресайз на клиенте ≤2560px (canvas, WebP 0.85, без кропа), лимит 25 МБ, blur-плейсхолдер;
-  `0023_media.sql` (`item_images.blur_data_url`, лимиты bucket); `scripts/backfill-blur.ts` для 342 фото.
-- **Заявка → резерв**: `0024_reservations.sql`, RPC `reserve_from_inquiry` (предметы → reserved, заявка → in_progress)
+  `0024_media.sql` (`item_images.blur_data_url`, лимиты bucket); `scripts/backfill-blur.ts` для 342 фото.
+- **Заявка → резерв**: `0025_reservations.sql`, RPC `reserve_from_inquiry` (предметы → reserved, заявка → in_progress)
   + действия «Продано» и «Снять резерв» в карточке заявки; снапшот корзины хранит `item_id`.
 
 ---
