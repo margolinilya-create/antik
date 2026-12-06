@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { env } from "./lib/env";
 import { vercelNoindexHeaders } from "./lib/seo/robots";
+import { securityHeaders } from "./lib/security-headers";
 
 const nextConfig: NextConfig = {
   images: {
@@ -27,9 +28,10 @@ const nextConfig: NextConfig = {
       { source: "/collection/:slug", destination: "/catalog", permanent: true },
     ];
   },
-  // Копии на *.vercel.app не индексируем, когда у сайта свой домен.
+  // Заголовки безопасности (фреймы — только админка и вход); копии на *.vercel.app
+  // не индексируем, когда у сайта свой домен.
   async headers() {
-    return vercelNoindexHeaders(env.siteUrl);
+    return [...securityHeaders(), ...vercelNoindexHeaders(env.siteUrl)];
   },
 };
 
