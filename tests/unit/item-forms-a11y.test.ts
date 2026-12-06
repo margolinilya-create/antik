@@ -64,3 +64,18 @@ describe("формы карточки предмета: фокус", () => {
     expect(document.activeElement).toBe(status);
   });
 });
+
+describe("формы карточки предмета: видимые подписи полей", () => {
+  it.each(FORMS)("%s: у каждого поля <label for>, без aria-label вместо подписи", (_n, Form, props, toggle) => {
+    openForm(Form as ComponentType<never>, props, toggle);
+    const fields = [...host.querySelectorAll<HTMLElement>("form input:not([type=hidden]):not([type=checkbox]), form textarea")];
+    expect(fields.length).toBeGreaterThan(0);
+    for (const el of fields) {
+      const name = el.getAttribute("name");
+      expect(el.id, name!).not.toBe("");
+      const label = host.querySelector(`label[for="${el.id}"]`);
+      expect(label?.textContent?.trim(), name!).toBeTruthy();
+      expect(el.hasAttribute("aria-label"), name!).toBe(false);
+    }
+  });
+});

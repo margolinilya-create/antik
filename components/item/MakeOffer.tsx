@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { makeOffer, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
 import { useGoalOnSuccess } from "@/lib/analytics";
-import { secondaryLink } from "./styles";
+import { fieldLabel, secondaryLink } from "./styles";
 import { useFormToggle } from "./useFormToggle";
 import { FormSuccess } from "./FormSuccess";
 
@@ -35,11 +35,23 @@ export function MakeOffer({ slug }: { slug: string }) {
     <form action={action} className="ym-hide-content w-full space-y-2.5 border border-line p-4">
       <input type="hidden" name="item_slug" value={slug} />
       <p className="eyebrow mb-1">Ваше предложение</p>
-      <input name="offer_amount" inputMode="numeric" required autoFocus placeholder="Сумма, ₽" aria-label="Сумма предложения в рублях" className={input} />
-      <input name="customer_name" required placeholder="Имя" aria-label="Имя" className={input} />
+      <div>
+        <label htmlFor="offer-amount" className={fieldLabel}>Сумма, ₽ *</label>
+        <input id="offer-amount" name="offer_amount" inputMode="numeric" required autoFocus className={input} />
+      </div>
+      <div>
+        <label htmlFor="offer-name" className={fieldLabel}>Имя *</label>
+        <input id="offer-name" name="customer_name" required className={input} />
+      </div>
       <div className="grid gap-2.5 sm:grid-cols-2">
-        <input name="phone" type="tel" placeholder="Телефон" aria-label="Телефон" className={input} />
-        <input name="telegram" placeholder="Telegram" aria-label="Telegram" className={input} />
+        <div>
+          <label htmlFor="offer-phone" className={fieldLabel}>Телефон</label>
+          <input id="offer-phone" name="phone" type="tel" placeholder="+7…" className={input} />
+        </div>
+        <div>
+          <label htmlFor="offer-telegram" className={fieldLabel}>Telegram</label>
+          <input id="offer-telegram" name="telegram" placeholder="@username" className={input} />
+        </div>
       </div>
       {state.error && (
         <p role="alert" className="text-sm text-red-600">

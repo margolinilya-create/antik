@@ -3,7 +3,7 @@
 import { useActionState, useEffect } from "react";
 import { requestInfo, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
-import { secondaryLink } from "./styles";
+import { fieldLabel, secondaryLink } from "./styles";
 import { useFormToggle } from "./useFormToggle";
 import { FormSuccess } from "./FormSuccess";
 import { REQUEST_MEDIA_EVENT, REQUEST_MEDIA_ID } from "./anchors";
@@ -58,18 +58,30 @@ export function RequestMedia({ slug }: { slug: string }) {
       <p className="text-xs leading-relaxed text-muted">
         Пришлём дополнительные фото, видео-обзор и подробный отчёт о состоянии.
       </p>
-      <input name="customer_name" required autoFocus placeholder="Имя" aria-label="Имя" className={input} />
-      <div className="grid gap-2.5 sm:grid-cols-2">
-        <input name="phone" type="tel" placeholder="Телефон" aria-label="Телефон" className={input} />
-        <input name="telegram" placeholder="Telegram" aria-label="Telegram" className={input} />
+      <div>
+        <label htmlFor="media-name" className={fieldLabel}>Имя *</label>
+        <input id="media-name" name="customer_name" required autoFocus className={input} />
       </div>
-      <textarea
-        name="message_ru"
-        rows={2}
-        placeholder="Что именно показать? (необязательно)"
-        aria-label="Комментарий"
-        className={input}
-      />
+      <div className="grid gap-2.5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="media-phone" className={fieldLabel}>Телефон</label>
+          <input id="media-phone" name="phone" type="tel" placeholder="+7…" className={input} />
+        </div>
+        <div>
+          <label htmlFor="media-telegram" className={fieldLabel}>Telegram</label>
+          <input id="media-telegram" name="telegram" placeholder="@username" className={input} />
+        </div>
+      </div>
+      <div>
+        <label htmlFor="media-message" className={fieldLabel}>Комментарий</label>
+        <textarea
+          id="media-message"
+          name="message_ru"
+          rows={2}
+          placeholder="Что именно показать? (необязательно)"
+          className={input}
+        />
+      </div>
       {state.error && (
         <p role="alert" className="text-sm text-red-600">
           {state.error}

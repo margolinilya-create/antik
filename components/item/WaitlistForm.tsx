@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { waitlistRequest, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
-import { secondaryLink } from "./styles";
+import { fieldLabel, secondaryLink } from "./styles";
 import { useFormToggle } from "./useFormToggle";
 import { FormSuccess } from "./FormSuccess";
 import { useGoalOnSuccess } from "@/lib/analytics";
@@ -38,18 +38,24 @@ export function WaitlistForm({ itemSlug }: { itemSlug: string }) {
       <p className="text-xs leading-relaxed text-muted">
         Предмет сейчас в резерве. Оставьте контакт — сообщим, если он освободится.
       </p>
-      <input name="customer_name" required autoFocus placeholder="Имя" aria-label="Имя" className={input} />
-      <div className="grid gap-2.5 sm:grid-cols-2">
-        <input name="phone" type="tel" placeholder="Телефон" aria-label="Телефон" className={input} />
-        <input name="telegram" placeholder="Telegram" aria-label="Telegram" className={input} />
+      <div>
+        <label htmlFor="wait-name" className={fieldLabel}>Имя *</label>
+        <input id="wait-name" name="customer_name" required autoFocus className={input} />
       </div>
-      <textarea
-        name="message_ru"
-        rows={2}
-        placeholder="Комментарий (необязательно)"
-        aria-label="Комментарий"
-        className={input}
-      />
+      <div className="grid gap-2.5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="wait-phone" className={fieldLabel}>Телефон</label>
+          <input id="wait-phone" name="phone" type="tel" placeholder="+7…" className={input} />
+        </div>
+        <div>
+          <label htmlFor="wait-telegram" className={fieldLabel}>Telegram</label>
+          <input id="wait-telegram" name="telegram" placeholder="@username" className={input} />
+        </div>
+      </div>
+      <div>
+        <label htmlFor="wait-message" className={fieldLabel}>Комментарий</label>
+        <textarea id="wait-message" name="message_ru" rows={2} placeholder="Необязательно" className={input} />
+      </div>
       {state.error && (
         <p role="alert" className="text-sm text-red-600">
           {state.error}
