@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/env";
-import { safeNextPath } from "@/lib/utils";
+import { safeNextPath } from "@/lib/safe-next-path";
 
 export function LoginForm() {
   const router = useRouter();
