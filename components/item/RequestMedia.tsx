@@ -20,15 +20,21 @@ export function RequestMedia({ slug }: { slug: string }) {
 
   // Ссылка «Запросить фото и отчёт о состоянии» (блок «Состояние») открывает эту форму.
   useEffect(() => {
+    let focusTimer: number | undefined;
     const openForm = () => {
       setOpen(true);
       // Переход по якорю после клика сбрасывает фокус, поэтому ставим его ещё раз, когда форма уже на странице.
-      window.setTimeout(() => {
+      window.clearTimeout(focusTimer);
+      focusTimer = window.setTimeout(() => {
         document.querySelector<HTMLInputElement>(`#${REQUEST_MEDIA_ID} input[name="customer_name"]`)?.focus();
       }, 50);
     };
     window.addEventListener(REQUEST_MEDIA_EVENT, openForm);
-    return () => window.removeEventListener(REQUEST_MEDIA_EVENT, openForm);
+    return () => {
+      window.removeEventListener(REQUEST_MEDIA_EVENT, openForm);
+      // Таймер не должен пережить компонент (и тест: после разбора jsdom document уже нет).
+      window.clearTimeout(focusTimer);
+    };
   }, [setOpen]);
 
   if (!open) {

@@ -24,6 +24,7 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root.unmount());
   host.remove();
+  vi.useRealTimers();
 });
 
 describe("RequestMedia", () => {
@@ -35,12 +36,49 @@ describe("RequestMedia", () => {
   });
 
   it("событие окна открывает форму и ставит фокус в «Имя»", () => {
+    vi.useFakeTimers();
     act(() => root.render(createElement(RequestMedia, { slug: "test-item" })));
     act(() => {
       window.dispatchEvent(new Event(REQUEST_MEDIA_EVENT));
     });
     expect(host.querySelector(`form#${REQUEST_MEDIA_ID}`)).not.toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(50);
+    });
     expect(document.activeElement?.getAttribute("name")).toBe("customer_name");
+  });
+
+  it("фокус возвращается в «Имя», даже если якорь его сбросил", () => {
+    vi.useFakeTimers();
+    act(() => root.render(createElement(RequestMedia, { slug: "test-item" })));
+    act(() => {
+      window.dispatchEvent(new Event(REQUEST_MEDIA_EVENT));
+    });
+    (document.activeElement as HTMLElement | null)?.blur();
+    document.body.focus();
+    expect(document.activeElement?.getAttribute("name")).not.toBe("customer_name");
+    act(() => {
+      vi.advanceTimersByTime(50);
+    });
+    expect(document.activeElement?.getAttribute("name")).toBe("customer_name");
+  });
+
+  it("таймер фокуса снимается при размонтировании", () => {
+    vi.useFakeTimers();
+    act(() => root.render(createElement(RequestMedia, { slug: "test-item" })));
+    act(() => {
+      window.dispatchEvent(new Event(REQUEST_MEDIA_EVENT));
+    });
+    const pending = vi.getTimerCount();
+    act(() => root.unmount());
+    // Размонтирование снимает ровно таймер фокуса (прочие таймеры — служебные, React/jsdom).
+    expect(pending - vi.getTimerCount()).toBe(1);
+    // И сама отложенная функция больше не выполняется.
+    const query = vi.spyOn(document, "querySelector");
+    vi.advanceTimersByTime(50);
+    expect(query).not.toHaveBeenCalled();
+    query.mockRestore();
+    root = createRoot(host); // afterEach снова размонтирует
   });
 
   it("RequestMediaLink шлёт событие и ведёт на якорь формы", () => {
