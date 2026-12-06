@@ -100,7 +100,7 @@ export function CartView() {
         </div>
         <input name="email" autoComplete="email" type="email" placeholder="Email" className={input} />
         <textarea name="message_ru" rows={2} placeholder="Сообщение" className={input} />
-        {state.error && <p className="text-sm text-red-600">{state.error}</p>}
+        {state.error && <p className="text-sm text-red-700">{state.error}</p>}
         <ConsentCheckbox id="cart-consent" />
         <button
           type="submit"

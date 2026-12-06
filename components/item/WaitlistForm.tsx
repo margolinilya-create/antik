@@ -57,7 +57,7 @@ export function WaitlistForm({ itemSlug }: { itemSlug: string }) {
         <textarea id="wait-message" name="message_ru" rows={2} placeholder="Необязательно" className={input} />
       </div>
       {state.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-700">
           {state.error}
         </p>
       )}

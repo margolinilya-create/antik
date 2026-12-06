@@ -83,7 +83,7 @@ export function RequestMedia({ slug }: { slug: string }) {
         />
       </div>
       {state.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-700">
           {state.error}
         </p>
       )}

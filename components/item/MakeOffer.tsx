@@ -54,7 +54,7 @@ export function MakeOffer({ slug }: { slug: string }) {
         </div>
       </div>
       {state.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-700">
           {state.error}
         </p>
       )}
