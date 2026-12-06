@@ -57,3 +57,6 @@ next-env.d.ts
 
 # Supabase CLI: локальное состояние
 supabase/.temp/
+
+# Supabase CLI: ветки
+supabase/.branches/

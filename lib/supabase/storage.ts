@@ -12,8 +12,8 @@ export function imageUrl(
   opts?: { width?: number; quality?: number },
 ): string {
   if (!storagePath) return "/placeholder.svg";
-  if (!env.supabaseUrl) return "/placeholder.svg";
-  const base = env.supabaseUrl.replace(/\/$/, "");
+  if (!env.supabaseStorageUrl) return "/placeholder.svg";
+  const base = env.supabaseStorageUrl.replace(/\/$/, "");
   if (opts?.width) {
     const q = new URLSearchParams({
       width: String(opts.width),

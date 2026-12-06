@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       // Supabase Storage (public objects + image transformations)
       { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/**" },
+      // Локальный стек Supabase (e2e и визуальные тесты)
+      { protocol: "http", hostname: "127.0.0.1", port: "54321", pathname: "/storage/v1/**" },
     ],
   },
   /**
