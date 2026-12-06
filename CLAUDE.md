@@ -200,11 +200,11 @@ lib/
 
 supabase/
   config.jsonc       локальный стек (Supabase CLI 3.5; bucket item-images создаётся сам)
-  migrations/        0001…0026 (см. раздел 6)
+  migrations/        0001…0027 (см. раздел 6)
   seed.sql           таксономии и примеры предметов (для БД «с нуля»)
   seed.test.sql      публичный снимок витрины для локальной БД (`pnpm fixtures:dump`)
   seed.fixtures.sql  только локально: владелец, e2e-фикстура редиректа
-  tests/database/    pgTAP: RLS, жизненный цикл, редиректы, save_item, цена «по запросу», отзывы, атрибуция, лист ожидания, фото, подписчики, резерв
+  tests/database/    pgTAP: RLS, жизненный цикл, редиректы, save_item, цена «по запросу», отзывы, атрибуция, лист ожидания, фото, подписчики, резерв, видимость Storage
 
 scripts/       dump-fixtures.mjs — выгрузка публичных данных в seed.test.sql;
                check-launch.mjs — проверка готовности к запуску (`pnpm check:launch`);
@@ -254,6 +254,9 @@ tests/         unit (Vitest) и e2e (Playwright, включая визуальн
 `items_snapshot` при чтении (`lib/queries/admin.ts`): строки, записанные мимо сайта, не роняют инбокс.
 Обложка предмета = первое фото (`sort_order`): порядок и обложку меняют только RPC
 `reorder_item_images` / `set_primary_image`.
+Файлы — в публичном bucket `item-images` (`items/<id>/`, `journal/<id>/`); по URL их читает кто угодно,
+список объектов — только админ (0027): Storage выполняет `remove()` как `DELETE … RETURNING` под RLS и
+без SELECT-политики не удаляет ничего.
 
 Предметы заявки — RPC `inquiry_linked_items`: `inquiries.item_id` и снимок корзины (`item_id`, в
 заявках до 0.16.0 — `slug`). Резерв — RPC `reserve_from_inquiry` (всё или ничего), `mark_inquiry_sold`,
@@ -299,6 +302,7 @@ RLS включён везде (RLS-first). Публично читаются т�
 | `0024_media.sql` | `item_images.blur_data_url`, лимиты bucket `item-images` (25 МиБ, jpeg/png/webp/avif), RPC `reorder_item_images`, `set_primary_image` ставит обложку первой, выравнивание порядка фото |
 | `0025_reservations.sql` | `item_reservations`, RPC `inquiry_linked_items`, `reserve_from_inquiry`, `mark_inquiry_sold`, `release_inquiry_reservation`, триггер закрытия резерва |
 | `0026_subscribers_delete.sql` | политика удаления подписчиков — только `owner` |
+| `0027_storage_admin_select.sql` | SELECT на `storage.objects` bucket `item-images` — только админам: без неё `remove()` и `list()` Storage молча ничего не находили, удалённые фото оставались по публичной ссылке; аноним список bucket по-прежнему не видит |
 
 Статус в боевой БД: применены миграции 0001–0026 (0017–0026 — 2026-12-06, через MCP
 `apply_migration`, каждый раз до мержа кода в `main`; см. §14).
@@ -573,7 +577,7 @@ E2E-фикстуры не привязаны к демо-слагам из `seed
 ## 13. Настройка БД с нуля
 
 1. Создать проект Supabase, заполнить `.env` по `.env.example`.
-2. Применить миграции по порядку: `0001` → `0026`, затем `seed.sql`.
+2. Применить миграции по порядку: `0001` → `0027`, затем `seed.sql`.
 3. Создать публичный bucket `item-images` в Storage.
 4. Зарегистрировать пользователя в Auth → вставить строку в `profiles`
    с `role = 'owner'`.
