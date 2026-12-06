@@ -85,3 +85,9 @@ test("robots.txt and sitemap.xml are served", async ({ request }) => {
   expect(xml).toContain("/item/");
   expect(xml).toContain("/maker/");
 });
+
+test("old item address permanently redirects (308) to the current one", async ({ request }) => {
+  const res = await request.get("/item/e2e-staryj-adres", { maxRedirects: 0 });
+  expect(res.status()).toBe(308);
+  expect(res.headers()["location"]).toMatch(/\/item\/[a-z0-9-]+$/);
+});

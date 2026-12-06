@@ -19,3 +19,8 @@ values (
 insert into profiles (id, role, full_name)
 values ('00000000-0000-4000-8000-0000000000a1', 'owner', 'Локальный владелец')
 on conflict (id) do update set role = excluded.role;
+
+-- e2e: старый адрес предмета → актуальный (smoke.spec.ts проверяет 308).
+insert into slug_redirects (old_path, new_path)
+select '/item/e2e-staryj-adres', '/item/' || slug
+from items where status = 'in_stock' order by created_at desc limit 1;
