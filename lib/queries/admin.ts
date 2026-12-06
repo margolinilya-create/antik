@@ -46,6 +46,8 @@ export interface AdminItemEdit {
   price_on_request: boolean;
   status: ItemStatus;
   is_featured: boolean;
+  published_at: string | null;
+  archived_at: string | null;
   seo_title: string | null;
   seo_description: string | null;
   material_ids: string[];

@@ -118,23 +118,7 @@ export async function saveItem(
   const { material_ids, technique_ids, ...itemFields } = d;
   const record: Record<string, unknown> = { ...itemFields, slug };
 
-  // Preserve original publish/sold timestamps: stamp only on the first
-  // transition into the status, never overwrite an existing value on re-save.
-  let existing: { published_at: string | null; sold_at: string | null } | null = null;
-  if (id) {
-    const { data } = await supabase
-      .from("items")
-      .select("published_at, sold_at")
-      .eq("id", id)
-      .single();
-    existing = (data as { published_at: string | null; sold_at: string | null }) ?? null;
-  }
-  if (d.status === "in_stock" && !existing?.published_at) {
-    record.published_at = new Date().toISOString();
-  }
-  if (d.status === "sold" && !existing?.sold_at) {
-    record.sold_at = new Date().toISOString();
-  }
+  // published_at / sold_at / archived_at ставит триггер БД (0017).
 
   let itemId = id;
   if (id) {
@@ -179,25 +163,37 @@ function slugError(msg: string): string {
   return "Ошибка сохранения. Проверьте поля.";
 }
 
-export async function deleteItem(id: string, slug: string): Promise<void> {
-  await ensureAdmin();
+/**
+ * Жёсткое удаление — только для черновиков, которые ни разу не были на витрине.
+ * Опубликованное переводят в статус «Архив»: триггер БД запрещает удаление,
+ * а старый адрес ведёт в раздел (CLAUDE.md §2.2).
+ */
+export async function deleteDraftItem(id: string): Promise<ActionState> {
+  try {
+    await ensureAdmin();
+  } catch {
+    return { error: "Нет доступа" };
+  }
   const supabase = await createClient();
-  // Capture taxonomy slugs before the row is gone, to revalidate its landings.
   const { data } = await supabase
     .from("items")
-    .select("category:categories(slug), era:eras(slug)")
+    .select("published_at, status")
     .eq("id", id)
     .single();
-  const row = data as {
-    category: { slug: string } | { slug: string }[] | null;
-    era: { slug: string } | { slug: string }[] | null;
-  } | null;
-  await supabase.from("items").delete().eq("id", id);
-  revalidatePublic(slug);
-  revalidateTaxonomy(
-    one<{ slug: string }>(row?.category)?.slug,
-    one<{ slug: string }>(row?.era)?.slug,
-  );
+  const row = data as { published_at: string | null; status: ItemStatus } | null;
+  if (!row) return { error: "Предмет не найден" };
+  if (row.published_at || row.status !== "draft") {
+    return { error: "Опубликованный предмет нельзя удалить — переведите его в статус «Архив»." };
+  }
+  const { error } = await supabase.from("items").delete().eq("id", id);
+  if (error) return { error: "Не удалось удалить черновик" };
+  // Строка уже удалена: осиротевшие файлы невидимы, а осиротевшая строка — нет.
+  const prefix = `items/${id}`;
+  const { data: files } = await supabase.storage.from("item-images").list(prefix);
+  if (files?.length) {
+    await supabase.storage.from("item-images").remove(files.map((f) => `${prefix}/${f.name}`));
+  }
+  revalidatePath("/admin/items");
   redirect("/admin/items");
 }
 
@@ -209,20 +205,7 @@ export async function setItemStatus(
   await ensureAdmin();
   const supabase = await createClient();
 
-  // Only stamp on the first transition into the status; preserve existing.
-  const { data } = await supabase
-    .from("items")
-    .select("published_at, sold_at")
-    .eq("id", id)
-    .single();
-  const prev = data as { published_at: string | null; sold_at: string | null } | null;
-
-  const patch: Record<string, unknown> = { status };
-  if (status === "sold" && !prev?.sold_at) patch.sold_at = new Date().toISOString();
-  if (status === "in_stock" && !prev?.published_at) {
-    patch.published_at = new Date().toISOString();
-  }
-  await supabase.from("items").update(patch).eq("id", id);
+  await supabase.from("items").update({ status }).eq("id", id);
   await revalidateItem(supabase, id);
   revalidatePath("/admin/items");
 }
