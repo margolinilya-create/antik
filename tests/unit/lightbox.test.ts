@@ -74,11 +74,13 @@ describe("Lightbox", () => {
   it("при зуме стрелки прокручивают фото, а не листают", () => {
     render(0);
     act(() => button("Увеличить фото").click());
-    expect(button("Увеличить фото").getAttribute("aria-pressed")).toBe("true");
+    // Подпись кнопки говорит, что она сделает, — без aria-pressed.
+    expect(button("Уменьшить фото")).toBeTruthy();
+    expect(button("Уменьшить фото").hasAttribute("aria-pressed")).toBe(false);
     key("ArrowRight");
     expect(onIndexChange).not.toHaveBeenCalled();
     key("-");
-    expect(button("Увеличить фото").getAttribute("aria-pressed")).toBe("false");
+    expect(button("Увеличить фото")).toBeTruthy();
   });
 
   it("свайп влево — следующее фото, клик после свайпа не включает зум", () => {
@@ -90,7 +92,7 @@ describe("Lightbox", () => {
       stage.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
     expect(onIndexChange).toHaveBeenLastCalledWith(1);
-    expect(button("Увеличить фото").getAttribute("aria-pressed")).toBe("false");
+    expect(button("Увеличить фото")).toBeTruthy();
   });
 
   it("«Закрыть просмотр» закрывает диалог и сообщает родителю", () => {

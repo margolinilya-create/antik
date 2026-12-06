@@ -132,8 +132,7 @@ export function Lightbox({
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                aria-label="Увеличить фото"
-                aria-pressed={zoom}
+                aria-label={zoom ? "Уменьшить фото" : "Увеличить фото"}
                 onClick={() => toggleZoom()}
                 className={ICON_BUTTON}
               >
