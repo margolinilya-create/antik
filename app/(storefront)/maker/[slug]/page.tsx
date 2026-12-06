@@ -23,7 +23,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const maker = await getMakerBySlug(slug);
-  if (!maker) return { title: "Бренд не найден" };
+  if (!maker) return { title: "Бренд не найден", robots: { index: false, follow: false } };
   return {
     title: maker.seo_title
       ? { absolute: maker.seo_title }

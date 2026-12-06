@@ -91,3 +91,21 @@ test("old item address permanently redirects (308) to the current one", async ({
   expect(res.status()).toBe(308);
   expect(res.headers()["location"]).toMatch(/\/item\/[a-z0-9-]+$/);
 });
+
+for (const path of [
+  "/item/net-takogo-predmeta-e2e",
+  "/category/net-takogo-razdela-e2e",
+  "/era/net-takoy-epohi-e2e",
+  "/maker/net-takogo-mastera-e2e",
+  "/journal/net-takoy-stati-e2e",
+]) {
+  test(`несуществующий ${path} → 404 и noindex`, async ({ page }) => {
+    const res = await page.goto(path);
+    expect(res?.status()).toBe(404);
+    const robots = await page
+      .locator('meta[name="robots"]')
+      .evaluateAll((els) => els.map((e) => e.getAttribute("content") ?? ""));
+    expect(robots.some((c) => c.includes("noindex"))).toBe(true);
+    expect(robots.some((c) => /(^|,)\s*index\b/.test(c))).toBe(false);
+  });
+}

@@ -23,7 +23,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const term = await getTaxonomyTerm("eras", slug);
-  if (!term) return { title: "Эпоха не найдена" };
+  if (!term) return { title: "Эпоха не найдена", robots: { index: false, follow: false } };
   return {
     title: term.seo_title
       ? { absolute: term.seo_title }

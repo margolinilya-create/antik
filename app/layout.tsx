@@ -47,7 +47,6 @@ export const metadata: Metadata = {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/icon.svg" }],
   },
-  robots: { index: true, follow: true },
   verification: {
     ...(yandexVerification ? { yandex: yandexVerification } : {}),
     ...(googleVerification ? { google: googleVerification } : {}),

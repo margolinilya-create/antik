@@ -40,7 +40,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const item = await getItemBySlug(slug);
-  if (!item) return { title: "Предмет не найден" };
+  if (!item) return { title: "Предмет не найден", robots: { index: false, follow: false } };
 
   const title = item.seo_title ?? item.title_ru;
   const description =

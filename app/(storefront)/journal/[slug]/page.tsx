@@ -24,7 +24,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = await getJournalPost(slug);
-  if (!post) return { title: "Статья не найдена" };
+  if (!post) return { title: "Статья не найдена", robots: { index: false, follow: false } };
   return {
     title: post.seo_title ?? post.title_ru,
     description: post.seo_description ?? post.excerpt_ru ?? undefined,
