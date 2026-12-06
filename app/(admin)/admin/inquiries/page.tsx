@@ -13,6 +13,7 @@ const typeLabel: Record<string, string> = {
   offer: "Предложение",
   sell: "Продажа нам",
   sourcing: "Подбор",
+  waitlist: "Лист ожидания",
 };
 
 const rub = (n: number | null | undefined) =>

@@ -70,27 +70,38 @@ export async function submitCartInquiry(
   const supabase = await createClient();
 
   // Re-resolve items from the DB — never trust client-supplied titles/prices.
-  // Only publicly-sellable items are accepted (RLS also enforces this).
+  // RLS limits rows to published items; only `in_stock` ones go into the заявка.
   const { data: rows } = await supabase
     .from("items")
     .select("slug, title_ru, price, price_on_request, status")
-    .in("slug", slugs)
-    .in("status", ["in_stock", "reserved"]);
+    .in("slug", slugs);
 
-  const snapshot: SnapshotItem[] = ((rows as {
+  const found = (rows as {
     slug: string;
     title_ru: string;
     price: number | null;
     price_on_request: boolean;
-  }[]) ?? []).map((r) => ({
+    status: string;
+  }[]) ?? [];
+  const inStock = found.filter((r) => r.status === "in_stock");
+  const unavailable = found.filter((r) => r.status !== "in_stock");
+
+  if (inStock.length === 0) {
+    return { error: "Выбранные предметы недоступны." };
+  }
+  if (unavailable.length > 0) {
+    return {
+      error: `Некоторые предметы уже в резерве или проданы: ${unavailable
+        .map((r) => r.title_ru)
+        .join(", ")}. Уберите их из корзины.`,
+    };
+  }
+
+  const snapshot: SnapshotItem[] = inStock.map((r) => ({
     slug: r.slug,
     title: r.title_ru,
     price: r.price_on_request ? null : r.price,
   }));
-
-  if (snapshot.length === 0) {
-    return { error: "Выбранные предметы недоступны." };
-  }
 
   const attribution = await readAttribution();
   const total = snapshot.reduce((sum, i) => sum + (i.price ?? 0), 0);

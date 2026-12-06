@@ -10,7 +10,8 @@ export type InquiryType =
   | "question"
   | "offer"
   | "sell"
-  | "sourcing";
+  | "sourcing"
+  | "waitlist";
 export type InquiryStatus = "new" | "in_progress" | "won" | "lost";
 export type ConditionGrade =
   | "mint"

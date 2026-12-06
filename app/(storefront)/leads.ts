@@ -296,3 +296,62 @@ export async function requestInfo(
   });
   return { ok: true };
 }
+
+/** «Сообщить, если освободится» — лист ожидания на предмет в резерве. */
+export async function waitlistRequest(
+  _prev: LeadState,
+  formData: FormData,
+): Promise<LeadState> {
+  const parsed = contact.safeParse({
+    customer_name: formData.get("customer_name"),
+    phone: formData.get("phone") || undefined,
+    email: formData.get("email") || undefined,
+    telegram: formData.get("telegram") || undefined,
+    message_ru: formData.get("message_ru") || undefined,
+  });
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Проверьте поля" };
+  if (!hasConsent(formData)) return { error: CONSENT_ERROR };
+  if (await leadRateLimited()) return { error: RATE_ERROR };
+  if (!isSupabaseConfigured) return notConfigured();
+
+  const supabase = await createClient();
+  const itemSlug = String(formData.get("item_slug") ?? "");
+  const { data } = await supabase
+    .from("items")
+    .select("id, title_ru, status")
+    .eq("slug", itemSlug)
+    .maybeSingle();
+  const item = data as { id: string; title_ru: string; status: string } | null;
+  if (item?.status === "in_stock") {
+    return { error: "Предмет уже доступен — его можно приобрести на странице." };
+  }
+  if (!item || item.status !== "reserved") return { error: "Предмет недоступен." };
+
+  const message =
+    parsed.data.message_ru?.trim() || `Сообщить, если освободится: ${item.title_ru}`;
+
+  const attribution = await readAttribution();
+  const { error } = await insertWithAttribution(
+    (row) => supabase.from("inquiries").insert(row),
+    {
+      item_id: item.id,
+      type: "waitlist",
+      customer_name: parsed.data.customer_name,
+      phone: parsed.data.phone,
+      email: parsed.data.email,
+      telegram: parsed.data.telegram,
+      message_ru: message,
+      source: "waitlist",
+    },
+    attribution,
+  );
+  if (error) return { error: "Не удалось отправить заявку." };
+
+  await notifyNewInquiry({
+    source: describeAttribution(attribution),
+    name: parsed.data.customer_name,
+    contact: parsed.data.phone ?? parsed.data.email ?? parsed.data.telegram ?? "",
+    item: `лист ожидания · ${item.title_ru}`,
+  });
+  return { ok: true };
+}

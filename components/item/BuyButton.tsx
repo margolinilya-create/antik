@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCart, type CartItem } from "@/lib/cart/store";
+import { WaitlistForm } from "./WaitlistForm";
 import type { ItemStatus } from "@/types/database";
 
 /**
@@ -28,6 +29,20 @@ export function BuyButton({
       >
         Продано
       </button>
+    );
+  }
+
+  if (status === "reserved") {
+    return (
+      <div className="space-y-3">
+        <button
+          disabled
+          className="w-full cursor-not-allowed border border-line px-5 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-faint"
+        >
+          В резерве
+        </button>
+        <WaitlistForm itemSlug={item.slug} />
+      </div>
     );
   }
 
