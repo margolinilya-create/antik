@@ -48,8 +48,10 @@ SQLSTATE P0001) — только перевести в статус «Архив
 
 Год основания, стаж, число сделок, регалии — только то, что подтверждено
 владельцем. Однажды выдуманный «1999 год» уже пришлось вычищать (см. версию
-0.8.0). Контактные и юридические данные в `lib/site.ts` — плейсхолдеры,
-помеченные комментариями; перед боем их заменяет владелец.
+0.8.0). Контакты в `lib/site.ts` (телефон, почта, Telegram, WhatsApp, часы, адрес) — `null`,
+пока владелец не даст настоящие: компоненты выводят только заполненные поля
+(`contactLinks()`). Юридические реквизиты там же — плейсхолдеры с комментариями;
+`pnpm check:launch` падает, пока они и `NEXT_PUBLIC_SITE_URL` не настоящие.
 
 ### 2.5. Тема доставки и страхования снята с витрины
 
@@ -65,6 +67,15 @@ SQLSTATE P0001) — только перевести в статус «Архив
 организации в JSON-LD — `ArtGallery`. Механика «Приобрести» → корзина → заявка
 при этом остаётся (решение владельца, 2026-12-06). Юридические тексты
 (оферта, политика) — исключение: там терминология по закону.
+
+### 2.7. Отзывы — только с источником
+
+Отзыв без источника (`testimonials.source`) на витрине не показываем; под
+отзывом выводится «Источник: …» (со ссылкой, если есть `source_url`, только https).
+`aggregateRating` в JSON-LD строится лишь по опубликованным и проверенным
+(`is_verified`) отзывам и только когда их не меньше пяти
+(`MIN_REVIEWS_FOR_RATING`). Выдуманные отзывы и рейтинг запрещены так же, как
+выдуманные факты (§2.4): в боевой БД все старые демо-отзывы сняты с публикации.
 
 ## 3. Стек
 
@@ -102,19 +113,22 @@ app/
     journal/             журнал (+ [slug], opengraph-image)
     about/ faq/ guarantees/ concierge/ sell/   контентные страницы
     oferta/ politika-konfidencialnosti/        юридические страницы
-    leads.ts             server actions лидов (предложение цены, доп. фото)
+    leads.ts             server actions лидов (цена, фото, подбор, продажа, подписка,
+                         лист ожидания `waitlistRequest`)
   (admin)/admin/         админка (защищена proxy.ts)
-    items/ taxonomy/ inquiries/  CRUD предметов, справочники, заявки
+    items/ taxonomy/ inquiries/ testimonials/  CRUD предметов, справочники, заявки, отзывы
     actions.ts           все server actions админки
   (auth)/login/          вход владельца
-  api/revalidate/        on-demand ISR по Supabase DB-webhook
-  sitemap.ts robots.ts manifest.ts opengraph-image.tsx
+  api/revalidate/        on-demand ISR по Supabase DB-webhook (секрет в x-revalidate-secret)
+  robots.txt/route.ts    robots.txt (текст собирает lib/seo/robots.ts)
+  indexnow-key.txt/route.ts  файл ключа IndexNow
+  sitemap.ts manifest.ts opengraph-image.tsx
   error.tsx not-found.tsx loading.tsx globals.css layout.tsx
 
 components/
   catalog/   ItemCard, FacetSidebar, SortSelect
-  item/      Gallery, BuyButton, MakeOffer, RequestMedia, FavoriteButton,
-             RelatedItems, RecentlyViewed
+  item/      Gallery, BuyButton, MakeOffer, RequestMedia, WaitlistForm,
+             FavoriteButton, RelatedItems, RecentlyViewed
   search/    SearchOverlay (лупа в шапке)
   layout/    SiteHeader, SiteFooter, TrustBar, CartLink, FavoritesLink
   marketing/ GuaranteesStrip, TrustBadges, Testimonials, Newsletter,
@@ -122,9 +136,12 @@ components/
              CookieBanner, CookieSettingsButton, ConsentCheckbox
   journal/   JournalCard, JournalRow, JournalCover
   admin/     ItemForm, ImageUploader, TaxonomyEditor, AddTermForm,
+             TestimonialEditor, AddTestimonialForm,
              InquiryStatusSelect, InquiryNote, StatusBadge, ...
   seo/       JsonLd, Breadcrumbs
-  analytics/ YandexMetrica, GoogleAnalytics
+  analytics/ Analytics (шлюз согласия), YandexMetrica, GoogleAnalytics,
+             AttributionCapture, TrackedLink
+  ui/        PageSpinner (индикатор загрузки каталога и поиска)
   content/   RichText
 
 lib/
@@ -135,22 +152,31 @@ lib/
   validation/ item.ts, inquiry.ts (Zod-схемы)
   cart/store.ts, favorites/store.ts   (Zustand + localStorage)
   admin/errors.ts  человекочитаемые ошибки сохранения предмета (23505/23514/42501)
+  safe-next-path.ts  `safeNextPath`: адрес возврата после входа — только этот сайт
+  revalidate/webhook.ts  схема DB-webhook, пути для ревалидации, сравнение секрета
+  indexnow.ts      пинг IndexNow (Яндекс) после изменений витрины
+  consent.ts       выбор согласия «Принять все» / «Только необходимые», «Настройки cookie»
+  reload.ts        перезагрузка документа при отзыве согласия (подменяется в тестах)
+  analytics.ts     цели Метрики (`reachGoal`, `useGoalOnSuccess`)
+  attribution.ts attribution-server.ts  first-touch атрибуция заявок
+  seo/robots.ts    текст robots.txt (Clean-param), noindex для *.vercel.app
+  validation/testimonial.ts  Zod-схема отзыва
   redirects.ts     карта старых адресов → новые для 308 в proxy.ts (кеш 5 мин)
   seo/jsonld.ts   Product+Offer, BreadcrumbList, Organization, FAQ
   format/index.ts цена, размеры, подписи состояний и статусов
   site.ts env.ts notify.ts ratelimit.ts logger.ts utils.ts
-  reload.ts        перезагрузка документа при отзыве согласия (подменяется в тестах)
   journal-art.ts journal-covers.ts
 
 supabase/
   config.jsonc       локальный стек (Supabase CLI 3.5; bucket item-images создаётся сам)
-  migrations/        0001…0020 (см. раздел 6)
+  migrations/        0001…0023 (см. раздел 6)
   seed.sql           таксономии и примеры предметов (для БД «с нуля»)
   seed.test.sql      публичный снимок витрины для локальной БД (`pnpm fixtures:dump`)
   seed.fixtures.sql  только локально: владелец, e2e-фикстура редиректа
-  tests/database/    pgTAP: RLS, жизненный цикл, редиректы, save_item, цена «по запросу»
+  tests/database/    pgTAP: RLS, жизненный цикл, редиректы, save_item, цена «по запросу», отзывы, атрибуция, лист ожидания
 
-scripts/       dump-fixtures.mjs — выгрузка публичных данных в seed.test.sql
+scripts/       dump-fixtures.mjs — выгрузка публичных данных в seed.test.sql;
+               check-launch.mjs — проверка готовности к запуску (`pnpm check:launch`)
 
 .claude/       skills/ (vendored-скиллы), agents/ (проектные агенты), hooks/, settings.json
 docs/plans/    планы работ (общий — 2026-12-06-vitrina-roadmap.md); docs/specs/ — спеки
@@ -172,10 +198,10 @@ tests/         unit (Vitest) и e2e (Playwright, включая визуальн
 | `item_materials` `item_techniques` | связи многие-ко-многим |
 | `slug_redirects` | старые адреса → новые (308), RLS: чтение публично, запись админом |
 | `item_images` | фото предмета: `storage_path`, `alt_ru`, размеры, blurhash |
-| `inquiries` | заявки покупателей (все типы лидов) |
+| `inquiries` | заявки покупателей (все типы лидов, включая `waitlist`); `attribution` jsonb — источник первого визита |
 | `profiles` | роли пользователей (`owner` — админ) |
-| `subscribers` | подписка на новинки |
-| `testimonials` | отзывы (питают агрегированный рейтинг в JSON-LD) |
+| `subscribers` | подписка на новинки; `attribution` jsonb |
+| `testimonials` | отзывы: `source`, `source_url` (только https), `is_verified`, рейтинг 1–5 (констрейнт); проверенные питают рейтинг в JSON-LD (§2.7) |
 | `journal_posts` | статьи журнала |
 | `collections` `collection_items` | **не используются** — код подборок удалён в 0.10.0, таблицы остались в БД |
 
@@ -186,6 +212,7 @@ tests/         unit (Vitest) и e2e (Playwright, включая визуальн
 `is_featured`, `published_at`, `sold_at`, `archived_at`, `seo_title` `seo_description`.
 
 Даты статусов (`published_at`, `sold_at`, `archived_at`) ставит триггер БД, не код.
+`attribution` (в `inquiries` и `subscribers`) — объект не больше 2 КБ (проверяют insert-политики).
 Инвариант: `price_on_request = true` ⇒ `price is null` (check-констрейнт, Zod-refine,
 по умолчанию новые предметы «по запросу») — цена скрытого предмета не хранится вовсе.
 
@@ -219,6 +246,13 @@ RLS включён везде (RLS-first). Публично читаются т�
 | `0018_slug_redirects.sql` | `slug_redirects`, `record_slug_redirect`, триггеры смены slug, занятия адреса, архива и удаления |
 | `0019_save_item_rpc.sql` | RPC `save_item` (предмет + материалы + техники в одной транзакции), `set_primary_image` |
 | `0020_price_on_request.sql` | обнуление цены у «по запросу», констрейнт `items_price_on_request_hides_price` |
+| `0021_testimonials_verified.sql` | `testimonials.source`, `source_url`, `is_verified`, констрейнт рейтинга 1–5 |
+| `0022_attribution.sql` | `inquiries.attribution`, `subscribers.attribution` (jsonb ≤ 2 КБ в insert-политиках) |
+| `0023_inquiry_waitlist.sql` | значение `waitlist` в `inquiry_type` |
+
+Статус в боевой БД: 0017–0020 применены; **0021–0023 написаны и проверены локально, но в
+боевую БД ещё не применены** — их применяют при выкатке через MCP `apply_migration`, до
+мержа кода в `main` (см. §14).
 
 Номер 0008 пропущен исторически — это не ошибка, не заполняйте.
 
@@ -236,23 +270,42 @@ RLS включён везде (RLS-first). Публично читаются т�
 
 ## 8. SEO
 
-- SSG + ISR (`revalidate = 3600`) плюс on-demand ревалидация через
-  `app/api/revalidate` по Supabase DB-webhook (заголовок с `REVALIDATE_SECRET`).
+- SSG + ISR (`revalidate = 3600`) плюс on-demand ревалидация: админка ревалидирует
+  сама, а `app/api/revalidate` принимает стандартный Supabase DB-webhook
+  (`{ type, table, record, old_record }`; таблицы `items`, `categories`, `eras`,
+  `makers`, `journal_posts`) с секретом в заголовке `x-revalidate-secret`
+  (сравнение за постоянное время; 401 при чужом секрете, 400 при кривом теле).
+  Вебхук нужен для правок мимо админки.
+- IndexNow: `lib/indexnow.ts` после ревалидации и действий админки шлёт POST на
+  `yandex.com/indexnow` (через `after()`, ошибки только в лог); работает лишь с
+  `INDEXNOW_KEY`, на боевом деплое и на своём домене (не `*.vercel.app`). Ключ
+  отдаёт `/indexnow-key.txt`.
+- `robots.txt` — route handler `app/robots.txt/route.ts` (текст — `buildRobotsTxt` в
+  `lib/seo/robots.ts`): Disallow `/admin /api /cart /login`, Clean-param для `utm_*`,
+  `yclid`, `gclid`, `fbclid`, `_openstat`, `from` и для `sort` на `/catalog`, Sitemap.
+  Копии на `*.vercel.app` получают `X-Robots-Tag: noindex`, если у сайта есть свой
+  домен (`vercelNoindexHeaders` в `next.config.ts`).
+- Несуществующие `/item|category|era|maker|journal/:slug` отвечают настоящим 404 с
+  `noindex` (в сыром HTML ровно один robots-мета); корневого `app/loading.tsx` нет —
+  индикатор загрузки (`components/ui/PageSpinner.tsx`) только у `catalog/` и `search/`.
 - Микроразметка в `lib/seo/jsonld.ts`: Product + Offer, BreadcrumbList,
   Organization / ArtGallery (`@id …/#gallery`) с агрегированным рейтингом, FAQPage,
   SearchAction.
-- `sitemap.ts` и `robots.ts` генерируются из БД.
+- `sitemap.ts` генерируется из БД; `robots.txt` — route handler (см. выше).
 - OG-картинки: дефолтная для сайта, динамические для предмета и статьи
   (Satori — в шаблонах допустим только один текстовый узел на элемент, иначе
   падает на `display:flex`).
 - Страницы поиска и корзины закрыты от индексации.
+- `aggregateRating` в Organization / ArtGallery — только от пяти проверенных отзывов (§2.7).
 - Смена slug (предмет после первой публикации, категория, эпоха, мастер, статья
   журнала) и архивация опубликованного предмета пишут старый адрес в
   `slug_redirects`; `proxy.ts` отвечает 308 для `/item|category|era|maker|journal/:slug`
   (`lib/redirects.ts`: кеш 5 мин, таймаут 1,5 с, при сбое Supabase сайт работает без
   редиректов). Архив ведёт на категорию предмета (`/catalog`, если её нет); при переезде архивного предмета в другой раздел алиасы переписываются на новый. Запись, снова занявшая адрес (вставка или переименование, в т. ч. черновика), снимает алиас с этим адресом. Удаление раздела/эпохи/мастера/статьи уводит ведущие на него алиасы в `/catalog` (`/journal` для статей). Почему в
-  `proxy.ts`, а не в страницах: из-за `app/loading.tsx` страницы стримятся, и
-  `permanentRedirect()` дал бы meta-тег, а не 308.
+  `proxy.ts`, а не в страницах: редирект отдаётся до рендера, это настоящий 308 без
+  стриминга и с кешем карты (раньше из-за корневого `app/loading.tsx` страницы
+  стримились и `permanentRedirect()` давал meta-тег; файл удалён, редиректы по-прежнему
+  живут в `proxy.ts`).
 - Редиректы удалённых разделов держат старые адреса живыми: `/checkout → /cart`,
   `/prodano → /catalog`.
 
@@ -269,29 +322,47 @@ RLS включён везде (RLS-first). Публично читаются т�
 | Подбор под запрос | `SourcingForm`, `/concierge` |
 | Продать / оценка | `SellForm`, `/sell` |
 | Подписка на новинки | `Newsletter` (в `subscribers`) |
+| Лист ожидания | `WaitlistForm` на карточке предмета в статусе `reserved` (`waitlistRequest`, тип `waitlist`) |
+
+Предмет в резерве: вместо «Приобрести» — неактивная «В резерве» и форма «Сообщить, если
+освободится». Корзина принимает только `in_stock` и называет недоступные предметы.
+
+**Согласие и аналитика.** Баннер даёт выбор «Принять все» / «Только необходимые»
+(`lib/consent.ts`, `localStorage` `antik-cookie-consent`; старое значение `"1"` = всё).
+`components/analytics/Analytics.tsx` подключает Яндекс Метрику (счётчик 114910294, новый
+`tag.js`, Вебвизор) и GA только после «Принять все» и только на точном боевом хосте;
+формы помечены `ym-hide-content`. Изменить или отозвать выбор — «Настройки cookie» в
+подвале (ниже).
+
+**Цели Метрики** (`lib/analytics.ts`: `reachGoal`, `useGoalOnSuccess`; ссылки —
+`TrackedLink`): `lead_cart` (корзина), `lead_offer`, `lead_media`, `lead_sell`,
+`lead_sourcing`, `lead_waitlist`, `subscribe` — после успешной отправки формы;
+`phone_click`, `email_click`, `messenger_click` — клики по контактам (подвал,
+`ContactChannels`). Сами цели создаёт владелец в интерфейсе Метрики (тип «JavaScript-событие»).
+
+**Атрибуция first-touch.** `AttributionCapture` по «Принять все» на боевом хосте пишет
+cookie `reliqua_ft` (90 дней) из снимка страницы входа (UTM, `yclid`/`gclid`, домен
+реферера, посадочная); при «Только необходимых» cookie удаляется. Заявки читают её через
+`readAttribution()` (`lib/attribution-server.ts`) и пишут в `attribution`;
+`insertWithAttribution()` при ошибке повторяет вставку без атрибуции — атрибуция
+никогда не блокирует заявку. Источник виден в списке заявок админки и в Telegram («Источник: …»).
 
 Публичные формы защищены rate-limit (`lib/ratelimit.ts`, Upstash; без ключей
 деградирует в no-op) и требуют согласия на обработку данных (`ConsentCheckbox`,
 152-ФЗ).
 
-### Согласие на cookie
+### Изменить или отозвать согласие на cookie
 
-Отдельное от `ConsentCheckbox` согласие — на аналитические cookie (152-ФЗ). Выбор
-посетителя хранится в `localStorage["antik-cookie-consent"]`: `all` («Принять все»)
-или `necessary` («Только необходимые»); старое значение `"1"` читается как `all`.
-Логика — в `lib/consent.ts`; любое изменение выбора — событие `reliqua:consent` на
-`window`, между вкладками — `storage`.
+Согласие на аналитические cookie (отдельное от `ConsentCheckbox`) по 152-ФЗ отзывается в
+любой момент. Что включает «Принять все» — выше: «Согласие и аналитика», «Атрибуция
+first-touch». Любое изменение выбора — событие `reliqua:consent` на `window`, между
+вкладками — `storage`; `reachGoal` (`lib/analytics.ts`) без `all` ничего не отправляет.
 
-- Пока выбора нет, внизу экрана показан `CookieBanner` с двумя кнопками.
-- Только при `all` и только на боевом хосте (`analyticsAllowed`: не localhost и не
-  превью) грузятся Метрика и GA (`components/analytics/Analytics.tsx`) и пишется
-  кука first-touch атрибуции `reliqua_ft` (`AttributionCapture`). `reachGoal`
-  (`lib/analytics.ts`) без `all` ничего не отправляет.
-- **Изменить или отозвать выбор можно в любой момент**: кнопка «Настройки cookie» в
-  нижней строке подвала (`CookieSettingsButton` → `openConsentSettings()`) снова
-  открывает тот же баннер и показывает текущий выбор; фокус переходит в баннер и после
-  выбора возвращается к кнопке. Сохранённый выбор действует, пока посетитель не выберет
-  заново; состояние «настройки открыты» живёт только в памяти — новых ключей в хранилище нет.
+- **«Настройки cookie»** в нижней строке подвала (`CookieSettingsButton` →
+  `openConsentSettings()`) снова открывают тот же баннер и показывают текущий выбор; фокус
+  переходит в баннер и после выбора возвращается к кнопке. Сохранённый выбор действует,
+  пока посетитель не выберет заново; состояние «настройки открыты» живёт только в памяти —
+  новых ключей в хранилище нет.
 - **Отзыв** (`all` → `necessary`): `AttributionCapture` сразу удаляет `reliqua_ft`; если
   счётчики уже загружены в документе, `Analytics` перезагружает страницу (`lib/reload.ts`:
   `next/script` не выгружает загруженный скрипт), и следующая загрузка идёт без аналитики.
@@ -311,7 +382,9 @@ RLS включён везде (RLS-first). Публично читаются т�
 - **Справочники** (`/admin/taxonomy`) — категории, эпохи, мастера, материалы,
   техники: название, slug, порядок, SEO-поля и тексты лендингов. Удаление
   возможно только для неиспользуемых записей — иначе БД вернёт ошибку.
-- **Заявки** — статусы и заметки по лидам.
+- **Отзывы** (`/admin/testimonials`) — создание, правка, удаление; поля источника,
+  ссылки на источник и «проверен» (§2.7).
+- **Заявки** — статусы и заметки по лидам; показан источник визита (атрибуция).
 
 Изменения ревалидируют затронутые страницы витрины.
 
@@ -325,7 +398,12 @@ RLS включён везде (RLS-first). Публично читаются т�
 `TELEGRAM_CHAT_ID`, `NEXT_PUBLIC_YANDEX_METRICA_ID`, `NEXT_PUBLIC_GA_ID`,
 `NEXT_PUBLIC_YANDEX_VERIFICATION`, `NEXT_PUBLIC_GOOGLE_VERIFICATION`,
 `SENTRY_DSN`, `NEXT_PUBLIC_SENTRY_DSN`, `UPSTASH_REDIS_REST_URL`,
-`UPSTASH_REDIS_REST_TOKEN`.
+`UPSTASH_REDIS_REST_TOKEN`, `INDEXNOW_KEY` (ключ публичный по протоколу IndexNow; без него
+пинг выключен).
+
+В `.env.production` лежит `NEXT_PUBLIC_YANDEX_METRICA_ID=114910294`;
+`NEXT_PUBLIC_SITE_URL` там остаётся закомментированным, пока к Vercel не привязан
+reliqua.ru (до тех пор адрес берётся из Vercel).
 
 `NEXT_PUBLIC_SUPABASE_STORAGE_URL` — необязательный, база URL картинок, если они
 лежат не в проекте из `NEXT_PUBLIC_SUPABASE_URL` (нужен только локальным запускам).
@@ -347,6 +425,8 @@ pnpm test             юнит-тесты (Vitest)
 pnpm test:e2e         E2E и визуальные (Playwright)
 pnpm test:e2e:update  перегенерировать визуальные снимки
 pnpm test:all         всё сразу
+pnpm check:launch     проверка готовности к запуску: падает, пока контакты, реквизиты
+                      и NEXT_PUBLIC_SITE_URL — плейсхолдеры
 pnpm fixtures:dump    обновить supabase/seed.test.sql (читает .env.production,
                       только публичные данные через anon-ключ)
 npx supabase start    локальный стек (Docker)
@@ -359,8 +439,15 @@ npx supabase test db         pgTAP-тесты (supabase/tests/database)
 `tests/e2e/global-setup.ts` падает, если env или сборка `.next` указывают на
 `https://<x>.supabase.co`. Обход — `E2E_ALLOW_REMOTE=1`, только осознанно.
 
+Флаги и фильтры Playwright передаются через `pnpm exec playwright test …`
+(например `--trace off`, `-g "название"`, `--update-snapshots`).
+
 Перед коммитом заметных изменений: `pnpm lint` и `pnpm build`. При правках
-вёрстки — `pnpm test:e2e`, снимки обновлять осознанно.
+вёрстки — `pnpm test:e2e`, снимки обновлять осознанно. Допуск снимков — 2 % пикселей
+(`maxDiffPixelRatio`), картинки замаскированы: смена данных (счётчики, фасеты) в него
+укладывается, и тест остаётся зелёным. Поэтому после смены `seed.test.sql` перегенерировать
+все снимки — `pnpm exec playwright test --update-snapshots=all` (`pnpm test:e2e:update`
+перезаписывает только упавшие) — и смотреть, что изменилось.
 
 E2E-фикстуры не привязаны к демо-слагам из `seed.sql`: предмет для проверок
 берётся первым из каталога, см. `tests/e2e/helpers.ts`. CI (`.github/workflows/ci.yml`)
@@ -369,12 +456,14 @@ E2E-фикстуры не привязаны к демо-слагам из `seed
 ## 13. Настройка БД с нуля
 
 1. Создать проект Supabase, заполнить `.env` по `.env.example`.
-2. Применить миграции по порядку: `0001` → `0020`, затем `seed.sql`.
+2. Применить миграции по порядку: `0001` → `0023`, затем `seed.sql`.
 3. Создать публичный bucket `item-images` в Storage.
 4. Зарегистрировать пользователя в Auth → вставить строку в `profiles`
    с `role = 'owner'`.
-5. Настроить DB-webhook на `items` / `journal_posts` → `POST /api/revalidate`
-   с секретом.
+5. По желанию настроить DB-webhook Supabase на `items` / `journal_posts` (и справочники) →
+   `POST /api/revalidate` со стандартным телом `{ type, table, record, old_record }` и
+   секретом в заголовке `x-revalidate-secret` (значение `REVALIDATE_SECRET`). Админка
+   ревалидирует сама, вебхук нужен для правок мимо неё.
 
 ### Локально
 
@@ -395,10 +484,21 @@ E2E-фикстуры не привязаны к демо-слагам из `seed
 
 - Таблицы `collections` и `collection_items` остались в БД после удаления кода
   подборок (0.10.0). Дропать миграцией — по решению владельца.
-- Контактные и юридические данные в `lib/site.ts` — плейсхолдеры.
+- Контакты в `lib/site.ts` — `null`, юридические реквизиты — плейсхолдеры; владелец даёт
+  настоящие, `pnpm check:launch` должен стать зелёным.
+- Миграции 0021–0023 ещё не применены в боевой БД (§6, порядок — в конце этого раздела).
 - Онлайн-оплаты нет и не планируется (решение владельца, 2026-12-06): витрина работает через заявки.
 - Номер миграции 0008 пропущен.
-- `BuyButton` пока не учитывает статус `reserved` — ждёт лист ожидания (Фаза 2).
+- Запуск на reliqua.ru, шаги владельца: привязать домен в Vercel и прописать DNS у REG.RU;
+  после «Valid Configuration» задать `NEXT_PUBLIC_SITE_URL` и `INDEXNOW_KEY`; создать цели
+  в Метрике (идентификаторы — §9); подтвердить сайт в Яндекс Вебмастере и Google Search
+  Console (коды — `NEXT_PUBLIC_YANDEX_VERIFICATION`, `NEXT_PUBLIC_GOOGLE_VERIFICATION`) и
+  отправить sitemap.
+- Политика конфиденциальности не описывает аналитику, cookie источника визита и отзыв
+  согласия кнопкой «Настройки cookie» в подвале — абзац пишет владелец/юрист (юридический
+  текст, в коде не менять).
+- Известная нестабильность сборки: `next/font/google` иногда не скачивает шрифты (Vercel, CI,
+  локально) — помогает повторная сборка.
 - Миграции в боевой БД применялись через MCP и имеют timestamp-версии, а не `00NN`.
   **Никогда не `supabase db push` в прод** — новые миграции применяются точечно через MCP `apply_migration`.
   Порядок: сначала миграция в БД, потом мерж кода в `main`. На миграции с `delete`/`revoke`
@@ -419,8 +519,9 @@ E2E-фикстуры не привязаны к демо-слагам из `seed
 6. ✅ Безопасность данных: тесты на
    локальном Supabase, архив вместо удаления, редиректы slug, транзакционное сохранение,
    цена «по запросу» не утекает (0.13.0)
-7. ⬜ Запуск на reliqua.ru: домен, ревалидация, IndexNow, честные отзывы, аналитика по согласию,
-   цели и атрибуция заявок (0.14.0)
+7. ✅ Запуск на reliqua.ru — код: ревалидация, IndexNow, robots/Clean-param, честные отзывы,
+   аналитика по согласию, цели и атрибуция заявок, лист ожидания (0.14.0). Осталось владельцу:
+   домен и DNS, контакты и реквизиты, цели в Метрике, Вебмастер/GSC, абзац в политике (§14)
 8. ⬜ Витрина уровня топ-галерей: лайтбокс, состояние, мессенджеры, «поделиться» (0.15.0)
 9. ⬜ Админка владельца: журнал, подписчики, мастера, пагинация, фото, заявка → резерв (0.16.0)
 
@@ -461,20 +562,40 @@ E2E-фикстуры не привязаны к демо-слагам из `seed
 Версии проставлены ретроспективно по вехам разработки и не соответствуют
 git-тегам. Номер в `package.json` совпадает с последней записью здесь.
 
-### [0.14.0] — 2026-12-06 · `3f82a82`, `67a90e0`, `be02a12`; фаза 2: `5a35ac3`…`0679943`
-Фаза 2 «Запуск на reliqua.ru» — в работе по плану `docs/plans/2026-12-06-faza-2-zapusk.md`;
-итоговую запись и разделы выше (§2, §5–§8, §10–§12, §14, §15) дописывает Task 13 плана.
-Уже в коде: `next` после входа — только на этот же сайт; настоящий 404 с noindex; robots.txt
-с Clean-param и noindex для копий на vercel.app; ревалидация по DB-webhook; IndexNow; честные
-отзывы (источник, проверка, рейтинг от 5 проверенных) и их редактор в админке; выдуманные
-контакты убраны до настоящих, `pnpm check:launch`; Метрика и GA только по согласию, цели
-Метрики, first-touch атрибуция заявок; лист ожидания для предметов в резерве. Миграции
-0021–0023 (отзывы, атрибуция, тип заявки `waitlist`) — в боевую БД по разделу «Выкатка» плана.
-- **Согласие на cookie можно изменить или отозвать в любой момент** (152-ФЗ). «Настройки
-  cookie» в подвале снова открывают баннер с текущим выбором. Отзыв «Принять все» →
-  «Только необходимые» сразу удаляет куку атрибуции, а если счётчики уже загружены —
-  перезагружает страницу, и дальше аналитики нет; цели без согласия не уходят. Новых
-  ключей в хранилище нет. Подробно — §9 «Согласие на cookie».
+### [0.14.0] — 2026-12-06 · `4466879`, `efad484`, `c385faa`, `9adfda6`, `5967c19`, `ef9529c`, `da8a707`, `7a3c287`, `5f18128`, `0536716`, `e64296a`, `ec95d1c`, `c1c997f`, `c5ce1bf`, `c6d4982`, `0679943`, `3f82a82`, `67a90e0`, `be02a12`
+Фаза 2: код готов к запуску на reliqua.ru. Миграции 0021–0023 написаны и проверены
+локально (pgTAP), **в боевую БД не применены** — выкатка: `apply_migration` по порядку, затем
+мерж кода в `main`.
+- **Вход.** Адрес возврата `next` проверяет `safeNextPath` (разбор URL, только этот сайт;
+  отсекает `//`, `/\`, табы и приёмы с точками).
+- **404 без стриминга.** Корневой `app/loading.tsx` удалён (из-за него ответ был 200 до
+  `notFound()`); индикатор — `PageSpinner` у каталога и поиска; несуществующие slug дают 404
+  и один `noindex`.
+- **Поиск и индексация.** `robots.txt` — route handler с Clean-param для Яндекса;
+  `X-Robots-Tag: noindex` на копиях `*.vercel.app`; IndexNow (`lib/indexnow.ts`, ключ
+  `INDEXNOW_KEY`) после ревалидации и действий админки.
+- **Ревалидация.** `/api/revalidate` принимает стандартный Supabase DB-webhook, секрет в
+  заголовке `x-revalidate-secret`.
+- **Честные отзывы (0021).** Источник, ссылка, признак проверки; рейтинг в JSON-LD — от пяти
+  проверенных; раздел «Отзывы» в админке. В боевой БД демо-отзывы сняты с публикации, 6
+  демо-предметов переведены в черновики (решение владельца).
+- **Контакты.** Выдуманные контакты убраны: поля `null`, пока владелец не даст настоящие;
+  `pnpm check:launch`.
+- **Согласие и аналитика.** «Принять все» / «Только необходимые»; Метрика (114910294) и GA
+  только после согласия и на боевом хосте; цели заявок, подписки и кликов по контактам.
+- **Отзыв согласия.** «Настройки cookie» в подвале снова открывают баннер с текущим выбором —
+  согласие можно изменить или отозвать в любой момент (152-ФЗ). «Принять все» → «Только
+  необходимые» сразу удаляет куку атрибуции, а если счётчики уже загружены — перезагружает
+  страницу, и дальше аналитики нет; цели без согласия не уходят. Новых ключей в хранилище нет.
+  Закрыт хвост «нет интерфейса для смены выбора».
+- **Атрибуция (0022).** Источник первого визита (UTM, yclid/gclid, реферер) в
+  `inquiries.attribution` / `subscribers.attribution`, виден в админке и Telegram; не блокирует заявку.
+- **Лист ожидания (0023).** Предмет в резерве — «В резерве» и форма «Сообщить, если
+  освободится»; корзина принимает только `in_stock`. Закрыт хвост про `BuyButton` и `reserved`.
+- **Снимок витрины.** `supabase/seed.test.sql` пересобран с боевой БД: 30 опубликованных предметов, отзывов 0,
+  все цены «по запросу». Под него обновлён визуальный снимок каталога: 30 предметов вместо 36 и
+  нет фасета «Цена» (цена была только у демо-предмета). Остальные пять снимков сид не меняет; во
+  всех шести обновлена нижняя строка подвала — кнопка «Настройки cookie».
 - **e2e в облачном контейнере** находят Chromium через стабильный симлинк
   `/opt/pw-browsers/chromium` (путь с номером ревизии устаревал).
 
