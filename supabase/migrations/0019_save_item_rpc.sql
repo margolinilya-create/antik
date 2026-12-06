@@ -90,8 +90,18 @@ grant execute on function save_item(uuid, jsonb, uuid[], uuid[]) to authenticate
 
 -- Обложка: одним UPDATE вместо «снять у всех» + «поставить одной».
 create or replace function set_primary_image(p_item_id uuid, p_image_id uuid)
-returns void language sql security invoker set search_path = public as $$
+returns void
+language plpgsql
+security invoker
+set search_path = public
+as $$
+begin
+  -- Чужое или несуществующее фото не должно снять обложку со всех фото предмета.
+  if not exists (select 1 from item_images where id = p_image_id and item_id = p_item_id) then
+    raise exception 'image % does not belong to item %', p_image_id, p_item_id
+      using errcode = 'P0002';
+  end if;
   update item_images set is_primary = (id = p_image_id) where item_id = p_item_id;
-$$;
+end $$;
 revoke execute on function set_primary_image(uuid, uuid) from public, anon;
 grant execute on function set_primary_image(uuid, uuid) to authenticated;

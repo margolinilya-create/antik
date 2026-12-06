@@ -159,8 +159,9 @@ export function ImageUploader({
                 <button
                   type="button"
                   onClick={async () => {
-                    await setPrimaryImage(itemId, img.id);
-                    router.refresh();
+                    const res = await setPrimaryImage(itemId, img.id);
+                    if (res.error) setError(res.error);
+                    else router.refresh();
                   }}
                   className="text-stone-500 hover:text-stone-900"
                 >

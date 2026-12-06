@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(7);
+select plan(12);
 
 insert into auth.users (id, email)
 values ('00000000-0000-4000-8000-0000000000b1', 'pgtap-owner@reliqua.test');
@@ -38,8 +38,30 @@ select throws_ok(format(
 select is((select title_ru from items where slug = 'pgtap-save'), 'Тест 2',
   'неудачный вызов не изменил предмет (атомарность)');
 
+-- set_primary_image: два предмета, у первого два фото.
+select save_item(null, '{"title_ru":"Обложки","slug":"pgtap-cover","status":"draft"}'::jsonb, '{}'::uuid[], '{}'::uuid[]);
+select save_item(null, '{"title_ru":"Чужой","slug":"pgtap-other","status":"draft"}'::jsonb, '{}'::uuid[], '{}'::uuid[]);
+insert into item_images (id, item_id, storage_path, is_primary) values
+  ('40000000-0000-4000-8000-000000000001', (select id from items where slug = 'pgtap-cover'), 'pgtap/a.jpg', true),
+  ('40000000-0000-4000-8000-000000000002', (select id from items where slug = 'pgtap-cover'), 'pgtap/b.jpg', false),
+  ('40000000-0000-4000-8000-000000000003', (select id from items where slug = 'pgtap-other'), 'pgtap/c.jpg', true);
+
+select lives_ok(format($$select set_primary_image(%L, '40000000-0000-4000-8000-000000000002')$$,
+  (select id from items where slug = 'pgtap-cover')), 'set_primary_image меняет обложку');
+select results_eq(
+  $$select id::text from item_images where item_id = (select id from items where slug = 'pgtap-cover') and is_primary$$,
+  array['40000000-0000-4000-8000-000000000002'], 'ровно одна обложка — выбранное фото');
+select throws_ok(format($$select set_primary_image(%L, '40000000-0000-4000-8000-000000000003')$$,
+  (select id from items where slug = 'pgtap-cover')), 'P0002', null, 'фото другого предмета отклоняется');
+select results_eq(
+  $$select id::text from item_images where item_id = (select id from items where slug = 'pgtap-cover') and is_primary$$,
+  array['40000000-0000-4000-8000-000000000002'], 'после отказа обложка не сброшена');
+
 reset role;
 set local role anon;
+select throws_ok(
+  $$select set_primary_image('00000000-0000-4000-8000-000000000000', '40000000-0000-4000-8000-000000000001')$$,
+  '42501', null, 'anon не вызывает set_primary_image');
 select throws_ok(
   $$select save_item(null, '{"title_ru":"x","slug":"pgtap-anon"}'::jsonb, '{}'::uuid[], '{}'::uuid[])$$,
   '42501', null, 'anon не вызывает save_item');

@@ -266,12 +266,21 @@ export async function moveItemImage(
 export async function setPrimaryImage(
   itemId: string,
   imageId: string,
-): Promise<void> {
-  await ensureAdmin();
+): Promise<ActionState> {
+  try {
+    await ensureAdmin();
+  } catch {
+    return { error: "Нет доступа" };
+  }
   const supabase = await createClient();
-  await supabase.rpc("set_primary_image", { p_item_id: itemId, p_image_id: imageId });
+  const { error } = await supabase.rpc("set_primary_image", {
+    p_item_id: itemId,
+    p_image_id: imageId,
+  });
+  if (error) return { error: "Не удалось сменить обложку" };
   await revalidateItem(supabase, itemId);
   revalidatePath("/admin/items");
+  return { ok: true };
 }
 
 export async function updateInquiryStatus(
