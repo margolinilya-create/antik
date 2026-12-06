@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { firstItemPath } from "./helpers";
+import { firstItemPath, firstJournalPath } from "./helpers";
 
 // Pre-dismiss the cookie banner so it doesn't overlay the footer in snapshots.
 test.beforeEach(async ({ page }) => {
@@ -51,4 +51,17 @@ test("visual: home (mobile)", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await snapshot(page, "home-mobile.png");
+});
+
+test("visual: item page (mobile)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(await firstItemPath(page));
+  // Липкая панель на полностраничном снимке встаёт в произвольное место — убираем.
+  await page.addStyleTag({ content: "[data-sticky-cta]{display:none!important}" });
+  await snapshot(page, "item-mobile.png");
+});
+
+test("visual: journal post", async ({ page }) => {
+  await page.goto(await firstJournalPath(page));
+  await snapshot(page, "journal.png");
 });
