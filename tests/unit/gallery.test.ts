@@ -66,6 +66,19 @@ describe("Gallery", () => {
     expect(document.activeElement).toBe(host.querySelector('[data-slide="0"]'));
   });
 
+  it("лента — карусель со слайдами «i из n»; смена фото озвучивается статусом", () => {
+    render([img("a"), img("b"), img("c")]);
+    const carousel = host.querySelector('[aria-roledescription="карусель"]')!;
+    expect(carousel.getAttribute("role")).toBe("region");
+    expect(carousel.getAttribute("aria-label")).toBe("Фото: Ваза");
+    const slides = carousel.querySelectorAll('[role="group"][aria-roledescription="слайд"]');
+    expect([...slides].map((s) => s.getAttribute("aria-label"))).toEqual(["1 из 3", "2 из 3", "3 из 3"]);
+    const status = host.querySelector('[role="status"]')!;
+    expect(status.textContent).toBe("Фото 1 из 3");
+    act(() => host.querySelector<HTMLButtonElement>('[aria-label="Показать фото 3 из 3"]')!.click());
+    expect(status.textContent).toBe("Фото 3 из 3");
+  });
+
   it("без фото — заглушка, без лайтбокса", () => {
     render([]);
     expect(host.querySelector("img")!.getAttribute("src")).toBe("/placeholder.svg");

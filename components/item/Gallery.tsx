@@ -16,7 +16,7 @@ const SIZES = "(max-width: 768px) 100vw, 600px";
 export function Gallery({ images, title }: { images: ItemImage[]; title: string }) {
   const [active, setActive] = useState(0);
   const [lightbox, setLightbox] = useState<number | null>(null);
-  const track = useRef<HTMLUListElement>(null);
+  const track = useRef<HTMLDivElement>(null);
   const n = images.length;
 
   const slide = (i: number) => track.current?.querySelector<HTMLElement>(`[data-slide="${i}"]`) ?? null;
@@ -60,14 +60,22 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
   return (
     <div className="space-y-3">
       <div className="relative">
-        <ul
+        <div
           ref={track}
           onScroll={onScroll}
+          role="region"
+          aria-roledescription="карусель"
           aria-label={`Фото: ${title}`}
           className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] motion-safe:scroll-smooth [&::-webkit-scrollbar]:hidden"
         >
           {images.map((img, i) => (
-            <li key={img.storage_path} className="w-full shrink-0 snap-center">
+            <div
+              key={img.storage_path}
+              role="group"
+              aria-roledescription="слайд"
+              aria-label={`${i + 1} из ${n}`}
+              className="w-full shrink-0 snap-center"
+            >
               <button
                 type="button"
                 data-slide={i}
@@ -86,15 +94,21 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
                   className="object-contain"
                 />
               </button>
-            </li>
+            </div>
           ))}
-        </ul>
+        </div>
         {n > 1 && (
           <p
             aria-hidden
             className="pointer-events-none absolute bottom-3 right-3 bg-bg/85 px-2 py-1 text-[0.65rem] uppercase tracking-[0.14em] text-muted md:hidden"
           >
             {active + 1} / {n}
+          </p>
+        )}
+        {/* Смена фото свайпом, миниатюрой или стрелками озвучивается; пока открыт лайтбокс, говорит его счётчик. */}
+        {n > 1 && (
+          <p role="status" className="sr-only">
+            {lightbox === null ? `Фото ${active + 1} из ${n}` : ""}
           </p>
         )}
       </div>
