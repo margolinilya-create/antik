@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { firstItemPath } from "./helpers";
+import { firstItemPath, scrollPastItemCta } from "./helpers";
 
 // Правки по дизайн-ревью фазы 3: вёрстка витрины на телефоне и цели касания.
 const PHONE = { width: 390, height: 844 };
@@ -131,4 +131,26 @@ test("шапка: у навигаций разные подписи — чита
   await page.goto("/");
   await expect(page.getByRole("navigation", { name: "Коллекция" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Галерея" })).toBeVisible();
+});
+
+test("карточка на телефоне: элемент в фокусе не прячется под липкой панелью", async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto(await firstItemPath(page));
+  const panel = page.locator("[data-sticky-cta]");
+  test.skip((await panel.count()) === 0, "у предмета нет липкой панели");
+  await scrollPastItemCta(page);
+  await expect(panel).toBeVisible();
+  // Ссылка на похожий предмет ниже экрана: Tab-подобный переход фокуса прокручивает к ней.
+  const link = page.locator('main a[href^="/item/"]').last();
+  await link.evaluate((el) => {
+    window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - window.innerHeight + 10);
+  });
+  await link.focus();
+  await page.waitForTimeout(200);
+  const [linkBottom, panelTop] = await page.evaluate(() => {
+    const a = document.activeElement!.getBoundingClientRect();
+    const p = document.querySelector("[data-sticky-cta]")!.getBoundingClientRect();
+    return [a.bottom, p.top];
+  });
+  expect(linkBottom).toBeLessThanOrEqual(panelTop + 1);
 });

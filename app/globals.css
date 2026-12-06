@@ -94,3 +94,11 @@ html:has(dialog[data-lightbox][open]) {
 html:has([data-cookie-banner]) [data-sticky-cta] {
   display: none;
 }
+
+/* Липкая панель карточки на телефоне не закрывает элемент в фокусе (WCAG 2.4.11):
+   прокрутка к фокусу оставляет снизу место под панель. */
+@media (width < 48rem) {
+  html:has([data-sticky-cta]) {
+    scroll-padding-bottom: 5rem;
+  }
+}
