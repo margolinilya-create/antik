@@ -1,51 +1,136 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import { imageUrl } from "@/lib/supabase/storage";
+import { reachGoal } from "@/lib/analytics";
+import { Lightbox } from "./Lightbox";
 import type { ItemImage } from "@/types/database";
 
+const SIZES = "(max-width: 768px) 100vw, 600px";
+
+/**
+ * Фото предмета: лента со scroll-snap (свайп на телефоне), миниатюры, лайтбокс.
+ * Фото целиком — object-contain на bg-surface (CLAUDE.md §2.3).
+ */
 export function Gallery({ images, title }: { images: ItemImage[]; title: string }) {
   const [active, setActive] = useState(0);
-  const cover = images[active] ?? images[0];
+  const [lightbox, setLightbox] = useState<number | null>(null);
+  const track = useRef<HTMLUListElement>(null);
+  const n = images.length;
+
+  const slide = (i: number) => track.current?.querySelector<HTMLElement>(`[data-slide="${i}"]`) ?? null;
+
+  const show = (i: number, behavior: ScrollBehavior = "smooth") => {
+    setActive(i);
+    const el = track.current;
+    el?.scrollTo?.({ left: i * el.clientWidth, behavior });
+  };
+
+  // Текущий слайд — тот, что ближе к началу ленты после свайпа или прокрутки.
+  const onScroll = () => {
+    const el = track.current;
+    if (!el || el.clientWidth === 0) return;
+    const i = Math.round(el.scrollLeft / el.clientWidth);
+    if (i !== active && i >= 0 && i < n) setActive(i);
+  };
+
+  const onSlideKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    const next = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : null;
+    if (next === null || next < 0 || next >= n) return;
+    e.preventDefault();
+    show(next);
+    slide(next)?.focus({ preventScroll: true });
+  };
+
+  const openAt = (i: number) => {
+    setActive(i);
+    setLightbox(i);
+    reachGoal("lightbox_open");
+  };
+
+  if (n === 0) {
+    return (
+      <div className="relative aspect-square bg-surface">
+        <Image src="/placeholder.svg" alt="" fill preload sizes={SIZES} className="object-contain p-10" />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-3">
-      <div className="relative aspect-square overflow-hidden bg-surface">
-        <Image
-          src={imageUrl(cover?.storage_path, { width: 1200 })}
-          alt={cover?.alt_ru ?? title}
-          fill
-          priority
-          sizes="(max-width: 768px) 100vw, 600px"
-          // Contain (not crop) so the full artifact + its condition is visible.
-          className="object-contain"
-        />
+      <div className="relative">
+        <ul
+          ref={track}
+          onScroll={onScroll}
+          aria-label={`Фото: ${title}`}
+          className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] motion-safe:scroll-smooth [&::-webkit-scrollbar]:hidden"
+        >
+          {images.map((img, i) => (
+            <li key={img.storage_path} className="w-full shrink-0 snap-center">
+              <button
+                type="button"
+                data-slide={i}
+                tabIndex={i === active ? 0 : -1}
+                onClick={() => openAt(i)}
+                onKeyDown={(e) => onSlideKey(e, i)}
+                className="relative block aspect-square w-full cursor-zoom-in bg-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+              >
+                <span className="sr-only">Открыть во весь экран: </span>
+                <Image
+                  src={imageUrl(img.storage_path)}
+                  alt={img.alt_ru ?? `${title} — фото ${i + 1}`}
+                  fill
+                  preload={i === 0}
+                  sizes={SIZES}
+                  className="object-contain"
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+        {n > 1 && (
+          <p
+            aria-hidden
+            className="pointer-events-none absolute bottom-3 right-3 bg-bg/85 px-2 py-1 text-[0.65rem] uppercase tracking-[0.14em] text-muted md:hidden"
+          >
+            {active + 1} / {n}
+          </p>
+        )}
       </div>
-      {images.length > 1 && (
+
+      {n > 1 && (
         <div className="grid grid-cols-5 gap-2">
           {images.map((img, i) => (
             <button
               key={img.storage_path}
-              onClick={() => setActive(i)}
-              aria-label={`Фото ${i + 1}`}
-              className={`relative aspect-square overflow-hidden transition-colors ${
-                i === active
-                  ? "border-2 border-accent"
-                  : "border border-line hover:border-muted"
+              type="button"
+              onClick={() => show(i)}
+              aria-label={`Показать фото ${i + 1} из ${n}`}
+              aria-current={i === active ? "true" : undefined}
+              className={`relative aspect-square overflow-hidden bg-surface transition-colors ${
+                i === active ? "border-2 border-accent" : "border border-line hover:border-muted"
               }`}
             >
-              <Image
-                src={imageUrl(img.storage_path, { width: 160 })}
-                alt={img.alt_ru ?? `${title} — фото ${i + 1}`}
-                fill
-                sizes="120px"
-                className="object-contain p-1"
-              />
+              <Image src={imageUrl(img.storage_path)} alt="" fill sizes="120px" className="object-contain p-1" />
             </button>
           ))}
         </div>
       )}
+
+      <Lightbox
+        images={images}
+        title={title}
+        index={lightbox}
+        onIndexChange={(i) => {
+          setLightbox(i);
+          show(i, "instant");
+        }}
+        onClose={() => {
+          setLightbox(null);
+          slide(active)?.focus({ preventScroll: true });
+        }}
+      />
     </div>
   );
 }

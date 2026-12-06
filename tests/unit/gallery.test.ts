@@ -1,0 +1,74 @@
+// @vitest-environment jsdom
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { act, createElement } from "react";
+import { createRoot, type Root } from "react-dom/client";
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+const { reachGoal } = vi.hoisted(() => ({ reachGoal: vi.fn() }));
+vi.mock("@/lib/analytics", () => ({ reachGoal }));
+vi.mock("next/image", () => ({
+  default: (p: { src: string; alt: string }) => createElement("img", { src: p.src, alt: p.alt }),
+}));
+
+import { Gallery } from "@/components/item/Gallery";
+
+beforeAll(() => {
+  HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) {
+    this.setAttribute("open", "");
+  };
+  HTMLDialogElement.prototype.close = function (this: HTMLDialogElement) {
+    this.removeAttribute("open");
+    this.dispatchEvent(new Event("close"));
+  };
+});
+
+const img = (p: string) => ({ storage_path: p, alt_ru: null, width: null, height: null, blurhash: null });
+let root: Root;
+let host: HTMLDivElement;
+beforeEach(() => {
+  host = document.createElement("div");
+  document.body.appendChild(host);
+  root = createRoot(host);
+  reachGoal.mockClear();
+});
+afterEach(() => {
+  act(() => root.unmount());
+  host.remove();
+});
+
+const render = (images: ReturnType<typeof img>[]) =>
+  act(() => root.render(createElement(Gallery, { images, title: "Ваза" })));
+
+describe("Gallery", () => {
+  it("лента слайдов и миниатюры с понятными подписями", () => {
+    render([img("a"), img("b"), img("c")]);
+    expect(host.querySelectorAll("[data-slide]")).toHaveLength(3);
+    expect(host.querySelector('[aria-label="Показать фото 2 из 3"]')).not.toBeNull();
+    expect(host.querySelector('[data-slide="0"]')!.getAttribute("tabindex")).toBe("0");
+    expect(host.querySelector('[data-slide="1"]')!.getAttribute("tabindex")).toBe("-1");
+  });
+
+  it("миниатюра делает фото текущим", () => {
+    render([img("a"), img("b")]);
+    act(() => host.querySelector<HTMLButtonElement>('[aria-label="Показать фото 2 из 2"]')!.click());
+    expect(host.querySelector('[aria-label="Показать фото 2 из 2"]')!.getAttribute("aria-current")).toBe("true");
+    expect(host.querySelector('[aria-label="Показать фото 1 из 2"]')!.hasAttribute("aria-current")).toBe(false);
+  });
+
+  it("клик по фото открывает лайтбокс и шлёт цель; закрытие возвращает фокус на слайд", () => {
+    render([img("a"), img("b")]);
+    act(() => host.querySelector<HTMLButtonElement>('[data-slide="0"]')!.click());
+    expect(host.querySelector("dialog")!.hasAttribute("open")).toBe(true);
+    expect(reachGoal).toHaveBeenCalledWith("lightbox_open");
+    act(() => host.querySelector<HTMLButtonElement>('button[aria-label="Закрыть просмотр"]')!.click());
+    expect(host.querySelector("dialog")!.hasAttribute("open")).toBe(false);
+    expect(document.activeElement).toBe(host.querySelector('[data-slide="0"]'));
+  });
+
+  it("без фото — заглушка, без лайтбокса", () => {
+    render([]);
+    expect(host.querySelector("img")!.getAttribute("src")).toBe("/placeholder.svg");
+    expect(host.querySelector("dialog")).toBeNull();
+  });
+});

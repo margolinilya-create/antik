@@ -84,3 +84,8 @@ body {
 .link-underline:hover {
   background-size: 100% 1px;
 }
+
+/* Пока открыт лайтбокс, страница под ним не прокручивается. */
+html:has(dialog[data-lightbox][open]) {
+  overflow: hidden;
+}

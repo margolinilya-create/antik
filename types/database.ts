@@ -27,6 +27,9 @@ export interface ItemImage {
   width: number | null;
   height: number | null;
   blurhash: string | null;
+  /** Есть у фото карточки предмета (getItemBySlug); в списках не выбирается. */
+  sort_order?: number;
+  is_primary?: boolean;
 }
 
 /** Shape returned by the `search_items` RPC for each list row. */

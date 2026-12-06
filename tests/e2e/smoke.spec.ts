@@ -166,3 +166,21 @@ test("шрифты свои: заголовок и текст набраны з�
     expect(r.loaded).toContain(family);
   }
 });
+
+test("галерея: лайтбокс открывается, листается стрелками, Esc возвращает фокус на фото", async ({ page }) => {
+  await page.goto(await firstItemPath(page));
+  await page.locator('[data-slide="0"]').click();
+  const box = page.locator("dialog[data-lightbox]");
+  await expect(box).toBeVisible();
+  await expect(box.getByRole("button", { name: "Закрыть просмотр" })).toBeFocused();
+  const counter = box.getByText(/^Фото 1 из \d+$/);
+  await expect(counter).toBeVisible();
+  const total = Number((await counter.innerText()).split(" из ")[1]);
+  if (total > 1) {
+    await page.keyboard.press("ArrowRight");
+    await expect(box.getByText(`Фото 2 из ${total}`)).toBeVisible();
+  }
+  await page.keyboard.press("Escape");
+  await expect(box).toBeHidden();
+  await expect(page.locator(`[data-slide="${total > 1 ? 1 : 0}"]`)).toBeFocused();
+});

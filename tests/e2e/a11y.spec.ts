@@ -40,3 +40,12 @@ for (const path of PAGES) {
     await scan(page);
   });
 }
+
+test("a11y: лайтбокс фото", async ({ page }) => {
+  await page.goto(await firstItemPath(page));
+  await page.locator('[data-slide="0"]').click();
+  await expect(page.locator("dialog[data-lightbox]")).toBeVisible();
+  await scan(page, "dialog[data-lightbox]");
+  await page.getByRole("button", { name: "Увеличить фото" }).click();
+  await scan(page, "dialog[data-lightbox]");
+});

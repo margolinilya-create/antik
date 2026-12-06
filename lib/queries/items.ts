@@ -1,6 +1,7 @@
 import "server-only";
 import { createStaticClient } from "@/lib/supabase/static";
 import { isSupabaseConfigured } from "@/lib/env";
+import { orderImages } from "@/lib/images/order";
 import type {
   ItemDetail,
   ItemListRow,
@@ -70,7 +71,7 @@ export async function getItemBySlug(slug: string): Promise<ItemDetail | null> {
        maker:makers(slug, name_ru),
        materials:item_materials(materials(slug, name_ru)),
        techniques:item_techniques(techniques(slug, name_ru)),
-       images:item_images(storage_path, alt_ru, width, height, blurhash)`,
+       images:item_images(storage_path, alt_ru, width, height, blurhash, sort_order, is_primary)`,
     )
     .eq("slug", slug)
     .single();
@@ -86,7 +87,7 @@ export async function getItemBySlug(slug: string): Promise<ItemDetail | null> {
     maker: pickOne(row.maker),
     materials: flattenJoin(row.materials, "materials"),
     techniques: flattenJoin(row.techniques, "techniques"),
-    images: (row.images as ItemDetail["images"]) ?? [],
+    images: orderImages((row.images as ItemDetail["images"]) ?? []),
   } as ItemDetail;
 }
 
