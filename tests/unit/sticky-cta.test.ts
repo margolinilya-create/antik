@@ -14,29 +14,16 @@ vi.mock("@/lib/analytics", () => ({ reachGoal }));
 
 import { StickyItemCta } from "@/components/item/StickyItemCta";
 
-class FakeObserver {
-  static last: FakeObserver | null = null;
-  constructor(public cb: IntersectionObserverCallback) {
-    FakeObserver.last = this;
-  }
-  observe() {}
-  unobserve() {}
-  disconnect() {}
-  takeRecords() {
-    return [];
-  }
-  fire(isIntersecting: boolean, top: number) {
-    act(() => this.cb([{ isIntersecting, boundingClientRect: { top } } as IntersectionObserverEntry], this as never));
-  }
-}
-
 const item = { slug: "test-item", title: "Ваза «Ирис»", price: null, currency: "RUB", price_on_request: true } as const;
 let root: Root;
 let host: HTMLDivElement;
 let cta: HTMLDivElement;
 
 beforeEach(() => {
-  vi.stubGlobal("IntersectionObserver", FakeObserver);
+  vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => {
+    cb(0);
+    return 0;
+  });
   cta = document.createElement("div");
   cta.id = "item-cta";
   document.body.appendChild(cta);
@@ -59,29 +46,36 @@ const render = (status: "in_stock" | "reserved" | "sold") =>
   act(() => root.render(createElement(StickyItemCta, { item: { ...item }, status })));
 
 describe("StickyItemCta", () => {
-  it("видна, только когда блок CTA ушёл вверх за экран", () => {
+  const setBottom = (bottom: number) => {
+    cta.getBoundingClientRect = () => ({ bottom, top: bottom - 200 }) as DOMRect;
+  };
+  const fire = (type: "scroll" | "resize") =>
+    act(() => {
+      window.dispatchEvent(new Event(type));
+    });
+
+  it("видна, только когда блок CTA ушёл вверх за экран (в том числе после прыжка мимо блока)", () => {
+    setBottom(300);
     render("in_stock");
     expect(bar()!.className).toContain("invisible");
-    FakeObserver.last!.fire(false, -240);
+    setBottom(-300);
+    fire("scroll");
     expect(bar()!.className).not.toContain("invisible");
-    FakeObserver.last!.fire(true, 120);
+    setBottom(120);
+    fire("scroll");
     expect(bar()!.className).toContain("invisible");
-    FakeObserver.last!.fire(false, 900); // CTA ещё ниже экрана — панель не нужна
+    setBottom(900); // CTA ещё ниже экрана — панель не нужна
+    fire("scroll");
     expect(bar()!.className).toContain("invisible");
   });
 
-  it("прыжок мимо блока без колбэка наблюдателя: панель показывает событие scroll", async () => {
-    vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => {
-      cb(0);
-      return 0;
-    });
+  it("при монтировании уже прокрученная страница — панель сразу видна; resize пересчитывает", () => {
+    setBottom(-50);
     render("in_stock");
-    expect(bar()!.className).toContain("invisible");
-    cta.getBoundingClientRect = () => ({ bottom: -300, top: -500 }) as DOMRect;
-    act(() => {
-      window.dispatchEvent(new Event("scroll"));
-    });
     expect(bar()!.className).not.toContain("invisible");
+    setBottom(400);
+    fire("resize");
+    expect(bar()!.className).toContain("invisible");
   });
 
   it("«Приобрести»: цель, корзина, оформление", () => {

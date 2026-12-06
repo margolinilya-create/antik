@@ -22,34 +22,27 @@ export function StickyItemCta({ item, status }: { item: CartItem; status: ItemSt
     const target = document.getElementById(ITEM_CTA_ID);
     if (!target) return;
 
-    // Блок кнопок ушёл вверх за экран. Одно условие и для наблюдателя, и для scroll.
+    // Блок кнопок ушёл вверх за экран. Только scroll: наблюдатель пересечений молчит
+    // при прыжке мимо блока (End, якорь ниже, fling), а scroll ловит и его.
     const isAbove = () => target.getBoundingClientRect().bottom < 0;
 
-    // Наблюдатель срабатывает только при смене пересечения: прыжок мимо блока
-    // (End, якорь ниже, fling) её не меняет, поэтому дополнительно слушаем scroll.
-    const io =
-      typeof IntersectionObserver === "undefined"
-        ? null
-        : new IntersectionObserver(([entry]) => {
-            setVisible(!entry.isIntersecting && entry.boundingClientRect.top < 0);
-          });
-    io?.observe(target);
-
     let raf = 0;
-    const onScroll = () => {
+    const update = () => {
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
         setVisible(isAbove());
       });
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    window.addEventListener("scroll", update, { passive: true });
+    // Поворот экрана и смена ширины сдвигают блок без прокрутки.
+    window.addEventListener("resize", update);
+    update(); // начальное состояние: страница могла открыться уже прокрученной (якорь, восстановление)
 
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
       cancelAnimationFrame(raf);
-      io?.disconnect();
     };
   }, [shown]);
 
