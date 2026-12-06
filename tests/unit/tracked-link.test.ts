@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, createElement } from "react";
+import { act, createElement, type ComponentProps } from "react";
 import { createRoot, type Root } from "react-dom/client";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -27,9 +27,13 @@ afterEach(() => {
   document.removeEventListener("click", stopNavigation, true);
 });
 
+// children — отдельным аргументом (react/no-children-prop), а типы требуют их в пропсах: честный каст.
+const link = (props: Omit<ComponentProps<typeof TrackedLink>, "children">, text: string) =>
+  createElement(TrackedLink, props as ComponentProps<typeof TrackedLink>, text);
+
 describe("TrackedLink", () => {
   it("цель без параметров", () => {
-    act(() => root.render(createElement(TrackedLink, { href: "tel:+70000000000", goal: "phone_click", children: "Позвонить" })));
+    act(() => root.render(link({ href: "tel:+70000000000", goal: "phone_click" }, "Позвонить")));
     host.querySelector("a")!.click();
     expect(reachGoal).toHaveBeenCalledWith("phone_click", undefined);
     expect(host.querySelector("a")!.getAttribute("target")).toBeNull();
@@ -39,7 +43,7 @@ describe("TrackedLink", () => {
     const params = { channel: "telegram", place: "item" };
     act(() =>
       root.render(
-        createElement(TrackedLink, { href: "https://t.me/test_channel", goal: "messenger_click", params, children: "Telegram" }),
+        link({ href: "https://t.me/test_channel", goal: "messenger_click", params }, "Telegram"),
       ),
     );
     const a = host.querySelector("a")!;
