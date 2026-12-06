@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { firstItemPath } from "./helpers";
 
 // Правки по дизайн-ревью фазы 3: вёрстка витрины на телефоне и цели касания.
 const PHONE = { width: 390, height: 844 };
@@ -80,4 +81,30 @@ test("«Разделы коллекции» на телефоне: нечётн�
     Math.round(el.parentElement!.getBoundingClientRect().width),
   ]);
   expect(last).toBeGreaterThan(grid * 0.9);
+});
+
+test("карточка на телефоне: тихие ссылки ловят касание и чуть выше/ниже текста (≥ 24 px)", async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto(await firstItemPath(page));
+  const targets = [
+    page.getByRole("button", { name: "Предложи свою цену" }),
+    page.getByRole("button", { name: "Запросить фото / видео" }),
+    page.getByRole("button", { name: "Скопировать ссылку" }),
+  ];
+  const telegram = page.getByRole("link", { name: "Поделиться в Telegram" });
+  if (await telegram.count()) targets.push(telegram);
+  for (const target of targets) {
+    await target.scrollIntoViewIfNeeded();
+    const hits = await target.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      // Поле касания не меньше 24 px: центр ± 12 px попадает в сам элемент.
+      const cy = r.top + r.height / 2;
+      return [cy - 12, cy + 12].map((y) => {
+        const hit = document.elementFromPoint(x, y);
+        return !!hit && (hit === el || el.contains(hit));
+      });
+    });
+    expect(hits, await target.innerText()).toEqual([true, true]);
+  }
 });

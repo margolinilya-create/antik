@@ -4,9 +4,9 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { Link2, Share2 } from "lucide-react";
 import { reachGoal } from "@/lib/analytics";
 import { sharedUrl, shareLinks } from "@/lib/share";
+import { touchArea } from "./styles";
 
-const LINK =
-  "inline-flex items-center gap-1.5 text-[0.7rem] font-medium uppercase tracking-[0.16em] text-muted transition-colors hover:text-ink";
+const LINK = `${touchArea} inline-flex items-center gap-1.5 text-[0.7rem] font-medium uppercase tracking-[0.16em] text-muted transition-colors hover:text-ink`;
 
 const noSubscribe = () => () => {};
 const hasNativeShare = () => typeof navigator.share === "function";
