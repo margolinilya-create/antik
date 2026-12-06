@@ -1,6 +1,7 @@
 import { env } from "@/lib/env";
 import { imageUrl } from "@/lib/supabase/storage";
 import { site } from "@/lib/site";
+import { messengerLinks } from "@/lib/messengers";
 import type { ItemDetail, ItemStatus } from "@/types/database";
 
 /** Map our status to a schema.org availability URL. */
@@ -136,7 +137,13 @@ export function buildOrganizationJsonLd(rating?: {
           },
         }
       : {}),
-    ...(site.telegramHref ? { sameAs: [site.telegramHref] } : {}),
+    // Профили галереи. WhatsApp — номер, а не страница профиля, поэтому не в sameAs.
+    ...(() => {
+      const profiles = messengerLinks(site.channels)
+        .filter((l) => l.kind !== "whatsapp")
+        .map((l) => l.href);
+      return profiles.length > 0 ? { sameAs: profiles } : {};
+    })(),
     // Aggregated from published AND verified testimonials; omitted below the threshold.
     ...(rating && rating.reviewCount >= MIN_REVIEWS_FOR_RATING
       ? {

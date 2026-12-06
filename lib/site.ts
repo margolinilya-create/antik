@@ -1,4 +1,5 @@
 import { env } from "@/lib/env";
+import { messengerLinks, type MessengerChannels, type MessengerKind } from "@/lib/messengers";
 
 /**
  * Central site / brand constants (NAP — name, address, phone). Used by the
@@ -15,9 +16,7 @@ type Site = {
   phoneHref: string | null;
   email: string | null;
   emailHref: string | null;
-  telegram: string | null;
-  telegramHref: string | null;
-  whatsappHref: string | null;
+  channels: MessengerChannels;
   address: {
     region: string;
     city: string;
@@ -49,9 +48,8 @@ export const site: Site = {
   phoneHref: null,
   email: null,
   emailHref: null,
-  telegram: null,
-  telegramHref: null,
-  whatsappHref: null,
+  // Мессенджеры: имя в Telegram, номер WhatsApp, ссылка на профиль MAX. Набор выбирает владелец.
+  channels: { telegram: null, whatsapp: null, max: null },
   address: null,
   hours: null,
   /**
@@ -68,7 +66,7 @@ export const site: Site = {
 };
 
 export type ContactLink = {
-  kind: "phone" | "email" | "telegram" | "whatsapp";
+  kind: "phone" | "email" | MessengerKind;
   label: string;
   href: string;
 };
@@ -78,9 +76,7 @@ export function contactLinks(): ContactLink[] {
   const out: ContactLink[] = [];
   if (site.phone && site.phoneHref) out.push({ kind: "phone", label: site.phone, href: site.phoneHref });
   if (site.email && site.emailHref) out.push({ kind: "email", label: site.email, href: site.emailHref });
-  if (site.telegramHref) out.push({ kind: "telegram", label: "Telegram", href: site.telegramHref });
-  if (site.whatsappHref) out.push({ kind: "whatsapp", label: "WhatsApp", href: site.whatsappHref });
-  return out;
+  return [...out, ...messengerLinks(site.channels)];
 }
 
 export const guarantees = [

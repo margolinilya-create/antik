@@ -6,6 +6,7 @@ import {
   buildOrganizationJsonLd,
   MIN_REVIEWS_FOR_RATING,
 } from "@/lib/seo/jsonld";
+import { site } from "@/lib/site";
 import type { ItemDetail, ItemStatus } from "@/types/database";
 
 function makeItem(over: Partial<ItemDetail> = {}): ItemDetail {
@@ -112,6 +113,17 @@ describe("buildOrganizationJsonLd", () => {
     const ld = buildOrganizationJsonLd() as Record<string, any>;
     expect(ld["@type"]).toBe("ArtGallery");
     expect(ld["@id"]).toMatch(/#gallery$/);
+  });
+
+  it("sameAs — профили Telegram и MAX; WhatsApp — не профиль, в sameAs не идёт", () => {
+    const saved = { ...site.channels };
+    try {
+      site.channels = { telegram: "test_channel", whatsapp: "70000000000", max: "https://max.ru/test" };
+      const org = buildOrganizationJsonLd() as Record<string, any>;
+      expect(org.sameAs).toEqual(["https://t.me/test_channel", "https://max.ru/test"]);
+    } finally {
+      site.channels = saved;
+    }
   });
 
   it("без телефона, почты и адреса в разметке нет telephone, email, address, contactPoint, sameAs", () => {

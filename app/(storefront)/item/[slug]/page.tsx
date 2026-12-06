@@ -11,6 +11,7 @@ import { StickyItemCta } from "@/components/item/StickyItemCta";
 import { ITEM_CTA_ID } from "@/components/item/anchors";
 import type { CartItem } from "@/lib/cart/store";
 import { MakeOffer } from "@/components/item/MakeOffer";
+import { MessengerButtons } from "@/components/item/MessengerButtons";
 import { RequestMedia } from "@/components/item/RequestMedia";
 import { FavoriteButton } from "@/components/item/FavoriteButton";
 import { RelatedItems } from "@/components/item/RelatedItems";
@@ -193,6 +194,9 @@ export default async function ItemPage({
                 <MakeOffer slug={item.slug} />
                 <RequestMedia slug={item.slug} />
               </div>
+            )}
+            {item.status !== "sold" && (
+              <MessengerButtons title={item.title_ru} path={`/item/${item.slug}`} />
             )}
             <FavoriteButton item={row} variant="full" />
           </div>
