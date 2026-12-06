@@ -82,7 +82,7 @@ test("мастер: девиз из справочника виден на ст�
   await setTagline(before);
 });
 
-test("фото: PNG 3000×1000 уменьшается до 2560×853 и ложится в WebP; черновик удаляется", async ({ page }) => {
+test("фото: PNG 3000×1000 уменьшается до 2560×853 и ложится в WebP; удалённое фото и черновик уходят из Storage", async ({ page }) => {
   await loginAsOwner(page);
   await page.goto("/admin/items/new");
   await page.locator('input[name="title_ru"]').fill(`e2e-фото-${Date.now()}`);
@@ -108,9 +108,40 @@ test("фото: PNG 3000×1000 уменьшается до 2560×853 и ложи
   await expect(thumb).toHaveAttribute("data-image-size", "2560×853");
   await expect(thumb.locator("img")).toHaveAttribute("src", /\.webp/);
 
+  // Второе фото: одно удалим кнопкой «Удалить», второе уйдёт вместе с черновиком.
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "second.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(png, "base64"),
+  });
+  await expect(thumb).toHaveCount(2);
+  const files = await thumb.locator("img").evaluateAll((imgs) => imgs.map((i) => i.getAttribute("src") ?? ""));
+  // Превью — render endpoint Storage; файл целиком отдаёт object endpoint того же хоста.
+  const objectUrl = (src: string) => {
+    const m = src.match(/^(https?:\/\/[^/]+)\/storage\/v1\/render\/image\/public\/item-images\/([^?]+)/);
+    if (!m) throw new Error(`Не адрес Storage: ${src}`);
+    return `${m[1]}/storage/v1/object/public/item-images/${m[2]}`;
+  };
+  const [kept, removed] = files.map(objectUrl);
+  for (const url of [kept, removed]) expect((await page.request.get(url)).status()).toBe(200);
+
+  // ADM-3: стрелки порядка — поле касания не меньше 24×24 CSS px.
+  for (const title of ["Левее", "Правее"]) {
+    const box = await page.locator(`button[title="${title}"]`).first().boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(24);
+    expect(box!.height).toBeGreaterThanOrEqual(24);
+  }
+
+  await page.getByRole("button", { name: "Удалить", exact: true }).nth(1).click();
+  await expect(thumb).toHaveCount(1);
+  await expect(page.locator('p[role="alert"]')).toHaveCount(0);
+  expect((await page.request.get(removed)).status(), "удалённое фото не открывается по ссылке").not.toBe(200);
+  expect((await page.request.get(kept)).status()).toBe(200);
+
   await page.getByRole("button", { name: "Удалить черновик" }).click();
   await page.getByRole("button", { name: "Да, удалить" }).click();
   await page.waitForURL(/\/admin\/items$/);
+  expect((await page.request.get(kept)).status(), "файлы удалённого черновика не остаются в Storage").not.toBe(200);
 });
 
 test("журнал: черновик не виден, публикация, превью как на сайте, снятие с публикации", async ({ page }) => {

@@ -17,6 +17,9 @@ import { pingIndexNow } from "@/lib/indexnow";
 import { itemSaveErrorMessage } from "@/lib/admin/errors";
 import { SEO_TAXONOMY, LANDING_TAXONOMY, type TaxonomyTable } from "@/lib/queries/admin";
 import { isBlurDataUrl } from "@/lib/images/blur";
+import { removeStorageFiles } from "@/lib/admin/storage";
+import { IMAGE_BUCKET } from "@/lib/images/upload";
+import { logError } from "@/lib/logger";
 import type { ItemStatus } from "@/types/database";
 
 export interface ActionState {
@@ -104,6 +107,9 @@ export async function saveItem(
   return { ok: true };
 }
 
+/** Список файлов черновика за один запрос: по умолчанию Storage отдаёт 100, у предмета столько не бывает. */
+const DRAFT_FILES_LIMIT = 1000;
+
 /**
  * Жёсткое удаление — только для черновиков, которые ни разу не были на витрине.
  * Опубликованное переводят в статус «Архив»: триггер БД запрещает удаление,
@@ -130,10 +136,15 @@ export async function deleteDraftItem(id: string): Promise<ActionState> {
   const { error } = await supabase.from("items").delete().eq("id", id);
   if (error) return { error: "Не удалось удалить черновик" };
   // Строка уже удалена: осиротевшие файлы невидимы, а осиротевшая строка — нет.
+  // Сбой с файлами — только в лог: черновик удалён, действие уводит в список.
   const prefix = `items/${id}`;
-  const { data: files } = await supabase.storage.from("item-images").list(prefix);
-  if (files?.length) {
-    await supabase.storage.from("item-images").remove(files.map((f) => `${prefix}/${f.name}`));
+  const { data: files, error: listError } = await supabase.storage
+    .from(IMAGE_BUCKET)
+    .list(prefix, { limit: DRAFT_FILES_LIMIT });
+  if (listError || !files) {
+    logError(listError ?? "storage list: нет ответа", { scope: "deleteDraftItem", prefix });
+  } else {
+    await removeStorageFiles(supabase, files.map((f) => `${prefix}/${f.name}`), "deleteDraftItem");
   }
   revalidatePath("/admin/items");
   redirect("/admin/items");
@@ -201,9 +212,21 @@ export async function addItemImage(input: {
   return { ok: true };
 }
 
-export async function deleteItemImage(id: string): Promise<void> {
-  await ensureAdmin();
-  if (!isUuid(id)) return;
+/** Строка удалена, а файл — нет: фото уже не на предмете, но открывается по прямой ссылке. */
+const IMAGE_FILE_NOT_REMOVED =
+  "Фото снято с предмета, но файл не удалось удалить из хранилища — он ещё открывается по прямой ссылке. Ошибка записана в журнал.";
+
+/**
+ * Сначала строка, потом файл: строка без файла — битая картинка на витрине,
+ * файл без строки на сайте не виден.
+ */
+export async function deleteItemImage(id: string): Promise<ActionState> {
+  try {
+    await ensureAdmin();
+  } catch {
+    return { error: "Нет доступа" };
+  }
+  if (!isUuid(id)) return { error: "Фото не найдено" };
   const supabase = await createClient();
   // Resolve the stored path from the row itself — never trust a caller path.
   const { data } = await supabase
@@ -212,20 +235,28 @@ export async function deleteItemImage(id: string): Promise<void> {
     .eq("id", id)
     .single();
   const row = data as { storage_path: string; item_id: string } | null;
-  if (!row) return;
-  await supabase.storage.from("item-images").remove([row.storage_path]);
-  await supabase.from("item_images").delete().eq("id", id);
+  if (!row) return { error: "Фото не найдено" };
+  const { error } = await supabase.from("item_images").delete().eq("id", id);
+  if (error) return { error: "Не удалось удалить фото" };
   // Удалили обложку — первой становится следующая (обложка = первое фото).
-  const { data: rest } = await supabase
+  // Сбой выравнивания не отменяет удаление: порядок поправит следующая перестановка.
+  const { data: rest, error: restError } = await supabase
     .from("item_images")
     .select("id, sort_order, is_primary")
     .eq("item_id", row.item_id);
+  if (restError) logError(restError, { scope: "deleteItemImage", itemId: row.item_id });
   const restIds = orderImages((rest as ImageOrderRow[] | null) ?? []).map((i) => i.id);
   if (restIds.length > 0) {
-    await supabase.rpc("reorder_item_images", { p_item_id: row.item_id, p_image_ids: restIds });
+    const { error: reorderError } = await supabase.rpc("reorder_item_images", {
+      p_item_id: row.item_id,
+      p_image_ids: restIds,
+    });
+    if (reorderError) logError(reorderError, { scope: "deleteItemImage", itemId: row.item_id });
   }
+  const fileRemoved = await removeStorageFiles(supabase, [row.storage_path], "deleteItemImage");
   await revalidateItem(supabase, row.item_id);
   revalidatePath("/admin/items");
+  return fileRemoved ? { ok: true } : { error: IMAGE_FILE_NOT_REMOVED };
 }
 
 type ImageOrderRow = { id: string; sort_order: number; is_primary: boolean };

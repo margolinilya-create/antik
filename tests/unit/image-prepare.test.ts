@@ -9,7 +9,7 @@ import {
   type ImageCodec,
 } from "@/lib/images/prepare";
 import { blurPlaceholder, isBlurDataUrl } from "@/lib/images/blur";
-import { uploadPrepared } from "@/lib/images/upload";
+import { registerUpload, uploadPrepared } from "@/lib/images/upload";
 
 const BLUR = "data:image/webp;base64,UklGRiQAAABXRUJQ";
 
@@ -119,5 +119,31 @@ describe("uploadPrepared", () => {
     const sb = { storage: { from: () => ({ upload: async () => ({ error: { message: "x" } }) }) } } as unknown as SupabaseClient;
     const img = { blob: new Blob(["x"], { type: "image/jpeg" }), width: 1, height: 1, blurDataUrl: null };
     await expect(uploadPrepared(sb, "journal/p1", img)).rejects.toBeInstanceOf(UploadError);
+  });
+});
+
+describe("registerUpload", () => {
+  const client = (remove: (paths: string[]) => Promise<unknown>) =>
+    ({ storage: { from: () => ({ remove }) } }) as unknown as SupabaseClient;
+
+  it("действие приняло файл — файл не трогаем, результат как есть", async () => {
+    const remove = vi.fn(async () => ({ data: [], error: null }));
+    expect(await registerUpload(client(remove), "items/i1/a.webp", async () => ({ ok: true }))).toEqual({ ok: true });
+    expect(remove).not.toHaveBeenCalled();
+  });
+
+  it("действие отказало — только что загруженный файл удаляется, ошибка та же", async () => {
+    const remove = vi.fn(async () => ({ data: [{}], error: null }));
+    const res = await registerUpload(client(remove), "items/i1/a.webp", async () => ({ error: "Не удалось сохранить изображение" }));
+    expect(res).toEqual({ error: "Не удалось сохранить изображение" });
+    expect(remove).toHaveBeenCalledWith(["items/i1/a.webp"]);
+  });
+
+  it("удаление сорвалось — ошибка действия не теряется (best effort)", async () => {
+    const remove = vi.fn(async () => {
+      throw new Error("network");
+    });
+    const res = await registerUpload(client(remove), "journal/p1/a.webp", async () => ({ error: "Нет доступа" }));
+    expect(res).toEqual({ error: "Нет доступа" });
   });
 });

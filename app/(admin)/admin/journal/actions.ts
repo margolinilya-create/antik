@@ -10,6 +10,7 @@ import { journalPaths, nextPublishedAt } from "@/lib/admin/journal";
 import { journalSaveErrorMessage } from "@/lib/admin/errors";
 import { isUuid } from "@/lib/admin/ids";
 import { pingIndexNow } from "@/lib/indexnow";
+import { removeStorageFiles } from "@/lib/admin/storage";
 import { slugify } from "@/lib/utils";
 import type { ActionState } from "@/app/(admin)/admin/actions";
 
@@ -112,8 +113,9 @@ export async function setJournalCover(postId: string, storagePath: string | null
   const { error } = await supabase.from("journal_posts").update({ cover_path: storagePath }).eq("id", postId);
   if (error) return { error: "Не удалось сохранить обложку" };
   const old = before.cover_path;
+  // Обложка уже сменилась: сбой удаления старого файла — только в лог.
   if (old && old !== storagePath && old.startsWith(prefix)) {
-    await supabase.storage.from("item-images").remove([old]);
+    await removeStorageFiles(supabase, [old], "setJournalCover");
   }
   applyPaths(
     journalPaths({

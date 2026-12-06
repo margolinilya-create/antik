@@ -172,7 +172,8 @@ lib/
   cart/store.ts, favorites/store.ts   (Zustand + localStorage)
   admin/     revalidate, labels, ids, search, access, journal, reservation, inquiry-csv,
              subscriber-csv, errors (человекочитаемые ошибки сохранения: предмет 23505/23514/42501,
-             статья, резерв RQ001–RQ004)
+             статья, резерв RQ001–RQ004), storage (`removeStorageFiles`: удаление файлов с проверкой
+             ответа и логом)
   pagination.ts  csv.ts   общая пагинация списков; CSV для Excel (BOM, `;`, CRLF)
   safe-next-path.ts  `safeNextPath`: адрес возврата после входа — только этот сайт
   revalidate/webhook.ts  схема DB-webhook, пути для ревалидации, сравнение секрета
@@ -193,7 +194,8 @@ lib/
   site.ts env.ts notify.ts ratelimit.ts logger.ts utils.ts
   journal-art.ts journal-covers.ts
   images/    loader, storage-url, order (загрузчик картинок, адреса Storage, порядок фото),
-             blur, prepare, browser-codec, upload (сжатие в браузере, размытое превью, загрузка)
+             blur, prepare, browser-codec, upload (сжатие в браузере, размытое превью, загрузка;
+             `registerUpload` удаляет загруженный файл, если действие его не приняло)
   content/rich-text.ts  разбор текста для RichText (синтаксис для владельца — §8);  messengers.ts  ссылки мессенджеров
   share.ts   ссылки «Поделиться»;  gallery.ts  логика ленты и лайтбокса
   hooks/useBuyNow.ts, useMounted.ts  общий «Приобрести» для кнопки и липкой панели;  seo/og.ts  OG предмета
@@ -484,6 +486,10 @@ first-touch». Любое изменение выбора — событие `re
   Сохранение — одна транзакция (`save_item`). Удаляются только черновики, ни разу
   не публиковавшиеся (`deleteDraftItem`, вместе с файлами в Storage); опубликованное
   уходит в статус «Архив», страница редактирования это объясняет.
+  «Удалить» у фото убирает строку, выравнивает порядок и затем удаляет файл из Storage — файл
+  больше не открывается по прямой ссылке. Если файл удалить не удалось, админка так и говорит
+  («Фото снято с предмета, но файл…»), сбой — в логе; так же проверяются удаление файлов черновика
+  и старой обложки статьи. Файл, загруженный, но не принятый действием, удаляется сразу.
   Описание состояния (многострочное) видно на витрине в блоке «Состояние».
 - **Журнал** (`/admin/journal`) — черновик / публикация (`published_at`), превью как на сайте
   (`RichText`), обложка без обрезки в `journal/<id>/`, ревалидация и IndexNow; удаления статей нет —

@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { imageUrl } from "@/lib/supabase/storage";
 import { prepareImage, UploadError } from "@/lib/images/prepare";
 import { browserCodec } from "@/lib/images/browser-codec";
-import { uploadPrepared } from "@/lib/images/upload";
+import { registerUpload, uploadPrepared } from "@/lib/images/upload";
 import { setJournalCover } from "@/app/(admin)/admin/journal/actions";
 
 export function JournalCoverUploader({ postId, coverPath }: { postId: string; coverPath: string | null }) {
@@ -23,8 +23,9 @@ export function JournalCoverUploader({ postId, coverPath }: { postId: string; co
     setError(null);
     try {
       const img = await prepareImage(file, browserCodec);
-      const path = await uploadPrepared(createClient(), `journal/${postId}`, img);
-      const res = await setJournalCover(postId, path);
+      const supabase = createClient();
+      const path = await uploadPrepared(supabase, `journal/${postId}`, img);
+      const res = await registerUpload(supabase, path, (p) => setJournalCover(postId, p));
       if (res.error) setError(res.error);
     } catch (err) {
       setError(err instanceof UploadError ? err.message : "Не удалось загрузить обложку");

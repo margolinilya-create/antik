@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { prepareImage, UploadError } from "@/lib/images/prepare";
 import { browserCodec } from "@/lib/images/browser-codec";
-import { uploadPrepared } from "@/lib/images/upload";
+import { registerUpload, uploadPrepared } from "@/lib/images/upload";
 import { imageUrl } from "@/lib/supabase/storage";
 import {
   addItemImage,
@@ -81,13 +81,15 @@ export function ImageUploader({
       try {
         const img = await prepareImage(file, browserCodec);
         const path = await uploadPrepared(supabase, `items/${itemId}`, img);
-        const res = await addItemImage({
-          item_id: itemId,
-          storage_path: path,
-          width: img.width,
-          height: img.height,
-          blur_data_url: img.blurDataUrl,
-        });
+        const res = await registerUpload(supabase, path, (storage_path) =>
+          addItemImage({
+            item_id: itemId,
+            storage_path,
+            width: img.width,
+            height: img.height,
+            blur_data_url: img.blurDataUrl,
+          }),
+        );
         if (res.error) problems.push(`${file.name}: ${res.error}`);
       } catch (err) {
         problems.push(`${file.name}: ${err instanceof UploadError ? err.message : "не удалось загрузить"}`);
@@ -136,7 +138,7 @@ export function ImageUploader({
                     router.refresh();
                   }}
                   title="Левее"
-                  className="rounded bg-white/85 px-1 text-[11px] leading-5 text-stone-700 hover:bg-white disabled:opacity-30"
+                  className="inline-flex size-7 items-center justify-center rounded bg-white/85 text-xs text-stone-700 hover:bg-white disabled:opacity-30"
                 >
                   ←
                 </button>
@@ -149,7 +151,7 @@ export function ImageUploader({
                     router.refresh();
                   }}
                   title="Правее"
-                  className="rounded bg-white/85 px-1 text-[11px] leading-5 text-stone-700 hover:bg-white disabled:opacity-30"
+                  className="inline-flex size-7 items-center justify-center rounded bg-white/85 text-xs text-stone-700 hover:bg-white disabled:opacity-30"
                 >
                   →
                 </button>
@@ -172,10 +174,12 @@ export function ImageUploader({
               <button
                 type="button"
                 onClick={async () => {
-                  await deleteItemImage(img.id);
+                  setError(null);
+                  const res = await deleteItemImage(img.id);
+                  if (res.error) setError(res.error);
                   router.refresh();
                 }}
-                className="ml-auto text-red-500 hover:text-red-700"
+                className="ml-auto text-red-700 hover:text-red-900"
               >
                 Удалить
               </button>
@@ -200,7 +204,7 @@ export function ImageUploader({
         До 25 МБ. Фото уменьшаются до 2560 px и сохраняются в WebP целиком, без обрезки.
       </p>
       {error && (
-        <p className="whitespace-pre-line text-sm text-red-600" role="alert">
+        <p className="whitespace-pre-line text-sm text-red-700" role="alert">
           {error}
         </p>
       )}
