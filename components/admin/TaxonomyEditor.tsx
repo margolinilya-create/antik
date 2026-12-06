@@ -31,6 +31,12 @@ function TermRow({
   const [seoDesc, setSeoDesc] = useState(row.seo_description ?? "");
   const [intro, setIntro] = useState(row.intro_ru ?? "");
   const [body, setBody] = useState(row.body_ru ?? "");
+  const [nameEn, setNameEn] = useState(row.name_en ?? "");
+  const [country, setCountry] = useState(row.country ?? "");
+  const [founded, setFounded] = useState(row.founded ?? "");
+  const [tagline, setTagline] = useState(row.tagline_ru ?? "");
+  const [bio, setBio] = useState(row.bio_ru ?? "");
+  const [featured, setFeatured] = useState(row.is_featured);
   const [open, setOpen] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [pending, start] = useTransition();
@@ -46,6 +52,18 @@ function TermRow({
           ? { seo_title: seoTitle, seo_description: seoDesc, intro_ru: intro }
           : {}),
         ...(hasBody ? { body_ru: body } : {}),
+        ...(table === "makers"
+          ? {
+              maker: {
+                name_en: nameEn,
+                country,
+                founded,
+                tagline_ru: tagline,
+                bio_ru: bio,
+                is_featured: featured,
+              },
+            }
+          : {}),
       });
       if (res.error) setErr(res.error);
       else {
@@ -66,7 +84,7 @@ function TermRow({
   }
 
   return (
-    <li className="rounded-md border border-stone-200 p-2">
+    <li data-term={`${table}:${row.slug}`} className="rounded-md border border-stone-200 p-2">
       <div className="flex items-center gap-2">
         <input
           value={name}
@@ -150,6 +168,42 @@ function TermRow({
                 className={input}
               />
             </label>
+          )}
+          {table === "makers" && (
+            <>
+              <label className="space-y-0.5">
+                <span className={lbl}>Имя латиницей</span>
+                <input value={nameEn} onChange={(e) => setNameEn(e.target.value)} className={input} />
+              </label>
+              <label className="space-y-0.5">
+                <span className={lbl}>Страна</span>
+                <input value={country} onChange={(e) => setCountry(e.target.value)} className={input} />
+              </label>
+              <label className="space-y-0.5">
+                <span className={lbl}>Основан</span>
+                <input
+                  value={founded}
+                  onChange={(e) => setFounded(e.target.value)}
+                  placeholder="год или «1740-е»"
+                  className={input}
+                />
+              </label>
+              <label className="flex items-center gap-2 self-end text-sm text-stone-600">
+                <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} />
+                В топе — выше в блоке мастеров на главной
+              </label>
+              <label className="space-y-0.5 sm:col-span-2">
+                <span className={lbl}>Девиз</span>
+                <input value={tagline} onChange={(e) => setTagline(e.target.value)} className={input} />
+              </label>
+              <label className="space-y-0.5 sm:col-span-2">
+                <span className={lbl}>Биография</span>
+                <textarea value={bio} rows={6} onChange={(e) => setBio(e.target.value)} className={input} />
+                <span className="block text-[11px] text-stone-400">
+                  Без биографии мастер не показывается в «Брендах» и в блоке мастеров на главной.
+                </span>
+              </label>
+            </>
           )}
         </div>
       )}

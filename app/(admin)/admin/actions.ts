@@ -8,6 +8,7 @@ import { ensureAdmin } from "@/lib/supabase/auth";
 import { revalidateItem } from "@/lib/admin/revalidate";
 import { itemSchema } from "@/lib/validation/item";
 import { testimonialSchema, type TestimonialInput } from "@/lib/validation/testimonial";
+import { makerFieldsSchema, type MakerFieldsInput } from "@/lib/validation/taxonomy";
 import { slugify } from "@/lib/utils";
 import { pingIndexNow } from "@/lib/indexnow";
 import { itemSaveErrorMessage } from "@/lib/admin/errors";
@@ -317,6 +318,7 @@ export async function updateTaxonomyTerm(
     seo_description?: string;
     intro_ru?: string;
     body_ru?: string;
+    maker?: MakerFieldsInput;
   },
 ): Promise<ActionState> {
   try {
@@ -340,6 +342,11 @@ export async function updateTaxonomyTerm(
   }
   if (LANDING_TAXONOMY.includes(table)) {
     patch.body_ru = values.body_ru?.trim() || null;
+  }
+  if (table === "makers" && values.maker) {
+    const maker = makerFieldsSchema.safeParse(values.maker);
+    if (!maker.success) return { error: maker.error.issues[0]?.message ?? "Проверьте поля мастера" };
+    Object.assign(patch, maker.data);
   }
   // Прежний slug: при переименовании сбрасываем и старый адрес лендинга (теперь он ведёт 308).
   const { data: before } = await supabase.from(table).select("slug").eq("id", id).maybeSingle();

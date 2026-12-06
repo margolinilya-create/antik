@@ -339,6 +339,13 @@ export interface TaxonomyFullRow {
   seo_description: string | null;
   intro_ru: string | null;
   body_ru: string | null;
+  /** Поля бренда — только у makers; у остальных справочников null / false. */
+  name_en: string | null;
+  country: string | null;
+  founded: string | null;
+  tagline_ru: string | null;
+  bio_ru: string | null;
+  is_featured: boolean;
 }
 
 export async function getTaxonomyFull(): Promise<
@@ -375,6 +382,12 @@ export async function getTaxonomyFull(): Promise<
       seo_description: (r.seo_description as string | null) ?? null,
       intro_ru: (r.intro_ru as string | null) ?? null,
       body_ru: (r.body_ru as string | null) ?? null,
+      name_en: (r.name_en as string | null) ?? null,
+      country: (r.country as string | null) ?? null,
+      founded: (r.founded as string | null) ?? null,
+      tagline_ru: (r.tagline_ru as string | null) ?? null,
+      bio_ru: (r.bio_ru as string | null) ?? null,
+      is_featured: r.is_featured === true,
     }));
   });
   return out;

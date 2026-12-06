@@ -55,3 +55,29 @@ test("подписчики: поиск, выгрузка CSV и удаление
   await expect(row).toHaveCount(0);
   expect(await (await page.request.get("/admin/subscribers/export")).text()).not.toContain(email);
 });
+
+test("мастер: девиз из справочника виден на странице мастера", async ({ page }) => {
+  await page.goto("/brands");
+  const href = await page.locator('a[href^="/maker/"]').first().getAttribute("href");
+  const slug = href!.split("/").pop()!;
+  await loginAsOwner(page);
+  await page.goto("/admin/taxonomy");
+  const row = page.locator(`[data-term="makers:${slug}"]`);
+  const setTagline = async (value: string) => {
+    await row.getByTitle("Подробнее").click();
+    await row.getByLabel("Девиз").fill(value);
+    await row.getByRole("button", { name: "Сохранить" }).click();
+    await expect(row.getByLabel("Девиз")).toBeHidden();
+  };
+  await row.getByTitle("Подробнее").click();
+  const before = await row.getByLabel("Девиз").inputValue();
+  await row.getByTitle("Подробнее").click();
+
+  const mark = `e2e-девиз-${Date.now()}`;
+  await setTagline(mark);
+  await page.goto(`/maker/${slug}`);
+  await expect(page.getByText(mark)).toBeVisible();
+
+  await page.goto("/admin/taxonomy");
+  await setTagline(before);
+});
