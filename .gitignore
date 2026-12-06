@@ -51,3 +51,6 @@ next-env.d.ts
 
 # Claude Code: служебные файлы сессий
 .claude/tmp/
+
+# Superpowers brainstorming (визуальный компаньон) — runtime
+.superpowers/
