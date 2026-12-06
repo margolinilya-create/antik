@@ -1,0 +1,37 @@
+import { test, expect, type Page } from "@playwright/test";
+
+// Правки по дизайн-ревью фазы 3: вёрстка витрины на телефоне и цели касания.
+const PHONE = { width: 390, height: 844 };
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem("antik-cookie-consent", "necessary");
+    } catch {
+      /* ignore */
+    }
+  });
+});
+
+/** Правый край элемента относительно правого края контейнера (≤ 0 — внутри). */
+async function overhang(page: Page, inner: string, outer: string): Promise<number> {
+  return page.evaluate(
+    ([i, o]) => {
+      const a = document.querySelector(i)!.getBoundingClientRect();
+      const b = document.querySelector(o)!.getBoundingClientRect();
+      return Math.round(a.right - b.right);
+    },
+    [inner, outer] as const,
+  );
+}
+
+test("главная на телефоне: блок подписки не вылезает за край экрана", async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto("/");
+  const section = page.locator("section").filter({ has: page.locator('input[name="source"][value="home"]') });
+  await expect(section).toBeVisible();
+  await section.evaluate((el) => el.setAttribute("data-test-newsletter", ""));
+  expect(await overhang(page, "[data-test-newsletter] button[type=submit]", "[data-test-newsletter]")).toBeLessThanOrEqual(0);
+  const widths = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+  expect(widths[0]).toBeLessThanOrEqual(widths[1]);
+});

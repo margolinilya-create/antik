@@ -182,7 +182,7 @@ export default async function HomePage() {
 
       {/* Newsletter */}
       <section className="border border-line bg-surface p-8 sm:p-12">
-        <div className="grid items-center gap-8 md:grid-cols-2">
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
           <div>
             <h2 className="font-display text-2xl font-medium tracking-tight sm:text-3xl">
               Новые поступления — первыми
