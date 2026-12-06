@@ -4,7 +4,7 @@
 версий. **Читается в начале каждой сессии, обновляется в конце** — см.
 [«Регламент работы с этим файлом»](#регламент-работы-с-этим-файлом).
 
-Текущая версия: **0.15.0** (2026-12-06).
+Текущая версия: **0.16.0** (2026-12-06).
 
 ---
 
@@ -121,7 +121,10 @@ app/
     leads.ts             server actions лидов (цена, фото, подбор, продажа, подписка,
                          лист ожидания `waitlistRequest`)
   (admin)/admin/         админка (защищена proxy.ts)
-    items/ taxonomy/ inquiries/ testimonials/  CRUD предметов, справочники, заявки, отзывы
+    items/ taxonomy/ inquiries/ testimonials/ journal/ subscribers/
+                         CRUD предметов, справочники, заявки, отзывы, статьи журнала, подписчики
+    inquiries/actions.ts резерв из заявки; inquiries/export/route.ts и
+                         subscribers/export/route.ts — CSV (только `owner`)
     actions.ts           все server actions админки
     loading.tsx          индикатор загрузки при переходах в админке (PageSpinner)
   (auth)/login/          вход владельца
@@ -149,21 +152,27 @@ components/
   admin/     AnalyticsGuard (счётчики витрины не пишут админку и вход),
              ItemForm, ImageUploader, TaxonomyEditor, AddTermForm,
              TestimonialEditor, AddTestimonialForm,
-             InquiryStatusSelect, InquiryNote, StatusBadge, ...
+             InquiryStatusSelect, InquiryNote, StatusBadge,
+             JournalForm, JournalCoverUploader, InquiryFilters, InquiryReservation,
+             DeleteSubscriberButton, ...
   seo/       JsonLd, Breadcrumbs
   analytics/ Analytics (шлюз согласия), YandexMetrica, GoogleAnalytics,
              AttributionCapture, TrackedLink
-  ui/        PageSpinner (индикатор загрузки каталога, поиска и админки; role="status")
+  ui/        PageSpinner (индикатор загрузки каталога, поиска и админки; role="status"),
+             Pagination (каталог и админка)
   content/   RichText
 
 lib/
   supabase/  server.ts (RLS), client.ts (браузер), admin.ts (service-role,
              только сервер), static.ts (сборка), storage.ts (URL картинок),
-             auth.ts
+             auth.ts (`ensureAdmin` / `ensureOwner` для actions и route handlers)
   queries/   items.ts, content.ts, taxonomy.ts, makers.ts, admin.ts
   validation/ item.ts, inquiry.ts (Zod-схемы)
   cart/store.ts, favorites/store.ts   (Zustand + localStorage)
-  admin/errors.ts  человекочитаемые ошибки сохранения предмета (23505/23514/42501)
+  admin/     revalidate, labels, ids, search, access, journal, reservation, inquiry-csv,
+             subscriber-csv, errors (человекочитаемые ошибки сохранения: предмет 23505/23514/42501,
+             статья, резерв RQ001–RQ004)
+  pagination.ts  csv.ts   общая пагинация списков; CSV для Excel (BOM, `;`, CRLF)
   safe-next-path.ts  `safeNextPath`: адрес возврата после входа — только этот сайт
   revalidate/webhook.ts  схема DB-webhook, пути для ревалидации, сравнение секрета
   indexnow.ts      пинг IndexNow (Яндекс) после изменений витрины
@@ -182,22 +191,24 @@ lib/
   format/index.ts цена, размеры, подписи состояний и статусов
   site.ts env.ts notify.ts ratelimit.ts logger.ts utils.ts
   journal-art.ts journal-covers.ts
-  images/    loader, storage-url, order (загрузчик картинок, адреса Storage, порядок фото)
+  images/    loader, storage-url, order (загрузчик картинок, адреса Storage, порядок фото),
+             blur, prepare, browser-codec, upload (сжатие в браузере, размытое превью, загрузка)
   content/rich-text.ts  разбор текста для RichText (синтаксис для владельца — §8);  messengers.ts  ссылки мессенджеров
   share.ts   ссылки «Поделиться»;  gallery.ts  логика ленты и лайтбокса
   hooks/useBuyNow.ts, useMounted.ts  общий «Приобрести» для кнопки и липкой панели;  seo/og.ts  OG предмета
 
 supabase/
   config.jsonc       локальный стек (Supabase CLI 3.5; bucket item-images создаётся сам)
-  migrations/        0001…0023 (см. раздел 6)
+  migrations/        0001…0026 (см. раздел 6)
   seed.sql           таксономии и примеры предметов (для БД «с нуля»)
   seed.test.sql      публичный снимок витрины для локальной БД (`pnpm fixtures:dump`)
   seed.fixtures.sql  только локально: владелец, e2e-фикстура редиректа
-  tests/database/    pgTAP: RLS, жизненный цикл, редиректы, save_item, цена «по запросу», отзывы, атрибуция, лист ожидания
+  tests/database/    pgTAP: RLS, жизненный цикл, редиректы, save_item, цена «по запросу», отзывы, атрибуция, лист ожидания, фото, подписчики, резерв
 
 scripts/       dump-fixtures.mjs — выгрузка публичных данных в seed.test.sql;
                check-launch.mjs — проверка готовности к запуску (`pnpm check:launch`);
-               launch-markers.mjs — маркеры заглушек (общие для check-launch и теста контактов)
+               launch-markers.mjs — маркеры заглушек (общие для check-launch и теста контактов);
+               backfill-blur.mjs + blur-lib.mjs — размытые превью для старых фото (§12)
 
 .claude/       skills/ (vendored-скиллы), agents/ (проектные агенты), hooks/, settings.json
 docs/plans/    планы работ (общий — 2026-12-06-vitrina-roadmap.md); docs/specs/ — спеки
@@ -219,10 +230,11 @@ tests/         unit (Vitest) и e2e (Playwright, включая визуальн
 | `categories` `eras` `materials` `techniques` `makers` | справочники |
 | `item_materials` `item_techniques` | связи многие-ко-многим |
 | `slug_redirects` | старые адреса → новые (308), RLS: чтение публично, запись админом |
-| `item_images` | фото предмета: `storage_path`, `alt_ru`, размеры, blurhash |
+| `item_images` | фото предмета: `storage_path`, `alt_ru`, размеры, `blur_data_url` — размытое превью ≤ 4 КБ (data URL), CHECK в БД |
+| `item_reservations` | резерв предмета по заявке: не больше одного активного на предмет; закрывается продажей, снятием или сменой статуса предмета |
 | `inquiries` | заявки покупателей (все типы лидов, включая `waitlist`); `attribution` jsonb — источник первого визита |
 | `profiles` | роли пользователей (`owner` — админ) |
-| `subscribers` | подписка на новинки; `attribution` jsonb |
+| `subscribers` | подписка на новинки; `attribution` jsonb; владелец удаляет подписчика по отзыву согласия (0026) |
 | `testimonials` | отзывы: `source`, `source_url` (только https), `is_verified`, рейтинг 1–5 (констрейнт); проверенные питают рейтинг в JSON-LD (§2.7) |
 | `journal_posts` | статьи журнала |
 | `collections` `collection_items` | **не используются** — код подборок удалён в 0.10.0, таблицы остались в БД |
@@ -239,6 +251,13 @@ tests/         unit (Vitest) и e2e (Playwright, включая визуальн
 что пишет сайт: без `status` кроме `new`, без `admin_note`, без даты из будущего; снимок корзины —
 массив до 32 КБ, `source` — до 200 символов. Админка всё равно нормализует `attribution` и
 `items_snapshot` при чтении (`lib/queries/admin.ts`): строки, записанные мимо сайта, не роняют инбокс.
+Обложка предмета = первое фото (`sort_order`): порядок и обложку меняют только RPC
+`reorder_item_images` / `set_primary_image`.
+
+Предметы заявки — RPC `inquiry_linked_items`: `inquiries.item_id` и снимок корзины (`item_id`, в
+заявках до 0.16.0 — `slug`). Резерв — RPC `reserve_from_inquiry` (всё или ничего), `mark_inquiry_sold`,
+`release_inquiry_reservation`; коды отказов `RQ001`–`RQ004`.
+
 Инвариант: `price_on_request = true` ⇒ `price is null` (check-констрейнт, Zod-refine,
 по умолчанию новые предметы «по запросу») — цена скрытого предмета не хранится вовсе.
 
@@ -275,9 +294,13 @@ RLS включён везде (RLS-first). Публично читаются т�
 | `0021_testimonials_verified.sql` | `testimonials.source`, `source_url`, `is_verified`, констрейнт рейтинга 1–5, CHECK «опубликован/проверен ⇒ непустой источник» |
 | `0022_attribution.sql` | `inquiries.attribution`, `subscribers.attribution`; insert-политики через `alter policy`: атрибуция — объект ≤ 2 КБ из строк, статус `new`, без заметки и даты из будущего, снимок ≤ 32 КБ, `source` ≤ 200 |
 | `0023_inquiry_waitlist.sql` | значение `waitlist` в `inquiry_type` |
+| `0024_media.sql` | `item_images.blur_data_url`, лимиты bucket `item-images` (25 МиБ, jpeg/png/webp/avif), RPC `reorder_item_images`, `set_primary_image` ставит обложку первой, выравнивание порядка фото |
+| `0025_reservations.sql` | `item_reservations`, RPC `inquiry_linked_items`, `reserve_from_inquiry`, `mark_inquiry_sold`, `release_inquiry_reservation`, триггер закрытия резерва |
+| `0026_subscribers_delete.sql` | политика удаления подписчиков админом |
 
-Статус в боевой БД: применены все миграции 0001–0023 (0017–0020 и 0021–0023 — 2026-12-06,
-через MCP `apply_migration`, до мержа кода в `main`; см. §14).
+Статус в боевой БД: применены миграции 0001–0023 (0017–0020 и 0021–0023 — 2026-12-06,
+через MCP `apply_migration`, до мержа кода в `main`; см. §14). Миграции 0024–0026 проверены
+локально (pgTAP), в боевой БД — при выкатке.
 
 Номер 0008 пропущен исторически — это не ошибка, не заполняйте.
 
@@ -406,6 +429,15 @@ cookie `reliqua_ft` (90 дней) из снимка страницы входа 
 деградирует в no-op) и требуют согласия на обработку данных (`ConsentCheckbox`,
 152-ФЗ).
 
+**Резерв из заявки.** В карточке заявки (`InquiryReservation`) три кнопки. «Зарезервировать» —
+`reserve_from_inquiry`: все предметы заявки уходят в `reserved`, заявка — в работу; «всё или ничего»:
+если хоть один предмет недоступен, не резервируется ни один, а карточка называет мешающий предмет.
+«Продано» (`mark_inquiry_sold`) переводит предметы в `sold`, заявку — в «выиграна»; предмет остаётся на витрине (§2.2).
+«Снять резерв» (`release_inquiry_reservation`) возвращает предметы в `in_stock` и статус заявки не меняет.
+Лист ожидания владелец оповещает сам, отфильтровав заявки по типу «Лист ожидания», — автоматики нет.
+Выгрузки CSV (заявки, подписчики) доступны только роли `owner`; цен в них нет, из денег — лишь
+сумма, предложенная покупателем. Удаление подписчика безвозвратно, журнала удалений нет.
+
 ### Изменить или отозвать согласие на cookie
 
 Согласие на аналитические cookie (отдельное от `ConsentCheckbox`) по 152-ФЗ отзывается в
@@ -431,18 +463,25 @@ first-touch». Любое изменение выбора — событие `re
 
 `/admin`, доступ — по роли `owner` в `profiles`, гейт в `proxy.ts`.
 
-- **Предметы** — CRUD, загрузка и переупорядочивание фото, alt-тексты, быстрая
-  смена статуса, поиск и миниатюры в списке (`object-contain` на `bg-surface`).
+- **Предметы** — постранично по 50; CRUD, загрузка и переупорядочивание фото, alt-тексты, быстрая
+  смена статуса, поиск и миниатюры в списке (`object-contain` на `bg-surface`). Фото сжимаются в
+  браузере (≤ 2560 px по длинной стороне, WebP 0,85, без кадрирования, до 25 МБ), у каждого есть
+  размытое превью; обложка — первое фото.
   Сохранение — одна транзакция (`save_item`). Удаляются только черновики, ни разу
   не публиковавшиеся (`deleteDraftItem`, вместе с файлами в Storage); опубликованное
   уходит в статус «Архив», страница редактирования это объясняет.
   Описание состояния (многострочное) видно на витрине в блоке «Состояние».
+- **Журнал** (`/admin/journal`) — черновик / публикация (`published_at`), превью как на сайте
+  (`RichText`), обложка без обрезки в `journal/<id>/`, ревалидация и IndexNow; удаления статей нет —
+  их снимают с публикации.
 - **Справочники** (`/admin/taxonomy`) — категории, эпохи, мастера, материалы,
-  техники: название, slug, порядок, SEO-поля и тексты лендингов. Удаление
+  техники: название, slug, порядок, SEO-поля и тексты лендингов; у мастеров — поля бренда. Удаление
   возможно только для неиспользуемых записей — иначе БД вернёт ошибку.
 - **Отзывы** (`/admin/testimonials`) — создание, правка, удаление; поля источника,
   ссылки на источник и «проверен» (§2.7).
-- **Заявки** — статусы и заметки по лидам; показан источник визита (атрибуция).
+- **Заявки** — статусы и заметки по лидам; фильтры по статусу и типу, по 30 на странице, CSV
+  (только `owner`), резерв (§9); показан источник визита (атрибуция).
+- **Подписчики** (`/admin/subscribers`) — список, удаление (отзыв согласия), CSV (только `owner`).
 
 Изменения ревалидируют затронутые страницы витрины.
 
@@ -492,6 +531,9 @@ pnpm test:all         всё сразу
 pnpm check:launch     проверка готовности к запуску: падает, пока в lib/site.ts есть
                       заглушки, не задана почта (site.email + emailHref «mailto:…»)
                       и NEXT_PUBLIC_SITE_URL — не https://reliqua.ru (сверяется хост)
+node --env-file=.env.local scripts/backfill-blur.mjs [--dry-run] [--limit=N]
+                      размытые превью для старых фото; запись в удалённую БД —
+                      только с --confirm-host=<хост>
 pnpm fixtures:dump    обновить supabase/seed.test.sql (читает .env.production,
                       только публичные данные через anon-ключ)
 npx supabase start    локальный стек (Docker)
@@ -521,7 +563,7 @@ E2E-фикстуры не привязаны к демо-слагам из `seed
 ## 13. Настройка БД с нуля
 
 1. Создать проект Supabase, заполнить `.env` по `.env.example`.
-2. Применить миграции по порядку: `0001` → `0023`, затем `seed.sql`.
+2. Применить миграции по порядку: `0001` → `0026`, затем `seed.sql`.
 3. Создать публичный bucket `item-images` в Storage.
 4. Зарегистрировать пользователя в Auth → вставить строку в `profiles`
    с `role = 'owner'`.
@@ -602,7 +644,7 @@ E2E-фикстуры не привязаны к демо-слагам из `seed
    домен и DNS, контакты и реквизиты, цели в Метрике, Вебмастер/GSC, абзац в политике (§14)
 8. ✅ Витрина уровня топ-галерей: лайтбокс, состояние, липкая «Приобрести», мессенджеры,
    «поделиться», локальные шрифты, дизайн-ревью и аудит доступности (0.15.0)
-9. ⬜ Админка владельца: журнал, подписчики, мастера, пагинация, фото, заявка → резерв (0.16.0)
+9. ✅ Админка владельца: журнал, подписчики, мастера, пагинация, фото, заявка → резерв (0.16.0)
 
 ## 16. Скиллы и агенты: что брать под задачу
 
@@ -640,6 +682,20 @@ E2E-фикстуры не привязаны к демо-слагам из `seed
 
 Версии проставлены ретроспективно по вехам разработки и не соответствуют
 git-тегам. Номер в `package.json` совпадает с последней записью здесь.
+
+### [0.16.0] — 2026-12-06 · f191daf, a1efa6b, 69aad64, 5540435, 6520470, bccfeaf, 0bc1d1a, d61e056, 38d8008, dc3eab8, ee6e638, ec33914
+Фаза 4: админка владельца. Миграции 0024–0026 проверены локально (pgTAP), в боевой БД — при выкатке.
+- **Журнал.** Статьи пишутся в админке: черновик и публикация, превью как на сайте, обложка без
+  обрезки; витрина и IndexNow узнают сразу, смена адреса опубликованной статьи — 308.
+- **Заявки.** Фильтры по статусу и типу, страницы, выгрузка CSV для Excel (только владелец).
+  Резерв из карточки заявки: «Зарезервировать» (всё или ничего), «Продано», «Снять резерв»;
+  корзина пишет `item_id` в снимок.
+- **Подписчики.** Список, удаление по отзыву согласия (152-ФЗ), CSV.
+- **Мастера.** Поля бренда в справочнике: имя латиницей, страна, год основания, девиз, биография,
+  «в топе»; ревалидация страницы мастера и брендов.
+- **Фото.** Сжатие в браузере без кадрирования, размытое превью на витрине, лимиты bucket; обложка
+  всегда первое фото — админка показывает порядок, как витрина. Старые фото — скриптом бэкфилла.
+- **Списки.** Общая пагинация для каталога и админки.
 
 ### [0.15.0] — 2026-12-06 · 3e913b3, 5abf534, 3a0d71b, 2108a8c, bcabdb9, c5a57f0, 1e3f02a, d14e02c, 087cf8c, 9f889d8, 8f77c4d, 6bc7ef0, ffbed95, 1c92f1b, 7db8ea7, e37f178, 8cfb0b7, 6cc3340, f9aadd3, 2e6c4d1, a2dba97, d2a9205, f018eeb, 6a365b8, 05d9930, 2d424b0, 1eb5809, 38725da, e8a27e1, 7ee1319, 0c1a4c0, fe7901d, d757527, 4cce3a0, cd1bdab
 Фаза 3: витрина уровня топ-галерей. Миграций нет.

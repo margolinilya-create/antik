@@ -163,7 +163,7 @@ e2e с админ-фикстурой: архив → 301, смена slug → 30
 - Дизайн-ревью витрины: скриншоты главной/каталога/карточки/журнала (десктоп + мобильный) → `design:design-critique`
   + ecc `a11y-architect`; правки по итогам в рамках существующей дизайн-системы (`app/globals.css`).
 
-## Фаза 4 — админка владельца (0.16.0)
+## Фаза 4 — админка владельца (0.16.0) ✅
 
 - **Журнал**: `app/(admin)/admin/journal/{page,new/page,[id]/edit/page,actions}`, `components/admin/JournalForm.tsx`,
   `lib/validation/journal.ts`; markdown с превью через `RichText`, обложка в Storage `journal/{id}/`,
@@ -174,7 +174,8 @@ e2e с админ-фикстурой: архив → 301, смена slug → 30
 - **Пагинация**: `.range()` + `count:'exact'` в `listAdminItems`, `listInquiries`, подписчиках; фильтры заявок по
   статусу/типу; вынести каталожную пагинацию в `components/ui/Pagination.tsx`.
 - **Фото**: в `ImageUploader` ресайз на клиенте ≤2560px (canvas, WebP 0.85, без кропа), лимит 25 МБ, blur-плейсхолдер;
-  `0024_media.sql` (`item_images.blur_data_url`, лимиты bucket); `scripts/backfill-blur.ts` для 342 фото.
+  `0024_media.sql` (`item_images.blur_data_url`, лимиты bucket); `scripts/backfill-blur.mjs` для 342 фото (без сборки TypeScript, как `scripts/check-launch.mjs`).
+- **Подписчики**: добавлена `0026_subscribers_delete.sql` — в 0006 у подписчиков нет политики удаления.
 - **Заявка → резерв**: `0025_reservations.sql`, RPC `reserve_from_inquiry` (предметы → reserved, заявка → in_progress)
   + действия «Продано» и «Снять резерв» в карточке заявки; снапшот корзины хранит `item_id`.
 
