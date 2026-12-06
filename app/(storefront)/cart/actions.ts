@@ -5,7 +5,7 @@ import { isSupabaseConfigured } from "@/lib/env";
 import { inquirySchema } from "@/lib/validation/inquiry";
 import { notifyNewInquiry } from "@/lib/notify";
 import { leadRateLimited } from "@/lib/ratelimit";
-import { readAttribution } from "@/lib/attribution-server";
+import { insertWithAttribution, readAttribution } from "@/lib/attribution-server";
 import { describeAttribution } from "@/lib/attribution";
 
 export interface CartInquiryState {
@@ -94,7 +94,9 @@ export async function submitCartInquiry(
 
   const attribution = await readAttribution();
   const total = snapshot.reduce((sum, i) => sum + (i.price ?? 0), 0);
-  const { error } = await supabase.from("inquiries").insert({
+  const { error } = await insertWithAttribution(
+    (row) => supabase.from("inquiries").insert(row),
+    {
     type: "reserve",
     customer_name: parsed.data.customer_name,
     phone: parsed.data.phone,
@@ -104,8 +106,9 @@ export async function submitCartInquiry(
     items_snapshot: snapshot,
     total_estimate: total || null,
     source: "cart",
+    },
     attribution,
-  });
+  );
   if (error) return { error: "Не удалось отправить заявку. Попробуйте позже." };
 
   await notifyNewInquiry({

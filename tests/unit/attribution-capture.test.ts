@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { act } from "react";
+import { writeConsent } from "@/lib/consent";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -70,5 +71,13 @@ describe("<AttributionCapture>", () => {
     localStorage.setItem("antik-cookie-consent", "all");
     await mount("antik-one.vercel.app");
     expect(cookieValue()).toBeUndefined();
+  });
+
+  it("согласие после перехода на другую страницу — landing и метки страницы входа", async () => {
+    await mount("reliqua.ru");
+    history.pushState(null, "", "/catalog");
+    act(() => writeConsent("all"));
+    const { parseAttributionCookie } = await import("@/lib/attribution");
+    expect(parseAttributionCookie(cookieValue())).toMatchObject({ landing: "/item/vaza", utm_source: "yandex" });
   });
 });

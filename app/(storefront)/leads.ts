@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
 import { notifyNewInquiry, notifyNewSubscriber } from "@/lib/notify";
 import { leadRateLimited } from "@/lib/ratelimit";
-import { readAttribution } from "@/lib/attribution-server";
+import { insertWithAttribution, readAttribution } from "@/lib/attribution-server";
 import { describeAttribution } from "@/lib/attribution";
 
 export interface LeadState {
@@ -84,9 +84,11 @@ export async function subscribeNewsletter(
   if (!isSupabaseConfigured) return notConfigured();
   const attribution = await readAttribution();
   const supabase = await createClient();
-  const { error } = await supabase
-    .from("subscribers")
-    .insert({ email, source: String(formData.get("source") ?? "site"), attribution });
+  const { error } = await insertWithAttribution(
+    (row) => supabase.from("subscribers").insert(row),
+    { email, source: String(formData.get("source") ?? "site") },
+    attribution,
+  );
   // Unique-violation (Postgres 23505) = already subscribed → treat as success.
   const isDuplicate =
     error?.code === "23505" || /duplicate|unique/i.test(error?.message ?? "");
@@ -128,7 +130,9 @@ export async function makeOffer(
   }
 
   const attribution = await readAttribution();
-  const { error } = await supabase.from("inquiries").insert({
+  const { error } = await insertWithAttribution(
+    (row) => supabase.from("inquiries").insert(row),
+    {
     item_id: itemId,
     type: "offer",
     customer_name: parsed.data.customer_name,
@@ -138,8 +142,9 @@ export async function makeOffer(
     message_ru: parsed.data.message_ru,
     offer_amount: amount,
     source: "make_offer",
+    },
     attribution,
-  });
+  );
   if (error) return { error: "Не удалось отправить предложение." };
 
   await notifyNewInquiry({
@@ -170,7 +175,9 @@ export async function sellRequest(
 
   const supabase = await createClient();
   const attribution = await readAttribution();
-  const { error } = await supabase.from("inquiries").insert({
+  const { error } = await insertWithAttribution(
+    (row) => supabase.from("inquiries").insert(row),
+    {
     type: "sell",
     customer_name: parsed.data.customer_name,
     phone: parsed.data.phone,
@@ -178,8 +185,9 @@ export async function sellRequest(
     telegram: parsed.data.telegram,
     message_ru: parsed.data.message_ru,
     source: "sell",
+    },
     attribution,
-  });
+  );
   if (error) return { error: "Не удалось отправить заявку." };
 
   await notifyNewInquiry({
@@ -210,7 +218,9 @@ export async function sourcingRequest(
 
   const supabase = await createClient();
   const attribution = await readAttribution();
-  const { error } = await supabase.from("inquiries").insert({
+  const { error } = await insertWithAttribution(
+    (row) => supabase.from("inquiries").insert(row),
+    {
     type: "sourcing",
     customer_name: parsed.data.customer_name,
     phone: parsed.data.phone,
@@ -218,8 +228,9 @@ export async function sourcingRequest(
     telegram: parsed.data.telegram,
     message_ru: parsed.data.message_ru,
     source: "concierge",
+    },
     attribution,
-  });
+  );
   if (error) return { error: "Не удалось отправить заявку." };
 
   await notifyNewInquiry({
@@ -261,7 +272,9 @@ export async function requestInfo(
     "Прошу прислать дополнительные фото / видео и отчёт о состоянии предмета.";
 
   const attribution = await readAttribution();
-  const { error } = await supabase.from("inquiries").insert({
+  const { error } = await insertWithAttribution(
+    (row) => supabase.from("inquiries").insert(row),
+    {
     item_id: itemId,
     type: "question",
     customer_name: parsed.data.customer_name,
@@ -270,8 +283,9 @@ export async function requestInfo(
     telegram: parsed.data.telegram,
     message_ru: message,
     source: "media_request",
+    },
     attribution,
-  });
+  );
   if (error) return { error: "Не удалось отправить запрос." };
 
   await notifyNewInquiry({

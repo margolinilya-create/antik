@@ -16,8 +16,8 @@ export function CookieBanner() {
     <div className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-surface/95 backdrop-blur">
       <div className="mx-auto flex max-w-[1280px] flex-col items-start gap-3 px-5 py-4 text-xs leading-relaxed text-muted sm:flex-row sm:items-center sm:justify-between sm:text-sm">
         <p>
-          Мы используем cookie: необходимые — для работы сайта, аналитические
-          (Яндекс Метрика) — только с вашего согласия. Подробнее — в{" "}
+          Мы используем cookie: необходимые — для работы сайта; аналитические
+          (Яндекс Метрика и источник перехода, который сохраняется вместе с заявкой) — только с вашего согласия. Подробнее — в{" "}
           <Link
             href="/politika-konfidencialnosti"
             className="text-accent hover:underline"

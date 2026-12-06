@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { buildAttribution, describeAttribution, parseAttributionCookie } from "@/lib/attribution";
 
 const now = new Date("2026-12-06T10:00:00Z");
@@ -51,5 +51,69 @@ describe("describeAttribution", () => {
     expect(describeAttribution({ ref: "vk.com", landing: "/item/a", ts: "" })).toBe("vk.com → /item/a");
     expect(describeAttribution({ landing: "/", ts: "" })).toBe("прямой заход → /");
     expect(describeAttribution(null)).toBeNull();
+  });
+});
+
+const cookieOf = (o: object) => encodeURIComponent(JSON.stringify(o));
+const wellFormed = (s: string) => {
+  try {
+    encodeURIComponent(s);
+    return !s.includes("\u0000");
+  } catch {
+    return false;
+  }
+};
+
+describe("безопасность атрибуции для jsonb", () => {
+  it("кука с U+0000, одиночным суррогатом или превышающая лимит → null", () => {
+    expect(parseAttributionCookie(cookieOf({ ts: "t", utm_source: "a\u0000b" }))).toBeNull();
+    expect(parseAttributionCookie(JSON.stringify({ ts: "t", utm_source: "a\ud83d" }))).toBeNull();
+    expect(parseAttributionCookie(JSON.stringify({ ts: "t", utm_source: "\ude00" }))).toBeNull();
+    const big = Object.fromEntries(["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].map((k) => [k, "я".repeat(200)]));
+    expect(parseAttributionCookie(cookieOf({ ts: "t", ...big }))).toBeNull();
+  });
+  it("валидная пара суррогатов проходит", () => {
+    expect(parseAttributionCookie(cookieOf({ ts: "t", utm_source: "😀" }))).toMatchObject({ utm_source: "😀" });
+  });
+  it("buildAttribution не рвёт суррогатную пару и отбрасывает U+0000", () => {
+    const a = buildAttribution(new URL(`https://reliqua.ru/?utm_source=${"a".repeat(199)}${encodeURIComponent("😀")}&utm_medium=x%00y`), "", now);
+    expect(a.utm_source).toBe("a".repeat(199));
+    expect(wellFormed(a.utm_source!)).toBe(true);
+    expect(a.utm_medium).toBeUndefined();
+    expect(parseAttributionCookie(cookieOf(a))).not.toBeNull();
+  });
+});
+
+describe("insertWithAttribution", () => {
+  vi.mock("server-only", () => ({}));
+  vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
+  const attr = { ts: "t", utm_source: "y" };
+  it("первая вставка упала — повтор без ключа attribution", async () => {
+    const { insertWithAttribution } = await import("@/lib/attribution-server");
+    const insert = vi.fn().mockResolvedValueOnce({ error: { code: "22P05" } }).mockResolvedValueOnce({ error: null });
+    const r = await insertWithAttribution(insert, { a: 1 }, attr);
+    expect(r.error).toBeNull();
+    expect(insert).toHaveBeenCalledTimes(2);
+    expect(insert.mock.calls[0][0]).toEqual({ a: 1, attribution: attr });
+    expect("attribution" in insert.mock.calls[1][0]).toBe(false);
+  });
+  it("без атрибуции — одна попытка, ключа нет", async () => {
+    const { insertWithAttribution } = await import("@/lib/attribution-server");
+    const insert = vi.fn().mockResolvedValue({ error: { code: "x" } });
+    const r = await insertWithAttribution(insert, { a: 1 }, null);
+    expect(insert).toHaveBeenCalledTimes(1);
+    expect(r.error).toEqual({ code: "x" });
+    expect("attribution" in insert.mock.calls[0][0]).toBe(false);
+  });
+  it("обе попытки упали — возвращается ошибка повтора", async () => {
+    const { insertWithAttribution } = await import("@/lib/attribution-server");
+    const insert = vi.fn().mockResolvedValueOnce({ error: "first" }).mockResolvedValueOnce({ error: "second" });
+    expect((await insertWithAttribution(insert, {}, attr)).error).toBe("second");
+  });
+  it("успех с первой попытки — без повтора", async () => {
+    const { insertWithAttribution } = await import("@/lib/attribution-server");
+    const insert = vi.fn().mockResolvedValue({ error: null });
+    await insertWithAttribution(insert, {}, attr);
+    expect(insert).toHaveBeenCalledTimes(1);
   });
 });
