@@ -290,7 +290,7 @@ RLS включён везде (RLS-first). Публично читаются т�
 - Микроразметка в `lib/seo/jsonld.ts`: Product + Offer, BreadcrumbList,
   Organization / ArtGallery (`@id …/#gallery`) с агрегированным рейтингом, FAQPage,
   SearchAction.
-- `sitemap.ts` и `robots.ts` генерируются из БД.
+- `sitemap.ts` генерируется из БД; `robots.txt` — route handler (см. выше).
 - OG-картинки: дефолтная для сайта, динамические для предмета и статьи
   (Satori — в шаблонах допустим только один текстовый узел на элемент, иначе
   падает на `display:flex`).
