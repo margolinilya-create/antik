@@ -1,6 +1,8 @@
 import "server-only";
+import { cache } from "react";
 import { createStaticClient } from "@/lib/supabase/static";
 import { isSupabaseConfigured } from "@/lib/env";
+import { SITEMAP_ROW_LIMIT, fetchAllRows, must, mustMaybe } from "@/lib/queries/result";
 
 export interface Maker {
   id: string;
@@ -23,52 +25,74 @@ export interface BrandListItem extends Maker {
 const SELECT =
   "id, slug, name_ru, name_en, country, founded, tagline_ru, bio_ru, seo_title, seo_description, is_featured";
 
-/** All brand makers (those with a written profile), with visible-item counts. */
+/**
+ * All brand makers (those with a written profile), with visible-item counts.
+ * Сбой любого из двух запросов — исключение (не пустой список и не нулевые счётчики).
+ */
 export async function listBrands(): Promise<BrandListItem[]> {
   if (!isSupabaseConfigured) return [];
   const supabase = createStaticClient();
-  const [{ data: makers }, { data: items }] = await Promise.all([
+  const [makers, items] = await Promise.all([
     supabase
       .from("makers")
       .select(SELECT)
       .not("bio_ru", "is", null)
       .order("is_featured", { ascending: false })
-      .order("name_ru"),
-    supabase
-      .from("items")
-      .select("maker_id")
-      .in("status", ["in_stock", "reserved", "sold"])
-      .not("maker_id", "is", null),
+      .order("name_ru")
+      .then((result) => must("makers.brands", result) as Maker[]),
+    fetchAllRows<{ maker_id: string }>(
+      "makers.brandItemCounts",
+      (from, to) =>
+        supabase
+          .from("items")
+          .select("maker_id")
+          .in("status", ["in_stock", "reserved", "sold"])
+          .not("maker_id", "is", null)
+          .order("id")
+          .range(from, to),
+      SITEMAP_ROW_LIMIT,
+    ),
   ]);
 
   const counts = new Map<string, number>();
-  for (const r of (items as { maker_id: string }[]) ?? []) {
+  for (const r of items) {
     counts.set(r.maker_id, (counts.get(r.maker_id) ?? 0) + 1);
   }
-  return ((makers as Maker[]) ?? []).map((m) => ({
+  return makers.map((m) => ({
     ...m,
     item_count: counts.get(m.id) ?? 0,
   }));
 }
 
-export async function getMakerBySlug(slug: string): Promise<Maker | null> {
+/**
+ * Мастер по slug: `null` — мастера нет (404); сбой БД — исключение.
+ * Мемоизирован на запрос: generateMetadata и страница видят один ответ.
+ */
+export const getMakerBySlug = cache(async (slug: string): Promise<Maker | null> => {
   if (!isSupabaseConfigured) return null;
   const supabase = createStaticClient();
-  const { data } = await supabase
+  const result = await supabase
     .from("makers")
     .select(SELECT)
     .eq("slug", slug)
-    .single();
-  return (data as Maker | null) ?? null;
-}
+    .maybeSingle();
+  return mustMaybe("makers.bySlug", result) as Maker | null;
+});
 
-/** Brand slugs (with a profile) for generateStaticParams / sitemap. */
+/** Brand slugs (with a profile) for generateStaticParams / sitemap — постранично, без усечения. */
 export async function getBrandSlugs(): Promise<string[]> {
   if (!isSupabaseConfigured) return [];
   const supabase = createStaticClient();
-  const { data } = await supabase
-    .from("makers")
-    .select("slug")
-    .not("bio_ru", "is", null);
-  return ((data as { slug: string }[]) ?? []).map((r) => r.slug);
+  const rows = await fetchAllRows<{ slug: string }>(
+    "makers.slugs",
+    (from, to) =>
+      supabase
+        .from("makers")
+        .select("slug")
+        .not("bio_ru", "is", null)
+        .order("slug")
+        .range(from, to),
+    SITEMAP_ROW_LIMIT,
+  );
+  return rows.map((r) => r.slug);
 }

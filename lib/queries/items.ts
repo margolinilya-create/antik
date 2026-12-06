@@ -1,7 +1,9 @@
 import "server-only";
+import { cache } from "react";
 import { createStaticClient } from "@/lib/supabase/static";
 import { isSupabaseConfigured } from "@/lib/env";
 import { orderImages } from "@/lib/images/order";
+import { SITEMAP_ROW_LIMIT, fetchAllRows, must, mustMaybe } from "@/lib/queries/result";
 import type {
   ItemDetail,
   ItemListRow,
@@ -31,35 +33,44 @@ export interface SearchFilters {
   offset?: number;
 }
 
-/** Faceted search via the single `search_items` RPC. */
+/**
+ * Faceted search via the single `search_items` RPC. Сбой БД — исключение (не «каталог пуст»);
+ * пустой `items` — обычный пустой результат.
+ */
 export async function searchItems(filters: SearchFilters): Promise<SearchResult> {
   if (!isSupabaseConfigured) {
     return { items: [], total: 0, facets: EMPTY_FACETS };
   }
   const supabase = createStaticClient();
-  const { data, error } = await supabase.rpc("search_items", { filters });
-  if (error || !data) {
-    return { items: [], total: 0, facets: EMPTY_FACETS };
-  }
-  return data as unknown as SearchResult;
+  const result = await supabase.rpc("search_items", { filters });
+  return must("items.search", result) as unknown as SearchResult;
 }
 
-/** All published slugs for generateStaticParams / sitemap. */
+/** All published slugs for generateStaticParams / sitemap — постранично, без усечения. */
 export async function getPublishedSlugs(): Promise<{ slug: string; updated_at: string }[]> {
   if (!isSupabaseConfigured) return [];
   const supabase = createStaticClient();
-  const { data } = await supabase
-    .from("items")
-    .select("slug, updated_at")
-    .in("status", ["in_stock", "reserved", "sold"]);
-  return data ?? [];
+  return fetchAllRows(
+    "items.slugs",
+    (from, to) =>
+      supabase
+        .from("items")
+        .select("slug, updated_at")
+        .in("status", ["in_stock", "reserved", "sold"])
+        .order("slug")
+        .range(from, to),
+    SITEMAP_ROW_LIMIT,
+  );
 }
 
-/** Single item detail by slug, with joined taxonomy + images. */
-export async function getItemBySlug(slug: string): Promise<ItemDetail | null> {
+/**
+ * Single item detail by slug, with joined taxonomy + images. `null` — предмета нет (404);
+ * сбой БД — исключение. Мемоизирован на запрос: generateMetadata и страница видят один ответ.
+ */
+export const getItemBySlug = cache(async (slug: string): Promise<ItemDetail | null> => {
   if (!isSupabaseConfigured) return null;
   const supabase = createStaticClient();
-  const { data, error } = await supabase
+  const result = await supabase
     .from("items")
     .select(
       `id, slug, title_ru, subtitle_ru, description_ru, condition, condition_note_ru,
@@ -74,9 +85,10 @@ export async function getItemBySlug(slug: string): Promise<ItemDetail | null> {
        images:item_images(storage_path, alt_ru, width, height, blurhash, blur_data_url, sort_order, is_primary)`,
     )
     .eq("slug", slug)
-    .single();
+    .maybeSingle();
 
-  if (error || !data) return null;
+  const data = mustMaybe("items.bySlug", result);
+  if (!data) return null;
 
   // Flatten Supabase's nested join shape into our ItemDetail.
   const row = data as Record<string, unknown>;
@@ -89,7 +101,7 @@ export async function getItemBySlug(slug: string): Promise<ItemDetail | null> {
     techniques: flattenJoin(row.techniques, "techniques"),
     images: orderImages((row.images as ItemDetail["images"]) ?? []),
   } as ItemDetail;
-}
+});
 
 function pickOne<T>(value: unknown): T | null {
   if (!value) return null;

@@ -4,7 +4,7 @@ import { isSupabaseConfigured } from "@/lib/env";
 import { logError } from "@/lib/logger";
 import { likePattern } from "@/lib/admin/search";
 import { pageRange, type PageResult } from "@/lib/pagination";
-import { fetchAllRows } from "@/lib/queries/admin";
+import { fetchAllRows } from "@/lib/queries/result";
 import { parseStoredAttribution } from "@/lib/attribution-schema";
 import type { Attribution } from "@/lib/attribution";
 

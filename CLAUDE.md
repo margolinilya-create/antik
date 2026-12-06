@@ -164,10 +164,11 @@ components/
 
 lib/
   supabase/  server.ts (RLS), client.ts (браузер), admin.ts (service-role,
-             только сервер), static.ts (сборка), storage.ts (URL картинок),
+             только сервер), static.ts (сборка; таймаут запроса 8 с), storage.ts (URL картинок),
              auth.ts (`ensureAdmin` / `ensureOwner` для actions и route handlers)
   queries/   items.ts, content.ts, taxonomy.ts, makers.ts, admin.ts, admin-journal.ts,
-             admin-subscribers.ts
+             admin-subscribers.ts; result.ts — «сбой или строки нет» (`must`, `mustMaybe`,
+             `QueryError`) и пейджер `fetchAllRows` (sitemap, выгрузки CSV) — §8
   validation/ item.ts, inquiry.ts, journal.ts, taxonomy.ts (поля мастера), text.ts (Zod-схемы)
   cart/store.ts, favorites/store.ts   (Zustand + localStorage)
   admin/     revalidate, labels, ids, search, access, journal, reservation, inquiry-csv,
@@ -365,6 +366,20 @@ RLS включён везде (RLS-first). Публично читаются т�
   `lib/seo/og.ts`): `next/og` с 16.4 не грузит картинки с локальных и внутренних адресов, и ошибка
   роняла весь ответ; в локальном стеке и CI карточка поэтому рисуется без фото.
 - Страницы поиска и корзины закрыты от индексации.
+- **Сбой БД — не «страницы нет».** Запросы витрины (`lib/queries/{items,content,makers,taxonomy}.ts`)
+  решают через `lib/queries/result.ts`: без env — пустое значение, как раньше; запрос прошёл и строки
+  нет — `null` / пустой список (настоящий 404 с одним `noindex`, пустое состояние); запрос **упал**
+  (сеть, таймаут 8 с в `lib/supabase/static.ts`, 5xx, любая ошибка PostgREST / Postgres) — запись в
+  лог и исключение `QueryError`. Тогда ISR отдаёт прошлую удачную страницу, `next build` падает с
+  именем запроса (scope), динамические `/catalog` и `/search` отвечают 200 (стриминг, `loading.tsx`): в
+  сыром HTML — индикатор загрузки, а `app/error.tsx` (с `noindex`) рисует уже браузер. Таймаут
+  приходит в supabase-js как `AbortError`, чтобы тот не повторял GET (иначе ≈ 39 с вместо 8). Поиск по slug — `.maybeSingle()` и React
+  `cache()`: `generateMetadata` и страница видят один ответ. Запасные запросы (статьи «в топе» →
+  последние, полнотекстовый поиск журнала → ILIKE) — только на пустой ответ, не на сбой. Списки для
+  sitemap и `generateStaticParams` читаются постранично и падают, а не усекаются, после 50 000 строк.
+  Исключение — отзывы (`listTestimonials`, `getTestimonialStats`): их читает layout витрины, и при
+  сбое они дают пустое значение с записью в лог, чтобы необязательный блок не ронял каждую страницу.
+  Страницам, `generateMetadata`, OG-картинкам и `sitemap.ts` `try/catch` не нужен — ошибка уходит выше.
 - Синтаксис текстов журнала и лендингов (`RichText`) для владельца: `##` — заголовок; `-`, `*`, `•` —
   маркированный список, `1.` или `1)` — нумерованный; `>` — цитата; `**жирный**`, `*курсив*`;
   `[текст](адрес)` — ссылка (http(s), mailto, tel и адреса этого сайта; `title` в ссылке не
@@ -536,6 +551,7 @@ first-touch». Любое изменение выбора — событие `re
 
 Без env приложение собирается и работает: запросы деградируют в пустые
 результаты (`isSupabaseConfigured`), каталог показывает пустое состояние.
+С env упавший запрос витрины — исключение, а не пустой результат (§8).
 Шаблон — `.env.example`.
 
 ## 12. Команды

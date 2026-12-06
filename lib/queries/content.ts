@@ -1,6 +1,8 @@
 import "server-only";
+import { cache } from "react";
 import { createStaticClient } from "@/lib/supabase/static";
 import { isSupabaseConfigured } from "@/lib/env";
+import { QueryError, SITEMAP_ROW_LIMIT, fetchAllRows, must, mustMaybe } from "@/lib/queries/result";
 import type { ItemListRow } from "@/types/database";
 
 export interface Testimonial {
@@ -27,33 +29,55 @@ export interface JournalPost {
   is_featured: boolean;
 }
 
+/**
+ * Сбой чтения отзывов — пустое значение (сбой уже в логе через `must`), а не исключение.
+ * Намеренное исключение из правила «сбой БД — исключение» (CLAUDE.md §8): отзывы и рейтинг
+ * читает layout витрины, и исключение уронило бы каждую страницу из-за необязательного блока.
+ */
+async function bestEffort<T>(read: () => Promise<T>, fallback: T): Promise<T> {
+  try {
+    return await read();
+  } catch (error) {
+    if (error instanceof QueryError) return fallback;
+    throw error;
+  }
+}
+
+/** Best-effort: при сбое БД — пустой список (см. `bestEffort`). */
 export async function listTestimonials(limit = 6): Promise<Testimonial[]> {
   if (!isSupabaseConfigured) return [];
   const supabase = createStaticClient();
-  const { data } = await supabase
-    .from("testimonials")
+  return bestEffort(async () => {
+    const result = await supabase
+      .from("testimonials")
     .select("id, author_name, author_role, text_ru, rating, source, source_url")
-    .eq("is_published", true)
-    // §2.7: без источника на витрину не попадает — ни null, ни пустая или пробельная строка.
-    .filter("source", "match", "\\S")
-    .order("sort_order")
-    .limit(limit);
-  return (data as Testimonial[]) ?? [];
+      .eq("is_published", true)
+      // §2.7: без источника на витрину не попадает — ни null, ни пустая или пробельная строка.
+      .filter("source", "match", "\\S")
+      .order("sort_order")
+      .limit(limit);
+    return must("testimonials.list", result) as Testimonial[];
+  }, []);
 }
 
-/** Aggregate rating across published and verified testimonials (for Organization JSON-LD). */
+/**
+ * Aggregate rating across published and verified testimonials (for Organization JSON-LD).
+ * Best-effort: при сбое БД — нули, рейтинга в разметке нет (см. `bestEffort`).
+ */
 export async function getTestimonialStats(): Promise<{
   ratingValue: number;
   reviewCount: number;
 }> {
   if (!isSupabaseConfigured) return { ratingValue: 0, reviewCount: 0 };
   const supabase = createStaticClient();
-  const { data } = await supabase
-    .from("testimonials")
-    .select("rating")
-    .eq("is_published", true)
-    .eq("is_verified", true);
-  const rows = (data as { rating: number }[]) ?? [];
+  const rows = await bestEffort(async () => {
+    const result = await supabase
+      .from("testimonials")
+      .select("rating")
+      .eq("is_published", true)
+      .eq("is_verified", true);
+    return must("testimonials.stats", result) as { rating: number }[];
+  }, []);
   if (rows.length === 0) return { ratingValue: 0, reviewCount: 0 };
   const avg = rows.reduce((s, r) => s + (r.rating ?? 0), 0) / rows.length;
   return {
@@ -65,30 +89,31 @@ export async function getTestimonialStats(): Promise<{
 export async function listJournalPosts(limit = 12): Promise<JournalPost[]> {
   if (!isSupabaseConfigured) return [];
   const supabase = createStaticClient();
-  const { data } = await supabase
+  const result = await supabase
     .from("journal_posts")
     .select("id, slug, title_ru, excerpt_ru, cover_path, published_at, is_featured")
     .not("published_at", "is", null)
     .order("published_at", { ascending: false })
     .limit(limit);
-  return (data as JournalPost[]) ?? [];
+  return must("journal.list", result) as JournalPost[];
 }
 
 /**
  * Editorial "Топ журнала" — curated featured posts, newest first.
- * Falls back to the latest posts when nothing is flagged featured yet.
+ * Falls back to the latest posts when nothing is flagged featured yet (только на пустой
+ * ответ: сбой БД — исключение, без запасного запроса).
  */
 export async function listFeaturedJournalPosts(limit = 3): Promise<JournalPost[]> {
   if (!isSupabaseConfigured) return [];
   const supabase = createStaticClient();
-  const { data } = await supabase
+  const result = await supabase
     .from("journal_posts")
     .select("id, slug, title_ru, excerpt_ru, cover_path, published_at, is_featured")
     .not("published_at", "is", null)
     .eq("is_featured", true)
     .order("published_at", { ascending: false })
     .limit(limit);
-  const featured = (data as JournalPost[]) ?? [];
+  const featured = must("journal.featured", result) as JournalPost[];
   if (featured.length > 0) return featured;
   return listJournalPosts(limit);
 }
@@ -99,7 +124,8 @@ const POST_LIST_COLS =
 /**
  * Журнальная половина «поиска по всему сайту». Основной проход — русский
  * tsvector (колонка search_tsv), запасной — подстрока в заголовке, чтобы
- * опечатки и обрывки слов не давали пустую выдачу.
+ * опечатки и обрывки слов не давали пустую выдачу. Запасной — только на пустой ответ,
+ * не на сбой: сбой любого прохода — исключение.
  */
 export async function searchJournalPosts(
   q: string,
@@ -109,48 +135,60 @@ export async function searchJournalPosts(
   if (!isSupabaseConfigured || !term) return [];
   const supabase = createStaticClient();
 
-  const { data } = await supabase
+  const fts = await supabase
     .from("journal_posts")
     .select(POST_LIST_COLS)
     .not("published_at", "is", null)
     .textSearch("search_tsv", term, { type: "websearch", config: "russian" })
     .order("published_at", { ascending: false })
     .limit(limit);
-  const hits = (data as JournalPost[]) ?? [];
+  const hits = must("journal.search", fts) as JournalPost[];
   if (hits.length > 0) return hits;
 
   // `%` и `_` в запросе — обычные символы, а не подстановочные знаки.
   const pattern = `%${term.replace(/[\\%_]/g, (m) => `\\${m}`)}%`;
-  const { data: fuzzy } = await supabase
+  const fuzzy = await supabase
     .from("journal_posts")
     .select(POST_LIST_COLS)
     .not("published_at", "is", null)
     .ilike("title_ru", pattern)
     .order("published_at", { ascending: false })
     .limit(limit);
-  return (fuzzy as JournalPost[]) ?? [];
+  return must("journal.searchTitle", fuzzy) as JournalPost[];
 }
 
-export async function getJournalPost(slug: string): Promise<JournalPost | null> {
+/**
+ * Опубликованная статья по slug: `null` — статьи нет (404); сбой БД — исключение.
+ * Мемоизирована на запрос: generateMetadata и страница видят один ответ.
+ */
+export const getJournalPost = cache(async (slug: string): Promise<JournalPost | null> => {
   if (!isSupabaseConfigured) return null;
   const supabase = createStaticClient();
-  const { data } = await supabase
+  const result = await supabase
     .from("journal_posts")
     .select("*")
     .eq("slug", slug)
     .not("published_at", "is", null)
-    .single();
-  return (data as JournalPost | null) ?? null;
-}
+    .maybeSingle();
+  return mustMaybe("journal.bySlug", result) as JournalPost | null;
+});
 
+/** Slug опубликованных статей для generateStaticParams / sitemap — постранично, без усечения. */
 export async function getJournalSlugs(): Promise<string[]> {
   if (!isSupabaseConfigured) return [];
   const supabase = createStaticClient();
-  const { data } = await supabase
-    .from("journal_posts")
-    .select("slug")
-    .not("published_at", "is", null);
-  return ((data as { slug: string }[]) ?? []).map((r) => r.slug);
+  const rows = await fetchAllRows<{ slug: string }>(
+    "journal.slugs",
+    (from, to) =>
+      supabase
+        .from("journal_posts")
+        .select("slug")
+        .not("published_at", "is", null)
+        .order("slug")
+        .range(from, to),
+    SITEMAP_ROW_LIMIT,
+  );
+  return rows.map((r) => r.slug);
 }
 
 /** Other in-stock items from the same category, for "Похожие предметы". */
@@ -163,11 +201,11 @@ export async function listRelatedItems(
   const supabase = createStaticClient();
   // search_items returns in_stock | reserved | sold; over-fetch then keep only
   // in-stock so "Похожие предметы" never links to dead-end sold/reserved pages.
-  const { data } = await supabase.rpc("search_items", {
+  const result = await supabase.rpc("search_items", {
     filters: { category: categorySlug, limit: limit + 8, sort: "newest" },
   });
-  const result = (data as { items: ItemListRow[] } | null)?.items ?? [];
-  return result
+  const { items } = must("items.related", result) as { items: ItemListRow[] };
+  return (items ?? [])
     .filter((i) => i.slug !== excludeSlug && i.status === "in_stock")
     .slice(0, limit);
 }

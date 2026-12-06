@@ -11,6 +11,7 @@ import { likePattern } from "@/lib/admin/search";
 import { orderImages } from "@/lib/images/order";
 import { pageRange, type PageResult } from "@/lib/pagination";
 import { isUuid } from "@/lib/admin/ids";
+import { fetchAllRows } from "@/lib/queries/result";
 
 type QueryError = { message?: string; code?: string } | null | undefined;
 
@@ -269,29 +270,11 @@ const INQUIRY_COLUMNS = `id, item_id, type, status, customer_name, phone, email,
   message_ru, offer_amount, admin_note, total_estimate, items_snapshot,
   source, attribution, created_at, item:items(title_ru, slug)`;
 
-/** Один запрос PostgREST отдаёт не больше 1000 строк — выгрузки читают пачками. */
-const BATCH = 1000;
-
-/** Выгрузка не собрана целиком: лучше отказ, чем молча усечённый или частичный CSV. */
-export class ExportIncompleteError extends Error {}
-
-export async function fetchAllRows<T>(
-  scope: string,
-  page: (from: number, to: number) => PromiseLike<{ data: unknown; error: QueryError }>,
-  max = 20000,
-): Promise<T[]> {
-  const out: T[] = [];
-  for (let from = 0; from < max; from += BATCH) {
-    const { data, error } = await page(from, Math.min(from + BATCH, max) - 1);
-    logQueryError(scope, error);
-    if (error) throw new ExportIncompleteError(`${scope}: ${error.code ?? "query failed"}`);
-    const batch = (data as T[] | null) ?? [];
-    out.push(...batch);
-    if (batch.length < BATCH) return out;
-  }
-  logError("export row cap reached", { scope, max });
-  throw new ExportIncompleteError(`${scope}: больше ${max} строк`);
-}
+/**
+ * Выгрузки читают пачками через общий пейджер (`lib/queries/result.ts`): ошибка пачки или выход
+ * за лимит строк — исключение, а не молча усечённый или частичный CSV.
+ */
+export { fetchAllRows, QueryError as ExportIncompleteError } from "@/lib/queries/result";
 
 interface LinkedItemRow {
   inquiry_id: string;
