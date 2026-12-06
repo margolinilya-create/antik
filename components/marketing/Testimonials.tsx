@@ -29,6 +29,23 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
               {t.author_name}
               {t.author_role ? ` · ${t.author_role}` : ""}
             </figcaption>
+            {t.source ? (
+              <p className="mt-2 text-xs text-faint">
+                Источник:{" "}
+                {t.source_url ? (
+                  <a
+                    href={t.source_url}
+                    rel="nofollow noopener noreferrer"
+                    target="_blank"
+                    className="underline underline-offset-2 hover:text-ink"
+                  >
+                    {t.source}
+                  </a>
+                ) : (
+                  t.source
+                )}
+              </p>
+            ) : null}
           </figure>
         ))}
       </div>

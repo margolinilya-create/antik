@@ -93,6 +93,9 @@ export function buildBrandJsonLd(maker: {
   };
 }
 
+/** Минимум опубликованных проверенных отзывов для aggregateRating. */
+export const MIN_REVIEWS_FOR_RATING = 5;
+
 export function buildOrganizationJsonLd(rating?: {
   ratingValue: number;
   reviewCount: number;
@@ -126,8 +129,8 @@ export function buildOrganizationJsonLd(rating?: {
       availableLanguage: ["ru"],
     },
     sameAs: [site.telegramHref],
-    // Aggregated from real published testimonials (omitted when none exist).
-    ...(rating && rating.reviewCount > 0
+    // Aggregated from published AND verified testimonials; omitted below the threshold.
+    ...(rating && rating.reviewCount >= MIN_REVIEWS_FOR_RATING
       ? {
           aggregateRating: {
             "@type": "AggregateRating",

@@ -4,6 +4,7 @@ import {
   buildBrandJsonLd,
   buildBreadcrumbJsonLd,
   buildOrganizationJsonLd,
+  MIN_REVIEWS_FOR_RATING,
 } from "@/lib/seo/jsonld";
 import type { ItemDetail, ItemStatus } from "@/types/database";
 
@@ -116,5 +117,13 @@ describe("buildOrganizationJsonLd", () => {
   it("omits aggregateRating when there are no reviews", () => {
     const ld = buildOrganizationJsonLd({ ratingValue: 0, reviewCount: 0 }) as Record<string, any>;
     expect(ld.aggregateRating).toBeUndefined();
+  });
+
+  it("рейтинг появляется только от MIN_REVIEWS_FOR_RATING отзывов", () => {
+    expect(MIN_REVIEWS_FOR_RATING).toBe(5);
+    const few = buildOrganizationJsonLd({ ratingValue: 5, reviewCount: 4 }) as Record<string, any>;
+    expect(few.aggregateRating).toBeUndefined();
+    const enough = buildOrganizationJsonLd({ ratingValue: 4.8, reviewCount: 5 }) as Record<string, any>;
+    expect(enough.aggregateRating).toMatchObject({ ratingValue: 4.8, reviewCount: 5 });
   });
 });

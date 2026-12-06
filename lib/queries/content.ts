@@ -9,6 +9,8 @@ export interface Testimonial {
   author_role: string | null;
   text_ru: string;
   rating: number;
+  source: string | null;
+  source_url: string | null;
 }
 
 export interface JournalPost {
@@ -30,14 +32,14 @@ export async function listTestimonials(limit = 6): Promise<Testimonial[]> {
   const supabase = createStaticClient();
   const { data } = await supabase
     .from("testimonials")
-    .select("id, author_name, author_role, text_ru, rating")
+    .select("id, author_name, author_role, text_ru, rating, source, source_url")
     .eq("is_published", true)
     .order("sort_order")
     .limit(limit);
   return (data as Testimonial[]) ?? [];
 }
 
-/** Aggregate rating across published testimonials (for Organization JSON-LD). */
+/** Aggregate rating across published and verified testimonials (for Organization JSON-LD). */
 export async function getTestimonialStats(): Promise<{
   ratingValue: number;
   reviewCount: number;
@@ -47,7 +49,8 @@ export async function getTestimonialStats(): Promise<{
   const { data } = await supabase
     .from("testimonials")
     .select("rating")
-    .eq("is_published", true);
+    .eq("is_published", true)
+    .eq("is_verified", true);
   const rows = (data as { rating: number }[]) ?? [];
   if (rows.length === 0) return { ratingValue: 0, reviewCount: 0 };
   const avg = rows.reduce((s, r) => s + (r.rating ?? 0), 0) / rows.length;
