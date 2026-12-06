@@ -126,3 +126,9 @@ test("главная: предлог «с» в герое не висит в к�
     expect(h1).toContain("с историей");
   }
 });
+
+test("шапка: у навигаций разные подписи — читалка экрана их различает", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("navigation", { name: "Коллекция" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Галерея" })).toBeVisible();
+});

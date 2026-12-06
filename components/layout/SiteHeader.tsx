@@ -55,7 +55,7 @@ export function SiteHeader() {
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
-          <nav className="hidden items-center gap-7 md:flex">
+          <nav aria-label="Коллекция" className="hidden items-center gap-7 md:flex">
             {NAV_LEFT.map((n) => (
               <Link key={n.href} href={n.href} className={linkCls}>
                 {n.label}
@@ -80,7 +80,7 @@ export function SiteHeader() {
 
         {/* Right: desktop nav + utilities */}
         <div className="flex items-center justify-end gap-5 md:gap-6">
-          <nav className="hidden items-center gap-7 md:flex">
+          <nav aria-label="Галерея" className="hidden items-center gap-7 md:flex">
             {NAV_RIGHT.map((n) => (
               <Link key={n.href} href={n.href} className={linkCls}>
                 {n.label}
@@ -96,7 +96,7 @@ export function SiteHeader() {
       {/* Mobile menu panel */}
       {open && (
         <div className="border-t border-line bg-bg md:hidden">
-          <nav className="mx-auto flex max-w-[1320px] flex-col px-5 py-4">
+          <nav aria-label="Меню сайта" className="mx-auto flex max-w-[1320px] flex-col px-5 py-4">
             {[...NAV_LEFT, ...NAV_RIGHT].map((n) => (
               <Link
                 key={n.href}
