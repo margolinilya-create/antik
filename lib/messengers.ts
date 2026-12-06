@@ -30,7 +30,9 @@ export function telegramHref(name: string | null | undefined, text?: string): st
 }
 
 export function whatsappHref(phone: string | null | undefined, text?: string): string | null {
-  const digits = (phone ?? "").replace(/[\s()+-]/g, "");
+  let digits = (phone ?? "").replace(/[\s()+-]/g, "");
+  // Российский номер «8XXXXXXXXXX» — это 7XXXXXXXXXX; wa.me с 8 ведёт в никуда.
+  if (/^8\d{10}$/.test(digits)) digits = `7${digits.slice(1)}`;
   return WHATSAPP_NUMBER.test(digits) ? withText(`https://wa.me/${digits}`, text) : null;
 }
 

@@ -17,6 +17,9 @@ describe("whatsappHref", () => {
   it("номер с кодом страны, лишние символы убираются", () => {
     expect(whatsappHref("+7 (000) 000-00-00", text)).toBe(`https://wa.me/70000000000?text=${encodeURIComponent(text)}`);
   });
+  it("российский номер с 8 приводится к 7", () => {
+    expect(whatsappHref("8 (000) 000-00-00")).toBe("https://wa.me/70000000000");
+  });
   it.each(["", "123", "0123456789", "+7 000 abc", null])("неверный номер %j — null", (v) => {
     expect(whatsappHref(v)).toBeNull();
   });
