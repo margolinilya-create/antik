@@ -108,7 +108,7 @@ export default async function HomePage() {
               <Link
                 key={c.slug}
                 href={`/category/${c.slug}`}
-                className="group bg-bg px-5 py-10 text-center transition-colors hover:bg-surface"
+                className="group bg-bg px-5 py-10 text-center transition-colors last:odd:col-span-2 hover:bg-surface sm:last:odd:col-span-1"
               >
                 <span className="text-sm font-medium uppercase tracking-[0.16em] text-muted transition-colors group-hover:text-accent">
                   {c.name_ru}

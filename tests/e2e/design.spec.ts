@@ -67,3 +67,17 @@ test("главная на телефоне: стрелка в «Весь кат�
     expect(lines, name).toBe(1);
   }
 });
+
+test("«Разделы коллекции» на телефоне: нечётная последняя плитка на всю ширину, без пустой ячейки", async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto("/");
+  const section = page.locator("section").filter({ hasText: "Разделы коллекции" });
+  const tiles = section.locator('a[href^="/category/"]');
+  const n = await tiles.count();
+  test.skip(n % 2 === 0, "разделов чётное число — пустой ячейки нет");
+  const [last, grid] = await tiles.last().evaluate((el) => [
+    Math.round(el.getBoundingClientRect().width),
+    Math.round(el.parentElement!.getBoundingClientRect().width),
+  ]);
+  expect(last).toBeGreaterThan(grid * 0.9);
+});
