@@ -91,6 +91,20 @@ describe("<Analytics> — шлюз согласия", () => {
     expect(scripts()).toContain("ga4");
   });
 
+  it("«all», но выключатель NEXT_PUBLIC_ANALYTICS_OFF=1 — ничего, и источник перехода не пишется", async () => {
+    const { Analytics } = await load();
+    vi.stubEnv("NEXT_PUBLIC_ANALYTICS_OFF", "1");
+    const { AttributionCapture } = await import("@/components/analytics/AttributionCapture");
+    localStorage.setItem("antik-cookie-consent", "all");
+    mount(
+      createElement("div", null,
+        createElement(Analytics, { siteHost: "reliqua.ru" }),
+        createElement(AttributionCapture, { siteHost: "reliqua.ru" })),
+    );
+    expect(scripts()).toEqual([]);
+    expect(document.cookie).not.toContain("reliqua_ft=");
+  });
+
   it("«all», но хост не боевой — ничего", async () => {
     const { Analytics } = await load();
     localStorage.setItem("antik-cookie-consent", "all");
