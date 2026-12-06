@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 
 const NAV = [
@@ -12,6 +12,23 @@ const NAV = [
   { href: "/admin/testimonials", label: "Отзывы" },
   { href: "/admin/taxonomy", label: "Справочники" },
 ];
+
+/**
+ * Индикатор перехода по пункту меню. Вместо loading.tsx: Suspense-граница над страницами
+ * админки вешала обновление после server action до следующего клика (CLAUDE.md §8).
+ * Всегда в разметке, меняется только прозрачность — без сдвига вёрстки.
+ */
+function PendingHint() {
+  const { pending } = useLinkStatus();
+  return (
+    <span
+      aria-hidden
+      className={`ml-2 inline-block size-3 rounded-full border-2 border-current border-t-transparent align-[-1px] transition-opacity ${
+        pending ? "animate-spin opacity-70" : "opacity-0"
+      }`}
+    />
+  );
+}
 
 export function AdminNav({ orientation }: { orientation: "side" | "top" }) {
   const path = usePathname();
@@ -37,6 +54,7 @@ export function AdminNav({ orientation }: { orientation: "side" | "top" }) {
             }`}
           >
             {n.label}
+            <PendingHint />
           </Link>
         );
       })}

@@ -126,7 +126,7 @@ app/
     inquiries/actions.ts резерв из заявки; inquiries/export/route.ts и
                          subscribers/export/route.ts — CSV (только `owner`)
     actions.ts           все server actions админки
-    loading.tsx          индикатор загрузки при переходах в админке (PageSpinner)
+                         (loading.tsx в админке нет и не будет — §10; индикатор перехода — в AdminNav)
   (auth)/login/          вход владельца
   (auth)/layout.tsx      страж счётчиков (AnalyticsGuard) для /login
   api/revalidate/        on-demand ISR по Supabase DB-webhook (секрет в x-revalidate-secret)
@@ -158,7 +158,7 @@ components/
   seo/       JsonLd, Breadcrumbs
   analytics/ Analytics (шлюз согласия), YandexMetrica, GoogleAnalytics,
              AttributionCapture, TrackedLink
-  ui/        PageSpinner (индикатор загрузки каталога, поиска и админки; role="status"),
+  ui/        PageSpinner (индикатор загрузки каталога и поиска; role="status"),
              Pagination (каталог и админка)
   content/   RichText
 
@@ -340,8 +340,8 @@ RLS включён везде (RLS-first). Публично читаются т�
   домен (`vercelNoindexHeaders` в `next.config.ts`).
 - Несуществующие `/item|category|era|maker|journal/:slug` отвечают настоящим 404 с
   `noindex` (в сыром HTML ровно один robots-мета); корневого `app/loading.tsx` нет —
-  индикатор загрузки (`components/ui/PageSpinner.tsx`) только у `catalog/`, `search/` и
-  админки (`app/(admin)/admin/loading.tsx`; `notFound()` в админке поэтому стримится — 200).
+  индикатор загрузки (`components/ui/PageSpinner.tsx`) только у `catalog/` и `search/`. В админке
+  `loading.tsx` нет (§10).
 - Заголовки безопасности (`lib/security-headers.ts`): `X-Content-Type-Options: nosniff` везде;
   `X-Frame-Options: DENY` и `Content-Security-Policy: frame-ancestors 'none'` — только `/admin/*`
   и `/login`. Витрину во фрейме не закрываем: карта кликов и Вебвизор Метрики открывают её во фрейме.
@@ -467,6 +467,11 @@ first-touch». Любое изменение выбора — событие `re
 `/admin`, доступ — по ролям `owner` и `manager` в `profiles` (`is_admin()`), гейт в `proxy.ts`.
 Выгрузки CSV и удаление подписчика — только `owner` (`ensureOwner`, политика 0026).
 
+- **Без `loading.tsx`.** Suspense-граница над страницами админки (`loading.tsx` любого уровня)
+  вешала обновление после server action / `router.refresh()`: React 19.2.4 теряет «пинг»
+  перехода, приостановленного внутри уже показанной границы, и страница (новое фото, снятый
+  резерв, переход после «Создать») не менялась до следующего клика. Индикатор перехода —
+  `useLinkStatus` в `AdminNav`; юнит-тест `page-spinner.test.ts` не даёт вернуть `loading.tsx`.
 - **Предметы** — постранично по 50; CRUD, загрузка и переупорядочивание фото, alt-тексты, быстрая
   смена статуса, поиск и миниатюры в списке (`object-contain` на `bg-surface`). Фото сжимаются в
   браузере (≤ 2560 px по длинной стороне, WebP 0,85, без кадрирования, до 25 МБ), у каждого есть
