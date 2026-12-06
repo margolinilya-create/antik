@@ -107,7 +107,7 @@ export default async function HomePage() {
             {categories.map((c) => (
               <Link
                 key={c.slug}
-                href={`/catalog?category=${c.slug}`}
+                href={`/category/${c.slug}`}
                 className="group bg-bg px-5 py-10 text-center transition-colors hover:bg-surface"
               >
                 <span className="text-sm font-medium uppercase tracking-[0.16em] text-muted transition-colors group-hover:text-accent">

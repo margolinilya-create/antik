@@ -205,3 +205,15 @@ test("OG-картинка предмета отдаётся", async ({ page, req
   expect(res.status()).toBe(200);
   expect(res.headers()["content-type"]).toContain("image/png");
 });
+
+test("плитки «Разделы коллекции» ведут на лендинги категорий", async ({ page }) => {
+  await page.goto("/");
+  const section = page.locator("section").filter({ hasText: "Разделы коллекции" });
+  await expect(section.locator('a[href^="/catalog?category="]')).toHaveCount(0);
+  const tile = section.locator('a[href^="/category/"]').first();
+  await expect(tile).toBeVisible();
+  const href = await tile.getAttribute("href");
+  await tile.click();
+  await page.waitForURL(`**${href}`);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
