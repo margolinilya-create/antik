@@ -1,23 +1,24 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
 import { makeOffer, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
 import { useGoalOnSuccess } from "@/lib/analytics";
 import { secondaryLink } from "./styles";
+import { useFormToggle } from "./useFormToggle";
 
 // ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
 const input =
   "ym-disable-keys w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
 
 export function MakeOffer({ slug }: { slug: string }) {
-  const [open, setOpen] = useState(false);
+  const { open, setOpen, trigger, cancel } = useFormToggle();
   const [state, action, pending] = useActionState<LeadState, FormData>(makeOffer, {});
   useGoalOnSuccess(state.ok, "lead_offer");
 
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)} className={secondaryLink}>
+      <button ref={trigger} type="button" onClick={() => setOpen(true)} className={secondaryLink}>
         Предложи свою цену
       </button>
     );
@@ -57,7 +58,7 @@ export function MakeOffer({ slug }: { slug: string }) {
         </button>
         <button
           type="button"
-          onClick={() => setOpen(false)}
+          onClick={cancel}
           className="border border-line px-4 py-3 text-xs uppercase tracking-[0.14em] text-faint hover:text-ink"
         >
           Отмена

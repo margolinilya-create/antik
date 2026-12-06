@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
 import { waitlistRequest, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
 import { secondaryLink } from "./styles";
+import { useFormToggle } from "./useFormToggle";
 import { useGoalOnSuccess } from "@/lib/analytics";
 
 // ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
@@ -11,13 +12,13 @@ const input =
   "ym-disable-keys w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
 
 export function WaitlistForm({ itemSlug }: { itemSlug: string }) {
-  const [open, setOpen] = useState(false);
+  const { open, setOpen, trigger, cancel } = useFormToggle();
   const [state, action, pending] = useActionState<LeadState, FormData>(waitlistRequest, {});
   useGoalOnSuccess(state.ok, "lead_waitlist");
 
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)} className={secondaryLink}>
+      <button ref={trigger} type="button" onClick={() => setOpen(true)} className={secondaryLink}>
         Сообщить, если освободится
       </button>
     );
@@ -66,7 +67,7 @@ export function WaitlistForm({ itemSlug }: { itemSlug: string }) {
         </button>
         <button
           type="button"
-          onClick={() => setOpen(false)}
+          onClick={cancel}
           className="border border-line px-4 py-3 text-xs uppercase tracking-[0.14em] text-faint hover:text-ink"
         >
           Отмена

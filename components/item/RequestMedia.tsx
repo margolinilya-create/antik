@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect } from "react";
 import { requestInfo, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
 import { secondaryLink } from "./styles";
+import { useFormToggle } from "./useFormToggle";
 import { REQUEST_MEDIA_EVENT, REQUEST_MEDIA_ID } from "./anchors";
 import { useGoalOnSuccess } from "@/lib/analytics";
 
@@ -12,7 +13,7 @@ const input =
   "ym-disable-keys w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
 
 export function RequestMedia({ slug }: { slug: string }) {
-  const [open, setOpen] = useState(false);
+  const { open, setOpen, trigger, cancel } = useFormToggle();
   const [state, action, pending] = useActionState<LeadState, FormData>(requestInfo, {});
   useGoalOnSuccess(state.ok, "lead_media");
 
@@ -27,11 +28,12 @@ export function RequestMedia({ slug }: { slug: string }) {
     };
     window.addEventListener(REQUEST_MEDIA_EVENT, openForm);
     return () => window.removeEventListener(REQUEST_MEDIA_EVENT, openForm);
-  }, []);
+  }, [setOpen]);
 
   if (!open) {
     return (
       <button
+        ref={trigger}
         type="button"
         id={REQUEST_MEDIA_ID}
         onClick={() => setOpen(true)}
@@ -85,7 +87,7 @@ export function RequestMedia({ slug }: { slug: string }) {
         </button>
         <button
           type="button"
-          onClick={() => setOpen(false)}
+          onClick={cancel}
           className="border border-line px-4 py-3 text-xs uppercase tracking-[0.14em] text-faint hover:text-ink"
         >
           Отмена
