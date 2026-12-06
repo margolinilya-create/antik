@@ -120,3 +120,15 @@ for (const path of [
     expect(tags[0]).toContain("noindex");
   });
 }
+
+test("обратный слэш в адресе — 308 на адрес без него, не 500 и не дубль", async ({ request }) => {
+  for (const [bad, good] of [
+    ["/catalog%5C", "/catalog"],
+    ["/catalog%5C%5C%5C", "/catalog"],
+    ["/journal%5C", "/journal"],
+  ]) {
+    const res = await request.get(bad, { maxRedirects: 0 });
+    expect(res.status(), bad).toBe(308);
+    expect(new URL(res.headers()["location"], "http://localhost").pathname, bad).toBe(good);
+  }
+});

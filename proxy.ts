@@ -1,9 +1,12 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { env, isSupabaseConfigured } from "@/lib/env";
+import { hasBackslash, stripBackslashes } from "@/lib/backslash-path";
 import { REDIRECTABLE, findRedirect } from "@/lib/redirects";
 
 /**
+ * 0. Обратный слэш в пути (\ или %5C) — 308 на адрес без него (прод-баг на Vercel:
+ *    500 или дубль страницы, см. lib/backslash-path.ts).
  * 1. Старые адреса (смена slug, архив) отвечают 308 на актуальный. Это сделано
  *    здесь, а не в страницах: до рендера (308 без стриминга) и с кешем карты.
  *    Корневого app/loading.tsx больше нет: он делал ответ 200 до notFound().
@@ -11,10 +14,16 @@ import { REDIRECTABLE, findRedirect } from "@/lib/redirects";
  *    Полная проверка роли — в layout админки; здесь лишь наличие сессии.
  */
 export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  if (hasBackslash(pathname)) {
+    const url = request.nextUrl.clone(); // query сохраняется
+    url.pathname = stripBackslashes(pathname);
+    return NextResponse.redirect(url, 308);
+  }
+
   let response = NextResponse.next({ request });
   if (!isSupabaseConfigured) return response;
 
-  const { pathname } = request.nextUrl;
   if (REDIRECTABLE.test(pathname)) {
     const target = await findRedirect(pathname);
     if (!target) return NextResponse.next({ request });
@@ -60,5 +69,7 @@ export const config = {
     "/era/:slug",
     "/maker/:slug",
     "/journal/:slug",
+    // Любой путь с обратным слэшем (сырым или %5C) — только такие запросы, а не весь сайт.
+    "/(.*(?:%5[Cc]|\\\\).*)",
   ],
 };
