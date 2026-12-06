@@ -1,26 +1,34 @@
 // Проверка готовности к запуску на reliqua.ru. Не входит в сборку:
 //   pnpm check:launch
 import { readFileSync, existsSync } from "node:fs";
+import { PLACEHOLDER_MARKERS } from "./launch-markers.mjs";
 
 const failures = [];
 const warnings = [];
 
 // 1. Заглушки в lib/site.ts
 const siteSrc = readFileSync("lib/site.ts", "utf8");
-const markers = [
-  "Фамилия Имя Отчество",
-  "000000000000",
-  "reliqua.gallery",
-  "120-00-00",
-  "Кутузовский проспект, 12",
-];
-for (const m of markers) {
+for (const m of PLACEHOLDER_MARKERS) {
   if (siteSrc.includes(m)) {
     failures.push(`lib/site.ts: остался плейсхолдер «${m}» — замените реальными данными владельца`);
   }
 }
 
-// 2. NEXT_PUBLIC_SITE_URL: process.env, затем .env.production
+// 2. Почта обязательна: политика конфиденциальности выводит её как контакт
+// оператора (без неё — «—»), а подвал и контакты показывают её только со ссылкой mailto.
+const literal = (key) =>
+  siteSrc.match(new RegExp(`^\\s*${key}:\\s*(["'])(.*?)\\1\\s*,`, "m"))?.[2] ?? null;
+const email = literal("email");
+if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+  failures.push(
+    "lib/site.ts: не задана почта (site.email) — без неё в политике конфиденциальности " +
+      "нет контакта оператора персональных данных",
+  );
+} else if (literal("emailHref") !== `mailto:${email}`) {
+  failures.push(`lib/site.ts: site.emailHref должен быть «mailto:${email}» — иначе почты нет в подвале и контактах`);
+}
+
+// 3. NEXT_PUBLIC_SITE_URL: process.env, затем .env.production
 function parseEnvFile(path) {
   const out = {};
   if (!existsSync(path)) return out;
@@ -32,14 +40,21 @@ function parseEnvFile(path) {
 }
 const prodEnv = parseEnvFile(".env.production");
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || prodEnv.NEXT_PUBLIC_SITE_URL || "";
-if (!siteUrl.startsWith("https://reliqua.ru")) {
+// Сравниваем хост, а не начало строки: https://reliqua.ru.example.com — не наш сайт.
+let parsed = null;
+try {
+  parsed = new URL(siteUrl);
+} catch {
+  // Не URL — ниже упадёт проверка.
+}
+if (parsed?.protocol !== "https:" || parsed.host !== "reliqua.ru") {
   failures.push(
-    `NEXT_PUBLIC_SITE_URL = «${siteUrl || "не задан"}» — должен начинаться с https://reliqua.ru ` +
+    `NEXT_PUBLIC_SITE_URL = «${siteUrl || "не задан"}» — должен быть https://reliqua.ru ` +
       "(задайте в Vercel → Settings → Environment Variables)",
   );
 }
 
-// 3. REVALIDATE_SECRET — секрет, живёт только в Vercel; ревалидация по вебхуку не обязательна для запуска
+// 4. REVALIDATE_SECRET — секрет, живёт только в Vercel; ревалидация по вебхуку не обязательна для запуска
 if (!process.env.REVALIDATE_SECRET) {
   warnings.push(
     "REVALIDATE_SECRET не задан в окружении — задайте его в Vercel → Settings → Environment Variables, " +

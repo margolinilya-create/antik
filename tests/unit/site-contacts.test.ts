@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { contactLinks, site } from "@/lib/site";
+import { PLACEHOLDER_MARKERS } from "../../scripts/launch-markers.mjs";
 
 describe("contactLinks", () => {
   it("возвращает только заполненные каналы", () => {
@@ -11,10 +12,12 @@ describe("contactLinks", () => {
     expect(contactLinks()).toHaveLength(filled.length);
   });
 
-  it("пока владелец не дал данных, выдуманных контактов нет", () => {
-    expect(site.phone).toBeNull();
-    expect(site.email).toBeNull();
-    expect(site.address).toBeNull();
-    expect(site.hours).toBeNull();
+  it("выдуманных контактов нет: ни одного маркера заглушки из pnpm check:launch", () => {
+    expect(PLACEHOLDER_MARKERS.length).toBeGreaterThan(0);
+    const contacts = JSON.stringify([
+      site.phone, site.phoneHref, site.email, site.emailHref, site.telegram,
+      site.telegramHref, site.whatsappHref, site.address, site.hours,
+    ]);
+    for (const m of PLACEHOLDER_MARKERS) expect(contacts, m).not.toContain(m);
   });
 });
