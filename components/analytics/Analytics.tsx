@@ -1,11 +1,15 @@
 "use client";
 
+import { useEffect } from "react";
 import { useConsent } from "@/lib/consent";
+import { reloadPage } from "@/lib/reload";
 import { YandexMetrica } from "./YandexMetrica";
 import { GoogleAnalytics } from "./GoogleAnalytics";
 
 const YM_ID = process.env.NEXT_PUBLIC_YANDEX_METRICA_ID ?? "";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "";
+const HAS_YM = /^\d+$/.test(YM_ID);
+const HAS_GA = /^G-[A-Z0-9]+$/.test(GA_ID);
 
 /** Аналитика — только на боевом хосте (не локально, не на превью). */
 export function analyticsAllowed(siteHost: string, locationHost: string): boolean {
@@ -13,14 +17,43 @@ export function analyticsAllowed(siteHost: string, locationHost: string): boolea
   return siteHost === locationHost;
 }
 
+/**
+ * Загружены ли счётчики в этом документе. Флаг модуля, а не компонента: скрипты
+ * живут в документе, а Analytics может размонтироваться и смонтироваться в нём
+ * же (корневые not-found и error, переход в админку и обратно).
+ */
+let countersLoaded = false;
+
+/**
+ * Загруженный счётчик из документа не выгрузить: next/script грузит скрипт один
+ * раз на документ, а вебвизор Метрики и page_view GA по history API продолжили
+ * бы работать при мягкой навигации. Поэтому отзыв согласия при загруженных
+ * счётчиках — перезагрузка: следующий документ собирается уже без них.
+ */
 export function Analytics({ siteHost }: { siteHost: string }) {
   const consent = useConsent();
-  if (consent !== "all") return null;
-  if (typeof window === "undefined" || !analyticsAllowed(siteHost, window.location.host)) return null;
+  const on =
+    consent === "all" &&
+    (HAS_YM || HAS_GA) &&
+    typeof window !== "undefined" &&
+    analyticsAllowed(siteHost, window.location.host);
+
+  // «Только необходимые» после «Принять все» (здесь или в другой вкладке)
+  // загруженные счётчики не выгрузит — нужна перезагрузка.
+  useEffect(() => {
+    if (on) {
+      countersLoaded = true;
+    } else if (countersLoaded) {
+      countersLoaded = false;
+      reloadPage();
+    }
+  }, [on]);
+
+  if (!on) return null;
   return (
     <>
-      {/^\d+$/.test(YM_ID) && <YandexMetrica id={YM_ID} />}
-      {/^G-[A-Z0-9]+$/.test(GA_ID) && <GoogleAnalytics id={GA_ID} />}
+      {HAS_YM && <YandexMetrica id={YM_ID} />}
+      {HAS_GA && <GoogleAnalytics id={GA_ID} />}
     </>
   );
 }

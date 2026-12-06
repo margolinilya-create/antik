@@ -62,6 +62,15 @@ describe("<AttributionCapture>", () => {
     expect(cookieValue()).toBeUndefined();
   });
 
+  it("отзыв во время сессии («all» → «necessary») — кука удаляется", async () => {
+    localStorage.setItem("antik-cookie-consent", "all");
+    document.cookie = "reliqua_ft=first; Path=/";
+    await mount("reliqua.ru");
+    expect(cookieValue()).toBe("first");
+    act(() => writeConsent("necessary"));
+    expect(cookieValue()).toBeUndefined();
+  });
+
   it("нет выбора — ничего", async () => {
     await mount("reliqua.ru");
     expect(cookieValue()).toBeUndefined();
