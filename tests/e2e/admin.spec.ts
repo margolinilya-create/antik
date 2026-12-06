@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { loginAsOwner } from "./helpers";
+import { anonClient, loginAsOwner } from "./helpers";
 
 // Тесты меняют данные локальной БД и возвращают их обратно — строго по очереди.
 test.describe.configure({ mode: "serial" });
@@ -34,4 +34,24 @@ test("заявки: фильтры в адресе и выгрузка CSV вл�
   expect([307, 308]).toContain(denied.status());
   expect(denied.headers()["location"]).toContain("/login");
   await anon.dispose();
+});
+
+test("подписчики: поиск, выгрузка CSV и удаление по отзыву согласия", async ({ page }) => {
+  const email = `e2e-${Date.now()}@example.com`;
+  const { error } = await anonClient().from("subscribers").insert({ email, source: "e2e" });
+  expect(error).toBeNull();
+
+  await loginAsOwner(page);
+  await page.goto(`/admin/subscribers?q=${encodeURIComponent(email)}`);
+  const row = page.locator("tr[data-subscriber]", { hasText: email });
+  await expect(row).toBeVisible();
+
+  const csv = await page.request.get("/admin/subscribers/export");
+  expect(csv.status()).toBe(200);
+  expect(await csv.text()).toContain(email);
+
+  page.once("dialog", (d) => d.accept());
+  await row.getByRole("button", { name: "Удалить" }).click();
+  await expect(row).toHaveCount(0);
+  expect(await (await page.request.get("/admin/subscribers/export")).text()).not.toContain(email);
 });

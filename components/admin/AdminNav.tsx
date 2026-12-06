@@ -7,6 +7,7 @@ const NAV = [
   { href: "/admin", label: "Дашборд" },
   { href: "/admin/items", label: "Предметы" },
   { href: "/admin/inquiries", label: "Заявки" },
+  { href: "/admin/subscribers", label: "Подписчики" },
   { href: "/admin/testimonials", label: "Отзывы" },
   { href: "/admin/taxonomy", label: "Справочники" },
 ];
