@@ -132,6 +132,7 @@ export function ItemForm({
         <div className="grid gap-4 sm:grid-cols-3">
           <Field label="Цена">
             <input name="price" type="number" step="0.01" defaultValue={item?.price ?? ""} className={input} />
+            <p className="mt-1 text-sm text-stone-400">Оставьте пустым, если цена по запросу.</p>
           </Field>
           <Field label="Валюта">
             <select name="currency" defaultValue={item?.currency ?? "RUB"} className={input}>
@@ -150,7 +151,7 @@ export function ItemForm({
         </div>
         <div className="flex gap-6 text-sm">
           <label className="flex items-center gap-2">
-            <input type="checkbox" name="price_on_request" defaultChecked={item?.price_on_request} />
+            <input type="checkbox" name="price_on_request" defaultChecked={item ? item.price_on_request : true} />
             Цена по запросу
           </label>
           <label className="flex items-center gap-2">

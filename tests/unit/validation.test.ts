@@ -26,6 +26,18 @@ describe("itemSchema", () => {
     expect(r.currency).toBe("RUB");
     expect(r.material_ids).toEqual([]);
   });
+
+  it("rejects a price on a «по запросу» item", () => {
+    const r = itemSchema.safeParse({ title_ru: "Самовар", price: "1000", price_on_request: true });
+    expect(r.success).toBe(false);
+    expect(r.error?.issues[0]?.path).toEqual(["price"]);
+  });
+
+  it("accepts «по запросу» without a price", () => {
+    expect(
+      itemSchema.safeParse({ title_ru: "Самовар", price: "", price_on_request: true }).success,
+    ).toBe(true);
+  });
 });
 
 describe("inquirySchema", () => {

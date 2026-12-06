@@ -60,6 +60,9 @@ export const itemSchema = z.object({
   seo_description: optStr,
   material_ids: z.array(z.string()).default([]),
   technique_ids: z.array(z.string()).default([]),
+}).refine((d) => !(d.price_on_request && d.price != null), {
+  path: ["price"],
+  message: "Цена «по запросу»: оставьте поле «Цена» пустым — иначе сумма станет видна через API.",
 });
 
 export type ItemInput = z.infer<typeof itemSchema>;
