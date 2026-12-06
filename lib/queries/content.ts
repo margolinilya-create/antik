@@ -34,6 +34,8 @@ export async function listTestimonials(limit = 6): Promise<Testimonial[]> {
     .from("testimonials")
     .select("id, author_name, author_role, text_ru, rating, source, source_url")
     .eq("is_published", true)
+    // §2.7: без источника на витрину не попадает — ни null, ни пустая или пробельная строка.
+    .filter("source", "match", "\\S")
     .order("sort_order")
     .limit(limit);
   return (data as Testimonial[]) ?? [];

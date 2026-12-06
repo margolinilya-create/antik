@@ -21,6 +21,11 @@ export const testimonialSchema = z
     is_published: z.boolean(),
     sort_order: z.coerce.number().int().default(0),
   })
+  // §2.7: на витрине и в рейтинге — только отзывы с источником (то же — CHECK в БД, 0021).
+  .refine((t) => !t.is_published || !!t.source, {
+    path: ["source"],
+    message: "У опубликованного отзыва укажите источник",
+  })
   .refine((t) => !t.is_verified || !!t.source, {
     path: ["source"],
     message: "У проверенного отзыва укажите источник",

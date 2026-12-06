@@ -35,4 +35,34 @@ describe("testimonialSchema", () => {
     expect(r.success).toBe(false);
     expect(r.error?.issues[0].path[0]).toBe("source");
   });
+  it("опубликованный отзыв требует источник (§2.7)", () => {
+    const r = testimonialSchema.safeParse({ ...ok, is_verified: false, source: "" });
+    expect(r.success).toBe(false);
+    expect(r.error?.issues[0]).toMatchObject({
+      path: ["source"],
+      message: "У опубликованного отзыва укажите источник",
+    });
+  });
+  it("пробельная строка — не источник", () => {
+    const r = testimonialSchema.safeParse({ ...ok, is_verified: false, source: "   " });
+    expect(r.success).toBe(false);
+    expect(r.error?.issues[0].path[0]).toBe("source");
+  });
+  it("проверенный, но снятый с публикации — тоже только с источником", () => {
+    const r = testimonialSchema.safeParse({ ...ok, is_published: false, source: "" });
+    expect(r.error?.issues[0]).toMatchObject({
+      path: ["source"],
+      message: "У проверенного отзыва укажите источник",
+    });
+  });
+  it("черновик без источника сохраняется", () => {
+    const r = testimonialSchema.safeParse({
+      ...ok,
+      is_published: false,
+      is_verified: false,
+      source: "",
+      source_url: "",
+    });
+    expect(r.success).toBe(true);
+  });
 });
