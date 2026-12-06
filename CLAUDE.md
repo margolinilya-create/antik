@@ -211,7 +211,8 @@ supabase/
 scripts/       dump-fixtures.mjs — выгрузка публичных данных в seed.test.sql;
                check-launch.mjs — проверка готовности к запуску (`pnpm check:launch`);
                launch-markers.mjs — маркеры заглушек (общие для check-launch и теста контактов);
-               backfill-blur.mjs + blur-lib.mjs — размытые превью для старых фото (§12)
+               backfill-blur.mjs + blur-lib.mjs — размытые превью для старых фото (§12);
+               cleanup-orphan-images.mjs + orphan-images-lib.mjs — удаление файлов-сирот из Storage (§12)
 
 .claude/       skills/ (vendored-скиллы), agents/ (проектные агенты), hooks/, settings.json
 docs/plans/    планы работ (общий — 2026-12-06-vitrina-roadmap.md); docs/specs/ — спеки
@@ -554,6 +555,12 @@ pnpm check:launch     проверка готовности к запуску: �
 node --env-file=.env.local scripts/backfill-blur.mjs [--dry-run] [--limit=N]
                       размытые превью для старых фото; запись в удалённую БД —
                       только с --confirm-host=<хост>
+SUPABASE_SERVICE_ROLE_KEY=… node --env-file=.env.local scripts/cleanup-orphan-images.mjs \
+  [--delete --confirm-host=<хост>]
+                      файлы-сироты в items/ и journal/ (нет строки в item_images / journal_posts);
+                      по умолчанию только отчёт (число, размер); удаление — с --delete и
+                      совпадающим --confirm-host (и локально); файлы моложе суток не трогает,
+                      при пустом наборе путей или сбое запроса не удаляет ничего
 pnpm fixtures:dump    обновить supabase/seed.test.sql (читает .env.production,
                       только публичные данные через anon-ключ)
 npx supabase start    локальный стек (Docker)
@@ -619,6 +626,10 @@ E2E-фикстуры не привязаны к демо-слагам из `seed
 - Размытые превью старых фото в боевой БД ещё не заполнены (342 фото): разово выполнить
   `node --env-file=… scripts/backfill-blur.mjs --confirm-host=…` (§12, нужен service-role ключ);
   пока этого не сделали — старые фото без blur, новые получают превью при загрузке.
+- Файлы-сироты в Storage: до 0027 удаление фото, черновика и замена обложки не удаляли файл (в боевом
+  bucket — 40 файлов, ~30 МБ, открываются по прямой ссылке). После применения 0027 разово:
+  `scripts/cleanup-orphan-images.mjs` пробным прогоном, затем с `--delete --confirm-host=<хост>` (§12,
+  нужен service-role ключ).
 - Онлайн-оплаты нет и не планируется (решение владельца, 2026-12-06): витрина работает через заявки.
 - Номер миграции 0008 пропущен.
 - Запуск на reliqua.ru: домен привязан, DNS у REG.RU настроен (2026-12-06). Шаги владельца:
