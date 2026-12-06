@@ -132,3 +132,22 @@ test("обратный слэш в адресе — 308 на адрес без �
     expect(new URL(res.headers()["location"], "http://localhost").pathname, bad).toBe(good);
   }
 });
+
+test("картинки: фото предметов — прямо из Storage, файлы сайта — через /_next/image", async ({ page, request }) => {
+  await page.goto("/catalog");
+  const srcset = (await page.locator('main .group img').first().getAttribute("srcset")) ?? "";
+  test.skip(!srcset || srcset.includes("placeholder.svg"), "Storage не настроен — у карточек заглушка");
+  expect(srcset).toContain("/storage/v1/render/image/public/");
+  expect(srcset).not.toContain("/_next/image");
+
+  await page.goto("/");
+  const hero = (await page.locator('img[srcset*="hero-gallery"]').first().getAttribute("srcset")) ?? "";
+  expect(hero).toContain("/_next/image?url=%2Fhero-gallery.jpg");
+
+  const local = await request.get("/_next/image?url=%2Fhero-gallery.jpg&w=640&q=75");
+  expect(local.status()).toBe(200);
+  expect(local.headers()["content-type"]).toMatch(/^image\//);
+
+  const remote = encodeURIComponent("https://abc.supabase.co/storage/v1/object/public/item-images/x.jpg");
+  expect((await request.get(`/_next/image?url=${remote}&w=640&q=75`)).status()).toBe(400);
+});

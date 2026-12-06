@@ -5,14 +5,11 @@ import { securityHeaders } from "./lib/security-headers";
 
 const nextConfig: NextConfig = {
   images: {
-    // Prefer AVIF (smaller) with WebP fallback for all optimized images.
+    // Фото предметов берёт загрузчик прямо из Supabase Storage (render endpoint,
+    // resize=contain). Встроенный оптимизатор — только для файлов из public/;
+    // remotePatterns пуст, поэтому чужие адреса /_next/image отклоняет (400).
+    loaderFile: "./lib/images/loader.ts",
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [
-      // Supabase Storage (public objects + image transformations)
-      { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/**" },
-      // Локальный стек Supabase (e2e и визуальные тесты)
-      { protocol: "http", hostname: "127.0.0.1", port: "54321", pathname: "/storage/v1/**" },
-    ],
   },
   /**
    * Разделы, снятые с витрины. Постоянные редиректы вместо 404 — внешние
