@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(12);
+select plan(19);
 
 insert into auth.users (id, email)
 values ('00000000-0000-4000-8000-0000000000b1', 'pgtap-owner@reliqua.test');
@@ -57,6 +57,26 @@ select results_eq(
   $$select id::text from item_images where item_id = (select id from items where slug = 'pgtap-cover') and is_primary$$,
   array['40000000-0000-4000-8000-000000000002'], 'после отказа обложка не сброшена');
 
+-- Частичное обновление: отсутствующий ключ сохраняет значение, явный null очищает.
+select save_item(null, '{"title_ru":"Частичный","slug":"pgtap-part","status":"in_stock","is_featured":true,"subtitle_ru":"Подзаголовок"}'::jsonb, '{}'::uuid[], '{}'::uuid[]);
+select lives_ok(format($$select save_item(%L, '{"seo_title":"SEO"}'::jsonb, '{}'::uuid[], '{}'::uuid[])$$,
+  (select id from items where slug = 'pgtap-part')), 'частичный payload принимается');
+select is((select status::text from items where slug = 'pgtap-part'), 'in_stock', 'частичный payload не сбрасывает статус');
+select is((select is_featured from items where slug = 'pgtap-part'), true, 'частичный payload не сбрасывает is_featured');
+select is((select title_ru from items where slug = 'pgtap-part'), 'Частичный', 'частичный payload не меняет название');
+select lives_ok(format($$select save_item(%L, '{"subtitle_ru":null}'::jsonb, '{}'::uuid[], '{}'::uuid[])$$,
+  (select id from items where slug = 'pgtap-part')), 'явный null принимается');
+select is((select subtitle_ru from items where slug = 'pgtap-part'), null, 'явный null очищает поле');
+
+reset role;
+insert into auth.users (id, email)
+values ('00000000-0000-4000-8000-0000000000b2', 'pgtap-viewer@reliqua.test');
+insert into profiles (id, role) values ('00000000-0000-4000-8000-0000000000b2', 'viewer')
+  on conflict (id) do update set role = 'viewer';
+set local role authenticated;
+set local request.jwt.claims to '{"sub":"00000000-0000-4000-8000-0000000000b2","role":"authenticated"}';
+select throws_ok(format($$select set_primary_image(%L, '40000000-0000-4000-8000-000000000002')$$,
+  (select id from items where slug = 'pgtap-cover')), '42501', null, 'не-админ не вызывает set_primary_image');
 reset role;
 set local role anon;
 select throws_ok(

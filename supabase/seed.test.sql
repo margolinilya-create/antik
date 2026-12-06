@@ -1,5 +1,6 @@
 -- СГЕНЕРИРОВАНО scripts/dump-fixtures.mjs — не править руками.
 -- Публичные данные витрины для локального Supabase и CI. Цены «по запросу» обнулены.
+do $$ begin if exists (select 1 from auth.users) then raise exception 'seed.test.sql: только для пустой локальной БД (в auth.users уже есть пользователи)'; end if; end $$;
 truncate categories, eras, materials, techniques, makers, items, item_images, item_materials, item_techniques, journal_posts, testimonials restart identity cascade;
 
 insert into categories (id, parent_id, slug, name_ru, name_en, description_ru, seo_title, seo_description, sort_order, created_at, intro_ru, body_ru, is_visible) values ('83ae77ca-a756-4f59-9b7d-8b0599e0e39b', null, 'zhivopis', 'Живопись', 'Paintings', null, 'Антикварная живопись — картины с провенансом | RELIQUA', 'Старинная живопись XIX — начала XX века: портрет, пейзаж, жанровые сцены русской и европейской школ. Атрибуция, сохранность, провенанс.', 1, '2026-06-29T21:28:23.419095+00:00', 'Живопись — самая личная часть собрания: за каждым полотном стоит рука художника и история бытования. Мы предлагаем работы XIX — начала XX века: портреты, пейзажи и жанровые сцены русской и европейской школ. Атрибуция опирается на подписи, манеру и экспертизу; сохранность холста и красочного слоя описывается честно.', null, true);

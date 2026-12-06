@@ -43,6 +43,7 @@ async function fetchAll(table) {
 const out = [
   "-- СГЕНЕРИРОВАНО scripts/dump-fixtures.mjs — не править руками.",
   "-- Публичные данные витрины для локального Supabase и CI. Цены «по запросу» обнулены.",
+  "do $$ begin if exists (select 1 from auth.users) then raise exception 'seed.test.sql: только для пустой локальной БД (в auth.users уже есть пользователи)'; end if; end $$;",
   `truncate ${TABLES.join(", ")} restart identity cascade;`,
   "",
 ];

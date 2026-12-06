@@ -1,5 +1,6 @@
 -- Локальные фикстуры (НЕ прод): владелец для входа в /admin на 127.0.0.1.
 -- Пароль известен намеренно — этот пользователь существует только в локальном стеке.
+do $$ begin if exists (select 1 from auth.users where id <> '00000000-0000-4000-8000-0000000000a1') then raise exception 'seed.fixtures.sql: только для локальной БД (в auth.users есть посторонние пользователи)'; end if; end $$;
 insert into auth.users (
   instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
   raw_app_meta_data, raw_user_meta_data, created_at, updated_at,

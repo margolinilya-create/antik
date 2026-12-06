@@ -117,7 +117,13 @@ export async function saveItem(
   const { material_ids, technique_ids, ...itemFields } = d;
   const { data: savedId, error } = await supabase.rpc("save_item", {
     p_id: id,
-    p_item: { ...itemFields, slug: d.slug || slugify(d.title_ru) },
+    // Все поля передаём явно: save_item сохраняет отсутствующие ключи,
+    // а очистка поля в форме должна дойти как явный null.
+    p_item: {
+      ...itemFields,
+      condition: d.condition ?? null,
+      slug: d.slug || slugify(d.title_ru),
+    },
     p_material_ids: material_ids,
     p_technique_ids: technique_ids,
   });

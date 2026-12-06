@@ -39,3 +39,10 @@ end $$;
 
 create trigger items_forbid_published_delete before delete on items
   for each row execute function items_forbid_published_delete();
+
+-- Бэкфилл для строк, созданных до триггера (идемпотентно; триггер на этих
+-- UPDATE даёт тот же результат).
+update items set published_at = now()
+  where status in ('in_stock', 'reserved', 'sold') and published_at is null;
+update items set sold_at = now() where status = 'sold' and sold_at is null;
+update items set archived_at = now() where status = 'archived' and archived_at is null;
