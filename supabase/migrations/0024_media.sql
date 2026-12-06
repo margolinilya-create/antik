@@ -31,6 +31,11 @@ begin
   if not is_admin() then
     raise exception 'forbidden' using errcode = '42501';
   end if;
+  -- Блокировка предмета: параллельные правки фото одного предмета идут по очереди.
+  perform 1 from items where id = p_item_id for update;
+  if not found then
+    raise exception 'item % not found', p_item_id using errcode = 'P0002';
+  end if;
   -- Ровно все фото предмета, каждое один раз: иначе часть фото потеряла бы место.
   if coalesce(cardinality(p_image_ids), 0) <> (select count(*) from item_images where item_id = p_item_id)
      or (select count(distinct x) from unnest(p_image_ids) as x) <> coalesce(cardinality(p_image_ids), 0)
@@ -59,6 +64,11 @@ as $$
 begin
   if not is_admin() then
     raise exception 'forbidden' using errcode = '42501';
+  end if;
+  -- Блокировка предмета: параллельные правки фото одного предмета идут по очереди.
+  perform 1 from items where id = p_item_id for update;
+  if not found then
+    raise exception 'item % not found', p_item_id using errcode = 'P0002';
   end if;
   if not exists (select 1 from item_images where id = p_image_id and item_id = p_item_id) then
     raise exception 'image % does not belong to item %', p_image_id, p_item_id

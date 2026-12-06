@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(13);
+select plan(16);
 
 insert into auth.users (id, email) values ('00000000-0000-4000-8000-0000000000b6', 'pgtap-owner6@reliqua.test');
 insert into profiles (id, role) values ('00000000-0000-4000-8000-0000000000b6', 'owner')
@@ -70,6 +70,17 @@ select throws_ok(
     array['62000000-0000-4000-8000-000000000003', '62000000-0000-4000-8000-000000000001',
           '62000000-0000-4000-8000-000000000004']::uuid[])$$,
   '22023', null, 'фото другого предмета — отказ');
+select throws_ok(
+  $$select reorder_item_images('61000000-0000-4000-8000-000000000001',
+    array['62000000-0000-4000-8000-000000000003', '62000000-0000-4000-8000-000000000003',
+          '62000000-0000-4000-8000-000000000001']::uuid[])$$,
+  '22023', null, 'повтор id — отказ');
+select throws_ok(
+  $$select reorder_item_images('61000000-0000-4000-8000-0000000000ff', array[]::uuid[])$$,
+  'P0002', null, 'предмета нет — P0002');
+select throws_ok(
+  $$select set_primary_image('61000000-0000-4000-8000-0000000000ff', '62000000-0000-4000-8000-000000000001')$$,
+  'P0002', null, 'обложка несуществующего предмета — P0002');
 
 -- set_primary_image переносит обложку в начало
 select lives_ok(

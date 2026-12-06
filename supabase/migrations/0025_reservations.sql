@@ -14,7 +14,7 @@
 create table item_reservations (
   id           uuid primary key default gen_random_uuid(),
   item_id      uuid not null references items(id) on delete cascade,
-  inquiry_id   uuid not null references inquiries(id) on delete cascade,
+  inquiry_id   uuid not null references inquiries(id) on delete restrict,
   created_at   timestamptz not null default now(),
   created_by   uuid default auth.uid(),
   closed_at    timestamptz,
@@ -118,6 +118,11 @@ begin
   if not found then
     raise exception 'inquiry not found' using errcode = 'P0002';
   end if;
+  -- Порядок блокировок везде один: заявка → предметы (по id) → резервы. Иначе параллельная
+  -- смена статуса предмета (items → item_reservations через триггер) встанет в дедлок.
+  perform 1 from items
+   where id in (select item_id from item_reservations where inquiry_id = p_inquiry_id and closed_at is null)
+   order by id for update;
   with closed as (
     update item_reservations set closed_at = now(), close_reason = p_reason
      where inquiry_id = p_inquiry_id and closed_at is null
@@ -127,7 +132,6 @@ begin
   if v_ids is null then
     raise exception 'no active reservation' using errcode = 'RQ004';
   end if;
-  perform 1 from items where id = any(v_ids) order by id for update;
   -- Резерв уже закрыт выше, поэтому триггер items_close_reservations его не перезапишет
   -- на status_changed.
   if p_reason = 'sold' then
@@ -175,3 +179,6 @@ grant execute on function mark_inquiry_sold(uuid) to authenticated;
 grant execute on function release_inquiry_reservation(uuid) to authenticated;
 -- Default privileges Supabase дают anon права на новые таблицы public; резервы аноним не видит вовсе.
 revoke all on item_reservations from anon;
+-- Удалять и менять структуру authenticated не нужно: RPC (security invoker) читают, вставляют и закрывают резервы.
+revoke all on item_reservations from authenticated;
+grant select, insert, update on item_reservations to authenticated;

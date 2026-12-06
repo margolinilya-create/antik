@@ -1,6 +1,10 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(21);
+select plan(27);
+
+insert into auth.users (id, email) values ('00000000-0000-4000-8000-0000000000c7', 'pgtap-viewer7@reliqua.test');
+insert into profiles (id, role) values ('00000000-0000-4000-8000-0000000000c7', 'viewer')
+  on conflict (id) do update set role = 'viewer';
 
 insert into auth.users (id, email) values ('00000000-0000-4000-8000-0000000000b7', 'pgtap-owner7@reliqua.test');
 insert into profiles (id, role) values ('00000000-0000-4000-8000-0000000000b7', 'owner')
@@ -103,6 +107,23 @@ update items set status = 'in_stock' where id = '71000000-0000-4000-8000-0000000
 select is((select close_reason from item_reservations
             where item_id = '71000000-0000-4000-8000-000000000002' and inquiry_id = '72000000-0000-4000-8000-000000000008'),
   'status_changed', 'смена статуса предмета закрывает активный резерв');
+
+-- Прямой вызов close_inquiry_reservations и «Снять резерв» без активного резерва.
+select throws_ok($$select close_inquiry_reservations('72000000-0000-4000-8000-000000000001', 'bogus')$$,
+  '22023', null, 'неизвестная причина закрытия — отказ');
+select throws_ok($$select close_inquiry_reservations('72000000-0000-4000-8000-000000000001', null)$$,
+  '22023', null, 'пустая причина закрытия — отказ');
+select throws_ok($$select release_inquiry_reservation('72000000-0000-4000-8000-000000000001')$$,
+  'RQ004', null, '«Снять резерв» без активного резерва — отказ');
+
+-- Вошедший пользователь без роли owner/manager резервы не трогает.
+set local request.jwt.claims to '{"sub":"00000000-0000-4000-8000-0000000000c7","role":"authenticated"}';
+select throws_ok($$select reserve_from_inquiry('72000000-0000-4000-8000-000000000001')$$,
+  '42501', null, 'без роли не резервирует');
+select throws_ok($$select mark_inquiry_sold('72000000-0000-4000-8000-000000000001')$$,
+  '42501', null, 'без роли не продаёт');
+select throws_ok($$select release_inquiry_reservation('72000000-0000-4000-8000-000000000001')$$,
+  '42501', null, 'без роли не снимает резерв');
 
 select * from finish();
 rollback;
