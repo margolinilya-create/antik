@@ -5,6 +5,7 @@ import { requestInfo, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
 import { secondaryLink } from "./styles";
 import { useFormToggle } from "./useFormToggle";
+import { FormSuccess } from "./FormSuccess";
 import { REQUEST_MEDIA_EVENT, REQUEST_MEDIA_ID } from "./anchors";
 import { useGoalOnSuccess } from "@/lib/analytics";
 
@@ -46,9 +47,7 @@ export function RequestMedia({ slug }: { slug: string }) {
 
   if (state.ok) {
     return (
-      <p id={REQUEST_MEDIA_ID} className="scroll-mt-28 w-full border border-accent/40 bg-surface px-4 py-4 text-center text-sm text-ink">
-        Запрос отправлен. Пришлём дополнительные материалы.
-      </p>
+      <FormSuccess id={REQUEST_MEDIA_ID}>Запрос отправлен. Пришлём дополнительные материалы.</FormSuccess>
     );
   }
 

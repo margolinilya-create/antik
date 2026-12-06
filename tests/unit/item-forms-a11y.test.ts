@@ -49,4 +49,18 @@ describe("формы карточки предмета: фокус", () => {
     expect(host.querySelector("form")).toBeNull();
     expect(document.activeElement).toBe(button(toggle));
   });
+
+  it.each(FORMS)("%s: после отправки фокус на сообщении «отправлено» (role=status)", async (_n, Form, props, toggle) => {
+    openForm(Form as ComponentType<never>, props, toggle);
+    const form = host.querySelector("form")!;
+    for (const el of form.querySelectorAll<HTMLInputElement>("input[required]:not([type=checkbox])")) el.value = "1";
+    form.querySelector<HTMLInputElement>("input[type=checkbox]")!.checked = true;
+    await act(async () => {
+      form.requestSubmit();
+    });
+    const status = host.querySelector('[role="status"]');
+    expect(host.querySelector("form")).toBeNull();
+    expect(status).not.toBeNull();
+    expect(document.activeElement).toBe(status);
+  });
 });

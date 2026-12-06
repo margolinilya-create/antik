@@ -6,6 +6,7 @@ import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
 import { useGoalOnSuccess } from "@/lib/analytics";
 import { secondaryLink } from "./styles";
 import { useFormToggle } from "./useFormToggle";
+import { FormSuccess } from "./FormSuccess";
 
 // ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
 const input =
@@ -26,9 +27,7 @@ export function MakeOffer({ slug }: { slug: string }) {
 
   if (state.ok) {
     return (
-      <p className="w-full border border-accent/40 bg-surface px-4 py-4 text-center text-sm text-ink">
-        Предложение отправлено. Мы свяжемся с вами.
-      </p>
+      <FormSuccess>Предложение отправлено. Мы свяжемся с вами.</FormSuccess>
     );
   }
 

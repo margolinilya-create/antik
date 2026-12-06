@@ -5,6 +5,7 @@ import { waitlistRequest, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
 import { secondaryLink } from "./styles";
 import { useFormToggle } from "./useFormToggle";
+import { FormSuccess } from "./FormSuccess";
 import { useGoalOnSuccess } from "@/lib/analytics";
 
 // ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
@@ -26,9 +27,7 @@ export function WaitlistForm({ itemSlug }: { itemSlug: string }) {
 
   if (state.ok) {
     return (
-      <p className="w-full border border-accent/40 bg-surface px-4 py-4 text-center text-sm text-ink">
-        Спасибо! Сообщим, если предмет освободится.
-      </p>
+      <FormSuccess>Спасибо! Сообщим, если предмет освободится.</FormSuccess>
     );
   }
 
