@@ -116,7 +116,6 @@ export function ItemForm({
             <textarea
               name="condition_note_ru"
               rows={3}
-              aria-label="Описание состояния"
               defaultValue={item?.condition_note_ru ?? ""}
               className={input}
             />
