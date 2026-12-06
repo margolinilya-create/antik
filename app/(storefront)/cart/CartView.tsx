@@ -87,7 +87,7 @@ export function CartView() {
         <span className="text-lg font-light text-ink">{formatPrice(total)}</span>
       </div>
 
-      <form action={formAction} className="space-y-3 border border-line p-5">
+      <form action={formAction} className="ym-hide-content space-y-3 border border-line p-5">
         <input type="hidden" name="snapshot" value={JSON.stringify(items)} />
         <p className="eyebrow mb-1">Оформление заявки</p>
         <input name="customer_name" required placeholder="Имя *" className={input} />

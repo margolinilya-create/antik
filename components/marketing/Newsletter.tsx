@@ -25,7 +25,10 @@ export function Newsletter({
   }
 
   return (
-    <form action={action} className={compact ? "space-y-2" : "space-y-3"}>
+    <form
+      action={action}
+      className={`ym-hide-content ${compact ? "space-y-2" : "space-y-3"}`}
+    >
       <input type="hidden" name="source" value={source} />
       {!compact && (
         <p className="eyebrow">Новые поступления — первыми</p>

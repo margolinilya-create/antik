@@ -32,7 +32,7 @@ export function MakeOffer({ slug }: { slug: string }) {
   }
 
   return (
-    <form action={action} className="w-full space-y-2.5 border border-line p-4">
+    <form action={action} className="ym-hide-content w-full space-y-2.5 border border-line p-4">
       <input type="hidden" name="item_slug" value={slug} />
       <p className="eyebrow mb-1">Ваше предложение</p>
       <input name="offer_amount" inputMode="numeric" required placeholder="Сумма, ₽" aria-label="Сумма предложения в рублях" className={input} />

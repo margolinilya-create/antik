@@ -29,7 +29,7 @@ export function RequestMedia({ slug }: { slug: string }) {
   }
 
   return (
-    <form action={action} className="w-full space-y-2.5 border border-line p-4">
+    <form action={action} className="ym-hide-content w-full space-y-2.5 border border-line p-4">
       <input type="hidden" name="item_slug" value={slug} />
       <p className="eyebrow mb-1">Доп. материалы</p>
       <p className="text-xs leading-relaxed text-muted">

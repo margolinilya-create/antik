@@ -69,3 +69,15 @@ test("newsletter signup accepts an email", async ({ page }) => {
   await form.getByRole("button", { name: /Подписаться/ }).click();
   await expect(page.getByText("Вы подписаны")).toBeVisible();
 });
+
+test("cookie banner: «Только необходимые» скрывает баннер и не грузит Метрику", async ({ page }) => {
+  await page.goto("/");
+  const banner = page.getByRole("button", { name: "Только необходимые" });
+  await expect(banner).toBeVisible();
+  await expect(page.getByRole("button", { name: "Принять все" })).toBeVisible();
+  await banner.click();
+  await expect(banner).toBeHidden();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Только необходимые" })).toHaveCount(0);
+  await expect(page.locator("script#yandex-metrica")).toHaveCount(0);
+});

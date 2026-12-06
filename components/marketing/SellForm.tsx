@@ -23,7 +23,7 @@ export function SellForm() {
   }
 
   return (
-    <form action={action} className="space-y-4">
+    <form action={action} className="ym-hide-content space-y-4">
       <div>
         <label htmlFor="sell-name" className={lbl}>Имя *</label>
         <input id="sell-name" name="customer_name" required className={input} />
