@@ -100,6 +100,32 @@ describe("Gallery", () => {
     }
   });
 
+  it("плавная прокрутка миниатюрой не озвучивает промежуточные слайды; свайп потом обновляет номер", () => {
+    render([img("a"), img("b"), img("c"), img("d")]);
+    const track = host.querySelector<HTMLElement>('[aria-roledescription="карусель"]')!;
+    Object.defineProperty(track, "clientWidth", { value: 100, configurable: true });
+    let left = 0;
+    Object.defineProperty(track, "scrollLeft", { get: () => left, configurable: true });
+    const scrollTo = (x: number) => {
+      left = x;
+      act(() => {
+        track.dispatchEvent(new Event("scroll", { bubbles: true }));
+      });
+    };
+    const status = host.querySelector('[role="status"]')!;
+    act(() => host.querySelector<HTMLButtonElement>('[aria-label="Показать фото 4 из 4"]')!.click());
+    expect(status.textContent).toBe("Фото 4 из 4");
+    scrollTo(100);
+    expect(status.textContent).toBe("Фото 4 из 4");
+    scrollTo(200);
+    expect(status.textContent).toBe("Фото 4 из 4");
+    scrollTo(300);
+    expect(status.textContent).toBe("Фото 4 из 4");
+    // цель достигнута — ручной свайп снова обновляет номер
+    scrollTo(100);
+    expect(status.textContent).toBe("Фото 2 из 4");
+  });
+
   it("без фото — заглушка, без лайтбокса", () => {
     render([]);
     expect(host.querySelector("img")!.getAttribute("src")).toBe("/placeholder.svg");

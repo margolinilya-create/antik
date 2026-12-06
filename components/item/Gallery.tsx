@@ -18,6 +18,8 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
   const [active, setActive] = useState(0);
   const [lightbox, setLightbox] = useState<number | null>(null);
   const track = useRef<HTMLDivElement>(null);
+  // Целевой слайд программной прокрутки: пока он задан, onScroll не трогает active.
+  const target = useRef<number | null>(null);
   const n = images.length;
 
   const slide = (i: number) => track.current?.querySelector<HTMLElement>(`[data-slide="${i}"]`) ?? null;
@@ -25,7 +27,11 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
   const show = (i: number, behavior: ScrollBehavior = "smooth") => {
     setActive(i);
     const el = track.current;
-    el?.scrollTo?.({ left: i * el.clientWidth, behavior: motionSafeBehavior(behavior) });
+    if (!el) return;
+    const here = el.clientWidth > 0 ? Math.round(el.scrollLeft / el.clientWidth) : i;
+    // Если лента уже на нужном слайде, прокрутки не будет — цель не ставим.
+    target.current = here === i ? null : i;
+    el.scrollTo?.({ left: i * el.clientWidth, behavior: motionSafeBehavior(behavior) });
   };
 
   // Текущий слайд — тот, что ближе к началу ленты после свайпа или прокрутки.
@@ -33,6 +39,11 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
     const el = track.current;
     if (!el || el.clientWidth === 0) return;
     const i = Math.round(el.scrollLeft / el.clientWidth);
+    if (target.current !== null) {
+      // Программная прокрутка: промежуточные индексы не озвучиваем и не подсвечиваем.
+      if (i === target.current) target.current = null;
+      return;
+    }
     if (i !== active && i >= 0 && i < n) setActive(i);
   };
 
@@ -64,6 +75,15 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
         <div
           ref={track}
           onScroll={onScroll}
+          onScrollEnd={() => {
+            target.current = null;
+          }}
+          onTouchStart={() => {
+            target.current = null;
+          }}
+          onWheel={() => {
+            target.current = null;
+          }}
           role="region"
           aria-roledescription="карусель"
           aria-label={`Фото: ${title}`}
