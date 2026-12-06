@@ -1,5 +1,20 @@
-import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { pathsForWebhook, secretsEqual, webhookSchema } from "@/lib/revalidate/webhook";
+
+/** Аргументы timingSafeEqual — чтобы видеть, что сравниваются дайджесты, а не сами строки. */
+const compared = vi.hoisted(() => [] as [Buffer, Buffer][]);
+vi.mock("node:crypto", async (importOriginal) => {
+  const orig = await importOriginal<typeof import("node:crypto")>();
+  return {
+    ...orig,
+    timingSafeEqual: (a: Buffer, b: Buffer) => {
+      compared.push([a, b]);
+      return orig.timingSafeEqual(a, b);
+    },
+  };
+});
 
 const upd = (table: string, record: object | null, old_record: object | null = null) =>
   webhookSchema.parse({ type: "UPDATE", table, schema: "public", record, old_record });
@@ -11,9 +26,17 @@ describe("pathsForWebhook", () => {
       expect.arrayContaining([
         "/", "/catalog", "/sitemap.xml",
         "/item/novyj", "/item/staryj",
-        "/category/[slug]", "/era/[slug]", "/maker/[slug]",
+        "/(storefront)/category/[slug]", "/(storefront)/era/[slug]", "/(storefront)/maker/[slug]",
       ]),
     );
+  });
+
+  it("шаблоны [slug] указывают на настоящие файлы страниц (с route group)", () => {
+    const templates = pathsForWebhook(upd("items", { slug: "x" })).filter((p) => p.includes("["));
+    expect(templates.length).toBeGreaterThan(0);
+    for (const t of templates) {
+      expect(existsSync(path.resolve(__dirname, "../../app", `.${t}`, "page.tsx")), t).toBe(true);
+    }
   });
 
   it("статья журнала: /journal и её адрес", () => {
@@ -31,13 +54,31 @@ describe("pathsForWebhook", () => {
     expect(pathsForWebhook(upd("inquiries", { slug: "x" }))).toEqual([]);
     expect(pathsForWebhook(upd("items", { slug: "../admin" }))).not.toContain("/item/../admin");
   });
+
+  it.each(["constructor", "__proto__", "toString", "hasOwnProperty"])(
+    "таблица «%s» из прототипа объекта — пустой список, без исключения",
+    (table) => {
+      expect(pathsForWebhook(upd(table, { slug: "x" }))).toEqual([]);
+    },
+  );
 });
 
 describe("secretsEqual", () => {
+  beforeEach(() => {
+    compared.length = 0;
+  });
+
   it("сравнивает строки", () => {
     expect(secretsEqual("abc", "abc")).toBe(true);
     expect(secretsEqual("abc", "abd")).toBe(false);
     expect(secretsEqual("abc", "abcd")).toBe(false);
     expect(secretsEqual("", "")).toBe(false);
+    expect(secretsEqual("abc", "")).toBe(false);
+  });
+
+  it("длина секрета не влияет на сравнение: всегда два SHA-256 по 32 байта", () => {
+    expect(secretsEqual("short", "a-much-longer-secret-value")).toBe(false);
+    expect(compared).toHaveLength(1);
+    expect(compared[0].map((b) => b.length)).toEqual([32, 32]);
   });
 });

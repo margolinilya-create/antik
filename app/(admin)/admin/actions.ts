@@ -25,16 +25,21 @@ function one<T>(v: unknown): T | null {
   return (Array.isArray(v) ? (v[0] ?? null) : v) as T;
 }
 
+/** Статусы, в которых страница предмета открыта на витрине (RLS items_public_read). */
+const LIVE_STATUSES: ItemStatus[] = ["in_stock", "reserved", "sold"];
+
 /** Revalidate the always-affected public surfaces. */
-function revalidatePublic(slug?: string) {
+function revalidatePublic(slug?: string, status?: ItemStatus) {
   revalidatePath("/");
   revalidatePath("/catalog");
   revalidatePath("/sitemap.xml");
   if (slug) revalidatePath(`/item/${slug}`);
-  after(() => pingIndexNow(["/", "/catalog", ...(slug ? [`/item/${slug}`] : [])]));
+  // Черновик отвечает 404, архив — 308 в раздел: адрес предмета в IndexNow только у опубликованного.
+  const live = slug && status && LIVE_STATUSES.includes(status) ? [`/item/${slug}`] : [];
+  after(() => pingIndexNow(["/", "/catalog", ...live]));
 }
 
-/** Лендинг справочника для IndexNow; материалы и техники лендингов не имеют. */
+/** Лендинг справочника (ревалидация и IndexNow); у материалов и техник лендингов нет. */
 const TAXONOMY_LANDING: Partial<Record<TaxonomyTable, string>> = {
   categories: "/category/",
   eras: "/era/",
@@ -56,15 +61,16 @@ function revalidateTaxonomy(categorySlug?: string | null, eraSlug?: string | nul
 async function revalidateItem(supabase: SupabaseServer, itemId: string) {
   const { data } = await supabase
     .from("items")
-    .select("slug, category:categories(slug), era:eras(slug)")
+    .select("slug, status, category:categories(slug), era:eras(slug)")
     .eq("id", itemId)
     .single();
   const row = data as {
     slug: string;
+    status: ItemStatus;
     category: { slug: string } | { slug: string }[] | null;
     era: { slug: string } | { slug: string }[] | null;
   } | null;
-  revalidatePublic(row?.slug);
+  revalidatePublic(row?.slug, row?.status);
   revalidateTaxonomy(
     one<{ slug: string }>(row?.category)?.slug,
     one<{ slug: string }>(row?.era)?.slug,
@@ -378,9 +384,10 @@ export async function updateTaxonomyTerm(
   const name = values.name_ru.trim();
   if (name.length < 2) return { error: "Укажите название" };
   const supabase = await createClient();
+  const slug = values.slug?.trim() || slugify(name);
   const patch: Record<string, unknown> = {
     name_ru: name,
-    slug: values.slug?.trim() || slugify(name),
+    slug,
     sort_order: Number.isFinite(values.sort_order) ? values.sort_order : 0,
   };
   if (SEO_TAXONOMY.includes(table)) {
@@ -391,13 +398,21 @@ export async function updateTaxonomyTerm(
   if (LANDING_TAXONOMY.includes(table)) {
     patch.body_ru = values.body_ru?.trim() || null;
   }
+  // Прежний slug: при переименовании сбрасываем и старый адрес лендинга (теперь он ведёт 308).
+  const { data: before } = await supabase.from(table).select("slug").eq("id", id).maybeSingle();
+  const oldSlug = (before as { slug: string } | null)?.slug;
   const { error } = await supabase.from(table).update(patch).eq("id", id);
   if (error) return { error: "Не удалось сохранить (возможно, дубль slug)" };
   revalidatePath("/admin/taxonomy");
   revalidatePath("/catalog");
   revalidatePath("/sitemap.xml");
   const landing = TAXONOMY_LANDING[table];
-  after(() => pingIndexNow(landing ? [`${landing}${patch.slug as string}`] : ["/catalog"]));
+  const pages = landing ? [...new Set([slug, oldSlug])].flatMap((s) => (s ? [landing + s] : [])) : [];
+  // Разделы и бренды видны на главной, бренды — ещё и списком на /brands.
+  if (table === "categories" || table === "makers") pages.push("/");
+  if (table === "makers") pages.push("/brands");
+  for (const p of pages) revalidatePath(p);
+  after(() => pingIndexNow(pages.length ? pages : ["/catalog"]));
   return { ok: true };
 }
 
