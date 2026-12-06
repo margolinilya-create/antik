@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useConsent } from "@/lib/consent";
 import { reloadPage } from "@/lib/reload";
+import { clearAnalyticsStorage } from "@/lib/analytics-cookies";
 import { YandexMetrica } from "./YandexMetrica";
 import { GoogleAnalytics } from "./GoogleAnalytics";
 
@@ -37,6 +38,12 @@ export function Analytics({ siteHost }: { siteHost: string }) {
     (HAS_YM || HAS_GA) &&
     typeof window !== "undefined" &&
     analyticsAllowed(siteHost, window.location.host);
+
+  // «Только необходимые» — без следов счётчиков: их куки и ключи хранилища
+  // удаляются сразу и при каждой загрузке (счётчик мог дописать их до перезагрузки).
+  useEffect(() => {
+    if (consent === "necessary") clearAnalyticsStorage();
+  }, [consent]);
 
   // «Только необходимые» после «Принять все» (здесь или в другой вкладке)
   // загруженные счётчики не выгрузит — нужна перезагрузка.

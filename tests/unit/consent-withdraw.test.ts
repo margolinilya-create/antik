@@ -73,6 +73,8 @@ const click = (el: HTMLElement | undefined) => {
   act(() => el.click());
 };
 const storageKeys = (s: Storage) => Array.from({ length: s.length }, (_, i) => s.key(i));
+const analyticsCookies = () =>
+  document.cookie.split("; ").filter((c) => /^(_ym|_ga|_gid)/.test(c));
 
 beforeEach(() => {
   localStorage.clear();
@@ -87,6 +89,10 @@ afterEach(() => {
   root = null;
   host.remove();
   document.cookie = `${FT}=; Path=/; Max-Age=0`;
+  for (const c of document.cookie.split("; ")) {
+    const name = c.split("=")[0];
+    for (const d of ["", "; Domain=reliqua.ru"]) document.cookie = `${name}=; Path=/; Max-Age=0${d}`;
+  }
   delete window.ym;
   delete window.gtag;
   vi.unstubAllEnvs();
@@ -241,6 +247,36 @@ describe("«Настройки cookie» в подвале", () => {
     click(button("Настройки cookie"));
     click(button("Только необходимые"));
     expect(cookie()).toBeUndefined();
+    expect(reloadPage).not.toHaveBeenCalled();
+  });
+
+  it("отзыв удаляет куки и ключи хранилища Метрики и GA, чужие куки не трогает", async () => {
+    localStorage.setItem(KEY, "all");
+    document.cookie = "_ym_uid=1700000000; Path=/; Domain=reliqua.ru";
+    document.cookie = "_ym_d=1700000000; Path=/";
+    document.cookie = "_ga=GA1.1.1.1; Path=/; Domain=reliqua.ru";
+    document.cookie = "_ga_TEST123=GS1.1; Path=/; Domain=reliqua.ru";
+    document.cookie = "_gid=GA1.1.2; Path=/";
+    document.cookie = "other=keep; Path=/";
+    localStorage.setItem("_ym_uid", "1700000000");
+    localStorage.setItem("_ym114910294_lsid", "1");
+    await renderLayout();
+    expect(analyticsCookies()).toHaveLength(5);
+
+    click(button("Настройки cookie"));
+    click(button("Только необходимые"));
+    expect(analyticsCookies()).toEqual([]);
+    expect(document.cookie).toContain("other=keep");
+    expect(storageKeys(localStorage)).toEqual([KEY]);
+    expect(reloadPage).toHaveBeenCalledTimes(1);
+  });
+
+  it("сохранённое «Только необходимые»: оставшиеся куки счётчиков удаляются при загрузке", async () => {
+    localStorage.setItem(KEY, "necessary");
+    document.cookie = "_ym_uid=1700000000; Path=/; Domain=reliqua.ru";
+    document.cookie = "_ga=GA1.1.1.1; Path=/";
+    await renderLayout();
+    expect(analyticsCookies()).toEqual([]);
     expect(reloadPage).not.toHaveBeenCalled();
   });
 
