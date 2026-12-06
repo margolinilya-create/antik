@@ -1,5 +1,12 @@
-import { describe, expect, it, vi } from "vitest";
-import { buildAttribution, describeAttribution, parseAttributionCookie } from "@/lib/attribution";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { buildAttribution, describeAttribution } from "@/lib/attribution";
+import { parseAttributionCookie, parseStoredAttribution } from "@/lib/attribution-schema";
+
+vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
+const logError = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/logger", () => ({ logError }));
 
 const now = new Date("2026-12-06T10:00:00Z");
 
@@ -52,6 +59,43 @@ describe("describeAttribution", () => {
     expect(describeAttribution({ landing: "/", ts: "" })).toBe("прямой заход → /");
     expect(describeAttribution(null)).toBeNull();
   });
+  it("не-строки (запись мимо сайта) не роняют и не попадают в подпись", () => {
+    const bad = { utm_source: { toString: 1 }, utm_medium: 5, ref: ["x"], landing: { a: 1 } } as never;
+    expect(() => describeAttribution(bad)).not.toThrow();
+    expect(describeAttribution(bad)).toBe("прямой заход → /");
+    expect(describeAttribution({ utm_source: "yandex", utm_medium: { toString: 1 } } as never)).toBe("yandex");
+    expect(describeAttribution("yandex" as never)).toBeNull();
+  });
+});
+
+describe("parseStoredAttribution — атрибуция из БД для инбокса", () => {
+  it("строки без ts проходят, лишние ключи отбрасываются, размер не проверяется", () => {
+    const long = "я".repeat(500);
+    expect(parseStoredAttribution({ utm_source: long, landing: "/", evil: { x: 1 } })).toEqual({
+      utm_source: long,
+      landing: "/",
+    });
+    expect(parseStoredAttribution({})).toEqual({});
+  });
+  it.each([
+    [{ utm_source: { toString: 1 } }],
+    [{ utm_source: null }],
+    [{ ts: 1 }],
+    [42],
+    [["yandex"]],
+    ["yandex"],
+    [null],
+    [undefined],
+  ])("%j → null", (v) => {
+    expect(parseStoredAttribution(v)).toBeNull();
+  });
+});
+
+describe("lib/attribution.ts — клиентский модуль", () => {
+  it("без zod: модуль грузится в бандл каждой страницы витрины", () => {
+    const src = readFileSync(path.resolve(__dirname, "../../lib/attribution.ts"), "utf8");
+    expect(src).not.toMatch(/from\s+["']zod/);
+  });
 });
 
 const cookieOf = (o: object) => encodeURIComponent(JSON.stringify(o));
@@ -85,8 +129,7 @@ describe("безопасность атрибуции для jsonb", () => {
 });
 
 describe("insertWithAttribution", () => {
-  vi.mock("server-only", () => ({}));
-  vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
+  beforeEach(() => logError.mockClear());
   const attr = { ts: "t", utm_source: "y" };
   it("первая вставка упала — повтор без ключа attribution", async () => {
     const { insertWithAttribution } = await import("@/lib/attribution-server");
@@ -96,6 +139,19 @@ describe("insertWithAttribution", () => {
     expect(insert).toHaveBeenCalledTimes(2);
     expect(insert.mock.calls[0][0]).toEqual({ a: 1, attribution: attr });
     expect("attribution" in insert.mock.calls[1][0]).toBe(false);
+  });
+  it("ошибка первой вставки уходит в лог до повтора", async () => {
+    const { insertWithAttribution } = await import("@/lib/attribution-server");
+    const insert = vi
+      .fn()
+      .mockResolvedValueOnce({ error: { code: "22P05", message: "unsupported Unicode escape sequence" } })
+      .mockResolvedValueOnce({ error: null });
+    await insertWithAttribution(insert, { a: 1 }, attr);
+    expect(logError).toHaveBeenCalledTimes(1);
+    expect(logError).toHaveBeenCalledWith(
+      "unsupported Unicode escape sequence",
+      expect.objectContaining({ scope: "insertWithAttribution", code: "22P05" }),
+    );
   });
   it("без атрибуции — одна попытка, ключа нет", async () => {
     const { insertWithAttribution } = await import("@/lib/attribution-server");
@@ -110,10 +166,11 @@ describe("insertWithAttribution", () => {
     const insert = vi.fn().mockResolvedValueOnce({ error: "first" }).mockResolvedValueOnce({ error: "second" });
     expect((await insertWithAttribution(insert, {}, attr)).error).toBe("second");
   });
-  it("успех с первой попытки — без повтора", async () => {
+  it("успех с первой попытки — без повтора и без лога", async () => {
     const { insertWithAttribution } = await import("@/lib/attribution-server");
     const insert = vi.fn().mockResolvedValue({ error: null });
     await insertWithAttribution(insert, {}, attr);
     expect(insert).toHaveBeenCalledTimes(1);
+    expect(logError).not.toHaveBeenCalled();
   });
 });

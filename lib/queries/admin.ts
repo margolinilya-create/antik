@@ -1,9 +1,22 @@
 import "server-only";
+import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
+import { logError } from "@/lib/logger";
 import type { ItemStatus } from "@/types/database";
 import type { TestimonialInput } from "@/lib/validation/testimonial";
 import type { Attribution } from "@/lib/attribution";
+import { parseStoredAttribution } from "@/lib/attribution-schema";
+
+type QueryError = { message?: string; code?: string } | null | undefined;
+
+/**
+ * Ошибка запроса админки — в лог (иначе страница молча показывает пустой список,
+ * например если код выкатили раньше миграции). Страница при этом не падает.
+ */
+function logQueryError(scope: string, error: QueryError): void {
+  if (error) logError(error.message ?? "query failed", { scope, code: error.code });
+}
 
 export interface AdminItemRow {
   id: string;
@@ -77,7 +90,8 @@ export async function listAdminItems(
     .order("updated_at", { ascending: false });
   if (status) query = query.eq("status", status);
   if (q && q.trim()) query = query.ilike("title_ru", `%${q.trim()}%`);
-  const { data } = await query;
+  const { data, error } = await query;
+  logQueryError("listAdminItems", error);
   return ((data as Record<string, unknown>[]) ?? []).map((r) => {
     const imgs =
       (r.images as { storage_path: string; is_primary: boolean; sort_order: number }[]) ??
@@ -114,6 +128,8 @@ export async function getItemForEdit(id: string): Promise<AdminItemEdit | null> 
     )
     .eq("id", id)
     .single();
+  // PGRST116 — строки нет: это «не найдено», а не сбой.
+  if (error?.code !== "PGRST116") logQueryError("getItemForEdit", error);
   if (error || !data) return null;
 
   const row = data as Record<string, unknown>;
@@ -149,6 +165,9 @@ export async function getTaxonomyOptions(): Promise<{
     supabase.from("materials").select(sel).order("sort_order"),
     supabase.from("techniques").select(sel).order("sort_order"),
   ]);
+  for (const r of [categories, eras, makers, materials, techniques]) {
+    logQueryError("getTaxonomyOptions", r.error);
+  }
   return {
     categories: (categories.data as TaxonomyOption[]) ?? [],
     eras: (eras.data as TaxonomyOption[]) ?? [],
@@ -184,10 +203,43 @@ export interface AdminInquiry {
   created_at: string;
 }
 
+const snapshotItemSchema = z.object({
+  slug: z.string(),
+  title: z.string(),
+  // Цена — только для подписи «ориентир»; не-число не повод терять предмет из заявки.
+  price: z.unknown().transform((p) => (typeof p === "number" && Number.isFinite(p) ? p : null)),
+});
+
+/**
+ * Снимок корзины из jsonb: только элементы с полями, которые читает инбокс.
+ * Не-массив → null, битые элементы отбрасываются.
+ */
+function parseItemsSnapshot(v: unknown): InquirySnapshotItem[] | null {
+  if (!Array.isArray(v)) return null;
+  return v.flatMap((e) => {
+    const r = snapshotItemSchema.safeParse(e);
+    return r.success ? [r.data] : [];
+  });
+}
+
+/**
+ * jsonb-колонки заявки разбираются здесь, на границе запроса: insert-политика открыта
+ * анониму, и строка, записанная мимо сайта (POST /rest/v1/inquiries), не должна ронять инбокс.
+ */
+function toAdminInquiry(r: Record<string, unknown>): AdminInquiry {
+  return {
+    ...(r as object),
+    items_snapshot: parseItemsSnapshot(r.items_snapshot),
+    attribution: parseStoredAttribution(r.attribution),
+    // Supabase returns the FK join as an object (or null) for a to-one relation.
+    item: Array.isArray(r.item) ? (r.item[0] ?? null) : (r.item ?? null),
+  } as AdminInquiry;
+}
+
 export async function listInquiries(): Promise<AdminInquiry[]> {
   if (!isSupabaseConfigured) return [];
   const supabase = await createClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("inquiries")
     .select(
       `id, item_id, type, status, customer_name, phone, email, telegram,
@@ -195,11 +247,8 @@ export async function listInquiries(): Promise<AdminInquiry[]> {
        source, attribution, created_at, item:items(title_ru, slug)`,
     )
     .order("created_at", { ascending: false });
-  // Supabase returns the FK join as an object (or null) for a to-one relation.
-  return ((data as Record<string, unknown>[]) ?? []).map((r) => ({
-    ...(r as object),
-    item: Array.isArray(r.item) ? (r.item[0] ?? null) : (r.item ?? null),
-  })) as AdminInquiry[];
+  logQueryError("listInquiries", error);
+  return ((data as Record<string, unknown>[]) ?? []).map(toAdminInquiry);
 }
 
 export type TaxonomyTable =
@@ -250,6 +299,7 @@ export async function getTaxonomyFull(): Promise<
   );
   const out = { ...empty };
   tables.forEach((t, i) => {
+    logQueryError("getTaxonomyFull", results[i].error);
     out[t] = ((results[i].data as Record<string, unknown>[]) ?? []).map((r) => ({
       id: r.id as string,
       slug: r.slug as string,
@@ -274,6 +324,8 @@ export async function getDashboardCounts(): Promise<{
     supabase.from("items").select("status"),
     supabase.from("inquiries").select("id").eq("status", "new"),
   ]);
+  logQueryError("getDashboardCounts", items.error);
+  logQueryError("getDashboardCounts", inquiries.error);
   const byStatus: Record<string, number> = {};
   for (const r of (items.data as { status: string }[]) ?? []) {
     byStatus[r.status] = (byStatus[r.status] ?? 0) + 1;
@@ -286,12 +338,13 @@ export type AdminTestimonial = TestimonialInput & { id: string; created_at: stri
 export async function listAdminTestimonials(): Promise<AdminTestimonial[]> {
   if (!isSupabaseConfigured) return [];
   const supabase = await createClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("testimonials")
     .select(
       "id, created_at, author_name, author_role, text_ru, rating, source, source_url, is_verified, is_published, sort_order",
     )
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: false });
+  logQueryError("listAdminTestimonials", error);
   return (data ?? []) as AdminTestimonial[];
 }

@@ -42,7 +42,7 @@ describe("<AttributionCapture>", () => {
   it("«all» на боевом хосте — кука с landing и ts", async () => {
     localStorage.setItem("antik-cookie-consent", "all");
     await mount("reliqua.ru");
-    const { parseAttributionCookie } = await import("@/lib/attribution");
+    const { parseAttributionCookie } = await import("@/lib/attribution-schema");
     const parsed = parseAttributionCookie(cookieValue());
     expect(parsed).toMatchObject({ landing: "/item/vaza", utm_source: "yandex" });
     expect(parsed?.ts).toBeTruthy();
@@ -77,7 +77,7 @@ describe("<AttributionCapture>", () => {
     await mount("reliqua.ru");
     history.pushState(null, "", "/catalog");
     act(() => writeConsent("all"));
-    const { parseAttributionCookie } = await import("@/lib/attribution");
+    const { parseAttributionCookie } = await import("@/lib/attribution-schema");
     expect(parseAttributionCookie(cookieValue())).toMatchObject({ landing: "/item/vaza", utm_source: "yandex" });
   });
 });

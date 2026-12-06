@@ -1,6 +1,8 @@
 import "server-only";
 import { cookies } from "next/headers";
-import { ATTRIBUTION_COOKIE, parseAttributionCookie, type Attribution } from "@/lib/attribution";
+import { ATTRIBUTION_COOKIE, type Attribution } from "@/lib/attribution";
+import { parseAttributionCookie } from "@/lib/attribution-schema";
+import { logError } from "@/lib/logger";
 
 export async function readAttribution(): Promise<Attribution | null> {
   return parseAttributionCookie((await cookies()).get(ATTRIBUTION_COOKIE)?.value);
@@ -18,5 +20,12 @@ export async function insertWithAttribution<R extends { error: unknown }>(
   if (!attribution) return insert(row);
   const first = await insert({ ...row, attribution });
   if (!first.error) return first;
+  // Иначе тихий повтор прятал бы, что атрибуция не сохраняется (нет колонки, отказ RLS).
+  const e = first.error as { message?: unknown; code?: unknown } | null;
+  logError(typeof e?.message === "string" ? e.message : first.error, {
+    scope: "insertWithAttribution",
+    code: e?.code,
+    retry: "без атрибуции",
+  });
   return insert(row);
 }
