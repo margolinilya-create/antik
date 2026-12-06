@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getAdminUser } from "@/lib/supabase/auth";
 import { itemSchema } from "@/lib/validation/item";
 import { slugify } from "@/lib/utils";
+import { itemSaveErrorMessage } from "@/lib/admin/errors";
 import { SEO_TAXONOMY, LANDING_TAXONOMY, type TaxonomyTable } from "@/lib/queries/admin";
 import type { ItemStatus } from "@/types/database";
 
@@ -113,54 +114,19 @@ export async function saveItem(
   }
   const d = parsed.data;
   const supabase = await createClient();
-
-  const slug = d.slug || slugify(d.title_ru);
   const { material_ids, technique_ids, ...itemFields } = d;
-  const record: Record<string, unknown> = { ...itemFields, slug };
-
-  // published_at / sold_at / archived_at ставит триггер БД (0017).
-
-  let itemId = id;
-  if (id) {
-    const { error } = await supabase.from("items").update(record).eq("id", id);
-    if (error) return { error: slugError(error.message) };
-  } else {
-    const { data, error } = await supabase
-      .from("items")
-      .insert(record)
-      .select("id")
-      .single();
-    if (error) return { error: slugError(error.message) };
-    itemId = (data as { id: string }).id;
-  }
-
-  if (!itemId) return { error: "Не удалось сохранить" };
-
-  // Sync M2M (replace).
-  await supabase.from("item_materials").delete().eq("item_id", itemId);
-  if (material_ids.length > 0) {
-    await supabase
-      .from("item_materials")
-      .insert(material_ids.map((m) => ({ item_id: itemId, material_id: m })));
-  }
-  await supabase.from("item_techniques").delete().eq("item_id", itemId);
-  if (technique_ids.length > 0) {
-    await supabase
-      .from("item_techniques")
-      .insert(technique_ids.map((t) => ({ item_id: itemId, technique_id: t })));
-  }
+  const { data: savedId, error } = await supabase.rpc("save_item", {
+    p_id: id,
+    p_item: { ...itemFields, slug: d.slug || slugify(d.title_ru) },
+    p_material_ids: material_ids,
+    p_technique_ids: technique_ids,
+  });
+  if (error || !savedId) return { error: itemSaveErrorMessage(error?.code) };
+  const itemId = savedId as string;
 
   await revalidateItem(supabase, itemId);
-
   if (!id) redirect(`/admin/items/${itemId}/edit`);
   return { ok: true };
-}
-
-function slugError(msg: string): string {
-  if (msg.includes("duplicate") || msg.includes("unique")) {
-    return "Такой slug уже занят — измените название или укажите свой slug.";
-  }
-  return "Ошибка сохранения. Проверьте поля.";
 }
 
 /**
@@ -303,11 +269,7 @@ export async function setPrimaryImage(
 ): Promise<void> {
   await ensureAdmin();
   const supabase = await createClient();
-  await supabase
-    .from("item_images")
-    .update({ is_primary: false })
-    .eq("item_id", itemId);
-  await supabase.from("item_images").update({ is_primary: true }).eq("id", imageId);
+  await supabase.rpc("set_primary_image", { p_item_id: itemId, p_image_id: imageId });
   await revalidateItem(supabase, itemId);
   revalidatePath("/admin/items");
 }
