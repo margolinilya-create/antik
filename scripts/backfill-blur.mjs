@@ -53,7 +53,7 @@ while (seen() < limit) {
         continue;
       }
       if (!dryRun) {
-        const up = await fetch(`${url}/rest/v1/item_images?id=eq.${row.id}`, {
+        const up = await fetch(`${url}/rest/v1/item_images?id=eq.${row.id}&blur_data_url=is.null`, {
           method: "PATCH",
           headers: { ...headers, "Content-Type": "application/json", Prefer: "return=minimal" },
           body: JSON.stringify({ blur_data_url: blur }),

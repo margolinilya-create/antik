@@ -71,7 +71,7 @@ describe("IndexNow после правки предмета", () => {
       error: null,
     };
     const { setItemStatus } = await import("@/app/(admin)/admin/actions");
-    await setItemStatus("i1", "vaza", status);
+    await setItemStatus("90000000-0000-4000-8000-000000000001", "vaza", status);
     // Страница предмета ревалидируется всегда (черновик должен перестать отдаваться).
     expect(revalidated()).toContain("/item/vaza");
     expect(revalidated()).toContain("/maker/kuznetsov");

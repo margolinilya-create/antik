@@ -162,16 +162,29 @@ test("заявка → резерв: на витрине «В резерве», 
   await loginAsOwner(page);
   await page.goto("/admin/inquiries?type=question");
   const card = page.locator(`[data-inquiry="${inquiryId}"]`);
-  await card.getByRole("button", { name: "Зарезервировать" }).click();
-  await expect(card.getByText("резерв этой заявки")).toBeVisible();
-  await expect(card.getByRole("combobox")).toHaveValue("in_progress");
+  try {
+    await card.getByRole("button", { name: "Зарезервировать" }).click();
+    await expect(card.getByText("резерв этой заявки")).toBeVisible();
+    await expect(card.getByRole("combobox")).toHaveValue("in_progress");
 
-  const reserved = await page.request.get(`/item/${item!.slug}`);
-  expect(await reserved.text()).toContain("В резерве");
+    const reserved = await page.request.get(`/item/${item!.slug}`);
+    expect(await reserved.text()).toContain("В резерве");
 
-  page.once("dialog", (d) => d.accept());
-  await card.getByRole("button", { name: "Снять резерв" }).click();
-  await expect(card.getByRole("button", { name: "Зарезервировать" })).toBeVisible();
-  const back = await page.request.get(`/item/${item!.slug}`);
-  expect(await back.text()).not.toContain("Сообщить, если освободится");
+    page.once("dialog", (d) => d.accept());
+    await card.getByRole("button", { name: "Снять резерв" }).click();
+    await expect(card.getByRole("button", { name: "Зарезервировать" })).toBeVisible();
+    const back = await page.request.get(`/item/${item!.slug}`);
+    const html = await back.text();
+    expect(html).not.toContain("Сообщить, если освободится");
+    expect(html).toContain("Приобрести");
+  } finally {
+    // Тест упал посередине — не оставляем предмет в резерве для остальных спеков.
+    await page.goto("/admin/inquiries?type=question");
+    const release = page.locator(`[data-inquiry="${inquiryId}"]`).getByRole("button", { name: "Снять резерв" });
+    if (await release.isVisible()) {
+      page.once("dialog", (d) => d.accept());
+      await release.click();
+      await expect(release).toBeHidden();
+    }
+  }
 });

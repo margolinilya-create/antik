@@ -35,8 +35,9 @@ vi.mock("@/lib/supabase/server", () => {
   };
 });
 
-import { addItemImage, moveItemImage } from "@/app/(admin)/admin/actions";
+import { addItemImage, deleteItemImage, moveItemImage } from "@/app/(admin)/admin/actions";
 
+const ID = "90000000-0000-4000-8000-000000000001";
 const IMAGES = [
   { id: "a", sort_order: 0, is_primary: false },
   { id: "b", sort_order: 1, is_primary: true },
@@ -71,13 +72,34 @@ describe("addItemImage — blur_data_url", () => {
 
   it("валидный data URL сохраняется", async () => {
     db.result = { data: null, error: null };
-    await addItemImage({ item_id: "i1", storage_path: "items/i1/a.webp", blur_data_url: "data:image/webp;base64,UklGRg==" });
+    await addItemImage({ item_id: ID, storage_path: `items/${ID}/a.webp`, blur_data_url: "data:image/webp;base64,UklGRg==" });
     expect(insertArg().blur_data_url).toBe("data:image/webp;base64,UklGRg==");
   });
 
   it("мусор вместо data URL → null", async () => {
     db.result = { data: null, error: null };
-    await addItemImage({ item_id: "i1", storage_path: "items/i1/a.webp", blur_data_url: "javascript:alert(1)" });
+    await addItemImage({ item_id: ID, storage_path: `items/${ID}/a.webp`, blur_data_url: "javascript:alert(1)" });
     expect(insertArg().blur_data_url).toBeNull();
+  });
+});
+
+describe("addItemImage — путь и id", () => {
+  const OTHER = "90000000-0000-4000-8000-000000000002";
+  it.each([
+    ["не uuid", "i1", "items/i1/a.webp"],
+    ["чужая папка", ID, `items/${OTHER}/a.webp`],
+    ["обход каталога", ID, `items/${ID}/../${OTHER}/a.webp`],
+    ["без префикса", ID, "a.webp"],
+  ])("%s — отказ, записи нет", async (_n, itemId, path) => {
+    db.result = { data: null, error: null };
+    expect(await addItemImage({ item_id: itemId, storage_path: path })).toEqual({ error: "Недопустимый путь файла" });
+    expect(calls.some(([n]) => n === "insert")).toBe(false);
+  });
+});
+
+describe("deleteItemImage — id", () => {
+  it("не uuid — ни одного запроса", async () => {
+    await deleteItemImage("1 or 1=1");
+    expect(calls).toEqual([]);
   });
 });

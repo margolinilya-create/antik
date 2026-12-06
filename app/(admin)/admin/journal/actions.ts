@@ -45,8 +45,6 @@ export async function saveJournalPost(_prev: ActionState, formData: FormData): P
   });
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Проверьте поля" };
   const d = parsed.data;
-  const slug = d.slug ?? slugify(d.title_ru);
-  if (!slug) return { error: "Укажите адрес (slug) латиницей" };
 
   const supabase = await createClient();
   let before: Before | null = null;
@@ -55,6 +53,9 @@ export async function saveJournalPost(_prev: ActionState, formData: FormData): P
     before = (data as Before | null) ?? null;
     if (!before) return { error: "Статья не найдена" };
   }
+  // Пустой адрес при правке оставляет прежний: молчаливая смена slug сломала бы ссылки на статью.
+  const slug = d.slug ?? (before ? before.slug : slugify(d.title_ru));
+  if (!slug) return { error: "Укажите адрес (slug) латиницей" };
 
   const published_at = nextPublishedAt(d.publish, before?.published_at ?? null, new Date());
   const row = {

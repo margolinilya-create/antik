@@ -40,7 +40,7 @@ SQLSTATE P0001) — только перевести в статус «Архив
 `object-cover` для фото предметов **запрещён** — предмет всегда виден целиком:
 `object-contain` на спокойном фоне `bg-surface` (паспарту). Правило касается
 карточек товара, галереи предмета, корзины, обложек и любых превью в журнале. Сюда же лайтбокс (`components/item/Lightbox.tsx`)
-и OG-картинка предмета: фото целиком на паспарту.
+и OG-картинка предмета: фото целиком на паспарту. Размытое превью (`placeholder="blur"`) тоже не режет: у `next/image` ему нужен `style={{ objectFit: "contain" }}`.
 
 Единственное исключение — атмосферный фуллскрин-герой (`hero-gallery.jpg`): это
 не фото предмета.
@@ -166,8 +166,9 @@ lib/
   supabase/  server.ts (RLS), client.ts (браузер), admin.ts (service-role,
              только сервер), static.ts (сборка), storage.ts (URL картинок),
              auth.ts (`ensureAdmin` / `ensureOwner` для actions и route handlers)
-  queries/   items.ts, content.ts, taxonomy.ts, makers.ts, admin.ts
-  validation/ item.ts, inquiry.ts (Zod-схемы)
+  queries/   items.ts, content.ts, taxonomy.ts, makers.ts, admin.ts, admin-journal.ts,
+             admin-subscribers.ts
+  validation/ item.ts, inquiry.ts, journal.ts, taxonomy.ts (поля мастера), text.ts (Zod-схемы)
   cart/store.ts, favorites/store.ts   (Zustand + localStorage)
   admin/     revalidate, labels, ids, search, access, journal, reservation, inquiry-csv,
              subscriber-csv, errors (человекочитаемые ошибки сохранения: предмет 23505/23514/42501,
@@ -257,6 +258,7 @@ tests/         unit (Vitest) и e2e (Playwright, включая визуальн
 Предметы заявки — RPC `inquiry_linked_items`: `inquiries.item_id` и снимок корзины (`item_id`, в
 заявках до 0.16.0 — `slug`). Резерв — RPC `reserve_from_inquiry` (всё или ничего), `mark_inquiry_sold`,
 `release_inquiry_reservation`; коды отказов `RQ001`–`RQ004`.
+Порядок и обложку фото пишут RPC и сами действия `addItemImage` (новое фото — в конец; первое становится обложкой) и `deleteItemImage` (после удаления порядок выравнивается через `reorder_item_images`).
 
 Инвариант: `price_on_request = true` ⇒ `price is null` (check-констрейнт, Zod-refine,
 по умолчанию новые предметы «по запросу») — цена скрытого предмета не хранится вовсе.
@@ -296,7 +298,7 @@ RLS включён везде (RLS-first). Публично читаются т�
 | `0023_inquiry_waitlist.sql` | значение `waitlist` в `inquiry_type` |
 | `0024_media.sql` | `item_images.blur_data_url`, лимиты bucket `item-images` (25 МиБ, jpeg/png/webp/avif), RPC `reorder_item_images`, `set_primary_image` ставит обложку первой, выравнивание порядка фото |
 | `0025_reservations.sql` | `item_reservations`, RPC `inquiry_linked_items`, `reserve_from_inquiry`, `mark_inquiry_sold`, `release_inquiry_reservation`, триггер закрытия резерва |
-| `0026_subscribers_delete.sql` | политика удаления подписчиков админом |
+| `0026_subscribers_delete.sql` | политика удаления подписчиков — только `owner` |
 
 Статус в боевой БД: применены миграции 0001–0023 (0017–0020 и 0021–0023 — 2026-12-06,
 через MCP `apply_migration`, до мержа кода в `main`; см. §14). Миграции 0024–0026 проверены
@@ -430,10 +432,11 @@ cookie `reliqua_ft` (90 дней) из снимка страницы входа 
 152-ФЗ).
 
 **Резерв из заявки.** В карточке заявки (`InquiryReservation`) три кнопки. «Зарезервировать» —
-`reserve_from_inquiry`: все предметы заявки уходят в `reserved`, заявка — в работу; «всё или ничего»:
+`reserve_from_inquiry`: все предметы заявки уходят в `reserved`, заявка из «Новая» уходит в «В работе» (другие статусы не меняются); «всё или ничего»:
 если хоть один предмет недоступен, не резервируется ни один, а карточка называет мешающий предмет.
-«Продано» (`mark_inquiry_sold`) переводит предметы в `sold`, заявку — в «выиграна»; предмет остаётся на витрине (§2.2).
+«Продано» (`mark_inquiry_sold`) переводит предметы в `sold`, заявку — в «Сделка» (`won`); предмет остаётся на витрине (§2.2).
 «Снять резерв» (`release_inquiry_reservation`) возвращает предметы в `in_stock` и статус заявки не меняет.
+Статус «Сделка» или «Отказ» вручную, пока у заявки активный резерв, не ставится (`updateInquiryStatus`): нужны «Продано» или «Снять резерв».
 Лист ожидания владелец оповещает сам, отфильтровав заявки по типу «Лист ожидания», — автоматики нет.
 Выгрузки CSV (заявки, подписчики) доступны только роли `owner`; цен в них нет, из денег — лишь
 сумма, предложенная покупателем. Удаление подписчика безвозвратно, журнала удалений нет.
@@ -461,7 +464,8 @@ first-touch». Любое изменение выбора — событие `re
 
 ## 10. Админка
 
-`/admin`, доступ — по роли `owner` в `profiles`, гейт в `proxy.ts`.
+`/admin`, доступ — по ролям `owner` и `manager` в `profiles` (`is_admin()`), гейт в `proxy.ts`.
+Выгрузки CSV и удаление подписчика — только `owner` (`ensureOwner`, политика 0026).
 
 - **Предметы** — постранично по 50; CRUD, загрузка и переупорядочивание фото, alt-тексты, быстрая
   смена статуса, поиск и миниатюры в списке (`object-contain` на `bg-surface`). Фото сжимаются в
@@ -596,6 +600,8 @@ E2E-фикстуры не привязаны к демо-слагам из `seed
   оператора), `pnpm check:launch` должен стать зелёным.
 - Витрина работает без аналитики, пока у сайта нет своего домена: на `*.vercel.app` Метрика,
   Вебвизор и `reliqua_ft` выключены (§9).
+- Размытые превью старых фото в боевой БД ещё не заполнены: разово выполнить
+  `node --env-file=… scripts/backfill-blur.mjs --confirm-host=…` (§12), пока этого не сделали — старые фото без blur.
 - Онлайн-оплаты нет и не планируется (решение владельца, 2026-12-06): витрина работает через заявки.
 - Номер миграции 0008 пропущен.
 - Запуск на reliqua.ru: домен привязан, DNS у REG.RU настроен (2026-12-06). Шаги владельца:

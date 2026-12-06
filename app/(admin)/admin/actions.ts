@@ -11,6 +11,8 @@ import { testimonialSchema, type TestimonialInput } from "@/lib/validation/testi
 import { makerFieldsSchema, type MakerFieldsInput } from "@/lib/validation/taxonomy";
 import { moveId, orderImages } from "@/lib/images/order";
 import { slugify } from "@/lib/utils";
+import { isUuid } from "@/lib/admin/ids";
+import { parseInquiryStatus } from "@/lib/admin/labels";
 import { pingIndexNow } from "@/lib/indexnow";
 import { itemSaveErrorMessage } from "@/lib/admin/errors";
 import { SEO_TAXONOMY, LANDING_TAXONOMY, type TaxonomyTable } from "@/lib/queries/admin";
@@ -21,6 +23,10 @@ export interface ActionState {
   ok?: boolean;
   error?: string;
 }
+
+/** Таблицы справочников: имя таблицы приходит от клиента, в запрос идёт только из белого списка. */
+const TAXONOMY_TABLES: readonly string[] = ["categories", "eras", "materials", "techniques", "makers"];
+const isTaxonomyTable = (t: unknown): t is TaxonomyTable => typeof t === "string" && TAXONOMY_TABLES.includes(t);
 
 /** Лендинг справочника (ревалидация и IndexNow); у материалов и техник лендингов нет. */
 const TAXONOMY_LANDING: Partial<Record<TaxonomyTable, string>> = {
@@ -109,6 +115,7 @@ export async function deleteDraftItem(id: string): Promise<ActionState> {
   } catch {
     return { error: "Нет доступа" };
   }
+  if (!isUuid(id)) return { error: "Предмет не найден" };
   const supabase = await createClient();
   const { data } = await supabase
     .from("items")
@@ -138,6 +145,7 @@ export async function setItemStatus(
   status: ItemStatus,
 ): Promise<void> {
   await ensureAdmin();
+  if (!isUuid(id)) return;
   const supabase = await createClient();
 
   await supabase.from("items").update({ status }).eq("id", id);
@@ -161,7 +169,12 @@ export async function addItemImage(input: {
   }
   // Enforce the path convention server-side: an image must live under its
   // own item's prefix. Prevents registering an arbitrary storage object.
-  if (!input.storage_path.startsWith(`items/${input.item_id}/`)) {
+  if (
+    !isUuid(input.item_id) ||
+    typeof input.storage_path !== "string" ||
+    input.storage_path.includes("..") ||
+    !input.storage_path.startsWith(`items/${input.item_id}/`)
+  ) {
     return { error: "Недопустимый путь файла" };
   }
   const supabase = await createClient();
@@ -190,6 +203,7 @@ export async function addItemImage(input: {
 
 export async function deleteItemImage(id: string): Promise<void> {
   await ensureAdmin();
+  if (!isUuid(id)) return;
   const supabase = await createClient();
   // Resolve the stored path from the row itself — never trust a caller path.
   const { data } = await supabase
@@ -265,11 +279,32 @@ export async function setPrimaryImage(
 export async function updateInquiryStatus(
   id: string,
   status: string,
-): Promise<void> {
-  await ensureAdmin();
+): Promise<ActionState> {
+  try {
+    await ensureAdmin();
+  } catch {
+    return { error: "Нет доступа" };
+  }
+  const next = parseInquiryStatus(status);
+  if (!next || !isUuid(id)) return { error: "Не удалось сменить статус" };
   const supabase = await createClient();
-  await supabase.from("inquiries").update({ status }).eq("id", id);
+  // «Сделка» и «Отказ» закрывают заявку: пока за ней держится предмет, статус меняют кнопки резерва,
+  // иначе предмет навсегда остался бы в «Резерве» у закрытой заявки.
+  if (next === "won" || next === "lost") {
+    const { data: active } = await supabase
+      .from("item_reservations")
+      .select("id")
+      .eq("inquiry_id", id)
+      .is("closed_at", null)
+      .limit(1);
+    if (((active as unknown[] | null) ?? []).length > 0) {
+      return { error: "У заявки активный резерв — нажмите «Продано» или «Снять резерв»." };
+    }
+  }
+  const { error } = await supabase.from("inquiries").update({ status: next }).eq("id", id);
+  if (error) return { error: "Не удалось сменить статус" };
   revalidatePath("/admin/inquiries");
+  return { ok: true };
 }
 
 /** Save the owner's internal note on a lead. */
@@ -338,6 +373,7 @@ export async function updateTaxonomyTerm(
   } catch {
     return { error: "Нет доступа" };
   }
+  if (!isTaxonomyTable(table)) return { error: "Неизвестный справочник" };
   const name = values.name_ru.trim();
   if (name.length < 2) return { error: "Укажите название" };
   const supabase = await createClient();
@@ -387,6 +423,7 @@ export async function deleteTaxonomyTerm(
   } catch {
     return { error: "Нет доступа" };
   }
+  if (!isTaxonomyTable(table)) return { error: "Неизвестный справочник" };
   const supabase = await createClient();
   const { error } = await supabase.from(table).delete().eq("id", id);
   if (error) {
@@ -405,6 +442,7 @@ export async function createTaxonomyTerm(
   } catch {
     return { error: "Нет доступа" };
   }
+  if (!isTaxonomyTable(table)) return { error: "Неизвестный справочник" };
   const name = values.name_ru.trim();
   if (name.length < 2) return { error: "Укажите название" };
   const supabase = await createClient();

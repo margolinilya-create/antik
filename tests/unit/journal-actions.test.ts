@@ -83,6 +83,12 @@ describe("saveJournalPost", () => {
     expect(written("update")?.published_at).toBe("2026-01-01T00:00:00Z");
   });
 
+  it("правка с пустым адресом оставляет прежний slug", async () => {
+    queue.push({ data: { slug: "kleyma", published_at: "2026-01-01T00:00:00Z" }, error: null }, { data: { id: ID }, error: null });
+    await saveJournalPost({}, form({ id: ID, title_ru: "Совсем другой заголовок", slug: "", publish: "on" }));
+    expect(written("update")?.slug).toBe("kleyma");
+  });
+
   it("занятый адрес — понятная ошибка", async () => {
     queue.push({ data: null, error: { code: "23505" } });
     const res = await saveJournalPost({}, form({ title_ru: "Клейма", slug: "kleyma" }));
