@@ -38,7 +38,7 @@ export function WaitlistForm({ itemSlug }: { itemSlug: string }) {
       <p className="text-xs leading-relaxed text-muted">
         Предмет сейчас в резерве. Оставьте контакт — сообщим, если он освободится.
       </p>
-      <input name="customer_name" required placeholder="Имя" aria-label="Имя" className={input} />
+      <input name="customer_name" required autoFocus placeholder="Имя" aria-label="Имя" className={input} />
       <div className="grid gap-2.5 sm:grid-cols-2">
         <input name="phone" type="tel" placeholder="Телефон" aria-label="Телефон" className={input} />
         <input name="telegram" placeholder="Telegram" aria-label="Telegram" className={input} />

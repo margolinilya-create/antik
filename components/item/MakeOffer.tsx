@@ -35,7 +35,7 @@ export function MakeOffer({ slug }: { slug: string }) {
     <form action={action} className="ym-hide-content w-full space-y-2.5 border border-line p-4">
       <input type="hidden" name="item_slug" value={slug} />
       <p className="eyebrow mb-1">Ваше предложение</p>
-      <input name="offer_amount" inputMode="numeric" required placeholder="Сумма, ₽" aria-label="Сумма предложения в рублях" className={input} />
+      <input name="offer_amount" inputMode="numeric" required autoFocus placeholder="Сумма, ₽" aria-label="Сумма предложения в рублях" className={input} />
       <input name="customer_name" required placeholder="Имя" aria-label="Имя" className={input} />
       <div className="grid gap-2.5 sm:grid-cols-2">
         <input name="phone" type="tel" placeholder="Телефон" aria-label="Телефон" className={input} />

@@ -4,6 +4,7 @@ import {
   formatDimensions,
   formatWeight,
   formatDating,
+  formatItemCount,
   conditionLabel,
   statusLabel,
 } from "@/lib/format";
@@ -96,5 +97,21 @@ describe("formatWeight", () => {
     expect(formatWeight(null)).toBeNull();
     expect(formatWeight(undefined)).toBeNull();
     expect(formatWeight(0)).toBeNull();
+  });
+});
+
+describe("formatItemCount", () => {
+  it.each([
+    [0, "0 предметов"],
+    [1, "1 предмет"],
+    [2, "2 предмета"],
+    [4, "4 предмета"],
+    [5, "5 предметов"],
+    [11, "11 предметов"],
+    [21, "21 предмет"],
+    [22, "22 предмета"],
+    [112, "112 предметов"],
+  ])("%i → %s", (n, expected) => {
+    expect(formatItemCount(n)).toBe(expected);
   });
 });

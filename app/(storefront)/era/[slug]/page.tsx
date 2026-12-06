@@ -7,6 +7,7 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { RichText } from "@/components/content/RichText";
 import { buildItemListJsonLd } from "@/lib/seo/jsonld";
+import { formatItemCount } from "@/lib/format";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -58,7 +59,7 @@ export default async function EraPage({
       />
       <div className="flex items-baseline justify-between">
         <h1 className="font-display text-3xl font-medium tracking-tight">{term.name_ru}</h1>
-        <span className="eyebrow">{total} предметов</span>
+        <span className="eyebrow">{formatItemCount(total)}</span>
       </div>
       {term.intro_ru && (
         <p className="max-w-3xl text-sm leading-relaxed text-muted">{term.intro_ru}</p>

@@ -7,6 +7,7 @@ import { SortSelect } from "@/components/catalog/SortSelect";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildItemListJsonLd } from "@/lib/seo/jsonld";
+import { formatItemCount } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Каталог антиквариата",
@@ -63,7 +64,7 @@ export default async function CatalogPage({
       />
       <div className="flex items-baseline justify-between border-b border-line pb-4">
         <h1 className="font-display text-3xl font-medium tracking-tight">Каталог</h1>
-        <span className="eyebrow">{total} предметов</span>
+        <span className="eyebrow">{formatItemCount(total)}</span>
       </div>
 
       <div className="flex flex-col gap-8 md:flex-row">

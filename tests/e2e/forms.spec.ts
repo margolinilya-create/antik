@@ -30,6 +30,8 @@ test("sell form requires consent, then submits", async ({ page }) => {
 test("make-offer submits with consent", async ({ page }) => {
   await page.goto(await firstItemPath(page));
   await page.getByRole("button", { name: "Предложи свою цену" }).click();
+  // Форма открывается по клику — фокус сразу в поле суммы, как у остальных форм карточки.
+  await expect(page.locator('input[name="offer_amount"]')).toBeFocused();
   await page.locator('input[name="offer_amount"]').fill("65000");
   await page.locator('input[name="customer_name"]').fill("E2E Тест");
   await page.locator('input[name="phone"]').fill("+70000000000");

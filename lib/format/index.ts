@@ -49,6 +49,14 @@ export function formatWeight(g: number | null | undefined): string | null {
   return `${(g / 1000).toLocaleString("ru-RU", { maximumFractionDigits: 3 })} кг`;
 }
 
+const ITEM_FORMS = { one: "предмет", few: "предмета", many: "предметов", other: "предметов" } as const;
+
+/** «1 предмет», «2 предмета», «5 предметов» — по правилам русского (Intl.PluralRules). */
+export function formatItemCount(n: number): string {
+  const rule = new Intl.PluralRules("ru-RU").select(n) as keyof typeof ITEM_FORMS;
+  return `${n} ${ITEM_FORMS[rule] ?? ITEM_FORMS.many}`;
+}
+
 /**
  * «Датировка» — одна строка вместо пары «Эпоха» / «Год создания».
  * Год точнее, поэтому он в приоритете; эпоха — запасной вариант.
