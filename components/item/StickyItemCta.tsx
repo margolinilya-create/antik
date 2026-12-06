@@ -88,7 +88,8 @@ export function StickyItemCta({ item, status }: { item: CartItem; status: ItemSt
           </button>
           <a
             href={`#${ITEM_CTA_ID}`}
-            className="min-w-0 flex-1 text-right text-[0.7rem] font-medium uppercase tracking-[0.16em] text-accent"
+            // py-3: поле касания ≈ 40 px, как у кнопки рядом (WCAG 2.5.8), — текст мелкий.
+            className="min-w-0 flex-1 py-3 text-right text-[0.7rem] font-medium uppercase tracking-[0.16em] text-accent"
           >
             Сообщить, если освободится
           </a>

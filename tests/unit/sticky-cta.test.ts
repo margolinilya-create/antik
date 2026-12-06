@@ -99,6 +99,8 @@ describe("StickyItemCta", () => {
     expect(button.disabled).toBe(true);
     expect(button.textContent).toBe("В резерве");
     expect(bar()!.querySelector("a")!.getAttribute("href")).toBe("#item-cta");
+    // Мелкий текст ссылки, поле касания — за счёт вертикальных отступов, как у кнопки (WCAG 2.5.8).
+    expect(bar()!.querySelector("a")!.classList.contains("py-3")).toBe(true);
   });
 
   it("проданный — панели нет", () => {
