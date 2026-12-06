@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(12);
+select plan(16);
 
 insert into categories (id, slug, name_ru)
 values ('10000000-0000-4000-8000-000000000011', 'pgtap-kat', 'Категория');
@@ -36,12 +36,22 @@ select is((select new_path from slug_redirects where old_path = '/item/pgtap-c')
 update items set status = 'in_stock' where slug = 'pgtap-a';
 select is((select count(*)::int from slug_redirects where old_path = '/item/pgtap-a'), 0,
   'снятие с архива убирает редирект');
+select is((select new_path from slug_redirects where old_path = '/item/pgtap-c'), '/item/pgtap-a',
+  'после снятия с архива старые алиасы снова ведут на предмет (c)');
+select is((select new_path from slug_redirects where old_path = '/item/pgtap-b'), '/item/pgtap-a',
+  'после снятия с архива старые алиасы снова ведут на предмет (b)');
 
 update items set slug = 'pgtap-y', status = 'archived' where slug = 'pgtap-x';
 select is((select new_path from slug_redirects where old_path = '/item/pgtap-x'), '/category/pgtap-kat',
   'смена slug и архив одним сохранением: старый адрес → раздел');
 select is((select new_path from slug_redirects where old_path = '/item/pgtap-y'), '/category/pgtap-kat',
   'смена slug и архив одним сохранением: новый адрес → раздел');
+
+update items set slug = 'pgtap-z' where slug = 'pgtap-y';
+select is((select new_path from slug_redirects where old_path = '/item/pgtap-y'), '/category/pgtap-kat',
+  'переименование архивного предмета: прежний адрес → раздел');
+select is((select new_path from slug_redirects where old_path = '/item/pgtap-z'), '/category/pgtap-kat',
+  'переименование архивного предмета: новый адрес → раздел');
 
 update categories set slug = 'pgtap-kat-2' where slug = 'pgtap-kat';
 select is((select new_path from slug_redirects where old_path = '/item/pgtap-x'), '/category/pgtap-kat-2',

@@ -34,6 +34,13 @@ describe("createRedirectCache", () => {
     expect((await get(1500)).get("/item/a")).toBe("/item/b"); // ошибка → прошлый снимок
     expect(fetchRows).toHaveBeenCalledTimes(2);
   });
+  it("shares one in-flight fetch between concurrent callers", async () => {
+    const fetchRows = vi.fn().mockResolvedValue([{ old_path: "/item/a", new_path: "/item/b" }]);
+    const get = createRedirectCache(fetchRows, 1000);
+    const [m1, m2] = await Promise.all([get(0), get(0)]);
+    expect(fetchRows).toHaveBeenCalledTimes(1);
+    expect(m1).toBe(m2);
+  });
   it("returns an empty map when the first fetch fails", async () => {
     const get = createRedirectCache(() => Promise.reject(new Error("down")), 1000);
     expect((await get(0)).size).toBe(0);
