@@ -84,7 +84,7 @@ SQLSTATE P0001) — только перевести в статус «Архив
 
 | Слой | Технология | Версия |
 |---|---|---|
-| Фреймворк | Next.js (App Router, Server Components) | 16.2.9 |
+| Фреймворк | Next.js (App Router, Server Components) | 16.4.6 |
 | UI | React / React DOM | 19.2.4 |
 | Язык | TypeScript | 5.x |
 | Стили | Tailwind CSS | 4.x (через `@tailwindcss/postcss`) |
