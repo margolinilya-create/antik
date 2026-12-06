@@ -7,6 +7,9 @@ import type { ItemStatus } from "@/types/database";
 import type { TestimonialInput } from "@/lib/validation/testimonial";
 import type { Attribution } from "@/lib/attribution";
 import { parseStoredAttribution } from "@/lib/attribution-schema";
+import { likePattern } from "@/lib/admin/search";
+import { orderImages } from "@/lib/images/order";
+import { pageRange, type PageResult } from "@/lib/pagination";
 
 type QueryError = { message?: string; code?: string } | null | undefined;
 
@@ -76,32 +79,31 @@ export interface AdminItemEdit {
   }[];
 }
 
+export const ADMIN_ITEMS_PAGE_SIZE = 50;
+const ITEM_STATUSES: ItemStatus[] = ["draft", "in_stock", "reserved", "sold", "archived"];
+
 export async function listAdminItems(
-  status?: string,
-  q?: string,
-): Promise<AdminItemRow[]> {
-  if (!isSupabaseConfigured) return [];
+  f: { status?: string; q?: string; page?: number } = {},
+): Promise<PageResult<AdminItemRow>> {
+  if (!isSupabaseConfigured) return { rows: [], total: 0 };
   const supabase = await createClient();
+  const { from, to } = pageRange(f.page ?? 1, ADMIN_ITEMS_PAGE_SIZE);
   let query = supabase
     .from("items")
     .select(
       "id, slug, title_ru, status, price, currency, updated_at, images:item_images(storage_path, is_primary, sort_order)",
+      { count: "exact" },
     )
     .order("updated_at", { ascending: false });
-  if (status) query = query.eq("status", status);
-  if (q && q.trim()) query = query.ilike("title_ru", `%${q.trim()}%`);
-  const { data, error } = await query;
-  logQueryError("listAdminItems", error);
-  return ((data as Record<string, unknown>[]) ?? []).map((r) => {
-    const imgs =
-      (r.images as { storage_path: string; is_primary: boolean; sort_order: number }[]) ??
-      [];
-    const cover =
-      [...imgs].sort(
-        (a, b) =>
-          Number(b.is_primary) - Number(a.is_primary) ||
-          (a.sort_order ?? 0) - (b.sort_order ?? 0),
-      )[0] ?? null;
+  if (f.status && ITEM_STATUSES.includes(f.status as ItemStatus)) query = query.eq("status", f.status);
+  const like = likePattern(f.q);
+  if (like) query = query.ilike("title_ru", like);
+  const { data, error, count } = await query.range(from, to);
+  // PGRST103 — страница за концом списка: не сбой, страница покажет пустой список.
+  if (error?.code !== "PGRST103") logQueryError("listAdminItems", error);
+  const rows = ((data as Record<string, unknown>[]) ?? []).map((r) => {
+    const imgs = (r.images as { storage_path: string; is_primary: boolean; sort_order: number }[]) ?? [];
+    const cover = orderImages(imgs)[0] ?? null;
     return {
       id: r.id as string,
       slug: r.slug as string,
@@ -113,6 +115,7 @@ export async function listAdminItems(
       image: cover?.storage_path ?? null,
     };
   });
+  return { rows, total: count ?? 0 };
 }
 
 export async function getItemForEdit(id: string): Promise<AdminItemEdit | null> {

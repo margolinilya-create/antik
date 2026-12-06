@@ -8,6 +8,8 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildItemListJsonLd } from "@/lib/seo/jsonld";
 import { formatItemCount } from "@/lib/format";
+import { Pagination } from "@/components/ui/Pagination";
+import { parsePage } from "@/lib/pagination";
 
 export const metadata: Metadata = {
   title: "Каталог антиквариата",
@@ -30,7 +32,7 @@ export default async function CatalogPage({
   searchParams: SearchParams;
 }) {
   const sp = await searchParams;
-  const page = Math.max(1, Number(str(sp.page)) || 1);
+  const page = parsePage(sp.page);
 
   const filters: SearchFilters = {
     q: str(sp.q),
@@ -82,7 +84,7 @@ export default async function CatalogPage({
                 ))}
               </div>
               {totalPages > 1 && (
-                <Pagination page={page} totalPages={totalPages} params={flatParams} />
+                <Pagination page={page} totalPages={totalPages} basePath="/catalog" params={flatParams} />
               )}
             </>
           ) : (
@@ -101,40 +103,5 @@ export default async function CatalogPage({
         </div>
       </div>
     </div>
-  );
-}
-
-function Pagination({
-  page,
-  totalPages,
-  params,
-}: {
-  page: number;
-  totalPages: number;
-  params: Record<string, string | undefined>;
-}) {
-  const href = (p: number) => {
-    const next = new URLSearchParams();
-    for (const [k, v] of Object.entries(params)) if (v && k !== "page") next.set(k, v);
-    if (p > 1) next.set("page", String(p));
-    const qs = next.toString();
-    return qs ? `/catalog?${qs}` : "/catalog";
-  };
-  return (
-    <nav className="mt-8 flex items-center justify-center gap-2 text-sm">
-      {page > 1 && (
-        <a href={href(page - 1)} className="border border-line px-4 py-2 text-xs uppercase tracking-[0.14em] text-muted transition-colors hover:border-accent hover:text-ink">
-          ← Назад
-        </a>
-      )}
-      <span className="px-2 text-faint">
-        Страница {page} из {totalPages}
-      </span>
-      {page < totalPages && (
-        <a href={href(page + 1)} className="border border-line px-4 py-2 text-xs uppercase tracking-[0.14em] text-muted transition-colors hover:border-accent hover:text-ink">
-          Вперёд →
-        </a>
-      )}
-    </nav>
   );
 }

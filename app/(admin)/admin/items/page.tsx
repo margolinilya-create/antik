@@ -1,6 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
-import { listAdminItems } from "@/lib/queries/admin";
+import { redirect } from "next/navigation";
+import { ADMIN_ITEMS_PAGE_SIZE, listAdminItems } from "@/lib/queries/admin";
+import { countPages, pageHref, parsePage } from "@/lib/pagination";
+import { Pagination } from "@/components/ui/Pagination";
 import { imageUrl } from "@/lib/supabase/storage";
 import { formatPrice, statusLabel } from "@/lib/format";
 import { ItemStatusQuickSelect } from "@/components/admin/ItemStatusQuickSelect";
@@ -19,15 +22,20 @@ const FILTERS: { value: string; label: string }[] = [
 export default async function AdminItemsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string; q?: string }>;
+  searchParams: Promise<{ status?: string; q?: string; page?: string }>;
 }) {
-  const { status, q } = await searchParams;
-  const items = await listAdminItems(status, q);
+  const sp = await searchParams;
+  const { status, q } = sp;
+  const page = parsePage(sp.page);
+  const { rows: items, total } = await listAdminItems({ status, q, page });
+  if (items.length === 0 && page > 1) redirect(pageHref("/admin/items", { status, q }, 1));
 
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Предметы</h1>
+        <h1 className="text-2xl font-semibold">Предметы
+          <span className="ml-2 text-sm font-normal text-stone-400">{total}</span>
+        </h1>
         <Link
           href="/admin/items/new"
           className="rounded-md bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-700"
@@ -147,6 +155,14 @@ export default async function AdminItemsPage({
           </tbody>
         </table>
       </div>
+
+      <Pagination
+        tone="admin"
+        basePath="/admin/items"
+        params={{ status, q }}
+        page={page}
+        totalPages={countPages(total, ADMIN_ITEMS_PAGE_SIZE)}
+      />
     </div>
   );
 }
