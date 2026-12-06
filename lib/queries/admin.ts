@@ -2,6 +2,7 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
 import type { ItemStatus } from "@/types/database";
+import type { TestimonialInput } from "@/lib/validation/testimonial";
 
 export interface AdminItemRow {
   id: string;
@@ -276,4 +277,19 @@ export async function getDashboardCounts(): Promise<{
     byStatus[r.status] = (byStatus[r.status] ?? 0) + 1;
   }
   return { byStatus, newInquiries: (inquiries.data ?? []).length };
+}
+
+export type AdminTestimonial = TestimonialInput & { id: string; created_at: string };
+
+export async function listAdminTestimonials(): Promise<AdminTestimonial[]> {
+  if (!isSupabaseConfigured) return [];
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("testimonials")
+    .select(
+      "id, created_at, author_name, author_role, text_ru, rating, source, source_url, is_verified, is_published, sort_order",
+    )
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: false });
+  return (data ?? []) as AdminTestimonial[];
 }

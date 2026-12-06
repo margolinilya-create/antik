@@ -6,6 +6,7 @@ import { after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getAdminUser } from "@/lib/supabase/auth";
 import { itemSchema } from "@/lib/validation/item";
+import { testimonialSchema, type TestimonialInput } from "@/lib/validation/testimonial";
 import { slugify } from "@/lib/utils";
 import { pingIndexNow } from "@/lib/indexnow";
 import { itemSaveErrorMessage } from "@/lib/admin/errors";
@@ -435,6 +436,92 @@ export async function createTaxonomyTerm(
     .insert({ name_ru: name, slug: values.slug || slugify(name) });
   if (error) return { error: "Не удалось создать (возможно, дубль slug)" };
   revalidatePath("/admin/taxonomy");
+  return { ok: true };
+}
+
+function testimonialRow(t: TestimonialInput) {
+  return {
+    author_name: t.author_name,
+    author_role: t.author_role ?? null,
+    text_ru: t.text_ru,
+    rating: t.rating,
+    source: t.source ?? null,
+    source_url: t.source_url ?? null,
+    is_verified: t.is_verified,
+    is_published: t.is_published,
+    sort_order: t.sort_order,
+  };
+}
+
+function revalidateTestimonials() {
+  revalidatePath("/admin/testimonials");
+  // Рейтинг в JSON-LD живёт в layout витрины.
+  revalidatePath("/", "layout");
+}
+
+export async function createTestimonial(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  try {
+    await ensureAdmin();
+  } catch {
+    return { error: "Нет доступа" };
+  }
+  const parsed = testimonialSchema.safeParse({
+    author_name: formData.get("author_name") ?? "",
+    author_role: formData.get("author_role") ?? "",
+    text_ru: formData.get("text_ru") ?? "",
+    rating: formData.get("rating") ?? 5,
+    source: formData.get("source") ?? "",
+    source_url: formData.get("source_url") ?? "",
+    is_verified: formData.get("is_verified") === "on",
+    is_published: formData.get("is_published") === "on",
+    sort_order: formData.get("sort_order") || 0,
+  });
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Проверьте поля" };
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.from("testimonials").insert(testimonialRow(parsed.data));
+  if (error) return { error: "Не удалось добавить отзыв" };
+  revalidateTestimonials();
+  return { ok: true };
+}
+
+export async function updateTestimonial(
+  id: string,
+  input: TestimonialInput,
+): Promise<ActionState> {
+  try {
+    await ensureAdmin();
+  } catch {
+    return { error: "Нет доступа" };
+  }
+  const parsed = testimonialSchema.safeParse(input);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Проверьте поля" };
+  }
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("testimonials")
+    .update(testimonialRow(parsed.data))
+    .eq("id", id);
+  if (error) return { error: "Не удалось сохранить отзыв" };
+  revalidateTestimonials();
+  return { ok: true };
+}
+
+export async function deleteTestimonial(id: string): Promise<ActionState> {
+  try {
+    await ensureAdmin();
+  } catch {
+    return { error: "Нет доступа" };
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.from("testimonials").delete().eq("id", id);
+  if (error) return { error: "Не удалось удалить отзыв" };
+  revalidateTestimonials();
   return { ok: true };
 }
 
