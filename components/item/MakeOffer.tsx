@@ -5,8 +5,9 @@ import { makeOffer, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
 import { useGoalOnSuccess } from "@/lib/analytics";
 
+// ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
 const input =
-  "w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
+  "ym-disable-keys w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
 
 /** Secondary action under «Приобрести» — a quiet link, not a competing button. */
 export const secondaryLink =

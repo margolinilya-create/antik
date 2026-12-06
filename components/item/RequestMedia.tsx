@@ -6,8 +6,9 @@ import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
 import { secondaryLink } from "./MakeOffer";
 import { useGoalOnSuccess } from "@/lib/analytics";
 
+// ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
 const input =
-  "w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
+  "ym-disable-keys w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
 
 export function RequestMedia({ slug }: { slug: string }) {
   const [open, setOpen] = useState(false);

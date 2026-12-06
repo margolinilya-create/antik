@@ -55,8 +55,9 @@ export function CartView() {
     (sum, i) => sum + (i.price_on_request ? 0 : (i.price ?? 0)),
     0,
   );
+  // ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
   const input =
-    "w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
+    "ym-disable-keys w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
 
   return (
     <div className="space-y-8">
