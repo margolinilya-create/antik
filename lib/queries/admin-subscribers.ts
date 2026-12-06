@@ -48,7 +48,7 @@ export async function listSubscribersForExport(): Promise<AdminSubscriber[]> {
   if (!isSupabaseConfigured) return [];
   const supabase = await createClient();
   const rows = await fetchAllRows<Record<string, unknown>>("listSubscribersForExport", (from, to) =>
-    supabase.from("subscribers").select(COLUMNS).order("created_at", { ascending: false }).range(from, to),
+    supabase.from("subscribers").select(COLUMNS).order("created_at", { ascending: false }).order("id").range(from, to),
   );
   return rows.map(toSubscriber);
 }

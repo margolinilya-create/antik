@@ -30,6 +30,14 @@ export function csvResponse(body: string, filename: string): Response {
   });
 }
 
+/** Выгрузка не собралась: короткий текст, без частичного CSV. */
+export function csvFailedResponse(): Response {
+  return new Response("Не удалось собрать выгрузку. Попробуйте ещё раз.", {
+    status: 500,
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}
+
 /** reliqua-zayavki-2026-12-06.csv — дата по Москве, только ASCII в имени. */
 export function csvFilename(prefix: string, now: Date = new Date()): string {
   const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Moscow" }).format(now);

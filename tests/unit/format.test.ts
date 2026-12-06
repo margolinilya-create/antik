@@ -5,6 +5,8 @@ import {
   formatWeight,
   formatDating,
   formatItemCount,
+  formatDateMsk,
+  formatDateTimeMsk,
   conditionLabel,
   statusLabel,
 } from "@/lib/format";
@@ -113,5 +115,12 @@ describe("formatItemCount", () => {
     [112, "112 предметов"],
   ])("%i → %s", (n, expected) => {
     expect(formatItemCount(n)).toBe(expected);
+  });
+});
+
+describe("дата и время по Москве", () => {
+  it("22:30 UTC — уже следующий день в Москве", () => {
+    expect(formatDateMsk("2026-12-06T22:30:00Z")).toBe("07.12.2026");
+    expect(formatDateTimeMsk("2026-12-06T22:30:00Z")).toBe("07.12.2026, 01:30:00");
   });
 });

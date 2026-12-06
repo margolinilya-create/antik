@@ -1,3 +1,4 @@
+import { formatDateMsk } from "@/lib/format";
 import { redirect } from "next/navigation";
 import { getAdminUser } from "@/lib/supabase/auth";
 import { describeAttribution } from "@/lib/attribution";
@@ -69,7 +70,7 @@ export default async function SubscribersPage({
                 <td className="px-4 py-2.5 font-medium">{s.email}</td>
                 <td className="px-4 py-2.5 text-stone-500">{s.source ?? "—"}</td>
                 <td className="px-4 py-2.5 text-stone-500">{describeAttribution(s.attribution) ?? "—"}</td>
-                <td className="px-4 py-2.5 text-stone-500">{new Date(s.created_at).toLocaleDateString("ru-RU")}</td>
+                <td className="px-4 py-2.5 text-stone-500">{formatDateMsk(s.created_at)}</td>
                 <td className="px-4 py-2.5 text-right">{isOwner && <DeleteSubscriberButton id={s.id} email={s.email} />}</td>
               </tr>
             ))}

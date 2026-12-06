@@ -60,6 +60,14 @@ describe("GET /admin/inquiries/export", () => {
     expect(list.fn).toHaveBeenCalledWith({ status: undefined, type: undefined });
   });
 
+  it("сбой сборки → 500 с коротким текстом, без частичного CSV", async () => {
+    list.fn.mockRejectedValue(new Error("boom"));
+    const res = await GET(req());
+    expect(res.status).toBe(500);
+    expect(res.headers.get("content-type")).toContain("text/plain");
+    expect(await res.text()).toBe("Не удалось собрать выгрузку. Попробуйте ещё раз.");
+  });
+
   it.each([
     ["forbidden", 401],
     ["owner-only", 403],

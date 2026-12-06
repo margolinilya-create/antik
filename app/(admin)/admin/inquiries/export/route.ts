@@ -4,7 +4,7 @@ import { accessDeniedResponse } from "@/lib/admin/access";
 import { parseInquiryStatus, parseInquiryType } from "@/lib/admin/labels";
 import { listInquiriesForExport } from "@/lib/queries/admin";
 import { inquiriesCsv } from "@/lib/admin/inquiry-csv";
-import { csvFilename, csvResponse } from "@/lib/csv";
+import { csvFailedResponse, csvFilename, csvResponse } from "@/lib/csv";
 
 /**
  * Выгрузка заявок с текущими фильтрами. ПДн — только владельцу: proxy.ts пускает в
@@ -17,9 +17,13 @@ export async function GET(req: NextRequest): Promise<Response> {
     return accessDeniedResponse(e);
   }
   const sp = req.nextUrl.searchParams;
-  const rows = await listInquiriesForExport({
-    status: parseInquiryStatus(sp.get("status")),
-    type: parseInquiryType(sp.get("type")),
-  });
-  return csvResponse(inquiriesCsv(rows), csvFilename("reliqua-zayavki"));
+  try {
+    const rows = await listInquiriesForExport({
+      status: parseInquiryStatus(sp.get("status")),
+      type: parseInquiryType(sp.get("type")),
+    });
+    return csvResponse(inquiriesCsv(rows), csvFilename("reliqua-zayavki"));
+  } catch {
+    return csvFailedResponse();
+  }
 }

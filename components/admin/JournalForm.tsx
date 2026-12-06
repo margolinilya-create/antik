@@ -1,5 +1,6 @@
 "use client";
 
+import { formatDateMsk } from "@/lib/format";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { saveJournalPost } from "@/app/(admin)/admin/journal/actions";
@@ -38,7 +39,7 @@ export function JournalForm({ post }: { post?: AdminJournalEdit }) {
       {post && <input type="hidden" name="id" value={post.id} />}
       <p className="text-sm text-stone-500">
         {post?.published_at
-          ? `На сайте с ${new Date(post.published_at).toLocaleDateString("ru-RU")}`
+          ? `На сайте с ${formatDateMsk(post.published_at)}`
           : "Черновик — на сайте не виден"}
       </p>
 

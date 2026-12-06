@@ -1,3 +1,4 @@
+import { formatDateTimeMsk } from "@/lib/format";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { describeAttribution } from "@/lib/attribution";
@@ -128,7 +129,7 @@ export default async function AdminInquiriesPage({
                   </p>
                 )}
                 <p className="mt-2 text-xs text-stone-400">
-                  {new Date(q.created_at).toLocaleString("ru-RU")}
+                  {formatDateTimeMsk(q.created_at)}
                 </p>
               </div>
               <InquiryStatusSelect key={q.status} id={q.id} status={q.status} />

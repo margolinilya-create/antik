@@ -1,3 +1,4 @@
+import { formatDateMsk } from "@/lib/format";
 import Link from "next/link";
 import { listAdminJournal } from "@/lib/queries/admin-journal";
 
@@ -31,9 +32,9 @@ export default async function AdminJournalPage() {
                   {p.is_featured && <span className="ml-2 rounded bg-stone-100 px-1.5 py-0.5 text-[11px] text-stone-500">в топе</span>}
                 </td>
                 <td className="px-4 py-2.5 text-stone-600">
-                  {p.published_at ? `На сайте с ${new Date(p.published_at).toLocaleDateString("ru-RU")}` : "Черновик"}
+                  {p.published_at ? `На сайте с ${formatDateMsk(p.published_at)}` : "Черновик"}
                 </td>
-                <td className="px-4 py-2.5 text-stone-500">{new Date(p.updated_at).toLocaleDateString("ru-RU")}</td>
+                <td className="px-4 py-2.5 text-stone-500">{formatDateMsk(p.updated_at)}</td>
               </tr>
             ))}
             {posts.length === 0 && (

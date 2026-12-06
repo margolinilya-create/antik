@@ -272,6 +272,9 @@ const INQUIRY_COLUMNS = `id, item_id, type, status, customer_name, phone, email,
 /** Один запрос PostgREST отдаёт не больше 1000 строк — выгрузки читают пачками. */
 const BATCH = 1000;
 
+/** Выгрузка не собрана целиком: лучше отказ, чем молча усечённый или частичный CSV. */
+export class ExportIncompleteError extends Error {}
+
 export async function fetchAllRows<T>(
   scope: string,
   page: (from: number, to: number) => PromiseLike<{ data: unknown; error: QueryError }>,
@@ -281,11 +284,13 @@ export async function fetchAllRows<T>(
   for (let from = 0; from < max; from += BATCH) {
     const { data, error } = await page(from, Math.min(from + BATCH, max) - 1);
     logQueryError(scope, error);
+    if (error) throw new ExportIncompleteError(`${scope}: ${error.code ?? "query failed"}`);
     const batch = (data as T[] | null) ?? [];
     out.push(...batch);
-    if (error || batch.length < BATCH) break;
+    if (batch.length < BATCH) return out;
   }
-  return out;
+  logError("export row cap reached", { scope, max });
+  throw new ExportIncompleteError(`${scope}: больше ${max} строк`);
 }
 
 interface LinkedItemRow {
@@ -337,7 +342,7 @@ export async function listInquiriesForExport(
   if (!isSupabaseConfigured) return [];
   const supabase = await createClient();
   const rows = await fetchAllRows<Record<string, unknown>>("listInquiriesForExport", (from, to) => {
-    let q = supabase.from("inquiries").select(INQUIRY_COLUMNS).order("created_at", { ascending: false });
+    let q = supabase.from("inquiries").select(INQUIRY_COLUMNS).order("created_at", { ascending: false }).order("id");
     if (f.status) q = q.eq("status", f.status);
     if (f.type) q = q.eq("type", f.type);
     return q.range(from, to);

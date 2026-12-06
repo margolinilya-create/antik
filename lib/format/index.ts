@@ -84,3 +84,13 @@ export const statusLabel: Record<ItemStatus, string> = {
   sold: "Продано",
   archived: "В архиве",
 };
+
+/** Дата записи из БД (UTC) по московскому времени: "7 декабря 2026" в админке, а не дата по часовому поясу сервера. */
+export function formatDateMsk(iso: string | Date): string {
+  return new Date(iso).toLocaleDateString("ru-RU", { timeZone: "Europe/Moscow" });
+}
+
+/** Дата и время записи из БД по московскому времени. */
+export function formatDateTimeMsk(iso: string | Date): string {
+  return new Date(iso).toLocaleString("ru-RU", { timeZone: "Europe/Moscow" });
+}

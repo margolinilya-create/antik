@@ -2,7 +2,7 @@ import { ensureOwner } from "@/lib/supabase/auth";
 import { accessDeniedResponse } from "@/lib/admin/access";
 import { listSubscribersForExport } from "@/lib/queries/admin-subscribers";
 import { subscribersCsv } from "@/lib/admin/subscriber-csv";
-import { csvFilename, csvResponse } from "@/lib/csv";
+import { csvFailedResponse, csvFilename, csvResponse } from "@/lib/csv";
 
 export async function GET(): Promise<Response> {
   try {
@@ -10,5 +10,9 @@ export async function GET(): Promise<Response> {
   } catch (e) {
     return accessDeniedResponse(e);
   }
-  return csvResponse(subscribersCsv(await listSubscribersForExport()), csvFilename("reliqua-podpischiki"));
+  try {
+    return csvResponse(subscribersCsv(await listSubscribersForExport()), csvFilename("reliqua-podpischiki"));
+  } catch {
+    return csvFailedResponse();
+  }
 }
