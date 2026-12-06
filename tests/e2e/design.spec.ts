@@ -40,3 +40,15 @@ test("главная: заголовок блока подписки не пов
   await page.goto("/");
   await expect(page.locator("main").getByText("Новые поступления — первыми", { exact: true })).toHaveCount(1);
 });
+
+test("полоса преимуществ на телефоне: все пункты видны целиком, без прокрутки вбок", async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto("/catalog");
+  const bar = page.getByRole("complementary", { name: "Преимущества галереи" });
+  const items = bar.getByRole("listitem");
+  await expect(items).toHaveCount(3);
+  for (const box of await items.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()))) {
+    expect(box.left).toBeGreaterThanOrEqual(0);
+    expect(box.right).toBeLessThanOrEqual(PHONE.width);
+  }
+});
