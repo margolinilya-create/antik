@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getJournalPost, getJournalSlugs } from "@/lib/queries/content";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { RichText } from "@/components/content/RichText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildArticleJsonLd } from "@/lib/seo/jsonld";
 import { JournalCover } from "@/components/journal/JournalCover";
@@ -48,7 +49,6 @@ export default async function JournalPostPage({
   const post = await getJournalPost(slug);
   if (!post) notFound();
 
-  const paragraphs = (post.body_ru ?? "").split(/\n\n+/).filter(Boolean);
   const theme = journalTheme(post);
   const minutes = readingMinutes(post.body_ru);
   // Image credit shown only for the curated covers (not user-uploaded photos).
@@ -127,11 +127,7 @@ export default async function JournalPostPage({
         )}
       </figure>
 
-      <div className="space-y-5 text-[1.02rem] leading-[1.85] text-ink/85">
-        {paragraphs.map((p, i) => (
-          <p key={i}>{p}</p>
-        ))}
-      </div>
+      <RichText text={post.body_ru} />
 
       <footer className="border-t border-line pt-8">
         <Link href="/journal" className="text-xs uppercase tracking-[0.16em] text-accent link-underline pb-0.5">

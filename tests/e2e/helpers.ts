@@ -26,3 +26,11 @@ export async function searchableTerm(page: Page): Promise<string> {
   if (!word) throw new Error(`Не удалось выбрать слово из названия: ${title}`);
   return word;
 }
+
+/** Первая статья журнала — тексты живые, slug не фиксируем. */
+export async function firstJournalPath(page: Page): Promise<string> {
+  await page.goto("/journal");
+  const href = await page.locator('a[href^="/journal/"]').first().getAttribute("href");
+  if (!href) throw new Error("В журнале нет ни одной статьи");
+  return href;
+}

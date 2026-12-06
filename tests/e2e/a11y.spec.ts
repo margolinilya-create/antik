@@ -1,10 +1,10 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { firstItemPath } from "./helpers";
+import { firstItemPath, firstJournalPath } from "./helpers";
 
 // Automated WCAG 2 A/AA scan of key pages. Fails on serious/critical issues.
-// The item page is resolved from the catalog — slugs are live data.
-const PAGES = ["/", "/catalog", "item", "/sell", "/faq"];
+// Item and journal pages are resolved from live lists — slugs are live data.
+const PAGES = ["/", "/catalog", "item", "journal", "/sell", "/faq"];
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
@@ -16,23 +16,27 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+async function scan(page: Page, include?: string) {
+  let builder = new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]);
+  if (include) builder = builder.include(include);
+  const results = await builder.analyze();
+  const serious = results.violations.filter((v) => v.impact === "critical" || v.impact === "serious");
+  expect(
+    serious,
+    JSON.stringify(serious.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length })), null, 2),
+  ).toEqual([]);
+}
+
+async function open(page: Page, path: string) {
+  if (path === "item") return page.goto(await firstItemPath(page));
+  if (path === "journal") return page.goto(await firstJournalPath(page));
+  return page.goto(path);
+}
+
 for (const path of PAGES) {
   test(`a11y: ${path}`, async ({ page }) => {
-    await page.goto(path === "item" ? await firstItemPath(page) : path);
+    await open(page, path);
     await page.waitForLoadState("networkidle");
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa"])
-      .analyze();
-    const serious = results.violations.filter(
-      (v) => v.impact === "critical" || v.impact === "serious",
-    );
-    expect(
-      serious,
-      JSON.stringify(
-        serious.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length })),
-        null,
-        2,
-      ),
-    ).toEqual([]);
+    await scan(page);
   });
 }
