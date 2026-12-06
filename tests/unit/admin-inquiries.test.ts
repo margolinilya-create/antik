@@ -25,6 +25,9 @@ vi.mock("@/lib/supabase/server", () => {
 // Клиентские части инбокса для серверного рендера не нужны.
 vi.mock("@/components/admin/InquiryStatusSelect", () => ({ InquiryStatusSelect: () => null }));
 vi.mock("@/components/admin/InquiryNote", () => ({ InquiryNote: () => null }));
+vi.mock("@/lib/supabase/auth", () => ({
+  getAdminUser: async () => ({ id: "u1", email: null, role: "owner", full_name: null }),
+}));
 vi.mock("next/link", () => ({
   default: (p: { href: string; children?: unknown }) => createElement("a", { href: p.href }, p.children as never),
 }));
@@ -71,7 +74,7 @@ describe("инбокс заявок: битые jsonb от анонима", () =
   it("страница рендерится и не падает", async () => {
     db.result = { data: hostile, error: null };
     const { default: Page } = await import("@/app/(admin)/admin/inquiries/page");
-    const html = renderToString(await Page());
+    const html = renderToString(await Page({ searchParams: Promise.resolve({}) }));
     expect(html).toContain("Аноним");
     expect(html).not.toContain("[object Object]");
   });
@@ -79,7 +82,7 @@ describe("инбокс заявок: битые jsonb от анонима", () =
   it("атрибуция: не-объект и не-строковые значения → null", async () => {
     db.result = { data: hostile.filter((r) => r.id.startsWith("a")), error: null };
     const { listInquiries } = await import("@/lib/queries/admin");
-    const rows = await listInquiries();
+    const { rows } = await listInquiries();
     expect(rows.map((r) => r.attribution)).toEqual([null, null, null, null]);
   });
 
@@ -89,13 +92,13 @@ describe("инбокс заявок: битые jsonb от анонима", () =
       error: null,
     };
     const { listInquiries } = await import("@/lib/queries/admin");
-    expect((await listInquiries())[0].attribution).toEqual({ utm_source: "yandex", landing: "/item/vaza" });
+    expect((await listInquiries()).rows[0].attribution).toEqual({ utm_source: "yandex", landing: "/item/vaza" });
   });
 
   it("снимок корзины: не-массив → null, битые элементы отбрасываются", async () => {
     db.result = { data: hostile.filter((r) => r.id.startsWith("s")), error: null };
     const { listInquiries } = await import("@/lib/queries/admin");
-    const rows = await listInquiries();
+    const { rows } = await listInquiries();
     expect(rows.map((r) => r.items_snapshot)).toEqual([null, null, [], []]);
   });
 
@@ -113,11 +116,20 @@ describe("инбокс заявок: битые jsonb от анонима", () =
       error: null,
     };
     const { listInquiries } = await import("@/lib/queries/admin");
-    expect((await listInquiries())[0].items_snapshot).toEqual([
-      { slug: "vaza", title: "Ваза", price: null },
-      { slug: "kreslo", title: "Кресло", price: 120000 },
-      { slug: "lampa", title: "Лампа", price: null },
+    expect((await listInquiries()).rows[0].items_snapshot).toEqual([
+      { item_id: null, slug: "vaza", title: "Ваза", price: null },
+      { item_id: null, slug: "kreslo", title: "Кресло", price: 120000 },
+      { item_id: null, slug: "lampa", title: "Лампа", price: null },
     ]);
+  });
+});
+
+describe("инбокс заявок: фильтры и страницы", () => {
+  it("с фильтрами и страницей пустой ответ — пустая страница, а не сбой", async () => {
+    db.result = { data: [], error: null };
+    const { listInquiries } = await import("@/lib/queries/admin");
+    const res = await listInquiries({ status: "new", type: "waitlist", page: 2 });
+    expect(res).toEqual({ rows: [], total: 0 });
   });
 });
 
@@ -127,7 +139,7 @@ describe("запросы админки не глотают ошибки мол�
   it("listInquiries: пустой список и запись в лог", async () => {
     db.result = { data: null, error: fail };
     const { listInquiries } = await import("@/lib/queries/admin");
-    expect(await listInquiries()).toEqual([]);
+    expect(await listInquiries()).toEqual({ rows: [], total: 0 });
     expect(logError).toHaveBeenCalledWith(fail.message, expect.objectContaining({ scope: "listInquiries", code: "42703" }));
   });
 

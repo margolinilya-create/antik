@@ -53,7 +53,7 @@ export async function loginAsOwner(page: Page): Promise<void> {
   await page.locator('input[name="email"]').fill(OWNER.email);
   await page.locator('input[name="password"]').fill(OWNER.password);
   await page.getByRole("button", { name: "Войти" }).click();
-  await page.waitForURL(/\/admin$/);
+  await page.waitForURL((u) => u.pathname === "/admin");
 }
 
 /**

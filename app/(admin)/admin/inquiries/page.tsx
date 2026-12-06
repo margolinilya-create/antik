@@ -1,8 +1,13 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { describeAttribution } from "@/lib/attribution";
-import { listInquiries } from "@/lib/queries/admin";
+import { INQUIRIES_PAGE_SIZE, listInquiries } from "@/lib/queries/admin";
+import { getAdminUser } from "@/lib/supabase/auth";
+import { countPages, pageHref, parsePage } from "@/lib/pagination";
+import { Pagination } from "@/components/ui/Pagination";
+import { InquiryFilters } from "@/components/admin/InquiryFilters";
 import { InquiryStatusSelect } from "@/components/admin/InquiryStatusSelect";
-import { INQUIRY_TYPE_LABEL } from "@/lib/admin/labels";
+import { INQUIRY_TYPE_LABEL, parseInquiryStatus, parseInquiryType } from "@/lib/admin/labels";
 import type { InquiryType } from "@/types/database";
 import { InquiryNote } from "@/components/admin/InquiryNote";
 
@@ -11,17 +16,45 @@ export const dynamic = "force-dynamic";
 const rub = (n: number | null | undefined) =>
   n != null ? `${n.toLocaleString("ru-RU")} ₽` : "—";
 
-export default async function AdminInquiriesPage() {
-  const inquiries = await listInquiries();
+export default async function AdminInquiriesPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const sp = await searchParams;
+  const status = parseInquiryStatus(sp.status);
+  const type = parseInquiryType(sp.type);
+  const page = parsePage(sp.page);
+  const [{ rows: inquiries, total }, admin] = await Promise.all([
+    listInquiries({ status, type, page }),
+    getAdminUser(),
+  ]);
+  if (inquiries.length === 0 && page > 1) redirect(pageHref("/admin/inquiries", { status, type }, 1));
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-semibold">Заявки</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-semibold">
+          Заявки <span className="ml-1 text-base font-normal text-stone-400">{total}</span>
+        </h1>
+        {admin?.role === "owner" && (
+          <a
+            href={pageHref("/admin/inquiries/export", { status, type }, 1)}
+            download
+            className="rounded-md border border-stone-300 bg-white px-3 py-1.5 text-sm text-stone-700 hover:border-stone-400"
+          >
+            Выгрузить CSV
+          </a>
+        )}
+      </div>
+
+      <InquiryFilters status={status} type={type} />
 
       <div className="space-y-3">
         {inquiries.map((q) => (
           <div
             key={q.id}
+            data-inquiry={q.id}
             className="rounded-lg border border-stone-200 bg-white p-4"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -105,10 +138,18 @@ export default async function AdminInquiriesPage() {
         ))}
         {inquiries.length === 0 && (
           <p className="rounded-lg border border-dashed border-stone-300 bg-white px-4 py-10 text-center text-sm text-stone-500">
-            Заявок пока нет.
+            {status || type ? "Нет заявок с такими фильтрами." : "Заявок пока нет."}
           </p>
         )}
       </div>
+
+      <Pagination
+        tone="admin"
+        basePath="/admin/inquiries"
+        params={{ status, type }}
+        page={page}
+        totalPages={countPages(total, INQUIRIES_PAGE_SIZE)}
+      />
     </div>
   );
 }

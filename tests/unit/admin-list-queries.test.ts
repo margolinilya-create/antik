@@ -22,7 +22,7 @@ vi.mock("@/lib/supabase/server", () => {
   return { createClient: async () => ({ from: (t: string) => (calls.push(["from", [t]]), query()) }) };
 });
 
-import { ADMIN_ITEMS_PAGE_SIZE, listAdminItems } from "@/lib/queries/admin";
+import { ADMIN_ITEMS_PAGE_SIZE, INQUIRIES_PAGE_SIZE, listAdminItems, listInquiries } from "@/lib/queries/admin";
 
 const call = (name: string) => calls.find(([n]) => n === name)?.[1];
 
@@ -62,5 +62,19 @@ describe("listAdminItems — страницы", () => {
     };
     const res = await listAdminItems();
     expect(res.rows[0].image).toBe("a.webp");
+  });
+});
+
+describe("listInquiries — фильтры и страницы", () => {
+  it("status, type и range(30, 59)", async () => {
+    await listInquiries({ status: "new", type: "waitlist", page: 2 });
+    expect(INQUIRIES_PAGE_SIZE).toBe(30);
+    expect(calls).toEqual(
+      expect.arrayContaining([
+        ["eq", ["status", "new"]],
+        ["eq", ["type", "waitlist"]],
+        ["range", [30, 59]],
+      ]),
+    );
   });
 });

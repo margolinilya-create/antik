@@ -3,13 +3,14 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
 import { logError } from "@/lib/logger";
-import type { ItemStatus } from "@/types/database";
+import type { InquiryStatus, InquiryType, ItemStatus } from "@/types/database";
 import type { TestimonialInput } from "@/lib/validation/testimonial";
 import type { Attribution } from "@/lib/attribution";
 import { parseStoredAttribution } from "@/lib/attribution-schema";
 import { likePattern } from "@/lib/admin/search";
 import { orderImages } from "@/lib/images/order";
 import { pageRange, type PageResult } from "@/lib/pagination";
+import { isUuid } from "@/lib/admin/ids";
 
 type QueryError = { message?: string; code?: string } | null | undefined;
 
@@ -181,9 +182,21 @@ export async function getTaxonomyOptions(): Promise<{
 }
 
 export interface InquirySnapshotItem {
+  /** Есть в заявках из корзины с фазы 4 (0.16.0); в старых — null, резерв ищет предмет по slug. */
+  item_id: string | null;
   slug: string;
   title: string;
   price: number | null;
+}
+
+/** Предмет, на который ссылается заявка (item_id или снимок корзины), — из БД, не из снимка. */
+export interface LinkedItem {
+  id: string;
+  slug: string;
+  title_ru: string;
+  status: ItemStatus;
+  /** Активный резерв предмета сделан по этой заявке. */
+  reserved_here: boolean;
 }
 
 export interface AdminInquiry {
@@ -204,9 +217,13 @@ export interface AdminInquiry {
   attribution: Attribution | null;
   item: { title_ru: string; slug: string } | null;
   created_at: string;
+  linked_items: LinkedItem[];
 }
 
 const snapshotItemSchema = z.object({
+  // Снимок пишет аноним: кривой item_id не повод выкинуть предмет — он становится null,
+  // а резерв найдёт предмет по slug.
+  item_id: z.unknown().optional().transform((v) => (isUuid(v) ? v : null)),
   slug: z.string(),
   title: z.string(),
   // Цена — только для подписи «ориентир»; не-число не повод терять предмет из заявки.
@@ -236,22 +253,68 @@ function toAdminInquiry(r: Record<string, unknown>): AdminInquiry {
     attribution: parseStoredAttribution(r.attribution),
     // Supabase returns the FK join as an object (or null) for a to-one relation.
     item: Array.isArray(r.item) ? (r.item[0] ?? null) : (r.item ?? null),
-  } as AdminInquiry;
+    linked_items: [],
+  } as unknown as AdminInquiry;
 }
 
-export async function listInquiries(): Promise<AdminInquiry[]> {
+export const INQUIRIES_PAGE_SIZE = 30;
+
+export interface InquiryFilters {
+  status?: InquiryStatus;
+  type?: InquiryType;
+  page?: number;
+}
+
+const INQUIRY_COLUMNS = `id, item_id, type, status, customer_name, phone, email, telegram,
+  message_ru, offer_amount, admin_note, total_estimate, items_snapshot,
+  source, attribution, created_at, item:items(title_ru, slug)`;
+
+/** Один запрос PostgREST отдаёт не больше 1000 строк — выгрузки читают пачками. */
+const BATCH = 1000;
+
+export async function fetchAllRows<T>(
+  scope: string,
+  page: (from: number, to: number) => PromiseLike<{ data: unknown; error: QueryError }>,
+  max = 20000,
+): Promise<T[]> {
+  const out: T[] = [];
+  for (let from = 0; from < max; from += BATCH) {
+    const { data, error } = await page(from, Math.min(from + BATCH, max) - 1);
+    logQueryError(scope, error);
+    const batch = (data as T[] | null) ?? [];
+    out.push(...batch);
+    if (error || batch.length < BATCH) break;
+  }
+  return out;
+}
+
+export async function listInquiries(f: InquiryFilters = {}): Promise<PageResult<AdminInquiry>> {
+  if (!isSupabaseConfigured) return { rows: [], total: 0 };
+  const supabase = await createClient();
+  const { from, to } = pageRange(f.page ?? 1, INQUIRIES_PAGE_SIZE);
+  let q = supabase
+    .from("inquiries")
+    .select(INQUIRY_COLUMNS, { count: "exact" })
+    .order("created_at", { ascending: false });
+  if (f.status) q = q.eq("status", f.status);
+  if (f.type) q = q.eq("type", f.type);
+  const { data, error, count } = await q.range(from, to);
+  if (error?.code !== "PGRST103") logQueryError("listInquiries", error);
+  return { rows: ((data as Record<string, unknown>[]) ?? []).map(toAdminInquiry), total: count ?? 0 };
+}
+
+export async function listInquiriesForExport(
+  f: Omit<InquiryFilters, "page"> = {},
+): Promise<AdminInquiry[]> {
   if (!isSupabaseConfigured) return [];
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("inquiries")
-    .select(
-      `id, item_id, type, status, customer_name, phone, email, telegram,
-       message_ru, offer_amount, admin_note, total_estimate, items_snapshot,
-       source, attribution, created_at, item:items(title_ru, slug)`,
-    )
-    .order("created_at", { ascending: false });
-  logQueryError("listInquiries", error);
-  return ((data as Record<string, unknown>[]) ?? []).map(toAdminInquiry);
+  const rows = await fetchAllRows<Record<string, unknown>>("listInquiriesForExport", (from, to) => {
+    let q = supabase.from("inquiries").select(INQUIRY_COLUMNS).order("created_at", { ascending: false });
+    if (f.status) q = q.eq("status", f.status);
+    if (f.type) q = q.eq("type", f.type);
+    return q.range(from, to);
+  });
+  return rows.map(toAdminInquiry);
 }
 
 export type TaxonomyTable =
