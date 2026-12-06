@@ -12,7 +12,10 @@ describe("orderImages", () => {
   });
 
   it("без полей порядка — исходный порядок; вход не мутируется", () => {
-    const imgs = [{ storage_path: "x" }, { storage_path: "y" }];
+    const imgs = [
+      { storage_path: "x", is_primary: null },
+      { storage_path: "y", is_primary: null },
+    ];
     const out = orderImages(imgs);
     expect(out.map((i) => i.storage_path)).toEqual(["x", "y"]);
     expect(out).not.toBe(imgs);

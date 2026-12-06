@@ -29,7 +29,7 @@ afterEach(() => {
 
 describe("TrackedLink", () => {
   it("цель без параметров", () => {
-    act(() => root.render(createElement(TrackedLink, { href: "tel:+70000000000", goal: "phone_click" }, "Позвонить")));
+    act(() => root.render(createElement(TrackedLink, { href: "tel:+70000000000", goal: "phone_click", children: "Позвонить" })));
     host.querySelector("a")!.click();
     expect(reachGoal).toHaveBeenCalledWith("phone_click", undefined);
     expect(host.querySelector("a")!.getAttribute("target")).toBeNull();
@@ -39,7 +39,7 @@ describe("TrackedLink", () => {
     const params = { channel: "telegram", place: "item" };
     act(() =>
       root.render(
-        createElement(TrackedLink, { href: "https://t.me/test_channel", goal: "messenger_click", params }, "Telegram"),
+        createElement(TrackedLink, { href: "https://t.me/test_channel", goal: "messenger_click", params, children: "Telegram" }),
       ),
     );
     const a = host.querySelector("a")!;

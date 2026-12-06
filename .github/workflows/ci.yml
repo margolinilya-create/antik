@@ -28,6 +28,9 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      - name: Typecheck
+        run: pnpm exec tsc --noEmit
+
       - name: Unit tests (Vitest)
         run: pnpm test
 

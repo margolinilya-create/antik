@@ -24,11 +24,11 @@ describe("resolveNextEnv", () => {
   it("follows next start priority: process env, .env.local, .env.production", () => {
     const dir = tmp();
     writeFileSync(path.join(dir, ".env.production"), "NEXT_PUBLIC_SUPABASE_URL=https://abc.supabase.co\n");
-    expect(resolveNextEnv("NEXT_PUBLIC_SUPABASE_URL", dir, {})).toBe("https://abc.supabase.co");
+    expect(resolveNextEnv("NEXT_PUBLIC_SUPABASE_URL", dir, { NODE_ENV: "test" })).toBe("https://abc.supabase.co");
     writeFileSync(path.join(dir, ".env.local"), 'NEXT_PUBLIC_SUPABASE_URL="http://127.0.0.1:54321"\n');
-    expect(resolveNextEnv("NEXT_PUBLIC_SUPABASE_URL", dir, {})).toBe("http://127.0.0.1:54321");
+    expect(resolveNextEnv("NEXT_PUBLIC_SUPABASE_URL", dir, { NODE_ENV: "test" })).toBe("http://127.0.0.1:54321");
     expect(
-      resolveNextEnv("NEXT_PUBLIC_SUPABASE_URL", dir, { NEXT_PUBLIC_SUPABASE_URL: "http://x" }),
+      resolveNextEnv("NEXT_PUBLIC_SUPABASE_URL", dir, { NODE_ENV: "test", NEXT_PUBLIC_SUPABASE_URL: "http://x" }),
     ).toBe("http://x");
   });
 });
