@@ -89,3 +89,8 @@ body {
 html:has(dialog[data-lightbox][open]) {
   overflow: hidden;
 }
+
+/* Cookie-баннер тоже прижат к низу экрана: пока он открыт, липкая панель карточки не нужна. */
+html:has([data-cookie-banner]) [data-sticky-cta] {
+  display: none;
+}

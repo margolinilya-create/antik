@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { firstItemPath } from "./helpers";
+import { firstItemPath, scrollPastItemCta } from "./helpers";
 
 test("about page renders trust content", async ({ page }) => {
   await page.goto("/about");
@@ -126,4 +126,31 @@ test("«Настройки cookie» в подвале: отзыв согласи
   await settings.click();
   await expect(banner).toContainText("Сейчас разрешены только необходимые cookie");
   expect(await hasFt()).toBe(false);
+});
+
+test.describe("липкая панель на телефоне", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("появляется, когда «Приобрести» ушла за экран, и ведёт в корзину", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("antik-cookie-consent", "all"));
+    await page.goto(await firstItemPath(page));
+    test.skip((await page.locator("#item-cta").getByRole("button", { name: "Приобрести" }).count()) === 0, "первый предмет не в наличии");
+    const bar = page.locator("[data-sticky-cta]");
+    await expect(bar).toBeHidden();
+    await scrollPastItemCta(page);
+    await expect(bar).toBeVisible();
+    await bar.getByRole("button", { name: "Приобрести" }).click();
+    await page.waitForURL("**/cart");
+  });
+
+  test("не перекрывает cookie-баннер: появляется после выбора", async ({ page }) => {
+    await page.goto(await firstItemPath(page));
+    test.skip((await page.locator("[data-sticky-cta]").count()) === 0, "первый предмет продан");
+    await scrollPastItemCta(page);
+    const bar = page.locator("[data-sticky-cta]");
+    await expect(page.getByRole("button", { name: "Только необходимые" })).toBeVisible();
+    await expect(bar).toBeHidden();
+    await page.getByRole("button", { name: "Только необходимые" }).click();
+    await expect(bar).toBeVisible();
+  });
 });

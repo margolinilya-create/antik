@@ -51,6 +51,7 @@ export function CookieBanner() {
   return (
     <div
       ref={region}
+      data-cookie-banner
       role="region"
       aria-label="Настройки cookie"
       tabIndex={-1}

@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { firstItemPath, firstJournalPath } from "./helpers";
+import { firstItemPath, firstJournalPath, scrollPastItemCta } from "./helpers";
 
 // Automated WCAG 2 A/AA scan of key pages. Fails on serious/critical issues.
 // Item and journal pages are resolved from live lists — slugs are live data.
@@ -48,4 +48,13 @@ test("a11y: лайтбокс фото", async ({ page }) => {
   await scan(page, "dialog[data-lightbox]");
   await page.getByRole("button", { name: "Увеличить фото" }).click();
   await scan(page, "dialog[data-lightbox]");
+});
+
+test("a11y: липкая панель на телефоне", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(await firstItemPath(page));
+  test.skip((await page.locator("[data-sticky-cta]").count()) === 0, "первый предмет продан");
+  await scrollPastItemCta(page);
+  await expect(page.locator("[data-sticky-cta]")).toBeVisible();
+  await scan(page, "[data-sticky-cta]");
 });

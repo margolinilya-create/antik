@@ -7,6 +7,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Gallery } from "@/components/item/Gallery";
 import { BuyButton } from "@/components/item/BuyButton";
+import { StickyItemCta } from "@/components/item/StickyItemCta";
+import { ITEM_CTA_ID } from "@/components/item/anchors";
+import type { CartItem } from "@/lib/cart/store";
 import { MakeOffer } from "@/components/item/MakeOffer";
 import { RequestMedia } from "@/components/item/RequestMedia";
 import { FavoriteButton } from "@/components/item/FavoriteButton";
@@ -123,7 +126,17 @@ export default async function ItemPage({
     weight && { label: "Вес", value: weight },
   ].filter(Boolean) as { label: string; value: React.ReactNode }[];
 
+  const cartItem: CartItem = {
+    slug: item.slug,
+    title: item.title_ru,
+    price: item.price,
+    currency: item.currency,
+    price_on_request: item.price_on_request,
+    image: item.images[0] ? imageUrl(item.images[0].storage_path, { width: 200 }) : null,
+  };
+
   return (
+    <>
     <article className="space-y-16">
       <JsonLd data={buildProductJsonLd(item)} />
       <Breadcrumbs
@@ -172,20 +185,8 @@ export default async function ItemPage({
           </div>
 
           {/* CTA hierarchy: one solid primary, secondary actions as quiet links. */}
-          <div className="space-y-4">
-            <BuyButton
-              status={item.status}
-              item={{
-                slug: item.slug,
-                title: item.title_ru,
-                price: item.price,
-                currency: item.currency,
-                price_on_request: item.price_on_request,
-                image: item.images[0]
-                  ? imageUrl(item.images[0].storage_path, { width: 200 })
-                  : null,
-              }}
-            />
+          <div id={ITEM_CTA_ID} className="scroll-mt-28 space-y-4">
+            <BuyButton status={item.status} item={cartItem} />
             {item.status !== "sold" && (
               // Links sit side by side; an opened form takes the full row.
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -236,5 +237,7 @@ export default async function ItemPage({
       <RelatedItems items={related} />
       <RecentlyViewed current={row} />
     </article>
+    <StickyItemCta item={cartItem} status={item.status} />
+    </>
   );
 }

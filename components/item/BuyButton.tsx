@@ -1,7 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useCart, type CartItem } from "@/lib/cart/store";
+import type { CartItem } from "@/lib/cart/store";
+import { useBuyNow } from "@/lib/hooks/useBuyNow";
 import { WaitlistForm } from "./WaitlistForm";
 import type { ItemStatus } from "@/types/database";
 
@@ -18,8 +18,7 @@ export function BuyButton({
   item: CartItem;
   status: ItemStatus;
 }) {
-  const router = useRouter();
-  const add = useCart((s) => s.add);
+  const buyNow = useBuyNow(item);
 
   if (status === "sold") {
     return (
@@ -49,10 +48,7 @@ export function BuyButton({
   return (
     <button
       type="button"
-      onClick={() => {
-        add(item);
-        router.push("/cart");
-      }}
+      onClick={buyNow}
       className="block w-full bg-ink px-5 py-4 text-center text-xs font-semibold uppercase tracking-[0.18em] text-bg transition-colors hover:bg-ink/85"
     >
       Приобрести

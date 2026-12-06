@@ -34,3 +34,14 @@ export async function firstJournalPath(page: Page): Promise<string> {
   if (!href) throw new Error("В журнале нет ни одной статьи");
   return href;
 }
+
+/** Прокрутить карточку предмета так, чтобы блок кнопок (#item-cta) ушёл вверх за экран. */
+export async function scrollPastItemCta(page: Page): Promise<void> {
+  const cta = page.locator("#item-cta");
+  // Сначала блок в кадре, затем мимо него: IntersectionObserver срабатывает на смену пересечения.
+  await cta.scrollIntoViewIfNeeded();
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  await cta.evaluate((el) => {
+    window.scrollTo(0, el.getBoundingClientRect().bottom + window.scrollY + 200);
+  });
+}
