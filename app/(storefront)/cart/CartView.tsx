@@ -7,6 +7,7 @@ import { useCart } from "@/lib/cart/store";
 import { useMounted } from "@/lib/hooks/useMounted";
 import { formatPrice } from "@/lib/format";
 import { submitCartInquiry, type CartInquiryState } from "./actions";
+import { fieldLabel } from "@/components/item/styles";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
 import { useGoalOnSuccess } from "@/lib/analytics";
 
@@ -93,13 +94,28 @@ export function CartView() {
       <form action={formAction} className="ym-hide-content space-y-3 border border-line p-5">
         <input type="hidden" name="snapshot" value={JSON.stringify(items)} />
         <p className="eyebrow mb-1">Оформление заявки</p>
-        <input name="customer_name" autoComplete="name" required placeholder="Имя *" className={input} />
-        <div className="grid gap-3 sm:grid-cols-2">
-          <input name="phone" autoComplete="tel" type="tel" placeholder="Телефон" className={input} />
-          <input name="telegram" placeholder="Telegram" className={input} />
+        <div>
+          <label htmlFor="cart-name" className={fieldLabel}>Имя *</label>
+          <input id="cart-name" name="customer_name" autoComplete="name" required className={input} />
         </div>
-        <input name="email" autoComplete="email" type="email" placeholder="Email" className={input} />
-        <textarea name="message_ru" rows={2} placeholder="Сообщение" className={input} />
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label htmlFor="cart-phone" className={fieldLabel}>Телефон</label>
+            <input id="cart-phone" name="phone" autoComplete="tel" type="tel" placeholder="+7…" className={input} />
+          </div>
+          <div>
+            <label htmlFor="cart-telegram" className={fieldLabel}>Telegram</label>
+            <input id="cart-telegram" name="telegram" placeholder="@username" className={input} />
+          </div>
+        </div>
+        <div>
+          <label htmlFor="cart-email" className={fieldLabel}>Email</label>
+          <input id="cart-email" name="email" autoComplete="email" type="email" className={input} />
+        </div>
+        <div>
+          <label htmlFor="cart-message" className={fieldLabel}>Сообщение</label>
+          <textarea id="cart-message" name="message_ru" rows={2} className={input} />
+        </div>
         {state.error && <p className="text-sm text-red-700">{state.error}</p>}
         <ConsentCheckbox id="cart-consent" />
         <button
