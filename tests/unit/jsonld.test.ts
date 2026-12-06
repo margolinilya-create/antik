@@ -124,6 +124,12 @@ describe("buildOrganizationJsonLd", () => {
     expect(JSON.stringify(org)).not.toContain("null");
   });
 
+  it("без priceRange: все цены «по запросу», уровень цен владелец не подтверждал (§2.4)", () => {
+    const org = buildOrganizationJsonLd({ ratingValue: 4.8, reviewCount: 5 }) as Record<string, any>;
+    expect(org).not.toHaveProperty("priceRange");
+    expect(JSON.stringify(org)).not.toContain("₽");
+  });
+
   it("omits aggregateRating when there are no reviews", () => {
     const ld = buildOrganizationJsonLd({ ratingValue: 0, reviewCount: 0 }) as Record<string, any>;
     expect(ld.aggregateRating).toBeUndefined();

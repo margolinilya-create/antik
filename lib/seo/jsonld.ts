@@ -112,7 +112,7 @@ export function buildOrganizationJsonLd(rating?: {
     description: site.tagline,
     ...(site.phone ? { telephone: site.phone } : {}),
     ...(site.email ? { email: site.email } : {}),
-    priceRange: "₽₽₽",
+    // priceRange не указываем: все цены «по запросу», уровень цен не подтверждён (§2.4).
     ...(site.address
       ? {
           address: {
