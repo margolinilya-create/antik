@@ -6,7 +6,7 @@ export function RelatedItems({ items }: { items: ItemListRow[] }) {
   return (
     <section>
       <div className="mb-8 flex items-center gap-6">
-        <h2 className="text-lg font-light tracking-tight">Похожие предметы</h2>
+        <h2 className="font-display text-xl font-medium tracking-tight">Похожие предметы</h2>
         <div className="gold-rule flex-1" />
       </div>
       <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">

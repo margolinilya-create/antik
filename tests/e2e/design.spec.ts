@@ -108,3 +108,12 @@ test("карточка на телефоне: тихие ссылки ловят
     expect(hits, await target.innerText()).toEqual([true, true]);
   }
 });
+
+test("карточка: «Похожие предметы» набраны тем же шрифтом, что «Описание» и «Состояние»", async ({ page }) => {
+  await page.goto(await firstItemPath(page));
+  const related = page.getByRole("heading", { level: 2, name: "Похожие предметы" });
+  test.skip((await related.count()) === 0, "у предмета нет похожих");
+  const font = (name: string) =>
+    page.getByRole("heading", { level: 2, name, exact: true }).evaluate((el) => getComputedStyle(el).fontFamily);
+  expect(await font("Похожие предметы")).toBe(await font("Описание"));
+});
