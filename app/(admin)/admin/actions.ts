@@ -2,10 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getAdminUser } from "@/lib/supabase/auth";
 import { itemSchema } from "@/lib/validation/item";
 import { slugify } from "@/lib/utils";
+import { pingIndexNow } from "@/lib/indexnow";
 import { itemSaveErrorMessage } from "@/lib/admin/errors";
 import { SEO_TAXONOMY, LANDING_TAXONOMY, type TaxonomyTable } from "@/lib/queries/admin";
 import type { ItemStatus } from "@/types/database";
@@ -28,7 +30,15 @@ function revalidatePublic(slug?: string) {
   revalidatePath("/catalog");
   revalidatePath("/sitemap.xml");
   if (slug) revalidatePath(`/item/${slug}`);
+  after(() => pingIndexNow(["/", "/catalog", ...(slug ? [`/item/${slug}`] : [])]));
 }
+
+/** Лендинг справочника для IndexNow; материалы и техники лендингов не имеют. */
+const TAXONOMY_LANDING: Partial<Record<TaxonomyTable, string>> = {
+  categories: "/category/",
+  eras: "/era/",
+  makers: "/maker/",
+};
 
 /** Revalidate a category/era landing page by slug (ISR-cached). */
 function revalidateTaxonomy(categorySlug?: string | null, eraSlug?: string | null) {
@@ -385,6 +395,8 @@ export async function updateTaxonomyTerm(
   revalidatePath("/admin/taxonomy");
   revalidatePath("/catalog");
   revalidatePath("/sitemap.xml");
+  const landing = TAXONOMY_LANDING[table];
+  after(() => pingIndexNow(landing ? [`${landing}${patch.slug as string}`] : ["/catalog"]));
   return { ok: true };
 }
 

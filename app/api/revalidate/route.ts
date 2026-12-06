@@ -1,6 +1,7 @@
 import { revalidatePath } from "next/cache";
-import { NextResponse, type NextRequest } from "next/server";
+import { after, NextResponse, type NextRequest } from "next/server";
 import { env } from "@/lib/env";
+import { pingIndexNow } from "@/lib/indexnow";
 import { pathsForWebhook, secretsEqual, webhookSchema } from "@/lib/revalidate/webhook";
 
 /**
@@ -20,5 +21,6 @@ export async function POST(req: NextRequest) {
     if (p.includes("[")) revalidatePath(p, "page");
     else revalidatePath(p);
   }
+  after(() => pingIndexNow(paths));
   return NextResponse.json({ revalidated: paths.length });
 }
