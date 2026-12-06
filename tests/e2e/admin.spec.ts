@@ -112,3 +112,30 @@ test("фото: PNG 3000×1000 уменьшается до 2560×853 и ложи
   await page.getByRole("button", { name: "Да, удалить" }).click();
   await page.waitForURL(/\/admin\/items$/);
 });
+
+test("журнал: черновик не виден, публикация, превью как на сайте, снятие с публикации", async ({ page }) => {
+  const slug = `e2e-zhurnal-${Date.now()}`;
+  await loginAsOwner(page);
+  await page.goto("/admin/journal/new");
+  // exact: подсказка под полем «Текст» содержит «## Заголовок» — без exact локатор найдёт два поля.
+  await page.getByLabel("Заголовок", { exact: true }).fill("E2E статья журнала");
+  await page.getByLabel("Адрес (slug)").fill(slug);
+  await page.getByLabel("Текст").fill("Абзац с **жирным** словом.\n\n- пункт один\n- пункт два");
+  await expect(page.locator("[data-journal-preview] strong")).toHaveText("жирным");
+  await page.getByRole("button", { name: "Сохранить" }).click();
+  await page.waitForURL(/\/admin\/journal\/[0-9a-f-]+\/edit$/);
+
+  expect((await page.request.get(`/journal/${slug}`)).status()).toBe(404);
+
+  await page.getByLabel("Опубликовать на сайте").check();
+  await page.getByRole("button", { name: "Сохранить" }).click();
+  await expect(page.getByRole("status")).toHaveText("Сохранено");
+  const live = await page.request.get(`/journal/${slug}`);
+  expect(live.status()).toBe(200);
+  expect(await live.text()).toContain("<strong");
+
+  await page.getByLabel("Опубликовать на сайте").uncheck();
+  await page.getByRole("button", { name: "Сохранить" }).click();
+  await expect(page.getByRole("status")).toHaveText("Сохранено");
+  expect((await page.request.get(`/journal/${slug}`)).status()).toBe(404);
+});

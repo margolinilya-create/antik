@@ -32,7 +32,11 @@ export async function searchableTerm(page: Page): Promise<string> {
 /** Первая статья журнала — тексты живые, slug не фиксируем. */
 export async function firstJournalPath(page: Page): Promise<string> {
   await page.goto("/journal");
-  const href = await page.locator('a[href^="/journal/"]').first().getAttribute("href");
+  // Статьи e2e админки (e2e-*) живут секунды — спеки витрины их не выбирают.
+  const href = await page
+    .locator('a[href^="/journal/"]:not([href^="/journal/e2e-"])')
+    .first()
+    .getAttribute("href");
   if (!href) throw new Error("В журнале нет ни одной статьи");
   return href;
 }
