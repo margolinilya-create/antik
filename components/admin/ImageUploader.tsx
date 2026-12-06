@@ -114,13 +114,13 @@ export function ImageUploader({
       <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
         {images.map((img, i) => (
           <div key={img.id} className="space-y-1">
-            <div className="relative aspect-square overflow-hidden rounded-md border border-stone-200 bg-stone-100">
+            <div className="relative aspect-square overflow-hidden rounded-md border border-stone-200 bg-surface">
               <Image
                 src={imageUrl(img.storage_path, { width: 300 })}
                 alt={img.alt_ru ?? ""}
                 fill
                 sizes="160px"
-                className="object-cover"
+                className="object-contain"
               />
               {img.is_primary && (
                 <span className="absolute left-1 top-1 rounded bg-stone-900/80 px-1.5 py-0.5 text-[10px] text-white">

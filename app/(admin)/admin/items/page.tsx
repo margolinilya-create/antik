@@ -91,14 +91,14 @@ export default async function AdminItemsPage({
               <tr key={it.id} className="hover:bg-stone-50">
                 <td className="px-4 py-2.5">
                   <div className="flex items-center gap-3">
-                    <div className="relative size-10 shrink-0 overflow-hidden rounded bg-stone-100">
+                    <div className="relative size-10 shrink-0 overflow-hidden rounded bg-surface">
                       {it.image && (
                         <Image
                           src={imageUrl(it.image, { width: 80 })}
                           alt=""
                           fill
                           sizes="40px"
-                          className="object-cover"
+                          className="object-contain"
                         />
                       )}
                     </div>
