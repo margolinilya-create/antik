@@ -3,6 +3,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { TrustBar } from "@/components/layout/TrustBar";
 import { CookieBanner } from "@/components/marketing/CookieBanner";
 import { Analytics } from "@/components/analytics/Analytics";
+import { AttributionCapture } from "@/components/analytics/AttributionCapture";
 import { env } from "@/lib/env";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildOrganizationJsonLd } from "@/lib/seo/jsonld";
@@ -25,6 +26,7 @@ export default async function StorefrontLayout({
       <SiteFooter />
       <CookieBanner />
       <Analytics siteHost={new URL(env.siteUrl).host} />
+      <AttributionCapture siteHost={new URL(env.siteUrl).host} />
     </>
   );
 }

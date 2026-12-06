@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { describeAttribution } from "@/lib/attribution";
 import { listInquiries } from "@/lib/queries/admin";
 import { InquiryStatusSelect } from "@/components/admin/InquiryStatusSelect";
 import { InquiryNote } from "@/components/admin/InquiryNote";
@@ -44,6 +45,11 @@ export default async function AdminInquiriesPage() {
                 <p className="mt-1 text-sm text-stone-600">
                   {[q.phone, q.email, q.telegram].filter(Boolean).join(" · ") || "—"}
                 </p>
+                {describeAttribution(q.attribution) && (
+                  <p className="mt-1 text-xs text-stone-500">
+                    Источник: {describeAttribution(q.attribution)}
+                  </p>
+                )}
 
                 {/* Offer amount for price offers */}
                 {q.type === "offer" && (

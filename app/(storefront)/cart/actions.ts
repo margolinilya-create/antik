@@ -5,6 +5,8 @@ import { isSupabaseConfigured } from "@/lib/env";
 import { inquirySchema } from "@/lib/validation/inquiry";
 import { notifyNewInquiry } from "@/lib/notify";
 import { leadRateLimited } from "@/lib/ratelimit";
+import { readAttribution } from "@/lib/attribution-server";
+import { describeAttribution } from "@/lib/attribution";
 
 export interface CartInquiryState {
   ok?: boolean;
@@ -90,6 +92,7 @@ export async function submitCartInquiry(
     return { error: "Выбранные предметы недоступны." };
   }
 
+  const attribution = await readAttribution();
   const total = snapshot.reduce((sum, i) => sum + (i.price ?? 0), 0);
   const { error } = await supabase.from("inquiries").insert({
     type: "reserve",
@@ -101,10 +104,12 @@ export async function submitCartInquiry(
     items_snapshot: snapshot,
     total_estimate: total || null,
     source: "cart",
+    attribution,
   });
   if (error) return { error: "Не удалось отправить заявку. Попробуйте позже." };
 
   await notifyNewInquiry({
+    source: describeAttribution(attribution),
     name: parsed.data.customer_name,
     contact: parsed.data.phone ?? parsed.data.email ?? parsed.data.telegram ?? "",
     item: `корзина: ${snapshot.length} предм.`,

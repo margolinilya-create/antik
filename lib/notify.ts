@@ -37,6 +37,7 @@ export async function notifyNewInquiry(lead: {
   name: string;
   contact: string;
   item?: string;
+  source?: string | null;
 }): Promise<void> {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
@@ -44,7 +45,8 @@ export async function notifyNewInquiry(lead: {
     `🟢 Новая заявка\n` +
     `Имя: ${lead.name}\n` +
     `Контакт: ${lead.contact}\n` +
-    (lead.item ? `Предмет: ${lead.item}` : "Общий запрос");
+    (lead.item ? `Предмет: ${lead.item}` : "Общий запрос") +
+    (lead.source ? `\nИсточник: ${lead.source}` : "");
 
   if (!token || !chatId) {
     console.info("[inquiry]", text);

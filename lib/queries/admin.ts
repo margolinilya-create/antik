@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
 import type { ItemStatus } from "@/types/database";
 import type { TestimonialInput } from "@/lib/validation/testimonial";
+import type { Attribution } from "@/lib/attribution";
 
 export interface AdminItemRow {
   id: string;
@@ -178,6 +179,7 @@ export interface AdminInquiry {
   total_estimate: number | null;
   items_snapshot: InquirySnapshotItem[] | null;
   source: string | null;
+  attribution: Attribution | null;
   item: { title_ru: string; slug: string } | null;
   created_at: string;
 }
@@ -190,7 +192,7 @@ export async function listInquiries(): Promise<AdminInquiry[]> {
     .select(
       `id, item_id, type, status, customer_name, phone, email, telegram,
        message_ru, offer_amount, admin_note, total_estimate, items_snapshot,
-       source, created_at, item:items(title_ru, slug)`,
+       source, attribution, created_at, item:items(title_ru, slug)`,
     )
     .order("created_at", { ascending: false });
   // Supabase returns the FK join as an object (or null) for a to-one relation.

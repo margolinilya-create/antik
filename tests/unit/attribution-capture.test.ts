@@ -1,0 +1,74 @@
+// @vitest-environment jsdom
+// @vitest-environment-options {"url":"https://reliqua.ru/item/vaza?utm_source=yandex"}
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { createElement } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { act } from "react";
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+let root: Root | null = null;
+let host: HTMLDivElement;
+
+async function mount(siteHost: string) {
+  const { AttributionCapture } = await import("@/components/analytics/AttributionCapture");
+  root = createRoot(host);
+  act(() => root!.render(createElement(AttributionCapture, { siteHost })));
+}
+const clearCookie = () => {
+  document.cookie = "reliqua_ft=; Path=/; Max-Age=0";
+};
+const cookieValue = () =>
+  document.cookie
+    .split("; ")
+    .find((c) => c.startsWith("reliqua_ft="))
+    ?.slice("reliqua_ft=".length);
+
+beforeEach(() => {
+  localStorage.clear();
+  clearCookie();
+  host = document.createElement("div");
+  document.body.appendChild(host);
+});
+afterEach(() => {
+  act(() => root?.unmount());
+  root = null;
+  host.remove();
+  clearCookie();
+});
+
+describe("<AttributionCapture>", () => {
+  it("«all» на боевом хосте — кука с landing и ts", async () => {
+    localStorage.setItem("antik-cookie-consent", "all");
+    await mount("reliqua.ru");
+    const { parseAttributionCookie } = await import("@/lib/attribution");
+    const parsed = parseAttributionCookie(cookieValue());
+    expect(parsed).toMatchObject({ landing: "/item/vaza", utm_source: "yandex" });
+    expect(parsed?.ts).toBeTruthy();
+  });
+
+  it("существующую куку не перезаписывает", async () => {
+    localStorage.setItem("antik-cookie-consent", "all");
+    document.cookie = "reliqua_ft=first; Path=/";
+    await mount("reliqua.ru");
+    expect(cookieValue()).toBe("first");
+  });
+
+  it("«necessary» с существующей кукой — кука удаляется", async () => {
+    localStorage.setItem("antik-cookie-consent", "necessary");
+    document.cookie = "reliqua_ft=first; Path=/";
+    await mount("reliqua.ru");
+    expect(cookieValue()).toBeUndefined();
+  });
+
+  it("нет выбора — ничего", async () => {
+    await mount("reliqua.ru");
+    expect(cookieValue()).toBeUndefined();
+  });
+
+  it("«all», но хост не боевой — ничего", async () => {
+    localStorage.setItem("antik-cookie-consent", "all");
+    await mount("antik-one.vercel.app");
+    expect(cookieValue()).toBeUndefined();
+  });
+});

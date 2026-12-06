@@ -5,6 +5,8 @@ import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
 import { notifyNewInquiry, notifyNewSubscriber } from "@/lib/notify";
 import { leadRateLimited } from "@/lib/ratelimit";
+import { readAttribution } from "@/lib/attribution-server";
+import { describeAttribution } from "@/lib/attribution";
 
 export interface LeadState {
   ok?: boolean;
@@ -80,10 +82,11 @@ export async function subscribeNewsletter(
   if (!hasConsent(formData)) return { error: CONSENT_ERROR };
   if (await leadRateLimited()) return { error: RATE_ERROR };
   if (!isSupabaseConfigured) return notConfigured();
+  const attribution = await readAttribution();
   const supabase = await createClient();
   const { error } = await supabase
     .from("subscribers")
-    .insert({ email, source: String(formData.get("source") ?? "site") });
+    .insert({ email, source: String(formData.get("source") ?? "site"), attribution });
   // Unique-violation (Postgres 23505) = already subscribed → treat as success.
   const isDuplicate =
     error?.code === "23505" || /duplicate|unique/i.test(error?.message ?? "");
@@ -124,6 +127,7 @@ export async function makeOffer(
     itemId = (data as { id: string } | null)?.id ?? null;
   }
 
+  const attribution = await readAttribution();
   const { error } = await supabase.from("inquiries").insert({
     item_id: itemId,
     type: "offer",
@@ -134,10 +138,12 @@ export async function makeOffer(
     message_ru: parsed.data.message_ru,
     offer_amount: amount,
     source: "make_offer",
+    attribution,
   });
   if (error) return { error: "Не удалось отправить предложение." };
 
   await notifyNewInquiry({
+    source: describeAttribution(attribution),
     name: parsed.data.customer_name,
     contact: parsed.data.phone ?? parsed.data.email ?? parsed.data.telegram ?? "",
     item: `предложение ${amount.toLocaleString("ru-RU")} ₽ · ${itemSlug ?? ""}`,
@@ -163,6 +169,7 @@ export async function sellRequest(
   if (!isSupabaseConfigured) return notConfigured();
 
   const supabase = await createClient();
+  const attribution = await readAttribution();
   const { error } = await supabase.from("inquiries").insert({
     type: "sell",
     customer_name: parsed.data.customer_name,
@@ -171,10 +178,12 @@ export async function sellRequest(
     telegram: parsed.data.telegram,
     message_ru: parsed.data.message_ru,
     source: "sell",
+    attribution,
   });
   if (error) return { error: "Не удалось отправить заявку." };
 
   await notifyNewInquiry({
+    source: describeAttribution(attribution),
     name: parsed.data.customer_name,
     contact: parsed.data.phone ?? parsed.data.email ?? parsed.data.telegram ?? "",
     item: "продать / оценка",
@@ -200,6 +209,7 @@ export async function sourcingRequest(
   if (!isSupabaseConfigured) return notConfigured();
 
   const supabase = await createClient();
+  const attribution = await readAttribution();
   const { error } = await supabase.from("inquiries").insert({
     type: "sourcing",
     customer_name: parsed.data.customer_name,
@@ -208,10 +218,12 @@ export async function sourcingRequest(
     telegram: parsed.data.telegram,
     message_ru: parsed.data.message_ru,
     source: "concierge",
+    attribution,
   });
   if (error) return { error: "Не удалось отправить заявку." };
 
   await notifyNewInquiry({
+    source: describeAttribution(attribution),
     name: parsed.data.customer_name,
     contact: parsed.data.phone ?? parsed.data.email ?? parsed.data.telegram ?? "",
     item: "подбор под запрос",
@@ -248,6 +260,7 @@ export async function requestInfo(
     parsed.data.message_ru?.trim() ||
     "Прошу прислать дополнительные фото / видео и отчёт о состоянии предмета.";
 
+  const attribution = await readAttribution();
   const { error } = await supabase.from("inquiries").insert({
     item_id: itemId,
     type: "question",
@@ -257,10 +270,12 @@ export async function requestInfo(
     telegram: parsed.data.telegram,
     message_ru: message,
     source: "media_request",
+    attribution,
   });
   if (error) return { error: "Не удалось отправить запрос." };
 
   await notifyNewInquiry({
+    source: describeAttribution(attribution),
     name: parsed.data.customer_name,
     contact: parsed.data.phone ?? parsed.data.email ?? parsed.data.telegram ?? "",
     item: `доп. материалы · ${itemSlug ?? ""}`,
