@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { Newsletter } from "@/components/marketing/Newsletter";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { CookieSettingsButton } from "@/components/marketing/CookieSettingsButton";
 
 const COLS = [
   {
@@ -89,6 +90,8 @@ export function SiteFooter() {
             <Link href="/oferta" className="transition-colors hover:text-ink">
               Оферта
             </Link>
+            {/* Кнопка не наследует text-transform от строки — uppercase явно. */}
+            <CookieSettingsButton className="uppercase transition-colors hover:text-ink" />
           </span>
         </div>
         <div className="mx-auto max-w-[1280px] px-5 pb-6 text-[0.68rem] normal-case tracking-normal text-faint">

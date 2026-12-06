@@ -1,6 +1,13 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from "vitest";
-import { CONSENT_KEY, needsConsent, parseConsent, readConsent, writeConsent } from "@/lib/consent";
+import {
+  CONSENT_KEY,
+  needsConsent,
+  openConsentSettings,
+  parseConsent,
+  readConsent,
+  writeConsent,
+} from "@/lib/consent";
 import { analyticsAllowed } from "@/components/analytics/Analytics";
 
 beforeEach(() => localStorage.clear());
@@ -36,6 +43,36 @@ describe("needsConsent (снимок для баннера)", () => {
     localStorage.clear();
     writeConsent("all");
     expect(needsConsent()).toBe(false);
+  });
+});
+
+describe("openConsentSettings («Настройки cookie» в подвале)", () => {
+  // Состояние «настройки открыты» живёт в модуле (общем для файла) — каждый тест закрывает его выбором.
+  it("снова показывает выбор, не стирая сохранённый; сигнал — то же событие", () => {
+    writeConsent("all");
+    let fired = 0;
+    const count = () => fired++;
+    window.addEventListener("reliqua:consent", count);
+    openConsentSettings();
+    window.removeEventListener("reliqua:consent", count);
+    expect(fired).toBe(1);
+    expect(needsConsent()).toBe(true);
+    expect(readConsent()).toBe("all");
+    expect(localStorage.getItem(CONSENT_KEY)).toBe("all");
+    writeConsent("all");
+    expect(needsConsent()).toBe(false);
+  });
+
+  it("новый выбор закрывает настройки и заменяет согласие; новых ключей в хранилище нет", () => {
+    writeConsent("all");
+    openConsentSettings();
+    writeConsent("necessary");
+    expect(needsConsent()).toBe(false);
+    expect(readConsent()).toBe("necessary");
+    expect(Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i))).toEqual([
+      CONSENT_KEY,
+    ]);
+    expect(sessionStorage.length).toBe(0);
   });
 });
 
