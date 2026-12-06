@@ -10,6 +10,7 @@ import { InquiryStatusSelect } from "@/components/admin/InquiryStatusSelect";
 import { INQUIRY_TYPE_LABEL, parseInquiryStatus, parseInquiryType } from "@/lib/admin/labels";
 import type { InquiryType } from "@/types/database";
 import { InquiryNote } from "@/components/admin/InquiryNote";
+import { InquiryReservation } from "@/components/admin/InquiryReservation";
 
 export const dynamic = "force-dynamic";
 
@@ -130,8 +131,10 @@ export default async function AdminInquiriesPage({
                   {new Date(q.created_at).toLocaleString("ru-RU")}
                 </p>
               </div>
-              <InquiryStatusSelect id={q.id} status={q.status} />
+              <InquiryStatusSelect key={q.status} id={q.id} status={q.status} />
             </div>
+
+            {q.linked_items.length > 0 && <InquiryReservation inquiryId={q.id} items={q.linked_items} />}
 
             <InquiryNote id={q.id} note={q.admin_note} />
           </div>

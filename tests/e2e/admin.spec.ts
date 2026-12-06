@@ -139,3 +139,39 @@ test("журнал: черновик не виден, публикация, пр
   await expect(page.getByRole("status")).toHaveText("Сохранено");
   expect((await page.request.get(`/journal/${slug}`)).status()).toBe(404);
 });
+
+test("заявка → резерв: на витрине «В резерве», снятие возвращает предмет", async ({ page }) => {
+  const db = anonClient();
+  // Самый старый предмет в наличии: спеки витрины берут первый (новый) предмет каталога.
+  const { data: item } = await db
+    .from("items")
+    .select("id, slug, title_ru")
+    .eq("status", "in_stock")
+    .order("published_at", { ascending: true })
+    .limit(1)
+    .single();
+  expect(item).not.toBeNull();
+  const inquiryId = crypto.randomUUID();
+  // Как посетитель с карточки предмета: вопрос о предмете, без returning (аноним заявки не читает).
+  const { error } = await db.from("inquiries").insert({
+    id: inquiryId, type: "question", customer_name: "E2E резерв", phone: "+70000000000",
+    item_id: item!.id, source: "e2e",
+  });
+  expect(error).toBeNull();
+
+  await loginAsOwner(page);
+  await page.goto("/admin/inquiries?type=question");
+  const card = page.locator(`[data-inquiry="${inquiryId}"]`);
+  await card.getByRole("button", { name: "Зарезервировать" }).click();
+  await expect(card.getByText("резерв этой заявки")).toBeVisible();
+  await expect(card.getByRole("combobox")).toHaveValue("in_progress");
+
+  const reserved = await page.request.get(`/item/${item!.slug}`);
+  expect(await reserved.text()).toContain("В резерве");
+
+  page.once("dialog", (d) => d.accept());
+  await card.getByRole("button", { name: "Снять резерв" }).click();
+  await expect(card.getByRole("button", { name: "Зарезервировать" })).toBeVisible();
+  const back = await page.request.get(`/item/${item!.slug}`);
+  expect(await back.text()).not.toContain("Сообщить, если освободится");
+});

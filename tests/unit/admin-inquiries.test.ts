@@ -7,7 +7,10 @@ vi.mock("@/lib/logger", () => ({ logError }));
 vi.mock("@/lib/env", () => ({ isSupabaseConfigured: true, env: { siteUrl: "https://reliqua.ru" } }));
 
 /** Ответ Supabase на любой запрос: цепочка методов любой длины, await → db.result. */
-const db = vi.hoisted(() => ({ result: { data: null as unknown, error: null as unknown } }));
+const db = vi.hoisted(() => ({
+  result: { data: null as unknown, error: null as unknown },
+  rpc: { data: [] as unknown, error: null as unknown },
+}));
 vi.mock("@/lib/supabase/server", () => {
   const query = (): unknown =>
     new Proxy(
@@ -20,10 +23,11 @@ vi.mock("@/lib/supabase/server", () => {
             : () => query(),
       },
     );
-  return { createClient: async () => ({ from: () => query() }) };
+  return { createClient: async () => ({ from: () => query(), rpc: async () => db.rpc }) };
 });
 // Клиентские части инбокса для серверного рендера не нужны.
 vi.mock("@/components/admin/InquiryStatusSelect", () => ({ InquiryStatusSelect: () => null }));
+vi.mock("@/components/admin/InquiryReservation", () => ({ InquiryReservation: () => null }));
 vi.mock("@/components/admin/InquiryNote", () => ({ InquiryNote: () => null }));
 vi.mock("@/lib/supabase/auth", () => ({
   getAdminUser: async () => ({ id: "u1", email: null, role: "owner", full_name: null }),
@@ -68,6 +72,7 @@ const hostile = [
 beforeEach(() => {
   logError.mockClear();
   db.result = { data: null, error: null };
+  db.rpc = { data: [], error: null };
 });
 
 describe("инбокс заявок: битые jsonb от анонима", () => {
@@ -121,6 +126,31 @@ describe("инбокс заявок: битые jsonb от анонима", () =
       { item_id: null, slug: "kreslo", title: "Кресло", price: 120000 },
       { item_id: null, slug: "lampa", title: "Лампа", price: null },
     ]);
+  });
+});
+
+describe("предметы заявки", () => {
+  it("раскладываются по заявкам из одного вызова RPC", async () => {
+    db.result = { data: [row({ id: "q1" }), row({ id: "q2" })], error: null };
+    db.rpc = {
+      data: [{ inquiry_id: "q2", item_id: "i1", slug: "vaza", title_ru: "Ваза", status: "reserved", reserved_here: true }],
+      error: null,
+    };
+    const { listInquiries } = await import("@/lib/queries/admin");
+    const { rows } = await listInquiries();
+    expect(rows.map((r) => r.linked_items)).toEqual([
+      [],
+      [{ id: "i1", slug: "vaza", title_ru: "Ваза", status: "reserved", reserved_here: true }],
+    ]);
+  });
+
+  it("ошибка RPC — заявки видны, предметов нет, запись в лог", async () => {
+    db.result = { data: [row({ id: "q1" })], error: null };
+    db.rpc = { data: null, error: { message: "function inquiry_linked_items does not exist", code: "42883" } };
+    const { listInquiries } = await import("@/lib/queries/admin");
+    const { rows } = await listInquiries();
+    expect(rows[0].linked_items).toEqual([]);
+    expect(logError).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({ scope: "inquiryLinkedItems" }));
   });
 });
 

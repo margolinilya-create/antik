@@ -288,6 +288,33 @@ export async function fetchAllRows<T>(
   return out;
 }
 
+interface LinkedItemRow {
+  inquiry_id: string;
+  item_id: string;
+  slug: string;
+  title_ru: string;
+  status: ItemStatus;
+  reserved_here: boolean;
+}
+
+/** Предметы заявок страницы — одним вызовом RPC, источник правды для резерва. */
+async function attachLinkedItems(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  rows: AdminInquiry[],
+): Promise<AdminInquiry[]> {
+  if (rows.length === 0) return rows;
+  const { data, error } = await supabase.rpc("inquiry_linked_items", { p_inquiry_ids: rows.map((r) => r.id) });
+  logQueryError("inquiryLinkedItems", error);
+  const byInquiry = new Map<string, LinkedItem[]>();
+  for (const r of (data as LinkedItemRow[] | null) ?? []) {
+    const linked: LinkedItem = {
+      id: r.item_id, slug: r.slug, title_ru: r.title_ru, status: r.status, reserved_here: r.reserved_here,
+    };
+    byInquiry.set(r.inquiry_id, [...(byInquiry.get(r.inquiry_id) ?? []), linked]);
+  }
+  return rows.map((r) => ({ ...r, linked_items: byInquiry.get(r.id) ?? [] }));
+}
+
 export async function listInquiries(f: InquiryFilters = {}): Promise<PageResult<AdminInquiry>> {
   if (!isSupabaseConfigured) return { rows: [], total: 0 };
   const supabase = await createClient();
@@ -300,7 +327,8 @@ export async function listInquiries(f: InquiryFilters = {}): Promise<PageResult<
   if (f.type) q = q.eq("type", f.type);
   const { data, error, count } = await q.range(from, to);
   if (error?.code !== "PGRST103") logQueryError("listInquiries", error);
-  return { rows: ((data as Record<string, unknown>[]) ?? []).map(toAdminInquiry), total: count ?? 0 };
+  const rows = ((data as Record<string, unknown>[]) ?? []).map(toAdminInquiry);
+  return { rows: await attachLinkedItems(supabase, rows), total: count ?? 0 };
 }
 
 export async function listInquiriesForExport(
