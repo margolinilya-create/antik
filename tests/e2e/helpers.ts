@@ -1,4 +1,6 @@
 import type { Page } from "@playwright/test";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { isLocalSupabaseUrl, resolveNextEnv } from "./env-guard";
 
 /**
  * Каталог живой: предметы продаются и добавляются, поэтому тесты не
@@ -41,4 +43,29 @@ export async function scrollPastItemCta(page: Page): Promise<void> {
   await page.locator("#item-cta").evaluate((el) => {
     window.scrollTo(0, el.getBoundingClientRect().bottom + window.scrollY + 200);
   });
+}
+
+/** Локальный владелец из supabase/seed.fixtures.sql — существует только в локальном стеке. */
+export const OWNER = { email: "owner@reliqua.test", password: "reliqua-local-only" } as const;
+
+export async function loginAsOwner(page: Page): Promise<void> {
+  await page.goto("/login?next=/admin");
+  await page.locator('input[name="email"]').fill(OWNER.email);
+  await page.locator('input[name="password"]').fill(OWNER.password);
+  await page.getByRole("button", { name: "Войти" }).click();
+  await page.waitForURL(/\/admin$/);
+}
+
+/**
+ * Анонимный клиент локального Supabase — для подготовки данных, как это сделал бы
+ * посетитель сайта (заявка, подписка). Удалённую БД не трогаем (CLAUDE.md §12).
+ */
+export function anonClient(): SupabaseClient {
+  const url = resolveNextEnv("NEXT_PUBLIC_SUPABASE_URL");
+  const key = resolveNextEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY");
+  if (!url || !key) throw new Error("Нет NEXT_PUBLIC_SUPABASE_URL / ANON_KEY локального стека");
+  if (!isLocalSupabaseUrl(url) && process.env.E2E_ALLOW_REMOTE !== "1") {
+    throw new Error(`e2e админки пишут только в локальный Supabase, а не в ${url}`);
+  }
+  return createClient(url, key, { auth: { persistSession: false } });
 }

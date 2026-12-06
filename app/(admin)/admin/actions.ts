@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { getAdminUser } from "@/lib/supabase/auth";
+import { ensureAdmin } from "@/lib/supabase/auth";
+import { revalidateItem } from "@/lib/admin/revalidate";
 import { itemSchema } from "@/lib/validation/item";
 import { testimonialSchema, type TestimonialInput } from "@/lib/validation/testimonial";
 import { slugify } from "@/lib/utils";
@@ -18,70 +19,12 @@ export interface ActionState {
   error?: string;
 }
 
-type SupabaseServer = Awaited<ReturnType<typeof createClient>>;
-
-function one<T>(v: unknown): T | null {
-  if (!v) return null;
-  return (Array.isArray(v) ? (v[0] ?? null) : v) as T;
-}
-
-/** Статусы, в которых страница предмета открыта на витрине (RLS items_public_read). */
-const LIVE_STATUSES: ItemStatus[] = ["in_stock", "reserved", "sold"];
-
-/** Revalidate the always-affected public surfaces. */
-function revalidatePublic(slug?: string, status?: ItemStatus) {
-  revalidatePath("/");
-  revalidatePath("/catalog");
-  revalidatePath("/sitemap.xml");
-  if (slug) revalidatePath(`/item/${slug}`);
-  // Черновик отвечает 404, архив — 308 в раздел: адрес предмета в IndexNow только у опубликованного.
-  const live = slug && status && LIVE_STATUSES.includes(status) ? [`/item/${slug}`] : [];
-  after(() => pingIndexNow(["/", "/catalog", ...live]));
-}
-
 /** Лендинг справочника (ревалидация и IndexNow); у материалов и техник лендингов нет. */
 const TAXONOMY_LANDING: Partial<Record<TaxonomyTable, string>> = {
   categories: "/category/",
   eras: "/era/",
   makers: "/maker/",
 };
-
-/** Revalidate a category/era landing page by slug (ISR-cached). */
-function revalidateTaxonomy(categorySlug?: string | null, eraSlug?: string | null) {
-  if (categorySlug) revalidatePath(`/category/${categorySlug}`);
-  if (eraSlug) revalidatePath(`/era/${eraSlug}`);
-}
-
-/**
- * Revalidate every public surface an item appears on, resolving its slug and
- * category/era landing slugs from the DB so callers only need the item id.
- * Item listings on /, /catalog, /item/[slug], /category/[slug], /era/[slug]
- * are all ISR-cached and must be invalidated on any item mutation.
- */
-async function revalidateItem(supabase: SupabaseServer, itemId: string) {
-  const { data } = await supabase
-    .from("items")
-    .select("slug, status, category:categories(slug), era:eras(slug)")
-    .eq("id", itemId)
-    .single();
-  const row = data as {
-    slug: string;
-    status: ItemStatus;
-    category: { slug: string } | { slug: string }[] | null;
-    era: { slug: string } | { slug: string }[] | null;
-  } | null;
-  revalidatePublic(row?.slug, row?.status);
-  revalidateTaxonomy(
-    one<{ slug: string }>(row?.category)?.slug,
-    one<{ slug: string }>(row?.era)?.slug,
-  );
-}
-
-async function ensureAdmin() {
-  const admin = await getAdminUser();
-  if (!admin) throw new Error("forbidden");
-  return admin;
-}
 
 /** Create or update an item. Hidden `id` decides which. */
 export async function saveItem(

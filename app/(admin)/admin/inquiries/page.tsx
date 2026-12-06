@@ -2,19 +2,11 @@ import Link from "next/link";
 import { describeAttribution } from "@/lib/attribution";
 import { listInquiries } from "@/lib/queries/admin";
 import { InquiryStatusSelect } from "@/components/admin/InquiryStatusSelect";
+import { INQUIRY_TYPE_LABEL } from "@/lib/admin/labels";
+import type { InquiryType } from "@/types/database";
 import { InquiryNote } from "@/components/admin/InquiryNote";
 
 export const dynamic = "force-dynamic";
-
-const typeLabel: Record<string, string> = {
-  reserve: "Бронь",
-  buy: "Покупка",
-  question: "Вопрос",
-  offer: "Предложение",
-  sell: "Продажа нам",
-  sourcing: "Подбор",
-  waitlist: "Лист ожидания",
-};
 
 const rub = (n: number | null | undefined) =>
   n != null ? `${n.toLocaleString("ru-RU")} ₽` : "—";
@@ -37,7 +29,7 @@ export default async function AdminInquiriesPage() {
                 <p className="font-medium">
                   {q.customer_name}{" "}
                   <span className="ml-1 rounded bg-stone-100 px-2 py-0.5 text-xs text-stone-500">
-                    {typeLabel[q.type] ?? q.type}
+                    {INQUIRY_TYPE_LABEL[q.type as InquiryType] ?? q.type}
                   </span>
                   {q.source && (
                     <span className="ml-1 text-xs text-stone-400">· {q.source}</span>

@@ -40,3 +40,29 @@ export async function requireAdmin(): Promise<AdminUser> {
   if (!admin) redirect("/login?next=/admin");
   return admin;
 }
+
+/** Отказ в доступе к server action или route handler админки. */
+export class AdminAccessError extends Error {
+  constructor(readonly reason: "forbidden" | "owner-only") {
+    super(reason);
+    this.name = "AdminAccessError";
+  }
+}
+
+/**
+ * Для server actions и route handlers: владелец или менеджер, иначе исключение.
+ * Проверка страницы на actions не распространяется (Next 16, data-security.md) —
+ * вызывать в каждом.
+ */
+export async function ensureAdmin(): Promise<AdminUser> {
+  const admin = await getAdminUser();
+  if (!admin) throw new AdminAccessError("forbidden");
+  return admin;
+}
+
+/** Только владелец: выгрузки ПДн и удаление подписчиков. */
+export async function ensureOwner(): Promise<AdminUser> {
+  const admin = await ensureAdmin();
+  if (admin.role !== "owner") throw new AdminAccessError("owner-only");
+  return admin;
+}

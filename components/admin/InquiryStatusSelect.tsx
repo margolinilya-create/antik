@@ -3,13 +3,7 @@
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { updateInquiryStatus } from "@/app/(admin)/admin/actions";
-
-const STATUSES = [
-  ["new", "Новая"],
-  ["in_progress", "В работе"],
-  ["won", "Сделка"],
-  ["lost", "Отказ"],
-] as const;
+import { INQUIRY_STATUSES, INQUIRY_STATUS_LABEL } from "@/lib/admin/labels";
 
 export function InquiryStatusSelect({
   id,
@@ -34,8 +28,8 @@ export function InquiryStatusSelect({
       }}
       className="rounded-md border border-stone-300 bg-white px-2 py-1 text-sm outline-none focus:border-stone-500"
     >
-      {STATUSES.map(([v, l]) => (
-        <option key={v} value={v}>{l}</option>
+      {INQUIRY_STATUSES.map((v) => (
+        <option key={v} value={v}>{INQUIRY_STATUS_LABEL[v]}</option>
       ))}
     </select>
   );

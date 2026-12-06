@@ -6,9 +6,10 @@ vi.mock("next/cache", () => ({ revalidatePath }));
 vi.mock("next/navigation", () => ({ redirect: vi.fn() }));
 vi.mock("next/server", () => ({ after: (fn: () => unknown) => fn() }));
 vi.mock("@/lib/indexnow", () => ({ pingIndexNow }));
-vi.mock("@/lib/supabase/auth", () => ({
-  getAdminUser: async () => ({ id: "u1", email: null, role: "owner", full_name: null }),
-}));
+vi.mock("@/lib/supabase/auth", () => {
+  const admin = { id: "u1", email: null, role: "owner", full_name: null };
+  return { getAdminUser: async () => admin, ensureAdmin: async () => admin, ensureOwner: async () => admin };
+});
 
 /** Любой запрос к Supabase → db.result (цепочка методов любой длины). */
 const db = vi.hoisted(() => ({ result: { data: null as unknown, error: null as unknown } }));
@@ -65,11 +66,15 @@ describe("IndexNow после правки предмета", () => {
     ["reserved", true],
     ["sold", true],
   ] as const)("статус %s → адрес предмета в пинге: %s", async (status, pingItem) => {
-    db.result = { data: { slug: "vaza", status, category: { slug: "farfor" }, era: null }, error: null };
+    db.result = {
+      data: [{ slug: "vaza", status, category: { slug: "farfor" }, era: null, maker: { slug: "kuznetsov" } }],
+      error: null,
+    };
     const { setItemStatus } = await import("@/app/(admin)/admin/actions");
     await setItemStatus("i1", "vaza", status);
     // Страница предмета ревалидируется всегда (черновик должен перестать отдаваться).
     expect(revalidated()).toContain("/item/vaza");
+    expect(revalidated()).toContain("/maker/kuznetsov");
     expect(pinged().includes("/item/vaza")).toBe(pingItem);
   });
 });
