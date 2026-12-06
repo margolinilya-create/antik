@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { orderImages } from "@/lib/images/order";
+import { moveId, orderImages } from "@/lib/images/order";
 
 describe("orderImages", () => {
   it("обложка первой, остальные по sort_order", () => {
@@ -19,5 +19,17 @@ describe("orderImages", () => {
     const out = orderImages(imgs);
     expect(out.map((i) => i.storage_path)).toEqual(["x", "y"]);
     expect(out).not.toBe(imgs);
+  });
+});
+
+describe("moveId", () => {
+  it("переставляет соседей", () => {
+    expect(moveId(["a", "b", "c"], "c", "up")).toEqual(["a", "c", "b"]);
+    expect(moveId(["a", "b", "c"], "a", "down")).toEqual(["b", "a", "c"]);
+  });
+  it("за край и чужой id → null", () => {
+    expect(moveId(["a", "b"], "a", "up")).toBeNull();
+    expect(moveId(["a", "b"], "b", "down")).toBeNull();
+    expect(moveId(["a", "b"], "z", "up")).toBeNull();
   });
 });

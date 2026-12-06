@@ -22,7 +22,7 @@ vi.mock("@/lib/supabase/server", () => {
   return { createClient: async () => ({ from: (t: string) => (calls.push(["from", [t]]), query()) }) };
 });
 
-import { ADMIN_ITEMS_PAGE_SIZE, INQUIRIES_PAGE_SIZE, listAdminItems, listInquiries } from "@/lib/queries/admin";
+import { ADMIN_ITEMS_PAGE_SIZE, INQUIRIES_PAGE_SIZE, getItemForEdit, listAdminItems, listInquiries } from "@/lib/queries/admin";
 
 const call = (name: string) => calls.find(([n]) => n === name)?.[1];
 
@@ -76,5 +76,23 @@ describe("listInquiries — фильтры и страницы", () => {
         ["range", [30, 59]],
       ]),
     );
+  });
+});
+
+describe("getItemForEdit — фото в порядке витрины", () => {
+  it("обложка первой, затем sort_order", async () => {
+    db.result = {
+      count: null,
+      error: null,
+      data: {
+        id: "i1", material_ids: [], technique_ids: [],
+        images: [
+          { id: "a", storage_path: "a.webp", alt_ru: null, sort_order: 0, is_primary: false },
+          { id: "b", storage_path: "b.webp", alt_ru: null, sort_order: 1, is_primary: true },
+        ],
+      },
+    };
+    const item = await getItemForEdit("i1");
+    expect(item?.images.map((i) => i.id)).toEqual(["b", "a"]);
   });
 });

@@ -9,6 +9,7 @@ import { revalidateItem } from "@/lib/admin/revalidate";
 import { itemSchema } from "@/lib/validation/item";
 import { testimonialSchema, type TestimonialInput } from "@/lib/validation/testimonial";
 import { makerFieldsSchema, type MakerFieldsInput } from "@/lib/validation/taxonomy";
+import { moveId, orderImages } from "@/lib/images/order";
 import { slugify } from "@/lib/utils";
 import { pingIndexNow } from "@/lib/indexnow";
 import { itemSaveErrorMessage } from "@/lib/admin/errors";
@@ -197,37 +198,45 @@ export async function deleteItemImage(id: string): Promise<void> {
   if (!row) return;
   await supabase.storage.from("item-images").remove([row.storage_path]);
   await supabase.from("item_images").delete().eq("id", id);
+  // Удалили обложку — первой становится следующая (обложка = первое фото).
+  const { data: rest } = await supabase
+    .from("item_images")
+    .select("id, sort_order, is_primary")
+    .eq("item_id", row.item_id);
+  const restIds = orderImages((rest as ImageOrderRow[] | null) ?? []).map((i) => i.id);
+  if (restIds.length > 0) {
+    await supabase.rpc("reorder_item_images", { p_item_id: row.item_id, p_image_ids: restIds });
+  }
   await revalidateItem(supabase, row.item_id);
   revalidatePath("/admin/items");
 }
 
-/** Move an image one slot up/down by rewriting all sort_order values. */
+type ImageOrderRow = { id: string; sort_order: number; is_primary: boolean };
+
+/** Сдвиг фото на одну позицию. Первое фото — обложка (0024): порядок и обложка меняются одним RPC. */
 export async function moveItemImage(
   itemId: string,
   imageId: string,
   dir: "up" | "down",
-): Promise<void> {
-  await ensureAdmin();
+): Promise<ActionState> {
+  try {
+    await ensureAdmin();
+  } catch {
+    return { error: "Нет доступа" };
+  }
   const supabase = await createClient();
   const { data } = await supabase
     .from("item_images")
-    .select("id, sort_order")
-    .eq("item_id", itemId)
-    .order("sort_order");
-  const order = ((data as { id: string }[]) ?? []).map((i) => i.id);
-  const idx = order.indexOf(imageId);
-  const swapIdx = dir === "up" ? idx - 1 : idx + 1;
-  if (idx < 0 || swapIdx < 0 || swapIdx >= order.length) return;
-  const [moved] = order.splice(idx, 1);
-  order.splice(swapIdx, 0, moved);
-  // Reindex sequentially so order is always well-defined (handles dup values).
-  await Promise.all(
-    order.map((id, i) =>
-      supabase.from("item_images").update({ sort_order: i }).eq("id", id),
-    ),
-  );
+    .select("id, sort_order, is_primary")
+    .eq("item_id", itemId);
+  const ids = orderImages((data as ImageOrderRow[] | null) ?? []).map((i) => i.id);
+  const next = moveId(ids, imageId, dir);
+  if (!next) return { ok: true };
+  const { error } = await supabase.rpc("reorder_item_images", { p_item_id: itemId, p_image_ids: next });
+  if (error) return { error: "Не удалось переставить фото" };
   await revalidateItem(supabase, itemId);
   revalidatePath("/admin/items");
+  return { ok: true };
 }
 
 export async function setPrimaryImage(

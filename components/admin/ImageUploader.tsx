@@ -111,6 +111,9 @@ export function ImageUploader({
 
   return (
     <div className="space-y-3">
+      <p className="text-xs text-stone-500">
+        Обложка — первое фото. Стрелками меняйте порядок: фото, поставленное первым, становится обложкой.
+      </p>
       <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
         {images.map((img, i) => (
           <div key={img.id} className="space-y-1">
@@ -132,7 +135,8 @@ export function ImageUploader({
                   type="button"
                   disabled={i === 0}
                   onClick={async () => {
-                    await moveItemImage(itemId, img.id, "up");
+                    const res = await moveItemImage(itemId, img.id, "up");
+                    if (res.error) setError(res.error);
                     router.refresh();
                   }}
                   title="Левее"
@@ -144,7 +148,8 @@ export function ImageUploader({
                   type="button"
                   disabled={i === images.length - 1}
                   onClick={async () => {
-                    await moveItemImage(itemId, img.id, "down");
+                    const res = await moveItemImage(itemId, img.id, "down");
+                    if (res.error) setError(res.error);
                     router.refresh();
                   }}
                   title="Правее"
@@ -165,7 +170,7 @@ export function ImageUploader({
                   }}
                   className="text-stone-500 hover:text-stone-900"
                 >
-                  Обложка
+                  Сделать обложкой
                 </button>
               )}
               <button

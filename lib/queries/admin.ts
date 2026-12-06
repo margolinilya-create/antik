@@ -145,9 +145,7 @@ export async function getItemForEdit(id: string): Promise<AdminItemEdit | null> 
     technique_ids: ((row.technique_ids as { technique_id: string }[]) ?? []).map(
       (t) => t.technique_id,
     ),
-    images: ((row.images as AdminItemEdit["images"]) ?? []).sort(
-      (a, b) => a.sort_order - b.sort_order,
-    ),
+    images: orderImages((row.images as AdminItemEdit["images"]) ?? []),
   } as AdminItemEdit;
 }
 
