@@ -95,12 +95,16 @@ export function journalSaveErrorMessage(code?: string | null, constraint?: strin
   }
 }
 
-/** Ошибка сохранения записи справочника: адрес занят, адрес не по правилу (0029), поля или сбой сервера. */
+/**
+ * Ошибка записи справочника: адрес занят, адрес не по правилу (0029), нет прав (42501 — RLS), поля
+ * или сбой сервера.
+ */
 export function taxonomySaveErrorMessage(
   code: string | null,
-  verb: "сохранить" | "создать",
+  verb: "сохранить" | "создать" | "удалить",
   constraint?: string | null,
 ): string {
+  if (code === "42501") return `Не удалось ${verb}: нет прав.`;
   if (code === "23505") return "Такой адрес (slug) уже занят — укажите другой.";
   if (code === "23514" && isSlugConstraint(constraint)) return SLUG_CHECK_MESSAGE;
   return isFieldError(code)

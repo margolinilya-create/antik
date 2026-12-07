@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { formatDateMsk } from "@/lib/format";
 import { redirect } from "next/navigation";
 import { getAdminUser } from "@/lib/supabase/auth";
@@ -6,6 +7,8 @@ import { listSubscribers, SUBSCRIBERS_PAGE_SIZE } from "@/lib/queries/admin-subs
 import { countPages, pageHref, parsePage } from "@/lib/pagination";
 import { Pagination } from "@/components/ui/Pagination";
 import { DeleteSubscriberButton } from "@/components/admin/DeleteSubscriberButton";
+
+export const metadata: Metadata = { title: "Подписчики" };
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +28,7 @@ export default async function SubscribersPage({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">
-          Подписчики <span className="ml-1 text-sm font-normal text-stone-400">{total}</span>
+          Подписчики <span className="ml-1 text-sm font-normal text-stone-600">{total}</span>
         </h1>
         {isOwner && (
           <a
@@ -37,7 +40,7 @@ export default async function SubscribersPage({
           </a>
         )}
       </div>
-      <p className="text-sm text-stone-500">
+      <p className="text-sm text-stone-600">
         Подписка на новинки. Если человек просит отписать его, удалите адрес — это отзыв согласия
         (152-ФЗ), восстановить его нельзя.
       </p>
@@ -55,7 +58,7 @@ export default async function SubscribersPage({
       </form>
       <div className="overflow-hidden rounded-lg border border-stone-200 bg-white">
         <table className="w-full text-sm">
-          <thead className="border-b border-stone-200 bg-stone-50 text-left text-stone-500">
+          <thead className="border-b border-stone-200 bg-stone-50 text-left text-stone-600">
             <tr>
               <th className="px-4 py-2 font-medium">Email</th>
               <th className="px-4 py-2 font-medium">Форма</th>
@@ -68,15 +71,15 @@ export default async function SubscribersPage({
             {rows.map((s) => (
               <tr key={s.id} data-subscriber={s.id}>
                 <td className="px-4 py-2.5 font-medium">{s.email}</td>
-                <td className="px-4 py-2.5 text-stone-500">{s.source ?? "—"}</td>
-                <td className="px-4 py-2.5 text-stone-500">{describeAttribution(s.attribution) ?? "—"}</td>
-                <td className="px-4 py-2.5 text-stone-500">{formatDateMsk(s.created_at)}</td>
+                <td className="px-4 py-2.5 text-stone-600">{s.source ?? "—"}</td>
+                <td className="px-4 py-2.5 text-stone-600">{describeAttribution(s.attribution) ?? "—"}</td>
+                <td className="px-4 py-2.5 text-stone-600">{formatDateMsk(s.created_at)}</td>
                 <td className="px-4 py-2.5 text-right">{isOwner && <DeleteSubscriberButton id={s.id} email={s.email} />}</td>
               </tr>
             ))}
             {rows.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-4 py-10 text-center text-stone-500">
+                <td colSpan={5} className="px-4 py-10 text-center text-stone-600">
                   {q ? `Нет адресов по запросу «${q}».` : "Подписчиков пока нет."}
                 </td>
               </tr>

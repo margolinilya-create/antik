@@ -1,16 +1,18 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   updateTaxonomyTerm,
   deleteTaxonomyTerm,
 } from "@/app/(admin)/admin/actions";
 import type { TaxonomyFullRow, TaxonomyTable } from "@/lib/queries/admin";
+import type { ActionState } from "@/app/(admin)/admin/actions";
 
 const input =
   "w-full rounded-md border border-stone-300 px-2 py-1 text-sm outline-none focus:border-stone-500";
-const lbl = "block text-[11px] uppercase tracking-wide text-stone-400";
+const lbl = "block text-[11px] uppercase tracking-wide text-stone-600";
 
 function TermRow({
   table,
@@ -37,8 +39,9 @@ function TermRow({
   const [tagline, setTagline] = useState(row.tagline_ru ?? "");
   const [bio, setBio] = useState(row.bio_ru ?? "");
   const [featured, setFeatured] = useState(row.is_featured);
+  const [visible, setVisible] = useState(row.is_visible === true);
   const [open, setOpen] = useState(false);
-  const [err, setErr] = useState<string | null>(null);
+  const [err, setErr] = useState<Pick<ActionState, "error" | "links"> | null>(null);
   const [pending, start] = useTransition();
 
   function save() {
@@ -52,6 +55,7 @@ function TermRow({
           ? { seo_title: seoTitle, seo_description: seoDesc, intro_ru: intro }
           : {}),
         ...(hasBody ? { body_ru: body } : {}),
+        ...(table === "categories" ? { is_visible: visible } : {}),
         ...(table === "makers"
           ? {
               maker: {
@@ -65,7 +69,7 @@ function TermRow({
             }
           : {}),
       });
-      if (res.error) setErr(res.error);
+      if (res.error) setErr(res);
       else {
         setOpen(false);
         router.refresh();
@@ -78,7 +82,7 @@ function TermRow({
     setErr(null);
     start(async () => {
       const res = await deleteTaxonomyTerm(table, row.id);
-      if (res.error) setErr(res.error);
+      if (res.error) setErr(res);
       else router.refresh();
     });
   }
@@ -88,30 +92,47 @@ function TermRow({
       <div className="flex items-center gap-2">
         <input
           value={name}
+          aria-label="Название"
           onChange={(e) => setName(e.target.value)}
           className={input}
         />
+        {/* Значки «⋯» и «✕» — с именем для чтения с экрана и голосового управления (C-08). */}
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
           title="Подробнее"
-          className="shrink-0 rounded px-1.5 text-stone-500 hover:text-stone-900"
+          aria-label={`Подробнее: ${row.name_ru}`}
+          aria-expanded={open}
+          className="inline-flex min-h-6 min-w-6 shrink-0 items-center justify-center rounded px-1.5 text-stone-600 hover:text-stone-900"
         >
-          {open ? "−" : "⋯"}
+          <span aria-hidden>{open ? "−" : "⋯"}</span>
         </button>
         <button
           type="button"
           onClick={remove}
           disabled={pending}
           title="Удалить"
-          className="shrink-0 rounded px-1.5 text-red-500 hover:text-red-700 disabled:opacity-50"
+          aria-label={`Удалить «${row.name_ru}»`}
+          className="inline-flex min-h-6 min-w-6 shrink-0 items-center justify-center rounded px-1.5 text-red-700 hover:text-red-900 disabled:opacity-50"
         >
-          ✕
+          <span aria-hidden>✕</span>
         </button>
       </div>
 
       {open && (
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          {table === "categories" && (
+            // Новый раздел создаётся скрытым (C-11): владелец включает его, когда раздел готов.
+            <label className="flex items-center gap-2 text-sm text-stone-700 sm:col-span-2">
+              <input
+                type="checkbox"
+                name="is_visible"
+                checked={visible}
+                onChange={(e) => setVisible(e.target.checked)}
+              />
+              Показывать на витрине (главная, подвал)
+            </label>
+          )}
           <label className="space-y-0.5">
             <span className={lbl}>slug (ЧПУ)</span>
             <input value={slug} onChange={(e) => setSlug(e.target.value)} className={input} />
@@ -199,7 +220,7 @@ function TermRow({
               <label className="space-y-0.5 sm:col-span-2">
                 <span className={lbl}>Биография</span>
                 <textarea value={bio} rows={6} onChange={(e) => setBio(e.target.value)} className={input} />
-                <span className="block text-[11px] text-stone-400">
+                <span className="block text-[11px] text-stone-600">
                   Без биографии мастер не показывается в «Брендах» и в блоке мастеров на главной.
                 </span>
               </label>
@@ -218,8 +239,22 @@ function TermRow({
           {pending ? "…" : "Сохранить"}
         </button>
         {err && (
-          <span role="alert" className="text-xs text-red-600">
-            {err}
+          <span role="alert" className="text-xs text-red-700">
+            {err.error}
+            {/* Отказ удаления называет предметы, которые используют запись (C-12). */}
+            {err.links && err.links.length > 0 && (
+              <>
+                {" "}
+                {err.links.map((l, i) => (
+                  <span key={l.href}>
+                    {i > 0 && ", "}
+                    <Link href={l.href} className="underline underline-offset-2 hover:text-red-900">
+                      {l.label}
+                    </Link>
+                  </span>
+                ))}
+              </>
+            )}
           </span>
         )}
       </div>
@@ -239,7 +274,7 @@ export function TaxonomyEditor({
   hasBody?: boolean;
 }) {
   if (rows.length === 0) {
-    return <p className="text-sm text-stone-400">пусто</p>;
+    return <p className="text-sm text-stone-600">пусто</p>;
   }
   return (
     <ul className="space-y-2">

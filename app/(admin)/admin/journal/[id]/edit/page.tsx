@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/supabase/auth";
@@ -6,6 +7,8 @@ import { getJournalForEdit } from "@/lib/queries/admin-journal";
 import { JournalForm } from "@/components/admin/JournalForm";
 import { JournalCoverUploader } from "@/components/admin/JournalCoverUploader";
 import { journalIsPublished } from "@/lib/admin/public-page";
+
+export const metadata: Metadata = { title: "Редактирование статьи" };
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +22,7 @@ export default async function EditJournalPostPage({ params }: { params: Promise<
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">{post.title_ru}</h1>
         {journalIsPublished(post.published_at) && (
-          <Link href={`/journal/${post.slug}`} target="_blank" className="text-sm text-stone-500 hover:text-stone-900">
+          <Link href={`/journal/${post.slug}`} target="_blank" className="text-sm text-stone-600 hover:text-stone-900">
             Открыть на сайте ↗
           </Link>
         )}

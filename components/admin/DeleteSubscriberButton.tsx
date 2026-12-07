@@ -22,11 +22,11 @@ export function DeleteSubscriberButton({ id, email }: { id: string; email: strin
             else router.refresh();
           });
         }}
-        className="text-xs text-red-500 hover:text-red-700 disabled:opacity-50"
+        className="text-xs text-red-700 hover:text-red-700 disabled:opacity-50"
       >
         {pending ? "…" : "Удалить"}
       </button>
-      {error && <span className="text-xs text-red-600">{error}</span>}
+      {error && <span className="text-xs text-red-700">{error}</span>}
     </span>
   );
 }

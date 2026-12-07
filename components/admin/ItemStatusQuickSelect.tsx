@@ -13,13 +13,25 @@ const STATUSES: [ItemStatus, string][] = [
   ["archived", "Архив"],
 ];
 
+/**
+ * Смены, которые снимают предмет с витрины (архив пишет редирект старого адреса), — только после
+ * подтверждения (C-10). Остальные (в наличии, резерв, продано) безвредны и идут сразу.
+ */
+const CONFIRM: Partial<Record<ItemStatus, (title: string) => string>> = {
+  archived: (t) => `Перевести «${t}» в «Архив»? Предмет уйдёт с витрины, его адрес будет вести в раздел.`,
+  draft: (t) => `Вернуть «${t}» в «Черновик»? Предмет уйдёт с витрины.`,
+};
+
 export function ItemStatusQuickSelect({
   id,
   slug,
+  title,
   status,
 }: {
   id: string;
   slug: string;
+  /** Название предмета: имя списка для чтения с экрана и текст подтверждения. */
+  title: string;
   status: ItemStatus;
 }) {
   const router = useRouter();
@@ -31,9 +43,15 @@ export function ItemStatusQuickSelect({
       <select
         defaultValue={status}
         disabled={pending}
+        aria-label={`Статус: ${title}`}
         onChange={(e) => {
           const el = e.currentTarget;
           const value = el.value as ItemStatus;
+          const question = CONFIRM[value]?.(title);
+          if (question && !confirm(question)) {
+            el.value = status; // «Отмена» — прежний статус, действия нет
+            return;
+          }
           start(async () => {
             const res = await setItemStatus(id, slug, value);
             setError(res.error ?? null);

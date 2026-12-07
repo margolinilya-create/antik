@@ -203,6 +203,8 @@ export interface LinkedItem {
   status: ItemStatus;
   /** Активный резерв предмета сделан по этой заявке. */
   reserved_here: boolean;
+  /** Предмет продан по этой заявке («Продано» в её карточке). */
+  sold_here: boolean;
 }
 
 export interface AdminInquiry {
@@ -298,10 +300,27 @@ async function attachLinkedItems(
     logError("inquiry_linked_items failed", { scope: "inquiryLinkedItems", code: errorCode(error) });
     return { rows, failed: true };
   }
+  // Какие предметы проданы по этим заявкам («Продано»): карточка пишет «продано по этой заявке», а
+  // статус заявки после продажи не уходит из «Сделки» (C-17, C-18). Сбой — как сбой RPC.
+  const { data: soldRows, error: soldError } = await supabase
+    .from("item_reservations")
+    .select("inquiry_id, item_id")
+    .in("inquiry_id", rows.map((r) => r.id))
+    .eq("close_reason", "sold");
+  if (soldError || !Array.isArray(soldRows)) {
+    logError("inquiry sold items failed", { scope: "inquiryLinkedItems", code: errorCode(soldError) });
+    return { rows, failed: true };
+  }
+  const sold = new Set((soldRows as { inquiry_id: string; item_id: string }[]).map((r) => `${r.inquiry_id}:${r.item_id}`));
   const byInquiry = new Map<string, LinkedItem[]>();
   for (const r of data as LinkedItemRow[]) {
     const linked: LinkedItem = {
-      id: r.item_id, slug: r.slug, title_ru: r.title_ru, status: r.status, reserved_here: r.reserved_here,
+      id: r.item_id,
+      slug: r.slug,
+      title_ru: r.title_ru,
+      status: r.status,
+      reserved_here: r.reserved_here,
+      sold_here: sold.has(`${r.inquiry_id}:${r.item_id}`),
     };
     byInquiry.set(r.inquiry_id, [...(byInquiry.get(r.inquiry_id) ?? []), linked]);
   }
@@ -370,6 +389,8 @@ export interface TaxonomyFullRow {
   tagline_ru: string | null;
   bio_ru: string | null;
   is_featured: boolean;
+  /** Показан ли раздел на витрине — только у categories; у остальных null. */
+  is_visible: boolean | null;
 }
 
 export async function getTaxonomyFull(): Promise<
@@ -417,6 +438,7 @@ export async function getTaxonomyFull(): Promise<
       tagline_ru: (r.tagline_ru as string | null) ?? null,
       bio_ru: (r.bio_ru as string | null) ?? null,
       is_featured: r.is_featured === true,
+      is_visible: typeof r.is_visible === "boolean" ? r.is_visible : null,
     }));
   });
   return out;

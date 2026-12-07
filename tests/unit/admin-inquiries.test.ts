@@ -145,7 +145,7 @@ describe("предметы заявки", () => {
     const { rows } = await listInquiries();
     expect(rows.map((r) => r.linked_items)).toEqual([
       [],
-      [{ id: "i1", slug: "vaza", title_ru: "Ваза", status: "reserved", reserved_here: true }],
+      [{ id: "i1", slug: "vaza", title_ru: "Ваза", status: "reserved", reserved_here: true, sold_here: false }],
     ]);
   });
 

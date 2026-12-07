@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/supabase/auth";
@@ -6,6 +7,8 @@ import { ItemForm } from "@/components/admin/ItemForm";
 import { ImageUploader } from "@/components/admin/ImageUploader";
 import { DeleteItemButton } from "@/components/admin/DeleteItemButton";
 import { itemHasPublicPage } from "@/lib/admin/public-page";
+
+export const metadata: Metadata = { title: "Редактирование предмета" };
 
 export const dynamic = "force-dynamic";
 
@@ -30,7 +33,7 @@ export default async function EditItemPage({
           <Link
             href={`/item/${item.slug}`}
             target="_blank"
-            className="text-sm text-stone-500 hover:text-stone-900"
+            className="text-sm text-stone-600 hover:text-stone-900"
           >
             Открыть на сайте ↗
           </Link>
@@ -48,13 +51,13 @@ export default async function EditItemPage({
         <h2 className="text-sm font-semibold text-red-700">Опасная зона</h2>
         {!item.published_at && item.status === "draft" ? (
           <>
-            <p className="mb-3 mt-1 text-sm text-red-600">
+            <p className="mb-3 mt-1 text-sm text-red-700">
               Удаление необратимо. Доступно только для черновиков, которых не было на витрине.
             </p>
             <DeleteItemButton id={item.id} />
           </>
         ) : (
-          <p className="mt-1 text-sm text-red-600">
+          <p className="mt-1 text-sm text-red-700">
             Предмет уже был на витрине, у него есть адрес в поиске — удалить его нельзя. Чтобы
             снять с витрины, выберите статус «Архив»: старый адрес будет вести в его раздел.
             Проданные предметы оставляйте в статусе «Продано» — они работают на SEO.

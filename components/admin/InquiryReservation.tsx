@@ -31,8 +31,8 @@ export function InquiryReservation({
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
-  const { canReserve, canSettle, blocked } = failed
-    ? { canReserve: false, canSettle: false, blocked: [] }
+  const { canReserve, canSettle, blocked, soldHere } = failed
+    ? { canReserve: false, canSettle: false, blocked: [], soldHere: false }
     : reservationActions(items);
 
   function act(action: (id: string) => Promise<ActionState>, question?: string) {
@@ -47,14 +47,15 @@ export function InquiryReservation({
 
   return (
     <div data-reservation className="mt-3 rounded-md border border-stone-200 bg-stone-50 p-3">
-      <p className="mb-2 text-xs font-medium uppercase tracking-wide text-stone-500">Предметы заявки</p>
-      {failed && <p className="text-sm text-stone-500">Предметы заявки не загрузились.</p>}
+      <p className="mb-2 text-xs font-medium uppercase tracking-wide text-stone-600">Предметы заявки</p>
+      {failed && <p className="text-sm text-stone-600">Предметы заявки не загрузились.</p>}
       <ul className="space-y-1 text-sm">
         {(failed ? [] : items).map((i) => (
           <li key={i.id} className="flex items-center gap-2">
             <Link href={`/admin/items/${i.id}/edit`} className="hover:underline">{i.title_ru}</Link>
             <StatusBadge status={i.status} />
-            {i.reserved_here && <span className="text-xs text-stone-500">резерв этой заявки</span>}
+            {i.reserved_here && <span className="text-xs text-stone-600">резерв этой заявки</span>}
+            {i.sold_here && <span className="text-xs text-stone-600">продано по этой заявке</span>}
           </li>
         ))}
       </ul>
@@ -79,13 +80,14 @@ export function InquiryReservation({
             </button>
           </>
         )}
+        {soldHere && blocked.length === 0 && <p className="text-sm text-stone-600">Продано по этой заявке.</p>}
         {!canReserve && !canSettle && blocked.length > 0 && (
-          <p className="text-sm text-stone-500">
+          <p className="text-sm text-stone-600">
             Резерв недоступен: {blocked.map((i) => i.title_ru).join(", ")} — не в наличии.
           </p>
         )}
       </div>
-      {error && <p className="mt-2 text-sm text-red-600" role="alert">{error}</p>}
+      {error && <p className="mt-2 text-sm text-red-700" role="alert">{error}</p>}
     </div>
   );
 }

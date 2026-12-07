@@ -23,6 +23,7 @@ import { IMAGE_BUCKET } from "@/lib/images/upload";
 import { logError } from "@/lib/logger";
 import { errorCode } from "@/lib/log-code";
 import { formatItemCount } from "@/lib/format";
+import { safeNextPath } from "@/lib/safe-next-path";
 import type { ItemStatus } from "@/types/database";
 
 export interface ActionState {
@@ -30,6 +31,8 @@ export interface ActionState {
   error?: string;
   /** Поле формы → текст ошибки: форма показывает его у самого поля (форма предмета). */
   fieldErrors?: Record<string, string>;
+  /** Ссылки к тексту ошибки: отказ удаления справочника называет предметы (C-12). */
+  links?: { href: string; label: string }[];
 }
 
 /** «Строки нет»: устаревший id, чужая запись под RLS или неверный id из клиента. */
@@ -64,6 +67,9 @@ const TAXONOMY_LANDING: Partial<Record<TaxonomyTable, string>> = {
 function revalidateFooterSections(table: TaxonomyTable): void {
   if (table === "categories") revalidatePath("/", "layout");
 }
+
+/** Поля предмета для `ItemBefore` (чтение до сохранения): адрес, статус, раздел, эпоха, мастер. */
+const ITEM_BEFORE_SELECT = "slug, status, category:categories(slug), era:eras(slug), maker:makers(slug)";
 
 /** Create or update an item. Hidden `id` decides which. */
 export async function saveItem(
@@ -123,11 +129,12 @@ export async function saveItem(
   if (!slug) return { error: SLUG_ERROR, fieldErrors: { slug: SLUG_ERROR } };
   const supabase = await createClient();
   const { material_ids, technique_ids, ...itemFields } = d;
-  // Адрес до сохранения: при смене slug опубликованного предмета IndexNow узнаёт и старый (308).
-  // Не прочитали — только журнал: сохранение важнее пинга.
+  // Адрес, раздел, эпоха и мастер до сохранения: при смене slug старая карточка и прежние лендинги
+  // сбрасываются, IndexNow узнаёт и старый адрес (308). Не прочитали — только журнал: сохранение
+  // важнее сброса и пинга.
   let before: ItemBefore | null = null;
   if (id) {
-    const { data, error: beforeError } = await supabase.from("items").select("slug, status").eq("id", id).maybeSingle();
+    const { data, error: beforeError } = await supabase.from("items").select(ITEM_BEFORE_SELECT).eq("id", id).maybeSingle();
     // Своё сообщение: сбой этого чтения не путается в журнале с отказом самого сохранения.
     if (beforeError) logError("saveItem prefetch failed", { scope: "saveItem", code: errorCode(beforeError) });
     before = (data as ItemBefore | null) ?? null;
@@ -414,6 +421,23 @@ export async function updateInquiryStatus(
   const next = parseInquiryStatus(status);
   if (!next) return { error: "Не удалось сменить статус" };
   const supabase = await createClient();
+  // После «Продано» (предметы проданы по этой заявке) статус остаётся «Сделка» (C-18): «Отказ» или
+  // «Новая» превратили бы продажу в потерянную сделку с проданными предметами.
+  if (next !== "won") {
+    const { data: sold, error: soldError } = await supabase
+      .from("item_reservations")
+      .select("id")
+      .eq("inquiry_id", id)
+      .eq("close_reason", "sold")
+      .limit(1);
+    if (soldError) {
+      logError("updateInquiryStatus failed", { scope: "updateInquiryStatus", code: errorCode(soldError) });
+      return { error: "Не удалось проверить резерв заявки. Попробуйте ещё раз." };
+    }
+    if (((sold as unknown[] | null) ?? []).length > 0) {
+      return { error: "Предметы проданы по этой заявке — статус остаётся «Сделка»." };
+    }
+  }
   // «Сделка» и «Отказ» закрывают заявку: пока за ней держится предмет, статус меняют кнопки резерва,
   // иначе предмет навсегда остался бы в «Резерве» у закрытой заявки.
   if (next === "won" || next === "lost") {
@@ -508,6 +532,8 @@ export async function updateTaxonomyTerm(
     intro_ru?: string;
     body_ru?: string;
     maker?: MakerFieldsInput;
+    /** Показан ли раздел на витрине — только categories (C-11). */
+    is_visible?: boolean;
   },
 ): Promise<ActionState> {
   try {
@@ -537,6 +563,7 @@ export async function updateTaxonomyTerm(
   if (LANDING_TAXONOMY.includes(table)) {
     patch.body_ru = values.body_ru?.trim() || null;
   }
+  if (table === "categories" && typeof values.is_visible === "boolean") patch.is_visible = values.is_visible;
   if (table === "makers" && values.maker) {
     const maker = makerFieldsSchema.safeParse(values.maker);
     if (!maker.success) return { error: maker.error.issues[0]?.message ?? "Проверьте поля мастера" };
@@ -587,13 +614,17 @@ export async function deleteTaxonomyTerm(
     // 23503 — триггер 0028: запись используется предметами; details — число таких строк.
     if (error.code === "23503") {
       const n = /^\d+$/.test(error.details ?? "") ? Number(error.details) : 0;
+      const links = await termUsers(supabase, table, id);
+      const list = links.length > 0 ? (n > links.length ? " Например:" : ":") : ".";
       return {
         error:
           n > 0
-            ? `Нельзя удалить: запись используется (${formatItemCount(n)}). Сначала выберите для этих предметов другое значение.`
-            : "Нельзя удалить: запись используется предметами. Сначала выберите для них другое значение.",
+            ? `Нельзя удалить: запись используется (${formatItemCount(n)}). Сначала выберите для этих предметов другое значение${list}`
+            : `Нельзя удалить: запись используется предметами. Сначала выберите для них другое значение${list}`,
+        ...(links.length > 0 ? { links } : {}),
       };
     }
+    if (error.code === "42501") return { error: taxonomySaveErrorMessage("42501", "удалить") };
     logError("deleteTaxonomyTerm failed", { scope: "deleteTaxonomyTerm", code: error.code });
     return { error: "Не удалось удалить: сбой сервера. Попробуйте ещё раз." };
   }
@@ -612,9 +643,57 @@ export async function deleteTaxonomyTerm(
   return { ok: true };
 }
 
+/** Сколько предметов назвать в отказе удаления справочника. */
+const TERM_USERS_LIMIT = 5;
+
+/**
+ * Предметы (до пяти), которые используют запись справочника, — ссылками на их редактирование
+ * (C-12): владелец найдёт и архивный предмет, которого не видно на витрине. Не прочитали — без
+ * ссылок (в журнал): отказ удаления от этого не меняется.
+ */
+async function termUsers(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  table: TaxonomyTable,
+  id: string,
+): Promise<{ href: string; label: string }[]> {
+  type Row = { id: string; title_ru: string };
+  let rows: Row[] = [];
+  if (table === "materials" || table === "techniques") {
+    const link = table === "materials" ? "item_materials" : "item_techniques";
+    const column = table === "materials" ? "material_id" : "technique_id";
+    const { data, error } = await supabase.from(link).select("item:items(id, title_ru)").eq(column, id).limit(TERM_USERS_LIMIT);
+    if (error) {
+      logError("deleteTaxonomyTerm users failed", { scope: "deleteTaxonomyTerm", code: errorCode(error) });
+      return [];
+    }
+    rows = ((data as { item: Row | Row[] | null }[] | null) ?? []).flatMap((r) =>
+      Array.isArray(r.item) ? r.item : r.item ? [r.item] : [],
+    );
+  } else {
+    const column = table === "categories" ? "category_id" : table === "eras" ? "era_id" : "maker_id";
+    const { data, error } = await supabase
+      .from("items")
+      .select("id, title_ru")
+      .eq(column, id)
+      .order("title_ru")
+      .limit(TERM_USERS_LIMIT);
+    if (error) {
+      logError("deleteTaxonomyTerm users failed", { scope: "deleteTaxonomyTerm", code: errorCode(error) });
+      return [];
+    }
+    rows = (data as Row[] | null) ?? [];
+  }
+  return rows.map((r) => ({ href: `/admin/items/${r.id}/edit`, label: r.title_ru }));
+}
+
+/**
+ * Новая запись справочника — последней по порядку. Раздел (categories) — скрытым, если владелец не
+ * выбрал иначе (C-11): пустой раздел не появляется плиткой на главной и в подвале. Мастер — сразу в
+ * /brands и в блоке мастеров главной (C-14).
+ */
 export async function createTaxonomyTerm(
   table: "categories" | "eras" | "materials" | "techniques" | "makers",
-  values: { name_ru: string; slug?: string },
+  values: { name_ru: string; slug?: string; is_visible?: boolean },
 ): Promise<ActionState> {
   try {
     await ensureAdmin();
@@ -629,12 +708,33 @@ export async function createTaxonomyTerm(
   const slug = typed.slug ?? slugFromTitle(name);
   if (!slug) return { error: SLUG_ERROR };
   const supabase = await createClient();
-  const { error } = await supabase.from(table).insert({ name_ru: name, slug });
+  const { data: last, error: lastError } = await supabase
+    .from(table)
+    .select("sort_order")
+    .order("sort_order", { ascending: false, nullsFirst: false })
+    .limit(1);
+  if (lastError) {
+    logError("createTaxonomyTerm failed", { scope: "createTaxonomyTerm", code: errorCode(lastError) });
+    return { error: "Не удалось создать: сбой сервера. Попробуйте ещё раз." };
+  }
+  const maxOrder = ((last as { sort_order: number | null }[] | null) ?? [])[0]?.sort_order;
+  const row: Record<string, unknown> = {
+    name_ru: name,
+    slug,
+    sort_order: typeof maxOrder === "number" ? maxOrder + 1 : 0,
+  };
+  if (table === "categories") row.is_visible = values.is_visible === true;
+  const { error } = await supabase.from(table).insert(row);
   if (error) {
     if (unexpected(error)) logError("createTaxonomyTerm failed", { scope: "createTaxonomyTerm", code: errorCode(error) });
+    // В форме добавления поля адреса нет: занятый адрес — это то же название (C-20).
+    if (errorCode(error) === "23505" && !values.slug) return { error: `Такое значение уже есть: «${name}».` };
     return { error: taxonomySaveErrorMessage(errorCode(error), "создать", violatedConstraint(error)) };
   }
   revalidatePath("/admin/taxonomy");
+  // Мастер виден списком на /brands и в блоке мастеров главной; раздел — плиткой на главной.
+  if (table === "makers" || table === "categories") revalidatePath("/");
+  if (table === "makers") revalidatePath("/brands");
   revalidateFooterSections(table);
   return { ok: true };
 }
@@ -738,10 +838,15 @@ export async function deleteTestimonial(id: string): Promise<ActionState> {
   return { ok: true };
 }
 
-export async function signOut(): Promise<void> {
+/**
+ * Выход. `next` из формы (экран «нет доступа») — страница, куда вернёт следующий вход; только путь
+ * этого сайта (`safeNextPath`).
+ */
+export async function signOut(formData?: FormData): Promise<void> {
   const supabase = await createClient();
   // Сбой выхода — только в журнал: владелец всё равно уходит на страницу входа.
   const { error } = await supabase.auth.signOut();
   if (error) logError("signOut failed", { scope: "signOut", code: errorCode(error) });
-  redirect("/login");
+  const next = formData?.get("next");
+  redirect(typeof next === "string" && next ? `/login?next=${encodeURIComponent(safeNextPath(next))}` : "/login");
 }

@@ -6,12 +6,13 @@ import { createTestimonial } from "@/app/(admin)/admin/actions";
 
 const input =
   "w-full rounded-md border border-stone-300 px-2 py-1 text-sm outline-none focus:border-stone-500";
-const lbl = "block text-[11px] uppercase tracking-wide text-stone-400";
+const lbl = "block text-[11px] uppercase tracking-wide text-stone-600";
 
 export function AddTestimonialForm() {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
   const [error, setError] = useState<string | null>(null);
+  const [added, setAdded] = useState(false);
   const [pending, start] = useTransition();
 
   // Не <form action>: React 19 сбрасывает форму после action, и при ошибке
@@ -20,12 +21,15 @@ export function AddTestimonialForm() {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     setError(null);
+    setAdded(false);
     start(async () => {
       const res = await createTestimonial({}, fd);
       if (res.error) {
         setError(res.error);
         return;
       }
+      // Форма очищается — без подтверждения неясно, ушёл ли отзыв (C-20).
+      setAdded(true);
       formRef.current?.reset();
       router.refresh();
     });
@@ -83,7 +87,16 @@ export function AddTestimonialForm() {
         >
           {pending ? "…" : "Добавить"}
         </button>
-        {error && <span className="text-xs text-red-600">{error}</span>}
+        {added && (
+          <span role="status" className="text-xs text-green-700">
+            Добавлено
+          </span>
+        )}
+        {error && (
+          <span role="alert" className="text-xs text-red-700">
+            {error}
+          </span>
+        )}
       </div>
     </form>
   );

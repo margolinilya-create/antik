@@ -21,7 +21,7 @@ import { reservationErrorMessage } from "@/lib/admin/errors";
 const Q = "72000000-0000-4000-8000-000000000001";
 const A = "71000000-0000-4000-8000-000000000001";
 const item = (over: Partial<LinkedItem>): LinkedItem => ({
-  id: A, slug: "vaza", title_ru: "Ваза", status: "in_stock", reserved_here: false, ...over,
+  id: A, slug: "vaza", title_ru: "Ваза", status: "in_stock", reserved_here: false, sold_here: false, ...over,
 });
 
 beforeEach(() => {
@@ -33,7 +33,7 @@ beforeEach(() => {
 describe("reservationActions", () => {
   it("все в наличии — можно резервировать", () => {
     expect(reservationActions([item({}), item({ id: "b", slug: "b" })])).toEqual({
-      canReserve: true, canSettle: false, blocked: [],
+      canReserve: true, canSettle: false, blocked: [], soldHere: false,
     });
   });
   it("резерв этой заявки — «Продано» и «Снять резерв»", () => {
@@ -47,7 +47,7 @@ describe("reservationActions", () => {
     expect(r.blocked).toEqual([sold]);
   });
   it("без предметов — ничего", () => {
-    expect(reservationActions([])).toEqual({ canReserve: false, canSettle: false, blocked: [] });
+    expect(reservationActions([])).toEqual({ canReserve: false, canSettle: false, blocked: [], soldHere: false });
   });
 });
 

@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import { getTaxonomyFull, SEO_TAXONOMY, LANDING_TAXONOMY } from "@/lib/queries/admin";
 import { AddTermForm } from "@/components/admin/AddTermForm";
 import { TaxonomyEditor } from "@/components/admin/TaxonomyEditor";
+
+export const metadata: Metadata = { title: "Справочники" };
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +21,7 @@ export default async function TaxonomyPage() {
   return (
     <div className="space-y-5">
       <h1 className="text-2xl font-semibold">Справочники</h1>
-      <p className="text-sm text-stone-500">
+      <p className="text-sm text-stone-600">
         Категории, эпохи, мастера, материалы и техники — используются в фильтрах
         каталога и SEO-лендингах. Редактируйте название, ЧПУ-slug, порядок и
         SEO-поля; удаление возможно только для неиспользуемых записей.
@@ -38,7 +41,7 @@ export default async function TaxonomyPage() {
               hasBody={LANDING_TAXONOMY.includes(g.table)}
             />
             <div className="mt-4 border-t border-stone-100 pt-4">
-              <AddTermForm table={g.table} />
+              <AddTermForm table={g.table} groupTitle={g.title} />
             </div>
           </section>
         ))}

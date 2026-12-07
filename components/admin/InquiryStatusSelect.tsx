@@ -8,9 +8,12 @@ import { INQUIRY_STATUSES, INQUIRY_STATUS_LABEL } from "@/lib/admin/labels";
 export function InquiryStatusSelect({
   id,
   status,
+  soldHere = false,
 }: {
   id: string;
   status: string;
+  /** Предметы проданы по этой заявке: статус только «Сделка» (C-18, сервер проверяет сам). */
+  soldHere?: boolean;
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -21,6 +24,7 @@ export function InquiryStatusSelect({
       <select
         defaultValue={status}
         disabled={pending}
+        aria-label="Статус заявки"
         onChange={(e) => {
           const el = e.currentTarget;
           const value = el.value;
@@ -34,7 +38,9 @@ export function InquiryStatusSelect({
         className="rounded-md border border-stone-300 bg-white px-2 py-1 text-sm outline-none focus:border-stone-500"
       >
         {INQUIRY_STATUSES.map((v) => (
-          <option key={v} value={v}>{INQUIRY_STATUS_LABEL[v]}</option>
+          <option key={v} value={v} disabled={soldHere && v !== "won"}>
+            {INQUIRY_STATUS_LABEL[v]}
+          </option>
         ))}
       </select>
       {error && (

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { anonClient, localStorageObjectUrl, loginAsOwner } from "./helpers";
+import { VIEWER, anonClient, localStorageObjectUrl, loginAsOwner } from "./helpers";
 
 // Тесты меняют данные локальной БД и возвращают их обратно — строго по очереди.
 test.describe.configure({ mode: "serial" });
@@ -117,16 +117,23 @@ test("справочники: используемую запись удалит
   const used = page.locator(`[data-term="categories:${slug}"]`);
   await expect(used).toBeVisible();
   await used.getByTitle("Удалить").click();
-  await expect(used.getByRole("alert")).toHaveText(
-    /^Нельзя удалить: запись используется \(\d+ предмет[а-я]*\)\. Сначала выберите для этих предметов другое значение\.$/,
+  await expect(used.getByRole("alert")).toContainText(
+    /^Нельзя удалить: запись используется \(\d+ предмет[а-я]*\)\. Сначала выберите для этих предметов другое значение/,
   );
+  // C-12: отказ называет предметы ссылками на их редактирование.
+  const usedBy = used.getByRole("alert").locator('a[href^="/admin/items/"]');
+  await expect(usedBy.first()).toBeVisible();
+  expect(await usedBy.count()).toBeLessThanOrEqual(5);
+  await usedBy.first().click();
+  await page.waitForURL(/\/admin\/items\/[0-9a-f-]+\/edit$/);
+  await page.goto("/admin/taxonomy");
   await page.reload();
   await expect(page.locator(`[data-term="categories:${slug}"]`)).toBeVisible();
 
   const name = `e2e term ${Date.now()}`;
   const techniques = page.locator("section", { has: page.getByRole("heading", { name: "Техники" }) });
   await techniques.getByPlaceholder("Новое значение").fill(name);
-  await techniques.getByRole("button", { name: "+" }).click();
+  await techniques.getByRole("button", { name: "Добавить" }).click();
   const created = techniques.locator("[data-term]", { has: page.locator(`input[value="${name}"]`) });
   await expect(created).toBeVisible();
   await created.getByTitle("Удалить").click();
@@ -200,7 +207,8 @@ test("фото: PNG 3000×1000 уменьшается до 2560×853 и ложи
     expect(box!.height).toBeGreaterThanOrEqual(24);
   }
 
-  await page.getByRole("button", { name: "Удалить", exact: true }).nth(1).click();
+  page.once("dialog", (d) => void d.accept());
+  await page.getByRole("button", { name: "Удалить фото 2" }).click();
   await expect(thumb).toHaveCount(1);
   await expect(page.locator('p[role="alert"]')).toHaveCount(0);
   expect((await page.request.get(removed)).status(), "удалённое фото не открывается по ссылке").not.toBe(200);
@@ -333,6 +341,8 @@ test("предмет: alt-текст фото и быстрая смена ст�
     const row = page.locator("tr", { hasText: title });
     const select = row.getByRole("combobox");
     await expect(select).toHaveValue("draft");
+    // «Архив» и «Черновик» из списка спрашивают подтверждение (C-10).
+    page.on("dialog", (d) => void d.accept());
     let saved = actionDone(page);
     await select.selectOption("archived");
     await saved;
@@ -505,7 +515,10 @@ test("предмет: после «Сохранено» списки показ�
     let done = actionDone(page);
     await page.getByRole("button", { name: "Сохранить" }).click();
     await done;
-    await expect(page.getByText(/^Сохранено/)).toBeVisible();
+    // «Сохранено» появляется только вместе с сохранённой строкой (форма уже перемонтирована и снова
+    // открыта для ввода) — дальше можно печатать: ввод не сотрётся (п. 12 W2-A).
+    await expect(page.getByRole("status")).toHaveText("Сохранено.");
+    await expect(field(page, "subtitle_ru")).toBeEnabled();
     const expectSaved = async () => {
       await expect(field(page, "status")).toHaveValue("archived");
       await expect(field(page, "category_id")).toHaveValue(category!);
@@ -609,7 +622,7 @@ test("адрес (slug): кириллица и пробелы становятс
   const eras = page.locator("section", { has: page.getByRole("heading", { name: "Эпохи" }) });
   const name = `e2e эпоха ${ts}`;
   await eras.getByPlaceholder("Новое значение").fill(name);
-  await eras.getByRole("button", { name: "+" }).click();
+  await eras.getByRole("button", { name: "Добавить" }).click();
   const term = eras.locator("[data-term]", { has: page.locator(`input[value="${name}"]`) });
   await expect(term).toBeVisible();
   try {
@@ -676,4 +689,213 @@ test("журнал: смена обложки не стирает несохра
   await expect(page.getByLabel("Адрес (slug)")).toHaveValue(`vtoraya-versiya-${ts}`);
   await expect(page.getByLabel("Заголовок", { exact: true })).toHaveValue(`Несохранённый заголовок ${ts}`);
   await expect(page.getByLabel("В «Топе журнала» на главной")).toBeChecked();
+});
+
+/** Картинка PNG из холста страницы (base64) — для загрузки фото в тестах. */
+async function canvasPng(page: import("@playwright/test").Page, w = 40, h = 30): Promise<Buffer> {
+  const b64 = await page.evaluate(
+    ([cw, ch]) => {
+      const c = document.createElement("canvas");
+      c.width = cw;
+      c.height = ch;
+      c.getContext("2d")!.fillRect(0, 0, cw, ch);
+      return c.toDataURL("image/png").split(",")[1];
+    },
+    [w, h],
+  );
+  return Buffer.from(b64, "base64");
+}
+
+test("телефон: «Выйти» и «← На сайт» на виду в шапке админки (C-06)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await loginAsOwner(page);
+  for (const path of ["/admin", "/admin/items", "/admin/taxonomy"]) {
+    await page.goto(path);
+    const header = page.locator("header");
+    await expect(header.getByRole("link", { name: "← На сайт" }), path).toBeInViewport();
+    await expect(header.getByRole("button", { name: "Выйти" }), path).toBeInViewport();
+  }
+  await page.locator("header").getByRole("button", { name: "Выйти" }).click();
+  await page.waitForURL((u) => u.pathname === "/login");
+  await page.goto("/admin");
+  await page.waitForURL((u) => u.pathname === "/login");
+});
+
+test("телефон: таблица предметов — своя прокрутка, статус и «Редактировать» достижимы (C-07)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await loginAsOwner(page);
+  await page.goto("/admin/items");
+  const wrap = page.locator("[data-items-table]");
+  await expect(wrap).toBeVisible();
+  const box = await wrap.evaluate((el) => ({
+    scroll: el.scrollWidth,
+    client: el.clientWidth,
+    overflowX: getComputedStyle(el).overflowX,
+  }));
+  // Таблица шире экрана — у обёртки своя прокрутка (пальцем), а не обрезка.
+  if (box.scroll > box.client) expect(["auto", "scroll"]).toContain(box.overflowX);
+  const row = wrap.locator("tbody tr").first();
+  await wrap.evaluate((el) => el.scrollTo({ left: el.scrollWidth }));
+  await expect(row.getByRole("link", { name: "Редактировать" })).toBeInViewport();
+  await expect(row.getByRole("combobox")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth)).toBe(true);
+  await row.getByRole("link", { name: "Редактировать" }).click();
+  await page.waitForURL(/\/admin\/items\/[0-9a-f-]+\/edit$/);
+});
+
+test("подтверждение: удаление фото и «Архив» / «Черновик» из списка (C-10)", async ({ page }) => {
+  await loginAsOwner(page);
+  const title = `e2e-подтверждение-${Date.now()}`;
+  const editUrl = await createDraft(page, title);
+  try {
+    const png = await canvasPng(page);
+    await page.locator('input[type="file"]').setInputFiles({ name: "one.png", mimeType: "image/png", buffer: png });
+    const thumb = page.locator("[data-image-size]");
+    await expect(thumb).toHaveCount(1);
+
+    // «Отмена» — фото остаётся и после перезагрузки.
+    let asked = "";
+    page.once("dialog", (d) => {
+      asked = d.message();
+      void d.dismiss();
+    });
+    await page.getByRole("button", { name: "Удалить фото 1" }).click();
+    expect(asked).toContain("Удалить фото");
+    await page.reload();
+    await expect(thumb).toHaveCount(1);
+
+    // «ОК» — фото удалено.
+    page.once("dialog", (d) => void d.accept());
+    await page.getByRole("button", { name: "Удалить фото 1" }).click();
+    await expect(thumb).toHaveCount(0);
+
+    // Быстрый статус: «В наличии» → «Архив» спрашивает; «Отмена» оставляет прежний статус.
+    await page.goto(`/admin/items?q=${encodeURIComponent(title)}`);
+    const select = page.locator("tr", { hasText: title }).getByRole("combobox");
+    await expect(select).toHaveValue("draft");
+    asked = "";
+    page.once("dialog", (d) => {
+      asked = d.message();
+      void d.dismiss();
+    });
+    await select.selectOption("archived");
+    expect(asked).toContain("Архив");
+    await expect(select).toHaveValue("draft");
+    await page.reload();
+    await expect(page.locator("tr", { hasText: title }).getByRole("combobox")).toHaveValue("draft");
+
+    // «ОК» — архив; обратно в «Черновик» — тоже с вопросом. Безвредные смены (в наличии, резерв,
+    // продано) без вопроса — юнит-тест: здесь они вывели бы предмет на витрину посреди прогона.
+    page.once("dialog", (d) => void d.accept());
+    let saved = actionDone(page);
+    await page.locator("tr", { hasText: title }).getByRole("combobox").selectOption("archived");
+    await saved;
+    await page.reload();
+    await expect(page.locator("tr", { hasText: title }).getByRole("combobox")).toHaveValue("archived");
+    asked = "";
+    page.once("dialog", (d) => {
+      asked = d.message();
+      void d.accept();
+    });
+    saved = actionDone(page);
+    await page.locator("tr", { hasText: title }).getByRole("combobox").selectOption("draft");
+    await saved;
+    expect(asked).toContain("Черновик");
+    await page.reload();
+    await expect(page.locator("tr", { hasText: title }).getByRole("combobox")).toHaveValue("draft");
+  } finally {
+    await removeDraft(page, editUrl);
+  }
+});
+
+test("фото и обложка: загрузка доступна с клавиатуры, фокус виден (C-09)", async ({ page }) => {
+  await loginAsOwner(page);
+  const editUrl = await createDraft(page, `e2e-клавиатура-${Date.now()}`);
+  try {
+    const input = page.locator('input[type="file"]');
+    await input.focus();
+    await expect(input).toBeFocused();
+    expect(await input.evaluate((el) => getComputedStyle(el).display)).not.toBe("none");
+    // Tab с предыдущего элемента приходит в поле загрузки.
+    await page.getByText("Обложка — первое фото", { exact: false }).click();
+    let reached = false;
+    for (let i = 0; i < 5 && !reached; i++) {
+      await page.keyboard.press("Tab");
+      reached = await input.evaluate((el) => el === document.activeElement);
+    }
+    expect(reached, "Tab доходит до «+ Добавить фото»").toBe(true);
+    const ring = await page.locator("label", { has: input }).evaluate((el) => getComputedStyle(el).boxShadow);
+    expect(ring, "видимое кольцо фокуса").not.toBe("none");
+  } finally {
+    await removeDraft(page, editUrl);
+  }
+});
+
+test("нет роли админа: понятное сообщение и «Выйти», адрес возврата сохраняется (C-15)", async ({ page }) => {
+  await page.goto("/admin/inquiries?type=question");
+  await page.waitForURL((u) => u.pathname === "/login");
+  expect(new URL(page.url()).searchParams.get("next")).toBe("/admin/inquiries");
+  await page.locator('input[name="email"]').fill(VIEWER.email);
+  await page.locator('input[name="password"]').fill(VIEWER.password);
+  await page.getByRole("button", { name: "Войти" }).click();
+  await page.waitForURL((u) => u.pathname === "/admin/inquiries");
+  await expect(page.getByRole("heading", { name: "У этой учётной записи нет доступа к админке" })).toBeVisible();
+  await expect(page.getByText(VIEWER.email)).toBeVisible();
+  // Ни меню, ни данных админки.
+  await expect(page.getByRole("link", { name: "Заявки" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Выйти" }).click();
+  await page.waitForURL((u) => u.pathname === "/login");
+  expect(new URL(page.url()).searchParams.get("next")).toBe("/admin/inquiries");
+});
+
+test("404 в админке: меню на месте, текст админки (C-16)", async ({ page }) => {
+  await loginAsOwner(page);
+  for (const path of ["/admin/items/00000000-0000-4000-8000-000000000000/edit", "/admin/net-takoj-stranicy"]) {
+    const res = await page.goto(path);
+    expect(res?.status(), path).toBe(404);
+    await expect(page.getByRole("heading", { name: "Запись не найдена" }), path).toBeVisible();
+    await expect(page.getByRole("link", { name: "Предметы" }).first(), path).toBeVisible();
+    await expect(page.getByText("Возможно, предмет продан"), path).toHaveCount(0);
+  }
+});
+
+test("новая категория скрыта и последняя; видимость переключается в справочнике (C-11)", async ({ page }) => {
+  await loginAsOwner(page);
+  page.on("dialog", (d) => void d.accept());
+  await page.goto("/admin/taxonomy");
+  const categories = page.locator("section", { has: page.getByRole("heading", { name: "Категории" }) });
+  const name = `E2E Раздел ${Date.now()}`;
+  await categories.getByLabel("Новое значение: Категории").fill(name);
+  await categories.getByRole("button", { name: "Добавить" }).click();
+  const created = categories.locator("[data-term]", { has: page.locator(`input[value="${name}"]`) });
+  await expect(created).toBeVisible();
+  // Последняя в списке и не на витрине.
+  await expect(categories.locator("[data-term]").last()).toHaveAttribute("data-term", (await created.getAttribute("data-term"))!);
+  const slug = (await created.getAttribute("data-term"))!.split(":")[1];
+  try {
+    await created.getByRole("button", { name: `Подробнее: ${name}` }).click();
+    const visible = created.getByLabel("Показывать на витрине");
+    await expect(visible).not.toBeChecked();
+    const home = await page.request.get("/");
+    expect(await home.text()).not.toContain(`/category/${slug}"`);
+    // Включаем — раздел на главной и в подвале; выключаем обратно.
+    await visible.check();
+    await created.getByRole("button", { name: "Сохранить" }).click();
+    const fresh = categories.locator(`[data-term="categories:${slug}"]`);
+    await fresh.getByRole("button", { name: `Подробнее: ${name}` }).click();
+    await expect(fresh.getByLabel("Показывать на витрине")).toBeChecked();
+    await expect.poll(async () => (await (await page.request.get("/")).text()).includes(`/category/${slug}"`)).toBe(true);
+  } finally {
+    await page.goto("/admin/taxonomy");
+    await categories.locator(`[data-term="categories:${slug}"]`).getByTitle("Удалить").click();
+    await expect(categories.locator(`[data-term="categories:${slug}"]`)).toHaveCount(0);
+  }
+});
+
+test("предметы: фильтр «Архив» (C-12)", async ({ page }) => {
+  await loginAsOwner(page);
+  await page.goto("/admin/items");
+  await page.getByRole("link", { name: "Архив", exact: true }).click();
+  await expect(page).toHaveURL(/status=archived/);
+  await expect(page.getByRole("link", { name: "Архив", exact: true })).toHaveAttribute("aria-current", "page");
 });

@@ -35,10 +35,16 @@ const ITEM_TEMPLATES = [
   "/(storefront)/maker/[slug]",
 ];
 
-/** Предмет до сохранения: старый адрес нужен IndexNow, если slug сменился. */
+/**
+ * Предмет до сохранения: старый адрес (IndexNow и сброс кеша — C-13) и прежние раздел, эпоха и мастер
+ * (их лендинги, откуда предмет ушёл, тоже сбрасываются).
+ */
 export interface ItemBefore {
   slug: string;
   status: ItemStatus;
+  category?: Slug;
+  era?: Slug;
+  maker?: Slug;
 }
 
 /**
@@ -86,15 +92,21 @@ export async function revalidateItems(
     return;
   }
   const rows = (data as ItemRevalidateRow[] | null) ?? [];
-  for (const r of rows) {
-    revalidatePath(`/item/${r.slug}`);
+  const paths = new Set<string>();
+  const add = (r: { slug: string; category?: Slug; era?: Slug; maker?: Slug }) => {
+    paths.add(`/item/${r.slug}`);
     const category = slugOf(r.category);
     const era = slugOf(r.era);
     const maker = slugOf(r.maker);
-    if (category) revalidatePath(`/category/${category}`);
-    if (era) revalidatePath(`/era/${era}`);
-    if (maker) revalidatePath(`/maker/${maker}`);
-  }
+    if (category) paths.add(`/category/${category}`);
+    if (era) paths.add(`/era/${era}`);
+    if (maker) paths.add(`/maker/${maker}`);
+  };
+  for (const r of rows) add(r);
+  // Старый адрес после смены slug отдавал бы закешированную страницу (200, HIT), пока proxy не
+  // обновит карту редиректов (до 5 мин); лендинг, откуда предмет ушёл, — до плановой ISR (C-13).
+  if (before) add(before);
+  for (const p of paths) revalidatePath(p);
   const items = itemIndexNowPaths(rows, before);
   after(() => pingIndexNow(["/", "/catalog", ...items]));
 }

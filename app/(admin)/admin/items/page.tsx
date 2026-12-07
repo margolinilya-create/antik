@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
@@ -9,6 +10,8 @@ import { formatPrice, statusLabel } from "@/lib/format";
 import { ItemStatusQuickSelect } from "@/components/admin/ItemStatusQuickSelect";
 import type { Currency, ItemStatus } from "@/types/database";
 
+export const metadata: Metadata = { title: "Предметы" };
+
 export const dynamic = "force-dynamic";
 
 const FILTERS: { value: string; label: string }[] = [
@@ -17,6 +20,7 @@ const FILTERS: { value: string; label: string }[] = [
   { value: "in_stock", label: "В наличии" },
   { value: "reserved", label: "В резерве" },
   { value: "sold", label: "Продано" },
+  { value: "archived", label: "Архив" },
 ];
 
 export default async function AdminItemsPage({
@@ -34,7 +38,7 @@ export default async function AdminItemsPage({
     <div className="space-y-5">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Предметы
-          <span className="ml-2 text-sm font-normal text-stone-400">{total}</span>
+          <span className="ml-2 text-sm font-normal text-stone-600">{total}</span>
         </h1>
         <Link
           href="/admin/items/new"
@@ -56,6 +60,7 @@ export default async function AdminItemsPage({
               <Link
                 key={f.value}
                 href={qs ? `/admin/items?${qs}` : "/admin/items"}
+                aria-current={active ? "page" : undefined}
                 className={`rounded-full border px-3 py-1 ${
                   active
                     ? "border-stone-900 bg-stone-900 text-white"
@@ -67,10 +72,12 @@ export default async function AdminItemsPage({
             );
           })}
         </div>
-        <form className="flex gap-2">
+        <form role="search" className="flex gap-2">
           {status && <input type="hidden" name="status" value={status} />}
           <input
             name="q"
+            type="search"
+            aria-label="Поиск предметов по названию"
             defaultValue={q ?? ""}
             placeholder="Поиск по названию…"
             className="w-44 rounded-md border border-stone-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-stone-500"
@@ -84,14 +91,19 @@ export default async function AdminItemsPage({
         </form>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-stone-200 bg-white">
-        <table className="w-full text-sm">
-          <thead className="border-b border-stone-200 bg-stone-50 text-left text-stone-500">
+      {/* На телефоне таблица шире экрана: у обёртки своя горизонтальная прокрутка (C-07) — статус,
+          цена и «Редактировать» достижимы пальцем, страница вбок не едет. relative: скрытая подпись
+          колонки (sr-only, position: absolute) иначе выходила бы за обёртку и раздвигала документ. */}
+      <div data-items-table className="relative overflow-x-auto overscroll-x-contain rounded-lg border border-stone-200 bg-white">
+        <table className="w-full min-w-[36rem] text-sm">
+          <thead className="border-b border-stone-200 bg-stone-50 text-left text-stone-600">
             <tr>
               <th className="px-4 py-2 font-medium">Предмет</th>
               <th className="px-4 py-2 font-medium">Статус</th>
               <th className="px-4 py-2 font-medium">Цена</th>
-              <th className="px-4 py-2 font-medium"></th>
+              <th className="px-4 py-2 font-medium">
+                <span className="sr-only">Действия</span>
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-stone-100">
@@ -117,7 +129,7 @@ export default async function AdminItemsPage({
                       >
                         {it.title_ru}
                       </Link>
-                      <span className="ml-2 text-xs text-stone-400">/{it.slug}</span>
+                      <span className="ml-2 text-xs text-stone-600">/{it.slug}</span>
                     </div>
                   </div>
                 </td>
@@ -125,6 +137,7 @@ export default async function AdminItemsPage({
                   <ItemStatusQuickSelect
                     id={it.id}
                     slug={it.slug}
+                    title={it.title_ru}
                     status={it.status as ItemStatus}
                   />
                 </td>
@@ -134,7 +147,7 @@ export default async function AdminItemsPage({
                 <td className="px-4 py-2.5 text-right">
                   <Link
                     href={`/admin/items/${it.id}/edit`}
-                    className="text-stone-500 hover:text-stone-900"
+                    className="text-stone-600 hover:text-stone-900"
                   >
                     Редактировать
                   </Link>
@@ -143,7 +156,7 @@ export default async function AdminItemsPage({
             ))}
             {items.length === 0 && (
               <tr>
-                <td colSpan={4} className="px-4 py-10 text-center text-stone-500">
+                <td colSpan={4} className="px-4 py-10 text-center text-stone-600">
                   {q
                     ? `Ничего не найдено по запросу «${q}».`
                     : status

@@ -64,7 +64,7 @@ describe("InquiryReservation: предметы заявки не загрузи�
   });
 
   it("без сбоя — кнопка «Зарезервировать», как раньше", () => {
-    const items = [{ id: "i1", slug: "vaza", title_ru: "Ваза", status: "in_stock" as const, reserved_here: false }];
+    const items = [{ id: "i1", slug: "vaza", title_ru: "Ваза", status: "in_stock" as const, reserved_here: false, sold_here: false }];
     act(() => root.render(createElement(InquiryReservation, { inquiryId: "q1", items })));
     expect(host.textContent).not.toContain("не загрузились");
     expect([...host.querySelectorAll("button")].map((b) => b.textContent?.trim())).toEqual(["Зарезервировать"]);

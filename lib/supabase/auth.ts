@@ -1,8 +1,12 @@
 import "server-only";
-import { redirect } from "next/navigation";
+import { headers } from "next/headers";
+import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { logError } from "@/lib/logger";
 import { errorCode } from "@/lib/log-code";
+import { isSignedOut } from "@/lib/supabase/auth-errors";
+import { ADMIN_PATH_HEADER } from "@/lib/admin/request-path";
+import { safeNextPath } from "@/lib/safe-next-path";
 
 export interface AdminUser {
   id: string;
@@ -12,16 +16,20 @@ export interface AdminUser {
 }
 
 /**
- * 4xx от Auth — «не вошёл»: нет сессии (AuthSessionMissingError, 400), токен истёк или подделан
- * (AuthApiError 401/403), сессия завершена. Сеть (AuthRetryableFetchError, status 0), 5xx и ответ
- * без статуса (AuthUnknownError) — сбой сервера: о нём владелец должен узнать из журнала.
+ * Кто открыл админку:
+ * - `admin` — владелец или менеджер;
+ * - `signed-out` — нет сессии (4xx от Auth: нет сессии, токен истёк или подделан);
+ * - `forbidden` — вошёл, но роли админа нет (или нет строки профиля);
+ * - `error` — Auth или БД не ответили (сеть, 5xx, сбой чтения профиля). Это не «нет роли»: админка
+ *   показывает «Не удалось загрузить данные», а не форму входа (W1-D2). Сбой — в журнал (scope, code).
  */
-function isSignedOut(error: { status?: number }): boolean {
-  return typeof error.status === "number" && error.status >= 400 && error.status < 500;
-}
+export type AdminGate =
+  | { kind: "admin"; admin: AdminUser }
+  | { kind: "signed-out" }
+  | { kind: "forbidden"; email: string | null }
+  | { kind: "error" };
 
-/** Returns the current admin (owner/manager) or null. Любой сбой — null (закрыто), сбои — в журнал. */
-export async function getAdminUser(): Promise<AdminUser | null> {
+export async function getAdminGate(): Promise<AdminGate> {
   const supabase = await createClient();
   const {
     data: { user },
@@ -29,32 +37,61 @@ export async function getAdminUser(): Promise<AdminUser | null> {
   } = await supabase.auth.getUser();
   if (authError && !isSignedOut(authError)) {
     logError("getAdminUser failed", { scope: "getAdminUser", code: errorCode(authError) });
+    return { kind: "error" };
   }
-  if (!user) return null;
+  if (!user) return { kind: "signed-out" };
 
   const { data: profile, error: profileError } = await supabase
     .from("profiles")
     .select("role, full_name")
     .eq("id", user.id)
     .maybeSingle();
-  if (profileError) logError("getAdminUser failed", { scope: "getAdminUser", code: errorCode(profileError) });
+  if (profileError) {
+    logError("getAdminUser failed", { scope: "getAdminUser", code: errorCode(profileError) });
+    return { kind: "error" };
+  }
 
   const role = (profile as { role?: string } | null)?.role;
-  if (role !== "owner" && role !== "manager") return null;
+  if (role !== "owner" && role !== "manager") return { kind: "forbidden", email: user.email ?? null };
 
   return {
-    id: user.id,
-    email: user.email ?? null,
-    role,
-    full_name: (profile as { full_name?: string } | null)?.full_name ?? null,
+    kind: "admin",
+    admin: {
+      id: user.id,
+      email: user.email ?? null,
+      role,
+      full_name: (profile as { full_name?: string } | null)?.full_name ?? null,
+    },
   };
 }
 
-/** Guard for admin pages — redirects to /login if not an admin. */
+/** Returns the current admin (owner/manager) or null. Любой сбой — null (закрыто), сбои — в журнал. */
+export async function getAdminUser(): Promise<AdminUser | null> {
+  const gate = await getAdminGate();
+  return gate.kind === "admin" ? gate.admin : null;
+}
+
+/**
+ * Запрошенная страница админки (заголовок ставит proxy.ts) — для `next` на странице входа. Только
+ * путь этого сайта (`safeNextPath`), иначе /admin.
+ */
+export async function adminRequestPath(): Promise<string> {
+  return safeNextPath((await headers()).get(ADMIN_PATH_HEADER));
+}
+
+/** Адрес входа с возвратом на запрошенную страницу админки. */
+export const loginHref = (next: string): string => `/login?next=${encodeURIComponent(next)}`;
+
+/**
+ * Guard for admin pages. Без сессии — на вход с запрошенной страницей в `next`. Без роли админа (или
+ * при сбое проверки) — 404 страницы: экран «нет доступа» / «не удалось загрузить» рисует layout, а
+ * редирект на вход здесь гонял бы вошедшего по кругу.
+ */
 export async function requireAdmin(): Promise<AdminUser> {
-  const admin = await getAdminUser();
-  if (!admin) redirect("/login?next=/admin");
-  return admin;
+  const gate = await getAdminGate();
+  if (gate.kind === "signed-out") redirect(loginHref(await adminRequestPath()));
+  if (gate.kind !== "admin") notFound();
+  return gate.admin;
 }
 
 /** Отказ в доступе к server action или route handler админки. */
