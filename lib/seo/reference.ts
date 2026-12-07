@@ -3,7 +3,7 @@ import { stripBrand } from "@/lib/seo/title";
 import { formatYears } from "@/lib/reference/years";
 import { COLORS, MARK_TYPES } from "@/lib/reference/vocab";
 import type { CountryInfo } from "@/lib/reference/countries";
-import type { FactoryReference, MarkDetail } from "@/lib/reference/types";
+import type { ClueDetail, FactoryReference, MarkDetail } from "@/lib/reference/types";
 
 // Заголовки и правила индексации справочника марок. Бренд в title не пишем: его
 // добавляет шаблон корневого layout (`%s — RELIQUA`).
@@ -19,6 +19,11 @@ export function isMarkIndexable(
     (m.description_ru?.trim().length ?? 0) >= MIN_DESCRIPTION_CHARS &&
     m.sources.length > 0
   );
+}
+
+/** Датирующая надпись индексируется по тому же порогу, что и марка: свой текст и источник. */
+export function isClueIndexable(c: Pick<ClueDetail, "explanation_ru" | "sources">): boolean {
+  return (c.explanation_ru?.trim().length ?? 0) >= MIN_DESCRIPTION_CHARS && c.sources.length > 0;
 }
 
 const years = (m: Pick<MarkDetail, "year_from" | "year_to" | "is_approximate">) =>

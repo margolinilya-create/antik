@@ -55,3 +55,65 @@ export const MOTIFS: Record<string, string> = {
 export const isColor = (s: string): boolean => Object.hasOwn(COLORS, s);
 export const isMotif = (s: string): boolean => Object.hasOwn(MOTIFS, s);
 export const isMarkType = (s: string): s is MarkType => Object.hasOwn(MARK_TYPES, s);
+
+// Словари админки справочника (значения — как в enum / CHECK миграции 0030).
+
+/** Что подтверждает источник (mark_sources.supports и др.). */
+export const SUPPORTS: Record<string, string> = {
+  years: "Годы",
+  inscription: "Надпись",
+  description: "Описание",
+  dating: "Датировка",
+  placement: "Где ставилась",
+  fakes: "Подделки",
+  history: "История фабрики",
+};
+
+export const SOURCE_KINDS: Record<string, string> = {
+  museum: "Музей",
+  book: "Книга",
+  article: "Статья",
+  archive: "Архив",
+  web: "Сайт",
+};
+
+export const SOURCE_RELIABILITY: Record<string, string> = {
+  primary: "Первоисточник",
+  authoritative: "Авторитетный",
+  secondary: "Вторичный",
+};
+
+export const MAKER_KINDS: Record<string, string> = {
+  factory: "Фабрика",
+  decorator: "Мастерская росписи",
+  retailer: "Торговый дом",
+  reign: "Марка правления",
+};
+
+export const REFERENCE_STATUSES: Record<string, string> = {
+  draft: "Черновик",
+  review: "На проверке",
+  published: "Опубликовано",
+};
+
+export const MAKER_RELATIONS: Record<string, string> = {
+  acquired: "приобрела",
+  renamed: "переименована в",
+  successor: "преемник —",
+  branch: "филиал —",
+  decorated_for: "расписывала фарфор фабрики",
+};
+
+/** Лицензии Commons, с которыми фото марки можно взять к себе (спека: PD, CC0, CC BY, CC BY-SA). */
+export const COMMONS_LICENSES = [
+  "Public domain",
+  "CC0 1.0",
+  "CC BY 2.0",
+  "CC BY 2.5",
+  "CC BY 3.0",
+  "CC BY 4.0",
+  "CC BY-SA 2.0",
+  "CC BY-SA 2.5",
+  "CC BY-SA 3.0",
+  "CC BY-SA 4.0",
+] as const;

@@ -16,6 +16,7 @@ const EXPECTED_CODES: ReadonlySet<string> = new Set([
   "RQ002",
   "RQ003",
   "RQ004",
+  "RF001",
 ]);
 
 /** Ожидаемый ли это отказ (тогда в журнал не пишем). Нет кода — сбой. */
@@ -102,11 +103,48 @@ export function taxonomySaveErrorMessage(
   constraint?: string | null,
 ): string {
   if (code === "23505") return "Такой адрес (slug) уже занят — укажите другой.";
+  if (code === "23514" && constraint === RESERVED_FACTORY_SLUG) return RESERVED_FACTORY_SLUG_MESSAGE;
   if (code === "23514" && isSlugConstraint(constraint)) return SLUG_CHECK_MESSAGE;
   return isFieldError(code)
     ? `Не удалось ${verb}. Проверьте поля.`
     : `Не удалось ${verb}: сбой сервера. Попробуйте ещё раз.`;
 }
+
+/** Адреса strana и priznaki у фабрик заняты страницами справочника (0030). */
+const RESERVED_FACTORY_SLUG = "makers_reference_slug_reserved";
+const RESERVED_FACTORY_SLUG_MESSAGE = "Адреса strana и priznaki заняты справочником марок — выберите другой.";
+
+/**
+ * Ошибка сохранения в справочнике марок (марка, надпись, источник, фабрика): текст и поле формы.
+ * 23505 и CHECK различаются по имени ограничения; прочие классы 22/23 — «Проверьте поля».
+ */
+export function referenceSaveError(error: unknown): { error: string; field?: string } {
+  const code = errorCodeOf(error);
+  const constraint = violatedConstraint(error);
+  if (code === "23505") {
+    if (constraint === "marks_maker_slug_key") return { error: "Такой адрес (slug) уже есть у этой фабрики.", field: "slug" };
+    if (constraint?.endsWith("slug_key")) return { error: "Такой адрес (slug) уже занят.", field: "slug" };
+    return { error: "Такая запись уже есть." };
+  }
+  if (code === "23514") {
+    if (constraint === RESERVED_FACTORY_SLUG) return { error: RESERVED_FACTORY_SLUG_MESSAGE, field: "slug" };
+    if (constraint?.endsWith("_years_order")) {
+      const field = constraint.startsWith("makers") ? "active_to" : "year_to";
+      return { error: "«Год до» не может быть раньше «Год от»", field };
+    }
+    if (isSlugConstraint(constraint)) return { error: SLUG_CHECK_MESSAGE, field: "slug" };
+  }
+  if (code === "23503") return { error: "Связанная запись не найдена — обновите страницу." };
+  if (code === "42501") return { error: "Нет доступа" };
+  return {
+    error: isFieldError(code) ? "Не удалось сохранить. Проверьте поля." : "Не удалось сохранить: сбой сервера. Попробуйте ещё раз.",
+  };
+}
+
+const errorCodeOf = (error: unknown): string | null => {
+  const code = (error as { code?: unknown } | null | undefined)?.code;
+  return typeof code === "string" ? code : null;
+};
 
 /** Ошибки RPC резерва (0025). details — названия занятых предметов из RQ002. */
 export function reservationErrorMessage(code?: string | null, details?: string | null): string {

@@ -1,0 +1,73 @@
+// Пути витрины, которые сбрасывает правка справочника марок в админке, и адреса для IndexNow.
+// Шаблоны — с route group (CLAUDE.md §8): без неё revalidatePath ничего не сбрасывает.
+
+export const FACTORY_TEMPLATE = "/(storefront)/marki/[maker]";
+export const MARK_TEMPLATE = "/(storefront)/marki/[maker]/[mark]";
+export const COUNTRY_TEMPLATE = "/(storefront)/marki/strana/[country]";
+export const CLUE_TEMPLATE = "/(storefront)/marki/priznaki/[slug]";
+
+export interface ReferencePaths {
+  /** Для revalidatePath: адреса и шаблоны страниц. */
+  revalidate: string[];
+  /** Для IndexNow: только адреса опубликованного (пусто у черновика). */
+  ping: string[];
+}
+
+const uniq = (xs: (string | null | undefined | false)[]): string[] => [
+  ...new Set(xs.filter((x): x is string => typeof x === "string" && x.length > 0)),
+];
+
+const countries = (slugs: readonly string[]) => slugs.map((s) => `/marki/strana/${s}`);
+
+export function markPaths(p: {
+  makerSlug: string;
+  slug: string;
+  oldMakerSlug?: string | null;
+  oldSlug?: string | null;
+  countrySlugs: readonly string[];
+  published: boolean;
+}): ReferencePaths {
+  const current = `/marki/${p.makerSlug}/${p.slug}`;
+  const oldMaker = p.oldMakerSlug ?? p.makerSlug;
+  const old = `/marki/${oldMaker}/${p.oldSlug ?? p.slug}`;
+  const moved = old !== current;
+  return {
+    revalidate: uniq([
+      "/marki",
+      "/sitemap.xml",
+      `/marki/${p.makerSlug}`,
+      current,
+      moved && `/marki/${oldMaker}`,
+      moved && old,
+      ...countries(p.countrySlugs),
+      CLUE_TEMPLATE,
+      "/admin/marks",
+    ]),
+    ping: p.published ? uniq([current, `/marki/${p.makerSlug}`, moved && old]) : [],
+  };
+}
+
+export function cluePaths(p: { slug: string; oldSlug?: string | null; published: boolean }): ReferencePaths {
+  const current = `/marki/priznaki/${p.slug}`;
+  const old = p.oldSlug && p.oldSlug !== p.slug ? `/marki/priznaki/${p.oldSlug}` : null;
+  return {
+    revalidate: uniq(["/marki/priznaki", current, old, "/sitemap.xml", MARK_TEMPLATE, "/admin/clues"]),
+    ping: p.published ? uniq([current, "/marki/priznaki", old]) : [],
+  };
+}
+
+export function factoryPaths(p: { slug: string; countrySlugs: readonly string[]; published: boolean }): ReferencePaths {
+  return {
+    revalidate: uniq([
+      "/marki",
+      "/sitemap.xml",
+      `/marki/${p.slug}`,
+      `/maker/${p.slug}`,
+      "/brands",
+      ...countries(p.countrySlugs),
+      MARK_TEMPLATE,
+      "/admin/factories",
+    ]),
+    ping: p.published ? uniq([`/marki/${p.slug}`]) : [],
+  };
+}

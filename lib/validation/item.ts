@@ -14,7 +14,7 @@ const blank = (v: unknown) => v == null || (typeof v === "string" && v.trim() ==
 const numberIn = z.union([z.string(), z.number(), z.null()]).optional();
 
 /** Необязательное целое от 1 до max (max — функция: текущий год считается при проверке). */
-const optPositiveInt = (max: number | (() => number), message: (max: number) => string) =>
+export const optPositiveInt = (max: number | (() => number), message: (max: number) => string) =>
   numberIn.transform((v, ctx) => {
     if (blank(v)) return null;
     const n = Number(typeof v === "string" ? v.trim() : v);
@@ -28,7 +28,7 @@ const optPositiveInt = (max: number | (() => number), message: (max: number) => 
 
 const dimension = (label: string) =>
   optPositiveInt(DIM_MAX_MM, (max) => `${label}: целое число от 1 до ${groups(max)} мм`);
-const year = (label: string) =>
+export const optionalYear = (label: string) =>
   optPositiveInt(
     () => new Date().getFullYear(),
     (max) => `${label}: целое число от ${YEAR_MIN} до ${max}`,
@@ -53,7 +53,7 @@ const optStr = z
   });
 
 /** Нет ошибок у этих полей — значит, их значения уже разобраны и межполевую проверку можно делать. */
-const fieldsValid = (issues: readonly { path?: readonly PropertyKey[] }[], keys: readonly string[]) =>
+export const fieldsValid = (issues: readonly { path?: readonly PropertyKey[] }[], keys: readonly string[]) =>
   !issues.some((i) => keys.includes(String(i.path?.[0])));
 
 export const itemSchema = z.object({
@@ -71,8 +71,8 @@ export const itemSchema = z.object({
   condition_note_ru: optStr,
   provenance_ru: optStr,
   year_made_text: optStr,
-  year_made_from: year("Год от"),
-  year_made_to: year("Год до"),
+  year_made_from: optionalYear("Год от"),
+  year_made_to: optionalYear("Год до"),
   length_mm: dimension("Длина"),
   height_mm: dimension("Высота"),
   width_mm: dimension("Ширина"),
