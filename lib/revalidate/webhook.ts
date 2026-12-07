@@ -22,7 +22,13 @@ const PREFIX: Record<string, string> = {
 const EXTRA: Record<string, string[]> = {
   // Лендинги показывают предметы. Шаблон — путь к файлу страницы, с route group:
   // без неё revalidatePath(p, "page") сбрасывает тег, которого у страниц нет.
-  items: ["/(storefront)/category/[slug]", "/(storefront)/era/[slug]", "/(storefront)/maker/[slug]"],
+  // /brands: мастера с предметами идут первыми, у пустых — «Сейчас нет в наличии».
+  items: [
+    "/(storefront)/category/[slug]",
+    "/(storefront)/era/[slug]",
+    "/(storefront)/maker/[slug]",
+    "/brands",
+  ],
   makers: ["/brands"],
   journal_posts: ["/journal"],
 };
@@ -40,6 +46,14 @@ export function pathsForWebhook(p: DbWebhook): string[] {
     if (typeof s === "string" && SLUG.test(s)) slugs.add(s);
   }
   return ["/", "/catalog", "/sitemap.xml", ...extra, ...[...slugs].map((s) => prefix + s)];
+}
+
+/**
+ * Layout, которые надо сбросить целиком (`revalidatePath(p, "layout")`): колонка «Разделы» в
+ * подвале витрины есть на каждой ISR-странице, поэтому правка раздела сбрасывает layout «/».
+ */
+export function layoutsForWebhook(p: DbWebhook): string[] {
+  return p.table === "categories" ? ["/"] : [];
 }
 
 const sha256 = (v: string) => createHash("sha256").update(v).digest();

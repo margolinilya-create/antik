@@ -2,7 +2,7 @@ import { revalidatePath } from "next/cache";
 import { after, NextResponse, type NextRequest } from "next/server";
 import { env } from "@/lib/env";
 import { pingIndexNow } from "@/lib/indexnow";
-import { pathsForWebhook, secretsEqual, webhookSchema } from "@/lib/revalidate/webhook";
+import { layoutsForWebhook, pathsForWebhook, secretsEqual, webhookSchema } from "@/lib/revalidate/webhook";
 
 /**
  * Supabase Database Webhook → ревалидация витрины. Секрет — в заголовке
@@ -21,6 +21,7 @@ export async function POST(req: NextRequest) {
     if (p.includes("[")) revalidatePath(p, "page");
     else revalidatePath(p);
   }
+  for (const l of layoutsForWebhook(parsed.data)) revalidatePath(l, "layout");
   after(() => pingIndexNow(paths));
   return NextResponse.json({ revalidated: paths.length });
 }

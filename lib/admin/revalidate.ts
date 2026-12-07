@@ -37,12 +37,40 @@ const ITEM_TEMPLATES = [
   "/(storefront)/maker/[slug]",
 ];
 
+/** Предмет до сохранения: старый адрес нужен IndexNow, если slug сменился. */
+export interface ItemBefore {
+  slug: string;
+  status: ItemStatus;
+}
+
 /**
- * Все публичные страницы, где видны эти предметы: главная, каталог, sitemap,
- * карточки, лендинги раздела / эпохи / мастера. IndexNow — одним пингом и только
- * с адресами опубликованных предметов (черновик отвечает 404, архив — 308).
+ * Адреса предметов для IndexNow. Опубликованные (в наличии, в резерве, проданные) — их страницы;
+ * архивный — тоже: адрес отвечает 308 на раздел, а IndexNow принимает и перенаправленные адреса.
+ * `before` — предмет до сохранения: если он был на витрине (или в архиве) и slug сменился, старый
+ * адрес (теперь 308 на новый) тоже уходит в пинг. Черновик (404) — никогда.
  */
-export async function revalidateItems(supabase: SupabaseServer, ids: string[]): Promise<void> {
+export function itemIndexNowPaths(
+  rows: { slug: string; status: ItemStatus }[],
+  before: ItemBefore | null = null,
+): string[] {
+  const announced = (status: ItemStatus) => LIVE_STATUSES.includes(status) || status === "archived";
+  const paths = rows.filter((r) => announced(r.status)).map((r) => `/item/${r.slug}`);
+  if (before && announced(before.status) && !rows.some((r) => r.slug === before.slug)) {
+    paths.push(`/item/${before.slug}`);
+  }
+  return [...new Set(paths)];
+}
+
+/**
+ * Все публичные страницы, где видны эти предметы: главная, каталог, sitemap, /brands (мастера
+ * с предметами идут первыми), карточки, лендинги раздела / эпохи / мастера. IndexNow — одним
+ * пингом, адреса — `itemIndexNowPaths` (черновик отвечает 404 и в пинг не попадает).
+ */
+export async function revalidateItems(
+  supabase: SupabaseServer,
+  ids: string[],
+  before: ItemBefore | null = null,
+): Promise<void> {
   if (ids.length === 0) return;
   const { data, error } = await supabase
     .from("items")
@@ -51,6 +79,7 @@ export async function revalidateItems(supabase: SupabaseServer, ids: string[]): 
   revalidatePath("/");
   revalidatePath("/catalog");
   revalidatePath("/sitemap.xml");
+  revalidatePath("/brands");
   if (error) {
     // Адресов не знаем, а данные уже изменены: сбрасываем все карточки и лендинги по шаблону.
     logError("revalidateItems failed", { scope: "revalidateItems", code: errorCode(error) });
@@ -59,10 +88,8 @@ export async function revalidateItems(supabase: SupabaseServer, ids: string[]): 
     return;
   }
   const rows = (data as ItemRevalidateRow[] | null) ?? [];
-  const live: string[] = [];
   for (const r of rows) {
     revalidatePath(`/item/${r.slug}`);
-    if (LIVE_STATUSES.includes(r.status)) live.push(`/item/${r.slug}`);
     const category = slugOf(r.category);
     const era = slugOf(r.era);
     const maker = slugOf(r.maker);
@@ -70,9 +97,14 @@ export async function revalidateItems(supabase: SupabaseServer, ids: string[]): 
     if (era) revalidatePath(`/era/${era}`);
     if (maker) revalidatePath(`/maker/${maker}`);
   }
-  after(() => pingIndexNow(["/", "/catalog", ...live]));
+  const items = itemIndexNowPaths(rows, before);
+  after(() => pingIndexNow(["/", "/catalog", ...items]));
 }
 
-export async function revalidateItem(supabase: SupabaseServer, id: string): Promise<void> {
-  await revalidateItems(supabase, [id]);
+export async function revalidateItem(
+  supabase: SupabaseServer,
+  id: string,
+  before: ItemBefore | null = null,
+): Promise<void> {
+  await revalidateItems(supabase, [id], before);
 }

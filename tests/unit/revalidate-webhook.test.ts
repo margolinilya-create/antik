@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { pathsForWebhook, secretsEqual, webhookSchema } from "@/lib/revalidate/webhook";
+import { layoutsForWebhook, pathsForWebhook, secretsEqual, webhookSchema } from "@/lib/revalidate/webhook";
 
 /** Аргументы timingSafeEqual — чтобы видеть, что сравниваются дайджесты, а не сами строки. */
 const compared = vi.hoisted(() => [] as [Buffer, Buffer][]);
@@ -59,6 +59,25 @@ describe("pathsForWebhook", () => {
     "таблица «%s» из прототипа объекта — пустой список, без исключения",
     (table) => {
       expect(pathsForWebhook(upd(table, { slug: "x" }))).toEqual([]);
+    },
+  );
+});
+
+describe("ревалидация после правок мимо админки: подвал и /brands", () => {
+  it("предмет: /brands (мастера с предметами идут первыми, у пустых — «Сейчас нет в наличии»)", () => {
+    expect(pathsForWebhook(upd("items", { slug: "vaza" }))).toContain("/brands");
+  });
+
+  it("раздел: layout целиком — колонка «Разделы» в подвале есть на каждой ISR-странице", () => {
+    expect(layoutsForWebhook(upd("categories", { slug: "farfor" }))).toEqual(["/"]);
+    const del = webhookSchema.parse({ type: "DELETE", table: "categories", record: null, old_record: { slug: "x" } });
+    expect(layoutsForWebhook(del)).toEqual(["/"]);
+  });
+
+  it.each(["items", "eras", "makers", "journal_posts", "inquiries", "constructor"])(
+    "%s: подвал не меняется — layout не сбрасываем",
+    (table) => {
+      expect(layoutsForWebhook(upd(table, { slug: "x" }))).toEqual([]);
     },
   );
 });

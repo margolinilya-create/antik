@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { ensureAdmin } from "@/lib/supabase/auth";
-import { revalidateItem } from "@/lib/admin/revalidate";
+import { revalidateItem, type ItemBefore } from "@/lib/admin/revalidate";
 import { itemSchema } from "@/lib/validation/item";
 import { testimonialSchema, type TestimonialInput } from "@/lib/validation/testimonial";
 import { makerFieldsSchema, type MakerFieldsInput } from "@/lib/validation/taxonomy";
@@ -53,6 +53,14 @@ const TAXONOMY_LANDING: Partial<Record<TaxonomyTable, string>> = {
   eras: "/era/",
   makers: "/maker/",
 };
+
+/**
+ * Колонка «Разделы» в подвале витрины (`listFooterCategories`) есть на каждой ISR-странице:
+ * правка, создание или удаление раздела сбрасывает layout витрины целиком.
+ */
+function revalidateFooterSections(table: TaxonomyTable): void {
+  if (table === "categories") revalidatePath("/", "layout");
+}
 
 /** Create or update an item. Hidden `id` decides which. */
 export async function saveItem(
@@ -103,6 +111,14 @@ export async function saveItem(
   const d = parsed.data;
   const supabase = await createClient();
   const { material_ids, technique_ids, ...itemFields } = d;
+  // Адрес до сохранения: при смене slug опубликованного предмета IndexNow узнаёт и старый (308).
+  // Не прочитали — только журнал: сохранение важнее пинга.
+  let before: ItemBefore | null = null;
+  if (id) {
+    const { data, error: beforeError } = await supabase.from("items").select("slug, status").eq("id", id).maybeSingle();
+    if (beforeError) logError("saveItem failed", { scope: "saveItem", code: errorCode(beforeError) });
+    before = (data as ItemBefore | null) ?? null;
+  }
   const { data: savedId, error } = await supabase.rpc("save_item", {
     p_id: id,
     // Все поля передаём явно: save_item сохраняет отсутствующие ключи,
@@ -121,7 +137,7 @@ export async function saveItem(
   }
   const itemId = savedId as string;
 
-  await revalidateItem(supabase, itemId);
+  await revalidateItem(supabase, itemId, before);
   if (!id) redirect(`/admin/items/${itemId}/edit`);
   return { ok: true };
 }
@@ -527,6 +543,7 @@ export async function updateTaxonomyTerm(
   if (table === "categories" || table === "makers") pages.push("/");
   if (table === "makers") pages.push("/brands");
   for (const p of pages) revalidatePath(p);
+  revalidateFooterSections(table);
   after(() => pingIndexNow(pages.length ? pages : ["/catalog"]));
   return { ok: true };
 }
@@ -571,6 +588,7 @@ export async function deleteTaxonomyTerm(
   if (table === "categories" || table === "makers") pages.push("/");
   if (table === "makers") pages.push("/brands");
   for (const p of pages) revalidatePath(p);
+  revalidateFooterSections(table);
   after(() => pingIndexNow(pages.length ? pages : ["/catalog"]));
   return { ok: true };
 }
@@ -596,6 +614,7 @@ export async function createTaxonomyTerm(
     return { error: taxonomySaveErrorMessage(errorCode(error), "создать") };
   }
   revalidatePath("/admin/taxonomy");
+  revalidateFooterSections(table);
   return { ok: true };
 }
 

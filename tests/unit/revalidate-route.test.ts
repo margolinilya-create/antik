@@ -47,6 +47,19 @@ describe("POST /api/revalidate", () => {
     expect(pingIndexNow).toHaveBeenCalledWith(expect.arrayContaining(["/item/vaza"]));
   });
 
+  it("раздел: сброс layout витрины (колонка «Разделы» в подвале); в IndexNow — только адреса", async () => {
+    const res = await post(update("categories", "farfor"));
+    expect(res.status).toBe(200);
+    expect(revalidatePath).toHaveBeenCalledWith("/", "layout");
+    expect(revalidatePath).toHaveBeenCalledWith("/category/farfor");
+    expect(pingIndexNow).toHaveBeenCalledWith(expect.arrayContaining(["/category/farfor"]));
+  });
+
+  it("эпоха: layout не сбрасывается", async () => {
+    await post(update("eras", "modern"));
+    expect(revalidatePath).not.toHaveBeenCalledWith("/", "layout");
+  });
+
   it("чужой секрет — 401, ничего не ревалидирует", async () => {
     const res = await post(update("items", "vaza"), "wrong");
     expect(res.status).toBe(401);

@@ -352,11 +352,15 @@ RLS включён везде (RLS-first). Публично читаются т�
   кривом теле; таблица ищется через `Object.hasOwn`). Лендинги ревалидируются шаблонами
   **с route group**: `revalidatePath("/(storefront)/category/[slug]", "page")` — тег страницы
   включает группу (`.next/server/app/category/*.meta`), без неё ничего не сбрасывается.
-  Вебхук нужен для правок мимо админки.
+  Правка раздела (админка и вебхук, `layoutsForWebhook`) сбрасывает layout витрины целиком —
+  `revalidatePath("/", "layout")`: колонка «Разделы» в подвале есть на каждой странице; правка
+  предмета ревалидирует и `/brands`. Вебхук нужен для правок мимо админки.
 - IndexNow: `lib/indexnow.ts` после ревалидации и действий админки шлёт POST на
   `yandex.com/indexnow` (через `after()`, ошибки только в лог); работает лишь с
   `INDEXNOW_KEY`, на боевом деплое и на своём домене (не `*.vercel.app`). Ключ
-  отдаёт `/indexnow-key.txt`.
+  отдаёт `/indexnow-key.txt`. Адреса предметов — `itemIndexNowPaths` (`lib/admin/revalidate.ts`):
+  опубликованные и архивный (отвечает 308); при смене slug опубликованного предмета или статьи — и
+  старый адрес (теперь 308).
 - `robots.txt` — route handler `app/robots.txt/route.ts` (текст — `buildRobotsTxt` в
   `lib/seo/robots.ts`): Disallow `/admin /api /cart /login`, Clean-param для `utm_*`,
   `yclid`, `gclid`, `fbclid`, `_openstat`, `from` и для `sort` на `/catalog`, Sitemap.

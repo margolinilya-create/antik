@@ -70,7 +70,8 @@ describe("updateTaxonomyTerm — лендинг справочника", () => {
 describe("IndexNow после правки предмета", () => {
   it.each([
     ["draft", false],
-    ["archived", false],
+    // Архив отвечает 308 на раздел: IndexNow сообщает и о перенаправленных адресах (E-24).
+    ["archived", true],
     ["in_stock", true],
     ["reserved", true],
     ["sold", true],
@@ -110,7 +111,8 @@ describe("revalidateItems — предметы не прочитаны", () => {
         ["/(storefront)/maker/[slug]", "page"],
       ]),
     );
-    expect(revalidatePath).toHaveBeenCalledTimes(7);
+    expect(revalidatePath).toHaveBeenCalledWith("/brands");
+    expect(revalidatePath).toHaveBeenCalledTimes(8);
     expect(pingIndexNow.mock.calls).toEqual([[["/", "/catalog"]]]);
   });
 
@@ -131,5 +133,111 @@ describe("revalidateItems — предметы не прочитаны", () => {
     const { createClient } = await import("@/lib/supabase/server");
     await revalidateItems(await createClient(), ["90000000-0000-4000-8000-000000000001"]);
     expect(logError).not.toHaveBeenCalled();
+  });
+});
+
+describe("revalidateItems — /brands", () => {
+  it("предметы прочитаны — /brands ревалидируется (порядок мастеров и «Сейчас нет в наличии»)", async () => {
+    db.queue.push({ data: [{ slug: "vaza", status: "sold", category: null, era: null, maker: null }], error: null });
+    const { revalidateItems } = await import("@/lib/admin/revalidate");
+    const { createClient } = await import("@/lib/supabase/server");
+    await revalidateItems(await createClient(), ["90000000-0000-4000-8000-000000000001"]);
+    expect(revalidated()).toContain("/brands");
+  });
+});
+
+describe("IndexNow: старый адрес предмета при смене slug (E-24)", () => {
+  const ITEM = "90000000-0000-4000-8000-000000000001";
+  const form = () => {
+    const fd = new FormData();
+    fd.set("id", ITEM);
+    fd.set("title_ru", "Ваза фарфоровая");
+    fd.set("slug", "vaza");
+    fd.set("price_on_request", "on");
+    return fd;
+  };
+  const row = (slug: string, status: string) => ({ slug, status, category: { slug: "farfor" }, era: null, maker: null });
+
+  it.each(["in_stock", "reserved", "sold", "archived"])(
+    "опубликованный (%s) переименован — в пинге и новый адрес, и старый (теперь 308)",
+    async (status) => {
+      db.queue.push(
+        { data: { slug: "vaza-staraya", status }, error: null }, // предмет до сохранения
+        { data: ITEM, error: null }, // save_item
+        { data: [row("vaza", status === "archived" ? "archived" : "in_stock")], error: null }, // чтение для ревалидации
+      );
+      const { saveItem } = await import("@/app/(admin)/admin/actions");
+      expect(await saveItem({}, form())).toEqual({ ok: true });
+      expect(pinged()).toEqual(expect.arrayContaining(["/item/vaza", "/item/vaza-staraya"]));
+    },
+  );
+
+  it("черновик переименован — старого адреса в пинге нет: на витрине его не было", async () => {
+    db.queue.push(
+      { data: { slug: "vaza-staraya", status: "draft" }, error: null },
+      { data: ITEM, error: null },
+      { data: [row("vaza", "draft")], error: null },
+    );
+    const { saveItem } = await import("@/app/(admin)/admin/actions");
+    await saveItem({}, form());
+    expect(pinged().filter((p) => p.startsWith("/item/"))).toEqual([]);
+  });
+
+  it("slug не менялся — адрес в пинге один раз", async () => {
+    db.queue.push(
+      { data: { slug: "vaza", status: "in_stock" }, error: null },
+      { data: ITEM, error: null },
+      { data: [row("vaza", "in_stock")], error: null },
+    );
+    const { saveItem } = await import("@/app/(admin)/admin/actions");
+    await saveItem({}, form());
+    expect(pinged().filter((p) => p === "/item/vaza")).toHaveLength(1);
+    expect(pinged()).not.toContain("/item/vaza-staraya");
+  });
+
+  it("не прочитали предмет до сохранения — сохранение идёт, сбой в журнале (scope и код)", async () => {
+    db.queue.push(
+      { data: null, error: { code: "57014", message: "timeout" } },
+      { data: ITEM, error: null },
+      { data: [row("vaza", "in_stock")], error: null },
+    );
+    const { saveItem } = await import("@/app/(admin)/admin/actions");
+    expect(await saveItem({}, form())).toEqual({ ok: true });
+    expect(logError).toHaveBeenCalledWith("saveItem failed", { scope: "saveItem", code: "57014" });
+    expect(pinged()).toContain("/item/vaza");
+  });
+});
+
+describe("справочник «разделы»: подвал на всех страницах (колонка «Разделы»)", () => {
+  const C1 = "70000000-0000-4000-8000-000000000001";
+
+  it("правка раздела — сброс layout витрины", async () => {
+    db.result = { data: { slug: "farfor" }, error: null, count: 1 };
+    const { updateTaxonomyTerm } = await import("@/app/(admin)/admin/actions");
+    expect(await updateTaxonomyTerm("categories", C1, { name_ru: "Фарфор", slug: "farfor" })).toEqual({ ok: true });
+    expect(revalidatePath).toHaveBeenCalledWith("/", "layout");
+  });
+
+  it("удаление раздела — сброс layout витрины", async () => {
+    db.result = { data: { slug: "farfor" }, error: null, count: 1 };
+    const { deleteTaxonomyTerm } = await import("@/app/(admin)/admin/actions");
+    expect(await deleteTaxonomyTerm("categories", C1)).toEqual({ ok: true });
+    expect(revalidatePath).toHaveBeenCalledWith("/", "layout");
+  });
+
+  it("новый раздел — сброс layout витрины", async () => {
+    db.result = { data: null, error: null, count: 1 };
+    const { createTaxonomyTerm } = await import("@/app/(admin)/admin/actions");
+    expect(await createTaxonomyTerm("categories", { name_ru: "Часы", slug: "chasy" })).toEqual({ ok: true });
+    expect(revalidatePath).toHaveBeenCalledWith("/", "layout");
+  });
+
+  it("эпоха и мастер — layout не сбрасывается (в подвале их нет)", async () => {
+    db.result = { data: { slug: "modern" }, error: null, count: 1 };
+    const { updateTaxonomyTerm, createTaxonomyTerm } = await import("@/app/(admin)/admin/actions");
+    await updateTaxonomyTerm("eras", C1, { name_ru: "Модерн", slug: "modern" });
+    await updateTaxonomyTerm("makers", C1, { name_ru: "Мейсен", slug: "meissen" });
+    await createTaxonomyTerm("eras", { name_ru: "Ампир", slug: "ampir" });
+    expect(revalidatePath).not.toHaveBeenCalledWith("/", "layout");
   });
 });
