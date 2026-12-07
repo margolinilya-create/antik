@@ -1,0 +1,52 @@
+import Image from "next/image";
+import Link from "next/link";
+import { imageUrl } from "@/lib/supabase/storage";
+import { formatYears } from "@/lib/reference/years";
+import type { MarkSummary } from "@/lib/reference/types";
+
+/**
+ * Карточка марки: фото целиком (object-contain на паспарту, §2.3), без фото — надпись марки.
+ * `compact` — для блока «Клеймо» на карточке предмета и списков «с чем путают».
+ */
+export function MarkCard({ mark, compact = false }: { mark: MarkSummary; compact?: boolean }) {
+  const years = formatYears(mark.year_from, mark.year_to, { periodText: mark.period_text });
+  return (
+    <div className={`group relative ${compact ? "flex items-center gap-4" : ""}`}>
+      <div
+        className={`relative shrink-0 overflow-hidden bg-surface ${
+          compact ? "size-20" : "aspect-square"
+        }`}
+      >
+        {mark.image_path ? (
+          <Image
+            src={imageUrl(mark.image_path, { width: compact ? 200 : 500 })}
+            alt={`Марка ${mark.maker_name_ru}: ${mark.name_ru}`}
+            fill
+            sizes={compact ? "80px" : "(max-width: 768px) 50vw, 280px"}
+            className="object-contain p-3"
+          />
+        ) : (
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 flex items-center justify-center p-3 text-center font-display text-sm leading-snug text-muted"
+          >
+            {mark.inscription_text ?? mark.name_ru}
+          </span>
+        )}
+        <span className="pointer-events-none absolute inset-0 border border-transparent transition-colors duration-500 group-hover:border-ink/20" />
+      </div>
+      <div className={compact ? "min-w-0" : "pt-3"}>
+        <p className="text-[0.62rem] uppercase tracking-[0.2em] text-faint">{mark.maker_name_ru}</p>
+        <h3 className="mt-1 font-display text-[1.02rem] font-medium leading-snug text-ink transition-colors group-hover:text-accent">
+          <Link
+            href={`/marki/${mark.maker_slug}/${mark.slug}`}
+            className="after:absolute after:inset-0 after:z-10"
+          >
+            {mark.name_ru}
+          </Link>
+        </h3>
+        <p className="mt-1 text-sm text-muted">{years}</p>
+      </div>
+    </div>
+  );
+}
