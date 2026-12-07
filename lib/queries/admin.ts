@@ -73,6 +73,8 @@ export interface AdminItemEdit {
   archived_at: string | null;
   seo_title: string | null;
   seo_description: string | null;
+  /** Меняется при каждом сохранении (триггер items_updated_at): ключ формы правки. */
+  updated_at: string;
   material_ids: string[];
   technique_ids: string[];
   images: {

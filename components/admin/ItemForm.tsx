@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { saveItem, type ActionState } from "@/app/(admin)/admin/actions";
 import type { AdminItemEdit, TaxonomyOption } from "@/lib/queries/admin";
@@ -42,24 +42,62 @@ export function ItemForm({
   options: Options;
 }) {
   const router = useRouter();
-  const [state, formAction, pending] = useActionState<ActionState, FormData>(
-    saveItem,
-    {},
-  );
+  const [state, setState] = useState<ActionState>({});
+  const [pending, start] = useTransition();
+  const formRef = useRef<HTMLFormElement>(null);
+  const errors = state.fieldErrors ?? {};
+  /** Пометка поля с ошибкой: aria-invalid и ссылка на текст ошибки под полем. */
+  const invalid = (name: string) =>
+    errors[name] ? { "aria-invalid": true as const, "aria-describedby": `${name}-error` } : {};
+
+  // Не <form action>: после action React 19 сам вызывает form.reset(). Сброс возвращает каждый
+  // <select> к значению на момент монтирования (повторное «Сохранить» записало бы старый статус и
+  // раздел, C-01) и стирает ввод после ошибки (C-02). Отправка через onSubmit формы не сбрасывает:
+  // после ошибки на месте всё введённое. После успеха действие обновляет страницу, у формы новый
+  // key (updated_at предмета) — она монтируется заново из сохранённой строки, как после перезагрузки.
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    setState({});
+    start(async () => {
+      // Новый предмет: действие уводит в редактор (redirect) — сюда возвращаемся только с ошибкой.
+      setState(await saveItem({}, fd));
+    });
+  }
+
+  // После ошибки — фокус на первое отмеченное поле: форма длинная, ошибка может быть вне экрана.
+  useEffect(() => {
+    const first = state.fieldErrors && Object.keys(state.fieldErrors)[0];
+    if (first) formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+  }, [state]);
 
   return (
-    <form action={formAction} className="max-w-3xl space-y-6">
+    <form
+      key={item?.updated_at ?? "new"}
+      ref={formRef}
+      onSubmit={onSubmit}
+      className="max-w-3xl space-y-6"
+    >
       {item && <input type="hidden" name="id" value={item.id} />}
 
       <Section title="Основное">
-        <Field label="Название *">
-          <input name="title_ru" required defaultValue={item?.title_ru} className={input} />
+        <Field label="Название *" name="title_ru" errors={errors}>
+          <input name="title_ru" required defaultValue={item?.title_ru} className={input} {...invalid("title_ru")} />
         </Field>
         <Field label="Подзаголовок">
           <input name="subtitle_ru" defaultValue={item?.subtitle_ru ?? ""} className={input} />
         </Field>
-        <Field label="Slug (ЧПУ, можно оставить пустым)">
-          <input name="slug" defaultValue={item?.slug ?? ""} className={input} placeholder="генерируется из названия" />
+        <Field label="Адрес страницы (slug), можно оставить пустым" name="slug" errors={errors}>
+          <input
+            name="slug"
+            defaultValue={item?.slug ?? ""}
+            className={input}
+            placeholder="генерируется из названия"
+            {...invalid("slug")}
+          />
+          <p className="mt-1 text-sm text-stone-400">
+            Латиница, цифры и дефисы; кириллица и пробелы станут латиницей: «Ваза Мейсен» → vaza-meisen.
+          </p>
         </Field>
         <Field label="Описание">
           <textarea name="description_ru" rows={5} defaultValue={item?.description_ru ?? ""} className={input} />
@@ -96,11 +134,23 @@ export function ItemForm({
           <Field label="Год (текст)">
             <input name="year_made_text" defaultValue={item?.year_made_text ?? ""} className={input} placeholder="около 1890" />
           </Field>
-          <Field label="Год от">
-            <input name="year_made_from" type="number" defaultValue={item?.year_made_from ?? ""} className={input} />
+          <Field label="Год от" name="year_made_from" errors={errors}>
+            <input
+              name="year_made_from"
+              type="number"
+              defaultValue={item?.year_made_from ?? ""}
+              className={input}
+              {...invalid("year_made_from")}
+            />
           </Field>
-          <Field label="Год до">
-            <input name="year_made_to" type="number" defaultValue={item?.year_made_to ?? ""} className={input} />
+          <Field label="Год до" name="year_made_to" errors={errors}>
+            <input
+              name="year_made_to"
+              type="number"
+              defaultValue={item?.year_made_to ?? ""}
+              className={input}
+              {...invalid("year_made_to")}
+            />
           </Field>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -126,8 +176,8 @@ export function ItemForm({
       <Section title="Размеры (мм)">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {(["length_mm", "width_mm", "height_mm", "depth_mm", "diameter_mm", "weight_g"] as const).map((k) => (
-            <Field key={k} label={dimLabel[k]}>
-              <input name={k} type="number" defaultValue={item?.[k] ?? ""} className={input} />
+            <Field key={k} label={dimLabel[k]} name={k} errors={errors}>
+              <input name={k} type="number" defaultValue={item?.[k] ?? ""} className={input} {...invalid(k)} />
             </Field>
           ))}
         </div>
@@ -135,8 +185,15 @@ export function ItemForm({
 
       <Section title="Цена и статус">
         <div className="grid gap-4 sm:grid-cols-3">
-          <Field label="Цена">
-            <input name="price" type="number" step="0.01" defaultValue={item?.price ?? ""} className={input} />
+          <Field label="Цена" name="price" errors={errors}>
+            <input
+              name="price"
+              type="number"
+              step="0.01"
+              defaultValue={item?.price ?? ""}
+              className={input}
+              {...invalid("price")}
+            />
             <p className="mt-1 text-sm text-stone-400">Оставьте пустым, если цена по запросу.</p>
           </Field>
           <Field label="Валюта">
@@ -175,8 +232,16 @@ export function ItemForm({
         </Field>
       </Section>
 
-      {state.error && <p className="text-sm text-red-600">{state.error}</p>}
-      {state.ok && <p className="text-sm text-green-600">Сохранено.</p>}
+      {state.error && (
+        <p role="alert" className="text-sm text-red-700">
+          {state.error}
+        </p>
+      )}
+      {state.ok && (
+        <p role="status" className="text-sm text-green-700">
+          Сохранено.
+        </p>
+      )}
 
       <div className="flex gap-3">
         <button
@@ -216,11 +281,28 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-function Field({ label: l, children }: { label: string; children: React.ReactNode }) {
+function Field({
+  label: l,
+  name,
+  errors,
+  children,
+}: {
+  label: string;
+  /** Имя поля в форме: под ним — текст его ошибки с id `<name>-error`. */
+  name?: string;
+  errors?: Record<string, string>;
+  children: React.ReactNode;
+}) {
+  const error = name ? errors?.[name] : undefined;
   return (
     <div>
       <span className={label}>{l}</span>
       {children}
+      {error && (
+        <p id={`${name}-error`} className="mt-1 text-sm text-red-700">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

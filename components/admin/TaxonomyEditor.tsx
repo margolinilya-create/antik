@@ -243,8 +243,11 @@ export function TaxonomyEditor({
   }
   return (
     <ul className="space-y-2">
+      {/* Ключ — вся строка из БД: после сохранения строка монтируется заново и показывает
+          сохранённое (адрес после нормализации «Ваза Мейсен» → vaza-meisen), а несохранённый
+          ввод в других строках и ввод после ошибки остаются на месте. */}
       {rows.map((r) => (
-        <TermRow key={r.id} table={table} row={r} hasSeo={hasSeo} hasBody={hasBody} />
+        <TermRow key={JSON.stringify(r)} table={table} row={r} hasSeo={hasSeo} hasBody={hasBody} />
       ))}
     </ul>
   );

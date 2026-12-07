@@ -1,5 +1,7 @@
-/** Адрес статьи: тот же формат, что у slugify и у старых статей. */
-export const JOURNAL_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+import { SLUG_PATTERN } from "@/lib/validation/slug";
+
+/** Адрес статьи — общее правило адреса (lib/validation/slug.ts). */
+export const JOURNAL_SLUG = SLUG_PATTERN;
 
 /** Дата публикации после сохранения: первая публикация — сейчас, повторная — прежняя, снятие — null. */
 export function nextPublishedAt(publish: boolean, current: string | null, now: Date): string | null {

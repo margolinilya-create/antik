@@ -35,7 +35,9 @@ export function JournalForm({ post }: { post?: AdminJournalEdit }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5">
+    // key — updated_at статьи: после сохранения поля монтируются заново из сохранённой строки
+    // (адрес после нормализации), после ошибки введённое остаётся (onSubmit форму не сбрасывает).
+    <form key={post?.updated_at ?? "new"} onSubmit={onSubmit} className="space-y-5">
       {post && <input type="hidden" name="id" value={post.id} />}
       <p className="text-sm text-stone-500">
         {post?.published_at

@@ -10,11 +10,12 @@ import { itemSchema } from "@/lib/validation/item";
 import { testimonialSchema, type TestimonialInput } from "@/lib/validation/testimonial";
 import { makerFieldsSchema, type MakerFieldsInput } from "@/lib/validation/taxonomy";
 import { moveId, orderImages } from "@/lib/images/order";
-import { slugify } from "@/lib/utils";
+import { fieldErrorsOf } from "@/lib/validation/text";
+import { SLUG_ERROR, parseSlugInput, slugFromTitle } from "@/lib/validation/slug";
 import { isUuid } from "@/lib/admin/ids";
 import { parseInquiryStatus } from "@/lib/admin/labels";
 import { pingIndexNow } from "@/lib/indexnow";
-import { isExpectedFailure, itemSaveErrorMessage, taxonomySaveErrorMessage } from "@/lib/admin/errors";
+import { isExpectedFailure, itemSaveError, taxonomySaveErrorMessage } from "@/lib/admin/errors";
 import { SEO_TAXONOMY, LANDING_TAXONOMY, type TaxonomyTable } from "@/lib/queries/admin";
 import { isBlurDataUrl } from "@/lib/images/blur";
 import { removeStorageFiles } from "@/lib/admin/storage";
@@ -27,6 +28,8 @@ import type { ItemStatus } from "@/types/database";
 export interface ActionState {
   ok?: boolean;
   error?: string;
+  /** Поле формы → текст ошибки: форма показывает его у самого поля (форма предмета). */
+  fieldErrors?: Record<string, string>;
 }
 
 /** «Строки нет»: устаревший id, чужая запись под RLS или неверный id из клиента. */
@@ -108,9 +111,16 @@ export async function saveItem(
   });
 
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Проверьте поля" };
+    const fieldErrors = fieldErrorsOf(parsed.error.issues);
+    const messages = Object.values(fieldErrors);
+    // Одно поле — его текст и у кнопки; несколько — сводка у кнопки, тексты у полей.
+    const error = messages.length === 1 ? messages[0] : `Проверьте отмеченные поля (${messages.length}).`;
+    return { error, fieldErrors };
   }
   const d = parsed.data;
+  // Пустой адрес — из названия; название без букв и цифр адреса не даёт.
+  const slug = d.slug ?? slugFromTitle(d.title_ru);
+  if (!slug) return { error: SLUG_ERROR, fieldErrors: { slug: SLUG_ERROR } };
   const supabase = await createClient();
   const { material_ids, technique_ids, ...itemFields } = d;
   // Адрес до сохранения: при смене slug опубликованного предмета IndexNow узнаёт и старый (308).
@@ -129,14 +139,17 @@ export async function saveItem(
     p_item: {
       ...itemFields,
       condition: d.condition ?? null,
-      slug: d.slug || slugify(d.title_ru),
+      slug,
     },
     p_material_ids: material_ids,
     p_technique_ids: technique_ids,
   });
   if (error || !savedId) {
-    if (unexpected(error)) logError("saveItem failed", { scope: "saveItem", code: errorCode(error) });
-    return { error: itemSaveErrorMessage(errorCode(error)) };
+    const failure = itemSaveError(error);
+    // CHECK без известного поля — ограничение, о котором форма не знает: в журнал, как сбой.
+    const unknownCheck = errorCode(error) === "23514" && !failure.field;
+    if (unexpected(error) || unknownCheck) logError("saveItem failed", { scope: "saveItem", code: errorCode(error) });
+    return failure.field ? { error: failure.error, fieldErrors: { [failure.field]: failure.error } } : { error: failure.error };
   }
   const itemId = savedId as string;
 
@@ -506,8 +519,11 @@ export async function updateTaxonomyTerm(
   if (!isUuid(id)) return { error: TERM_NOT_FOUND };
   const name = values.name_ru.trim();
   if (name.length < 2) return { error: "Укажите название" };
+  const typed = parseSlugInput(values.slug);
+  if (typed.error !== undefined) return { error: typed.error };
+  const slug = typed.slug ?? slugFromTitle(name);
+  if (!slug) return { error: SLUG_ERROR };
   const supabase = await createClient();
-  const slug = values.slug?.trim() || slugify(name);
   const patch: Record<string, unknown> = {
     name_ru: name,
     slug,
@@ -608,10 +624,12 @@ export async function createTaxonomyTerm(
   if (!isTaxonomyTable(table)) return { error: "Неизвестный справочник" };
   const name = values.name_ru.trim();
   if (name.length < 2) return { error: "Укажите название" };
+  const typed = parseSlugInput(values.slug);
+  if (typed.error !== undefined) return { error: typed.error };
+  const slug = typed.slug ?? slugFromTitle(name);
+  if (!slug) return { error: SLUG_ERROR };
   const supabase = await createClient();
-  const { error } = await supabase
-    .from(table)
-    .insert({ name_ru: name, slug: values.slug || slugify(name) });
+  const { error } = await supabase.from(table).insert({ name_ru: name, slug });
   if (error) {
     if (unexpected(error)) logError("createTaxonomyTerm failed", { scope: "createTaxonomyTerm", code: errorCode(error) });
     return { error: taxonomySaveErrorMessage(errorCode(error), "создать") };

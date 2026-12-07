@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   isExpectedFailure,
+  itemSaveError,
   itemSaveErrorMessage,
   journalSaveErrorMessage,
   reservationErrorMessage,
@@ -10,8 +11,44 @@ import {
 describe("itemSaveErrorMessage", () => {
   it("maps Postgres SQLSTATE to Russian messages", () => {
     expect(itemSaveErrorMessage("23505")).toMatch(/slug уже занят/);
-    expect(itemSaveErrorMessage("23514")).toMatch(/по запросу/);
+    expect(itemSaveErrorMessage("23514", "items_price_on_request_hides_price")).toMatch(/по запросу/);
     expect(itemSaveErrorMessage("42501")).toBe("Нет доступа");
+  });
+
+  it("23514 различается по имени ограничения (C-05): цена — только для ограничения цены", () => {
+    expect(itemSaveErrorMessage("23514", "items_price_on_request_hides_price")).toBe(
+      "Цена «по запросу»: оставьте поле «Цена» пустым.",
+    );
+    for (const c of ["slug_redirects_old_path_check", "slug_redirects_new_path_check", "items_slug_check"]) {
+      expect(itemSaveErrorMessage("23514", c), c).toBe(
+        "Проверьте поля: адрес (slug) — только латинские буквы, цифры и дефисы.",
+      );
+    }
+    for (const c of [null, undefined, "items_weight_check", "something_else"]) {
+      expect(itemSaveErrorMessage("23514", c), String(c)).toBe("Ошибка сохранения. Проверьте поля.");
+      expect(itemSaveErrorMessage("23514", c)).not.toMatch(/по запросу/);
+    }
+  });
+
+  it("itemSaveError: имя ограничения берётся из текста ошибки Postgres, поле — для подсветки", () => {
+    expect(
+      itemSaveError({
+        code: "23514",
+        message: 'new row for relation "items" violates check constraint "items_price_on_request_hides_price"',
+      }),
+    ).toEqual({ error: "Цена «по запросу»: оставьте поле «Цена» пустым.", field: "price" });
+    expect(
+      itemSaveError({
+        code: "23514",
+        message: 'new row for relation "slug_redirects" violates check constraint "slug_redirects_old_path_check"',
+      }),
+    ).toEqual({ error: "Проверьте поля: адрес (slug) — только латинские буквы, цифры и дефисы.", field: "slug" });
+    expect(itemSaveError({ code: "23505", message: "duplicate key" })).toEqual({
+      error: "Такой slug уже занят — измените название или укажите свой slug.",
+      field: "slug",
+    });
+    expect(itemSaveError({ code: "23514", message: "" })).toEqual({ error: "Ошибка сохранения. Проверьте поля." });
+    expect(itemSaveError(null)).toEqual({ error: "Сбой сервера — предмет не сохранён. Попробуйте ещё раз." });
   });
 
   it("P0002 (save_item: предмета нет) — «не найден», а не «проверьте поля»", () => {

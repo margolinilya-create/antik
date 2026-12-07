@@ -462,3 +462,167 @@ test("журнал: обложка ставится и убирается", asyn
   await expect(cover.getByText("Своей обложки нет")).toBeVisible();
   await expect(cover.locator("img")).toHaveCount(0);
 });
+
+/** Поле формы предмета по имени. */
+const field = (page: import("@playwright/test").Page, name: string) => page.locator(`[name="${name}"]`).first();
+
+/** Черновик предмета через форму «Новый предмет»; возвращает адрес редактора. */
+async function createDraft(page: import("@playwright/test").Page, title: string, slug = ""): Promise<string> {
+  await page.goto("/admin/items/new");
+  await field(page, "title_ru").fill(title);
+  if (slug) await field(page, "slug").fill(slug);
+  await page.getByRole("button", { name: "Создать" }).click();
+  await page.waitForURL(/\/admin\/items\/[0-9a-f-]+\/edit$/);
+  return page.url();
+}
+
+/** Вернуть предмет в черновик и удалить его (deleteDraftItem) — даже если тест упал посередине. */
+async function removeDraft(page: import("@playwright/test").Page, editUrl: string): Promise<void> {
+  await page.goto(editUrl);
+  if ((await field(page, "status").inputValue()) !== "draft") {
+    await field(page, "status").selectOption("draft");
+    const done = actionDone(page);
+    await page.getByRole("button", { name: "Сохранить" }).click();
+    await done;
+    await page.reload();
+  }
+  await page.getByRole("button", { name: "Удалить черновик" }).click();
+  await page.getByRole("button", { name: "Да, удалить" }).click();
+  await page.waitForURL(/\/admin\/items$/);
+}
+
+test("предмет: после «Сохранено» списки показывают сохранённое, второе сохранение его не откатывает (C-01)", async ({ page }) => {
+  await loginAsOwner(page);
+  const editUrl = await createDraft(page, `e2e-списки-${Date.now()}`);
+  try {
+    const category = await field(page, "category_id").locator("option").nth(1).getAttribute("value");
+    expect(category).toBeTruthy();
+    // «Архив», а не «В наличии»: предмет не появляется в каталоге, который читают спеки витрины.
+    await field(page, "status").selectOption("archived");
+    await field(page, "category_id").selectOption(category!);
+    await field(page, "condition").selectOption("good");
+    await field(page, "currency").selectOption("EUR");
+    let done = actionDone(page);
+    await page.getByRole("button", { name: "Сохранить" }).click();
+    await done;
+    await expect(page.getByText(/^Сохранено/)).toBeVisible();
+    const expectSaved = async () => {
+      await expect(field(page, "status")).toHaveValue("archived");
+      await expect(field(page, "category_id")).toHaveValue(category!);
+      await expect(field(page, "condition")).toHaveValue("good");
+      await expect(field(page, "currency")).toHaveValue("EUR");
+    };
+    await expectSaved();
+
+    // Опечатка в тексте и повторное «Сохранить» не возвращают старые значения списков.
+    await field(page, "subtitle_ru").fill("Подзаголовок e2e");
+    done = actionDone(page);
+    await page.getByRole("button", { name: "Сохранить" }).click();
+    await done;
+    await expect(page.getByText(/^Сохранено/)).toBeVisible();
+    await expectSaved();
+    await page.reload();
+    await expectSaved();
+    await expect(field(page, "subtitle_ru")).toHaveValue("Подзаголовок e2e");
+  } finally {
+    await removeDraft(page, editUrl);
+  }
+});
+
+test("предмет: ошибка на сервере не стирает введённое (C-02)", async ({ page }) => {
+  await loginAsOwner(page);
+  await page.goto("/admin/items/new");
+  const ts = Date.now();
+  const text: Record<string, string> = {
+    title_ru: `e2e-ошибка-${ts}`,
+    subtitle_ru: "Подзаголовок",
+    slug: `e2e-oshibka-${ts}`,
+    description_ru: "Описание предмета для проверки формы.",
+    provenance_ru: "Частное собрание",
+    year_made_text: "около 1880",
+    year_made_from: "1870",
+    year_made_to: "1890",
+    condition_note_ru: "Мелкие потёртости.",
+    length_mm: "110",
+    width_mm: "120",
+    height_mm: "130",
+    depth_mm: "140",
+    diameter_mm: "150",
+    weight_g: "1600",
+    // Цена при отмеченной «по запросу» — серверная проверка отклонит сохранение.
+    price: "1",
+    seo_title: "SEO заголовок",
+    seo_description: "SEO описание",
+  };
+  for (const [name, value] of Object.entries(text)) await field(page, name).fill(value);
+  const selects: Record<string, string> = { condition: "good", currency: "USD", status: "in_stock" };
+  for (const name of ["category_id", "era_id", "maker_id"]) {
+    const v = await field(page, name).locator("option").nth(1).getAttribute("value");
+    if (v) selects[name] = v;
+  }
+  for (const [name, value] of Object.entries(selects)) await field(page, name).selectOption(value);
+  const material = page.locator('input[name="material_ids"]').first();
+  const technique = page.locator('input[name="technique_ids"]').first();
+  await material.check();
+  await technique.check();
+  await field(page, "is_featured").check();
+  await expect(field(page, "price_on_request")).toBeChecked();
+
+  const done = actionDone(page);
+  await page.getByRole("button", { name: "Создать" }).click();
+  await done;
+  await expect(page.getByText("Цена «по запросу»: оставьте поле «Цена» пустым.").first()).toBeVisible();
+  await expect(page).toHaveURL(/\/admin\/items\/new$/);
+
+  for (const [name, value] of Object.entries(text)) await expect(field(page, name), name).toHaveValue(value);
+  for (const [name, value] of Object.entries(selects)) await expect(field(page, name), name).toHaveValue(value);
+  await expect(material).toBeChecked();
+  await expect(technique).toBeChecked();
+  await expect(field(page, "is_featured")).toBeChecked();
+  await expect(field(page, "price_on_request")).toBeChecked();
+  // Ошибка — у самого поля: оно помечено и связано с текстом ошибки.
+  await expect(field(page, "price")).toHaveAttribute("aria-invalid", "true");
+});
+
+test("адрес (slug): кириллица и пробелы становятся латиницей, «..» и «/» не проходят (C-04, D-04)", async ({ page }) => {
+  const ts = Date.now();
+  await loginAsOwner(page);
+  // Предмет: «Ваза Мейсен …» → vaza-meisen-…; «e2e/../…» → e2e-….
+  const editUrl = await createDraft(page, `e2e-адрес-${ts}`, `Ваза Мейсен ${ts}`);
+  try {
+    await expect(field(page, "slug")).toHaveValue(`vaza-meisen-${ts}`);
+    await field(page, "slug").fill(`e2e/../${ts}`);
+    const done = actionDone(page);
+    await page.getByRole("button", { name: "Сохранить" }).click();
+    await done;
+    await expect(page.getByText(/^Сохранено/)).toBeVisible();
+    await expect(field(page, "slug")).toHaveValue(`e2e-${ts}`);
+    await page.reload();
+    await expect(field(page, "slug")).toHaveValue(`e2e-${ts}`);
+  } finally {
+    await removeDraft(page, editUrl);
+  }
+
+  // Справочник: эпоха с адресом «Ваза Мейсен …» — лендинг /era/vaza-meisen-… отвечает 200.
+  page.on("dialog", (d) => d.accept());
+  await page.goto("/admin/taxonomy");
+  const eras = page.locator("section", { has: page.getByRole("heading", { name: "Эпохи" }) });
+  const name = `e2e эпоха ${ts}`;
+  await eras.getByPlaceholder("Новое значение").fill(name);
+  await eras.getByRole("button", { name: "+" }).click();
+  const term = eras.locator("[data-term]", { has: page.locator(`input[value="${name}"]`) });
+  await expect(term).toBeVisible();
+  try {
+    await term.getByTitle("Подробнее").click();
+    await term.getByLabel("slug (ЧПУ)").fill(`Ваза Мейсен ${ts}`);
+    await term.getByRole("button", { name: "Сохранить" }).click();
+    const saved = eras.locator(`[data-term="eras:vaza-meisen-${ts}"]`);
+    await expect(saved).toBeVisible();
+    expect((await page.request.get(`/era/vaza-meisen-${ts}`)).status()).toBe(200);
+  } finally {
+    await page.goto("/admin/taxonomy");
+    const row = eras.locator("[data-term]", { has: page.locator(`input[value="${name}"]`) });
+    await row.getByTitle("Удалить").click();
+    await expect(row).toHaveCount(0);
+  }
+});

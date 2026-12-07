@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { journalPaths, nextPublishedAt, JOURNAL_SLUG } from "@/lib/admin/journal";
 import { journalSchema } from "@/lib/validation/journal";
+import { SLUG_PATTERN } from "@/lib/validation/slug";
 import { journalSaveErrorMessage } from "@/lib/admin/errors";
 
 const NOW = new Date("2026-12-06T10:00:00Z");
@@ -48,10 +49,13 @@ describe("journalSchema", () => {
     const r = journalSchema.parse(base);
     expect(r).toMatchObject({ slug: null, excerpt_ru: null, body_ru: null, seo_title: null });
   });
-  it("slug — латиница, цифры, дефисы", () => {
+  it("slug — общее правило адреса (lib/validation/slug.ts): кириллица нормализуется, мусор отклоняется", () => {
     expect(JOURNAL_SLUG.test("kleyma-na-serebre-2")).toBe(true);
-    expect(journalSchema.safeParse({ ...base, slug: "Клейма" }).success).toBe(false);
-    expect(journalSchema.safeParse({ ...base, slug: "-a" }).success).toBe(false);
+    expect(JOURNAL_SLUG).toBe(SLUG_PATTERN);
+    expect(journalSchema.parse({ ...base, slug: "Клейма" }).slug).toBe("kleima");
+    expect(journalSchema.parse({ ...base, slug: "-a" }).slug).toBe("a");
+    expect(journalSchema.safeParse({ ...base, slug: "///" }).success).toBe(false);
+    expect(journalSchema.safeParse({ ...base, slug: "a".repeat(101) }).success).toBe(false);
   });
   it("заголовок обязателен", () => {
     const r = journalSchema.safeParse({ ...base, title_ru: " " });

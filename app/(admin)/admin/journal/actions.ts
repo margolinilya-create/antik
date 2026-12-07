@@ -11,7 +11,7 @@ import { isExpectedFailure, journalSaveErrorMessage } from "@/lib/admin/errors";
 import { isUuid } from "@/lib/admin/ids";
 import { pingIndexNow } from "@/lib/indexnow";
 import { removeStorageFiles } from "@/lib/admin/storage";
-import { slugify } from "@/lib/utils";
+import { slugFromTitle } from "@/lib/validation/slug";
 import { logError } from "@/lib/logger";
 import { errorCode } from "@/lib/log-code";
 import type { ActionState } from "@/app/(admin)/admin/actions";
@@ -66,7 +66,7 @@ export async function saveJournalPost(_prev: ActionState, formData: FormData): P
     if (!before) return { error: "Статья не найдена" };
   }
   // Пустой адрес при правке оставляет прежний: молчаливая смена slug сломала бы ссылки на статью.
-  const slug = d.slug ?? (before ? before.slug : slugify(d.title_ru));
+  const slug = d.slug ?? (before ? before.slug : slugFromTitle(d.title_ru));
   if (!slug) return { error: "Укажите адрес (slug) латиницей" };
 
   const published_at = nextPublishedAt(d.publish, before?.published_at ?? null, new Date());

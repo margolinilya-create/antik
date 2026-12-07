@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { itemSchema } from "@/lib/validation/item";
 import { inquirySchema } from "@/lib/validation/inquiry";
+import { fieldErrorsOf } from "@/lib/validation/text";
 
 describe("itemSchema", () => {
   it("requires a title of at least 2 chars", () => {
@@ -37,6 +38,86 @@ describe("itemSchema", () => {
     expect(
       itemSchema.safeParse({ title_ru: "Самовар", price: "", price_on_request: true }).success,
     ).toBe(true);
+  });
+});
+
+describe("itemSchema: числа (C-03)", () => {
+  const issue = (input: Record<string, unknown>) => {
+    const r = itemSchema.safeParse({ title_ru: "Самовар", ...input });
+    expect(r.success, JSON.stringify(input)).toBe(false);
+    return r.error!.issues[0];
+  };
+  const YEAR = new Date().getFullYear();
+
+  it.each([
+    ["height_mm", "Высота"],
+    ["width_mm", "Ширина"],
+    ["depth_mm", "Глубина"],
+    ["length_mm", "Длина"],
+    ["diameter_mm", "Диаметр"],
+  ])("%s: ноль, минус, дробь и больше 100 000 мм — ошибка у поля", (key, label) => {
+    for (const v of ["0", "-12", "12.5", "100001", "abc"]) {
+      expect(issue({ [key]: v })).toMatchObject({
+        path: [key],
+        message: `${label}: целое число от 1 до 100 000 мм`,
+      });
+    }
+    expect(itemSchema.parse({ title_ru: "Самовар", [key]: "100000" })[key as "height_mm"]).toBe(100000);
+    expect(itemSchema.parse({ title_ru: "Самовар", [key]: "1" })[key as "height_mm"]).toBe(1);
+  });
+
+  it("вес: от 1 до 10 000 000 г", () => {
+    expect(issue({ weight_g: "-3" })).toMatchObject({ path: ["weight_g"], message: "Вес: целое число от 1 до 10 000 000 г" });
+    expect(issue({ weight_g: "10000001" }).path).toEqual(["weight_g"]);
+    expect(itemSchema.parse({ title_ru: "Самовар", weight_g: "10000000" }).weight_g).toBe(10000000);
+  });
+
+  it("годы: от 1 до текущего", () => {
+    expect(issue({ year_made_from: "0" })).toMatchObject({
+      path: ["year_made_from"],
+      message: `Год от: целое число от 1 до ${YEAR}`,
+    });
+    expect(issue({ year_made_to: String(YEAR + 1) })).toMatchObject({
+      path: ["year_made_to"],
+      message: `Год до: целое число от 1 до ${YEAR}`,
+    });
+    const r = itemSchema.parse({ title_ru: "Самовар", year_made_from: "1", year_made_to: String(YEAR) });
+    expect([r.year_made_from, r.year_made_to]).toEqual([1, YEAR]);
+  });
+
+  it("«Год от» позже «Год до» — ошибка у «Год до»", () => {
+    expect(issue({ year_made_from: "1950", year_made_to: "1800" })).toMatchObject({
+      path: ["year_made_to"],
+      message: "«Год до» не может быть раньше «Год от»",
+    });
+    expect(itemSchema.safeParse({ title_ru: "Самовар", year_made_from: "1850", year_made_to: "1850" }).success).toBe(true);
+    // Только одна граница — порядок не проверяется.
+    expect(itemSchema.safeParse({ title_ru: "Самовар", year_made_to: "1800" }).success).toBe(true);
+  });
+
+  it("цена: больше нуля и не больше 9 999 999 999 (numeric(12,2))", () => {
+    expect(issue({ price: "-1" })).toMatchObject({ path: ["price"], message: "Цена: число от 0,01 до 9 999 999 999" });
+    expect(issue({ price: "0" }).path).toEqual(["price"]);
+    expect(issue({ price: "99999999999" }).path).toEqual(["price"]);
+    expect(itemSchema.parse({ title_ru: "Самовар", price: "9999999999" }).price).toBe(9999999999);
+  });
+
+  it("slug нормализуется, мусор — ошибка у поля", () => {
+    expect(itemSchema.parse({ title_ru: "Самовар", slug: "Ваза Мейсен" }).slug).toBe("vaza-meisen");
+    expect(itemSchema.parse({ title_ru: "Самовар", slug: "" }).slug).toBeNull();
+    expect(issue({ slug: "///" })).toMatchObject({ path: ["slug"], message: "Адрес (slug): только латинские буквы, цифры и дефисы" });
+  });
+});
+
+describe("fieldErrorsOf", () => {
+  it("первая ошибка каждого поля, без повторов", () => {
+    const r = itemSchema.safeParse({ title_ru: "", height_mm: "-1", width_mm: "0" });
+    expect(r.success).toBe(false);
+    expect(fieldErrorsOf(r.error!.issues)).toEqual({
+      title_ru: "Укажите название",
+      height_mm: "Высота: целое число от 1 до 100 000 мм",
+      width_mm: "Ширина: целое число от 1 до 100 000 мм",
+    });
   });
 });
 

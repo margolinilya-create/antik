@@ -420,6 +420,35 @@ describe("updateTaxonomyTerm — настоящая причина", () => {
   });
 });
 
+describe("адрес (slug) справочника — общее правило (C-04, D-04)", () => {
+  it("правка: кириллица и «..» становятся латиницей", async () => {
+    db.queue.eras = [{ data: { slug: "modern" }, error: null }, { data: null, error: null, count: 1 }];
+    expect(await updateTaxonomyTerm("eras", ID, { name_ru: "Модерн", slug: "Ваза Мейсен/../x" })).toEqual({ ok: true });
+    expect(updated()).toMatchObject({ slug: "vaza-meisen-x" });
+  });
+
+  it("правка: адрес из одних знаков — ошибка, записи нет", async () => {
+    expect(await updateTaxonomyTerm("eras", ID, { name_ru: "Модерн", slug: "///" })).toEqual({
+      error: "Адрес (slug): только латинские буквы, цифры и дефисы",
+    });
+    expect(updated()).toBeUndefined();
+  });
+
+  it("создание: адрес нормализуется, пустой — из названия, название без букв — ошибка", async () => {
+    db.byTable.techniques = { data: null, error: null };
+    expect(await createTaxonomyTerm("techniques", { name_ru: "Чеканка", slug: "a/../b" })).toEqual({ ok: true });
+    expect(methodArgs("insert")?.[0]).toEqual({ name_ru: "Чеканка", slug: "a-b" });
+    calls.length = 0;
+    expect(await createTaxonomyTerm("techniques", { name_ru: "Чеканка" })).toEqual({ ok: true });
+    expect(methodArgs("insert")?.[0]).toEqual({ name_ru: "Чеканка", slug: "chekanka" });
+    calls.length = 0;
+    expect(await createTaxonomyTerm("techniques", { name_ru: "— —" })).toEqual({
+      error: "Адрес (slug): только латинские буквы, цифры и дефисы",
+    });
+    expect(methodArgs("insert")).toBeUndefined();
+  });
+});
+
 describe("createTaxonomyTerm — настоящая причина", () => {
   const create = () => createTaxonomyTerm("techniques", { name_ru: "Чеканка" });
 
@@ -529,13 +558,78 @@ describe("saveItem — причина по коду и журнал", () => {
 
   it.each([
     ["23505", /slug уже занят/],
-    ["23514", /по запросу/],
     ["42501", /^Нет доступа$/],
     ["P0002", /^Предмет не найден — обновите страницу\.$/],
   ])("ожидаемый %s — свой текст, без журнала", async (code, text) => {
     db.byTable.rpc = { data: null, error: { code } };
     expect((await saveItem({}, form())).error).toMatch(text);
     expect(logError).not.toHaveBeenCalled();
+  });
+
+  it("23514 ограничения цены — текст про цену у поля «Цена», без журнала (C-05)", async () => {
+    db.byTable.rpc = {
+      data: null,
+      error: { code: "23514", message: 'new row for relation "items" violates check constraint "items_price_on_request_hides_price"' },
+    };
+    expect(await saveItem({}, form())).toEqual({
+      error: "Цена «по запросу»: оставьте поле «Цена» пустым.",
+      fieldErrors: { price: "Цена «по запросу»: оставьте поле «Цена» пустым." },
+    });
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it("23514 другого ограничения — не про цену (C-05)", async () => {
+    db.byTable.rpc = {
+      data: null,
+      error: { code: "23514", message: 'new row for relation "slug_redirects" violates check constraint "slug_redirects_old_path_check"' },
+    };
+    const res = await saveItem({}, form());
+    expect(res.error).toBe("Проверьте поля: адрес (slug) — только латинские буквы, цифры и дефисы.");
+    expect(res.fieldErrors).toEqual({ slug: res.error });
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it("23514 неизвестного ограничения — «Проверьте поля» и журнал (scope, code)", async () => {
+    db.byTable.rpc = { data: null, error: { code: "23514", message: 'violates check constraint "items_new_check"' } };
+    expect(await saveItem({}, form())).toEqual({ error: "Ошибка сохранения. Проверьте поля." });
+    expectLogged("saveItem", "23514");
+  });
+
+  it("ошибка проверки полей — текст у каждого поля, без запросов к БД (C-02, C-03)", async () => {
+    const fd = form();
+    fd.set("height_mm", "-12");
+    fd.set("year_made_from", "1950");
+    fd.set("year_made_to", "1800");
+    fd.set("slug", "///");
+    const res = await saveItem({}, fd);
+    expect(res.fieldErrors).toEqual({
+      height_mm: "Высота: целое число от 1 до 100 000 мм",
+      slug: "Адрес (slug): только латинские буквы, цифры и дефисы",
+    });
+    // Два поля с ошибкой — сводка у кнопки, тексты — у самих полей.
+    expect(res.error).toBe("Проверьте отмеченные поля (2).");
+    expect(tables).toEqual([]);
+  });
+
+  it("адрес из названия без букв и цифр — ошибка у поля «Адрес»", async () => {
+    const fd = form();
+    fd.set("title_ru", "— … —");
+    const res = await saveItem({}, fd);
+    expect(res).toEqual({
+      error: "Адрес (slug): только латинские буквы, цифры и дефисы",
+      fieldErrors: { slug: "Адрес (slug): только латинские буквы, цифры и дефисы" },
+    });
+    expect(calls.some(([n]) => n === "rpc")).toBe(false);
+    expect(tables).toEqual([]);
+  });
+
+  it("кириллица в адресе — в save_item уходит латиница", async () => {
+    db.byTable.rpc = { data: ID, error: null };
+    const fd = form();
+    fd.set("slug", "Ваза Мейсен");
+    expect(await saveItem({}, fd)).toEqual({ ok: true });
+    const rpc = calls.find(([n, a]) => n === "rpc" && a[0] === "save_item");
+    expect((rpc?.[1][1] as { p_item: { slug: string } }).p_item.slug).toBe("vaza-meisen");
   });
 
   it("сбой сервера (нет функции) — «Сбой сервера», в журнал scope и code", async () => {
