@@ -203,7 +203,9 @@ describe("IndexNow: старый адрес предмета при смене s
     );
     const { saveItem } = await import("@/app/(admin)/admin/actions");
     expect(await saveItem({}, form())).toEqual({ ok: true });
-    expect(logError).toHaveBeenCalledWith("saveItem failed", { scope: "saveItem", code: "57014" });
+    // Своё сообщение: в журнале чтение до сохранения не путается с отказом самого сохранения.
+    expect(logError).toHaveBeenCalledWith("saveItem prefetch failed", { scope: "saveItem", code: "57014" });
+    expect(logError).not.toHaveBeenCalledWith("saveItem failed", expect.anything());
     expect(pinged()).toContain("/item/vaza");
   });
 });

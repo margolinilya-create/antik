@@ -381,17 +381,45 @@ test("иконки: /favicon.ico — 200 и тип иконки; в <head> apple
   }
 });
 
-test("og:url: ровно один на странице и совпадает с canonical", async ({ page }) => {
+/**
+ * og:url и canonical на выборке страниц: ровно по одному на документ, og:url = canonical (абсолютный),
+ * карточка для соцсетей на месте. Где лежат теги, зависит от посетителя (CLAUDE.md §8): роботам из
+ * htmlLimitedBots Next отдаёт метаданные в <head>; обычному браузеру метаданные динамической страницы
+ * (/catalog) стримятся — если они готовы позже, чем ушёл <head>, они остаются в скрытом <div> в <body>
+ * и в <head> не переезжают. Поэтому для браузера считаем теги во всём документе, а <head> проверяем
+ * под агентом робота — это то, что видит поисковик.
+ */
+async function expectOgUrlEqualsCanonical(page: import("@playwright/test").Page, scope: "head" | "document") {
   const paths = ["/", "/catalog", await firstItemPath(page), await firstJournalPath(page), "/category/farfor", "/about"];
   for (const path of paths) {
     await page.goto(path);
-    const ogUrls = await page.locator('head meta[property="og:url"]').evaluateAll((els) => els.map((e) => e.getAttribute("content")));
-    const canonicals = await page.locator('head link[rel="canonical"]').evaluateAll((els) => els.map((e) => e.getAttribute("href")));
-    expect(canonicals, path).toHaveLength(1);
-    expect(ogUrls, path).toEqual(canonicals);
+    const ogUrl = page.locator('meta[property="og:url"]');
+    const canonical = page.locator('link[rel="canonical"]');
+    // Дубль где угодно в документе — ошибка; для робота оба тега — в <head>.
+    await expect(ogUrl, path).toHaveCount(1);
+    await expect(canonical, path).toHaveCount(1);
+    if (scope === "head") {
+      await expect(page.locator('head meta[property="og:url"]'), path).toHaveCount(1);
+      await expect(page.locator('head link[rel="canonical"]'), path).toHaveCount(1);
+    }
+    const href = await canonical.getAttribute("href");
+    expect(href, path).toMatch(/^http/);
+    expect(await ogUrl.getAttribute("content"), path).toBe(href);
     // Карточка для соцсетей на месте и у страниц со своим openGraph.
-    await expect(page.locator('head meta[property="og:image"]').first(), path).toHaveAttribute("content", /^http/);
+    await expect(page.locator('meta[property="og:image"]').first(), path).toHaveAttribute("content", /^http/);
   }
+}
+
+test("og:url: ровно один на странице и совпадает с canonical (браузер)", async ({ page }) => {
+  await expectOgUrlEqualsCanonical(page, "document");
+});
+
+test.describe("робот поисковика", () => {
+  test.use({ userAgent: "Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots)" });
+
+  test("og:url: ровно один, в <head>, совпадает с canonical", async ({ page }) => {
+    await expectOgUrlEqualsCanonical(page, "head");
+  });
 });
 
 test("подвал: реквизиты-заглушки не показываются (ИНН и ОГРН — только настоящие)", async ({ page }) => {

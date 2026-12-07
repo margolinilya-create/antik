@@ -118,6 +118,16 @@ describe("id из клиента", () => {
     expect(tables).toEqual([]);
   });
 
+  it("saveItem с не-uuid id — «не найден», запросов нет (ни чтения до сохранения, ни save_item)", async () => {
+    const fd = new FormData();
+    fd.set("id", "i1");
+    fd.set("title_ru", "Ваза фарфоровая");
+    fd.set("price_on_request", "on");
+    expect(await saveItem({}, fd)).toEqual({ error: "Предмет не найден — обновите страницу." });
+    expect(tables).toEqual([]);
+    expect(calls).toEqual([]);
+  });
+
   it("deleteDraftItem не-uuid — «не найден», запросов нет", async () => {
     expect(await deleteDraftItem("i1")).toEqual({ error: "Предмет не найден — обновите страницу." });
     expect(tables).toEqual([]);

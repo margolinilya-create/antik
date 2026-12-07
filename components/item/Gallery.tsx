@@ -111,7 +111,8 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
                   src={imageUrl(img.storage_path)}
                   alt={img.alt_ru ?? `${title} — фото ${i + 1}`}
                   fill
-                  // Первое фото — LCP карточки: сразу и с высоким приоритетом (не preload, Next 16).
+                  // Первое фото — LCP карточки: eager + fetchPriority="high" вместо устаревшего priority
+                  // (Next 16); preload-ссылку с fetchPriority="high" React 19 поднимает в <head> сам.
                   {...(i === 0 ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
                   sizes={SIZES}
                   className="object-contain"

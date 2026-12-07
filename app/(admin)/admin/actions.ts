@@ -74,6 +74,8 @@ export async function saveItem(
   }
 
   const id = (formData.get("id") as string) || null;
+  // id приходит из формы: не uuid — ни чтения до сохранения, ни save_item.
+  if (id !== null && !isUuid(id)) return { error: ITEM_NOT_FOUND };
   const parsed = itemSchema.safeParse({
     title_ru: formData.get("title_ru"),
     slug: formData.get("slug"),
@@ -116,7 +118,8 @@ export async function saveItem(
   let before: ItemBefore | null = null;
   if (id) {
     const { data, error: beforeError } = await supabase.from("items").select("slug, status").eq("id", id).maybeSingle();
-    if (beforeError) logError("saveItem failed", { scope: "saveItem", code: errorCode(beforeError) });
+    // Своё сообщение: сбой этого чтения не путается в журнале с отказом самого сохранения.
+    if (beforeError) logError("saveItem prefetch failed", { scope: "saveItem", code: errorCode(beforeError) });
     before = (data as ItemBefore | null) ?? null;
   }
   const { data: savedId, error } = await supabase.rpc("save_item", {

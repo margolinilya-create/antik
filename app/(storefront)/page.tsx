@@ -48,7 +48,8 @@ export default async function HomePage() {
           src="/hero-gallery.jpg"
           alt=""
           fill
-          // LCP главной: высокий приоритет вместо устаревшего priority (Next 16), без preload в head.
+          // LCP главной: eager + fetchPriority="high" вместо устаревшего priority (Next 16); preload-ссылку
+          // с fetchPriority="high" React 19 поднимает в <head> сам.
           loading="eager"
           fetchPriority="high"
           sizes="100vw"

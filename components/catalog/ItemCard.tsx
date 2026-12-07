@@ -6,9 +6,9 @@ import { FavoriteButton } from "@/components/item/FavoriteButton";
 import type { ItemListRow } from "@/types/database";
 
 /**
- * `eager` — карточка в первом экране (первые 4 в сетке): грузится сразу и с высоким приоритетом.
- * Не `preload` (`priority` в Next 16 устарел): кандидатов в LCP несколько, preload-ссылки в head
- * для каждой отняли бы канал у героя страницы.
+ * `eager` — карточка в первом экране (первые 4 в сетке): `loading="eager"` и `fetchPriority="high"`
+ * вместо устаревшего в Next 16 `priority`. React 19 при серверном рендере сам поднимает для каждой такой
+ * картинки `<link rel="preload" as="image" fetchPriority="high">` в <head> — у каталога и лендингов их 4.
  */
 export function ItemCard({ item, eager = false }: { item: ItemListRow; eager?: boolean }) {
   const sold = item.status === "sold";
