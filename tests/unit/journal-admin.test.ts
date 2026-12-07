@@ -62,6 +62,6 @@ describe("journalSchema", () => {
 describe("journalSaveErrorMessage", () => {
   it("23505 — адрес занят", () => {
     expect(journalSaveErrorMessage("23505")).toMatch(/адрес/);
-    expect(journalSaveErrorMessage(undefined)).toMatch(/Не удалось/);
+    expect(journalSaveErrorMessage(undefined)).toBe("Сбой сервера — статья не сохранена. Попробуйте ещё раз.");
   });
 });

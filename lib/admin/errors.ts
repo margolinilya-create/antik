@@ -1,3 +1,29 @@
+/**
+ * Ожидаемые исходы действий админки — не сбой, в журнал не пишутся: занятый адрес (23505),
+ * используемая запись (23503), CHECK (23514), нет прав (42501), строки нет (P0002, PGRST116),
+ * отказы резерва (RQ001–RQ004). Всё остальное — сбой: журнал получает scope и код.
+ */
+const EXPECTED_CODES: ReadonlySet<string> = new Set([
+  "23505",
+  "23503",
+  "23514",
+  "42501",
+  "P0002",
+  "PGRST116",
+  "RQ001",
+  "RQ002",
+  "RQ003",
+  "RQ004",
+]);
+
+/** Ожидаемый ли это отказ (тогда в журнал не пишем). Нет кода — сбой. */
+export function isExpectedFailure(code?: string | null): boolean {
+  return typeof code === "string" && EXPECTED_CODES.has(code);
+}
+
+/** SQLSTATE классов 22 (данные) и 23 (ограничения): виноваты поля формы, а не сервер. */
+const isFieldError = (code?: string | null): boolean => typeof code === "string" && /^2[23][0-9A-Z]{3}$/.test(code);
+
 /** Текст ошибки сохранения предмета по SQLSTATE от Postgres/PostgREST. */
 export function itemSaveErrorMessage(code?: string | null): string {
   switch (code) {
@@ -7,8 +33,12 @@ export function itemSaveErrorMessage(code?: string | null): string {
       return "Цена «по запросу»: оставьте поле «Цена» пустым.";
     case "42501":
       return "Нет доступа";
+    case "P0002":
+      return "Предмет не найден — обновите страницу.";
     default:
-      return "Ошибка сохранения. Проверьте поля.";
+      return isFieldError(code)
+        ? "Ошибка сохранения. Проверьте поля."
+        : "Сбой сервера — предмет не сохранён. Попробуйте ещё раз.";
   }
 }
 
@@ -19,9 +49,21 @@ export function journalSaveErrorMessage(code?: string | null): string {
       return "Статья с таким адресом уже есть — измените адрес (slug).";
     case "42501":
       return "Нет доступа";
+    case "PGRST116":
+      return "Статья не найдена — обновите страницу.";
     default:
-      return "Не удалось сохранить статью. Проверьте поля.";
+      return isFieldError(code)
+        ? "Не удалось сохранить статью. Проверьте поля."
+        : "Сбой сервера — статья не сохранена. Попробуйте ещё раз.";
   }
+}
+
+/** Ошибка сохранения записи справочника: адрес занят, поля или сбой сервера. */
+export function taxonomySaveErrorMessage(code: string | null, verb: "сохранить" | "создать"): string {
+  if (code === "23505") return "Такой адрес (slug) уже занят — укажите другой.";
+  return isFieldError(code)
+    ? `Не удалось ${verb}. Проверьте поля.`
+    : `Не удалось ${verb}: сбой сервера. Попробуйте ещё раз.`;
 }
 
 /** Ошибки RPC резерва (0025). details — названия занятых предметов из RQ002. */

@@ -19,7 +19,13 @@ vi.mock("@/lib/supabase/auth", () => {
 const ID = "90000000-0000-4000-8000-000000000001";
 const calls = vi.hoisted(() => [] as [string, unknown[]][]);
 const tables = vi.hoisted(() => [] as string[]);
-const db = vi.hoisted(() => ({ byTable: {} as Record<string, { data: unknown; error: unknown }> }));
+type Reply = { data: unknown; error: unknown; count?: number | null };
+const db = vi.hoisted(() => ({
+  byTable: {} as Record<string, Reply>,
+  /** Ответы по очереди для таблицы (сначала чтение, потом запись); очередь пуста — byTable. */
+  queue: {} as Record<string, Reply[]>,
+  signOut: { error: null as unknown },
+}));
 vi.mock("@/lib/supabase/server", () => {
   const query = (table: string): unknown =>
     new Proxy(
@@ -28,25 +34,39 @@ vi.mock("@/lib/supabase/server", () => {
         get: (_t, p) =>
           p === "then"
             ? (ok: (v: unknown) => unknown) =>
-                Promise.resolve(db.byTable[table] ?? { data: null, error: null }).then(ok)
+                Promise.resolve(db.queue[table]?.shift() ?? db.byTable[table] ?? { data: null, error: null }).then(ok)
             : (...args: unknown[]) => {
                 calls.push([String(p), args]);
                 return query(table);
               },
       },
     );
-  return { createClient: async () => ({ from: (t: string) => (tables.push(t), query(t)) }) };
+  return {
+    createClient: async () => ({
+      from: (t: string) => (tables.push(t), query(t)),
+      rpc: (...args: unknown[]) => (calls.push(["rpc", args]), query("rpc")),
+      auth: { signOut: async () => (calls.push(["signOut", []]), db.signOut) },
+    }),
+  };
 });
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { logError } from "@/lib/logger";
+import { revalidateItem } from "@/lib/admin/revalidate";
 import {
   createTaxonomyTerm,
+  createTestimonial,
   deleteDraftItem,
   deleteTaxonomyTerm,
+  deleteTestimonial,
+  saveItem,
   setItemStatus,
+  signOut,
+  updateInquiryNote,
   updateInquiryStatus,
   updateTaxonomyTerm,
+  updateTestimonial,
 } from "@/app/(admin)/admin/actions";
 
 const updated = () => calls.find(([n]) => n === "update")?.[1][0];
@@ -55,7 +75,13 @@ beforeEach(() => {
   calls.length = 0;
   tables.length = 0;
   db.byTable = {};
+  db.queue = {};
+  db.signOut = { error: null };
   auth.denied = false;
+  vi.mocked(logError).mockClear();
+  vi.mocked(revalidatePath).mockClear();
+  vi.mocked(revalidateItem).mockClear();
+  vi.mocked(redirect).mockClear();
 });
 
 describe("updateInquiryStatus", () => {
@@ -74,24 +100,26 @@ describe("updateInquiryStatus", () => {
 
   it("«Сделка» без резерва проходит", async () => {
     db.byTable.item_reservations = { data: [], error: null };
+    db.byTable.inquiries = { data: null, error: null, count: 1 };
     expect(await updateInquiryStatus(ID, "won")).toEqual({ ok: true });
     expect(updated()).toEqual({ status: "won" });
   });
 
   it("«В работе» не смотрит на резерв", async () => {
+    db.byTable.inquiries = { data: null, error: null, count: 1 };
     expect(await updateInquiryStatus(ID, "in_progress")).toEqual({ ok: true });
     expect(tables).toEqual(["inquiries"]);
   });
 });
 
 describe("id из клиента", () => {
-  it("setItemStatus не-uuid — запросов нет", async () => {
-    await setItemStatus("i1", "vaza", "sold");
+  it("setItemStatus не-uuid — «не найден», запросов нет", async () => {
+    expect(await setItemStatus("i1", "vaza", "sold")).toEqual({ error: "Предмет не найден — обновите страницу." });
     expect(tables).toEqual([]);
   });
 
   it("deleteDraftItem не-uuid — «не найден», запросов нет", async () => {
-    expect(await deleteDraftItem("i1")).toEqual({ error: "Предмет не найден" });
+    expect(await deleteDraftItem("i1")).toEqual({ error: "Предмет не найден — обновите страницу." });
     expect(tables).toEqual([]);
   });
 });
@@ -216,5 +244,312 @@ describe("deleteTaxonomyTerm — настоящая причина отказа"
     await deleteTaxonomyTerm("materials", ID);
     expect(revalidated()).toEqual(expect.arrayContaining(["/admin/taxonomy", "/catalog", "/sitemap.xml"]));
     expect(revalidated()).not.toContain("/");
+  });
+});
+
+/** logError вызван ровно один раз и получил только scope и code (R3). */
+function expectLogged(scope: string, code: string | null) {
+  expect(logError).toHaveBeenCalledTimes(1);
+  const [message, ctx] = vi.mocked(logError).mock.calls[0];
+  expect(message).toBe(`${scope} failed`);
+  expect(Object.keys(ctx as object).sort()).toEqual(["code", "scope"]);
+  expect(ctx).toEqual({ scope, code });
+}
+const methodArgs = (name: string) => calls.find(([n]) => n === name)?.[1];
+const SERVER = { code: "57014", message: "секрет", details: "строка целиком", hint: "x" };
+
+describe("setItemStatus — результат вместо исключения", () => {
+  it("нет доступа — «Нет доступа», а не исключение; запросов нет", async () => {
+    auth.denied = true;
+    expect(await setItemStatus(ID, "vaza", "sold")).toEqual({ error: "Нет доступа" });
+    expect(tables).toEqual([]);
+  });
+
+  it("ошибка записи — «Не удалось сменить статус», в лог scope и code, без ревалидации", async () => {
+    db.byTable.items = { data: null, error: SERVER };
+    expect(await setItemStatus(ID, "vaza", "sold")).toEqual({
+      error: "Не удалось сменить статус. Попробуйте ещё раз.",
+    });
+    expectLogged("setItemStatus", "57014");
+    expect(revalidateItem).not.toHaveBeenCalled();
+  });
+
+  it("42501 — тот же текст, но не в журнал (ожидаемый исход)", async () => {
+    db.byTable.items = { data: null, error: { code: "42501" } };
+    expect((await setItemStatus(ID, "vaza", "sold")).error).toBe("Не удалось сменить статус. Попробуйте ещё раз.");
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it("0 строк (RLS или устаревший id) — «не найден», без ревалидации и лога", async () => {
+    db.byTable.items = { data: null, error: null, count: 0 };
+    expect(await setItemStatus(ID, "vaza", "sold")).toEqual({ error: "Предмет не найден — обновите страницу." });
+    expect(revalidateItem).not.toHaveBeenCalled();
+    expect(revalidatePath).not.toHaveBeenCalled();
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it("успех — { ok: true }, точный счёт строк, ревалидация как раньше", async () => {
+    db.byTable.items = { data: null, error: null, count: 1 };
+    expect(await setItemStatus(ID, "vaza", "sold")).toEqual({ ok: true });
+    expect(methodArgs("update")).toEqual([{ status: "sold" }, { count: "exact" }]);
+    expect(revalidateItem).toHaveBeenCalledWith(expect.anything(), ID);
+    expect(revalidatePath).toHaveBeenCalledWith("/admin/items");
+  });
+});
+
+describe("updateInquiryStatus — проверка резерва и запись", () => {
+  it("не-uuid — «Заявка не найдена», запросов нет", async () => {
+    expect(await updateInquiryStatus("1 or 1=1", "won")).toEqual({ error: "Заявка не найдена — обновите страницу." });
+    expect(tables).toEqual([]);
+  });
+
+  it.each(["won", "lost"])("«%s»: чтение резерва упало — статус не меняется, в лог", async (status) => {
+    db.byTable.item_reservations = { data: null, error: SERVER };
+    expect(await updateInquiryStatus(ID, status)).toEqual({
+      error: "Не удалось проверить резерв заявки. Попробуйте ещё раз.",
+    });
+    expect(updated()).toBeUndefined();
+    expect(tables).not.toContain("inquiries");
+    expectLogged("updateInquiryStatus", "57014");
+  });
+
+  it("ошибка записи — прежний текст и лог", async () => {
+    db.byTable.inquiries = { data: null, error: SERVER };
+    expect(await updateInquiryStatus(ID, "in_progress")).toEqual({ error: "Не удалось сменить статус" });
+    expectLogged("updateInquiryStatus", "57014");
+    expect(revalidatePath).not.toHaveBeenCalled();
+  });
+
+  it("0 строк — «Заявка не найдена», без ревалидации", async () => {
+    db.byTable.inquiries = { data: null, error: null, count: 0 };
+    expect(await updateInquiryStatus(ID, "in_progress")).toEqual({
+      error: "Заявка не найдена — обновите страницу.",
+    });
+    expect(methodArgs("update")).toEqual([{ status: "in_progress" }, { count: "exact" }]);
+    expect(revalidatePath).not.toHaveBeenCalled();
+    expect(logError).not.toHaveBeenCalled();
+  });
+});
+
+describe("updateInquiryNote", () => {
+  it("не-uuid — «Заявка не найдена», запросов нет", async () => {
+    expect(await updateInquiryNote("q1", "заметка")).toEqual({ error: "Заявка не найдена — обновите страницу." });
+    expect(tables).toEqual([]);
+  });
+
+  it("ошибка — прежний текст, в лог только scope и code", async () => {
+    db.byTable.inquiries = { data: null, error: SERVER };
+    expect(await updateInquiryNote(ID, "заметка")).toEqual({ error: "Не удалось сохранить заметку" });
+    expectLogged("updateInquiryNote", "57014");
+  });
+
+  it("0 строк — «не найдена», без ревалидации", async () => {
+    db.byTable.inquiries = { data: null, error: null, count: 0 };
+    expect(await updateInquiryNote(ID, "заметка")).toEqual({ error: "Заявка не найдена — обновите страницу." });
+    expect(revalidatePath).not.toHaveBeenCalled();
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it("успех — ok, точный счёт строк", async () => {
+    db.byTable.inquiries = { data: null, error: null, count: 1 };
+    expect(await updateInquiryNote(ID, "  заметка  ")).toEqual({ ok: true });
+    expect(methodArgs("update")).toEqual([{ admin_note: "заметка" }, { count: "exact" }]);
+    expect(revalidatePath).toHaveBeenCalledWith("/admin/inquiries");
+  });
+});
+
+describe("updateTaxonomyTerm — настоящая причина", () => {
+  const save = () => updateTaxonomyTerm("categories", ID, { name_ru: "Фарфор", slug: "farfor" });
+  const answer = (write: Reply) => {
+    db.queue.categories = [{ data: { slug: "farfor" }, error: null }, write];
+  };
+
+  it("не-uuid — «Запись не найдена», запросов нет", async () => {
+    expect(await updateTaxonomyTerm("categories", "c1", { name_ru: "Фарфор" })).toEqual({
+      error: "Запись не найдена — обновите страницу.",
+    });
+    expect(tables).toEqual([]);
+  });
+
+  it("23505 — адрес занят, без лога", async () => {
+    answer({ data: null, error: { code: "23505" } });
+    expect(await save()).toEqual({ error: "Такой адрес (slug) уже занят — укажите другой." });
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it("прочий класс 23 — «Проверьте поля»", async () => {
+    answer({ data: null, error: { code: "23502" } });
+    expect(await save()).toEqual({ error: "Не удалось сохранить. Проверьте поля." });
+  });
+
+  it("сбой сервера — свой текст и лог только со scope и code", async () => {
+    answer({ data: null, error: { code: "42703", message: "column does not exist" } });
+    expect(await save()).toEqual({ error: "Не удалось сохранить: сбой сервера. Попробуйте ещё раз." });
+    expectLogged("updateTaxonomyTerm", "42703");
+    expect(revalidatePath).not.toHaveBeenCalled();
+  });
+
+  it("0 строк — «не найдена», без ревалидации", async () => {
+    answer({ data: null, error: null, count: 0 });
+    expect(await save()).toEqual({ error: "Запись не найдена — обновите страницу." });
+    expect(revalidatePath).not.toHaveBeenCalled();
+  });
+
+  it("прежний slug не прочитан — только лог, запись идёт дальше", async () => {
+    db.queue.categories = [{ data: null, error: SERVER }, { data: null, error: null, count: 1 }];
+    expect(await save()).toEqual({ ok: true });
+    expect(updated()).toMatchObject({ name_ru: "Фарфор", slug: "farfor" });
+    expectLogged("updateTaxonomyTerm", "57014");
+    expect(revalidatePath).toHaveBeenCalledWith("/category/farfor");
+  });
+
+  it("успех — точный счёт строк", async () => {
+    answer({ data: null, error: null, count: 1 });
+    expect(await save()).toEqual({ ok: true });
+    expect(methodArgs("update")?.[1]).toEqual({ count: "exact" });
+  });
+});
+
+describe("createTaxonomyTerm — настоящая причина", () => {
+  const create = () => createTaxonomyTerm("techniques", { name_ru: "Чеканка" });
+
+  it("23505 — адрес занят, без лога", async () => {
+    db.byTable.techniques = { data: null, error: { code: "23505" } };
+    expect(await create()).toEqual({ error: "Такой адрес (slug) уже занят — укажите другой." });
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it("прочий класс 22 — «Проверьте поля»", async () => {
+    db.byTable.techniques = { data: null, error: { code: "22001" } };
+    expect(await create()).toEqual({ error: "Не удалось создать. Проверьте поля." });
+  });
+
+  it("сбой сервера — свой текст и лог", async () => {
+    db.byTable.techniques = { data: null, error: SERVER };
+    expect(await create()).toEqual({ error: "Не удалось создать: сбой сервера. Попробуйте ещё раз." });
+    expectLogged("createTaxonomyTerm", "57014");
+    expect(revalidatePath).not.toHaveBeenCalled();
+  });
+
+  it("успех", async () => {
+    expect(await create()).toEqual({ ok: true });
+    expect(revalidatePath).toHaveBeenCalledWith("/admin/taxonomy");
+  });
+});
+
+describe("отзывы", () => {
+  const input = {
+    author_name: "Анна",
+    author_role: null,
+    text_ru: "Отличная галерея, всё честно.",
+    rating: 5,
+    source: "Яндекс Карты",
+    source_url: null,
+    is_verified: false,
+    is_published: false,
+    sort_order: 0,
+  };
+  const form = () => {
+    const fd = new FormData();
+    fd.set("author_name", input.author_name);
+    fd.set("text_ru", input.text_ru);
+    fd.set("source", input.source);
+    return fd;
+  };
+
+  it("create: 23514 — прежний текст, без лога; сбой — с логом", async () => {
+    db.byTable.testimonials = { data: null, error: { code: "23514" } };
+    expect(await createTestimonial({}, form())).toEqual({ error: "Не удалось добавить отзыв" });
+    expect(logError).not.toHaveBeenCalled();
+    db.byTable.testimonials = { data: null, error: SERVER };
+    expect(await createTestimonial({}, form())).toEqual({ error: "Не удалось добавить отзыв" });
+    expectLogged("createTestimonial", "57014");
+  });
+
+  it.each([
+    ["updateTestimonial", () => updateTestimonial("t1", input)],
+    ["deleteTestimonial", () => deleteTestimonial("t1")],
+  ] as const)("%s: не-uuid — «Отзыв не найден», запросов нет", async (_n, run) => {
+    expect(await run()).toEqual({ error: "Отзыв не найден — обновите страницу." });
+    expect(tables).toEqual([]);
+  });
+
+  it.each([
+    ["updateTestimonial", () => updateTestimonial(ID, input), "Не удалось сохранить отзыв", "update"],
+    ["deleteTestimonial", () => deleteTestimonial(ID), "Не удалось удалить отзыв", "delete"],
+  ] as const)("%s: ошибка, 0 строк и успех", async (scope, run, text, method) => {
+    db.byTable.testimonials = { data: null, error: SERVER };
+    expect(await run()).toEqual({ error: text });
+    expectLogged(scope, "57014");
+
+    db.byTable.testimonials = { data: null, error: null, count: 0 };
+    expect(await run()).toEqual({ error: "Отзыв не найден — обновите страницу." });
+    expect(revalidatePath).not.toHaveBeenCalled();
+
+    db.byTable.testimonials = { data: null, error: null, count: 1 };
+    expect(await run()).toEqual({ ok: true });
+    expect(revalidatePath).toHaveBeenCalledWith("/admin/testimonials");
+    expect(calls.filter(([n]) => n === method).every(([, a]) => a.some((x) => (x as { count?: string })?.count === "exact"))).toBe(true);
+  });
+});
+
+describe("signOut", () => {
+  it("ошибка выхода — только лог, переход на /login остаётся", async () => {
+    db.signOut = { error: { name: "AuthRetryableFetchError", status: 0, code: undefined, message: "fetch failed" } };
+    await signOut();
+    expectLogged("signOut", null);
+    expect(redirect).toHaveBeenCalledWith("/login");
+  });
+
+  it("успех — без лога", async () => {
+    await signOut();
+    expect(logError).not.toHaveBeenCalled();
+    expect(redirect).toHaveBeenCalledWith("/login");
+  });
+});
+
+describe("saveItem — причина по коду и журнал", () => {
+  const form = () => {
+    const fd = new FormData();
+    fd.set("id", ID);
+    fd.set("title_ru", "Ваза фарфоровая");
+    fd.set("price_on_request", "on");
+    return fd;
+  };
+
+  it.each([
+    ["23505", /slug уже занят/],
+    ["23514", /по запросу/],
+    ["42501", /^Нет доступа$/],
+    ["P0002", /^Предмет не найден — обновите страницу\.$/],
+  ])("ожидаемый %s — свой текст, без журнала", async (code, text) => {
+    db.byTable.rpc = { data: null, error: { code } };
+    expect((await saveItem({}, form())).error).toMatch(text);
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it("сбой сервера (нет функции) — «Сбой сервера», в журнал scope и code", async () => {
+    db.byTable.rpc = { data: null, error: { code: "42883", message: "function save_item does not exist" } };
+    expect(await saveItem({}, form())).toEqual({ error: "Сбой сервера — предмет не сохранён. Попробуйте ещё раз." });
+    expectLogged("saveItem", "42883");
+    expect(revalidateItem).not.toHaveBeenCalled();
+  });
+
+  it("прочий код класса 23 — «Проверьте поля» и журнал (не ожидаемый исход)", async () => {
+    db.byTable.rpc = { data: null, error: { code: "23502" } };
+    expect(await saveItem({}, form())).toEqual({ error: "Ошибка сохранения. Проверьте поля." });
+    expectLogged("saveItem", "23502");
+  });
+
+  it("ни ошибки, ни id — сбой сервера с кодом null", async () => {
+    db.byTable.rpc = { data: null, error: null };
+    expect(await saveItem({}, form())).toEqual({ error: "Сбой сервера — предмет не сохранён. Попробуйте ещё раз." });
+    expectLogged("saveItem", null);
+  });
+
+  it("успех — как раньше", async () => {
+    db.byTable.rpc = { data: ID, error: null };
+    expect(await saveItem({}, form())).toEqual({ ok: true });
+    expect(logError).not.toHaveBeenCalled();
   });
 });

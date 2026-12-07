@@ -1,6 +1,8 @@
 import "server-only";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { logError } from "@/lib/logger";
+import { errorCode } from "@/lib/log-code";
 
 export interface AdminUser {
   id: string;
@@ -9,19 +11,33 @@ export interface AdminUser {
   full_name: string | null;
 }
 
-/** Returns the current admin (owner/manager) or null. */
+/**
+ * 4xx от Auth — «не вошёл»: нет сессии (AuthSessionMissingError, 400), токен истёк или подделан
+ * (AuthApiError 401/403), сессия завершена. Сеть (AuthRetryableFetchError, status 0), 5xx и ответ
+ * без статуса (AuthUnknownError) — сбой сервера: о нём владелец должен узнать из журнала.
+ */
+function isSignedOut(error: { status?: number }): boolean {
+  return typeof error.status === "number" && error.status >= 400 && error.status < 500;
+}
+
+/** Returns the current admin (owner/manager) or null. Любой сбой — null (закрыто), сбои — в журнал. */
 export async function getAdminUser(): Promise<AdminUser | null> {
   const supabase = await createClient();
   const {
     data: { user },
+    error: authError,
   } = await supabase.auth.getUser();
+  if (authError && !isSignedOut(authError)) {
+    logError("getAdminUser failed", { scope: "getAdminUser", code: errorCode(authError) });
+  }
   if (!user) return null;
 
-  const { data: profile } = await supabase
+  const { data: profile, error: profileError } = await supabase
     .from("profiles")
     .select("role, full_name")
     .eq("id", user.id)
-    .single();
+    .maybeSingle();
+  if (profileError) logError("getAdminUser failed", { scope: "getAdminUser", code: errorCode(profileError) });
 
   const role = (profile as { role?: string } | null)?.role;
   if (role !== "owner" && role !== "manager") return null;

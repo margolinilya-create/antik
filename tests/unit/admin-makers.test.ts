@@ -11,7 +11,9 @@ vi.mock("@/lib/supabase/auth", () => {
 });
 
 const calls = vi.hoisted(() => [] as [string, unknown[]][]);
-const db = vi.hoisted(() => ({ result: { data: { slug: "testovyj-dom" } as unknown, error: null as unknown } }));
+const db = vi.hoisted(() => ({
+  result: { data: { slug: "testovyj-dom" } as unknown, error: null as unknown, count: 1 },
+}));
 vi.mock("@/lib/supabase/server", () => {
   const query = (): unknown =>
     new Proxy(
@@ -31,6 +33,8 @@ vi.mock("@/lib/supabase/server", () => {
 
 import { updateTaxonomyTerm } from "@/app/(admin)/admin/actions";
 
+const M1 = "60000000-0000-4000-8000-0000000000a1";
+const C1 = "60000000-0000-4000-8000-0000000000c1";
 const patch = () => calls.find(([n]) => n === "update")?.[1][0] as Record<string, unknown> | undefined;
 
 beforeEach(() => {
@@ -40,7 +44,7 @@ beforeEach(() => {
 
 describe("updateTaxonomyTerm — поля мастера", () => {
   it("поля бренда уходят в update, пустые строки → null, пробелы обрезаются", async () => {
-    const res = await updateTaxonomyTerm("makers", "m1", {
+    const res = await updateTaxonomyTerm("makers", M1, {
       name_ru: "Тестовый дом",
       slug: "testovyj-dom",
       maker: {
@@ -67,7 +71,7 @@ describe("updateTaxonomyTerm — поля мастера", () => {
   });
 
   it("у категории поля мастера игнорируются", async () => {
-    await updateTaxonomyTerm("categories", "c1", {
+    await updateTaxonomyTerm("categories", C1, {
       name_ru: "Фарфор",
       slug: "farfor",
       maker: { name_en: "x", is_featured: true },
@@ -77,7 +81,7 @@ describe("updateTaxonomyTerm — поля мастера", () => {
   });
 
   it("слишком длинный девиз — ошибка до запроса", async () => {
-    const res = await updateTaxonomyTerm("makers", "m1", {
+    const res = await updateTaxonomyTerm("makers", M1, {
       name_ru: "Тестовый дом",
       maker: { tagline_ru: "я".repeat(201), is_featured: false },
     });

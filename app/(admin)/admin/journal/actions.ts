@@ -7,11 +7,13 @@ import { createClient } from "@/lib/supabase/server";
 import { ensureAdmin } from "@/lib/supabase/auth";
 import { journalSchema } from "@/lib/validation/journal";
 import { journalPaths, nextPublishedAt } from "@/lib/admin/journal";
-import { journalSaveErrorMessage } from "@/lib/admin/errors";
+import { isExpectedFailure, journalSaveErrorMessage } from "@/lib/admin/errors";
 import { isUuid } from "@/lib/admin/ids";
 import { pingIndexNow } from "@/lib/indexnow";
 import { removeStorageFiles } from "@/lib/admin/storage";
 import { slugify } from "@/lib/utils";
+import { logError } from "@/lib/logger";
+import { errorCode } from "@/lib/log-code";
 import type { ActionState } from "@/app/(admin)/admin/actions";
 
 type Before = { slug: string; published_at: string | null; cover_path?: string | null };
@@ -50,7 +52,16 @@ export async function saveJournalPost(_prev: ActionState, formData: FormData): P
   const supabase = await createClient();
   let before: Before | null = null;
   if (id) {
-    const { data } = await supabase.from("journal_posts").select("slug, published_at").eq("id", id).maybeSingle();
+    const { data, error: readError } = await supabase
+      .from("journal_posts")
+      .select("slug, published_at")
+      .eq("id", id)
+      .maybeSingle();
+    // Сбой чтения — не «статьи нет»: владелец должен знать, что дело в сервере.
+    if (readError) {
+      logError("saveJournalPost failed", { scope: "saveJournalPost", code: errorCode(readError) });
+      return { error: "Сбой сервера — статья не сохранена. Попробуйте ещё раз." };
+    }
     before = (data as Before | null) ?? null;
     if (!before) return { error: "Статья не найдена" };
   }
@@ -72,7 +83,13 @@ export async function saveJournalPost(_prev: ActionState, formData: FormData): P
   const { data: saved, error } = id
     ? await supabase.from("journal_posts").update(row).eq("id", id).select("id").single()
     : await supabase.from("journal_posts").insert(row).select("id").single();
-  if (error || !saved) return { error: journalSaveErrorMessage(error?.code) };
+  // update без строки (RLS, устаревший id) — PGRST116 от .single(): «Статья не найдена».
+  if (error || !saved) {
+    if (!isExpectedFailure(errorCode(error))) {
+      logError("saveJournalPost failed", { scope: "saveJournalPost", code: errorCode(error) });
+    }
+    return { error: journalSaveErrorMessage(errorCode(error)) };
+  }
 
   applyPaths(
     journalPaths({
@@ -103,15 +120,29 @@ export async function setJournalCover(postId: string, storagePath: string | null
     return { error: "Недопустимый путь файла" };
   }
   const supabase = await createClient();
-  const { data } = await supabase
+  const { data, error: readError } = await supabase
     .from("journal_posts")
     .select("slug, published_at, cover_path")
     .eq("id", postId)
     .maybeSingle();
+  if (readError) {
+    logError("setJournalCover failed", { scope: "setJournalCover", code: errorCode(readError) });
+    return { error: "Не удалось сохранить обложку" };
+  }
   const before = data as Before | null;
   if (!before) return { error: "Статья не найдена" };
-  const { error } = await supabase.from("journal_posts").update({ cover_path: storagePath }).eq("id", postId);
-  if (error) return { error: "Не удалось сохранить обложку" };
+  const { error, count } = await supabase
+    .from("journal_posts")
+    .update({ cover_path: storagePath }, { count: "exact" })
+    .eq("id", postId);
+  if (error) {
+    if (!isExpectedFailure(errorCode(error))) {
+      logError("setJournalCover failed", { scope: "setJournalCover", code: errorCode(error) });
+    }
+    return { error: "Не удалось сохранить обложку" };
+  }
+  // Обложка не записана — старый файл остаётся: он ещё может быть обложкой.
+  if (!count) return { error: "Статья не найдена — обновите страницу." };
   const old = before.cover_path;
   // Обложка уже сменилась: сбой удаления старого файла — только в лог.
   if (old && old !== storagePath && old.startsWith(prefix)) {

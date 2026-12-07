@@ -10,6 +10,8 @@ vi.mock("@/lib/supabase/auth", () => {
   return { ensureAdmin: async () => admin, ensureOwner: async () => admin, getAdminUser: async () => admin };
 });
 const rpc = vi.hoisted(() => vi.fn());
+const logError = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/logger", () => ({ logError }));
 vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({ rpc }) }));
 
 import { markInquirySold, releaseInquiryReservation, reserveFromInquiry } from "@/app/(admin)/admin/inquiries/actions";
@@ -78,6 +80,27 @@ describe("действия резерва", () => {
     expect(rpc).toHaveBeenCalledWith(fn, { p_inquiry_id: Q });
     expect(revalidateItems).toHaveBeenCalledWith(expect.anything(), [A]);
     expect(revalidatePath).toHaveBeenCalledWith("/admin/inquiries");
+  });
+
+  it.each(["RQ001", "RQ002", "RQ003", "RQ004", "P0002", "42501"])("ожидаемый отказ %s — не в журнал", async (code) => {
+    logError.mockClear();
+    rpc.mockResolvedValue({ data: null, error: { code, message: "x", details: "Ваза" } });
+    expect((await markInquirySold(Q)).error).toBeTruthy();
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [reserveFromInquiry, "reserveFromInquiry"],
+    [markInquirySold, "markInquirySold"],
+    [releaseInquiryReservation, "releaseInquiryReservation"],
+  ] as const)("сбой %o — прежний текст, в журнал только scope и code", async (action, scope) => {
+    logError.mockClear();
+    rpc.mockResolvedValue({ data: null, error: { code: "42883", message: "function does not exist", details: "x" } });
+    expect(await action(Q)).toEqual({ error: "Не удалось изменить резерв. Попробуйте ещё раз." });
+    expect(logError).toHaveBeenCalledTimes(1);
+    const [, ctx] = logError.mock.calls[0];
+    expect(Object.keys(ctx as object).sort()).toEqual(["code", "scope"]);
+    expect(ctx).toEqual({ scope, code: "42883" });
   });
 
   it("отказ RPC — понятный текст, без ревалидации", async () => {

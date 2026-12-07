@@ -56,6 +56,15 @@ const form = (fields: Record<string, string>) => {
   for (const [k, v] of Object.entries(fields)) fd.set(k, v);
   return fd;
 };
+const SERVER = { code: "57014", message: "секрет", details: "строка целиком" };
+/** logError вызван ровно один раз и получил только scope и code (R3). */
+function expectLogged(scope: string, code: string | null) {
+  expect(logError).toHaveBeenCalledTimes(1);
+  const [message, ctx] = logError.mock.calls[0];
+  expect(message).toBe(`${scope} failed`);
+  expect(Object.keys(ctx as object).sort()).toEqual(["code", "scope"]);
+  expect(ctx).toEqual({ scope, code });
+}
 const written = (method: "insert" | "update") =>
   calls.find(([n]) => n === method)?.[1][0] as Record<string, unknown> | undefined;
 
@@ -107,6 +116,44 @@ describe("saveJournalPost", () => {
     expect(res.error).toMatch(/адрес/);
   });
 
+  it("прежнее состояние не прочитано (сбой) — «Сбой сервера», лог, записи нет", async () => {
+    queue.push({ data: null, error: SERVER });
+    expect(await saveJournalPost({}, form({ id: ID, title_ru: "Клейма", slug: "kleyma" }))).toEqual({
+      error: "Сбой сервера — статья не сохранена. Попробуйте ещё раз.",
+    });
+    expect(written("update")).toBeUndefined();
+    expectLogged("saveJournalPost", "57014");
+  });
+
+  it("строки нет — «Статья не найдена», без лога", async () => {
+    queue.push({ data: null, error: null });
+    expect(await saveJournalPost({}, form({ id: ID, title_ru: "Клейма", slug: "kleyma" }))).toEqual({
+      error: "Статья не найдена",
+    });
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it("update не нашёл строку (PGRST116) — «Статья не найдена», без лога и ревалидации", async () => {
+    queue.push({ data: { slug: "kleyma", published_at: null }, error: null }, { data: null, error: { code: "PGRST116" } });
+    expect(await saveJournalPost({}, form({ id: ID, title_ru: "Клейма", slug: "kleyma" }))).toEqual({
+      error: "Статья не найдена — обновите страницу.",
+    });
+    expect(logError).not.toHaveBeenCalled();
+    expect(revalidatePath).not.toHaveBeenCalled();
+  });
+
+  it("сбой записи — «Сбой сервера», в лог scope и code; 23505 — без лога", async () => {
+    queue.push({ data: null, error: { code: "42703", message: "column" } });
+    expect((await saveJournalPost({}, form({ title_ru: "Клейма", slug: "kleyma" }))).error).toBe(
+      "Сбой сервера — статья не сохранена. Попробуйте ещё раз.",
+    );
+    expectLogged("saveJournalPost", "42703");
+    logError.mockClear();
+    queue.push({ data: null, error: { code: "23505" } });
+    await saveJournalPost({}, form({ title_ru: "Клейма", slug: "kleyma" }));
+    expect(logError).not.toHaveBeenCalled();
+  });
+
   it("чужой id — отказ без записи", async () => {
     const res = await saveJournalPost({}, form({ id: "1 or 1=1", title_ru: "Клейма" }));
     expect(res.error).toBeTruthy();
@@ -115,6 +162,32 @@ describe("saveJournalPost", () => {
 });
 
 describe("setJournalCover", () => {
+  const NEW = `journal/${ID}/new.webp`;
+  const before = { slug: "kleyma", published_at: null, cover_path: `journal/${ID}/old.webp` };
+
+  it("статья не прочитана (сбой) — «Не удалось сохранить обложку» и лог, записи нет", async () => {
+    queue.push({ data: null, error: SERVER });
+    expect(await setJournalCover(ID, NEW)).toEqual({ error: "Не удалось сохранить обложку" });
+    expect(written("update")).toBeUndefined();
+    expectLogged("setJournalCover", "57014");
+  });
+
+  it("update не задел строк — «Статья не найдена», старый файл не удаляется", async () => {
+    queue.push({ data: before, error: null }, { data: null, error: null, count: 0 } as never);
+    expect(await setJournalCover(ID, NEW)).toEqual({ error: "Статья не найдена — обновите страницу." });
+    expect(calls.find(([n]) => n === "update")?.[1]).toEqual([{ cover_path: NEW }, { count: "exact" }]);
+    expect(removed).toEqual([]);
+    expect(revalidatePath).not.toHaveBeenCalled();
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it("update упал — прежний текст и лог, старый файл не удаляется", async () => {
+    queue.push({ data: before, error: null }, { data: null, error: SERVER });
+    expect(await setJournalCover(ID, NEW)).toEqual({ error: "Не удалось сохранить обложку" });
+    expect(removed).toEqual([]);
+    expectLogged("setJournalCover", "57014");
+  });
+
   it("путь только из папки этой статьи", async () => {
     const res = await setJournalCover(ID, "items/other/a.webp");
     expect(res.error).toBeTruthy();
@@ -124,7 +197,7 @@ describe("setJournalCover", () => {
   it("новая обложка: запись пути, старый файл статьи удаляется", async () => {
     queue.push(
       { data: { slug: "kleyma", published_at: "2026-01-01T00:00:00Z", cover_path: `journal/${ID}/old.webp` }, error: null },
-      { data: null, error: null },
+      { data: null, error: null, count: 1 } as never,
     );
     expect(await setJournalCover(ID, `journal/${ID}/new.webp`)).toEqual({ ok: true });
     expect(written("update")).toEqual({ cover_path: `journal/${ID}/new.webp` });
@@ -139,7 +212,7 @@ describe("setJournalCover", () => {
   ])("старый файл не удалён (%s) — в лог, смена обложки остаётся успешной", async (_n, result) => {
     queue.push(
       { data: { slug: "kleyma", published_at: null, cover_path: `journal/${ID}/old.webp` }, error: null },
-      { data: null, error: null },
+      { data: null, error: null, count: 1 } as never,
     );
     removeResult.value = result;
     expect(await setJournalCover(ID, `journal/${ID}/new.webp`)).toEqual({ ok: true });
