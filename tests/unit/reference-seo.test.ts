@@ -1,0 +1,172 @@
+import { describe, it, expect, vi } from "vitest";
+
+vi.mock("@/lib/supabase/storage", () => ({
+  publicImageUrl: (p: string | null | undefined) => (p ? `https://site.test/media/w1200/${p}` : null),
+}));
+
+import {
+  clueTitle,
+  countryTitle,
+  factoryTitle,
+  isMarkIndexable,
+  markDescription,
+  markTitle,
+  MIN_DESCRIPTION_CHARS,
+} from "@/lib/seo/reference";
+import {
+  buildFactoryJsonLd,
+  buildImageObjectJsonLd,
+  buildLinkListJsonLd,
+  buildMarkJsonLd,
+} from "@/lib/seo/jsonld";
+import { countryByCode } from "@/lib/reference/countries";
+import type { FactoryReference, MarkDetail, MarkImage, Source } from "@/lib/reference/types";
+import { site } from "@/lib/site";
+
+const source: Source = {
+  id: "s1",
+  title: "Музей",
+  author: null,
+  year: 2001,
+  publisher: null,
+  url: "https://museum.example/mark",
+  kind: "museum",
+  reliability: "primary",
+  locator: null,
+  supports: [],
+};
+
+const commons: MarkImage = {
+  source: "commons",
+  storage_path: "reference/marks/x/1.webp",
+  alt_ru: "Марка",
+  author: "Автор",
+  license: "CC BY-SA 4.0",
+  license_url: "https://creativecommons.org/licenses/by-sa/4.0/",
+  source_page_url: "https://commons.wikimedia.org/wiki/File:X.jpg",
+  width: 800,
+  height: 600,
+};
+
+const mark: MarkDetail = {
+  id: "m1",
+  slug: "mechi-s-tochkoy",
+  maker_slug: "meissen",
+  maker_name_ru: "Meissen",
+  country_code: "DE",
+  name_ru: "Мечи с точкой",
+  inscription_text: null,
+  inscription_translation_ru: null,
+  inscription_translit: null,
+  year_from: 1924,
+  year_to: 1934,
+  period_text: null,
+  is_approximate: false,
+  colors: ["blue"],
+  motifs: ["crossed_swords"],
+  mark_type: "underglaze",
+  confidence: "high",
+  image_path: null,
+  placement_ru: null,
+  description_ru: "а".repeat(MIN_DESCRIPTION_CHARS),
+  dating_ru: null,
+  fakes_ru: null,
+  confusions_ru: null,
+  notes_ru: null,
+  seo_title: null,
+  seo_description: null,
+  status: "published",
+  verified_at: null,
+  updated_at: "2026-12-07T00:00:00Z",
+  images: [commons],
+  sources: [source],
+  clues: [],
+};
+
+const factory: FactoryReference = {
+  id: "f1",
+  slug: "meissen",
+  name_ru: "Мейсен",
+  name_original: "Meissen",
+  country_code: "DE",
+  city: "Мейсен",
+  active_from: 1710,
+  active_to: null,
+  kind: "factory",
+  reference_body_ru: null,
+  show_in_store: true,
+  reference_updated_at: null,
+  marks: [],
+  relations: [],
+  sources: [],
+};
+
+describe("isMarkIndexable", () => {
+  it("только опубликованная, с описанием и источником", () => {
+    expect(isMarkIndexable(mark)).toBe(true);
+    expect(isMarkIndexable({ ...mark, status: "review" })).toBe(false);
+    expect(isMarkIndexable({ ...mark, description_ru: "а".repeat(MIN_DESCRIPTION_CHARS - 1) })).toBe(
+      false,
+    );
+    expect(isMarkIndexable({ ...mark, sources: [] })).toBe(false);
+    expect(isMarkIndexable({ ...mark, description_ru: null })).toBe(false);
+  });
+});
+
+describe("заголовки", () => {
+  it("марка: seo_title без бренда или из фактов", () => {
+    expect(markTitle({ ...mark, seo_title: "X — RELIQUA" })).toBe("X");
+    expect(markTitle(mark)).toBe("Марка Meissen 1924–1934: Мечи с точкой");
+  });
+
+  it("фабрика, страна, надпись", () => {
+    expect(factoryTitle(factory)).toBe("Клейма и марки Мейсен (Meissen)");
+    expect(factoryTitle({ ...factory, name_original: null })).toBe("Клейма и марки Мейсен");
+    expect(countryTitle(countryByCode("DE")!)).toBe("Клейма немецкого фарфора: фабрики и марки");
+    expect(clueTitle({ phrase: "Made in Germany" })).toBe("«Made in Germany» на фарфоре: как датировать");
+  });
+
+  it("описание марки — не длиннее 160, без пустых частей", () => {
+    const d = markDescription(mark);
+    expect(d.length).toBeLessThanOrEqual(160);
+    expect(d).toContain("Meissen");
+    expect(d).not.toMatch(/null|undefined/);
+    expect(markDescription({ ...mark, seo_description: "Своё описание." })).toBe("Своё описание.");
+  });
+});
+
+describe("JSON-LD справочника", () => {
+  it("марка — Article без Offer", () => {
+    const ld = buildMarkJsonLd(mark) as Record<string, unknown>;
+    expect(ld["@type"]).toBe("Article");
+    expect(ld).not.toHaveProperty("offers");
+    expect((ld.about as { name: string }).name).toBe("Meissen");
+    expect(ld.url).toBe(`${site.url}/marki/meissen/mechi-s-tochkoy`);
+    expect(ld.citation).toEqual(["https://museum.example/mark"]);
+  });
+
+  it("ImageObject — только для Commons", () => {
+    expect(buildImageObjectJsonLd({ ...commons, source: "own_upload" })).toBeNull();
+    const ld = buildImageObjectJsonLd(commons) as Record<string, unknown>;
+    expect(ld.contentUrl).toBe("https://site.test/media/w1200/reference/marks/x/1.webp");
+    expect(ld.license).toBe(commons.license_url);
+    expect(ld.acquireLicensePage).toBe(commons.source_page_url);
+    expect(ld.creditText).toBe("Автор");
+    expect(buildImageObjectJsonLd({ ...commons, storage_path: "" })).toBeNull();
+  });
+
+  it("фабрика — Organization без даты закрытия, если она жива", () => {
+    const ld = buildFactoryJsonLd(factory) as Record<string, unknown>;
+    expect(ld["@type"]).toBe("Organization");
+    expect(ld.foundingDate).toBe("1710");
+    expect(ld).not.toHaveProperty("dissolutionDate");
+    expect(ld.alternateName).toBe("Meissen");
+  });
+
+  it("список ссылок — абсолютные адреса", () => {
+    const ld = buildLinkListJsonLd([{ url: "/marki/meissen", name: "Meissen" }]) as {
+      itemListElement: { url: string }[];
+    };
+    expect(ld.itemListElement[0].url).toBe(`${site.url}/marki/meissen`);
+  });
+});
