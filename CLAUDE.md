@@ -249,6 +249,10 @@ tests/         unit (Vitest) и e2e (Playwright, включая визуальн
 | `journal_posts` | статьи журнала |
 | `collections` `collection_items` | **не используются** — код подборок удалён в 0.10.0, таблицы остались в БД |
 
+Используемую запись справочника (на неё ссылается хоть один предмет, любого статуса) удалить нельзя: триггер
+`before delete` (0028) отказывает с `23503`, а `detail` несёт число предметов; внешние ключи остались `set null` / `cascade`.
+Функции триггеров лежат в схеме `internal`: её нет в API, и добавлять её в открытые схемы (`schemas` в `config.jsonc`, Exposed schemas в Supabase) нельзя.
+
 Ключевые поля `items`: `slug`, `title_ru`, `subtitle_ru`, `description_ru`,
 `provenance_ru`, `condition`, `year_made_text` / `year_made_from` /
 `year_made_to`, размеры `height_mm` `width_mm` `depth_mm` `length_mm`
@@ -274,9 +278,6 @@ tests/         unit (Vitest) и e2e (Playwright, включая визуальн
 
 Инвариант: `price_on_request = true` ⇒ `price is null` (check-констрейнт, Zod-refine,
 по умолчанию новые предметы «по запросу») — цена скрытого предмета не хранится вовсе.
-
-Используемую запись справочника (на неё ссылается хоть один предмет, любого статуса) удалить нельзя: триггер
-`before delete` (0028) отказывает с `23503`, а `detail` несёт число предметов; внешние ключи остались `set null` / `cascade`.
 
 RLS включён везде (RLS-first). Публично читаются только опубликованные записи;
 запись — через server actions с проверкой роли (`ensureAdmin`).

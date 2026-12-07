@@ -6,9 +6,14 @@ vi.mock("next/server", () => ({ after: vi.fn() }));
 vi.mock("@/lib/indexnow", () => ({ pingIndexNow: vi.fn() }));
 vi.mock("@/lib/logger", () => ({ logError: vi.fn() }));
 vi.mock("@/lib/admin/revalidate", () => ({ revalidateItem: vi.fn(), revalidateItems: vi.fn() }));
+const auth = vi.hoisted(() => ({ denied: false }));
 vi.mock("@/lib/supabase/auth", () => {
   const admin = { id: "u1", email: null, role: "owner", full_name: null };
-  return { getAdminUser: async () => admin, ensureAdmin: async () => admin, ensureOwner: async () => admin };
+  const ensure = async () => {
+    if (auth.denied) throw new Error("forbidden");
+    return admin;
+  };
+  return { getAdminUser: async () => admin, ensureAdmin: ensure, ensureOwner: ensure };
 });
 
 const ID = "90000000-0000-4000-8000-000000000001";
@@ -50,6 +55,7 @@ beforeEach(() => {
   calls.length = 0;
   tables.length = 0;
   db.byTable = {};
+  auth.denied = false;
 });
 
 describe("updateInquiryStatus", () => {
@@ -121,6 +127,17 @@ describe("deleteTaxonomyTerm — настоящая причина отказа"
     vi.mocked(revalidatePath).mockClear();
   });
 
+  it("нет доступа — «Нет доступа», запросов нет", async () => {
+    auth.denied = true;
+    expect(await deleteTaxonomyTerm("categories", ID)).toEqual({ error: "Нет доступа" });
+    expect(tables).toEqual([]);
+  });
+
+  it("неизвестный справочник — точный текст, запросов нет", async () => {
+    expect(await deleteTaxonomyTerm("profiles" as never, ID)).toEqual({ error: "Неизвестный справочник" });
+    expect(tables).toEqual([]);
+  });
+
   it("не-uuid — «не найдена», запросов нет", async () => {
     expect(await deleteTaxonomyTerm("categories", "1 or 1=1")).toEqual({
       error: "Запись не найдена — обновите страницу.",
@@ -138,6 +155,7 @@ describe("deleteTaxonomyTerm — настоящая причина отказа"
       error: `Нельзя удалить: запись используется (${phrase}). Сначала выберите для этих предметов другое значение.`,
     });
     expect(logError).not.toHaveBeenCalled();
+    expect(revalidated()).toEqual([]);
   });
 
   it.each([null, "", "abc", "Key (id)=(x) is still referenced", "0"])(
@@ -148,6 +166,7 @@ describe("deleteTaxonomyTerm — настоящая причина отказа"
         error: "Нельзя удалить: запись используется предметами. Сначала выберите для них другое значение.",
       });
       expect(logError).not.toHaveBeenCalled();
+      expect(revalidated()).toEqual([]);
     },
   );
 
@@ -161,6 +180,7 @@ describe("deleteTaxonomyTerm — настоящая причина отказа"
     expect(message).toBe("deleteTaxonomyTerm failed");
     expect(Object.keys(ctx as object).sort()).toEqual(["code", "scope"]);
     expect(ctx).toEqual({ scope: "deleteTaxonomyTerm", code: "57014" });
+    expect(revalidated()).toEqual([]);
   });
 
   it("ни ошибки, ни удалённых строк — «не найдена», без ревалидации", async () => {
