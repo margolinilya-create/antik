@@ -23,6 +23,8 @@ import { RecentlyViewed } from "@/components/item/RecentlyViewed";
 import { TrustBadges } from "@/components/marketing/TrustBadges";
 import { imageUrl } from "@/lib/supabase/storage";
 import { listRelatedItems } from "@/lib/queries/content";
+import { listMarksForItem } from "@/lib/queries/marks";
+import { MarkCard } from "@/components/reference/MarkCard";
 import { buildProductJsonLd } from "@/lib/seo/jsonld";
 import { itemMetaDescription, itemMetaTitle } from "@/lib/seo/item-meta";
 import type { ItemListRow } from "@/types/database";
@@ -70,7 +72,10 @@ export default async function ItemPage({
   const item = await getItemBySlug(slug);
   if (!item) notFound();
 
-  const related = await listRelatedItems(item.category?.slug ?? null, item.slug, 4);
+  const [related, marks] = await Promise.all([
+    listRelatedItems(item.category?.slug ?? null, item.slug, 4),
+    listMarksForItem(item.id),
+  ]);
 
   // Compact list-row view of this item for favorites / recently-viewed.
   const row: ItemListRow = {
@@ -208,6 +213,20 @@ export default async function ItemPage({
       )}
 
       <ConditionReport grade={item.condition} note={item.condition_note_ru} status={item.status} />
+
+      {marks.length > 0 && (
+        <section aria-labelledby="item-mark-title" className="max-w-3xl">
+          <h2 id="item-mark-title" className="mb-3 font-display text-xl font-medium tracking-tight">
+            Клеймо
+          </h2>
+          <div className="gold-rule mb-4 w-16" />
+          <div className="grid grid-cols-2 gap-5 sm:grid-cols-3">
+            {marks.map((m) => (
+              <MarkCard key={`${m.maker_slug}/${m.slug}`} mark={m} compact />
+            ))}
+          </div>
+        </section>
+      )}
 
       {item.provenance_ru && (
         <section className="max-w-3xl">
