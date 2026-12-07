@@ -1,6 +1,5 @@
-import { describe, expect, it } from "vitest";
-import imageLoader from "@/lib/images/loader";
-import { STORAGE_MAX_WIDTH, storageRenderUrl } from "@/lib/images/storage-url";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { STORAGE_MAX_WIDTH, storagePathFromUrl, storageRenderUrl } from "@/lib/images/storage-url";
 
 const OBJ = "https://abc.supabase.co/storage/v1/object/public/item-images/items/a/1.jpg";
 const RENDER = "https://abc.supabase.co/storage/v1/render/image/public/item-images/items/a/1.jpg";
@@ -42,15 +41,73 @@ describe("storageRenderUrl", () => {
   });
 });
 
+const OWN = "https://abc.supabase.co";
+const FILE = "items/6c63a1f0-0000-4000-8000-00000000b42f/3b98aa00-0000-4000-8000-000000004720.jpg";
+
+async function loaderWithStorage(storageUrl: string) {
+  vi.resetModules();
+  vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:54321");
+  vi.stubEnv("NEXT_PUBLIC_SUPABASE_STORAGE_URL", storageUrl);
+  return (await import("@/lib/images/loader")).default;
+}
+
 describe("imageLoader", () => {
-  it("фото предмета — прямо из Storage", () => {
-    expect(imageLoader({ src: OBJ, width: 750 })).toBe(
-      `${RENDER}?width=750&quality=75&resize=contain`,
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  it("фото своего Storage (адрес объекта) — с домена сайта, /media", async () => {
+    const loader = await loaderWithStorage(OWN);
+    expect(loader({ src: `${OWN}/storage/v1/object/public/item-images/${FILE}`, width: 640 })).toBe(
+      `/media/w640/${FILE}`,
     );
   });
 
-  it("файл из public/ — через встроенный /_next/image", () => {
-    expect(imageLoader({ src: "/hero-gallery.jpg", width: 1920, quality: 75 })).toBe(
+  it("адрес трансформации своего Storage — тоже /media, параметры отброшены", async () => {
+    const loader = await loaderWithStorage(`${OWN}/`);
+    expect(
+      loader({
+        src: `${OWN}/storage/v1/render/image/public/item-images/${FILE}?width=300&quality=75&resize=contain`,
+        width: 1080,
+      }),
+    ).toBe(`/media/w1080/${FILE}`);
+  });
+
+  it("ширина подтягивается к разрешённой; больше предела — w2500", async () => {
+    const loader = await loaderWithStorage(OWN);
+    const src = `${OWN}/storage/v1/object/public/item-images/${FILE}`;
+    expect(loader({ src, width: 700 })).toBe(`/media/w750/${FILE}`);
+    expect(loader({ src, width: 3840 })).toBe(`/media/w2500/${FILE}`);
+    expect(loader({ src, width: 16, quality: 90 })).toBe(`/media/w32/${FILE}`);
+  });
+
+  it("локальный стек: Storage по адресу Supabase", async () => {
+    const loader = await loaderWithStorage("");
+    expect(
+      loader({ src: `http://127.0.0.1:54321/storage/v1/object/public/item-images/${FILE}`, width: 828 }),
+    ).toBe(`/media/w828/${FILE}`);
+  });
+
+  it.each([
+    ["чужой хост Storage", `https://other.supabase.co/storage/v1/object/public/item-images/${FILE}`],
+    ["другой bucket", `${OWN}/storage/v1/object/public/other-bucket/${FILE}`],
+    ["необычный путь", `${OWN}/storage/v1/object/public/item-images/items/a/b/c.jpg`],
+  ])("%s — прямой адрес трансформации, как раньше", async (_name, src) => {
+    const loader = await loaderWithStorage(OWN);
+    expect(loader({ src, width: 750 })).toBe(storageRenderUrl(src, 750, 75));
+    expect(loader({ src, width: 750 })).toContain("/storage/v1/render/image/public/");
+  });
+
+  it("фото предмета без своего Storage — прямо из Storage", async () => {
+    const loader = await loaderWithStorage("");
+    vi.unstubAllEnvs();
+    expect(loader({ src: OBJ, width: 750 })).toBe(`${RENDER}?width=750&quality=75&resize=contain`);
+  });
+
+  it("файл из public/ — через встроенный /_next/image", async () => {
+    const loader = await loaderWithStorage(OWN);
+    expect(loader({ src: "/hero-gallery.jpg", width: 1920, quality: 75 })).toBe(
       "/_next/image?url=%2Fhero-gallery.jpg&w=1920&q=75",
     );
   });
@@ -60,8 +117,32 @@ describe("imageLoader", () => {
     "//cdn.example.com/a.jpg",
     "https://example.com/a.jpg",
     "data:image/png;base64,AAAA",
-  ])("прочее — без изменений: %s", (src) => {
-    expect(imageLoader({ src, width: 640 })).toBe(src);
+    "blob:https://example.com/1",
+  ])("прочее — без изменений: %s", async (src) => {
+    const loader = await loaderWithStorage(OWN);
+    expect(loader({ src, width: 640 })).toBe(src);
+  });
+});
+
+describe("storagePathFromUrl", () => {
+  it.each([
+    [`${OWN}/storage/v1/object/public/item-images/${FILE}`, FILE],
+    [`${OWN}/storage/v1/render/image/public/item-images/${FILE}?width=1`, FILE],
+    ["http://127.0.0.1:54321/storage/v1/object/public/item-images/items/a/%D1%84.jpg", "items/a/ф.jpg"],
+  ])("%s → путь", (src, path) => {
+    expect(storagePathFromUrl(src, "item-images")).toBe(path);
+  });
+
+  it.each([
+    `${OWN}/storage/v1/object/public/other/${FILE}`,
+    `${OWN}/storage/v1/object/public/item-images/`,
+    `${OWN}/storage/v1/object/sign/item-images/${FILE}`,
+    "/hero-gallery.jpg",
+    "javascript:alert(1)",
+    `ftp://abc/storage/v1/object/public/item-images/${FILE}`,
+    "https://abc.supabase.co/storage/v1/object/public/item-images/items/a/%E0%A4%A.jpg",
+  ])("не адрес bucket — null: %s", (src) => {
+    expect(storagePathFromUrl(src, "item-images")).toBeNull();
   });
 });
 

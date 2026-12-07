@@ -1,8 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { UploadError, extensionFor, type PreparedImage } from "@/lib/images/prepare";
+import { IMAGE_BUCKET } from "@/lib/images/storage-url";
 
-/** Публичный bucket фото предметов и обложек журнала (0003, лимиты — 0024). */
-export const IMAGE_BUCKET = "item-images";
+export { IMAGE_BUCKET };
 
 /** Загрузка подготовленного фото под prefix (items/<id> или journal/<id>); возвращает путь в bucket. */
 export async function uploadPrepared(

@@ -5,8 +5,9 @@ import { securityHeaders } from "./lib/security-headers";
 
 const nextConfig: NextConfig = {
   images: {
-    // Фото предметов берёт загрузчик прямо из Supabase Storage (render endpoint,
-    // resize=contain). Встроенный оптимизатор — только для файлов из public/;
+    // Фото предметов загрузчик отдаёт с домена сайта: /media/w<ширина>/<путь> —
+    // route handler app/media/[...path] берёт трансформацию из Supabase Storage
+    // (render endpoint, resize=contain). Встроенный оптимизатор — только для файлов из public/;
     // remotePatterns пуст, поэтому чужие адреса /_next/image отклоняет (400).
     loaderFile: "./lib/images/loader.ts",
     formats: ["image/avif", "image/webp"],

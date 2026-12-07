@@ -1,5 +1,5 @@
 import { env } from "@/lib/env";
-import { imageUrl } from "@/lib/supabase/storage";
+import { publicImageUrl } from "@/lib/supabase/storage";
 import { site } from "@/lib/site";
 import { messengerLinks } from "@/lib/messengers";
 import type { ItemDetail, ItemStatus } from "@/types/database";
@@ -41,12 +41,17 @@ export function buildProductJsonLd(item: ItemDetail) {
       }
     : undefined;
 
+  // Фото — с домена сайта (/media): Storage отвечает X-Robots-Tag: none.
+  const images = item.images
+    .map((img) => publicImageUrl(img.storage_path, 1200))
+    .filter((u): u is string => u !== null);
+
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name: item.title_ru,
     description: item.seo_description ?? item.subtitle_ru ?? item.description_ru ?? "",
-    image: item.images.map((img) => imageUrl(img.storage_path, { width: 1200 })),
+    ...(images.length > 0 ? { image: images } : {}),
     sku: item.id,
     category: item.category?.name_ru,
     material: item.materials.map((m) => m.name_ru).join(", ") || undefined,
@@ -216,14 +221,13 @@ export function buildArticleJsonLd(post: {
   published_at: string | null;
   updated_at?: string | null;
 }) {
+  const cover = publicImageUrl(post.cover_path, 1200);
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title_ru,
     description: post.seo_description ?? post.excerpt_ru ?? undefined,
-    ...(post.cover_path
-      ? { image: [imageUrl(post.cover_path, { width: 1200 })] }
-      : {}),
+    ...(cover ? { image: [cover] } : {}),
     datePublished: post.published_at ?? undefined,
     dateModified: post.updated_at ?? post.published_at ?? undefined,
     url: `${site.url}/journal/${post.slug}`,
