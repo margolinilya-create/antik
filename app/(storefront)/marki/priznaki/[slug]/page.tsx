@@ -7,7 +7,7 @@ import { SourcesList } from "@/components/reference/SourcesList";
 import { RichText } from "@/components/content/RichText";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { pageMeta } from "@/lib/seo/meta";
-import { clueTitle } from "@/lib/seo/reference";
+import { clueTitle, isClueIndexable } from "@/lib/seo/reference";
 import { stripBrand } from "@/lib/seo/title";
 import { truncateMeta } from "@/lib/seo/item-meta";
 import { formatYears } from "@/lib/reference/years";
@@ -25,8 +25,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const c = await getDatingClue((await params).slug);
   if (!c) return { title: "Надпись не найдена", robots: { index: false, follow: false } };
   const years = formatYears(c.year_from, c.year_to);
+  // Тонкая надпись: noindex, follow без canonical и og:url — как тонкая марка (§8).
+  const indexable = isClueIndexable(c);
   return pageMeta({
-    path: `/marki/priznaki/${c.slug}`,
+    path: indexable ? `/marki/priznaki/${c.slug}` : null,
     title: c.seo_title?.trim() ? stripBrand(c.seo_title.trim()) : clueTitle(c),
     description: truncateMeta(
       c.seo_description?.trim() ||
@@ -34,6 +36,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     ),
     ogType: "article",
     modifiedTime: c.updated_at,
+    robots: indexable ? undefined : { index: false, follow: true },
   });
 }
 

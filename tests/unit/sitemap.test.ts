@@ -106,7 +106,17 @@ function healthy(c: Call[]): Res {
     case "marks":
       return { data: from === 0 ? MARK_ROWS : [], error: null };
     case "dating_clues":
-      return { data: from === 0 ? [{ slug: "bavaria", updated_at: "2026-12-03T10:00:00Z" }] : [], error: null };
+      // Надпись — по тому же порогу, что марка: полная попадает в sitemap, тонкая — нет.
+      return {
+        data:
+          from === 0
+            ? [
+                { slug: "bavaria", updated_at: "2026-12-03T10:00:00Z", explanation_ru: "б".repeat(300), sources: [{ source_id: "s1" }] },
+                { slug: "tonkaya-nadpis", updated_at: "2026-12-03T10:00:00Z", explanation_ru: "коротко", sources: [] },
+              ]
+            : [],
+        error: null,
+      };
     default:
       return { data: [], error: null };
   }
@@ -181,6 +191,7 @@ describe("sitemap.xml", () => {
     const mark = map.get("https://reliqua.test/marki/meissen/mechi");
     expect(mark?.images).toEqual([`https://reliqua.test/media/w1200/marks/${ID}/mechi.webp`]);
     expect(map.has("https://reliqua.test/marki/meissen/tonkaya")).toBe(false);
+    expect(map.has("https://reliqua.test/marki/priznaki/tonkaya-nadpis")).toBe(false);
   });
 
   it("больше одной страницы предметов — читается целиком", async () => {

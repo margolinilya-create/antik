@@ -7,7 +7,7 @@ import { orderImages } from "@/lib/images/order";
 import { mapMarkImages, mapSources, toMarkSummary } from "@/lib/reference/map";
 import { filtersToRpc, type MarkFilters } from "@/lib/reference/filters";
 import { countryByCode } from "@/lib/reference/countries";
-import { isMarkIndexable } from "@/lib/seo/reference";
+import { isClueIndexable, isMarkIndexable } from "@/lib/seo/reference";
 import type {
   ClueDetail,
   ClueSummary,
@@ -443,7 +443,7 @@ const later = (a: string | null, b: string | null) => (!a ? b : !b ? a : a > b ?
 
 /**
  * Страницы справочника для sitemap: страны и фабрики с опубликованными марками, индексируемые
- * марки (isMarkIndexable), опубликованные надписи. Неопубликованное скрывает RLS.
+ * марки (isMarkIndexable), индексируемые надписи (isClueIndexable). Неопубликованное скрывает RLS.
  */
 export async function getReferenceSitemapEntries(): Promise<ReferenceSitemapEntry[]> {
   if (!isSupabaseConfigured) return [];
@@ -463,10 +463,14 @@ export async function getReferenceSitemapEntries(): Promise<ReferenceSitemapEntr
           .range(from, to),
       SITEMAP_ROW_LIMIT,
     ),
-    fetchAllRows<{ slug: string; updated_at: string }>(
+    fetchAllRows<{ slug: string; updated_at: string; explanation_ru: string | null; sources: { source_id: string }[] | null }>(
       "marks.sitemapClues",
       (from, to) =>
-        supabase.from("dating_clues").select("slug, updated_at").order("slug").range(from, to),
+        supabase
+          .from("dating_clues")
+          .select("slug, updated_at, explanation_ru, sources:clue_sources(source_id)")
+          .order("slug")
+          .range(from, to),
       SITEMAP_ROW_LIMIT,
     ),
   ]);
@@ -503,6 +507,8 @@ export async function getReferenceSitemapEntries(): Promise<ReferenceSitemapEntr
     entries.push({ path: `/marki/${slug}`, lastModified: date, images: [] });
   }
   for (const c of clues) {
+    // Тонкая надпись (isClueIndexable) — noindex, вне sitemap, как тонкая марка.
+    if (!isClueIndexable({ explanation_ru: c.explanation_ru, sources: (c.sources ?? []) as unknown as ClueDetail["sources"] })) continue;
     entries.push({ path: `/marki/priznaki/${c.slug}`, lastModified: c.updated_at, images: [] });
   }
   return entries;

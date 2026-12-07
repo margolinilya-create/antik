@@ -19,6 +19,7 @@ const REFERENCE = ["/marki", "/sitemap.xml"];
 const FACTORY = "/(storefront)/marki/[maker]";
 const MARK = "/(storefront)/marki/[maker]/[mark]";
 const COUNTRY = "/(storefront)/marki/strana/[country]";
+const CLUE = "/(storefront)/marki/priznaki/[slug]";
 
 interface TableRule {
   /** Адрес страницы строки: prefix + slug; null — у строки нет своего адреса из одного slug. */
@@ -49,6 +50,18 @@ const RULES: Record<string, TableRule> = {
   marks: { prefix: null, paths: [...REFERENCE, FACTORY, MARK, COUNTRY] },
   // Надпись показана на страницах марок, которые её несут.
   dating_clues: { prefix: "/marki/priznaki/", paths: [...REFERENCE, "/marki/priznaki", MARK] },
+  // Связи справочника (план 2): своего slug у строк нет — сбрасываются шаблоны тех страниц,
+  // что их показывают. Sitemap — в REFERENCE: источники решают, индексируется ли запись.
+  mark_images: { prefix: null, paths: [...REFERENCE, MARK, FACTORY] },
+  mark_sources: { prefix: null, paths: [...REFERENCE, MARK] },
+  mark_dating_clues: { prefix: null, paths: [...REFERENCE, MARK, CLUE, "/marki/priznaki"] },
+  // Марка предмета: «Клеймо» в карточке предмета, предметы на марке, «Марки и клейма» у бренда.
+  item_marks: { prefix: null, paths: [...REFERENCE, MARK, FACTORY, "/(storefront)/item/[slug]", "/(storefront)/maker/[slug]"] },
+  maker_relations: { prefix: null, paths: [...REFERENCE, FACTORY] },
+  maker_reference_texts: { prefix: null, paths: [...REFERENCE, FACTORY] },
+  maker_sources: { prefix: null, paths: [...REFERENCE, FACTORY] },
+  clue_sources: { prefix: null, paths: [...REFERENCE, CLUE] },
+  reference_sources: { prefix: null, paths: [...REFERENCE, MARK, FACTORY, CLUE] },
 };
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 

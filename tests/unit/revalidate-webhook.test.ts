@@ -41,6 +41,31 @@ describe("pathsForWebhook", () => {
     }
   });
 
+  it("таблицы связей справочника: хаб, sitemap и шаблоны (у строк нет своего slug)", () => {
+    const FACTORY = "/(storefront)/marki/[maker]";
+    const MARK = "/(storefront)/marki/[maker]/[mark]";
+    const CLUE = "/(storefront)/marki/priznaki/[slug]";
+    const expectations: Record<string, string[]> = {
+      mark_images: [MARK, FACTORY],
+      mark_sources: [MARK],
+      mark_dating_clues: [MARK, CLUE, "/marki/priznaki"],
+      item_marks: [MARK, FACTORY, "/(storefront)/item/[slug]", "/(storefront)/maker/[slug]"],
+      maker_relations: [FACTORY],
+      maker_reference_texts: [FACTORY],
+      maker_sources: [FACTORY],
+      clue_sources: [CLUE],
+      reference_sources: [MARK, FACTORY, CLUE],
+    };
+    for (const [table, extra] of Object.entries(expectations)) {
+      const paths = pathsForWebhook(upd(table, { slug: "x" }));
+      expect(paths, table).toEqual(expect.arrayContaining(["/marki", "/sitemap.xml", ...extra]));
+      expect(paths, table).not.toContain("/x");
+      for (const t of paths.filter((p) => p.includes("["))) {
+        expect(existsSync(path.resolve(__dirname, "../../app", `.${t}`, "page.tsx")), t).toBe(true);
+      }
+    }
+  });
+
   it("статья журнала: /journal и её адрес", () => {
     expect(pathsForWebhook(upd("journal_posts", { slug: "kak" }))).toEqual(
       expect.arrayContaining(["/journal", "/journal/kak"]),
