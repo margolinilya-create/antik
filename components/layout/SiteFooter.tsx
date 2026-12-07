@@ -48,7 +48,7 @@ export function SiteFooter({ categories = [] }: { categories?: TaxonomyLink[] })
   return (
     <footer className="mt-28 border-t border-line">
       <div
-        className={`mx-auto grid max-w-[1280px] gap-12 px-5 py-16 ${
+        className={`mx-auto grid max-w-[1280px] grid-cols-1 gap-12 px-5 py-16 ${
           withSections ? "sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6" : "md:grid-cols-4"
         }`}
       >
@@ -106,15 +106,16 @@ export function SiteFooter({ categories = [] }: { categories?: TaxonomyLink[] })
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-3 px-5 py-6 text-[0.72rem] uppercase tracking-[0.14em] text-faint sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} {site.legalName} · Все предметы уникальны</span>
-          <span className="flex flex-wrap gap-x-5 gap-y-1.5">
-            <Link href="/politika-konfidencialnosti" className="transition-colors hover:text-ink">
+          {/* Поле касания ссылок — 24 px в высоту (WCAG 2.5.8). */}
+          <span className="flex flex-wrap gap-x-5 gap-y-1">
+            <Link href="/politika-konfidencialnosti" className="inline-flex min-h-6 items-center transition-colors hover:text-ink">
               Политика конфиденциальности
             </Link>
-            <Link href="/oferta" className="transition-colors hover:text-ink">
+            <Link href="/oferta" className="inline-flex min-h-6 items-center transition-colors hover:text-ink">
               Оферта
             </Link>
             {/* Кнопка не наследует text-transform от строки — uppercase явно. */}
-            <CookieSettingsButton className="uppercase transition-colors hover:text-ink" />
+            <CookieSettingsButton className="inline-flex min-h-6 items-center uppercase transition-colors hover:text-ink" />
           </span>
         </div>
         {/* Реквизиты — только настоящие (§2.4): заглушки подвал не показывает, check:launch падает. */}

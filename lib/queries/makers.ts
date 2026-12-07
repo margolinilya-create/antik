@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { createStaticClient } from "@/lib/supabase/static";
 import { isSupabaseConfigured } from "@/lib/env";
+import { LIVE_STATUSES } from "@/lib/item-status";
 import { SITEMAP_ROW_LIMIT, fetchAllRows, must, mustMaybe } from "@/lib/queries/result";
 
 export interface Maker {
@@ -46,7 +47,7 @@ export async function listBrands(): Promise<BrandListItem[]> {
         supabase
           .from("items")
           .select("maker_id")
-          .in("status", ["in_stock", "reserved", "sold"])
+          .in("status", LIVE_STATUSES)
           .not("maker_id", "is", null)
           .order("id")
           .range(from, to),

@@ -187,7 +187,7 @@ lib/
   client-storage.ts  localStorage без падений (запрет, квота, испорченные записи): корзина, избранное,
                    «Вы недавно смотрели»
   lead-form.ts     состояние форм заявок (`LeadState`, `leadFailure`, `LEAD_LIMITS`; без zod — тянет клиент)
-  item-status.ts   `LIVE_STATUSES` (в наличии, в резерве, продано), `isLiveStatus`
+  item-status.ts   `LIVE_STATUSES` (в наличии, в резерве, продано), `isLiveStatus` — один список на весь код
   admin/     revalidate, labels, ids, search, access, journal, reservation, public-page, inquiry-csv,
              subscriber-csv, errors (человекочитаемые ошибки сохранения: предмет 23505/23514/42501,
              статья, резерв RQ001–RQ004), storage (`removeStorageFiles`: удаление файлов с проверкой
@@ -417,13 +417,16 @@ RLS включён везде (RLS-first). Публично читаются т�
   и карточку сайта (`DEFAULT_OG_IMAGE`), а сегменты со своим `opengraph-image` (предмет, статья) —
   `ogImage: "segment"`, без `images`, иначе файл сегмента не подставится. В корневом layout
   `openGraph.url` нет. `og:title` — без бренда (бренд — `og:site_name`). Юридические страницы
-  (`oferta`, `politika-konfidencialnosti`) пока без `og:url`.
+  (`oferta`, `politika-konfidencialnosti`) — тоже через `pageMeta` (меняются только метаданные, текст
+  документа не трогаем); ссылки в их тексте подчёркнуты (класс обёртки `[&_a]:underline`, axe
+  `link-in-text-block`).
 - **Иконки** — файлы `app/` по конвенции Next: `favicon.ico` (16/32/48), `icon.svg`, `icon.png` (512),
   `apple-icon.png` (180, без прозрачности); `metadata.icons` в layout нет — он отменил бы файлы. Манифест —
   SVG и PNG 192/512. Источник — `app/icon.svg`, растр — `scripts/generate-icons.mjs` (§12).
 - **Порядок заголовков** без пропусков: полоса гарантий (`GuaranteesStrip`) и фасеты каталога — `h2`,
   над сеткой карточек (`h3`) в каталоге и на лендингах раздела и эпохи — скрытый `h2` «Предметы»;
-  e2e — axe `heading-order` на `/`, `/catalog`, `/category/farfor`.
+  на `/search` секции «Предметы» и «Журнал» — `h2`; e2e — axe `heading-order` на `/`, `/catalog`,
+  `/category/farfor`, `/search?q=фарфор`.
 - **LCP-картинки** — `loading="eager"` + `fetchPriority="high"` (не устаревший `priority`): герой главной,
   первое фото карточки, первые 4 карточки сетки (`ItemCard eager`). Preload-ссылку с `fetchPriority="high"`
   для каждой такой картинки React 19 поднимает в `<head>` сам (у каталога и лендингов — 4).
@@ -434,7 +437,8 @@ RLS включён везде (RLS-first). Публично читаются т�
   один текст для `description`, `og:description`, `twitter:description`: `seo_description`, иначе
   `description_ru` от 120 символов (раньше `subtitle_ru` — «Фарфор» — перекрывал описание), иначе
   предложения из фактов предмета; 120–160 символов, обрезка по концу предложения или слову с «…», без
-  цены, «магазина», доставки и «антикварный»; проданный начинается с «Продано», у резерва — пометка о резерве.
+  цены, «магазина», доставки и «антикварный»; проданный начинается с «Продано.», в резерве — с «В резерве.»
+  (в начале, чтобы обрезка по 160 символам пометку не съела).
   Product — **без Offer для любого статуса** (решение владельца: нет цены — нет Offer), с `@id`
   `…/item/<slug>#product`, `url`, `itemCondition`, `productionDate` только для точного года; без `sku` и
   `releaseDate`. Отчёт Search Console «Сниппеты товаров» поэтому ожидаемо красный — это цена решения.
@@ -448,12 +452,14 @@ RLS включён везде (RLS-first). Публично читаются т�
   follow`, вне sitemap; адрес вернётся в индекс сам, когда у него появится предмет. Скрытые разделы
   (`is_visible = false`) — по тому же правилу. Число берёт один мемоизированный запрос
   `getLandingItems(kind, slug)` — его видят и `generateMetadata`, и страница. Заголовок — строка через
-  шаблон `%s — RELIQUA` (`seo_title` без бренда в конце — `stripBrand`), без `absolute`.
+  шаблон `%s — RELIQUA` (`seo_title` без бренда в конце — `stripBrand`), без `absolute`. Запасное описание
+  (без `seo_description`) не говорит «в наличии»: на лендинге и проданные предметы.
 - **Каталог** — `generateMetadata` с `catalogMetadata(sp, total)` (`lib/seo/catalog-meta.ts`) и общим с
   страницей запросом `searchCatalog`: без фильтров страница 1 → canonical `/catalog`, страница N ≥ 2 →
   `/catalog?page=N` и «— страница N» в заголовке; `sort` и метки (utm_*, yclid) canonical не меняют;
   ровно один из `category` / `era` / `maker` → canonical на `/category|era|maker/<slug>` (`sort` и `page`
-  не важны); фасет без лендинга (`material`, `condition`, цена), комбинация фасетов, `q`, страница за
+  не важны); пустой фасет без лендинга (`?material=`, `?condition=`) — как отсутствующий (и в запросе
+  страницы); фасет без лендинга (`material`, `condition`, цена), комбинация фасетов, `q`, страница за
   последней (ответ 200, «На первую страницу»), фасет лендинга без предметов или с кривым slug →
   `noindex, follow` без canonical. `Disallow` для фасетов в robots.txt нет: робот должен увидеть
   canonical и noindex. Метаданные `/catalog` стримятся (есть `loading.tsx`): ботам из `htmlLimitedBots`
@@ -504,6 +510,11 @@ RLS включён везде (RLS-first). Публично читаются т�
   (`listFooterCategories`): их читает layout витрины, и при сбое они дают пустое значение с записью в
   лог (`bestEffort`), чтобы необязательный блок не ронял каждую страницу.
   Страницам, `generateMetadata`, OG-картинкам и `sitemap.ts` `try/catch` не нужен — ошибка уходит выше.
+- **Журнал: дата публикации.** Статья видна на витрине, когда `published_at` задана и уже наступила
+  (`published_at <= now()`, как `journalIsPublished` в админке): дата в будущем — отложенная статья, её нет
+  ни в списках и «Топе журнала», ни в поиске и sitemap, а её адрес отвечает 404. Все запросы журнала витрины
+  (`lib/queries/content.ts`) несут `.lte("published_at", сейчас)`; RLS проверяет только `not null`. Из-за ISR
+  отложенная статья появляется с ближайшей регенерацией после своей даты (до часа).
 - Синтаксис текстов журнала и лендингов (`RichText`) для владельца: `##` — заголовок; `-`, `*`, `•` —
   маркированный список, `1.` или `1)` — нумерованный; `>` — цитата; `**жирный**`, `*курсив*`;
   `[текст](адрес)` — ссылка (http(s), mailto, tel и адреса этого сайта; `title` в ссылке не

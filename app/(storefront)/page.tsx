@@ -128,8 +128,9 @@ export default async function HomePage() {
 
       {/* Latest arrivals */}
       <section>
-        <div className="mb-8 flex items-end justify-between gap-6">
-          <div>
+        {/* Заголовок сжимается до самого длинного слова; не хватает и этого (320 px) — ссылка уходит строкой ниже. */}
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+          <div className="min-w-min grow basis-0">
             <p className="eyebrow text-accent">В наличии</p>
             <h2 className="mt-2 font-display text-2xl font-medium tracking-tight sm:text-3xl">
               Новые поступления
@@ -165,8 +166,8 @@ export default async function HomePage() {
       {/* Топ журнала */}
       {posts.length > 0 && (
         <section>
-          <div className="mb-8 flex items-end justify-between gap-6">
-            <div>
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+            <div className="min-w-min grow basis-0">
               <p className="eyebrow text-accent">Топ журнала</p>
               <h2 className="mt-2 font-display text-2xl font-medium tracking-tight sm:text-3xl">
                 Гиды коллекционеру

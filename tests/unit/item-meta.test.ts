@@ -108,10 +108,10 @@ const FIXTURES: { name: string; input: ItemMetaInput; expected: string }[] = [
       "Продано. Фарфоровая скульптура «Пантера», созданная выдающимся немецким скульптором Эрихом Эме (1889–1970) для мануфактуры Meissen, является одним из наиболее…",
   },
   {
-    name: "geisha, если в резерве: лист ожидания",
+    name: "geisha, если в резерве: «В резерве.» первым, как «Продано.», и лист ожидания",
     input: item({ title_ru: "Гейша", subtitle_ru: "Фарфор", category: porcelain, status: "reserved" }),
     expected:
-      "Гейша — фарфор. Сейчас в резерве — можно оставить заявку в лист ожидания. Фото, видео и отчёт о состоянии — по запросу. Подбор антиквариата под запрос.",
+      "В резерве. Гейша — фарфор. Можно оставить заявку в лист ожидания. Фото, видео и отчёт о состоянии — по запросу. Подбор антиквариата под запрос.",
   },
 ];
 
@@ -243,6 +243,8 @@ describe("снимок витрины seed.test.sql", () => {
           expect(source[body.length], s.slug).toMatch(/[\s,.;:!?»)—–-]/);
         }
         if (status === "sold") expect(d.startsWith("Продано"), s.slug).toBe(true);
+        // Пометка резерва — в начале, как «Продано.»: обрезка по 160 её не съест (W2-P).
+        if (status === "reserved") expect(d.startsWith("В резерве"), s.slug).toBe(true);
         return d;
       });
       expect(new Set(descriptions).size).toBe(seed.length);

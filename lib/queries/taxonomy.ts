@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { createStaticClient } from "@/lib/supabase/static";
 import { isSupabaseConfigured } from "@/lib/env";
+import { LIVE_STATUSES } from "@/lib/item-status";
 import { SITEMAP_ROW_LIMIT, bestEffort, fetchAllRows, must, mustMaybe } from "@/lib/queries/result";
 
 export interface TaxonomyTerm {
@@ -126,7 +127,7 @@ export async function getLandingStats(): Promise<LandingStats> {
       supabase
         .from("items")
         .select("updated_at, category:categories(slug), era:eras(slug), maker:makers(slug)")
-        .in("status", ["in_stock", "reserved", "sold"])
+        .in("status", LIVE_STATUSES)
         .order("id")
         .range(from, to),
     SITEMAP_ROW_LIMIT,

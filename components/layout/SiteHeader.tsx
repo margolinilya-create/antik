@@ -43,7 +43,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg">
-      <div className="mx-auto grid max-w-[1320px] grid-cols-[auto_1fr_auto] items-center gap-4 px-5 py-4 md:grid-cols-3 md:py-5">
+      <div className="mx-auto grid max-w-[1320px] grid-cols-[auto_1fr_auto] items-center gap-3 px-5 py-4 min-[360px]:gap-4 md:grid-cols-3 md:py-5">
         {/* Left: mobile burger / desktop category nav */}
         <div className="flex items-center md:justify-start">
           <button
@@ -51,7 +51,7 @@ export function SiteHeader() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Закрыть меню" : "Открыть меню"}
             aria-expanded={open}
-            className="text-ink md:hidden"
+            className="flex size-6 items-center justify-center text-ink md:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -79,7 +79,8 @@ export function SiteHeader() {
         </Link>
 
         {/* Right: desktop nav + utilities */}
-        <div className="flex items-center justify-end gap-5 md:gap-6">
+        {/* Значки — поле касания 24 × 24 (WCAG 2.5.8); на экране уже 360 px промежутки меньше — без выхода за край. */}
+        <div className="flex items-center justify-end gap-3 min-[360px]:gap-5 md:gap-6">
           <nav aria-label="Галерея" className="hidden items-center gap-7 md:flex">
             {NAV_RIGHT.map((n) => (
               <Link key={n.href} href={n.href} className={linkCls}>

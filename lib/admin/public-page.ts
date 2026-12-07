@@ -1,11 +1,9 @@
+import { isLiveStatus } from "@/lib/item-status";
 import type { ItemStatus } from "@/types/database";
 
-/** Статусы, у которых есть страница предмета на витрине (черновик — 404, архив — 308 в раздел). */
-const PUBLIC_ITEM_STATUSES: ReadonlySet<ItemStatus> = new Set(["in_stock", "reserved", "sold"]);
-
-/** Есть ли у предмета публичная страница — показывать ли «Открыть на сайте». */
+/** Есть ли у предмета публичная страница — показывать ли «Открыть на сайте» (черновик — 404, архив — 308). */
 export function itemHasPublicPage(status: ItemStatus): boolean {
-  return PUBLIC_ITEM_STATUSES.has(status);
+  return isLiveStatus(status);
 }
 
 /**

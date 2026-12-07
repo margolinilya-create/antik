@@ -5,12 +5,10 @@ import { pingIndexNow } from "@/lib/indexnow";
 import { logError } from "@/lib/logger";
 import { errorCode } from "@/lib/log-code";
 import type { createClient } from "@/lib/supabase/server";
+import { LIVE_STATUSES } from "@/lib/item-status";
 import type { ItemStatus } from "@/types/database";
 
 export type SupabaseServer = Awaited<ReturnType<typeof createClient>>;
-
-/** Статусы, в которых страница предмета открыта на витрине (RLS items_public_read). */
-const LIVE_STATUSES: ItemStatus[] = ["in_stock", "reserved", "sold"];
 
 type Slug = { slug: string } | { slug: string }[] | null;
 interface ItemRevalidateRow {

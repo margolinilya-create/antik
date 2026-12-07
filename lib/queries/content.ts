@@ -73,6 +73,15 @@ export async function getTestimonialStats(): Promise<{
   };
 }
 
+/**
+ * Статья видна на витрине, когда дата публикации задана и уже наступила (как `journalIsPublished` в
+ * админке): дата в будущем — отложенная статья, её нет ни в списках, ни на своей странице (404), ни в
+ * поиске и sitemap. ISR: отложенная статья появится с ближайшей регенерацией после своей даты.
+ */
+function publishedBefore(): string {
+  return new Date().toISOString();
+}
+
 export async function listJournalPosts(limit = 12): Promise<JournalPost[]> {
   if (!isSupabaseConfigured) return [];
   const supabase = createStaticClient();
@@ -80,6 +89,7 @@ export async function listJournalPosts(limit = 12): Promise<JournalPost[]> {
     .from("journal_posts")
     .select("id, slug, title_ru, excerpt_ru, cover_path, published_at, is_featured")
     .not("published_at", "is", null)
+    .lte("published_at", publishedBefore())
     .order("published_at", { ascending: false })
     .limit(limit);
   return must("journal.list", result) as JournalPost[];
@@ -97,6 +107,7 @@ export async function listFeaturedJournalPosts(limit = 3): Promise<JournalPost[]
     .from("journal_posts")
     .select("id, slug, title_ru, excerpt_ru, cover_path, published_at, is_featured")
     .not("published_at", "is", null)
+    .lte("published_at", publishedBefore())
     .eq("is_featured", true)
     .order("published_at", { ascending: false })
     .limit(limit);
@@ -126,6 +137,7 @@ export async function searchJournalPosts(
     .from("journal_posts")
     .select(POST_LIST_COLS)
     .not("published_at", "is", null)
+    .lte("published_at", publishedBefore())
     .textSearch("search_tsv", term, { type: "websearch", config: "russian" })
     .order("published_at", { ascending: false })
     .limit(limit);
@@ -138,6 +150,7 @@ export async function searchJournalPosts(
     .from("journal_posts")
     .select(POST_LIST_COLS)
     .not("published_at", "is", null)
+    .lte("published_at", publishedBefore())
     .ilike("title_ru", pattern)
     .order("published_at", { ascending: false })
     .limit(limit);
@@ -156,6 +169,7 @@ export const getJournalPost = cache(async (slug: string): Promise<JournalPost | 
     .select("*")
     .eq("slug", slug)
     .not("published_at", "is", null)
+    .lte("published_at", publishedBefore())
     .maybeSingle();
   return mustMaybe("journal.bySlug", result) as JournalPost | null;
 });
@@ -171,6 +185,7 @@ export async function getJournalSlugs(): Promise<string[]> {
         .from("journal_posts")
         .select("slug")
         .not("published_at", "is", null)
+        .lte("published_at", publishedBefore())
         .order("slug")
         .range(from, to),
     SITEMAP_ROW_LIMIT,
@@ -192,6 +207,7 @@ export async function getJournalSitemapEntries(): Promise<{ slug: string; lastMo
         .from("journal_posts")
         .select("slug, published_at, updated_at")
         .not("published_at", "is", null)
+        .lte("published_at", publishedBefore())
         .order("slug")
         .range(from, to),
     SITEMAP_ROW_LIMIT,

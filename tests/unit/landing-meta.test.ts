@@ -56,3 +56,11 @@ describe("landingMetadata — заголовок через шаблон «%s �
     expect(meta.alternates).toEqual({ canonical: "/category/samovary" });
   });
 });
+
+describe("запасное описание лендинга без «в наличии» (W2-P: на лендинге и проданные предметы)", () => {
+  it.each(["category", "era", "maker"] as const)("%s", (kind) => {
+    const d = String(landingMetadata(kind, "x", { name_ru: "Фарфор", seo_title: null, seo_description: null }, 3).description);
+    expect(d).toContain("Фарфор");
+    expect(d).not.toMatch(/в наличии/i);
+  });
+});

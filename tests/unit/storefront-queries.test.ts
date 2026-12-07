@@ -398,3 +398,30 @@ describe("scope в журнале — у каждого запроса свой"
     expect(new Set(scopes).size).toBe(runs.length);
   });
 });
+
+describe("журнал: статья с датой публикации в будущем на витрине не видна (W2-P, как в админке)", () => {
+  const journalReads: [string, () => Promise<unknown>][] = [
+    ["listJournalPosts", () => listJournalPosts()],
+    ["listFeaturedJournalPosts", () => listFeaturedJournalPosts()],
+    ["searchJournalPosts", () => searchJournalPosts("ваза")],
+    ["getJournalPost", () => getJournalPost("statya")],
+    ["getJournalSlugs", () => getJournalSlugs()],
+    ["getJournalSitemapEntries", () => getJournalSitemapEntries()],
+  ];
+
+  it.each(journalReads)("%s: каждый запрос к journal_posts — published_at <= сейчас", async (_n, run) => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-07T10:00:00.000Z"));
+    try {
+      state.respond = () => ok([]);
+      await run().catch(() => undefined);
+    } finally {
+      vi.useRealTimers();
+    }
+    const reads = state.chains.filter((c) => c[0][0] === "from" && c[0][1] === "journal_posts");
+    expect(reads.length).toBeGreaterThan(0);
+    for (const chain of reads) {
+      expect(has(chain, "lte", "published_at", "2026-12-07T10:00:00.000Z"), JSON.stringify(chain)).toBe(true);
+    }
+  });
+});

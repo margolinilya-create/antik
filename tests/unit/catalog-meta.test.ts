@@ -94,3 +94,20 @@ describe("catalogMetadata — canonical и robots каталога (CLAUDE.md §
     expect(catalogMetadata({ utm_source: "share", yclid: "1" }, TOTAL).alternates).toEqual({ canonical: "/catalog" });
   });
 });
+
+describe("пустой фасет — как отсутствующий (W2-P: ?material= не фильтрует)", () => {
+  it.each([
+    [{ material: "" }],
+    [{ material: "  " }],
+    [{ condition: "" }],
+    [{ material: "", sort: "price_asc" }],
+  ])("%j → canonical /catalog", (sp) => {
+    const meta = catalogMetadata(sp, TOTAL);
+    expect(meta.alternates?.canonical).toBe("/catalog");
+    expect(meta.robots).toBeUndefined();
+  });
+
+  it("пустой фасет рядом с лендинговым — canonical на лендинг", () => {
+    expect(catalogMetadata({ category: "farfor", material: "" }, TOTAL).alternates?.canonical).toBe("/category/farfor");
+  });
+});

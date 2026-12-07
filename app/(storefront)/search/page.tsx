@@ -58,7 +58,7 @@ export default async function SearchPage({
       {items.length > 0 && (
         <section>
           <div className="mb-8 flex items-center gap-6">
-            <p className="eyebrow">Предметы</p>
+            <h2 className="eyebrow">Предметы</h2>
             <div className="gold-rule flex-1" />
           </div>
           <div className="grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
@@ -72,7 +72,7 @@ export default async function SearchPage({
       {posts.length > 0 && (
         <section>
           <div className="mb-8 flex items-center gap-6">
-            <p className="eyebrow">Журнал</p>
+            <h2 className="eyebrow">Журнал</h2>
             <div className="gold-rule flex-1" />
           </div>
           <div className="grid gap-px border border-line bg-line md:grid-cols-3">
