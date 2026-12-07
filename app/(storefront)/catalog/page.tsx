@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { searchItems, type SearchFilters } from "@/lib/queries/items";
+import { searchCatalog, type SearchFilters } from "@/lib/queries/items";
 import { ItemCard } from "@/components/catalog/ItemCard";
 import { FacetSidebar } from "@/components/catalog/FacetSidebar";
 import { SortSelect } from "@/components/catalog/SortSelect";
@@ -9,21 +9,41 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { buildItemListJsonLd } from "@/lib/seo/jsonld";
 import { formatItemCount } from "@/lib/format";
 import { Pagination } from "@/components/ui/Pagination";
-import { parsePage } from "@/lib/pagination";
+import { countPages, pageHref, parsePage } from "@/lib/pagination";
+import { CATALOG_PAGE_SIZE, catalogMetadata, type CatalogSearchParams } from "@/lib/seo/catalog-meta";
 
-export const metadata: Metadata = {
-  title: "Каталог антиквариата",
-  description:
-    "Каталог антикварных предметов в наличии: фильтры по эпохе, материалу, мастеру и цене. Каждый предмет уникален.",
-  alternates: { canonical: "/catalog" },
-};
-
-type SearchParams = Promise<Record<string, string | string[] | undefined>>;
-
-const PAGE_SIZE = 24;
+type SearchParams = Promise<CatalogSearchParams>;
 
 function str(v: string | string[] | undefined): string | undefined {
   return Array.isArray(v) ? v[0] : v;
+}
+
+/** Фильтры каталога из адреса — одни и те же для generateMetadata и страницы (общий запрос). */
+function catalogFilters(sp: CatalogSearchParams, page: number): SearchFilters {
+  return {
+    q: str(sp.q),
+    category: str(sp.category),
+    era: str(sp.era),
+    maker: str(sp.maker),
+    material: str(sp.material),
+    condition: str(sp.condition),
+    price_min: str(sp.price_min) ? Number(str(sp.price_min)) : undefined,
+    price_max: str(sp.price_max) ? Number(str(sp.price_max)) : undefined,
+    sort: (str(sp.sort) as SearchFilters["sort"]) ?? "newest",
+    limit: CATALOG_PAGE_SIZE,
+    offset: (page - 1) * CATALOG_PAGE_SIZE,
+  };
+}
+
+/** canonical и robots зависят от фильтров и числа найденных предметов (CLAUDE.md §8). */
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  const { total } = await searchCatalog(JSON.stringify(catalogFilters(sp, parsePage(sp.page))));
+  return catalogMetadata(sp, total);
 }
 
 export default async function CatalogPage({
@@ -34,22 +54,11 @@ export default async function CatalogPage({
   const sp = await searchParams;
   const page = parsePage(sp.page);
 
-  const filters: SearchFilters = {
-    q: str(sp.q),
-    category: str(sp.category),
-    era: str(sp.era),
-    maker: str(sp.maker),
-    material: str(sp.material),
-    condition: str(sp.condition),
-    price_min: str(sp.price_min) ? Number(str(sp.price_min)) : undefined,
-    price_max: str(sp.price_max) ? Number(str(sp.price_max)) : undefined,
-    sort: (str(sp.sort) as SearchFilters["sort"]) ?? "newest",
-    limit: PAGE_SIZE,
-    offset: (page - 1) * PAGE_SIZE,
-  };
-
-  const { items, total, facets } = await searchItems(filters);
-  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const filters = catalogFilters(sp, page);
+  const { items, total, facets } = await searchCatalog(JSON.stringify(filters));
+  const totalPages = countPages(total, CATALOG_PAGE_SIZE);
+  // Адрес ?page= за последней страницей: 200 с noindex (generateMetadata) и ссылка на первую.
+  const beyondLast = items.length === 0 && total > 0;
 
   // Flatten searchParams for the sidebar link builder.
   const flatParams: Record<string, string | undefined> = {};
@@ -87,6 +96,15 @@ export default async function CatalogPage({
                 <Pagination page={page} totalPages={totalPages} basePath="/catalog" params={flatParams} />
               )}
             </>
+          ) : beyondLast ? (
+            <div className="border border-dashed border-line bg-surface px-4 py-16 text-center">
+              <p className="text-sm text-muted">На этой странице предметов нет — список короче.</p>
+              <div className="mt-5 text-xs uppercase tracking-[0.16em]">
+                <Link href={pageHref("/catalog", flatParams, 1)} className="link-underline pb-0.5 text-ink">
+                  На первую страницу
+                </Link>
+              </div>
+            </div>
           ) : (
             <div className="border border-dashed border-line bg-surface px-4 py-16 text-center">
               <p className="text-sm text-muted">По вашему запросу ничего не найдено.</p>

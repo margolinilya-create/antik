@@ -62,6 +62,20 @@ export function mustPage<T>(
   return { rows: must(scope, result), total: result.count ?? 0 };
 }
 
+/**
+ * Сбой чтения — запасное значение (сбой уже в логе через `must`), а не исключение. Намеренное
+ * исключение из правила «сбой БД — исключение» (CLAUDE.md §8) для необязательных блоков layout
+ * витрины (отзывы, рейтинг, разделы в подвале): исключение уронило бы каждую страницу.
+ */
+export async function bestEffort<T>(read: () => Promise<T>, fallback: T): Promise<T> {
+  try {
+    return await read();
+  } catch (error) {
+    if (error instanceof QueryError) return fallback;
+    throw error;
+  }
+}
+
 /** Один запрос PostgREST отдаёт не больше 1000 строк (`max_rows`) — длинные списки читаем пачками. */
 const PAGE_SIZE = 1000;
 

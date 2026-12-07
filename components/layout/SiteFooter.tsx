@@ -3,6 +3,7 @@ import { site } from "@/lib/site";
 import { Newsletter } from "@/components/marketing/Newsletter";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { CookieSettingsButton } from "@/components/marketing/CookieSettingsButton";
+import type { TaxonomyLink } from "@/lib/queries/taxonomy";
 
 const COLS = [
   {
@@ -26,10 +27,30 @@ const COLS = [
   },
 ];
 
-export function SiteFooter() {
+/**
+ * Подвал витрины. `categories` — видимые разделы (их лендинги): внутренние ссылки на каждый
+ * лендинг раздела с любой страницы. Пустой список (сбой чтения) — колонки «Разделы» нет.
+ */
+export function SiteFooter({ categories = [] }: { categories?: TaxonomyLink[] }) {
+  const cols =
+    categories.length > 0
+      ? [
+          COLS[0],
+          {
+            title: "Разделы",
+            links: categories.map((c) => ({ href: `/category/${c.slug}`, label: c.name_ru })),
+          },
+          ...COLS.slice(1),
+        ]
+      : COLS;
+  const withSections = cols.length > COLS.length;
   return (
     <footer className="mt-28 border-t border-line">
-      <div className="mx-auto grid max-w-[1280px] gap-12 px-5 py-16 md:grid-cols-4">
+      <div
+        className={`mx-auto grid max-w-[1280px] gap-12 px-5 py-16 ${
+          withSections ? "sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6" : "md:grid-cols-4"
+        }`}
+      >
         <div>
           <p className="font-display text-xl tracking-[0.3em] text-ink">
             {site.name}
@@ -57,7 +78,7 @@ export function SiteFooter() {
           )}
         </div>
 
-        {COLS.map((c) => (
+        {cols.map((c) => (
           <div key={c.title}>
             <p className="eyebrow">{c.title}</p>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -72,7 +93,8 @@ export function SiteFooter() {
           </div>
         ))}
 
-        <div>
+        {/* С колонкой «Разделы» форме подписки — двойная ширина, иначе поле почты не помещается. */}
+        <div className={withSections ? "sm:col-span-2" : undefined}>
           <p className="eyebrow">Новые поступления</p>
           <p className="mt-4 mb-3 text-sm text-muted">
             Подпишитесь — сообщим о новинках первыми.

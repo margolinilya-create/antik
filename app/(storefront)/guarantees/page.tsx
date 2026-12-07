@@ -5,7 +5,7 @@ import { ContactChannels } from "@/components/marketing/ContactChannels";
 import { contactLinks } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Гарантии",
+  title: "Гарантии подлинности и честного описания",
   description:
     "Гарантия подлинности и экспертизы, честное описание состояния, персональный подбор предметов. Условия покупки антиквариата в галерее.",
   alternates: { canonical: "/guarantees" },

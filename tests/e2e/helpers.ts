@@ -86,3 +86,34 @@ export function localStorageObjectUrl(storagePath: string): string {
   }
   return `${url.replace(/\/$/, "")}/storage/v1/object/public/item-images/${storagePath}`;
 }
+
+export type LandingKind = "category" | "era" | "maker";
+
+/**
+ * Лендинги локального стека с числом опубликованных предметов — посчитано по данным, как их видит
+ * посетитель (anon), без привязки к демо-slug'ам. Пустой лендинг — `noindex` и вне sitemap.
+ */
+export async function landingCounts(): Promise<{ kind: LandingKind; slug: string; count: number }[]> {
+  const db = anonClient();
+  const tables = { category: "categories", era: "eras", maker: "makers" } as const;
+  const [items, ...terms] = await Promise.all([
+    db
+      .from("items")
+      .select("category:categories(slug), era:eras(slug), maker:makers(slug)")
+      .in("status", ["in_stock", "reserved", "sold"]),
+    ...Object.values(tables).map((t) => db.from(t).select("slug")),
+  ]);
+  if (items.error) throw new Error(`items: ${items.error.message}`);
+  const out: { kind: LandingKind; slug: string; count: number }[] = [];
+  (Object.keys(tables) as LandingKind[]).forEach((kind, i) => {
+    const res = terms[i];
+    if (res.error) throw new Error(`${tables[kind]}: ${res.error.message}`);
+    for (const { slug } of res.data as { slug: string }[]) {
+      const count = (items.data as unknown as Record<LandingKind, { slug: string } | null>[]).filter(
+        (row) => row[kind]?.slug === slug,
+      ).length;
+      out.push({ kind, slug, count });
+    }
+  });
+  return out;
+}

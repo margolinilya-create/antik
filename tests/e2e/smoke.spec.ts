@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { firstItemPath, firstJournalPath, searchableTerm } from "./helpers";
+import { firstItemPath, firstJournalPath, landingCounts, searchableTerm } from "./helpers";
 
 test("home renders hero, nav and item cards", async ({ page }) => {
   await page.goto("/");
@@ -125,7 +125,8 @@ test("robots.txt and sitemap.xml are served", async ({ request }) => {
   expect(sitemap.status()).toBe(200);
   const xml = await sitemap.text();
   expect(xml).toContain("/item/");
-  expect(xml).toContain("/maker/");
+  // Лендинги — только с предметами (в сиде у мастеров их нет; полная сверка — тест лендингов ниже).
+  expect(xml).toContain("/category/");
 });
 
 test("old item address permanently redirects (308) to the current one", async ({ request }) => {
@@ -267,4 +268,96 @@ test("плитки «Разделы коллекции» ведут на лен�
   await tile.click();
   await page.waitForURL(`**${href}`);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
+
+/** Все robots-мета страницы (метаданные динамических страниц стримятся в body — ищем по DOM). */
+async function robotsOf(page: import("@playwright/test").Page): Promise<string[]> {
+  return page.locator('meta[name="robots"]').evaluateAll((els) => els.map((e) => e.getAttribute("content") ?? ""));
+}
+
+async function canonicalOf(page: import("@playwright/test").Page): Promise<string | null> {
+  const links = page.locator('link[rel="canonical"]');
+  return (await links.count()) === 0 ? null : links.first().getAttribute("href");
+}
+
+test("лендинги: пустой — noindex, follow и вне sitemap; с предметами — индексируется и в sitemap", async ({ page, request }) => {
+  const landings = await landingCounts();
+  const empty = landings.find((l) => l.count === 0);
+  const full = landings.find((l) => l.count > 0);
+  if (!empty || !full) throw new Error("В локальном сиде нужен и пустой лендинг, и лендинг с предметами");
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+
+  const emptyPath = `/${empty.kind}/${empty.slug}`;
+  const emptyRes = await page.goto(emptyPath);
+  expect(emptyRes?.status()).toBe(200);
+  expect(await robotsOf(page)).toEqual(["noindex, follow"]);
+  expect(sitemap).not.toContain(`${emptyPath}</loc>`);
+
+  const fullPath = `/${full.kind}/${full.slug}`;
+  const fullRes = await page.goto(fullPath);
+  expect(fullRes?.status()).toBe(200);
+  expect(await robotsOf(page)).toEqual([]);
+  expect(await canonicalOf(page)).toMatch(new RegExp(`${fullPath}$`));
+  expect(sitemap).toContain(`${fullPath}</loc>`);
+  // Заголовок лендинга — через шаблон: бренд в конце и ровно один раз.
+  const title = await page.title();
+  expect(title).toMatch(/ — RELIQUA$/);
+  expect(title.match(/RELIQUA/g)).toHaveLength(1);
+
+  // Каждый лендинг в sitemap — с предметами; пустых там нет ни одного.
+  for (const l of landings) {
+    expect(sitemap.includes(`/${l.kind}/${l.slug}</loc>`), `${l.kind}/${l.slug}`).toBe(l.count > 0);
+  }
+});
+
+test("sitemap: фото предметов — абсолютные адреса /media на домене сайта, не больше пяти на предмет", async ({ request }) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  const urls = xml.split("<url>").slice(1);
+  const withImages = urls.filter((u) => u.includes("<image:loc>"));
+  expect(withImages.length).toBeGreaterThan(0);
+  for (const u of withImages) {
+    const locs = [...u.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((m) => m[1]);
+    expect(locs.length).toBeLessThanOrEqual(5);
+    for (const loc of locs) expect(loc).toMatch(/^https?:\/\/[^/]+\/media\/w1200\/items\//);
+  }
+});
+
+test("каталог: canonical и robots по адресу", async ({ page }) => {
+  const full = (await landingCounts()).find((l) => l.kind === "category" && l.count > 0);
+  if (!full) throw new Error("В локальном сиде нет раздела с предметами");
+
+  await page.goto(`/catalog?category=${full.slug}&sort=price_asc`);
+  expect(await canonicalOf(page)).toMatch(new RegExp(`/category/${full.slug}$`));
+  expect(await robotsOf(page)).toEqual([]);
+
+  await page.goto("/catalog?sort=price_asc");
+  expect(await canonicalOf(page)).toMatch(/\/catalog$/);
+
+  await page.goto("/catalog?page=2");
+  expect(await canonicalOf(page)).toMatch(/\/catalog\?page=2$/);
+  expect(await page.title()).toBe("Каталог антиквариата — страница 2 — RELIQUA");
+
+  await page.goto("/catalog?q=x");
+  expect(await robotsOf(page)).toEqual(["noindex, follow"]);
+  expect(await canonicalOf(page)).toBeNull();
+
+  const res = await page.goto("/catalog?page=999");
+  expect(res?.status()).toBe(200);
+  expect(await robotsOf(page)).toEqual(["noindex, follow"]);
+  await expect(page.getByRole("link", { name: "На первую страницу" })).toHaveAttribute("href", "/catalog");
+});
+
+test("подвал: ссылки на лендинги разделов с главной отвечают 200; карточка ведёт на свой раздел", async ({ page, request }) => {
+  await page.goto("/");
+  const hrefs = await page
+    .locator('footer a[href^="/category/"]')
+    .evaluateAll((els) => els.map((e) => e.getAttribute("href") ?? ""));
+  expect(hrefs.length).toBeGreaterThan(0);
+  for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200);
+
+  await page.goto(await firstItemPath(page));
+  const eyebrow = page.locator("main p.eyebrow a[href^='/category/']").first();
+  await expect(eyebrow).toBeVisible();
+  const href = await eyebrow.getAttribute("href");
+  expect((await request.get(href!)).status()).toBe(200);
 });

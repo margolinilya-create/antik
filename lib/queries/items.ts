@@ -19,6 +19,9 @@ const EMPTY_FACETS: Facets = {
   price: null,
 };
 
+/** Опубликованные статусы: предмет виден на витрине (проданные тоже, §2.2). */
+const LIVE_STATUSES = ["in_stock", "reserved", "sold"];
+
 export interface SearchFilters {
   q?: string;
   category?: string;
@@ -56,11 +59,63 @@ export async function getPublishedSlugs(): Promise<{ slug: string; updated_at: s
       supabase
         .from("items")
         .select("slug, updated_at")
-        .in("status", ["in_stock", "reserved", "sold"])
+        .in("status", LIVE_STATUSES)
         .order("slug")
         .range(from, to),
     SITEMAP_ROW_LIMIT,
   );
+}
+
+/**
+ * Предметы лендинга раздела / эпохи / мастера. Мемоизирован на запрос (аргументы — примитивы):
+ * generateMetadata (robots по `total`) и страница видят один ответ. Сбой — исключение.
+ */
+export const getLandingItems = cache(
+  (kind: "category" | "era" | "maker", slug: string): Promise<SearchResult> =>
+    searchItems({ [kind]: slug, limit: 48 }),
+);
+
+/**
+ * Страница каталога: тот же запрос для generateMetadata (canonical и robots зависят от `total`)
+ * и для страницы. Ключ — JSON фильтров: `cache()` сравнивает аргументы по значению только у примитивов.
+ */
+export const searchCatalog = cache(
+  (filtersJson: string): Promise<SearchResult> => searchItems(JSON.parse(filtersJson) as SearchFilters),
+);
+
+export interface SitemapItem {
+  slug: string;
+  updated_at: string;
+  /** Пути фото в bucket в порядке витрины (обложка первой). */
+  images: string[];
+}
+
+type SitemapItemRow = {
+  slug: string;
+  updated_at: string;
+  images: { storage_path: string; sort_order: number | null; is_primary: boolean | null }[] | null;
+};
+
+/** Опубликованные предметы для sitemap: slug, дата правки и фото — постранично, без усечения. */
+export async function getSitemapItems(): Promise<SitemapItem[]> {
+  if (!isSupabaseConfigured) return [];
+  const supabase = createStaticClient();
+  const rows = await fetchAllRows<SitemapItemRow>(
+    "items.sitemap",
+    (from, to) =>
+      supabase
+        .from("items")
+        .select("slug, updated_at, images:item_images(storage_path, sort_order, is_primary)")
+        .in("status", LIVE_STATUSES)
+        .order("slug")
+        .range(from, to),
+    SITEMAP_ROW_LIMIT,
+  );
+  return rows.map((r) => ({
+    slug: r.slug,
+    updated_at: r.updated_at,
+    images: orderImages(r.images ?? []).map((i) => i.storage_path),
+  }));
 }
 
 /**

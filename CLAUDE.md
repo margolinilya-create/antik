@@ -170,7 +170,7 @@ lib/
              auth.ts (`ensureAdmin` / `ensureOwner` для actions и route handlers)
   queries/   items.ts, content.ts, taxonomy.ts, makers.ts, admin.ts, admin-journal.ts,
              admin-subscribers.ts; result.ts — «сбой или строки нет» (`must`, `mustMaybe`, `mustPage`,
-             `QueryError`) и пейджер `fetchAllRows` (sitemap, выгрузки CSV; читает до пустой страницы,
+             `QueryError`, `bestEffort` для необязательных блоков layout) и пейджер `fetchAllRows` (sitemap, выгрузки CSV; читает до пустой страницы,
              ровно `max` строк — полный список, `max + 1` — отказ `ROW_LIMIT`) — §8
   validation/ item.ts, inquiry.ts, journal.ts, taxonomy.ts (поля мастера), text.ts (Zod-схемы)
   cart/store.ts, favorites/store.ts   (Zustand + localStorage)
@@ -198,6 +198,9 @@ lib/
   seo/jsonld.ts   Product (без Offer), BreadcrumbList, Organization, FAQ
   seo/item-meta.ts  `<title>` и мета-описание карточки предмета (`itemMetaTitle`, `itemMetaDescription`,
                   `truncateMeta`);  seo/title.ts  `stripBrand` — бренд в конце `seo_title` (§8)
+  seo/landing.ts  лендинги раздела, эпохи, мастера: `landingRobots` (noindex без предметов,
+                  `MIN_LANDING_ITEMS`) и `landingMetadata` (title через шаблон, canonical) — §8
+  seo/catalog-meta.ts  `catalogMetadata(sp, total)`: canonical и robots `/catalog` по адресу (§8)
   format/index.ts цена, размеры, подписи состояний и статусов
   site.ts env.ts notify.ts ratelimit.ts logger.ts utils.ts
   journal-art.ts journal-covers.ts
@@ -380,7 +383,31 @@ RLS включён везде (RLS-first). Публично читаются т�
   Product — **без Offer для любого статуса** (решение владельца: нет цены — нет Offer), с `@id`
   `…/item/<slug>#product`, `url`, `itemCondition`, `productionDate` только для точного года; без `sku` и
   `releaseDate`. Отчёт Search Console «Сниппеты товаров» поэтому ожидаемо красный — это цена решения.
-- `sitemap.ts` генерируется из БД; `robots.txt` — route handler (см. выше).
+- `sitemap.ts` генерируется из БД; `robots.txt` — route handler (см. выше). Предмет — с датой
+  `updated_at` и до пяти фото (`images`, обложка первой, абсолютные адреса `/media` через
+  `publicImageUrl`); статья — `updated_at`, иначе `published_at`; лендинг — самая свежая правка его
+  опубликованных предметов (`getLandingStats`); статические страницы — без даты. Справочники sitemap
+  не читает: лендинг попадает туда только через свои предметы.
+- **Лендинги раздела, эпохи и мастера** (`lib/seo/landing.ts`) индексируются только с ≥ 1 опубликованным
+  предметом (`in_stock`, `reserved`, `sold`). Без предметов — 200 (текст и ссылки остаются), `noindex,
+  follow`, вне sitemap; адрес вернётся в индекс сам, когда у него появится предмет. Скрытые разделы
+  (`is_visible = false`) — по тому же правилу. Число берёт один мемоизированный запрос
+  `getLandingItems(kind, slug)` — его видят и `generateMetadata`, и страница. Заголовок — строка через
+  шаблон `%s — RELIQUA` (`seo_title` без бренда в конце — `stripBrand`), без `absolute`.
+- **Каталог** — `generateMetadata` с `catalogMetadata(sp, total)` (`lib/seo/catalog-meta.ts`) и общим с
+  страницей запросом `searchCatalog`: без фильтров страница 1 → canonical `/catalog`, страница N ≥ 2 →
+  `/catalog?page=N` и «— страница N» в заголовке; `sort` и метки (utm_*, yclid) canonical не меняют;
+  ровно один из `category` / `era` / `maker` → canonical на `/category|era|maker/<slug>` (`sort` и `page`
+  не важны); фасет без лендинга (`material`, `condition`, цена), комбинация фасетов, `q`, страница за
+  последней (ответ 200, «На первую страницу»), фасет лендинга без предметов или с кривым slug →
+  `noindex, follow` без canonical. `Disallow` для фасетов в robots.txt нет: робот должен увидеть
+  canonical и noindex. Метаданные `/catalog` стримятся (есть `loading.tsx`): ботам из `htmlLimitedBots`
+  Next (Яндекс, Google-*) они приходят в `<head>`, остальным — в `<body>`.
+- **Внутренние ссылки на лендинги.** В подвале колонка «Разделы» — видимые разделы
+  (`listFooterCategories`: best-effort, при сбое колонки нет, сбой в логе); в карточке предмета раздел
+  над заголовком ведёт на `/category/<slug>`, «Датировка» — на `/era/<slug>`, если у предмета есть
+  эпоха. Шапку не трогаем (решение владельца). `/brands`: сначала мастера с предметами, у пустых —
+  «Сейчас нет в наличии».
 - Пути с `\` или `%5C` — 308 на путь без них (`proxy.ts`, отдельная запись `matcher`). На Vercel
   такие адреса давали 500 (`MODULE_NOT_FOUND` в лаунчере) или дубль страницы (выкачено в прод
   раньше, `3e913b3`).
@@ -418,8 +445,9 @@ RLS включён везде (RLS-first). Публично читаются т�
   `cache()`: `generateMetadata` и страница видят один ответ. Запасные запросы (статьи «в топе» →
   последние, полнотекстовый поиск журнала → ILIKE) — только на пустой ответ, не на сбой. Списки для
   sitemap и `generateStaticParams` читаются постранично и падают, а не усекаются, после 50 000 строк.
-  Исключение — отзывы (`listTestimonials`, `getTestimonialStats`): их читает layout витрины, и при
-  сбое они дают пустое значение с записью в лог, чтобы необязательный блок не ронял каждую страницу.
+  Исключение — отзывы (`listTestimonials`, `getTestimonialStats`) и разделы подвала
+  (`listFooterCategories`): их читает layout витрины, и при сбое они дают пустое значение с записью в
+  лог (`bestEffort`), чтобы необязательный блок не ронял каждую страницу.
   Страницам, `generateMetadata`, OG-картинкам и `sitemap.ts` `try/catch` не нужен — ошибка уходит выше.
 - Синтаксис текстов журнала и лендингов (`RichText`) для владельца: `##` — заголовок; `-`, `*`, `•` —
   маркированный список, `1.` или `1)` — нумерованный; `>` — цитата; `**жирный**`, `*курсив*`;

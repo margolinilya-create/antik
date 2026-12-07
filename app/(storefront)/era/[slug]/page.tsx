@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { searchItems } from "@/lib/queries/items";
+import { getLandingItems } from "@/lib/queries/items";
 import { getTaxonomyTerm, getTaxonomySlugs } from "@/lib/queries/taxonomy";
 import { ItemCard } from "@/components/catalog/ItemCard";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { RichText } from "@/components/content/RichText";
 import { buildItemListJsonLd } from "@/lib/seo/jsonld";
 import { formatItemCount } from "@/lib/format";
+import { landingMetadata } from "@/lib/seo/landing";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -25,15 +26,8 @@ export async function generateMetadata({
   const { slug } = await params;
   const term = await getTaxonomyTerm("eras", slug);
   if (!term) return { title: "Эпоха не найдена", robots: { index: false, follow: false } };
-  return {
-    title: term.seo_title
-      ? { absolute: term.seo_title }
-      : `Антиквариат эпохи «${term.name_ru}»`,
-    description:
-      term.seo_description ??
-      `Антикварные предметы эпохи «${term.name_ru}» в наличии. Подбор и продажа с экспертизой.`,
-    alternates: { canonical: `/era/${slug}` },
-  };
+  const { total } = await getLandingItems("era", slug);
+  return landingMetadata("era", slug, term, total);
 }
 
 export default async function EraPage({
@@ -45,7 +39,7 @@ export default async function EraPage({
   const term = await getTaxonomyTerm("eras", slug);
   if (!term) notFound();
 
-  const { items, total } = await searchItems({ era: slug, limit: 48 });
+  const { items, total } = await getLandingItems("era", slug);
 
   return (
     <div className="space-y-5">

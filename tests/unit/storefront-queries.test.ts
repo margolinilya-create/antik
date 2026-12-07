@@ -66,9 +66,17 @@ vi.mock("@/lib/supabase/static", () => {
 });
 
 import { QueryError } from "@/lib/queries/result";
-import { getItemBySlug, getPublishedSlugs, searchItems } from "@/lib/queries/items";
+import {
+  getItemBySlug,
+  getLandingItems,
+  getPublishedSlugs,
+  getSitemapItems,
+  searchCatalog,
+  searchItems,
+} from "@/lib/queries/items";
 import {
   getJournalPost,
+  getJournalSitemapEntries,
   getJournalSlugs,
   getTestimonialStats,
   listFeaturedJournalPosts,
@@ -79,7 +87,13 @@ import {
 } from "@/lib/queries/content";
 import { getBrandSlugs, getMakerBySlug, listBrands } from "@/lib/queries/makers";
 import * as taxonomy from "@/lib/queries/taxonomy";
-import { getTaxonomySlugs, getTaxonomyTerm, listVisibleCategories } from "@/lib/queries/taxonomy";
+import {
+  getLandingStats,
+  getTaxonomySlugs,
+  getTaxonomyTerm,
+  listFooterCategories,
+  listVisibleCategories,
+} from "@/lib/queries/taxonomy";
 
 const DB_DOWN = { data: null, error: { code: "57014", message: "canceling statement due to statement timeout" } };
 const NETWORK = { data: null, error: { code: "", message: "TypeError: fetch failed" } };
@@ -95,6 +109,7 @@ beforeEach(() => {
   logError.mockClear();
 });
 
+const EMPTY_STATS = { category: new Map(), era: new Map(), maker: new Map() };
 const EMPTY_SEARCH = { items: [], total: 0, facets: { categories: [], eras: [], makers: [], materials: [], price: null } };
 
 /** Всё, что витрина читает из БД: вызов, значение без env и значение на пустой БД. */
@@ -114,6 +129,11 @@ const storefront: [string, () => Promise<unknown>, unknown, unknown, Res][] = [
   ["getTaxonomyTerm", () => getTaxonomyTerm("categories", "farfor"), null, null, ok(null)],
   ["getTaxonomySlugs", () => getTaxonomySlugs("eras"), [], [], ok([])],
   ["listVisibleCategories", () => listVisibleCategories(), [], [], ok([])],
+  ["getLandingItems", () => getLandingItems("category", "farfor"), EMPTY_SEARCH, EMPTY_SEARCH, ok(EMPTY_SEARCH)],
+  ["searchCatalog", () => searchCatalog(JSON.stringify({ category: "farfor" })), EMPTY_SEARCH, EMPTY_SEARCH, ok(EMPTY_SEARCH)],
+  ["getSitemapItems", () => getSitemapItems(), [], [], ok([])],
+  ["getJournalSitemapEntries", () => getJournalSitemapEntries(), [], [], ok([])],
+  ["getLandingStats", () => getLandingStats(), EMPTY_STATS, EMPTY_STATS, ok([])],
 ];
 
 describe("запросы витрины", () => {
@@ -164,6 +184,28 @@ describe("поиск по slug: maybeSingle и мемоизация на зап�
     await run();
     await run();
     expect(state.chains).toHaveLength(1);
+  });
+
+  it.each([
+    ["getLandingItems", () => getLandingItems("era", "modern")],
+    ["searchCatalog", () => searchCatalog(JSON.stringify({ q: "ваза", limit: 24 }))],
+    ["listVisibleCategories", () => listVisibleCategories()],
+  ] as [string, () => Promise<unknown>][])(
+    "%s — через React cache(): generateMetadata / layout и страница делят один запрос",
+    async (_n, run) => {
+      state.respond = () => ok(EMPTY_SEARCH);
+      await run();
+      await run();
+      expect(state.chains).toHaveLength(1);
+    },
+  );
+
+  it("getLandingItems и searchCatalog передают фильтры в search_items как есть", async () => {
+    state.respond = () => ok(EMPTY_SEARCH);
+    await getLandingItems("maker", "kuznetsov");
+    await searchCatalog(JSON.stringify({ category: "farfor", limit: 24, offset: 24 }));
+    expect(has(state.chains[0], "rpc", "search_items", { filters: { maker: "kuznetsov", limit: 48 } })).toBe(true);
+    expect(has(state.chains[1], "rpc", "search_items", { filters: { category: "farfor", limit: 24, offset: 24 } })).toBe(true);
   });
 
   it("getItemBySlug — найденная строка разворачивается в ItemDetail", async () => {
@@ -266,7 +308,7 @@ describe("listRelatedItems", () => {
   });
 });
 
-describe("отзывы — намеренное исключение: блок не главный, вызываются из layout витрины", () => {
+describe("отзывы и разделы подвала — намеренное исключение: блоки не главные, их читает layout витрины", () => {
   it("listTestimonials: ошибка — пустой список и запись в лог, без исключения", async () => {
     state.respond = () => DB_DOWN;
     expect(await listTestimonials()).toEqual([]);
@@ -285,8 +327,21 @@ describe("отзывы — намеренное исключение: блок �
     expect(await getTestimonialStats()).toEqual({ ratingValue: 4.5, reviewCount: 2 });
   });
 
+  it("listFooterCategories (подвал): ошибка — пустой список и запись в лог, без исключения", async () => {
+    state.respond = () => DB_DOWN;
+    expect(await listFooterCategories()).toEqual([]);
+    expect(logError).toHaveBeenCalledTimes(1);
+  });
+
+  it("listFooterCategories: видимые разделы по порядку", async () => {
+    state.respond = () => ok([{ slug: "farfor", name_ru: "Фарфор" }]);
+    expect(await listFooterCategories()).toEqual([{ slug: "farfor", name_ru: "Фарфор" }]);
+    expect(has(state.chains[0], "eq", "is_visible", true)).toBe(true);
+  });
+
   it("без env — пусто и ни одного запроса", async () => {
     state.configured = false;
+    expect(await listFooterCategories()).toEqual([]);
     expect(await listTestimonials()).toEqual([]);
     expect(await getTestimonialStats()).toEqual({ ratingValue: 0, reviewCount: 0 });
     expect(state.chains).toHaveLength(0);
@@ -299,6 +354,8 @@ describe("списки для sitemap и generateStaticParams — постран
     ["getTaxonomySlugs", () => getTaxonomySlugs("categories")],
     ["getBrandSlugs", () => getBrandSlugs()],
     ["getJournalSlugs", () => getJournalSlugs()],
+    ["getSitemapItems", () => getSitemapItems()],
+    ["getJournalSitemapEntries", () => getJournalSitemapEntries()],
   ];
 
   it.each(slugLists)("%s — больше одной страницы читается целиком, в устойчивом порядке", async (_n, run) => {

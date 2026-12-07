@@ -118,7 +118,14 @@ export default async function ItemPage({
       label: "Мастер / автор",
       value: <Link href={`/maker/${item.maker.slug}`} className="text-accent transition-colors hover:text-accent-soft">{item.maker.name_ru}</Link>,
     },
-    dating && { label: "Датировка", value: dating },
+    dating && {
+      label: "Датировка",
+      value: item.era ? (
+        <Link href={`/era/${item.era.slug}`} className="text-accent transition-colors hover:text-accent-soft">{dating}</Link>
+      ) : (
+        dating
+      ),
+    },
     item.materials.length > 0 && {
       label: "Материал",
       value: item.materials.map((m) => m.name_ru).join(", "),
@@ -161,7 +168,13 @@ export default async function ItemPage({
 
         <div className="space-y-6 md:pt-4">
           <div>
-            {item.category && <p className="eyebrow mb-3 text-accent">{item.category.name_ru}</p>}
+            {item.category && (
+              <p className="eyebrow mb-3 text-accent">
+                <Link href={`/category/${item.category.slug}`} className="transition-colors hover:text-accent-soft">
+                  {item.category.name_ru}
+                </Link>
+              </p>
+            )}
             <h1 className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
               {item.title_ru}
             </h1>

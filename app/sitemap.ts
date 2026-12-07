@@ -1,19 +1,27 @@
 import type { MetadataRoute } from "next";
 import { env } from "@/lib/env";
-import { getPublishedSlugs } from "@/lib/queries/items";
-import { getTaxonomySlugs } from "@/lib/queries/taxonomy";
-import { getBrandSlugs } from "@/lib/queries/makers";
-import { getJournalSlugs } from "@/lib/queries/content";
+import { getSitemapItems } from "@/lib/queries/items";
+import { getLandingStats, type LandingStat } from "@/lib/queries/taxonomy";
+import { getJournalSitemapEntries } from "@/lib/queries/content";
+import { publicImageUrl } from "@/lib/supabase/storage";
+import { MIN_LANDING_ITEMS } from "@/lib/seo/landing";
 
+/** Фото предмета в sitemap: обложка и следующие по порядку витрины. */
+const IMAGES_PER_ITEM = 5;
+
+/**
+ * sitemap.xml. Лендинг раздела, эпохи или мастера — только с опубликованными предметами (у
+ * пустого `noindex`, §8); его дата — самая свежая правка его предметов. Статья — `updated_at`,
+ * иначе `published_at`; статические страницы — без даты. Фото — абсолютные адреса /media
+ * на домене сайта. Любой сбой чтения — исключение (не урезанный список).
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = env.siteUrl.replace(/\/$/, "");
 
-  const [items, categories, eras, brands, journal] = await Promise.all([
-    getPublishedSlugs(),
-    getTaxonomySlugs("categories"),
-    getTaxonomySlugs("eras"),
-    getBrandSlugs(),
-    getJournalSlugs(),
+  const [items, landings, journal] = await Promise.all([
+    getSitemapItems(),
+    getLandingStats(),
+    getJournalSitemapEntries(),
   ]);
 
   const staticPages: MetadataRoute.Sitemap = [
@@ -30,43 +38,48 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/oferta`, changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  const journalPages: MetadataRoute.Sitemap = journal.map((slug) => ({
-    url: `${base}/journal/${slug}`,
+  const itemPages: MetadataRoute.Sitemap = items.map((i) => {
+    const images = i.images
+      .map((path) => publicImageUrl(path))
+      .filter((url): url is string => url !== null)
+      .slice(0, IMAGES_PER_ITEM);
+    return {
+      url: `${base}/item/${i.slug}`,
+      lastModified: new Date(i.updated_at),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      ...(images.length > 0 ? { images } : {}),
+    };
+  });
+
+  const landingPages = (
+    prefix: "category" | "era" | "maker",
+    stats: Map<string, LandingStat>,
+    priority: number,
+  ): MetadataRoute.Sitemap =>
+    [...stats]
+      .filter(([, s]) => s.count >= MIN_LANDING_ITEMS)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([slug, s]) => ({
+        url: `${base}/${prefix}/${slug}`,
+        lastModified: new Date(s.lastModified),
+        changeFrequency: "weekly",
+        priority,
+      }));
+
+  const journalPages: MetadataRoute.Sitemap = journal.map((j) => ({
+    url: `${base}/journal/${j.slug}`,
+    lastModified: new Date(j.lastModified),
     changeFrequency: "monthly",
-    priority: 0.6,
-  }));
-
-  const brandPages: MetadataRoute.Sitemap = brands.map((slug) => ({
-    url: `${base}/maker/${slug}`,
-    changeFrequency: "weekly",
-    priority: 0.7,
-  }));
-
-  const itemPages: MetadataRoute.Sitemap = items.map((i) => ({
-    url: `${base}/item/${i.slug}`,
-    lastModified: new Date(i.updated_at),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
-
-  const categoryPages: MetadataRoute.Sitemap = categories.map((slug) => ({
-    url: `${base}/category/${slug}`,
-    changeFrequency: "weekly",
-    priority: 0.7,
-  }));
-
-  const eraPages: MetadataRoute.Sitemap = eras.map((slug) => ({
-    url: `${base}/era/${slug}`,
-    changeFrequency: "weekly",
     priority: 0.6,
   }));
 
   return [
     ...staticPages,
     ...itemPages,
-    ...categoryPages,
-    ...eraPages,
-    ...brandPages,
+    ...landingPages("category", landings.category, 0.7),
+    ...landingPages("era", landings.era, 0.6),
+    ...landingPages("maker", landings.maker, 0.7),
     ...journalPages,
   ];
 }

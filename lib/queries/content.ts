@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { createStaticClient } from "@/lib/supabase/static";
 import { isSupabaseConfigured } from "@/lib/env";
-import { QueryError, SITEMAP_ROW_LIMIT, fetchAllRows, must, mustMaybe } from "@/lib/queries/result";
+import { SITEMAP_ROW_LIMIT, bestEffort, fetchAllRows, must, mustMaybe } from "@/lib/queries/result";
 import type { ItemListRow } from "@/types/database";
 
 export interface Testimonial {
@@ -29,19 +29,6 @@ export interface JournalPost {
   is_featured: boolean;
 }
 
-/**
- * Сбой чтения отзывов — пустое значение (сбой уже в логе через `must`), а не исключение.
- * Намеренное исключение из правила «сбой БД — исключение» (CLAUDE.md §8): отзывы и рейтинг
- * читает layout витрины, и исключение уронило бы каждую страницу из-за необязательного блока.
- */
-async function bestEffort<T>(read: () => Promise<T>, fallback: T): Promise<T> {
-  try {
-    return await read();
-  } catch (error) {
-    if (error instanceof QueryError) return fallback;
-    throw error;
-  }
-}
 
 /** Best-effort: при сбое БД — пустой список (см. `bestEffort`). */
 export async function listTestimonials(limit = 6): Promise<Testimonial[]> {
@@ -189,6 +176,27 @@ export async function getJournalSlugs(): Promise<string[]> {
     SITEMAP_ROW_LIMIT,
   );
   return rows.map((r) => r.slug);
+}
+
+/**
+ * Опубликованные статьи для sitemap: slug и дата правки (`updated_at`, иначе `published_at`) —
+ * постранично, без усечения; сбой — исключение.
+ */
+export async function getJournalSitemapEntries(): Promise<{ slug: string; lastModified: string }[]> {
+  if (!isSupabaseConfigured) return [];
+  const supabase = createStaticClient();
+  const rows = await fetchAllRows<{ slug: string; published_at: string; updated_at: string | null }>(
+    "journal.sitemap",
+    (from, to) =>
+      supabase
+        .from("journal_posts")
+        .select("slug, published_at, updated_at")
+        .not("published_at", "is", null)
+        .order("slug")
+        .range(from, to),
+    SITEMAP_ROW_LIMIT,
+  );
+  return rows.map((r) => ({ slug: r.slug, lastModified: r.updated_at ?? r.published_at }));
 }
 
 /** Other in-stock items from the same category, for "Похожие предметы". */
