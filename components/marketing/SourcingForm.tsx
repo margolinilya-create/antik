@@ -13,7 +13,7 @@ const input =
 const lbl = "mb-1.5 block text-[0.7rem] uppercase tracking-[0.14em] text-faint";
 
 export function SourcingForm() {
-  const { state, pending, formProps, field, consent, errorId } = useLeadForm(sourcingRequest, "sourcing");
+  const { state, pending, formProps, field, consent, error } = useLeadForm(sourcingRequest, "sourcing");
   useGoalOnSuccess(state.ok, "lead_sourcing");
 
   if (state.ok) {
@@ -58,7 +58,7 @@ export function SourcingForm() {
           placeholder="Опишите предмет мечты: что это, эпоха, стиль, материалы, бюджет. Чем подробнее — тем точнее подбор."
         />
       </div>
-      <FormError id={errorId} message={state.error} />
+      <FormError {...error} />
       <ConsentCheckbox id="src-consent" {...consent} />
       <button
         type="submit"

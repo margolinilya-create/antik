@@ -15,7 +15,7 @@ const input =
 
 export function WaitlistForm({ itemSlug }: { itemSlug: string }) {
   const { open, setOpen, trigger, cancel } = useFormToggle();
-  const { state, pending, formProps, field, consent, errorId } = useLeadForm(waitlistRequest, "waitlist");
+  const { state, pending, formProps, field, consent, error } = useLeadForm(waitlistRequest, "waitlist");
   useGoalOnSuccess(state.ok, "lead_waitlist");
 
   if (!open) {
@@ -58,7 +58,7 @@ export function WaitlistForm({ itemSlug }: { itemSlug: string }) {
         <label htmlFor="wait-message" className={fieldLabel}>Комментарий</label>
         <textarea id="wait-message" {...field("message_ru")} rows={2} placeholder="Необязательно" className={input} />
       </div>
-      <FormError id={errorId} message={state.error} />
+      <FormError {...error} />
       <ConsentCheckbox id="waitlist-consent" {...consent} />
       <div className="flex gap-2">
         <button

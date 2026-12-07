@@ -14,7 +14,7 @@ export function Newsletter({
   source?: string;
   compact?: boolean;
 }) {
-  const { state, pending, formProps, field, consent, errorId } = useLeadForm(
+  const { state, pending, formProps, field, consent, error } = useLeadForm(
     subscribeNewsletter,
     `news-${source}`,
   );
@@ -55,7 +55,7 @@ export function Newsletter({
         </button>
       </div>
       <ConsentCheckbox id={`consent-news-${source}`} {...consent} />
-      <FormError id={errorId} message={state.error} />
+      <FormError {...error} />
     </form>
   );
 }

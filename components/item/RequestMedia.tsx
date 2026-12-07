@@ -17,7 +17,7 @@ const input =
 
 export function RequestMedia({ slug }: { slug: string }) {
   const { open, setOpen, trigger, cancel } = useFormToggle();
-  const { state, pending, formProps, field, consent, errorId } = useLeadForm(requestInfo, "media");
+  const { state, pending, formProps, field, consent, error } = useLeadForm(requestInfo, "media");
   useGoalOnSuccess(state.ok, "lead_media");
 
   // Ссылка «Запросить фото и отчёт о состоянии» (блок «Состояние») открывает эту форму.
@@ -91,7 +91,7 @@ export function RequestMedia({ slug }: { slug: string }) {
           className={input}
         />
       </div>
-      <FormError id={errorId} message={state.error} />
+      <FormError {...error} />
       <ConsentCheckbox id="media-consent" {...consent} />
       <div className="flex gap-2">
         <button

@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, type FormEvent } from "react";
+import { startTransition, useActionState, useState, type FormEvent } from "react";
 import { LEAD_LIMITS, type LeadField, type LeadState, type LeadTextField } from "@/lib/lead-form";
 
 type LeadAction = (prev: LeadState, formData: FormData) => Promise<LeadState>;
@@ -14,18 +14,25 @@ const MAX_LENGTH: Partial<Record<LeadTextField, number>> = { ...LEAD_LIMITS, off
  *   неуправляемые поля пустели после любой ошибки сервера. С JS форма отправляется из `onSubmit`
  *   (`preventDefault` + `startTransition`): сброса нет вовсе, введённое и флажок согласия на месте.
  *   `action` остаётся для работы без JS: тогда страница приходит заново, а поля берут введённое из
- *   ответа (`state.values` → `defaultValue` / `defaultChecked`).
+ *   ответа (`state.values` → `defaultValue` / `defaultChecked`). С JS эхо не применяется: React записал
+ *   бы `defaultValue` в атрибут `value` (и текст textarea) — новые изменения DOM с ПДн, которые видит
+ *   Вебвизор Метрики; с JS введённое и так на месте и живёт только в свойстве `.value`.
  * - **Ошибка привязана к полю (B-04, B-05).** Текст — `role="alert"` с id; поле из `state.field` —
- *   `aria-invalid` и `aria-describedby` на этот текст.
+ *   `aria-invalid` и `aria-describedby` на этот текст. Узел ошибки пересоздаётся на каждую отправку:
+ *   та же ошибка второй раз тоже будет прочитана.
  * - **Лимиты** полей с ПДн — `maxLength`, те же, что у схемы на сервере.
  */
 export function useLeadForm(action: LeadAction, formId: string) {
   const [state, formAction, pending] = useActionState<LeadState, FormData>(action, {});
   const errorId = `${formId}-error`;
+  // Отправок из onSubmit (с JS). 0 — первый рендер или страница, пришедшая после отправки без JS.
+  const [attempt, setAttempt] = useState(0);
+  const echo = attempt === 0 ? state.values : undefined;
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
+    setAttempt((n) => n + 1);
     startTransition(() => formAction(formData));
   };
 
@@ -37,26 +44,32 @@ export function useLeadForm(action: LeadAction, formId: string) {
   /** Свойства текстового поля: имя, введённое после ошибки, лимит и связь с ошибкой. */
   const field = (name: LeadTextField) => ({
     name,
-    defaultValue: state.values?.[name],
+    defaultValue: echo?.[name],
     maxLength: MAX_LENGTH[name],
     ...invalid(name),
   });
 
   /** Свойства флажка согласия (`ConsentCheckbox`). */
   const consent = {
-    defaultChecked: state.values?.consent,
+    defaultChecked: echo?.consent,
     invalid: Boolean(state.error && state.field === "consent"),
     describedBy: errorId,
   };
 
-  return { state, pending, formProps: { action: formAction, onSubmit }, field, consent, errorId };
+  /** Свойства `FormError`: id для `aria-describedby`, текст и номер отправки (новый узел на каждую). */
+  const error = { id: errorId, message: state.error, attempt };
+
+  return { state, pending, formProps: { action: formAction, onSubmit }, field, consent, errorId, error };
 }
 
-/** Ошибка формы: `role="alert"`, id — для `aria-describedby` поля с ошибкой. */
-export function FormError({ id, message }: { id: string; message?: string }) {
+/**
+ * Ошибка формы: `role="alert"`, id — для `aria-describedby` поля с ошибкой. `attempt` — ключ узла:
+ * на каждую отправку узел новый, и та же ошибка снова озвучивается (иначе alert с прежним текстом молчит).
+ */
+export function FormError({ id, message, attempt = 0 }: { id: string; message?: string; attempt?: number }) {
   if (!message) return null;
   return (
-    <p id={id} role="alert" className="text-sm text-red-700">
+    <p key={attempt} id={id} role="alert" className="text-sm text-red-700">
       {message}
     </p>
   );

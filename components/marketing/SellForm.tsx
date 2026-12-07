@@ -13,7 +13,7 @@ const input =
 const lbl = "mb-1.5 block text-[0.7rem] uppercase tracking-[0.14em] text-faint";
 
 export function SellForm() {
-  const { state, pending, formProps, field, consent, errorId } = useLeadForm(sellRequest, "sell");
+  const { state, pending, formProps, field, consent, error } = useLeadForm(sellRequest, "sell");
   useGoalOnSuccess(state.ok, "lead_sell");
 
   if (state.ok) {
@@ -58,7 +58,7 @@ export function SellForm() {
           placeholder="Опишите предмет: что это, эпоха, состояние, клейма. Можно приложить ссылку на фото."
         />
       </div>
-      <FormError id={errorId} message={state.error} />
+      <FormError {...error} />
       <ConsentCheckbox id="sell-consent" {...consent} />
       <button
         type="submit"

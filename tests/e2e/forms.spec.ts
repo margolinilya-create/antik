@@ -145,6 +145,18 @@ test("продать / оценка: ошибка сервера не стира
   await expectPhoneErrorLinked(page, page.locator("#sell-phone"));
   for (const [sel, v] of Object.entries(values)) await expect(page.locator(sel)).toHaveValue(v);
   await expect(page.locator("#sell-consent")).toBeChecked();
+  // С JS введённое живёт только в свойстве .value: ни атрибута value=, ни текста в textarea —
+  // Вебвизор Метрики (MutationObserver) не видит ПДн в изменениях DOM.
+  const attrs = await page.locator("form").filter({ has: page.locator("#sell-name") }).evaluate((form) =>
+    [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input:not([type=hidden]), textarea")].map(
+      (el) => ({ name: el.name, attr: el.getAttribute("value"), text: el instanceof HTMLTextAreaElement ? el.textContent : "" }),
+    ),
+  );
+  for (const a of attrs) {
+    if (a.name === "consent") continue; // value="1" — значение флажка, не ввод
+    expect(a.attr ?? "", a.name).toBe("");
+    expect(a.text, a.name).toBe("");
+  }
 
   await page.locator("#sell-phone").fill("8 (900) 000-00-00");
   await page.getByRole("button", { name: "Отправить на оценку" }).click();

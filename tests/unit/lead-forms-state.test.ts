@@ -183,6 +183,46 @@ describe.each(FORMS)("$name", (c) => {
     expect(after.querySelector<HTMLInputElement>('input[name="consent"]')!.checked).toBe(true);
   });
 
+  it("ответ с ошибкой без values — введённое всё равно на месте: формы не сбрасываются вовсе (B-01)", async () => {
+    const form = render(c);
+    fill(form, c.fields);
+    h.reply = { error: "Не удалось отправить заявку.", field: c.errorField };
+    await submit(form);
+    const after = host.querySelector("form")!;
+    for (const [name, value] of Object.entries(c.fields)) expect(control(after, name).value, name).toBe(value);
+    expect(after.querySelector<HTMLInputElement>('input[name="consent"]')!.checked).toBe(true);
+  });
+
+  it("с JS введённое не попадает в атрибуты DOM: ни value=, ни текста в textarea (Вебвизор)", async () => {
+    const form = render(c);
+    fill(form, c.fields);
+    h.reply = { error: "Текст ошибки", field: c.errorField, values: { ...c.fields, consent: true } };
+    await submit(form);
+    const after = host.querySelector("form")!;
+    for (const [name, value] of Object.entries(c.fields)) {
+      const el = control(after, name);
+      expect(el.value, name).toBe(value);
+      expect(el.getAttribute("value"), name).toBeNull();
+      if (el instanceof HTMLTextAreaElement) expect(el.textContent, name).toBe("");
+    }
+    expect(after.querySelector('input[name="consent"]')!.hasAttribute("checked")).toBe(false);
+    expect(after.outerHTML).not.toContain("Аграфена");
+  });
+
+  it("та же ошибка второй раз — новый узел role=alert: экранный диктор прочтёт её снова", async () => {
+    const form = render(c);
+    fill(form, c.fields);
+    h.reply = { error: "Текст ошибки", field: c.errorField };
+    await submit(form);
+    const first = host.querySelector('[role="alert"]');
+    expect(first).not.toBeNull();
+    await submit(host.querySelector("form")!);
+    const second = host.querySelector('[role="alert"]');
+    expect(second?.textContent).toBe("Текст ошибки");
+    expect(second).not.toBe(first);
+    expect(first!.isConnected).toBe(false);
+  });
+
   it("ошибка — role=alert; поле с ошибкой — aria-invalid и aria-describedby на текст ошибки (B-04, B-05)", async () => {
     const form = render(c);
     fill(form, c.fields);

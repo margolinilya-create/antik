@@ -21,7 +21,7 @@ export function CartView() {
   const clear = useCart((s) => s.clear);
   // Cart lives in localStorage — render nothing until mounted to avoid mismatch.
   const mounted = useMounted();
-  const { state, pending, formProps, field, consent, errorId } = useLeadForm(submitCartInquiry, "cart");
+  const { state, pending, formProps, field, consent, error } = useLeadForm(submitCartInquiry, "cart");
   useGoalOnSuccess(state.ok, "lead_cart");
 
   useEffect(() => {
@@ -125,7 +125,7 @@ export function CartView() {
           <label htmlFor="cart-message" className={fieldLabel}>Сообщение</label>
           <textarea id="cart-message" {...field("message_ru")} rows={2} className={input} />
         </div>
-        <FormError id={errorId} message={state.error} />
+        <FormError {...error} />
         <ConsentCheckbox id="cart-consent" {...consent} />
         <button
           type="submit"

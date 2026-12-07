@@ -22,7 +22,8 @@ const BLANK_IS_ABSENT = ["q", "price_min", "price_max"] as const;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const NOINDEX = { index: false, follow: true } as const;
 
-function isBlank(v: string | string[] | undefined): boolean {
+/** Параметр адреса пуст: нет его или строка из пробелов (`?material=`). Общий для метаданных и страницы каталога. */
+export function isBlank(v: string | string[] | undefined): boolean {
   return v === undefined || (typeof v === "string" && v.trim() === "");
 }
 

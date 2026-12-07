@@ -15,7 +15,7 @@ const input =
 
 export function MakeOffer({ slug }: { slug: string }) {
   const { open, setOpen, trigger, cancel } = useFormToggle();
-  const { state, pending, formProps, field, consent, errorId } = useLeadForm(makeOffer, "offer");
+  const { state, pending, formProps, field, consent, error } = useLeadForm(makeOffer, "offer");
   useGoalOnSuccess(state.ok, "lead_offer");
 
   if (!open) {
@@ -55,7 +55,7 @@ export function MakeOffer({ slug }: { slug: string }) {
           <input id="offer-telegram" {...field("telegram")} placeholder="@username" className={input} />
         </div>
       </div>
-      <FormError id={errorId} message={state.error} />
+      <FormError {...error} />
       <ConsentCheckbox id="offer-consent" {...consent} />
       <div className="flex gap-2">
         <button

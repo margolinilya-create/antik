@@ -10,7 +10,7 @@ import { buildItemListJsonLd } from "@/lib/seo/jsonld";
 import { formatItemCount } from "@/lib/format";
 import { Pagination } from "@/components/ui/Pagination";
 import { countPages, pageHref, parsePage } from "@/lib/pagination";
-import { CATALOG_PAGE_SIZE, catalogMetadata, type CatalogSearchParams } from "@/lib/seo/catalog-meta";
+import { CATALOG_PAGE_SIZE, catalogMetadata, isBlank, type CatalogSearchParams } from "@/lib/seo/catalog-meta";
 
 type SearchParams = Promise<CatalogSearchParams>;
 
@@ -24,7 +24,7 @@ function str(v: string | string[] | undefined): string | undefined {
  */
 function facet(v: string | string[] | undefined): string | undefined {
   const s = str(v);
-  return s && s.trim() !== "" ? s : undefined;
+  return isBlank(s) ? undefined : s;
 }
 
 /** Фильтры каталога из адреса — одни и те же для generateMetadata и страницы (общий запрос). */
