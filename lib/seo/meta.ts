@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+// Размер, тип и подпись карточки сайта — из самого файла карточки (одна правда, без копии).
+import { alt, contentType, size } from "@/app/opengraph-image";
 
 /** Заголовок главной и заголовок по умолчанию (корневой layout). */
 export const SITE_TITLE = "RELIQUA — антикварная галерея: подбор и продажа";
@@ -17,10 +19,10 @@ export const SITE_DESCRIPTION =
  */
 export const DEFAULT_OG_IMAGE = {
   url: "/opengraph-image",
-  width: 1200,
-  height: 630,
-  type: "image/png",
-  alt: "RELIQUA — антикварная галерея",
+  width: size.width,
+  height: size.height,
+  type: contentType,
+  alt,
 } as const;
 
 export interface PageMetaInput {

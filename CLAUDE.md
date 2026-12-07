@@ -191,7 +191,7 @@ lib/
   admin/     revalidate, labels, ids, search, access, journal, reservation, public-page, inquiry-csv,
              subscriber-csv, errors (человекочитаемые ошибки сохранения: предмет 23505/23514/42501,
              статья, резерв RQ001–RQ004), storage (`removeStorageFiles`: удаление файлов с проверкой
-             ответа и логом)
+             ответа и логом без путей — §9)
   pagination.ts  csv.ts   общая пагинация списков; CSV для Excel (BOM, `;`, CRLF)
   safe-next-path.ts  `safeNextPath`: адрес возврата после входа — только этот сайт
   revalidate/webhook.ts  схема DB-webhook, пути для ревалидации, сравнение секрета
@@ -414,7 +414,7 @@ RLS включён везде (RLS-first). Публично читаются т�
   с `og:url` = canonical; лендинги (`landingMetadata`), каталог (`catalogMetadata`; у noindex-вариантов без
   canonical нет и `og:url`), предмет и статья (`ogType: "article"`, даты) строятся через неё. Поля OG
   задаются явно: вложенный `openGraph` страницы заменяет родительский целиком, поэтому `pageMeta` кладёт
-  и карточку сайта (`DEFAULT_OG_IMAGE`), а сегменты со своим `opengraph-image` (предмет, статья) —
+  и карточку сайта (`DEFAULT_OG_IMAGE`: размер, тип и подпись — из `app/opengraph-image.tsx`, без копии), а сегменты со своим `opengraph-image` (предмет, статья) —
   `ogImage: "segment"`, без `images`, иначе файл сегмента не подставится. В корневом layout
   `openGraph.url` нет. `og:title` — без бренда (бренд — `og:site_name`). Юридические страницы
   (`oferta`, `politika-konfidencialnosti`) — тоже через `pageMeta` (меняются только метаданные, текст
@@ -573,8 +573,9 @@ RLS включён везде (RLS-first). Публично читаются т�
   изменения DOM с ПДн, которые видит Вебвизор; с JS ввод живёт только в свойстве `.value`.
 - **Ошибка — у поля.** Ответ действия с ошибкой — `leadFailure` (`lib/lead-form.ts`): текст, поле
   (`field`) и введённое. Текст — `role="alert"` с id; поле с ошибкой (и флажок согласия) —
-  `aria-invalid` и `aria-describedby` на этот текст; узел ошибки новый на каждую отправку — та же ошибка
-  второй раз тоже озвучивается. Успех — `FormSuccess`: `role="status"`, фокус на
+  `aria-invalid` и `aria-describedby` на этот текст; узел ошибки новый на каждый ответ сервера (счётчик
+  ответов в `useLeadForm`, не нажатий): та же ошибка второй раз тоже озвучивается, а до ответа прежняя не
+  повторяется. Успех — `FormSuccess`: `role="status"`, фокус на
   сообщении. Тексты ошибок — по-русски и по полю («Имя: не длиннее 120 символов»).
 - **Лимиты** (`lib/validation/lead.ts`, одна схема контактов и у корзины — `inquirySchema`; `maxLength`
   полей — `LEAD_LIMITS`): имя 2–120 символов после обрезки, телефон ≤ 40 символов — только цифры,
@@ -656,6 +657,10 @@ POST узнаёт, подписан ли адрес (принятый риск).
 `lib/notify.ts` (Telegram не принял на последней попытке — `scope: "notify"`; без настроенного Telegram
 только факт заявки, без текста), `lib/ratelimit.ts` (`scope: "ratelimit"`, лимитер по-прежнему
 fail-open), `lib/redirects.ts` (`scope: "redirects"`, карта редиректов по-прежнему fail-open).
+Без id и путей пишут и общие места: `removeStorageFiles` (`lib/admin/storage.ts`) — scope, код и число
+файлов (в пути файла — id предмета или статьи); `instrumentation.ts` (`onRequestError`) — шаблон маршрута
+(`routePath`, например `/(admin)/admin/items/[id]/edit`), тип и метод, без адреса запроса, а `QueryError`
+второй раз не пишет — его уже записал `lib/queries/result.ts`.
 
 **Резерв из заявки.** В карточке заявки (`InquiryReservation`) три кнопки. «Зарезервировать» —
 `reserve_from_inquiry`: все предметы заявки уходят в `reserved`, заявка из «Новая» уходит в «В работе» (другие статусы не меняются); «всё или ничего»:

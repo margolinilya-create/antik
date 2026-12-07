@@ -218,7 +218,7 @@ describe("setJournalCover", () => {
     expect(await setJournalCover(ID, `journal/${ID}/new.webp`)).toEqual({ ok: true });
     expect(logError).toHaveBeenCalledWith(
       expect.anything(),
-      expect.objectContaining({ scope: "setJournalCover", paths: [`journal/${ID}/old.webp`] }),
+      expect.objectContaining({ scope: "setJournalCover", count: 1, removed: 0 }),
     );
   });
 });

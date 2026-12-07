@@ -24,9 +24,10 @@ const h = vi.hoisted(() => ({
 }));
 
 vi.mock("@/app/(storefront)/leads", () => {
+  // Каждый ответ сервера — новый объект (как у настоящего server action после разбора ответа).
   const action = async (_prev: unknown, fd: FormData) => {
     h.sent.push(Object.fromEntries(fd.entries()));
-    return h.reply;
+    return { ...h.reply };
   };
   return {
     makeOffer: action,
@@ -40,7 +41,7 @@ vi.mock("@/app/(storefront)/leads", () => {
 vi.mock("@/app/(storefront)/cart/actions", () => ({
   submitCartInquiry: async (_prev: unknown, fd: FormData) => {
     h.sent.push(Object.fromEntries(fd.entries()));
-    return h.reply;
+    return { ...h.reply };
   },
 }));
 vi.mock("next/image", () => ({ default: () => null }));

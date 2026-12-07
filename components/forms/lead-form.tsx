@@ -18,8 +18,8 @@ const MAX_LENGTH: Partial<Record<LeadTextField, number>> = { ...LEAD_LIMITS, off
  *   бы `defaultValue` в атрибут `value` (и текст textarea) — новые изменения DOM с ПДн, которые видит
  *   Вебвизор Метрики; с JS введённое и так на месте и живёт только в свойстве `.value`.
  * - **Ошибка привязана к полю (B-04, B-05).** Текст — `role="alert"` с id; поле из `state.field` —
- *   `aria-invalid` и `aria-describedby` на этот текст. Узел ошибки пересоздаётся на каждую отправку:
- *   та же ошибка второй раз тоже будет прочитана.
+ *   `aria-invalid` и `aria-describedby` на этот текст. Узел ошибки пересоздаётся на каждый ответ
+ *   сервера: та же ошибка второй раз тоже будет прочитана, а до ответа прежняя не повторяется.
  * - **Лимиты** полей с ПДн — `maxLength`, те же, что у схемы на сервере.
  */
 export function useLeadForm(action: LeadAction, formId: string) {
@@ -28,6 +28,15 @@ export function useLeadForm(action: LeadAction, formId: string) {
   // Отправок из onSubmit (с JS). 0 — первый рендер или страница, пришедшая после отправки без JS.
   const [attempt, setAttempt] = useState(0);
   const echo = attempt === 0 ? state.values : undefined;
+  // Номер ответа сервера: каждый ответ действия — новый объект состояния. Узел ошибки пересоздаётся
+  // по ответу, а не по нажатию: иначе на второй отправке прежняя ошибка озвучивалась бы ещё до
+  // ответа, а ответ с тем же текстом — нет (п. 15).
+  const [seen, setSeen] = useState(state);
+  const [reply, setReply] = useState(0);
+  if (seen !== state) {
+    setSeen(state);
+    setReply((n) => n + 1);
+  }
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -56,20 +65,21 @@ export function useLeadForm(action: LeadAction, formId: string) {
     describedBy: errorId,
   };
 
-  /** Свойства `FormError`: id для `aria-describedby`, текст и номер отправки (новый узел на каждую). */
-  const error = { id: errorId, message: state.error, attempt };
+  /** Свойства `FormError`: id для `aria-describedby`, текст и номер ответа (новый узел на каждый). */
+  const error = { id: errorId, message: state.error, reply };
 
   return { state, pending, formProps: { action: formAction, onSubmit }, field, consent, errorId, error };
 }
 
 /**
- * Ошибка формы: `role="alert"`, id — для `aria-describedby` поля с ошибкой. `attempt` — ключ узла:
- * на каждую отправку узел новый, и та же ошибка снова озвучивается (иначе alert с прежним текстом молчит).
+ * Ошибка формы: `role="alert"`, id — для `aria-describedby` поля с ошибкой. `reply` — ключ узла: на
+ * каждый ответ сервера узел новый, и та же ошибка снова озвучивается (иначе alert с прежним текстом
+ * молчит); пока ответа нет, прежний узел не трогается.
  */
-export function FormError({ id, message, attempt = 0 }: { id: string; message?: string; attempt?: number }) {
+export function FormError({ id, message, reply = 0 }: { id: string; message?: string; reply?: number }) {
   if (!message) return null;
   return (
-    <p key={attempt} id={id} role="alert" className="text-sm text-red-700">
+    <p key={reply} id={id} role="alert" className="text-sm text-red-700">
       {message}
     </p>
   );
