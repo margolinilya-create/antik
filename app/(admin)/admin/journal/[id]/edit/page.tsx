@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireAdmin } from "@/lib/supabase/auth";
 import { isUuid } from "@/lib/admin/ids";
 import { getJournalForEdit } from "@/lib/queries/admin-journal";
 import { JournalForm } from "@/components/admin/JournalForm";
 import { JournalCoverUploader } from "@/components/admin/JournalCoverUploader";
 import { journalIsPublished } from "@/lib/admin/public-page";
+import { adminPageGuard } from "@/lib/supabase/auth";
 
 export const metadata: Metadata = { title: "Редактирование статьи" };
 
 export const dynamic = "force-dynamic";
 
 export default async function EditJournalPostPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireAdmin();
+  // Без роли админа страница не рендерит ничего: экран «нет доступа» рисует layout (C-15).
+  if (!(await adminPageGuard())) return null;
   const { id } = await params;
   const post = isUuid(id) ? await getJournalForEdit(id) : null;
   if (!post) notFound();

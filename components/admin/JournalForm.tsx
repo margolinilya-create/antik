@@ -1,11 +1,12 @@
 "use client";
 
 import { formatDateMsk } from "@/lib/format";
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { saveJournalPost } from "@/app/(admin)/admin/journal/actions";
 import { RichText } from "@/components/content/RichText";
 import type { AdminJournalEdit } from "@/lib/queries/admin-journal";
+import { SAVED_NO_ROW, SAVED_ROW_TIMEOUT_MS } from "@/components/admin/saved-row";
 
 const input =
   "w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm outline-none focus:border-stone-500";
@@ -33,6 +34,28 @@ export function JournalForm({ post }: { post?: AdminJournalEdit }) {
   }
   const awaitingRow = savedFrom !== null;
   const busy = pending || awaitingRow;
+  /** Строка не пришла за SAVED_ROW_TIMEOUT_MS: форма открыта, перемонтажа позже не будет. */
+  const [noRow, setNoRow] = useState(false);
+  const focusSaved = useRef(false);
+  const statusRef = useRef<HTMLSpanElement>(null);
+  const showSaved = saved && !awaitingRow;
+
+  useEffect(() => {
+    if (!awaitingRow) return;
+    const t = setTimeout(() => {
+      setSavedFrom(null);
+      setNoRow(true);
+    }, SAVED_ROW_TIMEOUT_MS);
+    return () => clearTimeout(t);
+  }, [awaitingRow]);
+
+  // После удачного сохранения фокус — на «Сохранено» (поле, где он был, перемонтировано).
+  useEffect(() => {
+    if (focusSaved.current && showSaved) {
+      statusRef.current?.focus();
+      focusSaved.current = false;
+    }
+  }, [showSaved, saves]);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -40,12 +63,14 @@ export function JournalForm({ post }: { post?: AdminJournalEdit }) {
     const from = version;
     setError(null);
     setSaved(false);
+    setNoRow(false);
     start(async () => {
       // Новая статья: action делает redirect в редактор — сюда возвращаемся только с ошибкой.
       const res = await saveJournalPost({}, fd);
       if (res.error) setError(res.error);
       else {
         setSaved(true);
+        focusSaved.current = true;
         if (from !== null) setSavedFrom(from);
         router.refresh();
       }
@@ -144,7 +169,11 @@ export function JournalForm({ post }: { post?: AdminJournalEdit }) {
           >
             {busy ? "Сохранение…" : "Сохранить"}
           </button>
-          {saved && !awaitingRow && <span className="text-sm text-green-700" role="status">Сохранено</span>}
+          {showSaved && (
+            <span ref={statusRef} tabIndex={-1} className="text-sm text-green-700 outline-none" role="status">
+              {noRow ? SAVED_NO_ROW : "Сохранено"}
+            </span>
+          )}
           {error && <span className="text-sm text-red-700" role="alert">{error}</span>}
         </div>
       </fieldset>

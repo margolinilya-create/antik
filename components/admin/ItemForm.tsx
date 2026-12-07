@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { saveItem, type ActionState } from "@/app/(admin)/admin/actions";
 import type { AdminItemEdit, TaxonomyOption } from "@/lib/queries/admin";
+import { SAVED_NO_ROW, SAVED_ROW_TIMEOUT_MS } from "@/components/admin/saved-row";
 
 interface Options {
   categories: TaxonomyOption[];
@@ -63,8 +64,28 @@ export function ItemForm({
   const version = item?.updated_at ?? null;
   /** updated_at предмета на момент удачного сохранения — ждём строку новее. */
   const [savedFrom, setSavedFrom] = useState<string | null>(null);
-  const awaitingRow = savedFrom !== null && savedFrom === version;
+  /** Строка не пришла за SAVED_ROW_TIMEOUT_MS (связь пропала) — форма снова открыта. */
+  const [timedOut, setTimedOut] = useState(false);
+  const waitingForRow = savedFrom !== null && savedFrom === version;
+  const awaitingRow = waitingForRow && !timedOut;
   const busy = pending || awaitingRow;
+  const showSaved = Boolean(state.ok) && !awaitingRow;
+  /** После удачного сохранения фокус — на «Сохранено» (поле, где он был, перемонтировано). */
+  const focusSaved = useRef(false);
+  const statusRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (!awaitingRow) return;
+    const t = setTimeout(() => setTimedOut(true), SAVED_ROW_TIMEOUT_MS);
+    return () => clearTimeout(t);
+  }, [awaitingRow]);
+
+  useEffect(() => {
+    if (focusSaved.current && showSaved) {
+      statusRef.current?.focus();
+      focusSaved.current = false;
+    }
+  }, [showSaved, version]);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -72,11 +93,13 @@ export function ItemForm({
     const from = version;
     setState({});
     setSavedFrom(null);
+    setTimedOut(false);
     start(async () => {
       // Новый предмет: действие уводит в редактор (redirect) — сюда возвращаемся только с ошибкой.
       const res = await saveItem({}, fd);
       if (res.ok) {
         setSavedFrom(from);
+        focusSaved.current = true;
         // Строка обычно приходит с ответом действия (revalidatePath); refresh — на случай, если нет.
         router.refresh();
       }
@@ -263,9 +286,9 @@ export function ItemForm({
             {state.error}
           </p>
         )}
-        {state.ok && !awaitingRow && (
-          <p role="status" className="text-sm text-green-700">
-            Сохранено.
+        {showSaved && (
+          <p ref={statusRef} tabIndex={-1} role="status" className="text-sm text-green-700 outline-none">
+            {waitingForRow ? SAVED_NO_ROW : "Сохранено."}
           </p>
         )}
 

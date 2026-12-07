@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 vi.mock("@/lib/supabase/auth", () => {
   const admin = { id: "u1", email: "owner@reliqua.test", role: "owner", full_name: null };
   return {
-    requireAdmin: async () => admin,
+    adminPageGuard: async () => admin,
     getAdminUser: async () => admin,
     getAdminGate: async () => ({ kind: "admin", admin }),
     adminRequestPath: async () => "/admin",

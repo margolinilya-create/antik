@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -50,7 +51,7 @@ vi.mock("@/components/admin/GateRetry", () => ({
   GateRetry: () => createElement("button", { type: "button" }, "Повторить"),
 }));
 
-import { getAdminGate, requireAdmin } from "@/lib/supabase/auth";
+import { adminPageGuard, getAdminGate } from "@/lib/supabase/auth";
 
 const authErr = (name: string, status: number | undefined) => ({ __isAuthError: true, name, status, message: "x" });
 
@@ -98,23 +99,55 @@ describe("getAdminGate (C-15, W1-D2): «нет роли» отличается �
   });
 });
 
-describe("requireAdmin: адрес возврата и отказ без редиректа", () => {
-  it("без сессии — на вход с запрошенной страницей в next", async () => {
+describe("adminPageGuard: страница без роли не рендерит ничего (C-15)", () => {
+  it("без сессии — на вход с запрошенной страницей и фильтрами в next", async () => {
     state.user = null;
-    state.path = "/admin/inquiries";
-    await expect(requireAdmin()).rejects.toThrow("NEXT_REDIRECT");
-    expect(redirect).toHaveBeenCalledWith("/login?next=%2Fadmin%2Finquiries");
+    state.path = "/admin/inquiries?type=question";
+    await expect(adminPageGuard()).rejects.toThrow("NEXT_REDIRECT");
+    expect(redirect).toHaveBeenCalledWith("/login?next=%2Fadmin%2Finquiries%3Ftype%3Dquestion");
   });
   it("чужой адрес в заголовке не попадает в next", async () => {
     state.user = null;
     state.path = "//evil.example";
-    await expect(requireAdmin()).rejects.toThrow("NEXT_REDIRECT");
+    await expect(adminPageGuard()).rejects.toThrow("NEXT_REDIRECT");
     expect(redirect).toHaveBeenCalledWith("/login?next=%2Fadmin");
   });
-  it("без роли — не редирект на вход (иначе вход по кругу), а 404 страницы", async () => {
+  it("без роли — null, без редиректа и без 404 (ответ как у всех страниц)", async () => {
     state.role = "viewer";
-    await expect(requireAdmin()).rejects.toThrow("NEXT_NOT_FOUND");
+    expect(await adminPageGuard()).toBeNull();
     expect(redirect).not.toHaveBeenCalled();
+    expect(notFound).not.toHaveBeenCalled();
+  });
+  it("сбой проверки — null", async () => {
+    state.role = null;
+    state.profileError = { code: "PGRST301", message: "down" };
+    expect(await adminPageGuard()).toBeNull();
+  });
+  it("админ — пользователь", async () => {
+    expect(await adminPageGuard()).toMatchObject({ role: "owner" });
+  });
+});
+
+describe("страницы админки: гейт — первым, до чтения данных", () => {
+  const pages: string[] = [];
+  const walk = (dir: string) => {
+    for (const name of readdirSync(dir)) {
+      const p = `${dir}/${name}`;
+      if (statSync(p).isDirectory()) walk(p);
+      else if (name === "page.tsx") pages.push(p);
+    }
+  };
+  walk("app/(admin)/admin");
+
+  it("страниц найдено (все разделы)", () => {
+    expect(pages.length).toBeGreaterThanOrEqual(12);
+  });
+  it.each(pages)("%s — первое await в странице: adminPageGuard()", (p) => {
+    const src = readFileSync(p, "utf8");
+    const body = src.slice(src.indexOf("export default"));
+    const first = body.match(/await ([A-Za-z.]+)\(/)?.[1];
+    expect(first).toBe("adminPageGuard");
+    expect(body).toMatch(/if \(!(\(await adminPageGuard\(\)\)|admin)\) return null;/);
   });
 });
 

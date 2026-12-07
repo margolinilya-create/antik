@@ -9,6 +9,7 @@ import { imageUrl } from "@/lib/supabase/storage";
 import { formatPrice, statusLabel } from "@/lib/format";
 import { ItemStatusQuickSelect } from "@/components/admin/ItemStatusQuickSelect";
 import type { Currency, ItemStatus } from "@/types/database";
+import { adminPageGuard } from "@/lib/supabase/auth";
 
 export const metadata: Metadata = { title: "Предметы" };
 
@@ -28,6 +29,8 @@ export default async function AdminItemsPage({
 }: {
   searchParams: Promise<{ status?: string; q?: string; page?: string }>;
 }) {
+  // Без роли админа страница не рендерит ничего: экран «нет доступа» рисует layout (C-15).
+  if (!(await adminPageGuard())) return null;
   const sp = await searchParams;
   const { status, q } = sp;
   const page = parsePage(sp.page);

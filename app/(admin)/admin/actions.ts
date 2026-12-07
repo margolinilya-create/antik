@@ -421,14 +421,17 @@ export async function updateInquiryStatus(
   const next = parseInquiryStatus(status);
   if (!next) return { error: "Не удалось сменить статус" };
   const supabase = await createClient();
-  // После «Продано» (предметы проданы по этой заявке) статус остаётся «Сделка» (C-18): «Отказ» или
-  // «Новая» превратили бы продажу в потерянную сделку с проданными предметами.
+  // После «Продано» (предметы проданы по этой заявке и всё ещё «Проданы») статус остаётся «Сделка»
+  // (C-18): «Отказ» или «Новая» превратили бы продажу в потерянную сделку с проданными предметами.
+  // Владелец вернул предмет в продажу (статус предмета уже не «Продано») — продажа отменена, заявка
+  // снова свободна.
   if (next !== "won") {
     const { data: sold, error: soldError } = await supabase
       .from("item_reservations")
-      .select("id")
+      .select("id, items!inner(status)")
       .eq("inquiry_id", id)
       .eq("close_reason", "sold")
+      .eq("items.status", "sold")
       .limit(1);
     if (soldError) {
       logError("updateInquiryStatus failed", { scope: "updateInquiryStatus", code: errorCode(soldError) });

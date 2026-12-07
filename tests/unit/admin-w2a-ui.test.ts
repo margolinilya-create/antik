@@ -189,6 +189,38 @@ describe("форма предмета: «Сохранено» только с с
     expect(subtitle.value).toBe("с сервера");
   });
 
+  it("после прихода строки фокус — на «Сохранено.»", async () => {
+    actions.saveItem.mockResolvedValue({ ok: true });
+    render(createElement(ItemForm, { item: ITEM, options: OPTIONS }));
+    await act(async () => {
+      host.querySelector("form")!.requestSubmit();
+    });
+    render(createElement(ItemForm, { item: { ...ITEM, updated_at: "2026-12-07T10:00:05Z" }, options: OPTIONS }));
+    expect(document.activeElement).toBe(host.querySelector('[role="status"]'));
+  });
+
+  it("строка так и не пришла — через 8 с форма открыта, сообщение просит обновить страницу (фикс 1, п. 5)", async () => {
+    vi.useFakeTimers();
+    try {
+      actions.saveItem.mockResolvedValue({ ok: true });
+      render(createElement(ItemForm, { item: ITEM, options: OPTIONS }));
+      await act(async () => {
+        host.querySelector("form")!.requestSubmit();
+      });
+      expect(host.querySelector<HTMLFieldSetElement>("fieldset[data-form-body]")!.disabled).toBe(true);
+      await act(async () => {
+        vi.advanceTimersByTime(8000);
+      });
+      expect(host.querySelector<HTMLFieldSetElement>("fieldset[data-form-body]")!.disabled).toBe(false);
+      expect(host.querySelector('[role="status"]')?.textContent).toBe(
+        "Сохранено. Обновите страницу, чтобы увидеть данные из базы.",
+      );
+      expect(document.activeElement).toBe(host.querySelector('[role="status"]'));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("ошибка — форма открыта сразу, «Сохранено» нет", async () => {
     actions.saveItem.mockResolvedValue({ error: "Сбой" });
     render(createElement(ItemForm, { item: ITEM, options: OPTIONS }));
@@ -221,6 +253,27 @@ describe("форма статьи: удачное сохранение всег�
     expect(host.textContent).toContain("Сохранено");
   });
 
+  it("строка не пришла — через 8 с форма статьи открыта, «Обновите страницу»", async () => {
+    vi.useFakeTimers();
+    try {
+      saveJournalPost.mockResolvedValue({ ok: true });
+      render(createElement(JournalForm, { post: POST }));
+      await act(async () => {
+        host.querySelector("form")!.requestSubmit();
+      });
+      expect(host.querySelector<HTMLFieldSetElement>("fieldset[data-form-body]")!.disabled).toBe(true);
+      await act(async () => {
+        vi.advanceTimersByTime(8000);
+      });
+      expect(host.querySelector<HTMLFieldSetElement>("fieldset[data-form-body]")!.disabled).toBe(false);
+      expect(host.querySelector('[role="status"]')?.textContent).toBe(
+        "Сохранено. Обновите страницу, чтобы увидеть данные из базы.",
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("смена обложки (updated_at без сохранения формы) несохранённый ввод не трогает", () => {
     render(createElement(JournalForm, { post: POST }));
     host.querySelector<HTMLInputElement>('[name="title_ru"]')!.value = "Набираю";
@@ -245,6 +298,36 @@ describe("справочники (C-08, C-11, C-12, C-20)", () => {
     await act(async () => more.click());
     expect(unnamedControls()).toEqual([]);
     expect(host.querySelector<HTMLInputElement>('input[type="checkbox"][name="is_visible"]')!.checked).toBe(false);
+  });
+
+  it("у поля названия записи — своё имя «Название: <запись>» (фикс 1, п. 7)", () => {
+    render(createElement(TaxonomyEditor, { table: "categories", rows: [TERM, { ...TERM, id: "x2", slug: "lampy", name_ru: "Лампы" }], hasSeo: true, hasBody: true }));
+    const names = [...host.querySelectorAll<HTMLInputElement>("li > fieldset > div > input")].map((i) => i.getAttribute("aria-label"));
+    expect(names).toEqual(["Название: Часы", "Название: Лампы"]);
+  });
+
+  it("раскрытая запись остаётся раскрытой, когда после сохранения строка монтируется заново (фикс 1, п. 3)", async () => {
+    render(createElement(TaxonomyEditor, { table: "categories", rows: [TERM], hasSeo: true, hasBody: true }));
+    await act(async () => host.querySelector<HTMLButtonElement>("button[aria-expanded]")!.click());
+    const before = host.querySelector('input[name="is_visible"]');
+    expect(before).not.toBeNull();
+    // Пришла сохранённая строка: ключ (вся строка) новый — строка смонтирована заново.
+    render(createElement(TaxonomyEditor, { table: "categories", rows: [{ ...TERM, is_visible: true }], hasSeo: true, hasBody: true }));
+    const after = host.querySelector<HTMLInputElement>('input[name="is_visible"]');
+    expect(after).not.toBeNull();
+    expect(after).not.toBe(before);
+    expect(after!.checked).toBe(true);
+  });
+
+  it("пока идёт сохранение, «Подробнее» и «Удалить» недоступны (панель не захлопнется под рукой)", async () => {
+    let finish: (v: unknown) => void = () => {};
+    actions.updateTaxonomyTerm.mockReturnValue(new Promise((r) => (finish = r)));
+    render(createElement(TaxonomyEditor, { table: "categories", rows: [TERM], hasSeo: true, hasBody: true }));
+    const save = [...host.querySelectorAll("button")].find((b) => b.textContent === "Сохранить")!;
+    await act(async () => save.click());
+    expect(host.querySelector<HTMLFieldSetElement>("li > fieldset")!.disabled).toBe(true);
+    await act(async () => finish({ ok: true }));
+    expect(host.querySelector<HTMLFieldSetElement>("li > fieldset")!.disabled).toBe(false);
   });
 
   it("видимость раздела уходит в сохранение", async () => {
@@ -274,7 +357,11 @@ describe("справочники (C-08, C-11, C-12, C-20)", () => {
     actions.createTaxonomyTerm.mockResolvedValue({ ok: true });
     render(createElement(AddTermForm, { table: "categories", groupTitle: "Категории" }));
     expect(unnamedControls()).toEqual([]);
-    expect(host.querySelector("input:not([type=checkbox])")!.getAttribute("aria-label")).toBe("Новое значение: Категории");
+    // Видимая подпись, а не aria-label и placeholder (фикс 1, п. 7).
+    const field = host.querySelector<HTMLInputElement>("input:not([type=checkbox])")!;
+    expect(field.labels![0].textContent).toBe("Новое значение: Категории");
+    expect(field.getAttribute("aria-label")).toBeNull();
+    expect(field.getAttribute("placeholder")).toBeNull();
     const name = host.querySelector<HTMLInputElement>("input:not([type=checkbox])")!;
     await act(async () => {
       const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;

@@ -6,6 +6,7 @@ vi.mock("next/cache", () => ({ revalidatePath }));
 vi.mock("next/navigation", () => ({ redirect: vi.fn() }));
 vi.mock("next/server", () => ({ after: (fn: () => unknown) => fn() }));
 vi.mock("@/lib/indexnow", () => ({ pingIndexNow }));
+vi.mock("@/lib/env", () => ({ isSupabaseConfigured: true, env: { siteUrl: "https://reliqua.ru" } }));
 const logError = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/logger", () => ({ logError }));
 vi.mock("@/lib/supabase/auth", () => {
@@ -236,5 +237,50 @@ describe("updateInquiryStatus: после «Продано» (C-18)", () => {
     const { updateInquiryStatus } = await import("@/app/(admin)/admin/actions");
     const res = await updateInquiryStatus(ID, "lost");
     expect(res.error).toBe("Не удалось проверить резерв заявки. Попробуйте ещё раз.");
+  });
+});
+
+describe("продажа по заявке отменена — заявка снова свободна (C-18, фикс 1)", () => {
+  it("сервер: продажа считается, только пока предмет «Продано» (фильтр items.status)", async () => {
+    db.queue.push({ data: [], error: null }); // резерв закрыт с sold, но предмет вернули в продажу
+    db.result = { data: [], error: null, count: 1 };
+    const { updateInquiryStatus } = await import("@/app/(admin)/admin/actions");
+    expect(await updateInquiryStatus(ID, "lost")).toEqual({ ok: true });
+    const guard = callsTo("item_reservations")[0];
+    expect(method(guard, "select")).toEqual(["id, items!inner(status)"]);
+    expect(guard.chain.filter(([m]) => m === "eq").map(([, a]) => a)).toEqual(
+      expect.arrayContaining([["close_reason", "sold"], ["items.status", "sold"]]),
+    );
+  });
+
+  it("инбокс: проданный и возвращённый «В наличии» предмет — не «продано здесь», резерв снова доступен", async () => {
+    const Q = "72000000-0000-4000-8000-000000000001";
+    const row = {
+      id: Q, item_id: null, type: "reserve", status: "won", customer_name: "А", phone: null, email: null,
+      telegram: null, message_ru: null, offer_amount: null, admin_note: null, total_estimate: null,
+      items_snapshot: null, source: "cart", attribution: null, created_at: "2026-12-07T10:00:00Z", item: null,
+    };
+    db.queue.push(
+      { data: [row], error: null, count: 1 }, // заявки страницы
+      { data: [{ inquiry_id: Q, item_id: "i1", slug: "vaza", title_ru: "Ваза", status: "in_stock", reserved_here: false }], error: null }, // RPC
+      { data: [{ inquiry_id: Q, item_id: "i1" }], error: null }, // резерв этой заявки закрыт с sold
+    );
+    const { listInquiries } = await import("@/lib/queries/admin");
+    const { rows } = await listInquiries();
+    expect(rows[0].linked_items[0]).toMatchObject({ status: "in_stock", sold_here: false });
+    const { reservationActions } = await import("@/lib/admin/reservation");
+    expect(reservationActions(rows[0].linked_items)).toMatchObject({ canReserve: true, soldHere: false });
+  });
+
+  it("инбокс: всё ещё «Продано» — «продано здесь»", async () => {
+    const Q = "72000000-0000-4000-8000-000000000002";
+    db.queue.push(
+      { data: [{ id: Q, items_snapshot: null, attribution: null, item: null, status: "won" }], error: null, count: 1 },
+      { data: [{ inquiry_id: Q, item_id: "i1", slug: "vaza", title_ru: "Ваза", status: "sold", reserved_here: false }], error: null },
+      { data: [{ inquiry_id: Q, item_id: "i1" }], error: null },
+    );
+    const { listInquiries } = await import("@/lib/queries/admin");
+    const { rows } = await listInquiries();
+    expect(rows[0].linked_items[0]).toMatchObject({ sold_here: true });
   });
 });

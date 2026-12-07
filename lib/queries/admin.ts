@@ -203,7 +203,7 @@ export interface LinkedItem {
   status: ItemStatus;
   /** Активный резерв предмета сделан по этой заявке. */
   reserved_here: boolean;
-  /** Предмет продан по этой заявке («Продано» в её карточке). */
+  /** Предмет продан по этой заявке («Продано» в её карточке) и сейчас в статусе «Продано». */
   sold_here: boolean;
 }
 
@@ -320,7 +320,8 @@ async function attachLinkedItems(
       title_ru: r.title_ru,
       status: r.status,
       reserved_here: r.reserved_here,
-      sold_here: sold.has(`${r.inquiry_id}:${r.item_id}`),
+      // Продан по этой заявке и всё ещё «Продано»: возвращённый в продажу предмет — уже не продажа.
+      sold_here: r.status === "sold" && sold.has(`${r.inquiry_id}:${r.item_id}`),
     };
     byInquiry.set(r.inquiry_id, [...(byInquiry.get(r.inquiry_id) ?? []), linked]);
   }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getDashboardCounts } from "@/lib/queries/admin";
 import { statusLabel } from "@/lib/format";
 import type { ItemStatus } from "@/types/database";
+import { adminPageGuard } from "@/lib/supabase/auth";
 
 // Шаблон «%s — админка RELIQUA» из layout действует на вложенные сегменты, а не на страницу того же
 // сегмента — заголовок дашборда целиком.
@@ -13,6 +14,8 @@ export const dynamic = "force-dynamic";
 const STATUSES: ItemStatus[] = ["draft", "in_stock", "reserved", "sold", "archived"];
 
 export default async function AdminDashboard() {
+  // Без роли админа страница не рендерит ничего: экран «нет доступа» рисует layout (C-15).
+  if (!(await adminPageGuard())) return null;
   const { byStatus, newInquiries } = await getDashboardCounts();
   const total = Object.values(byStatus).reduce((a, b) => a + b, 0);
 

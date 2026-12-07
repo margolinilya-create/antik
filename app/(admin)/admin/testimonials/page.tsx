@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { listAdminTestimonials } from "@/lib/queries/admin";
 import { AddTestimonialForm } from "@/components/admin/AddTestimonialForm";
 import { TestimonialEditor } from "@/components/admin/TestimonialEditor";
+import { adminPageGuard } from "@/lib/supabase/auth";
 
 export const metadata: Metadata = { title: "Отзывы" };
 
 export const dynamic = "force-dynamic";
 
 export default async function TestimonialsPage() {
+  // Без роли админа страница не рендерит ничего: экран «нет доступа» рисует layout (C-15).
+  if (!(await adminPageGuard())) return null;
   const rows = await listAdminTestimonials();
   return (
     <div className="space-y-5">

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { formatDateMsk } from "@/lib/format";
 import { redirect } from "next/navigation";
-import { getAdminUser } from "@/lib/supabase/auth";
+import { adminPageGuard } from "@/lib/supabase/auth";
 import { describeAttribution } from "@/lib/attribution";
 import { listSubscribers, SUBSCRIBERS_PAGE_SIZE } from "@/lib/queries/admin-subscribers";
 import { countPages, pageHref, parsePage } from "@/lib/pagination";
@@ -17,10 +17,13 @@ export default async function SubscribersPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  // Без роли админа страница не рендерит ничего: экран «нет доступа» рисует layout (C-15).
+  const admin = await adminPageGuard();
+  if (!admin) return null;
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q : undefined;
   const page = parsePage(sp.page);
-  const [{ rows, total }, admin] = await Promise.all([listSubscribers({ q, page }), getAdminUser()]);
+  const { rows, total } = await listSubscribers({ q, page });
   if (rows.length === 0 && page > 1) redirect(pageHref("/admin/subscribers", { q }, 1));
   const isOwner = admin?.role === "owner";
 

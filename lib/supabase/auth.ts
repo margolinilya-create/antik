@@ -1,6 +1,7 @@
 import "server-only";
+import { cache } from "react";
 import { headers } from "next/headers";
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { logError } from "@/lib/logger";
 import { errorCode } from "@/lib/log-code";
@@ -29,7 +30,11 @@ export type AdminGate =
   | { kind: "forbidden"; email: string | null }
   | { kind: "error" };
 
-export async function getAdminGate(): Promise<AdminGate> {
+/**
+ * Один ответ на запрос (React `cache`): layout и страница рендерятся параллельно и оба спрашивают
+ * гейт — Auth и профиль читаются один раз.
+ */
+export const getAdminGate = cache(async function getAdminGate(): Promise<AdminGate> {
   const supabase = await createClient();
   const {
     data: { user },
@@ -63,7 +68,7 @@ export async function getAdminGate(): Promise<AdminGate> {
       full_name: (profile as { full_name?: string } | null)?.full_name ?? null,
     },
   };
-}
+});
 
 /** Returns the current admin (owner/manager) or null. Любой сбой — null (закрыто), сбои — в журнал. */
 export async function getAdminUser(): Promise<AdminUser | null> {
@@ -83,15 +88,16 @@ export async function adminRequestPath(): Promise<string> {
 export const loginHref = (next: string): string => `/login?next=${encodeURIComponent(next)}`;
 
 /**
- * Guard for admin pages. Без сессии — на вход с запрошенной страницей в `next`. Без роли админа (или
- * при сбое проверки) — 404 страницы: экран «нет доступа» / «не удалось загрузить» рисует layout, а
- * редирект на вход здесь гонял бы вошедшего по кругу.
+ * Первая строка каждой страницы админки — до любого чтения данных. Layout и страница рендерятся
+ * параллельно, и всё, что отрисовала страница, уходит в RSC-ответ, даже если layout её не показал:
+ * без роли (или при сбое проверки) страница не рендерит ничего — экран «нет доступа» / «Не удалось
+ * загрузить данные» рисует layout, ответ у всех страниц одинаковый (200). Без сессии — на вход с
+ * запрошенной страницей в `next`.
  */
-export async function requireAdmin(): Promise<AdminUser> {
+export async function adminPageGuard(): Promise<AdminUser | null> {
   const gate = await getAdminGate();
   if (gate.kind === "signed-out") redirect(loginHref(await adminRequestPath()));
-  if (gate.kind !== "admin") notFound();
-  return gate.admin;
+  return gate.kind === "admin" ? gate.admin : null;
 }
 
 /** Отказ в доступе к server action или route handler админки. */

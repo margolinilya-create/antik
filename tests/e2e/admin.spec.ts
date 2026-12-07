@@ -132,7 +132,7 @@ test("справочники: используемую запись удалит
 
   const name = `e2e term ${Date.now()}`;
   const techniques = page.locator("section", { has: page.getByRole("heading", { name: "Техники" }) });
-  await techniques.getByPlaceholder("Новое значение").fill(name);
+  await techniques.getByLabel("Новое значение: Техники").fill(name);
   await techniques.getByRole("button", { name: "Добавить" }).click();
   const created = techniques.locator("[data-term]", { has: page.locator(`input[value="${name}"]`) });
   await expect(created).toBeVisible();
@@ -621,7 +621,7 @@ test("адрес (slug): кириллица и пробелы становятс
   await page.goto("/admin/taxonomy");
   const eras = page.locator("section", { has: page.getByRole("heading", { name: "Эпохи" }) });
   const name = `e2e эпоха ${ts}`;
-  await eras.getByPlaceholder("Новое значение").fill(name);
+  await eras.getByLabel("Новое значение: Эпохи").fill(name);
   await eras.getByRole("button", { name: "Добавить" }).click();
   const term = eras.locator("[data-term]", { has: page.locator(`input[value="${name}"]`) });
   await expect(term).toBeVisible();
@@ -834,18 +834,41 @@ test("фото и обложка: загрузка доступна с клав�
 test("нет роли админа: понятное сообщение и «Выйти», адрес возврата сохраняется (C-15)", async ({ page }) => {
   await page.goto("/admin/inquiries?type=question");
   await page.waitForURL((u) => u.pathname === "/login");
-  expect(new URL(page.url()).searchParams.get("next")).toBe("/admin/inquiries");
+  // Фильтры страницы остаются в адресе возврата (фикс 1, п. 6).
+  expect(new URL(page.url()).searchParams.get("next")).toBe("/admin/inquiries?type=question");
   await page.locator('input[name="email"]').fill(VIEWER.email);
   await page.locator('input[name="password"]').fill(VIEWER.password);
   await page.getByRole("button", { name: "Войти" }).click();
-  await page.waitForURL((u) => u.pathname === "/admin/inquiries");
+  await page.waitForURL((u) => u.pathname === "/admin/inquiries" && u.search === "?type=question");
   await expect(page.getByRole("heading", { name: "У этой учётной записи нет доступа к админке" })).toBeVisible();
   await expect(page.getByText(VIEWER.email)).toBeVisible();
   // Ни меню, ни данных админки.
   await expect(page.getByRole("link", { name: "Заявки" })).toHaveCount(0);
+  // Сырой HTML и RSC-ответ страниц без роли — без данных и разметки админки (фикс 1, п. 1): страница
+  // рендерится параллельно с layout и иначе ушла бы в ответ целиком.
+  for (const path of ["/admin", "/admin/items", "/admin/taxonomy", "/admin/inquiries", "/admin/items/new"]) {
+    const res = await page.request.get(path);
+    expect(res.status(), path).toBe(200);
+    const html = await res.text();
+    expect(html, path).toContain("У этой учётной записи нет доступа к админке");
+    expect(html, path).not.toMatch(/\/admin\/items\/[0-9a-f-]{36}\/edit/);
+    expect(html, path).not.toContain("data-items-table");
+    expect(html, path).not.toContain("data-term=");
+    expect(html, path).not.toContain("intro_ru"); // строки справочников в props редактора
+    expect(html, path).not.toContain("Всего предметов");
+    expect(html, path).not.toContain("data-inquiry");
+    expect(html, path).not.toContain('name="title_ru"');
+    const rsc = await (await page.request.get(path, { headers: { RSC: "1" } })).text();
+    expect(rsc, `${path} RSC`).not.toMatch(/\/admin\/items\/[0-9a-f-]{36}\/edit/);
+    expect(rsc, `${path} RSC`).not.toContain("intro_ru");
+    expect(rsc, `${path} RSC`).not.toContain("Всего предметов");
+  }
+  const edit = await page.request.get("/admin/items/00000000-0000-4000-8000-000000000000/edit");
+  expect(edit.status(), "одинаковый ответ на всех страницах").toBe(200);
+
   await page.getByRole("button", { name: "Выйти" }).click();
   await page.waitForURL((u) => u.pathname === "/login");
-  expect(new URL(page.url()).searchParams.get("next")).toBe("/admin/inquiries");
+  expect(new URL(page.url()).searchParams.get("next")).toBe("/admin/inquiries?type=question");
 });
 
 test("404 в админке: меню на месте, текст админки (C-16)", async ({ page }) => {
@@ -881,7 +904,10 @@ test("новая категория скрыта и последняя; види
     // Включаем — раздел на главной и в подвале; выключаем обратно.
     await visible.check();
     await created.getByRole("button", { name: "Сохранить" }).click();
+    // После сохранения запись закрывается — ждём этого (пока идёт сохранение, «Подробнее» недоступна,
+    // а раскрытая запись переживает перемонтаж строки: см. фикс 1 W2-A).
     const fresh = categories.locator(`[data-term="categories:${slug}"]`);
+    await expect(fresh.getByLabel("Показывать на витрине")).toBeHidden();
     await fresh.getByRole("button", { name: `Подробнее: ${name}` }).click();
     await expect(fresh.getByLabel("Показывать на витрине")).toBeChecked();
     await expect.poll(async () => (await (await page.request.get("/")).text()).includes(`/category/${slug}"`)).toBe(true);

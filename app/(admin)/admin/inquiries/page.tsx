@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { INQUIRIES_PAGE_SIZE, listInquiries } from "@/lib/queries/admin";
-import { getAdminUser } from "@/lib/supabase/auth";
+import { adminPageGuard } from "@/lib/supabase/auth";
 import { countPages, pageHref, parsePage } from "@/lib/pagination";
 import { Pagination } from "@/components/ui/Pagination";
 import { InquiryFilters } from "@/components/admin/InquiryFilters";
@@ -17,14 +17,14 @@ export default async function AdminInquiriesPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  // Без роли админа страница не рендерит ничего: экран «нет доступа» рисует layout (C-15).
+  const admin = await adminPageGuard();
+  if (!admin) return null;
   const sp = await searchParams;
   const status = parseInquiryStatus(sp.status);
   const type = parseInquiryType(sp.type);
   const page = parsePage(sp.page);
-  const [{ rows: inquiries, total, linkedItemsFailed }, admin] = await Promise.all([
-    listInquiries({ status, type, page }),
-    getAdminUser(),
-  ]);
+  const { rows: inquiries, total, linkedItemsFailed } = await listInquiries({ status, type, page });
   if (inquiries.length === 0 && page > 1) redirect(pageHref("/admin/inquiries", { status, type }, 1));
 
   return (

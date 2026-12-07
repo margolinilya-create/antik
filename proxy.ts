@@ -28,7 +28,8 @@ export async function proxy(request: NextRequest) {
   // Заголовок запроса для layout админки — только наш: присланный клиентом удаляется.
   const requestHeaders = new Headers(request.headers);
   requestHeaders.delete(ADMIN_PATH_HEADER);
-  if (pathname.startsWith("/admin")) requestHeaders.set(ADMIN_PATH_HEADER, pathname);
+  // С query: фильтры страницы (`?type=question`) сохраняются в `next`; layout проверяет `safeNextPath`.
+  if (pathname.startsWith("/admin")) requestHeaders.set(ADMIN_PATH_HEADER, pathname + request.nextUrl.search);
   const next = () => NextResponse.next({ request: { headers: requestHeaders } });
 
   let response = next();
@@ -68,7 +69,8 @@ export async function proxy(request: NextRequest) {
   if (request.nextUrl.pathname.startsWith("/admin") && !user && (!error || isSignedOut(error))) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
-    url.searchParams.set("next", request.nextUrl.pathname);
+    url.search = "";
+    url.searchParams.set("next", request.nextUrl.pathname + request.nextUrl.search);
     return NextResponse.redirect(url);
   }
 

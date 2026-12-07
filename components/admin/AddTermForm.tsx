@@ -35,11 +35,14 @@ export function AddTermForm({ table, groupTitle }: { table: Table; groupTitle: s
 
   return (
     <form onSubmit={onSubmit} className="flex flex-wrap gap-2">
+      {/* Видимая подпись (не placeholder): имя поля — «Новое значение: <справочник>». */}
+      <label htmlFor={`add-term-${table}`} className="w-full text-xs font-medium text-stone-600">
+        Новое значение<span className="sr-only">: {groupTitle}</span>
+      </label>
       <input
+        id={`add-term-${table}`}
         value={name}
         onChange={(e) => setName(e.target.value)}
-        placeholder="Новое значение"
-        aria-label={`Новое значение: ${groupTitle}`}
         className="min-w-0 flex-1 rounded-md border border-stone-300 px-3 py-1.5 text-sm outline-none focus:border-stone-500"
       />
       <button

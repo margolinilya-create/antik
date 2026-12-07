@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTaxonomyFull, SEO_TAXONOMY, LANDING_TAXONOMY } from "@/lib/queries/admin";
 import { AddTermForm } from "@/components/admin/AddTermForm";
 import { TaxonomyEditor } from "@/components/admin/TaxonomyEditor";
+import { adminPageGuard } from "@/lib/supabase/auth";
 
 export const metadata: Metadata = { title: "Справочники" };
 
@@ -16,6 +17,8 @@ const GROUPS = [
 ] as const;
 
 export default async function TaxonomyPage() {
+  // Без роли админа страница не рендерит ничего: экран «нет доступа» рисует layout (C-15).
+  if (!(await adminPageGuard())) return null;
   const data = await getTaxonomyFull();
 
   return (

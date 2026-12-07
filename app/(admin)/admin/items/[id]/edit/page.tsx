@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireAdmin } from "@/lib/supabase/auth";
 import { getItemForEdit, getTaxonomyOptions } from "@/lib/queries/admin";
 import { ItemForm } from "@/components/admin/ItemForm";
 import { ImageUploader } from "@/components/admin/ImageUploader";
 import { DeleteItemButton } from "@/components/admin/DeleteItemButton";
 import { itemHasPublicPage } from "@/lib/admin/public-page";
+import { adminPageGuard } from "@/lib/supabase/auth";
 
 export const metadata: Metadata = { title: "Редактирование предмета" };
 
@@ -17,7 +17,8 @@ export default async function EditItemPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  await requireAdmin();
+  // Без роли админа страница не рендерит ничего: экран «нет доступа» рисует layout (C-15).
+  if (!(await adminPageGuard())) return null;
   const { id } = await params;
   const [item, options] = await Promise.all([
     getItemForEdit(id),

@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { formatDateMsk } from "@/lib/format";
 import Link from "next/link";
 import { listAdminJournal } from "@/lib/queries/admin-journal";
+import { adminPageGuard } from "@/lib/supabase/auth";
 
 export const metadata: Metadata = { title: "Журнал" };
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminJournalPage() {
+  // Без роли админа страница не рендерит ничего: экран «нет доступа» рисует layout (C-15).
+  if (!(await adminPageGuard())) return null;
   const posts = await listAdminJournal();
   return (
     <div className="space-y-5">
