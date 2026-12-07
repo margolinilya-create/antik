@@ -5,6 +5,7 @@ import { isUuid } from "@/lib/admin/ids";
 import { getJournalForEdit } from "@/lib/queries/admin-journal";
 import { JournalForm } from "@/components/admin/JournalForm";
 import { JournalCoverUploader } from "@/components/admin/JournalCoverUploader";
+import { journalIsPublished } from "@/lib/admin/public-page";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +18,7 @@ export default async function EditJournalPostPage({ params }: { params: Promise<
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">{post.title_ru}</h1>
-        {post.published_at && (
+        {journalIsPublished(post.published_at) && (
           <Link href={`/journal/${post.slug}`} target="_blank" className="text-sm text-stone-500 hover:text-stone-900">
             Открыть на сайте ↗
           </Link>

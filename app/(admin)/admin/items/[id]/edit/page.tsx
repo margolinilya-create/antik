@@ -5,6 +5,7 @@ import { getItemForEdit, getTaxonomyOptions } from "@/lib/queries/admin";
 import { ItemForm } from "@/components/admin/ItemForm";
 import { ImageUploader } from "@/components/admin/ImageUploader";
 import { DeleteItemButton } from "@/components/admin/DeleteItemButton";
+import { itemHasPublicPage } from "@/lib/admin/public-page";
 
 export const dynamic = "force-dynamic";
 
@@ -25,13 +26,15 @@ export default async function EditItemPage({
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">{item.title_ru}</h1>
-        <Link
-          href={`/item/${item.slug}`}
-          target="_blank"
-          className="text-sm text-stone-500 hover:text-stone-900"
-        >
-          Открыть на сайте ↗
-        </Link>
+        {itemHasPublicPage(item.status) && (
+          <Link
+            href={`/item/${item.slug}`}
+            target="_blank"
+            className="text-sm text-stone-500 hover:text-stone-900"
+          >
+            Открыть на сайте ↗
+          </Link>
+        )}
       </div>
 
       <section className="space-y-3 rounded-lg border border-stone-200 bg-white p-5">

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -32,12 +33,20 @@ function PendingHint() {
 
 export function AdminNav({ orientation }: { orientation: "side" | "top" }) {
   const path = usePathname();
+  const nav = useRef<HTMLElement>(null);
+  // Верхнее меню на телефоне прокручивается вбок: текущий раздел — в видимой части.
+  useEffect(() => {
+    if (orientation !== "top") return;
+    nav.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [orientation, path]);
   return (
     <nav
+      ref={nav}
       className={
         orientation === "side"
           ? "mt-6 flex flex-col gap-1 text-sm"
-          : "flex gap-1 overflow-x-auto text-sm"
+          : // Своя горизонтальная прокрутка без полосы: полоса не появляется и не сдвигает шапку.
+            "flex gap-1 overflow-x-auto overscroll-x-contain text-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       }
     >
       {NAV.map((n) => {
@@ -47,7 +56,8 @@ export function AdminNav({ orientation }: { orientation: "side" | "top" }) {
           <Link
             key={n.href}
             href={n.href}
-            className={`whitespace-nowrap rounded-md px-3 py-2 transition-colors ${
+            aria-current={active ? "page" : undefined}
+            className={`shrink-0 whitespace-nowrap rounded-md px-3 py-2 transition-colors ${
               active
                 ? "bg-stone-900 text-white"
                 : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"

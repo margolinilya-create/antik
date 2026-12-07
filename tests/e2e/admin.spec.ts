@@ -12,6 +12,30 @@ test("владелец входит: дашборд и меню админки",
   }
 });
 
+test("телефон 390 px: страница не прокручивается вбок, меню прокручивается само", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await loginAsOwner(page);
+  for (const path of ["/admin", "/admin/items", "/admin/inquiries"]) {
+    await page.goto(path);
+    const nav = page.locator("header nav");
+    await expect(nav).toBeVisible();
+    const widths = await page.evaluate(() => ({
+      page: document.documentElement.scrollWidth,
+      view: document.documentElement.clientWidth,
+    }));
+    expect(widths.page, `${path}: ширина документа`).toBe(widths.view);
+    // Меню шире экрана — оно само себе прокрутка.
+    expect(await nav.evaluate((n) => n.scrollWidth > n.clientWidth)).toBe(true);
+  }
+  const last = page.locator("header nav").getByRole("link", { name: "Справочники" });
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toBeInViewport();
+  await last.click();
+  await expect(page).toHaveURL(/\/admin\/taxonomy$/);
+  await expect(page.getByRole("heading", { name: "Справочники" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth)).toBe(true);
+});
+
 test("заявки: фильтры в адресе и выгрузка CSV владельцу", async ({ page, playwright }) => {
   await loginAsOwner(page);
   await page.goto("/admin/inquiries");

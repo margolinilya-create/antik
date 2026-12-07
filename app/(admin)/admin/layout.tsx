@@ -18,11 +18,13 @@ export default async function AdminLayout({
     <div className="ym-hide-content flex min-h-screen flex-col bg-stone-100 md:flex-row">
       <AnalyticsGuard />
       {/* Mobile top bar */}
+      {/* min-w-0: меню сжимается до остатка строки и прокручивается само, а не раздвигает
+          страницу вбок (на 390 px документ был шириной 874 px). */}
       <header className="flex items-center gap-3 border-b border-stone-200 bg-white px-4 py-3 md:hidden">
-        <Link href="/admin" className="font-semibold">
+        <Link href="/admin" className="shrink-0 font-semibold">
           RELIQUA
         </Link>
-        <div className="ml-auto">
+        <div className="ml-auto min-w-0">
           <AdminNav orientation="top" />
         </div>
       </header>
