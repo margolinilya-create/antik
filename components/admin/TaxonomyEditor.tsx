@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import {
   updateTaxonomyTerm,
   deleteTaxonomyTerm,
@@ -91,6 +92,14 @@ function TermRow({
           onChange={(e) => setName(e.target.value)}
           className={input}
         />
+        {table === "makers" && (
+          <Link
+            href={`/admin/factories/${row.id}`}
+            className="shrink-0 whitespace-nowrap rounded px-1.5 text-xs text-stone-500 hover:text-stone-900"
+          >
+            Справочник →
+          </Link>
+        )}
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}

@@ -6,6 +6,7 @@ import {
   COMMONS_LICENSES,
   CONFIDENCE,
   MAKER_KINDS,
+  MAKER_RELATIONS,
   MARK_TYPES,
   MOTIFS,
   REFERENCE_STATUSES,
@@ -183,3 +184,12 @@ export const makerReferenceSchema = z
   .refine(factoryYears.check, factoryYears.opts);
 
 export type MakerReferenceInput = z.infer<typeof makerReferenceSchema>;
+
+export const makerRelationSchema = z.object({
+  to_maker_id: uuid("Выберите фабрику"),
+  relation: oneOf(MAKER_RELATIONS, "Связь"),
+  year: optionalYear("Год"),
+  note_ru: text(500, "Примечание"),
+});
+
+export type MakerRelationInput = z.infer<typeof makerRelationSchema>;

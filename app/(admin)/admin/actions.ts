@@ -22,7 +22,7 @@ import { removeStorageFiles } from "@/lib/admin/storage";
 import { IMAGE_BUCKET } from "@/lib/images/upload";
 import { logError } from "@/lib/logger";
 import { errorCode } from "@/lib/log-code";
-import { formatItemCount } from "@/lib/format";
+import { formatItemCount, formatMarkCount } from "@/lib/format";
 import type { ItemStatus } from "@/types/database";
 
 export interface ActionState {
@@ -592,6 +592,13 @@ export async function deleteTaxonomyTerm(
           n > 0
             ? `Нельзя удалить: запись используется (${formatItemCount(n)}). Сначала выберите для этих предметов другое значение.`
             : "Нельзя удалить: запись используется предметами. Сначала выберите для них другое значение.",
+      };
+    }
+    // RF001 — триггер 0031: у фабрики есть марки справочника; details — их число.
+    if (error.code === "RF001") {
+      const n = /^\d+$/.test(error.details ?? "") ? Number(error.details) : 0;
+      return {
+        error: `Нельзя удалить: у фабрики ${n > 0 ? formatMarkCount(n) : "есть марки"} в справочнике марок. Сначала удалите их или перенесите на другую фабрику.`,
       };
     }
     logError("deleteTaxonomyTerm failed", { scope: "deleteTaxonomyTerm", code: error.code });

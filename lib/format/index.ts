@@ -57,6 +57,14 @@ export function formatItemCount(n: number): string {
   return `${n} ${ITEM_FORMS[rule] ?? ITEM_FORMS.many}`;
 }
 
+const MARK_FORMS = { one: "марка", few: "марки", many: "марок", other: "марок" } as const;
+
+/** «1 марка», «2 марки», «5 марок» — справочник марок в админке. */
+export function formatMarkCount(n: number): string {
+  const rule = new Intl.PluralRules("ru-RU").select(n) as keyof typeof MARK_FORMS;
+  return `${n} ${MARK_FORMS[rule] ?? MARK_FORMS.many}`;
+}
+
 /**
  * «Датировка» — одна строка вместо пары «Эпоха» / «Год создания».
  * Год точнее, поэтому он в приоритете; эпоха — запасной вариант.
