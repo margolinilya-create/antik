@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ShareButtons } from "@/components/item/ShareButtons";
+import { JOURNAL_AUTHOR, site } from "@/lib/site";
 import { getJournalPost, getJournalSlugs } from "@/lib/queries/content";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { RichText } from "@/components/content/RichText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildArticleJsonLd } from "@/lib/seo/jsonld";
+import { stripBrand } from "@/lib/seo/title";
 import { JournalCover } from "@/components/journal/JournalCover";
 import { journalTheme, readingMinutes } from "@/lib/journal-art";
 import { coverFor } from "@/lib/journal-covers";
@@ -24,17 +29,25 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = await getJournalPost(slug);
-  if (!post) return { title: "Статья не найдена" };
-  return {
-    title: post.seo_title ?? post.title_ru,
+  if (!post) return { title: "Статья не найдена", robots: { index: false, follow: false } };
+  const meta = pageMeta({
+    path: `/journal/${slug}`,
+    // Бренд в конце seo_title снимаем: его допишет шаблон layout, иначе «… | RELIQUA — RELIQUA».
+    title: (post.seo_title && stripBrand(post.seo_title)) || post.title_ru,
     description: post.seo_description ?? post.excerpt_ru ?? undefined,
-    alternates: { canonical: `/journal/${slug}` },
+    ogType: "article",
+    publishedTime: post.published_at,
+    modifiedTime: post.updated_at ?? post.published_at,
+    // Картинка OG — файл сегмента (opengraph-image.tsx).
+    ogImage: "segment",
+  });
+  // В превью соцсетей — название статьи и её анонс, как раньше.
+  return {
+    ...meta,
     openGraph: {
+      ...meta.openGraph,
       title: post.title_ru,
-      description: post.excerpt_ru ?? undefined,
-      type: "article",
-      locale: "ru_RU",
-      siteName: "RELIQUA",
+      ...(post.excerpt_ru ? { description: post.excerpt_ru } : {}),
     },
   };
 }
@@ -48,7 +61,6 @@ export default async function JournalPostPage({
   const post = await getJournalPost(slug);
   if (!post) notFound();
 
-  const paragraphs = (post.body_ru ?? "").split(/\n\n+/).filter(Boolean);
   const theme = journalTheme(post);
   const minutes = readingMinutes(post.body_ru);
   // Image credit shown only for the curated covers (not user-uploaded photos).
@@ -78,7 +90,7 @@ export default async function JournalPostPage({
 
         {/* Byline: source, date, reading time */}
         <div className="mt-7 border-y border-line py-4 text-sm">
-          <p className="font-medium text-ink">Редакция RELIQUA</p>
+          <p className="font-medium text-ink">{JOURNAL_AUTHOR}</p>
           <p className="text-[0.72rem] uppercase tracking-[0.12em] text-faint">
             {post.published_at &&
               new Date(post.published_at).toLocaleDateString("ru-RU", {
@@ -127,16 +139,13 @@ export default async function JournalPostPage({
         )}
       </figure>
 
-      <div className="space-y-5 text-[1.02rem] leading-[1.85] text-ink/85">
-        {paragraphs.map((p, i) => (
-          <p key={i}>{p}</p>
-        ))}
-      </div>
+      <RichText text={post.body_ru} />
 
-      <footer className="border-t border-line pt-8">
+      <footer className="flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
         <Link href="/journal" className="text-xs uppercase tracking-[0.16em] text-accent link-underline pb-0.5">
           ← Все статьи
         </Link>
+        <ShareButtons url={new URL(`/journal/${post.slug}`, site.url).href} title={post.title_ru} />
       </footer>
     </article>
   );

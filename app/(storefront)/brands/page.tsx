@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import Link from "next/link";
 import { listBrands } from "@/lib/queries/makers";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { formatItemCount } from "@/lib/format";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/brands",
   title: "Бренды и мануфактуры антиквариата",
   description:
-    "Знаковые мастера и мануфактуры: Фаберже, Кузнецовъ, Императорский фарфоровый завод, Гарднеръ, Овчинниковъ, Сазиковъ, Баташёвъ, Мейсен, Севр и другие. История, клейма, коллекционная ценность.",
-  alternates: { canonical: "/brands" },
-};
+    "Мастера и мануфактуры в истории антиквариата: Фаберже, Кузнецовъ, ИФЗ, Гарднеръ, Мейсен, Севр и другие. История, клейма и признаки подлинности.",
+});
 
 export default async function BrandsPage() {
-  const brands = await listBrands();
+  // Сначала мастера с предметами в галерее (по числу), дальше — прежний порядок: «в топе», имя.
+  const brands = (await listBrands()).sort((a, b) => b.item_count - a.item_count);
 
   return (
     <div className="space-y-10">
@@ -30,9 +33,8 @@ export default async function BrandsPage() {
           Бренды антиквариата
         </h1>
         <p className="mt-5 leading-relaxed text-muted">
-          Имена, определившие историю декоративно-прикладного искусства. Изучите
-          мануфактуры и мастеров, их клейма и коллекционную ценность — и выберите
-          предметы конкретного бренда из нашего собрания.
+          Имена, определившие историю декоративно-прикладного искусства: мануфактуры
+          и мастера, их клейма и коллекционная ценность.
         </p>
       </header>
 
@@ -50,7 +52,7 @@ export default async function BrandsPage() {
                 </h2>
                 {b.item_count > 0 && (
                   <span className="shrink-0 text-[0.7rem] uppercase tracking-[0.12em] text-faint">
-                    {b.item_count} предм.
+                    {formatItemCount(b.item_count)}
                   </span>
                 )}
               </div>
@@ -59,6 +61,11 @@ export default async function BrandsPage() {
                   .filter(Boolean)
                   .join(" · ")}
               </p>
+              {b.item_count === 0 && (
+                <p className="mt-1 text-[0.72rem] uppercase tracking-[0.14em] text-faint">
+                  Сейчас нет в наличии
+                </p>
+              )}
               {b.tagline_ru && (
                 <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-muted">
                   {b.tagline_ru}

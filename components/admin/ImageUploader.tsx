@@ -4,6 +4,9 @@ import { useState, useTransition } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { prepareImage, UploadError } from "@/lib/images/prepare";
+import { browserCodec } from "@/lib/images/browser-codec";
+import { registerUpload, uploadPrepared } from "@/lib/images/upload";
 import { imageUrl } from "@/lib/supabase/storage";
 import {
   addItemImage,
@@ -13,33 +16,49 @@ import {
   moveItemImage,
 } from "@/app/(admin)/admin/actions";
 
-/** Per-image alt-text field. Saves on blur when changed. */
+/**
+ * Per-image alt-text field. Saves on blur when changed. Ошибка — красная рамка и текст под полем;
+ * введённое остаётся, и следующий уход с поля сохраняет снова.
+ */
 function AltField({ id, alt }: { id: string; alt: string | null }) {
   const [value, setValue] = useState(alt ?? "");
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  const errorId = `alt-error-${id}`;
   return (
-    <input
-      value={value}
-      disabled={pending}
-      onChange={(e) => {
-        setValue(e.target.value);
-        setSaved(false);
-      }}
-      onBlur={() => {
-        if (value.trim() !== (alt ?? "").trim()) {
-          start(async () => {
-            await updateItemImageAlt(id, value);
-            setSaved(true);
-          });
-        }
-      }}
-      placeholder="alt-текст"
-      title="Описание изображения (alt) — для SEO и доступности"
-      className={`w-full rounded border px-1.5 py-0.5 text-[11px] outline-none focus:border-stone-500 ${
-        saved ? "border-green-400" : "border-stone-200"
-      }`}
-    />
+    <div>
+      <input
+        value={value}
+        disabled={pending}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : undefined}
+        onChange={(e) => {
+          setValue(e.target.value);
+          setSaved(false);
+          setError(null);
+        }}
+        onBlur={() => {
+          if (value.trim() !== (alt ?? "").trim()) {
+            start(async () => {
+              const res = await updateItemImageAlt(id, value);
+              setError(res.error ?? null);
+              setSaved(!res.error && Boolean(res.ok));
+            });
+          }
+        }}
+        placeholder="alt-текст"
+        title="Описание изображения (alt) — для SEO и доступности"
+        className={`w-full rounded border px-1.5 py-0.5 text-[11px] outline-none focus:border-stone-500 ${
+          error ? "border-red-700" : saved ? "border-green-400" : "border-stone-200"
+        }`}
+      />
+      {error && (
+        <p id={errorId} role="alert" className="mt-0.5 text-[11px] text-red-700">
+          {error}
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -47,23 +66,9 @@ interface ExistingImage {
   id: string;
   storage_path: string;
   alt_ru: string | null;
+  width: number | null;
+  height: number | null;
   is_primary: boolean;
-}
-
-function readDimensions(file: File): Promise<{ width: number; height: number }> {
-  return new Promise((resolve) => {
-    const url = URL.createObjectURL(file);
-    const img = new window.Image();
-    img.onload = () => {
-      resolve({ width: img.naturalWidth, height: img.naturalHeight });
-      URL.revokeObjectURL(url);
-    };
-    img.onerror = () => {
-      resolve({ width: 0, height: 0 });
-      URL.revokeObjectURL(url);
-    };
-    img.src = url;
-  });
 }
 
 export function ImageUploader({
@@ -76,51 +81,63 @@ export function ImageUploader({
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [progress, setProgress] = useState<string | null>(null);
 
   async function onFiles(e: React.ChangeEvent<HTMLInputElement>) {
-    const files = Array.from(e.target.files ?? []);
+    const input = e.currentTarget;
+    const files = Array.from(input.files ?? []);
     if (files.length === 0) return;
     setBusy(true);
     setError(null);
     const supabase = createClient();
+    const problems: string[] = [];
 
-    for (const file of files) {
-      const ext = file.name.split(".").pop() || "jpg";
-      const path = `items/${itemId}/${crypto.randomUUID()}.${ext}`;
-      const { error: upErr } = await supabase.storage
-        .from("item-images")
-        .upload(path, file, { cacheControl: "31536000", upsert: false });
-      if (upErr) {
-        setError("Ошибка загрузки. Проверьте доступ и формат файла.");
-        continue;
+    for (const [i, file] of files.entries()) {
+      setProgress(`${i + 1} из ${files.length}`);
+      try {
+        const img = await prepareImage(file, browserCodec);
+        const path = await uploadPrepared(supabase, `items/${itemId}`, img);
+        const res = await registerUpload(supabase, path, (storage_path) =>
+          addItemImage({
+            item_id: itemId,
+            storage_path,
+            width: img.width,
+            height: img.height,
+            blur_data_url: img.blurDataUrl,
+          }),
+        );
+        if (res.error) problems.push(`${file.name}: ${res.error}`);
+      } catch (err) {
+        problems.push(`${file.name}: ${err instanceof UploadError ? err.message : "не удалось загрузить"}`);
       }
-      const { width, height } = await readDimensions(file);
-      const res = await addItemImage({
-        item_id: itemId,
-        storage_path: path,
-        width: width || null,
-        height: height || null,
-      });
-      if (res.error) setError(res.error);
     }
 
     setBusy(false);
-    e.target.value = "";
+    setProgress(null);
+    if (problems.length > 0) setError(problems.join("\n"));
+    input.value = "";
     router.refresh();
   }
 
   return (
     <div className="space-y-3">
+      <p className="text-xs text-stone-500">
+        Обложка — первое фото. Стрелками меняйте порядок: фото, поставленное первым, становится обложкой.
+      </p>
       <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
         {images.map((img, i) => (
           <div key={img.id} className="space-y-1">
-            <div className="relative aspect-square overflow-hidden rounded-md border border-stone-200 bg-stone-100">
+            <div
+              data-image-size={img.width && img.height ? `${img.width}×${img.height}` : undefined}
+              title={img.width && img.height ? `${img.width}×${img.height}` : undefined}
+              className="relative aspect-square overflow-hidden rounded-md border border-stone-200 bg-surface"
+            >
               <Image
                 src={imageUrl(img.storage_path, { width: 300 })}
                 alt={img.alt_ru ?? ""}
                 fill
                 sizes="160px"
-                className="object-cover"
+                className="object-contain"
               />
               {img.is_primary && (
                 <span className="absolute left-1 top-1 rounded bg-stone-900/80 px-1.5 py-0.5 text-[10px] text-white">
@@ -132,11 +149,12 @@ export function ImageUploader({
                   type="button"
                   disabled={i === 0}
                   onClick={async () => {
-                    await moveItemImage(itemId, img.id, "up");
+                    const res = await moveItemImage(itemId, img.id, "up");
+                    if (res.error) setError(res.error);
                     router.refresh();
                   }}
                   title="Левее"
-                  className="rounded bg-white/85 px-1 text-[11px] leading-5 text-stone-700 hover:bg-white disabled:opacity-30"
+                  className="inline-flex size-7 items-center justify-center rounded bg-white/85 text-xs text-stone-700 hover:bg-white disabled:opacity-30"
                 >
                   ←
                 </button>
@@ -144,11 +162,12 @@ export function ImageUploader({
                   type="button"
                   disabled={i === images.length - 1}
                   onClick={async () => {
-                    await moveItemImage(itemId, img.id, "down");
+                    const res = await moveItemImage(itemId, img.id, "down");
+                    if (res.error) setError(res.error);
                     router.refresh();
                   }}
                   title="Правее"
-                  className="rounded bg-white/85 px-1 text-[11px] leading-5 text-stone-700 hover:bg-white disabled:opacity-30"
+                  className="inline-flex size-7 items-center justify-center rounded bg-white/85 text-xs text-stone-700 hover:bg-white disabled:opacity-30"
                 >
                   →
                 </button>
@@ -159,21 +178,24 @@ export function ImageUploader({
                 <button
                   type="button"
                   onClick={async () => {
-                    await setPrimaryImage(itemId, img.id);
-                    router.refresh();
+                    const res = await setPrimaryImage(itemId, img.id);
+                    if (res.error) setError(res.error);
+                    else router.refresh();
                   }}
                   className="text-stone-500 hover:text-stone-900"
                 >
-                  Обложка
+                  Сделать обложкой
                 </button>
               )}
               <button
                 type="button"
                 onClick={async () => {
-                  await deleteItemImage(img.id);
+                  setError(null);
+                  const res = await deleteItemImage(img.id);
+                  if (res.error) setError(res.error);
                   router.refresh();
                 }}
-                className="ml-auto text-red-500 hover:text-red-700"
+                className="ml-auto text-red-700 hover:text-red-900"
               >
                 Удалить
               </button>
@@ -184,7 +206,7 @@ export function ImageUploader({
       </div>
 
       <label className="inline-block cursor-pointer rounded-md border border-dashed border-stone-400 px-4 py-2 text-sm text-stone-600 hover:bg-stone-50">
-        {busy ? "Загрузка…" : "+ Добавить фото"}
+        {busy ? `Загрузка… ${progress ?? ""}` : "+ Добавить фото"}
         <input
           type="file"
           accept="image/*"
@@ -194,7 +216,14 @@ export function ImageUploader({
           className="hidden"
         />
       </label>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      <p className="text-xs text-stone-500">
+        До 25 МБ. Фото уменьшаются до 2560 px и сохраняются в WebP целиком, без обрезки.
+      </p>
+      {error && (
+        <p className="whitespace-pre-line text-sm text-red-700" role="alert">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

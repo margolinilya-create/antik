@@ -1,9 +1,13 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import {
-  buildProductJsonLd,
   buildBrandJsonLd,
   buildBreadcrumbJsonLd,
+  buildOrganizationJsonLd,
+  MIN_REVIEWS_FOR_RATING,
 } from "@/lib/seo/jsonld";
+import { site } from "@/lib/site";
 import type { ItemDetail, ItemStatus } from "@/types/database";
 
 function makeItem(over: Partial<ItemDetail> = {}): ItemDetail {
@@ -17,6 +21,8 @@ function makeItem(over: Partial<ItemDetail> = {}): ItemDetail {
     condition_note_ru: null,
     provenance_ru: null,
     year_made_text: "около 1890",
+    year_made_from: null,
+    year_made_to: null,
     height_mm: null,
     width_mm: null,
     depth_mm: null,
@@ -39,43 +45,99 @@ function makeItem(over: Partial<ItemDetail> = {}): ItemDetail {
   } as ItemDetail;
 }
 
+async function loadJsonLd(configured: boolean) {
+  vi.resetModules();
+  vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://example.test");
+  vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", configured ? "https://abc.supabase.co" : "");
+  vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", configured ? "anon" : "");
+  vi.stubEnv("NEXT_PUBLIC_SUPABASE_STORAGE_URL", "");
+  return import("@/lib/seo/jsonld");
+}
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.resetModules();
+});
+
 describe("buildProductJsonLd", () => {
-  it("emits a Product with an Offer when priced", () => {
-    const ld = buildProductJsonLd(makeItem()) as Record<string, any>;
-    expect(ld["@type"]).toBe("Product");
-    expect(ld.name).toBe("Тестовый предмет");
-    expect(Array.isArray(ld.image)).toBe(true);
-    expect(ld.offers).toBeDefined();
-    expect(ld.offers.price).toBe(85000);
-    expect(ld.offers.priceCurrency).toBe("RUB");
-    expect(ld.offers.availability).toBe("https://schema.org/InStock");
-    expect(ld.brand.name).toBe("Баташёвъ");
+  it("Product без Offer, цены, sku и releaseDate — даже если у предмета есть цена", async () => {
+    const { buildProductJsonLd: build } = await loadJsonLd(false);
+    for (const status of ["in_stock", "reserved", "sold"] as const) {
+      for (const over of [{}, { price_on_request: true, price: null }] as Partial<ItemDetail>[]) {
+        const ld = build(makeItem({ status, ...over })) as Record<string, any>;
+        expect(ld["@type"]).toBe("Product");
+        expect(ld).not.toHaveProperty("offers");
+        expect(ld).not.toHaveProperty("price");
+        expect(ld).not.toHaveProperty("sku");
+        expect(ld).not.toHaveProperty("releaseDate");
+        expect(JSON.stringify(ld)).not.toContain("85000");
+        expect(JSON.stringify(ld)).not.toContain("Offer");
+      }
+    }
   });
 
-  it("omits the Offer entirely for price-on-request", () => {
-    const ld = buildProductJsonLd(
-      makeItem({ price_on_request: true, price: null }),
-    ) as Record<string, any>;
-    expect(ld["@type"]).toBe("Product");
-    expect(ld.offers).toBeUndefined();
+  it("@id и url — абсолютные адреса карточки", async () => {
+    const { buildProductJsonLd: build } = await loadJsonLd(false);
+    const ld = build(makeItem()) as Record<string, any>;
+    expect(ld.url).toBe("https://example.test/item/test-item");
+    expect(ld["@id"]).toBe("https://example.test/item/test-item#product");
   });
 
-  it("maps reserved -> OutOfStock and sold -> SoldOut", () => {
-    const av = (status: ItemStatus) =>
-      (buildProductJsonLd(makeItem({ status })) as Record<string, any>).offers
-        .availability;
-    expect(av("reserved")).toBe("https://schema.org/OutOfStock");
-    expect(av("sold")).toBe("https://schema.org/SoldOut");
+  it("description: полный текст владельца, иначе мета-описание; пустой строки нет", async () => {
+    const { buildProductJsonLd: build } = await loadJsonLd(false);
+    expect(build(makeItem({ description_ru: "  Ваза  с\nкрышкой. " })).description).toBe("Ваза с крышкой.");
+    for (const description_ru of [null, "", "   "]) {
+      const ld = build(makeItem({ description_ru, subtitle_ru: null })) as Record<string, any>;
+      expect(ld.description.length).toBeGreaterThan(0);
+      expect(ld.description).toContain("Тестовый предмет");
+    }
   });
 
-  it("maps restored condition to RefurbishedCondition", () => {
-    const ld = buildProductJsonLd(makeItem({ condition: "restored" })) as Record<string, any>;
-    expect(ld.offers.itemCondition).toBe("https://schema.org/RefurbishedCondition");
+  it("itemCondition на Product: restored → Refurbished, иначе Used; без состояния — нет", async () => {
+    const { buildProductJsonLd: build } = await loadJsonLd(false);
+    expect((build(makeItem({ condition: "restored" })) as Record<string, any>).itemCondition).toBe(
+      "https://schema.org/RefurbishedCondition",
+    );
+    expect((build(makeItem({ condition: "good" })) as Record<string, any>).itemCondition).toBe(
+      "https://schema.org/UsedCondition",
+    );
+    expect(build(makeItem({ condition: null }))).not.toHaveProperty("itemCondition");
+  });
+
+  it("productionDate — только точный год (from === to)", async () => {
+    const { buildProductJsonLd: build } = await loadJsonLd(false);
+    expect(build(makeItem({ year_made_from: 1934, year_made_to: 1934 })).productionDate).toBe("1934");
+    expect(build(makeItem({ year_made_from: 1912, year_made_to: 1915 }))).not.toHaveProperty("productionDate");
+    expect(build(makeItem({ year_made_from: null, year_made_to: null }))).not.toHaveProperty("productionDate");
+  });
+
+  it("без раздела, материалов и мастера — ключей нет (а не undefined/null)", async () => {
+    const { buildProductJsonLd: build } = await loadJsonLd(false);
+    const ld = build(makeItem({ category: null, materials: [], maker: null })) as Record<string, any>;
+    expect(ld).not.toHaveProperty("category");
+    expect(ld).not.toHaveProperty("material");
+    expect(ld).not.toHaveProperty("brand");
+  });
+
+  it("снимок разметки для в наличии / в резерве / продано — одинаковая форма", async () => {
+    const { buildProductJsonLd: build } = await loadJsonLd(true);
+    const base = {
+      price_on_request: true,
+      price: null,
+      year_made_from: 1890,
+      year_made_to: 1890,
+    } as Partial<ItemDetail>;
+    const json = (status: ItemStatus) => JSON.stringify(build(makeItem({ ...base, status })), null, 2);
+    for (const status of ["in_stock", "reserved", "sold"] as const) {
+      expect(json(status)).toMatchSnapshot(status);
+    }
+    expect(json("reserved")).toBe(json("in_stock"));
+    expect(json("sold")).toBe(json("in_stock"));
   });
 });
 
 describe("buildBrandJsonLd", () => {
-  it("emits a Brand with name and founding date", () => {
+  it("Brand с именем и адресом; без foundingDate и areaServed (их нет у Brand / неверная семантика)", () => {
     const ld = buildBrandJsonLd({
       slug: "faberge",
       name_ru: "Фаберже",
@@ -87,8 +149,10 @@ describe("buildBrandJsonLd", () => {
     }) as Record<string, any>;
     expect(ld["@type"]).toBe("Brand");
     expect(ld.name).toBe("Фаберже");
-    expect(ld.foundingDate).toBe("1842");
     expect(ld.url).toContain("/maker/faberge");
+    // Страна и год основания видны в тексте страницы мастера; в Brand таких свойств нет.
+    expect(ld).not.toHaveProperty("foundingDate");
+    expect(ld).not.toHaveProperty("areaServed");
   });
 });
 
@@ -102,5 +166,164 @@ describe("buildBreadcrumbJsonLd", () => {
     expect(ld.itemListElement).toHaveLength(2);
     expect(ld.itemListElement[0].position).toBe(1);
     expect(ld.itemListElement[1].position).toBe(2);
+  });
+});
+
+describe("buildOrganizationJsonLd", () => {
+  it("describes RELIQUA as an art gallery, not a store", () => {
+    const ld = buildOrganizationJsonLd() as Record<string, any>;
+    expect(ld["@type"]).toBe("ArtGallery");
+    expect(ld["@id"]).toMatch(/#gallery$/);
+  });
+
+  it("logo — растровая иконка 512 px на домене сайта (app/icon.png)", () => {
+    const ld = buildOrganizationJsonLd() as Record<string, any>;
+    expect(ld.logo).toBe(`${site.url}/icon.png`);
+  });
+
+  it("с адресом владельца — PostalAddress; без адреса ключа address нет", () => {
+    expect(buildOrganizationJsonLd()).not.toHaveProperty("address");
+    const saved = site.address;
+    try {
+      site.address = { region: "Москва", city: "Москва", street: "улица, 1", postalCode: "101000", country: "RU" };
+      const org = buildOrganizationJsonLd() as Record<string, any>;
+      expect(org.address).toEqual({
+        "@type": "PostalAddress",
+        streetAddress: "улица, 1",
+        addressLocality: "Москва",
+        postalCode: "101000",
+        addressCountry: "RU",
+      });
+    } finally {
+      site.address = saved;
+    }
+  });
+
+  it("sameAs — профили Telegram и MAX; WhatsApp — не профиль, в sameAs не идёт", () => {
+    const saved = { ...site.channels };
+    try {
+      site.channels = { telegram: "test_channel", whatsapp: "70000000000", max: "https://max.ru/test" };
+      const org = buildOrganizationJsonLd() as Record<string, any>;
+      expect(org.sameAs).toEqual(["https://t.me/test_channel", "https://max.ru/test"]);
+    } finally {
+      site.channels = saved;
+    }
+  });
+
+  it("без телефона, почты и адреса в разметке нет telephone, email, address, contactPoint, sameAs", () => {
+    const org = buildOrganizationJsonLd() as Record<string, any>;
+    expect(org.telephone).toBeUndefined();
+    expect(org.email).toBeUndefined();
+    expect(org.address).toBeUndefined();
+    expect(org.contactPoint).toBeUndefined();
+    expect(org.sameAs).toBeUndefined();
+    expect(JSON.stringify(org)).not.toContain("null");
+  });
+
+  it("без priceRange: все цены «по запросу», уровень цен владелец не подтверждал (§2.4)", () => {
+    const org = buildOrganizationJsonLd({ ratingValue: 4.8, reviewCount: 5 }) as Record<string, any>;
+    expect(org).not.toHaveProperty("priceRange");
+    expect(JSON.stringify(org)).not.toContain("₽");
+  });
+
+  it("omits aggregateRating when there are no reviews", () => {
+    const ld = buildOrganizationJsonLd({ ratingValue: 0, reviewCount: 0 }) as Record<string, any>;
+    expect(ld.aggregateRating).toBeUndefined();
+  });
+
+  it("рейтинг появляется только от MIN_REVIEWS_FOR_RATING отзывов", () => {
+    expect(MIN_REVIEWS_FOR_RATING).toBe(5);
+    const few = buildOrganizationJsonLd({ ratingValue: 5, reviewCount: 4 }) as Record<string, any>;
+    expect(few.aggregateRating).toBeUndefined();
+    const enough = buildOrganizationJsonLd({ ratingValue: 4.8, reviewCount: 5 }) as Record<string, any>;
+    expect(enough.aggregateRating).toMatchObject({ ratingValue: 4.8, reviewCount: 5 });
+  });
+});
+
+describe("фото в JSON-LD — адреса на домене сайта", () => {
+  const post = {
+    slug: "statya",
+    title_ru: "Статья",
+    excerpt_ru: null,
+    seo_description: null,
+    published_at: "2026-01-01T00:00:00Z",
+  };
+
+  it("Product: фото — /media/w1200 на сайте, не Storage; не-фото отброшены", async () => {
+    const { buildProductJsonLd: build } = await loadJsonLd(true);
+    const img = (storage_path: string) => ({ storage_path, alt_ru: null, width: 1, height: 1, blurhash: null });
+    const ld = build(
+      makeItem({ images: [img("items/x/a.jpg"), img("items/x/b.svg"), img("items/x/c.webp")] } as Partial<ItemDetail>),
+    ) as Record<string, any>;
+    expect(ld.image).toEqual([
+      "https://example.test/media/w1200/items/x/a.jpg",
+      "https://example.test/media/w1200/items/x/c.webp",
+    ]);
+  });
+
+  it("Product без фото или без Storage — без свойства image (а не /placeholder.svg)", async () => {
+    let { buildProductJsonLd: build } = await loadJsonLd(true);
+    expect(build(makeItem({ images: [] })) as Record<string, any>).not.toHaveProperty("image");
+    ({ buildProductJsonLd: build } = await loadJsonLd(false));
+    expect(build(makeItem()) as Record<string, any>).not.toHaveProperty("image");
+  });
+
+  it("Article: обложка — /media/w1200 на сайте; без обложки или Storage — без image", async () => {
+    let { buildArticleJsonLd: build } = await loadJsonLd(true);
+    expect(build({ ...post, cover_path: "journal/p1/cover.jpg" }).image).toEqual([
+      "https://example.test/media/w1200/journal/p1/cover.jpg",
+    ]);
+    expect(build({ ...post, cover_path: null })).not.toHaveProperty("image");
+    ({ buildArticleJsonLd: build } = await loadJsonLd(false));
+    expect(build({ ...post, cover_path: "journal/p1/cover.jpg" })).not.toHaveProperty("image");
+  });
+
+  it("Article без загруженной обложки — курируемая обложка из public/journal, абсолютный адрес", async () => {
+    const { buildArticleJsonLd: build } = await loadJsonLd(true);
+    expect(build({ ...post, slug: "samovary-istoriya-i-vybor", cover_path: null }).image).toEqual([
+      "https://example.test/journal/samovary-istoriya-i-vybor.jpg",
+    ]);
+    // Загруженная обложка важнее курируемой — как на странице статьи.
+    expect(build({ ...post, slug: "samovary-istoriya-i-vybor", cover_path: "journal/p1/cover.jpg" }).image).toEqual([
+      "https://example.test/media/w1200/journal/p1/cover.jpg",
+    ]);
+  });
+});
+
+describe("buildArticleJsonLd — автор, издатель, страница", () => {
+  const post = {
+    slug: "statya",
+    title_ru: "Статья",
+    excerpt_ru: null,
+    seo_description: null,
+    published_at: "2026-01-01T00:00:00Z",
+  };
+
+  it("автор — подпись со страницы статьи; издатель — галерея (#gallery); mainEntityOfPage — адрес статьи", async () => {
+    const { buildArticleJsonLd: build } = await loadJsonLd(true);
+    const { JOURNAL_AUTHOR } = await import("@/lib/site");
+    const ld = build(post) as Record<string, any>;
+    expect(JOURNAL_AUTHOR).toBe("Редакция RELIQUA");
+    expect(ld.author).toEqual({ "@type": "Organization", name: JOURNAL_AUTHOR, url: "https://example.test/about" });
+    expect(ld.publisher).toEqual({ "@id": "https://example.test/#gallery" });
+    expect(ld.url).toBe("https://example.test/journal/statya");
+    expect(ld.mainEntityOfPage).toBe(ld.url);
+  });
+
+  it("страница статьи подписывает текст тем же автором", () => {
+    const src = readFileSync(path.join(process.cwd(), "app/(storefront)/journal/[slug]/page.tsx"), "utf8");
+    expect(src).toContain("{JOURNAL_AUTHOR}");
+    expect(src).not.toContain(">Редакция RELIQUA<");
+  });
+
+  it("у каждой статьи снимка витрины есть image[0] с абсолютным адресом", async () => {
+    const { buildArticleJsonLd: build } = await loadJsonLd(true);
+    const seed = readFileSync(path.join(process.cwd(), "supabase/seed.test.sql"), "utf8");
+    const slugs = [...seed.matchAll(/^insert into journal_posts \([^)]*\) values \('[^']*', '([a-z0-9-]+)'/gm)].map((m) => m[1]);
+    expect(slugs.length).toBeGreaterThan(0);
+    for (const slug of slugs) {
+      const ld = build({ ...post, slug, cover_path: null }) as Record<string, any>;
+      expect(ld.image?.[0], slug).toMatch(/^https:\/\/example\.test\//);
+    }
   });
 });

@@ -3,6 +3,8 @@
 import { useActionState } from "react";
 import { subscribeNewsletter, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "./ConsentCheckbox";
+import { Honeypot } from "./Honeypot";
+import { useGoalOnSuccess } from "@/lib/analytics";
 
 export function Newsletter({
   source = "footer",
@@ -15,6 +17,7 @@ export function Newsletter({
     subscribeNewsletter,
     {},
   );
+  useGoalOnSuccess(state.ok, "subscribe");
 
   if (state.ok) {
     return (
@@ -25,19 +28,22 @@ export function Newsletter({
   }
 
   return (
-    <form action={action} className={compact ? "space-y-2" : "space-y-3"}>
+    <form
+      action={action}
+      className={`ym-hide-content ${compact ? "space-y-2" : "space-y-3"}`}
+    >
       <input type="hidden" name="source" value={source} />
-      {!compact && (
-        <p className="eyebrow">Новые поступления — первыми</p>
-      )}
+      <Honeypot id={`hp-news-${source}`} />
       <div className="flex gap-2">
+        {/* ym-disable-keys: Метрика не записывает нажатия в поле с почтой. */}
         <input
           name="email"
+          autoComplete="email"
           type="email"
           required
           placeholder="Ваш email"
           aria-label="Email для подписки"
-          className="min-w-0 flex-1 border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
+          className="ym-disable-keys min-w-0 flex-1 border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
         />
         <button
           type="submit"
@@ -49,7 +55,7 @@ export function Newsletter({
       </div>
       <ConsentCheckbox id={`consent-news-${source}`} />
       {state.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-700">
           {state.error}
         </p>
       )}

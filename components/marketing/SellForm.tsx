@@ -3,13 +3,17 @@
 import { useActionState } from "react";
 import { sellRequest, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "./ConsentCheckbox";
+import { Honeypot } from "./Honeypot";
+import { useGoalOnSuccess } from "@/lib/analytics";
 
+// ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
 const input =
-  "w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
+  "ym-disable-keys w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
 const lbl = "mb-1.5 block text-[0.7rem] uppercase tracking-[0.14em] text-faint";
 
 export function SellForm() {
   const [state, action, pending] = useActionState<LeadState, FormData>(sellRequest, {});
+  useGoalOnSuccess(state.ok, "lead_sell");
 
   if (state.ok) {
     return (
@@ -23,15 +27,16 @@ export function SellForm() {
   }
 
   return (
-    <form action={action} className="space-y-4">
+    <form action={action} className="ym-hide-content space-y-4">
+      <Honeypot id="hp-sell" />
       <div>
         <label htmlFor="sell-name" className={lbl}>Имя *</label>
-        <input id="sell-name" name="customer_name" required className={input} />
+        <input id="sell-name" name="customer_name" autoComplete="name" required className={input} />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="sell-phone" className={lbl}>Телефон</label>
-          <input id="sell-phone" name="phone" type="tel" className={input} placeholder="+7…" />
+          <input id="sell-phone" name="phone" autoComplete="tel" type="tel" className={input} placeholder="+7…" />
         </div>
         <div>
           <label htmlFor="sell-telegram" className={lbl}>Telegram</label>
@@ -40,7 +45,7 @@ export function SellForm() {
       </div>
       <div>
         <label htmlFor="sell-email" className={lbl}>Email</label>
-        <input id="sell-email" name="email" type="email" className={input} />
+        <input id="sell-email" name="email" autoComplete="email" type="email" className={input} />
       </div>
       <div>
         <label htmlFor="sell-message" className={lbl}>Что продаёте</label>
@@ -53,7 +58,7 @@ export function SellForm() {
         />
       </div>
       {state.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-700">
           {state.error}
         </p>
       )}

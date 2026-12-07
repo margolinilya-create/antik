@@ -4,11 +4,27 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/env";
+import { safeNextPath } from "@/lib/safe-next-path";
+
+const WRONG_CREDENTIALS = "Неверный email или пароль.";
+const RATE_LIMITED = "Слишком много попыток входа. Подождите минуту и попробуйте снова.";
+const SERVER_DOWN = "Не удалось войти: сервер недоступен. Попробуйте ещё раз чуть позже.";
+
+/**
+ * Причина отказа по ошибке @supabase/auth-js: неверная пара — AuthApiError с кодом
+ * `invalid_credentials` (400), лимит — статус 429; сеть (AuthRetryableFetchError, status 0), 5xx
+ * и всё прочее — «сервер недоступен», а не «неверный пароль».
+ */
+function loginErrorMessage(error: { status?: number; code?: string }): string {
+  if (error.code === "invalid_credentials") return WRONG_CREDENTIALS;
+  if (error.status === 429) return RATE_LIMITED;
+  return SERVER_DOWN;
+}
 
 export function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
-  const next = params.get("next") || "/admin";
+  const next = safeNextPath(params.get("next"));
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
@@ -21,14 +37,22 @@ export function LoginForm() {
     }
     setPending(true);
     const form = new FormData(e.currentTarget);
-    const supabase = createClient();
-    const { error } = await supabase.auth.signInWithPassword({
-      email: String(form.get("email")),
-      password: String(form.get("password")),
-    });
+    let failure: { status?: number; code?: string } | null;
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.signInWithPassword({
+        email: String(form.get("email")),
+        password: String(form.get("password")),
+      });
+      failure = error;
+    } catch {
+      setPending(false);
+      setError(SERVER_DOWN);
+      return;
+    }
     setPending(false);
-    if (error) {
-      setError("Неверный email или пароль.");
+    if (failure) {
+      setError(loginErrorMessage(failure));
       return;
     }
     router.push(next);
@@ -54,7 +78,11 @@ export function LoginForm() {
           autoComplete="current-password"
         />
       </div>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && (
+        <p role="alert" className="text-sm text-red-700">
+          {error}
+        </p>
+      )}
       <button
         type="submit"
         disabled={pending}

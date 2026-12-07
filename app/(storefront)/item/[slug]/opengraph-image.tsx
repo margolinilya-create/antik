@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getItemBySlug } from "@/lib/queries/items";
 import { imageUrl } from "@/lib/supabase/storage";
-import { formatPrice } from "@/lib/format";
+import { ogCoverSrc, ogStatusLine } from "@/lib/seo/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -15,16 +15,9 @@ export default async function Image({
   const { slug } = await params;
   const item = await getItemBySlug(slug);
   const title = item?.title_ru ?? "RELIQUA — антикварная галерея";
-  const price =
-    item && item.status === "in_stock"
-      ? formatPrice(item.price, item.currency, item.price_on_request)
-      : item?.status === "sold"
-        ? "Продано"
-        : item?.status === "reserved"
-          ? "В резерве"
-          : "";
+  const status = ogStatusLine(item?.status);
   const cover = item?.images?.[0]
-    ? imageUrl(item.images[0].storage_path, { width: 700 })
+    ? ogCoverSrc(imageUrl(item.images[0].storage_path, { width: 700 }))
     : null;
 
   return new ImageResponse(
@@ -61,23 +54,27 @@ export default async function Image({
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ height: 1, width: 96, background: "#8a6e49", marginBottom: 28 }} />
             <div style={{ fontSize: 58, lineHeight: 1.1, maxWidth: 560 }}>{title}</div>
-            {price && (
-              <div style={{ marginTop: 28, fontSize: 34, color: "#8a6e49" }}>{price}</div>
-            )}
+            {status ? <div style={{ marginTop: 28, fontSize: 34, color: "#8a6e49" }}>{status}</div> : null}
           </div>
           <div style={{ fontSize: 22, color: "#6b6358" }}>
             Антиквариат с провенансом и экспертизой
           </div>
         </div>
-        {cover && (
-          <img
-            src={cover}
-            alt=""
-            width={500}
-            height={630}
-            style={{ width: 500, height: 630, objectFit: "cover" }}
-          />
-        )}
+        {cover ? (
+          // Фото целиком на светлом паспарту (CLAUDE.md §2.3), без обрезки.
+          <div
+            style={{
+              width: 500,
+              height: 630,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              background: "#faf8f2",
+            }}
+          >
+            <img src={cover} alt="" width={436} height={566} style={{ width: 436, height: 566, objectFit: "contain" }} />
+          </div>
+        ) : null}
       </div>
     ),
     size,

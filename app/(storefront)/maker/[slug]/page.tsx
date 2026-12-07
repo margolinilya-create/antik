@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getMakerBySlug, getBrandSlugs } from "@/lib/queries/makers";
-import { searchItems } from "@/lib/queries/items";
+import { getLandingItems } from "@/lib/queries/items";
 import { ItemCard } from "@/components/catalog/ItemCard";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildBrandJsonLd } from "@/lib/seo/jsonld";
+import { landingMetadata } from "@/lib/seo/landing";
+import { formatItemCount } from "@/lib/format";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -23,17 +25,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const maker = await getMakerBySlug(slug);
-  if (!maker) return { title: "Бренд не найден" };
-  return {
-    title: maker.seo_title
-      ? { absolute: maker.seo_title }
-      : `${maker.name_ru} — антиквариат`,
-    description:
-      maker.seo_description ??
-      maker.tagline_ru ??
-      `Антиквариат бренда «${maker.name_ru}»: история, клейма, предметы в наличии.`,
-    alternates: { canonical: `/maker/${slug}` },
-  };
+  if (!maker) return { title: "Бренд не найден", robots: { index: false, follow: false } };
+  const { total } = await getLandingItems("maker", slug);
+  return landingMetadata("maker", slug, maker, total);
 }
 
 export default async function MakerPage({
@@ -45,7 +39,7 @@ export default async function MakerPage({
   const maker = await getMakerBySlug(slug);
   if (!maker) notFound();
 
-  const { items, total } = await searchItems({ maker: slug, limit: 48 });
+  const { items, total } = await getLandingItems("maker", slug);
   const meta = [maker.country, maker.founded && `Основан: ${maker.founded}`]
     .filter(Boolean)
     .join(" · ");
@@ -95,12 +89,12 @@ export default async function MakerPage({
           <h2 className="text-2xl font-light tracking-tight">
             Предметы бренда
           </h2>
-          <span className="eyebrow">{total} в наличии</span>
+          <span className="eyebrow">{formatItemCount(total)}</span>
         </div>
         {items.length > 0 ? (
           <div className="grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
             {items.map((item, i) => (
-              <ItemCard key={item.id} item={item} priority={i < 4} />
+              <ItemCard key={item.id} item={item} eager={i < 4} />
             ))}
           </div>
         ) : (

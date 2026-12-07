@@ -1,0 +1,679 @@
+import { expect, test } from "@playwright/test";
+import { anonClient, localStorageObjectUrl, loginAsOwner } from "./helpers";
+
+// Тесты меняют данные локальной БД и возвращают их обратно — строго по очереди.
+test.describe.configure({ mode: "serial" });
+
+test("владелец входит: дашборд и меню админки", async ({ page }) => {
+  await loginAsOwner(page);
+  await expect(page.getByRole("heading", { name: "Дашборд" })).toBeVisible();
+  for (const name of ["Предметы", "Заявки", "Справочники"]) {
+    await expect(page.getByRole("link", { name }).first()).toBeVisible();
+  }
+});
+
+test("телефон 390 px: страница не прокручивается вбок, меню прокручивается само", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await loginAsOwner(page);
+  for (const path of ["/admin", "/admin/items", "/admin/inquiries"]) {
+    await page.goto(path);
+    const nav = page.locator("header nav");
+    await expect(nav).toBeVisible();
+    const widths = await page.evaluate(() => ({
+      page: document.documentElement.scrollWidth,
+      view: document.documentElement.clientWidth,
+    }));
+    expect(widths.page, `${path}: ширина документа`).toBe(widths.view);
+    // Меню шире экрана — оно само себе прокрутка.
+    expect(await nav.evaluate((n) => n.scrollWidth > n.clientWidth)).toBe(true);
+  }
+  const last = page.locator("header nav").getByRole("link", { name: "Справочники" });
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toBeInViewport();
+  await last.click();
+  await expect(page).toHaveURL(/\/admin\/taxonomy$/);
+  await expect(page.getByRole("heading", { name: "Справочники" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth)).toBe(true);
+});
+
+test("заявки: фильтры в адресе и выгрузка CSV владельцу", async ({ page, playwright }) => {
+  await loginAsOwner(page);
+  await page.goto("/admin/inquiries");
+  await page.locator("[data-inquiry-filters]").getByRole("link", { name: "Новая" }).click();
+  await expect(page).toHaveURL(/status=new/);
+  await page.locator("[data-inquiry-filters]").getByRole("link", { name: "Вопрос" }).click();
+  await expect(page).toHaveURL(/status=new&type=question|type=question&status=new/);
+
+  const csv = await page.request.get("/admin/inquiries/export?status=new");
+  expect(csv.status()).toBe(200);
+  expect(csv.headers()["content-type"]).toBe("text/csv; charset=utf-8");
+  expect(csv.headers()["cache-control"]).toBe("no-store");
+  const body = await csv.text();
+  expect(body.charCodeAt(0)).toBe(0xfeff);
+  expect(body).toContain("Дата;Тип;Статус;Имя");
+
+  // Без сессии выгрузки нет: proxy уводит на вход.
+  const anon = await playwright.request.newContext({ baseURL: "http://127.0.0.1:4187" });
+  const denied = await anon.get("/admin/inquiries/export", { maxRedirects: 0 });
+  expect([307, 308]).toContain(denied.status());
+  expect(denied.headers()["location"]).toContain("/login");
+  await anon.dispose();
+});
+
+test("подписчики: поиск, выгрузка CSV и удаление по отзыву согласия", async ({ page }) => {
+  const email = `e2e-${Date.now()}@example.com`;
+  const { error } = await anonClient().from("subscribers").insert({ email, source: "e2e" });
+  expect(error).toBeNull();
+
+  await loginAsOwner(page);
+  await page.goto(`/admin/subscribers?q=${encodeURIComponent(email)}`);
+  const row = page.locator("tr[data-subscriber]", { hasText: email });
+  await expect(row).toBeVisible();
+
+  const csv = await page.request.get("/admin/subscribers/export");
+  expect(csv.status()).toBe(200);
+  expect(await csv.text()).toContain(email);
+
+  page.once("dialog", (d) => d.accept());
+  await row.getByRole("button", { name: "Удалить" }).click();
+  await expect(row).toHaveCount(0);
+  expect(await (await page.request.get("/admin/subscribers/export")).text()).not.toContain(email);
+});
+
+test("мастер: девиз из справочника виден на странице мастера", async ({ page }) => {
+  await page.goto("/brands");
+  const href = await page.locator('a[href^="/maker/"]').first().getAttribute("href");
+  const slug = href!.split("/").pop()!;
+  await loginAsOwner(page);
+  await page.goto("/admin/taxonomy");
+  const row = page.locator(`[data-term="makers:${slug}"]`);
+  const setTagline = async (value: string) => {
+    await row.getByTitle("Подробнее").click();
+    await row.getByLabel("Девиз").fill(value);
+    await row.getByRole("button", { name: "Сохранить" }).click();
+    await expect(row.getByLabel("Девиз")).toBeHidden();
+  };
+  await row.getByTitle("Подробнее").click();
+  const before = await row.getByLabel("Девиз").inputValue();
+  await row.getByTitle("Подробнее").click();
+
+  const mark = `e2e-девиз-${Date.now()}`;
+  await setTagline(mark);
+  await page.goto(`/maker/${slug}`);
+  await expect(page.getByText(mark)).toBeVisible();
+
+  await page.goto("/admin/taxonomy");
+  await setTagline(before);
+});
+
+test("справочники: используемую запись удалить нельзя, новую — можно", async ({ page }) => {
+  // Категория, у которой есть предметы, — прямо из витрины, без привязки к демо-слагам.
+  const { data } = await anonClient().from("items").select("categories!inner(slug)").limit(1);
+  const slug = (data as unknown as { categories: { slug: string } }[])[0].categories.slug;
+
+  await loginAsOwner(page);
+  page.on("dialog", (d) => d.accept());
+  await page.goto("/admin/taxonomy");
+  const used = page.locator(`[data-term="categories:${slug}"]`);
+  await expect(used).toBeVisible();
+  await used.getByTitle("Удалить").click();
+  await expect(used.getByRole("alert")).toHaveText(
+    /^Нельзя удалить: запись используется \(\d+ предмет[а-я]*\)\. Сначала выберите для этих предметов другое значение\.$/,
+  );
+  await page.reload();
+  await expect(page.locator(`[data-term="categories:${slug}"]`)).toBeVisible();
+
+  const name = `e2e term ${Date.now()}`;
+  const techniques = page.locator("section", { has: page.getByRole("heading", { name: "Техники" }) });
+  await techniques.getByPlaceholder("Новое значение").fill(name);
+  await techniques.getByRole("button", { name: "+" }).click();
+  const created = techniques.locator("[data-term]", { has: page.locator(`input[value="${name}"]`) });
+  await expect(created).toBeVisible();
+  await created.getByTitle("Удалить").click();
+  await expect(created).toHaveCount(0);
+  await page.reload();
+  await expect(techniques.locator(`input[value="${name}"]`)).toHaveCount(0);
+});
+
+test("фото: PNG 3000×1000 уменьшается до 2560×853 и ложится в WebP; удалённое фото и черновик уходят из Storage", async ({ page }) => {
+  await loginAsOwner(page);
+  await page.goto("/admin/items/new");
+  await page.locator('input[name="title_ru"]').fill(`e2e-фото-${Date.now()}`);
+  await page.getByRole("button", { name: "Создать" }).click();
+  await page.waitForURL(/\/admin\/items\/[0-9a-f-]+\/edit$/);
+
+  const png = await page.evaluate(() => {
+    const c = document.createElement("canvas");
+    c.width = 3000;
+    c.height = 1000;
+    const ctx = c.getContext("2d")!;
+    ctx.fillStyle = "#8a6d3b";
+    ctx.fillRect(0, 0, 3000, 1000);
+    return c.toDataURL("image/png").split(",")[1];
+  });
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "big.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(png, "base64"),
+  });
+
+  const thumb = page.locator("[data-image-size]");
+  await expect(thumb).toHaveAttribute("data-image-size", "2560×853");
+  await expect(thumb.locator("img")).toHaveAttribute("src", /\.webp/);
+
+  // Настоящее фото с домена сайта: превью раскодировано, адрес — /media, заголовки свои.
+  const origin = new URL(page.url()).origin;
+  const firstImg = thumb.first().locator("img");
+  await expect.poll(() => firstImg.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth)).toBeGreaterThan(0);
+  const current = await firstImg.evaluate((i: HTMLImageElement) => i.currentSrc);
+  expect(current.startsWith(`${origin}/media/w`), current).toBe(true);
+  const media = await page.request.get(current);
+  expect(media.status()).toBe(200);
+  const h = media.headers();
+  expect(h["content-type"]).toMatch(/^image\//);
+  expect(h["cache-control"]).toContain("immutable");
+  expect(h["vary"]).toContain("Accept");
+  expect(h["vercel-cdn-cache-control"]).toBeTruthy();
+  expect(h["x-robots-tag"]).toBeUndefined();
+
+  // Второе фото: одно удалим кнопкой «Удалить», второе уйдёт вместе с черновиком.
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "second.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(png, "base64"),
+  });
+  await expect(thumb).toHaveCount(2);
+  const files = await thumb.locator("img").evaluateAll((imgs) => imgs.map((i) => i.getAttribute("src") ?? ""));
+  // Превью — /media/w…/<путь>; файл целиком отдаёт object endpoint локального Storage.
+  const objectUrl = (src: string) => {
+    const m = src.match(/^\/media\/w\d+\/(items\/[^?]+)$/);
+    if (!m) throw new Error(`Не адрес /media: ${src}`);
+    return localStorageObjectUrl(m[1]);
+  };
+  const [kept, removed] = files.map(objectUrl);
+  for (const url of [kept, removed]) expect((await page.request.get(url)).status()).toBe(200);
+
+  // ADM-3: стрелки порядка — поле касания не меньше 24×24 CSS px.
+  for (const title of ["Левее", "Правее"]) {
+    const box = await page.locator(`button[title="${title}"]`).first().boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(24);
+    expect(box!.height).toBeGreaterThanOrEqual(24);
+  }
+
+  await page.getByRole("button", { name: "Удалить", exact: true }).nth(1).click();
+  await expect(thumb).toHaveCount(1);
+  await expect(page.locator('p[role="alert"]')).toHaveCount(0);
+  expect((await page.request.get(removed)).status(), "удалённое фото не открывается по ссылке").not.toBe(200);
+  expect((await page.request.get(kept)).status()).toBe(200);
+
+  await page.getByRole("button", { name: "Удалить черновик" }).click();
+  await page.getByRole("button", { name: "Да, удалить" }).click();
+  await page.waitForURL(/\/admin\/items$/);
+  expect((await page.request.get(kept)).status(), "файлы удалённого черновика не остаются в Storage").not.toBe(200);
+});
+
+test("журнал: черновик не виден, публикация, превью как на сайте, снятие с публикации", async ({ page }) => {
+  const slug = `e2e-zhurnal-${Date.now()}`;
+  await loginAsOwner(page);
+  await page.goto("/admin/journal/new");
+  // exact: подсказка под полем «Текст» содержит «## Заголовок» — без exact локатор найдёт два поля.
+  await page.getByLabel("Заголовок", { exact: true }).fill("E2E статья журнала");
+  await page.getByLabel("Адрес (slug)").fill(slug);
+  await page.getByLabel("Текст").fill("Абзац с **жирным** словом.\n\n- пункт один\n- пункт два");
+  await expect(page.locator("[data-journal-preview] strong")).toHaveText("жирным");
+  await page.getByRole("button", { name: "Сохранить" }).click();
+  await page.waitForURL(/\/admin\/journal\/[0-9a-f-]+\/edit$/);
+
+  expect((await page.request.get(`/journal/${slug}`)).status()).toBe(404);
+
+  await page.getByLabel("Опубликовать на сайте").check();
+  await page.getByRole("button", { name: "Сохранить" }).click();
+  await expect(page.getByRole("status")).toHaveText("Сохранено");
+  const live = await page.request.get(`/journal/${slug}`);
+  expect(live.status()).toBe(200);
+  expect(await live.text()).toContain("<strong");
+
+  await page.getByLabel("Опубликовать на сайте").uncheck();
+  await page.getByRole("button", { name: "Сохранить" }).click();
+  await expect(page.getByRole("status")).toHaveText("Сохранено");
+  expect((await page.request.get(`/journal/${slug}`)).status()).toBe(404);
+});
+
+test("заявка → резерв: на витрине «В резерве», снятие возвращает предмет", async ({ page }) => {
+  const db = anonClient();
+  // Самый старый предмет в наличии: спеки витрины берут первый (новый) предмет каталога.
+  const { data: item } = await db
+    .from("items")
+    .select("id, slug, title_ru")
+    .eq("status", "in_stock")
+    .order("published_at", { ascending: true })
+    .limit(1)
+    .single();
+  expect(item).not.toBeNull();
+  const inquiryId = crypto.randomUUID();
+  // Как посетитель с карточки предмета: вопрос о предмете, без returning (аноним заявки не читает).
+  const { error } = await db.from("inquiries").insert({
+    id: inquiryId, type: "question", customer_name: "E2E резерв", phone: "+70000000000",
+    item_id: item!.id, source: "e2e",
+  });
+  expect(error).toBeNull();
+
+  await loginAsOwner(page);
+  await page.goto("/admin/inquiries?type=question");
+  const card = page.locator(`[data-inquiry="${inquiryId}"]`);
+  try {
+    await card.getByRole("button", { name: "Зарезервировать" }).click();
+    await expect(card.getByText("резерв этой заявки")).toBeVisible();
+    await expect(card.getByRole("combobox")).toHaveValue("in_progress");
+
+    const reserved = await page.request.get(`/item/${item!.slug}`);
+    expect(await reserved.text()).toContain("В резерве");
+
+    page.once("dialog", (d) => d.accept());
+    await card.getByRole("button", { name: "Снять резерв" }).click();
+    await expect(card.getByRole("button", { name: "Зарезервировать" })).toBeVisible();
+    const back = await page.request.get(`/item/${item!.slug}`);
+    const html = await back.text();
+    expect(html).not.toContain("Сообщить, если освободится");
+    expect(html).toContain("Приобрести");
+  } finally {
+    // Тест упал посередине — не оставляем предмет в резерве для остальных спеков.
+    await page.goto("/admin/inquiries?type=question");
+    const release = page.locator(`[data-inquiry="${inquiryId}"]`).getByRole("button", { name: "Снять резерв" });
+    if (await release.isVisible()) {
+      page.once("dialog", (d) => d.accept());
+      await release.click();
+      await expect(release).toBeHidden();
+    }
+  }
+});
+
+/** Ответ server action (POST на адрес страницы) — после него запись уже в БД. */
+const actionDone = (page: import("@playwright/test").Page) =>
+  page.waitForResponse((r) => r.request().method() === "POST" && r.request().headers()["next-action"] !== undefined);
+
+test("предмет: alt-текст фото и быстрая смена статуса в списке сохраняются", async ({ page }) => {
+  const title = `e2e-статус-${Date.now()}`;
+  await loginAsOwner(page);
+  await page.goto("/admin/items/new");
+  await page.locator('input[name="title_ru"]').fill(title);
+  await page.getByRole("button", { name: "Создать" }).click();
+  await page.waitForURL(/\/admin\/items\/[0-9a-f-]+\/edit$/);
+  const editUrl = page.url();
+
+  try {
+    const png = await page.evaluate(() => {
+      const c = document.createElement("canvas");
+      c.width = 40;
+      c.height = 30;
+      c.getContext("2d")!.fillRect(0, 0, 40, 30);
+      return c.toDataURL("image/png").split(",")[1];
+    });
+    await page.locator('input[type="file"]').setInputFiles({
+      name: "alt.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(png, "base64"),
+    });
+    const alt = page.getByPlaceholder("alt-текст");
+    await expect(alt).toHaveCount(1);
+
+    // updateItemImageAlt: строка фото изменена — зелёная рамка, после перезагрузки текст на месте.
+    const altText = "Ваза, вид спереди (e2e)";
+    await alt.fill(altText);
+    const altSaved = actionDone(page);
+    await alt.blur();
+    await altSaved;
+    await expect(alt).toHaveClass(/border-green-400/);
+    await expect(alt).not.toHaveAttribute("aria-invalid", "true");
+    await page.reload();
+    await expect(page.getByPlaceholder("alt-текст")).toHaveValue(altText);
+
+    // setItemStatus: черновик → архив и обратно из списка предметов.
+    await page.goto(`/admin/items?q=${encodeURIComponent(title)}`);
+    const row = page.locator("tr", { hasText: title });
+    const select = row.getByRole("combobox");
+    await expect(select).toHaveValue("draft");
+    let saved = actionDone(page);
+    await select.selectOption("archived");
+    await saved;
+    await expect(row.getByRole("alert")).toHaveCount(0);
+    await page.reload();
+    await expect(page.locator("tr", { hasText: title }).getByRole("combobox")).toHaveValue("archived");
+
+    saved = actionDone(page);
+    await page.locator("tr", { hasText: title }).getByRole("combobox").selectOption("draft");
+    await saved;
+    await page.reload();
+    await expect(page.locator("tr", { hasText: title }).getByRole("combobox")).toHaveValue("draft");
+  } finally {
+    // Черновик и его файлы — прочь (deleteDraftItem), даже если тест упал посередине.
+    await page.goto(editUrl);
+    await page.getByRole("button", { name: "Удалить черновик" }).click();
+    await page.getByRole("button", { name: "Да, удалить" }).click();
+    await page.waitForURL(/\/admin\/items$/);
+  }
+});
+
+test("заявка: заметка и статус сохраняются", async ({ page }) => {
+  const inquiryId = crypto.randomUUID();
+  const { error } = await anonClient().from("inquiries").insert({
+    id: inquiryId, type: "question", customer_name: "E2E заметка", phone: "+70000000000", source: "e2e",
+  });
+  expect(error).toBeNull();
+
+  await loginAsOwner(page);
+  await page.goto("/admin/inquiries?type=question");
+  const card = page.locator(`[data-inquiry="${inquiryId}"]`);
+
+  // updateInquiryNote: «Сохранено» только по ответу ok; после перезагрузки заметка на месте.
+  const note = `перезвонить после 18:00 (e2e ${Date.now()})`;
+  await card.locator("textarea").fill(note);
+  await card.getByRole("button", { name: "Сохранить заметку" }).click();
+  await expect(card.getByText("Сохранено")).toBeVisible();
+  await expect(card.getByRole("alert")).toHaveCount(0);
+
+  // updateInquiryStatus: «Новая» → «Отказ».
+  const saved = actionDone(page);
+  await card.getByRole("combobox").selectOption("lost");
+  await saved;
+  await expect(card.getByRole("alert")).toHaveCount(0);
+
+  await page.reload();
+  const fresh = page.locator(`[data-inquiry="${inquiryId}"]`);
+  await expect(fresh.locator("textarea")).toHaveValue(note);
+  await expect(fresh.getByRole("combobox")).toHaveValue("lost");
+});
+
+test("отзывы: создание, правка, удаление; сохранение в устаревшей вкладке — «Отзыв не найден»", async ({ page, context }) => {
+  const name = `E2E Отзыв ${Date.now()}`;
+  await loginAsOwner(page);
+  await page.goto("/admin/testimonials");
+
+  // createTestimonial — без публикации: витрина не меняется.
+  await page.locator('input[name="author_name"]').fill(name);
+  await page.locator('textarea[name="text_ru"]').fill("Первая версия текста отзыва для проверки.");
+  await page.locator('input[name="source"]').fill("e2e");
+  await page.getByRole("button", { name: "Добавить" }).click();
+  const row = (p: import("@playwright/test").Page) => p.locator("li", { has: p.locator(`input[value="${name}"]`) });
+  await expect(row(page)).toBeVisible();
+
+  // updateTestimonial: после перезагрузки новый текст на месте.
+  const text = "Вторая версия текста отзыва, сохранённая e2e.";
+  await row(page).locator("textarea").fill(text);
+  await row(page).getByRole("button", { name: "Сохранить" }).click();
+  await expect(row(page).getByText("Сохранено")).toBeVisible();
+  await page.reload();
+  await expect(row(page).locator("textarea")).toHaveValue(text);
+
+  // Вторая вкладка того же владельца — со старым списком.
+  const stale = await context.newPage();
+  await stale.goto("/admin/testimonials");
+  await expect(row(stale)).toBeVisible();
+
+  // deleteTestimonial в первой вкладке.
+  page.once("dialog", (d) => d.accept());
+  await row(page).getByRole("button", { name: "Удалить" }).click();
+  await expect(row(page)).toHaveCount(0);
+  await page.reload();
+  await expect(row(page)).toHaveCount(0);
+
+  // Устаревшая вкладка: update задел 0 строк — не «Сохранено», а «не найден».
+  await row(stale).getByRole("button", { name: "Сохранить" }).click();
+  await expect(row(stale).getByRole("alert")).toHaveText("Отзыв не найден — обновите страницу.");
+  await expect(row(stale).getByText("Сохранено")).toHaveCount(0);
+  await stale.close();
+});
+
+test("журнал: обложка ставится и убирается", async ({ page }) => {
+  const slug = `e2e-oblozhka-${Date.now()}`;
+  await loginAsOwner(page);
+  await page.goto("/admin/journal/new");
+  await page.getByLabel("Заголовок", { exact: true }).fill("E2E обложка статьи");
+  await page.getByLabel("Адрес (slug)").fill(slug);
+  await page.getByLabel("Текст").fill("Текст статьи для проверки обложки.");
+  await page.getByRole("button", { name: "Сохранить" }).click();
+  await page.waitForURL(/\/admin\/journal\/[0-9a-f-]+\/edit$/);
+
+  const png = await page.evaluate(() => {
+    const c = document.createElement("canvas");
+    c.width = 160;
+    c.height = 90;
+    c.getContext("2d")!.fillRect(0, 0, 160, 90);
+    return c.toDataURL("image/png").split(",")[1];
+  });
+  const cover = page.locator("section", { has: page.getByRole("heading", { name: "Обложка" }) });
+  // setJournalCover(путь): после перезагрузки обложка на месте.
+  await cover.locator('input[type="file"]').setInputFiles({
+    name: "cover.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(png, "base64"),
+  });
+  await expect(cover.getByRole("button", { name: "Убрать" })).toBeVisible();
+  await expect(cover.getByRole("alert")).toHaveCount(0);
+  await page.reload();
+  await expect(cover.getByRole("button", { name: "Убрать" })).toBeVisible();
+  await expect(cover.locator("img")).toHaveCount(1);
+
+  // setJournalCover(null): обложка снята и после перезагрузки.
+  page.once("dialog", (d) => d.accept());
+  await cover.getByRole("button", { name: "Убрать" }).click();
+  await expect(cover.getByText("Своей обложки нет")).toBeVisible();
+  await page.reload();
+  await expect(cover.getByText("Своей обложки нет")).toBeVisible();
+  await expect(cover.locator("img")).toHaveCount(0);
+});
+
+/** Поле формы предмета по имени. */
+const field = (page: import("@playwright/test").Page, name: string) => page.locator(`[name="${name}"]`).first();
+
+/** Черновик предмета через форму «Новый предмет»; возвращает адрес редактора. */
+async function createDraft(page: import("@playwright/test").Page, title: string, slug = ""): Promise<string> {
+  await page.goto("/admin/items/new");
+  await field(page, "title_ru").fill(title);
+  if (slug) await field(page, "slug").fill(slug);
+  await page.getByRole("button", { name: "Создать" }).click();
+  await page.waitForURL(/\/admin\/items\/[0-9a-f-]+\/edit$/);
+  return page.url();
+}
+
+/** Вернуть предмет в черновик и удалить его (deleteDraftItem) — даже если тест упал посередине. */
+async function removeDraft(page: import("@playwright/test").Page, editUrl: string): Promise<void> {
+  await page.goto(editUrl);
+  if ((await field(page, "status").inputValue()) !== "draft") {
+    await field(page, "status").selectOption("draft");
+    const done = actionDone(page);
+    await page.getByRole("button", { name: "Сохранить" }).click();
+    await done;
+    await page.reload();
+  }
+  await page.getByRole("button", { name: "Удалить черновик" }).click();
+  await page.getByRole("button", { name: "Да, удалить" }).click();
+  await page.waitForURL(/\/admin\/items$/);
+}
+
+test("предмет: после «Сохранено» списки показывают сохранённое, второе сохранение его не откатывает (C-01)", async ({ page }) => {
+  await loginAsOwner(page);
+  const editUrl = await createDraft(page, `e2e-списки-${Date.now()}`);
+  try {
+    const category = await field(page, "category_id").locator("option").nth(1).getAttribute("value");
+    expect(category).toBeTruthy();
+    // «Архив», а не «В наличии»: предмет не появляется в каталоге, который читают спеки витрины.
+    await field(page, "status").selectOption("archived");
+    await field(page, "category_id").selectOption(category!);
+    await field(page, "condition").selectOption("good");
+    await field(page, "currency").selectOption("EUR");
+    let done = actionDone(page);
+    await page.getByRole("button", { name: "Сохранить" }).click();
+    await done;
+    await expect(page.getByText(/^Сохранено/)).toBeVisible();
+    const expectSaved = async () => {
+      await expect(field(page, "status")).toHaveValue("archived");
+      await expect(field(page, "category_id")).toHaveValue(category!);
+      await expect(field(page, "condition")).toHaveValue("good");
+      await expect(field(page, "currency")).toHaveValue("EUR");
+    };
+    await expectSaved();
+
+    // Опечатка в тексте и повторное «Сохранить» не возвращают старые значения списков.
+    await field(page, "subtitle_ru").fill("Подзаголовок e2e");
+    done = actionDone(page);
+    await page.getByRole("button", { name: "Сохранить" }).click();
+    await done;
+    await expect(page.getByText(/^Сохранено/)).toBeVisible();
+    await expectSaved();
+    await page.reload();
+    await expectSaved();
+    await expect(field(page, "subtitle_ru")).toHaveValue("Подзаголовок e2e");
+  } finally {
+    await removeDraft(page, editUrl);
+  }
+});
+
+test("предмет: ошибка на сервере не стирает введённое (C-02)", async ({ page }) => {
+  await loginAsOwner(page);
+  await page.goto("/admin/items/new");
+  const ts = Date.now();
+  const text: Record<string, string> = {
+    title_ru: `e2e-ошибка-${ts}`,
+    subtitle_ru: "Подзаголовок",
+    slug: `e2e-oshibka-${ts}`,
+    description_ru: "Описание предмета для проверки формы.",
+    provenance_ru: "Частное собрание",
+    year_made_text: "около 1880",
+    year_made_from: "1870",
+    year_made_to: "1890",
+    condition_note_ru: "Мелкие потёртости.",
+    length_mm: "110",
+    width_mm: "120",
+    height_mm: "130",
+    depth_mm: "140",
+    diameter_mm: "150",
+    weight_g: "1600",
+    // Цена при отмеченной «по запросу» — серверная проверка отклонит сохранение.
+    price: "1",
+    seo_title: "SEO заголовок",
+    seo_description: "SEO описание",
+  };
+  for (const [name, value] of Object.entries(text)) await field(page, name).fill(value);
+  const selects: Record<string, string> = { condition: "good", currency: "USD", status: "in_stock" };
+  for (const name of ["category_id", "era_id", "maker_id"]) {
+    const v = await field(page, name).locator("option").nth(1).getAttribute("value");
+    if (v) selects[name] = v;
+  }
+  for (const [name, value] of Object.entries(selects)) await field(page, name).selectOption(value);
+  const material = page.locator('input[name="material_ids"]').first();
+  const technique = page.locator('input[name="technique_ids"]').first();
+  await material.check();
+  await technique.check();
+  await field(page, "is_featured").check();
+  await expect(field(page, "price_on_request")).toBeChecked();
+
+  const done = actionDone(page);
+  await page.getByRole("button", { name: "Создать" }).click();
+  await done;
+  await expect(page.getByText("Цена «по запросу»: оставьте поле «Цена» пустым.").first()).toBeVisible();
+  await expect(page).toHaveURL(/\/admin\/items\/new$/);
+
+  for (const [name, value] of Object.entries(text)) await expect(field(page, name), name).toHaveValue(value);
+  for (const [name, value] of Object.entries(selects)) await expect(field(page, name), name).toHaveValue(value);
+  await expect(material).toBeChecked();
+  await expect(technique).toBeChecked();
+  await expect(field(page, "is_featured")).toBeChecked();
+  await expect(field(page, "price_on_request")).toBeChecked();
+  // Ошибка — у самого поля: оно помечено и связано с текстом ошибки.
+  await expect(field(page, "price")).toHaveAttribute("aria-invalid", "true");
+});
+
+test("адрес (slug): кириллица и пробелы становятся латиницей, «..» и «/» не проходят (C-04, D-04)", async ({ page }) => {
+  const ts = Date.now();
+  await loginAsOwner(page);
+  // Предмет: «Ваза Мейсен …» → vaza-meisen-…; «e2e/../…» → e2e-….
+  const editUrl = await createDraft(page, `e2e-адрес-${ts}`, `Ваза Мейсен ${ts}`);
+  try {
+    await expect(field(page, "slug")).toHaveValue(`vaza-meisen-${ts}`);
+    await field(page, "slug").fill(`e2e/../${ts}`);
+    const done = actionDone(page);
+    await page.getByRole("button", { name: "Сохранить" }).click();
+    await done;
+    await expect(page.getByText(/^Сохранено/)).toBeVisible();
+    await expect(field(page, "slug")).toHaveValue(`e2e-${ts}`);
+    await page.reload();
+    await expect(field(page, "slug")).toHaveValue(`e2e-${ts}`);
+  } finally {
+    await removeDraft(page, editUrl);
+  }
+
+  // Справочник: эпоха с адресом «Ваза Мейсен …» — лендинг /era/vaza-meisen-… отвечает 200.
+  page.on("dialog", (d) => d.accept());
+  await page.goto("/admin/taxonomy");
+  const eras = page.locator("section", { has: page.getByRole("heading", { name: "Эпохи" }) });
+  const name = `e2e эпоха ${ts}`;
+  await eras.getByPlaceholder("Новое значение").fill(name);
+  await eras.getByRole("button", { name: "+" }).click();
+  const term = eras.locator("[data-term]", { has: page.locator(`input[value="${name}"]`) });
+  await expect(term).toBeVisible();
+  try {
+    await term.getByTitle("Подробнее").click();
+    await term.getByLabel("slug (ЧПУ)").fill(`Ваза Мейсен ${ts}`);
+    await term.getByRole("button", { name: "Сохранить" }).click();
+    const saved = eras.locator(`[data-term="eras:vaza-meisen-${ts}"]`);
+    await expect(saved).toBeVisible();
+    // data-term берётся из props; поле адреса — из состояния строки: после сохранения строка
+    // смонтирована заново и показывает сохранённый адрес, а не введённую кириллицу.
+    await saved.getByTitle("Подробнее").click();
+    await expect(saved.getByLabel("slug (ЧПУ)")).toHaveValue(`vaza-meisen-${ts}`);
+    expect((await page.request.get(`/era/vaza-meisen-${ts}`)).status()).toBe(200);
+  } finally {
+    await page.goto("/admin/taxonomy");
+    const row = eras.locator("[data-term]", { has: page.locator(`input[value="${name}"]`) });
+    await row.getByTitle("Удалить").click();
+    await expect(row).toHaveCount(0);
+  }
+});
+
+test("журнал: смена обложки не стирает несохранённый ввод; после сохранения — сохранённое", async ({ page }) => {
+  const ts = Date.now();
+  await loginAsOwner(page);
+  await page.goto("/admin/journal/new");
+  await page.getByLabel("Заголовок", { exact: true }).fill(`E2E ввод и обложка ${ts}`);
+  // Кириллица в адресе статьи становится латиницей (общее правило адреса).
+  await page.getByLabel("Адрес (slug)").fill(`Статья Обложка ${ts}`);
+  await page.getByRole("button", { name: "Сохранить" }).click();
+  await page.waitForURL(/\/admin\/journal\/[0-9a-f-]+\/edit$/);
+  await expect(page.getByLabel("Адрес (slug)")).toHaveValue(`statya-oblozhka-${ts}`);
+
+  // Несохранённые правки, затем обложка: setJournalCover меняет updated_at и обновляет страницу.
+  const title = page.getByLabel("Заголовок", { exact: true });
+  const featured = page.getByLabel("В «Топе журнала» на главной");
+  await title.fill(`Несохранённый заголовок ${ts}`);
+  await featured.check();
+  const png = await page.evaluate(() => {
+    const c = document.createElement("canvas");
+    c.width = 160;
+    c.height = 90;
+    c.getContext("2d")!.fillRect(0, 0, 160, 90);
+    return c.toDataURL("image/png").split(",")[1];
+  });
+  const cover = page.locator("section", { has: page.getByRole("heading", { name: "Обложка" }) });
+  await cover.locator('input[type="file"]').setInputFiles({
+    name: "cover.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(png, "base64"),
+  });
+  await expect(cover.getByRole("button", { name: "Убрать" })).toBeVisible();
+  await expect(cover.locator("img")).toHaveCount(1);
+  await expect(title).toHaveValue(`Несохранённый заголовок ${ts}`);
+  await expect(featured).toBeChecked();
+
+  // Настоящее сохранение: форма показывает сохранённое (адрес — уже латиницей) и без перезагрузки.
+  await page.getByLabel("Адрес (slug)").fill(`Вторая Версия ${ts}`);
+  await page.getByRole("button", { name: "Сохранить" }).click();
+  await expect(page.getByRole("status")).toHaveText("Сохранено");
+  await expect(page.getByLabel("Адрес (slug)")).toHaveValue(`vtoraya-versiya-${ts}`);
+  await expect(title).toHaveValue(`Несохранённый заголовок ${ts}`);
+  await expect(featured).toBeChecked();
+  await page.reload();
+  await expect(page.getByLabel("Адрес (slug)")).toHaveValue(`vtoraya-versiya-${ts}`);
+  await expect(page.getByLabel("Заголовок", { exact: true })).toHaveValue(`Несохранённый заголовок ${ts}`);
+  await expect(page.getByLabel("В «Топе журнала» на главной")).toBeChecked();
+});

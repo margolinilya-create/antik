@@ -1,10 +1,11 @@
 import { test, expect, type Page } from "@playwright/test";
+import { firstItemPath, firstJournalPath } from "./helpers";
 
 // Pre-dismiss the cookie banner so it doesn't overlay the footer in snapshots.
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     try {
-      localStorage.setItem("antik-cookie-consent", "1");
+      localStorage.setItem("antik-cookie-consent", "all");
     } catch {
       /* ignore */
     }
@@ -42,7 +43,7 @@ test("visual: brand page", async ({ page }) => {
 });
 
 test("visual: item page", async ({ page }) => {
-  await page.goto("/item/samovar-ryumka-batashev");
+  await page.goto(await firstItemPath(page));
   await snapshot(page, "item.png");
 });
 
@@ -50,4 +51,17 @@ test("visual: home (mobile)", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await snapshot(page, "home-mobile.png");
+});
+
+test("visual: item page (mobile)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(await firstItemPath(page));
+  // Липкая панель на полностраничном снимке встаёт в произвольное место — убираем.
+  await page.addStyleTag({ content: "[data-sticky-cta]{display:none!important}" });
+  await snapshot(page, "item-mobile.png");
+});
+
+test("visual: journal post", async ({ page }) => {
+  await page.goto(await firstJournalPath(page));
+  await snapshot(page, "journal.png");
 });

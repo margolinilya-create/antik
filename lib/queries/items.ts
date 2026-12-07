@@ -1,6 +1,9 @@
 import "server-only";
+import { cache } from "react";
 import { createStaticClient } from "@/lib/supabase/static";
 import { isSupabaseConfigured } from "@/lib/env";
+import { orderImages } from "@/lib/images/order";
+import { SITEMAP_ROW_LIMIT, fetchAllRows, must, mustMaybe } from "@/lib/queries/result";
 import type {
   ItemDetail,
   ItemListRow,
@@ -16,6 +19,9 @@ const EMPTY_FACETS: Facets = {
   price: null,
 };
 
+/** Опубликованные статусы: предмет виден на витрине (проданные тоже, §2.2). */
+const LIVE_STATUSES = ["in_stock", "reserved", "sold"];
+
 export interface SearchFilters {
   q?: string;
   category?: string;
@@ -30,85 +36,100 @@ export interface SearchFilters {
   offset?: number;
 }
 
-/** Faceted search via the single `search_items` RPC. */
+/**
+ * Faceted search via the single `search_items` RPC. Сбой БД — исключение (не «каталог пуст»);
+ * пустой `items` — обычный пустой результат.
+ */
 export async function searchItems(filters: SearchFilters): Promise<SearchResult> {
   if (!isSupabaseConfigured) {
     return { items: [], total: 0, facets: EMPTY_FACETS };
   }
   const supabase = createStaticClient();
-  const { data, error } = await supabase.rpc("search_items", { filters });
-  if (error || !data) {
-    return { items: [], total: 0, facets: EMPTY_FACETS };
-  }
-  return data as unknown as SearchResult;
+  const result = await supabase.rpc("search_items", { filters });
+  return must("items.search", result) as unknown as SearchResult;
 }
 
-/** Sold items for the «Архив проданного» (social proof). */
-export async function listSoldItems(limit = 24): Promise<ItemListRow[]> {
-  if (!isSupabaseConfigured) return [];
-  const supabase = createStaticClient();
-  const { data } = await supabase
-    .from("items")
-    .select(
-      `id, slug, title_ru, subtitle_ru, price, currency, price_on_request, status,
-       category:categories(name_ru), maker:makers(name_ru),
-       images:item_images(storage_path, alt_ru, width, height, blurhash, is_primary, sort_order)`,
-    )
-    .eq("status", "sold")
-    .order("sold_at", { ascending: false })
-    .limit(limit);
-
-  return ((data as Record<string, unknown>[]) ?? []).map((row) => {
-    const imgs = (row.images as (ItemDetail["images"][number] & { is_primary?: boolean; sort_order?: number })[]) ?? [];
-    const cover = [...imgs].sort(
-      (a, b) => Number(b.is_primary) - Number(a.is_primary) || (a.sort_order ?? 0) - (b.sort_order ?? 0),
-    )[0];
-    const one = (v: unknown) => (Array.isArray(v) ? v[0] : v) as { name_ru: string } | null;
-    return {
-      id: row.id,
-      slug: row.slug,
-      title_ru: row.title_ru,
-      subtitle_ru: row.subtitle_ru ?? null,
-      price: row.price ?? null,
-      currency: row.currency,
-      price_on_request: row.price_on_request,
-      status: row.status,
-      category: one(row.category)?.name_ru ?? null,
-      era: null,
-      maker: one(row.maker)?.name_ru ?? null,
-      image: cover
-        ? {
-            storage_path: cover.storage_path,
-            alt_ru: cover.alt_ru,
-            width: cover.width,
-            height: cover.height,
-            blurhash: cover.blurhash,
-          }
-        : null,
-    } as ItemListRow;
-  });
-}
-
-/** All published slugs for generateStaticParams / sitemap. */
+/** All published slugs for generateStaticParams / sitemap — постранично, без усечения. */
 export async function getPublishedSlugs(): Promise<{ slug: string; updated_at: string }[]> {
   if (!isSupabaseConfigured) return [];
   const supabase = createStaticClient();
-  const { data } = await supabase
-    .from("items")
-    .select("slug, updated_at")
-    .in("status", ["in_stock", "reserved", "sold"]);
-  return data ?? [];
+  return fetchAllRows(
+    "items.slugs",
+    (from, to) =>
+      supabase
+        .from("items")
+        .select("slug, updated_at")
+        .in("status", LIVE_STATUSES)
+        .order("slug")
+        .range(from, to),
+    SITEMAP_ROW_LIMIT,
+  );
 }
 
-/** Single item detail by slug, with joined taxonomy + images. */
-export async function getItemBySlug(slug: string): Promise<ItemDetail | null> {
+/**
+ * Предметы лендинга раздела / эпохи / мастера. Мемоизирован на запрос (аргументы — примитивы):
+ * generateMetadata (robots по `total`) и страница видят один ответ. Сбой — исключение.
+ */
+export const getLandingItems = cache(
+  (kind: "category" | "era" | "maker", slug: string): Promise<SearchResult> =>
+    searchItems({ [kind]: slug, limit: 48 }),
+);
+
+/**
+ * Страница каталога: тот же запрос для generateMetadata (canonical и robots зависят от `total`)
+ * и для страницы. Ключ — JSON фильтров: `cache()` сравнивает аргументы по значению только у примитивов.
+ */
+export const searchCatalog = cache(
+  (filtersJson: string): Promise<SearchResult> => searchItems(JSON.parse(filtersJson) as SearchFilters),
+);
+
+export interface SitemapItem {
+  slug: string;
+  updated_at: string;
+  /** Пути фото в bucket в порядке витрины (обложка первой). */
+  images: string[];
+}
+
+type SitemapItemRow = {
+  slug: string;
+  updated_at: string;
+  images: { storage_path: string; sort_order: number | null; is_primary: boolean | null }[] | null;
+};
+
+/** Опубликованные предметы для sitemap: slug, дата правки и фото — постранично, без усечения. */
+export async function getSitemapItems(): Promise<SitemapItem[]> {
+  if (!isSupabaseConfigured) return [];
+  const supabase = createStaticClient();
+  const rows = await fetchAllRows<SitemapItemRow>(
+    "items.sitemap",
+    (from, to) =>
+      supabase
+        .from("items")
+        .select("slug, updated_at, images:item_images(storage_path, sort_order, is_primary)")
+        .in("status", LIVE_STATUSES)
+        .order("slug")
+        .range(from, to),
+    SITEMAP_ROW_LIMIT,
+  );
+  return rows.map((r) => ({
+    slug: r.slug,
+    updated_at: r.updated_at,
+    images: orderImages(r.images ?? []).map((i) => i.storage_path),
+  }));
+}
+
+/**
+ * Single item detail by slug, with joined taxonomy + images. `null` — предмета нет (404);
+ * сбой БД — исключение. Мемоизирован на запрос: generateMetadata и страница видят один ответ.
+ */
+export const getItemBySlug = cache(async (slug: string): Promise<ItemDetail | null> => {
   if (!isSupabaseConfigured) return null;
   const supabase = createStaticClient();
-  const { data, error } = await supabase
+  const result = await supabase
     .from("items")
     .select(
       `id, slug, title_ru, subtitle_ru, description_ru, condition, condition_note_ru,
-       provenance_ru, year_made_text, height_mm, width_mm, depth_mm, diameter_mm,
+       provenance_ru, year_made_text, year_made_from, year_made_to, length_mm, height_mm, width_mm, depth_mm, diameter_mm,
        weight_g, price, currency, price_on_request, status, seo_title, seo_description,
        updated_at,
        category:categories(slug, name_ru),
@@ -116,12 +137,13 @@ export async function getItemBySlug(slug: string): Promise<ItemDetail | null> {
        maker:makers(slug, name_ru),
        materials:item_materials(materials(slug, name_ru)),
        techniques:item_techniques(techniques(slug, name_ru)),
-       images:item_images(storage_path, alt_ru, width, height, blurhash)`,
+       images:item_images(storage_path, alt_ru, width, height, blurhash, blur_data_url, sort_order, is_primary)`,
     )
     .eq("slug", slug)
-    .single();
+    .maybeSingle();
 
-  if (error || !data) return null;
+  const data = mustMaybe("items.bySlug", result);
+  if (!data) return null;
 
   // Flatten Supabase's nested join shape into our ItemDetail.
   const row = data as Record<string, unknown>;
@@ -132,9 +154,9 @@ export async function getItemBySlug(slug: string): Promise<ItemDetail | null> {
     maker: pickOne(row.maker),
     materials: flattenJoin(row.materials, "materials"),
     techniques: flattenJoin(row.techniques, "techniques"),
-    images: (row.images as ItemDetail["images"]) ?? [],
+    images: orderImages((row.images as ItemDetail["images"]) ?? []),
   } as ItemDetail;
-}
+});
 
 function pickOne<T>(value: unknown): T | null {
   if (!value) return null;

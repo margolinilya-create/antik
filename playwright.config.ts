@@ -5,14 +5,21 @@ import { existsSync } from "node:fs";
 const PORT = 4187;
 const BASE = `http://127.0.0.1:${PORT}`;
 
-// Locally use the container's pre-installed Chromium; in CI (where this path
-// does not exist) fall back to Playwright's own installed browser.
-const CONTAINER_CHROME = "/opt/pw-browsers/chromium-1194/chrome-linux/chrome";
-const CHROME = existsSync(CONTAINER_CHROME) ? CONTAINER_CHROME : undefined;
+// Locally use the container's pre-installed Chromium; in CI (where these paths
+// do not exist) fall back to Playwright's own installed browser.
+// `/opt/pw-browsers/chromium` — stable symlink to whatever revision the
+// container ships (its number drifts away from the one @playwright/test pins);
+// the revision-specific path is kept for older container images.
+const CONTAINER_CHROMES = [
+  "/opt/pw-browsers/chromium",
+  "/opt/pw-browsers/chromium-1194/chrome-linux/chrome",
+];
+const CHROME = CONTAINER_CHROMES.find((p) => existsSync(p));
 const launchOptions = CHROME ? { executablePath: CHROME } : {};
 
 export default defineConfig({
   testDir: "./tests/e2e",
+  globalSetup: "./tests/e2e/global-setup.ts",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: 0,

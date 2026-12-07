@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { BrandListItem } from "@/lib/queries/makers";
+import { formatItemCount } from "@/lib/format";
 
 /**
  * «Имена и мастера» — designer/maker spotlight (à la Puces «Icons of Design»).
@@ -9,7 +10,7 @@ export function MakerSpotlight({ makers }: { makers: BrandListItem[] }) {
   if (makers.length === 0) return null;
   return (
     <section>
-      <div className="mb-8 flex items-end justify-between">
+      <div className="mb-8 flex items-end justify-between gap-6">
         <div>
           <p className="eyebrow text-accent">Имена и мастера</p>
           <h2 className="mt-2 font-display text-2xl font-medium tracking-tight sm:text-3xl">
@@ -18,7 +19,7 @@ export function MakerSpotlight({ makers }: { makers: BrandListItem[] }) {
         </div>
         <Link
           href="/brands"
-          className="link-underline pb-1 text-xs font-medium uppercase tracking-[0.18em] text-muted hover:text-ink"
+          className="link-underline shrink-0 whitespace-nowrap pb-1 text-xs font-medium uppercase tracking-[0.18em] text-muted hover:text-ink"
         >
           Все имена →
         </Link>
@@ -42,7 +43,7 @@ export function MakerSpotlight({ makers }: { makers: BrandListItem[] }) {
               </p>
             )}
             <span className="mt-4 text-[0.7rem] uppercase tracking-[0.14em] text-accent">
-              {m.item_count > 0 ? `${m.item_count} предметов →` : "Подробнее →"}
+              {m.item_count > 0 ? `${formatItemCount(m.item_count)} →` : "Подробнее →"}
             </span>
           </Link>
         ))}

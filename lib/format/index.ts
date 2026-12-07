@@ -20,21 +20,52 @@ export function formatPrice(
   }).format(price);
 }
 
-/** Dimensions in mm -> human "В 45 × Ш 20 см" (converted to cm). */
+/**
+ * Dimensions in mm -> "52 × 30 × 18 см" (converted to cm).
+ * Order is длина × ширина × высота × глубина; only filled values appear.
+ * Буквенные префиксы не используются — диаметр помечен знаком ⌀, иначе
+ * одинокое число было бы неоднозначным.
+ */
 export function formatDimensions(d: {
-  height_mm?: number | null;
+  length_mm?: number | null;
   width_mm?: number | null;
+  height_mm?: number | null;
   depth_mm?: number | null;
   diameter_mm?: number | null;
 }): string | null {
-  const parts: string[] = [];
   const cm = (mm: number) => (mm / 10).toLocaleString("ru-RU");
-  if (d.height_mm) parts.push(`В ${cm(d.height_mm)}`);
-  if (d.width_mm) parts.push(`Ш ${cm(d.width_mm)}`);
-  if (d.depth_mm) parts.push(`Г ${cm(d.depth_mm)}`);
+  const parts = [d.length_mm, d.width_mm, d.height_mm, d.depth_mm]
+    .filter((mm): mm is number => Boolean(mm))
+    .map(cm);
   if (d.diameter_mm) parts.push(`⌀ ${cm(d.diameter_mm)}`);
   if (parts.length === 0) return null;
   return `${parts.join(" × ")} см`;
+}
+
+/** Вес: до килограмма — в граммах, дальше — в килограммах с запятой: «850 г», «1,234 кг». */
+export function formatWeight(g: number | null | undefined): string | null {
+  if (!g || g <= 0) return null;
+  if (g < 1000) return `${g.toLocaleString("ru-RU")} г`;
+  return `${(g / 1000).toLocaleString("ru-RU", { maximumFractionDigits: 3 })} кг`;
+}
+
+const ITEM_FORMS = { one: "предмет", few: "предмета", many: "предметов", other: "предметов" } as const;
+
+/** «1 предмет», «2 предмета», «5 предметов» — по правилам русского (Intl.PluralRules). */
+export function formatItemCount(n: number): string {
+  const rule = new Intl.PluralRules("ru-RU").select(n) as keyof typeof ITEM_FORMS;
+  return `${n} ${ITEM_FORMS[rule] ?? ITEM_FORMS.many}`;
+}
+
+/**
+ * «Датировка» — одна строка вместо пары «Эпоха» / «Год создания».
+ * Год точнее, поэтому он в приоритете; эпоха — запасной вариант.
+ */
+export function formatDating(d: {
+  year_made_text?: string | null;
+  era?: { name_ru: string } | null;
+}): string | null {
+  return d.year_made_text?.trim() || d.era?.name_ru || null;
 }
 
 export const conditionLabel: Record<ConditionGrade, string> = {
@@ -53,3 +84,13 @@ export const statusLabel: Record<ItemStatus, string> = {
   sold: "Продано",
   archived: "В архиве",
 };
+
+/** Дата записи из БД (UTC) по московскому времени: "7 декабря 2026" в админке, а не дата по часовому поясу сервера. */
+export function formatDateMsk(iso: string | Date): string {
+  return new Date(iso).toLocaleDateString("ru-RU", { timeZone: "Europe/Moscow" });
+}
+
+/** Дата и время записи из БД по московскому времени. */
+export function formatDateTimeMsk(iso: string | Date): string {
+  return new Date(iso).toLocaleString("ru-RU", { timeZone: "Europe/Moscow" });
+}

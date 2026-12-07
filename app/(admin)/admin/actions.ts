@@ -2,68 +2,67 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { getAdminUser } from "@/lib/supabase/auth";
+import { ensureAdmin } from "@/lib/supabase/auth";
+import { revalidateItem, type ItemBefore } from "@/lib/admin/revalidate";
 import { itemSchema } from "@/lib/validation/item";
-import { collectionSchema } from "@/lib/validation/collection";
-import { slugify } from "@/lib/utils";
+import { testimonialSchema, type TestimonialInput } from "@/lib/validation/testimonial";
+import { makerFieldsSchema, type MakerFieldsInput } from "@/lib/validation/taxonomy";
+import { moveId, orderImages } from "@/lib/images/order";
+import { fieldErrorsOf } from "@/lib/validation/text";
+import { SLUG_ERROR, parseSlugInput, slugFromTitle } from "@/lib/validation/slug";
+import { isUuid } from "@/lib/admin/ids";
+import { parseInquiryStatus } from "@/lib/admin/labels";
+import { pingIndexNow } from "@/lib/indexnow";
+import { isExpectedFailure, itemSaveError, taxonomySaveErrorMessage, violatedConstraint } from "@/lib/admin/errors";
 import { SEO_TAXONOMY, LANDING_TAXONOMY, type TaxonomyTable } from "@/lib/queries/admin";
+import { isBlurDataUrl } from "@/lib/images/blur";
+import { removeStorageFiles } from "@/lib/admin/storage";
+import { IMAGE_BUCKET } from "@/lib/images/upload";
+import { logError } from "@/lib/logger";
+import { errorCode } from "@/lib/log-code";
+import { formatItemCount } from "@/lib/format";
 import type { ItemStatus } from "@/types/database";
 
 export interface ActionState {
   ok?: boolean;
   error?: string;
+  /** Поле формы → текст ошибки: форма показывает его у самого поля (форма предмета). */
+  fieldErrors?: Record<string, string>;
 }
 
-type SupabaseServer = Awaited<ReturnType<typeof createClient>>;
-
-function one<T>(v: unknown): T | null {
-  if (!v) return null;
-  return (Array.isArray(v) ? (v[0] ?? null) : v) as T;
-}
-
-/** Revalidate the always-affected public surfaces. */
-function revalidatePublic(slug?: string) {
-  revalidatePath("/");
-  revalidatePath("/catalog");
-  revalidatePath("/sitemap.xml");
-  if (slug) revalidatePath(`/item/${slug}`);
-}
-
-/** Revalidate a category/era landing page by slug (ISR-cached). */
-function revalidateTaxonomy(categorySlug?: string | null, eraSlug?: string | null) {
-  if (categorySlug) revalidatePath(`/category/${categorySlug}`);
-  if (eraSlug) revalidatePath(`/era/${eraSlug}`);
-}
+/** «Строки нет»: устаревший id, чужая запись под RLS или неверный id из клиента. */
+const ITEM_NOT_FOUND = "Предмет не найден — обновите страницу.";
+const INQUIRY_NOT_FOUND = "Заявка не найдена — обновите страницу.";
+const IMAGE_NOT_FOUND = "Фото не найдено — обновите страницу.";
+const TERM_NOT_FOUND = "Запись не найдена — обновите страницу.";
+const TESTIMONIAL_NOT_FOUND = "Отзыв не найден — обновите страницу.";
 
 /**
- * Revalidate every public surface an item appears on, resolving its slug and
- * category/era landing slugs from the DB so callers only need the item id.
- * Item listings on /, /catalog, /item/[slug], /category/[slug], /era/[slug]
- * are all ISR-cached and must be invalidated on any item mutation.
+ * PostgREST не считает ошибкой update / delete, который не задел ни одной строки (RLS, устаревший id):
+ * такие действия просят точное число строк ({ count: "exact" }) и при нуле отвечают «не найден…».
+ * В журнал — только неожиданные сбои (lib/admin/errors.ts), и только scope и код.
  */
-async function revalidateItem(supabase: SupabaseServer, itemId: string) {
-  const { data } = await supabase
-    .from("items")
-    .select("slug, category:categories(slug), era:eras(slug)")
-    .eq("id", itemId)
-    .single();
-  const row = data as {
-    slug: string;
-    category: { slug: string } | { slug: string }[] | null;
-    era: { slug: string } | { slug: string }[] | null;
-  } | null;
-  revalidatePublic(row?.slug);
-  revalidateTaxonomy(
-    one<{ slug: string }>(row?.category)?.slug,
-    one<{ slug: string }>(row?.era)?.slug,
-  );
-}
+const unexpected = (error: unknown): boolean => !isExpectedFailure(errorCode(error));
 
-async function ensureAdmin() {
-  const admin = await getAdminUser();
-  if (!admin) throw new Error("forbidden");
-  return admin;
+/** Таблицы справочников: имя таблицы приходит от клиента, в запрос идёт только из белого списка. */
+const TAXONOMY_TABLES: readonly string[] = ["categories", "eras", "materials", "techniques", "makers"];
+const isTaxonomyTable = (t: unknown): t is TaxonomyTable => typeof t === "string" && TAXONOMY_TABLES.includes(t);
+
+/** Лендинг справочника (ревалидация и IndexNow); у материалов и техник лендингов нет. */
+const TAXONOMY_LANDING: Partial<Record<TaxonomyTable, string>> = {
+  categories: "/category/",
+  eras: "/era/",
+  makers: "/maker/",
+};
+
+/**
+ * Колонка «Разделы» в подвале витрины (`listFooterCategories`) есть на каждой ISR-странице:
+ * правка, создание или удаление раздела сбрасывает layout витрины целиком.
+ */
+function revalidateFooterSections(table: TaxonomyTable): void {
+  if (table === "categories") revalidatePath("/", "layout");
 }
 
 /** Create or update an item. Hidden `id` decides which. */
@@ -78,6 +77,8 @@ export async function saveItem(
   }
 
   const id = (formData.get("id") as string) || null;
+  // id приходит из формы: не uuid — ни чтения до сохранения, ни save_item.
+  if (id !== null && !isUuid(id)) return { error: ITEM_NOT_FOUND };
   const parsed = itemSchema.safeParse({
     title_ru: formData.get("title_ru"),
     slug: formData.get("slug"),
@@ -92,6 +93,7 @@ export async function saveItem(
     year_made_text: formData.get("year_made_text"),
     year_made_from: formData.get("year_made_from"),
     year_made_to: formData.get("year_made_to"),
+    length_mm: formData.get("length_mm"),
     height_mm: formData.get("height_mm"),
     width_mm: formData.get("width_mm"),
     depth_mm: formData.get("depth_mm"),
@@ -109,95 +111,101 @@ export async function saveItem(
   });
 
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Проверьте поля" };
+    const fieldErrors = fieldErrorsOf(parsed.error.issues);
+    const messages = Object.values(fieldErrors);
+    // Одно поле — его текст и у кнопки; несколько — сводка у кнопки, тексты у полей.
+    const error = messages.length === 1 ? messages[0] : `Проверьте отмеченные поля (${messages.length}).`;
+    return { error, fieldErrors };
   }
   const d = parsed.data;
+  // Пустой адрес — из названия; название без букв и цифр адреса не даёт.
+  const slug = d.slug ?? slugFromTitle(d.title_ru);
+  if (!slug) return { error: SLUG_ERROR, fieldErrors: { slug: SLUG_ERROR } };
   const supabase = await createClient();
-
-  const slug = d.slug || slugify(d.title_ru);
   const { material_ids, technique_ids, ...itemFields } = d;
-  const record: Record<string, unknown> = { ...itemFields, slug };
-
-  // Preserve original publish/sold timestamps: stamp only on the first
-  // transition into the status, never overwrite an existing value on re-save.
-  let existing: { published_at: string | null; sold_at: string | null } | null = null;
+  // Адрес до сохранения: при смене slug опубликованного предмета IndexNow узнаёт и старый (308).
+  // Не прочитали — только журнал: сохранение важнее пинга.
+  let before: ItemBefore | null = null;
   if (id) {
-    const { data } = await supabase
-      .from("items")
-      .select("published_at, sold_at")
-      .eq("id", id)
-      .single();
-    existing = (data as { published_at: string | null; sold_at: string | null }) ?? null;
+    const { data, error: beforeError } = await supabase.from("items").select("slug, status").eq("id", id).maybeSingle();
+    // Своё сообщение: сбой этого чтения не путается в журнале с отказом самого сохранения.
+    if (beforeError) logError("saveItem prefetch failed", { scope: "saveItem", code: errorCode(beforeError) });
+    before = (data as ItemBefore | null) ?? null;
   }
-  if (d.status === "in_stock" && !existing?.published_at) {
-    record.published_at = new Date().toISOString();
+  const { data: savedId, error } = await supabase.rpc("save_item", {
+    p_id: id,
+    // Все поля передаём явно: save_item сохраняет отсутствующие ключи,
+    // а очистка поля в форме должна дойти как явный null.
+    p_item: {
+      ...itemFields,
+      condition: d.condition ?? null,
+      slug,
+    },
+    p_material_ids: material_ids,
+    p_technique_ids: technique_ids,
+  });
+  if (error || !savedId) {
+    const failure = itemSaveError(error);
+    // CHECK без известного поля — ограничение, о котором форма не знает: в журнал, как сбой.
+    const unknownCheck = errorCode(error) === "23514" && !failure.field;
+    if (unexpected(error) || unknownCheck) logError("saveItem failed", { scope: "saveItem", code: errorCode(error) });
+    return failure.field ? { error: failure.error, fieldErrors: { [failure.field]: failure.error } } : { error: failure.error };
   }
-  if (d.status === "sold" && !existing?.sold_at) {
-    record.sold_at = new Date().toISOString();
-  }
+  const itemId = savedId as string;
 
-  let itemId = id;
-  if (id) {
-    const { error } = await supabase.from("items").update(record).eq("id", id);
-    if (error) return { error: slugError(error.message) };
-  } else {
-    const { data, error } = await supabase
-      .from("items")
-      .insert(record)
-      .select("id")
-      .single();
-    if (error) return { error: slugError(error.message) };
-    itemId = (data as { id: string }).id;
-  }
-
-  if (!itemId) return { error: "Не удалось сохранить" };
-
-  // Sync M2M (replace).
-  await supabase.from("item_materials").delete().eq("item_id", itemId);
-  if (material_ids.length > 0) {
-    await supabase
-      .from("item_materials")
-      .insert(material_ids.map((m) => ({ item_id: itemId, material_id: m })));
-  }
-  await supabase.from("item_techniques").delete().eq("item_id", itemId);
-  if (technique_ids.length > 0) {
-    await supabase
-      .from("item_techniques")
-      .insert(technique_ids.map((t) => ({ item_id: itemId, technique_id: t })));
-  }
-
-  await revalidateItem(supabase, itemId);
-
+  await revalidateItem(supabase, itemId, before);
   if (!id) redirect(`/admin/items/${itemId}/edit`);
   return { ok: true };
 }
 
-function slugError(msg: string): string {
-  if (msg.includes("duplicate") || msg.includes("unique")) {
-    return "Такой slug уже занят — измените название или укажите свой slug.";
-  }
-  return "Ошибка сохранения. Проверьте поля.";
-}
+/** Список файлов черновика за один запрос: по умолчанию Storage отдаёт 100, у предмета столько не бывает. */
+const DRAFT_FILES_LIMIT = 1000;
 
-export async function deleteItem(id: string, slug: string): Promise<void> {
-  await ensureAdmin();
+/**
+ * Жёсткое удаление — только для черновиков, которые ни разу не были на витрине.
+ * Опубликованное переводят в статус «Архив»: триггер БД запрещает удаление,
+ * а старый адрес ведёт в раздел (CLAUDE.md §2.2).
+ */
+export async function deleteDraftItem(id: string): Promise<ActionState> {
+  try {
+    await ensureAdmin();
+  } catch {
+    return { error: "Нет доступа" };
+  }
+  if (!isUuid(id)) return { error: ITEM_NOT_FOUND };
   const supabase = await createClient();
-  // Capture taxonomy slugs before the row is gone, to revalidate its landings.
-  const { data } = await supabase
+  const { data, error: readError } = await supabase
     .from("items")
-    .select("category:categories(slug), era:eras(slug)")
+    .select("published_at, status")
     .eq("id", id)
-    .single();
-  const row = data as {
-    category: { slug: string } | { slug: string }[] | null;
-    era: { slug: string } | { slug: string }[] | null;
-  } | null;
-  await supabase.from("items").delete().eq("id", id);
-  revalidatePublic(slug);
-  revalidateTaxonomy(
-    one<{ slug: string }>(row?.category)?.slug,
-    one<{ slug: string }>(row?.era)?.slug,
-  );
+    .maybeSingle();
+  if (readError) {
+    logError("deleteDraftItem failed", { scope: "deleteDraftItem", code: errorCode(readError) });
+    return { error: "Не удалось удалить черновик" };
+  }
+  const row = data as { published_at: string | null; status: ItemStatus } | null;
+  if (!row) return { error: ITEM_NOT_FOUND };
+  if (row.published_at || row.status !== "draft") {
+    return { error: "Опубликованный предмет нельзя удалить — переведите его в статус «Архив»." };
+  }
+  const { error, count } = await supabase.from("items").delete({ count: "exact" }).eq("id", id);
+  if (error) {
+    if (unexpected(error)) logError("deleteDraftItem failed", { scope: "deleteDraftItem", code: errorCode(error) });
+    return { error: "Не удалось удалить черновик" };
+  }
+  if (!count) return { error: ITEM_NOT_FOUND };
+  // Строка уже удалена: осиротевшие файлы невидимы, а осиротевшая строка — нет.
+  // Сбой с файлами — только в лог: черновик удалён, действие уводит в список.
+  const prefix = `items/${id}`;
+  const { data: files, error: listError } = await supabase.storage
+    .from(IMAGE_BUCKET)
+    .list(prefix, { limit: DRAFT_FILES_LIMIT });
+  if (listError || !files) {
+    logError("deleteDraftItem failed", { scope: "deleteDraftItem", code: errorCode(listError) });
+  } else {
+    await removeStorageFiles(supabase, files.map((f) => `${prefix}/${f.name}`), "deleteDraftItem");
+  }
+  revalidatePath("/admin/items");
   redirect("/admin/items");
 }
 
@@ -205,26 +213,24 @@ export async function setItemStatus(
   id: string,
   slug: string,
   status: ItemStatus,
-): Promise<void> {
-  await ensureAdmin();
+): Promise<ActionState> {
+  try {
+    await ensureAdmin();
+  } catch {
+    return { error: "Нет доступа" };
+  }
+  if (!isUuid(id)) return { error: ITEM_NOT_FOUND };
   const supabase = await createClient();
 
-  // Only stamp on the first transition into the status; preserve existing.
-  const { data } = await supabase
-    .from("items")
-    .select("published_at, sold_at")
-    .eq("id", id)
-    .single();
-  const prev = data as { published_at: string | null; sold_at: string | null } | null;
-
-  const patch: Record<string, unknown> = { status };
-  if (status === "sold" && !prev?.sold_at) patch.sold_at = new Date().toISOString();
-  if (status === "in_stock" && !prev?.published_at) {
-    patch.published_at = new Date().toISOString();
+  const { error, count } = await supabase.from("items").update({ status }, { count: "exact" }).eq("id", id);
+  if (error) {
+    if (unexpected(error)) logError("setItemStatus failed", { scope: "setItemStatus", code: errorCode(error) });
+    return { error: "Не удалось сменить статус. Попробуйте ещё раз." };
   }
-  await supabase.from("items").update(patch).eq("id", id);
+  if (!count) return { error: ITEM_NOT_FOUND };
   await revalidateItem(supabase, id);
   revalidatePath("/admin/items");
+  return { ok: true };
 }
 
 /** Register an uploaded image (file already in Storage via the browser client). */
@@ -234,6 +240,7 @@ export async function addItemImage(input: {
   alt_ru?: string | null;
   width?: number | null;
   height?: number | null;
+  blur_data_url?: string | null;
 }): Promise<ActionState> {
   try {
     await ensureAdmin();
@@ -242,16 +249,25 @@ export async function addItemImage(input: {
   }
   // Enforce the path convention server-side: an image must live under its
   // own item's prefix. Prevents registering an arbitrary storage object.
-  if (!input.storage_path.startsWith(`items/${input.item_id}/`)) {
+  if (
+    !isUuid(input.item_id) ||
+    typeof input.storage_path !== "string" ||
+    input.storage_path.includes("..") ||
+    !input.storage_path.startsWith(`items/${input.item_id}/`)
+  ) {
     return { error: "Недопустимый путь файла" };
   }
   const supabase = await createClient();
 
-  // First image becomes primary.
-  const { count } = await supabase
+  // First image becomes primary. Без числа фото новое молча стало бы обложкой — не вставляем.
+  const { count, error: countError } = await supabase
     .from("item_images")
     .select("id", { count: "exact", head: true })
     .eq("item_id", input.item_id);
+  if (countError) {
+    logError("addItemImage failed", { scope: "addItemImage", code: errorCode(countError) });
+    return { error: "Не удалось сохранить изображение" };
+  }
 
   const { error } = await supabase.from("item_images").insert({
     item_id: input.item_id,
@@ -259,84 +275,171 @@ export async function addItemImage(input: {
     alt_ru: input.alt_ru ?? null,
     width: input.width ?? null,
     height: input.height ?? null,
+    blur_data_url: isBlurDataUrl(input.blur_data_url) ? input.blur_data_url : null,
     sort_order: count ?? 0,
     is_primary: (count ?? 0) === 0,
   });
-  if (error) return { error: "Не удалось сохранить изображение" };
+  if (error) {
+    if (unexpected(error)) logError("addItemImage failed", { scope: "addItemImage", code: errorCode(error) });
+    return { error: "Не удалось сохранить изображение" };
+  }
   await revalidateItem(supabase, input.item_id);
   revalidatePath("/admin/items");
   return { ok: true };
 }
 
-export async function deleteItemImage(id: string): Promise<void> {
-  await ensureAdmin();
+/** Строка удалена, а файл — нет: фото уже не на предмете, но открывается по прямой ссылке. */
+const IMAGE_FILE_NOT_REMOVED =
+  "Фото снято с предмета, но файл не удалось удалить из хранилища — он ещё открывается по прямой ссылке. Ошибка записана в журнал.";
+
+/**
+ * Сначала строка, потом файл: строка без файла — битая картинка на витрине,
+ * файл без строки на сайте не виден.
+ */
+export async function deleteItemImage(id: string): Promise<ActionState> {
+  try {
+    await ensureAdmin();
+  } catch {
+    return { error: "Нет доступа" };
+  }
+  if (!isUuid(id)) return { error: IMAGE_NOT_FOUND };
   const supabase = await createClient();
   // Resolve the stored path from the row itself — never trust a caller path.
-  const { data } = await supabase
+  const { data, error: readError } = await supabase
     .from("item_images")
     .select("storage_path, item_id")
     .eq("id", id)
-    .single();
+    .maybeSingle();
+  if (readError) {
+    logError("deleteItemImage failed", { scope: "deleteItemImage", code: errorCode(readError) });
+    return { error: "Не удалось удалить фото" };
+  }
   const row = data as { storage_path: string; item_id: string } | null;
-  if (!row) return;
-  await supabase.storage.from("item-images").remove([row.storage_path]);
-  await supabase.from("item_images").delete().eq("id", id);
+  if (!row) return { error: IMAGE_NOT_FOUND };
+  const { error, count } = await supabase.from("item_images").delete({ count: "exact" }).eq("id", id);
+  if (error) {
+    if (unexpected(error)) logError("deleteItemImage failed", { scope: "deleteItemImage", code: errorCode(error) });
+    return { error: "Не удалось удалить фото" };
+  }
+  // Строка не удалена — файл не трогаем: иначе на витрине осталось бы битое фото.
+  if (!count) return { error: IMAGE_NOT_FOUND };
+  // Удалили обложку — первой становится следующая (обложка = первое фото).
+  // Сбой выравнивания не отменяет удаление: порядок поправит следующая перестановка.
+  const { data: rest, error: restError } = await supabase
+    .from("item_images")
+    .select("id, sort_order, is_primary")
+    .eq("item_id", row.item_id);
+  if (restError) logError("deleteItemImage failed", { scope: "deleteItemImage", code: errorCode(restError) });
+  const restIds = orderImages((rest as ImageOrderRow[] | null) ?? []).map((i) => i.id);
+  if (restIds.length > 0) {
+    const { error: reorderError } = await supabase.rpc("reorder_item_images", {
+      p_item_id: row.item_id,
+      p_image_ids: restIds,
+    });
+    if (reorderError) logError("deleteItemImage failed", { scope: "deleteItemImage", code: errorCode(reorderError) });
+  }
+  const fileRemoved = await removeStorageFiles(supabase, [row.storage_path], "deleteItemImage");
   await revalidateItem(supabase, row.item_id);
   revalidatePath("/admin/items");
+  return fileRemoved ? { ok: true } : { error: IMAGE_FILE_NOT_REMOVED };
 }
 
-/** Move an image one slot up/down by rewriting all sort_order values. */
+type ImageOrderRow = { id: string; sort_order: number; is_primary: boolean };
+
+/** Сдвиг фото на одну позицию. Первое фото — обложка (0024): порядок и обложка меняются одним RPC. */
 export async function moveItemImage(
   itemId: string,
   imageId: string,
   dir: "up" | "down",
-): Promise<void> {
-  await ensureAdmin();
+): Promise<ActionState> {
+  try {
+    await ensureAdmin();
+  } catch {
+    return { error: "Нет доступа" };
+  }
+  if (!isUuid(itemId) || !isUuid(imageId)) return { error: IMAGE_NOT_FOUND };
   const supabase = await createClient();
-  const { data } = await supabase
+  const { data, error: readError } = await supabase
     .from("item_images")
-    .select("id, sort_order")
-    .eq("item_id", itemId)
-    .order("sort_order");
-  const order = ((data as { id: string }[]) ?? []).map((i) => i.id);
-  const idx = order.indexOf(imageId);
-  const swapIdx = dir === "up" ? idx - 1 : idx + 1;
-  if (idx < 0 || swapIdx < 0 || swapIdx >= order.length) return;
-  const [moved] = order.splice(idx, 1);
-  order.splice(swapIdx, 0, moved);
-  // Reindex sequentially so order is always well-defined (handles dup values).
-  await Promise.all(
-    order.map((id, i) =>
-      supabase.from("item_images").update({ sort_order: i }).eq("id", id),
-    ),
-  );
+    .select("id, sort_order, is_primary")
+    .eq("item_id", itemId);
+  if (readError) {
+    logError("moveItemImage failed", { scope: "moveItemImage", code: errorCode(readError) });
+    return { error: "Не удалось переставить фото" };
+  }
+  const ids = orderImages((data as ImageOrderRow[] | null) ?? []).map((i) => i.id);
+  if (!ids.includes(imageId)) return { error: IMAGE_NOT_FOUND };
+  const next = moveId(ids, imageId, dir);
+  if (!next) return { ok: true };
+  const { error } = await supabase.rpc("reorder_item_images", { p_item_id: itemId, p_image_ids: next });
+  if (error) {
+    if (unexpected(error)) logError("moveItemImage failed", { scope: "moveItemImage", code: errorCode(error) });
+    return { error: "Не удалось переставить фото" };
+  }
   await revalidateItem(supabase, itemId);
   revalidatePath("/admin/items");
+  return { ok: true };
 }
 
 export async function setPrimaryImage(
   itemId: string,
   imageId: string,
-): Promise<void> {
-  await ensureAdmin();
+): Promise<ActionState> {
+  try {
+    await ensureAdmin();
+  } catch {
+    return { error: "Нет доступа" };
+  }
   const supabase = await createClient();
-  await supabase
-    .from("item_images")
-    .update({ is_primary: false })
-    .eq("item_id", itemId);
-  await supabase.from("item_images").update({ is_primary: true }).eq("id", imageId);
+  const { error } = await supabase.rpc("set_primary_image", {
+    p_item_id: itemId,
+    p_image_id: imageId,
+  });
+  if (error) return { error: "Не удалось сменить обложку" };
   await revalidateItem(supabase, itemId);
   revalidatePath("/admin/items");
+  return { ok: true };
 }
 
 export async function updateInquiryStatus(
   id: string,
   status: string,
-): Promise<void> {
-  await ensureAdmin();
+): Promise<ActionState> {
+  try {
+    await ensureAdmin();
+  } catch {
+    return { error: "Нет доступа" };
+  }
+  if (!isUuid(id)) return { error: INQUIRY_NOT_FOUND };
+  const next = parseInquiryStatus(status);
+  if (!next) return { error: "Не удалось сменить статус" };
   const supabase = await createClient();
-  await supabase.from("inquiries").update({ status }).eq("id", id);
+  // «Сделка» и «Отказ» закрывают заявку: пока за ней держится предмет, статус меняют кнопки резерва,
+  // иначе предмет навсегда остался бы в «Резерве» у закрытой заявки.
+  if (next === "won" || next === "lost") {
+    const { data: active, error: guardError } = await supabase
+      .from("item_reservations")
+      .select("id")
+      .eq("inquiry_id", id)
+      .is("closed_at", null)
+      .limit(1);
+    // Резерв не проверен — статус не меняем: закрытая заявка могла бы навсегда держать предмет.
+    if (guardError) {
+      logError("updateInquiryStatus failed", { scope: "updateInquiryStatus", code: errorCode(guardError) });
+      return { error: "Не удалось проверить резерв заявки. Попробуйте ещё раз." };
+    }
+    if (((active as unknown[] | null) ?? []).length > 0) {
+      return { error: "У заявки активный резерв — нажмите «Продано» или «Снять резерв»." };
+    }
+  }
+  const { error, count } = await supabase.from("inquiries").update({ status: next }, { count: "exact" }).eq("id", id);
+  if (error) {
+    if (unexpected(error)) logError("updateInquiryStatus failed", { scope: "updateInquiryStatus", code: errorCode(error) });
+    return { error: "Не удалось сменить статус" };
+  }
+  if (!count) return { error: INQUIRY_NOT_FOUND };
   revalidatePath("/admin/inquiries");
+  return { ok: true };
 }
 
 /** Save the owner's internal note on a lead. */
@@ -349,12 +452,17 @@ export async function updateInquiryNote(
   } catch {
     return { error: "Нет доступа" };
   }
+  if (!isUuid(id)) return { error: INQUIRY_NOT_FOUND };
   const supabase = await createClient();
-  const { error } = await supabase
+  const { error, count } = await supabase
     .from("inquiries")
-    .update({ admin_note: note.trim() || null })
+    .update({ admin_note: note.trim() || null }, { count: "exact" })
     .eq("id", id);
-  if (error) return { error: "Не удалось сохранить заметку" };
+  if (error) {
+    if (unexpected(error)) logError("updateInquiryNote failed", { scope: "updateInquiryNote", code: errorCode(error) });
+    return { error: "Не удалось сохранить заметку" };
+  }
+  if (!count) return { error: INQUIRY_NOT_FOUND };
   revalidatePath("/admin/inquiries");
   return { ok: true };
 }
@@ -369,19 +477,21 @@ export async function updateItemImageAlt(
   } catch {
     return { error: "Нет доступа" };
   }
+  if (!isUuid(id)) return { error: IMAGE_NOT_FOUND };
   const supabase = await createClient();
-  const { data } = await supabase
-    .from("item_images")
-    .select("item_id")
-    .eq("id", id)
-    .single();
-  const row = data as { item_id: string } | null;
-  const { error } = await supabase
+  // Изменённая строка сама говорит, чей это предмет: пустой ответ — фото нет (или RLS).
+  const { data, error } = await supabase
     .from("item_images")
     .update({ alt_ru: alt_ru.trim() || null })
-    .eq("id", id);
-  if (error) return { error: "Не удалось сохранить alt-текст" };
-  if (row) await revalidateItem(supabase, row.item_id);
+    .eq("id", id)
+    .select("item_id");
+  if (error) {
+    if (unexpected(error)) logError("updateItemImageAlt failed", { scope: "updateItemImageAlt", code: errorCode(error) });
+    return { error: "Не удалось сохранить alt-текст" };
+  }
+  const row = ((data as { item_id: string }[] | null) ?? [])[0];
+  if (!row) return { error: IMAGE_NOT_FOUND };
+  await revalidateItem(supabase, row.item_id);
   revalidatePath("/admin/items");
   return { ok: true };
 }
@@ -397,6 +507,7 @@ export async function updateTaxonomyTerm(
     seo_description?: string;
     intro_ru?: string;
     body_ru?: string;
+    maker?: MakerFieldsInput;
   },
 ): Promise<ActionState> {
   try {
@@ -404,12 +515,18 @@ export async function updateTaxonomyTerm(
   } catch {
     return { error: "Нет доступа" };
   }
+  if (!isTaxonomyTable(table)) return { error: "Неизвестный справочник" };
+  if (!isUuid(id)) return { error: TERM_NOT_FOUND };
   const name = values.name_ru.trim();
   if (name.length < 2) return { error: "Укажите название" };
+  const typed = parseSlugInput(values.slug);
+  if (typed.error !== undefined) return { error: typed.error };
+  const slug = typed.slug ?? slugFromTitle(name);
+  if (!slug) return { error: SLUG_ERROR };
   const supabase = await createClient();
   const patch: Record<string, unknown> = {
     name_ru: name,
-    slug: values.slug?.trim() || slugify(name),
+    slug,
     sort_order: Number.isFinite(values.sort_order) ? values.sort_order : 0,
   };
   if (SEO_TAXONOMY.includes(table)) {
@@ -420,11 +537,33 @@ export async function updateTaxonomyTerm(
   if (LANDING_TAXONOMY.includes(table)) {
     patch.body_ru = values.body_ru?.trim() || null;
   }
-  const { error } = await supabase.from(table).update(patch).eq("id", id);
-  if (error) return { error: "Не удалось сохранить (возможно, дубль slug)" };
+  if (table === "makers" && values.maker) {
+    const maker = makerFieldsSchema.safeParse(values.maker);
+    if (!maker.success) return { error: maker.error.issues[0]?.message ?? "Проверьте поля мастера" };
+    Object.assign(patch, maker.data);
+  }
+  // Прежний slug: при переименовании сбрасываем и старый адрес лендинга (теперь он ведёт 308).
+  // Не прочитали — только лог: правка важнее, старый адрес догонит плановая ревалидация.
+  const { data: before, error: beforeError } = await supabase.from(table).select("slug").eq("id", id).maybeSingle();
+  if (beforeError) logError("updateTaxonomyTerm failed", { scope: "updateTaxonomyTerm", code: errorCode(beforeError) });
+  const oldSlug = (before as { slug: string } | null)?.slug;
+  const { error, count } = await supabase.from(table).update(patch, { count: "exact" }).eq("id", id);
+  if (error) {
+    if (unexpected(error)) logError("updateTaxonomyTerm failed", { scope: "updateTaxonomyTerm", code: errorCode(error) });
+    return { error: taxonomySaveErrorMessage(errorCode(error), "сохранить", violatedConstraint(error)) };
+  }
+  if (!count) return { error: TERM_NOT_FOUND };
   revalidatePath("/admin/taxonomy");
   revalidatePath("/catalog");
   revalidatePath("/sitemap.xml");
+  const landing = TAXONOMY_LANDING[table];
+  const pages = landing ? [...new Set([slug, oldSlug])].flatMap((s) => (s ? [landing + s] : [])) : [];
+  // Разделы и бренды видны на главной, бренды — ещё и списком на /brands.
+  if (table === "categories" || table === "makers") pages.push("/");
+  if (table === "makers") pages.push("/brands");
+  for (const p of pages) revalidatePath(p);
+  revalidateFooterSections(table);
+  after(() => pingIndexNow(pages.length ? pages : ["/catalog"]));
   return { ok: true };
 }
 
@@ -437,12 +576,39 @@ export async function deleteTaxonomyTerm(
   } catch {
     return { error: "Нет доступа" };
   }
+  if (!isTaxonomyTable(table)) return { error: "Неизвестный справочник" };
+  if (!isUuid(id)) return { error: "Запись не найдена — обновите страницу." };
   const supabase = await createClient();
-  const { error } = await supabase.from(table).delete().eq("id", id);
+  // Адрес лендинга нужен после удаления: его страницу и сайтмап надо сбросить.
+  const { data: before } = await supabase.from(table).select("slug").eq("id", id).maybeSingle();
+  const slug = (before as { slug: string } | null)?.slug;
+  const { error, count } = await supabase.from(table).delete({ count: "exact" }).eq("id", id);
   if (error) {
-    return { error: "Нельзя удалить: справочник используется предметами." };
+    // 23503 — триггер 0028: запись используется предметами; details — число таких строк.
+    if (error.code === "23503") {
+      const n = /^\d+$/.test(error.details ?? "") ? Number(error.details) : 0;
+      return {
+        error:
+          n > 0
+            ? `Нельзя удалить: запись используется (${formatItemCount(n)}). Сначала выберите для этих предметов другое значение.`
+            : "Нельзя удалить: запись используется предметами. Сначала выберите для них другое значение.",
+      };
+    }
+    logError("deleteTaxonomyTerm failed", { scope: "deleteTaxonomyTerm", code: error.code });
+    return { error: "Не удалось удалить: сбой сервера. Попробуйте ещё раз." };
   }
+  // 0 строк: id устарел или RLS молча отфильтровал.
+  if (!count) return { error: "Запись не найдена — обновите страницу." };
   revalidatePath("/admin/taxonomy");
+  revalidatePath("/catalog");
+  revalidatePath("/sitemap.xml");
+  const landing = TAXONOMY_LANDING[table];
+  const pages = landing && slug ? [landing + slug] : [];
+  if (table === "categories" || table === "makers") pages.push("/");
+  if (table === "makers") pages.push("/brands");
+  for (const p of pages) revalidatePath(p);
+  revalidateFooterSections(table);
+  after(() => pingIndexNow(pages.length ? pages : ["/catalog"]));
   return { ok: true };
 }
 
@@ -455,29 +621,45 @@ export async function createTaxonomyTerm(
   } catch {
     return { error: "Нет доступа" };
   }
+  if (!isTaxonomyTable(table)) return { error: "Неизвестный справочник" };
   const name = values.name_ru.trim();
   if (name.length < 2) return { error: "Укажите название" };
+  const typed = parseSlugInput(values.slug);
+  if (typed.error !== undefined) return { error: typed.error };
+  const slug = typed.slug ?? slugFromTitle(name);
+  if (!slug) return { error: SLUG_ERROR };
   const supabase = await createClient();
-  const { error } = await supabase
-    .from(table)
-    .insert({ name_ru: name, slug: values.slug || slugify(name) });
-  if (error) return { error: "Не удалось создать (возможно, дубль slug)" };
+  const { error } = await supabase.from(table).insert({ name_ru: name, slug });
+  if (error) {
+    if (unexpected(error)) logError("createTaxonomyTerm failed", { scope: "createTaxonomyTerm", code: errorCode(error) });
+    return { error: taxonomySaveErrorMessage(errorCode(error), "создать", violatedConstraint(error)) };
+  }
   revalidatePath("/admin/taxonomy");
+  revalidateFooterSections(table);
   return { ok: true };
 }
 
-// ---- Collections ---------------------------------------------------------
-
-/** Revalidate the surfaces a collection appears on. */
-function revalidateCollection(slug?: string) {
-  revalidatePath("/");
-  revalidatePath("/sitemap.xml");
-  revalidatePath("/admin/collections");
-  if (slug) revalidatePath(`/collection/${slug}`);
+function testimonialRow(t: TestimonialInput) {
+  return {
+    author_name: t.author_name,
+    author_role: t.author_role ?? null,
+    text_ru: t.text_ru,
+    rating: t.rating,
+    source: t.source ?? null,
+    source_url: t.source_url ?? null,
+    is_verified: t.is_verified,
+    is_published: t.is_published,
+    sort_order: t.sort_order,
+  };
 }
 
-/** Create or update a collection. Hidden `id` decides which. */
-export async function saveCollection(
+function revalidateTestimonials() {
+  revalidatePath("/admin/testimonials");
+  // Рейтинг в JSON-LD живёт в layout витрины.
+  revalidatePath("/", "layout");
+}
+
+export async function createTestimonial(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
@@ -486,136 +668,80 @@ export async function saveCollection(
   } catch {
     return { error: "Нет доступа" };
   }
-
-  const id = (formData.get("id") as string) || null;
-  const parsed = collectionSchema.safeParse({
-    title_ru: formData.get("title_ru"),
-    slug: formData.get("slug"),
-    subtitle_ru: formData.get("subtitle_ru"),
-    intro_ru: formData.get("intro_ru"),
-    seo_title: formData.get("seo_title"),
-    seo_description: formData.get("seo_description"),
-    is_featured: formData.get("is_featured") === "on",
-    published: formData.get("published") === "on",
-    sort_order: formData.get("sort_order"),
+  const parsed = testimonialSchema.safeParse({
+    author_name: formData.get("author_name") ?? "",
+    author_role: formData.get("author_role") ?? "",
+    text_ru: formData.get("text_ru") ?? "",
+    rating: formData.get("rating") ?? 5,
+    source: formData.get("source") ?? "",
+    source_url: formData.get("source_url") ?? "",
+    is_verified: formData.get("is_verified") === "on",
+    is_published: formData.get("is_published") === "on",
+    sort_order: formData.get("sort_order") || 0,
   });
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? "Проверьте поля" };
   }
-  const d = parsed.data;
   const supabase = await createClient();
-  const slug = d.slug || slugify(d.title_ru);
-
-  // Stamp published_at only on the first publish; clear it when unpublished.
-  let existing: { published_at: string | null } | null = null;
-  if (id) {
-    const { data } = await supabase
-      .from("collections")
-      .select("published_at")
-      .eq("id", id)
-      .single();
-    existing = (data as { published_at: string | null }) ?? null;
+  const { error } = await supabase.from("testimonials").insert(testimonialRow(parsed.data));
+  if (error) {
+    if (unexpected(error)) logError("createTestimonial failed", { scope: "createTestimonial", code: errorCode(error) });
+    return { error: "Не удалось добавить отзыв" };
   }
-  const published_at = d.published
-    ? (existing?.published_at ?? new Date().toISOString())
-    : null;
-
-  const record = {
-    title_ru: d.title_ru,
-    slug,
-    subtitle_ru: d.subtitle_ru,
-    intro_ru: d.intro_ru,
-    seo_title: d.seo_title,
-    seo_description: d.seo_description,
-    is_featured: d.is_featured,
-    sort_order: d.sort_order,
-    published_at,
-  };
-
-  let collectionId = id;
-  if (id) {
-    const { error } = await supabase.from("collections").update(record).eq("id", id);
-    if (error) return { error: slugError(error.message) };
-  } else {
-    const { data, error } = await supabase
-      .from("collections")
-      .insert(record)
-      .select("id")
-      .single();
-    if (error) return { error: slugError(error.message) };
-    collectionId = (data as { id: string }).id;
-  }
-
-  revalidateCollection(slug);
-  if (!id && collectionId) redirect(`/admin/collections/${collectionId}/edit`);
+  revalidateTestimonials();
   return { ok: true };
 }
 
-/** Replace a collection's membership with an ordered list of item ids. */
-export async function setCollectionItems(
-  collectionId: string,
-  itemIds: string[],
+export async function updateTestimonial(
+  id: string,
+  input: TestimonialInput,
 ): Promise<ActionState> {
   try {
     await ensureAdmin();
   } catch {
     return { error: "Нет доступа" };
   }
-  const supabase = await createClient();
-  await supabase.from("collection_items").delete().eq("collection_id", collectionId);
-  if (itemIds.length > 0) {
-    const { error } = await supabase.from("collection_items").insert(
-      itemIds.map((item_id, i) => ({
-        collection_id: collectionId,
-        item_id,
-        sort_order: i,
-      })),
-    );
-    if (error) return { error: "Не удалось сохранить состав" };
+  if (!isUuid(id)) return { error: TESTIMONIAL_NOT_FOUND };
+  const parsed = testimonialSchema.safeParse(input);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Проверьте поля" };
   }
-  const { data } = await supabase
-    .from("collections")
-    .select("slug")
-    .eq("id", collectionId)
-    .single();
-  revalidateCollection((data as { slug: string } | null)?.slug);
+  const supabase = await createClient();
+  const { error, count } = await supabase
+    .from("testimonials")
+    .update(testimonialRow(parsed.data), { count: "exact" })
+    .eq("id", id);
+  if (error) {
+    if (unexpected(error)) logError("updateTestimonial failed", { scope: "updateTestimonial", code: errorCode(error) });
+    return { error: "Не удалось сохранить отзыв" };
+  }
+  if (!count) return { error: TESTIMONIAL_NOT_FOUND };
+  revalidateTestimonials();
   return { ok: true };
 }
 
-/** Set or clear a collection's cover image (path already in Storage). */
-export async function setCollectionCover(
-  collectionId: string,
-  storagePath: string | null,
-): Promise<ActionState> {
+export async function deleteTestimonial(id: string): Promise<ActionState> {
   try {
     await ensureAdmin();
   } catch {
     return { error: "Нет доступа" };
   }
-  if (storagePath && !storagePath.startsWith(`collections/${collectionId}/`)) {
-    return { error: "Недопустимый путь файла" };
+  if (!isUuid(id)) return { error: TESTIMONIAL_NOT_FOUND };
+  const supabase = await createClient();
+  const { error, count } = await supabase.from("testimonials").delete({ count: "exact" }).eq("id", id);
+  if (error) {
+    if (unexpected(error)) logError("deleteTestimonial failed", { scope: "deleteTestimonial", code: errorCode(error) });
+    return { error: "Не удалось удалить отзыв" };
   }
-  const supabase = await createClient();
-  const { data } = await supabase
-    .from("collections")
-    .update({ cover_path: storagePath })
-    .eq("id", collectionId)
-    .select("slug")
-    .single();
-  revalidateCollection((data as { slug: string } | null)?.slug);
+  if (!count) return { error: TESTIMONIAL_NOT_FOUND };
+  revalidateTestimonials();
   return { ok: true };
-}
-
-export async function deleteCollection(id: string, slug: string): Promise<void> {
-  await ensureAdmin();
-  const supabase = await createClient();
-  await supabase.from("collections").delete().eq("id", id);
-  revalidateCollection(slug);
-  redirect("/admin/collections");
 }
 
 export async function signOut(): Promise<void> {
   const supabase = await createClient();
-  await supabase.auth.signOut();
+  // Сбой выхода — только в журнал: владелец всё равно уходит на страницу входа.
+  const { error } = await supabase.auth.signOut();
+  if (error) logError("signOut failed", { scope: "signOut", code: errorCode(error) });
   redirect("/login");
 }

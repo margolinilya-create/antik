@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { GuaranteesStrip } from "@/components/marketing/GuaranteesStrip";
 import { ContactChannels } from "@/components/marketing/ContactChannels";
-import { site } from "@/lib/site";
+import { contactLinks, site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/about",
   title: "О галерее — экспертиза и провенанс",
   description:
-    "Антикварная галерея с экспертизой и провенансом: атрибуция, честное описание состояния, страховка и доставка. Подбор и продажа уникальных предметов.",
-  alternates: { canonical: "/about" },
-};
+    "Антикварная галерея с экспертизой и провенансом: атрибуция, честное описание состояния, персональный подбор. Продажа уникальных предметов.",
+});
 
 const stats = [
   { value: "100%", label: "предметов с атрибуцией" },
-  { value: "1 / 1", label: "каждый предмет в единственном экземпляре" },
   { value: "Под запрос", label: "персональный подбор редких предметов" },
 ];
 
@@ -40,7 +40,7 @@ export default function AboutPage() {
         </p>
       </header>
 
-      <section className="grid gap-px border border-line bg-line sm:grid-cols-3">
+      <section className="grid gap-px border border-line bg-line sm:grid-cols-2">
         {stats.map((s) => (
           <div key={s.label} className="bg-bg p-7 text-center">
             <p className="text-3xl font-light text-accent">{s.value}</p>
@@ -53,32 +53,34 @@ export default function AboutPage() {
         <h2 className="text-xl font-light tracking-tight text-ink">Экспертиза и подход</h2>
         <div className="gold-rule w-16" />
         <p>
-          Каждый предмет проходит атрибуцию: мы изучаем клейма, материалы,
-          технологию и провенанс. По значимым позициям предоставляем экспертное
-          заключение и сертификат.
+          Каждый предмет в нашей галерее проходит профессиональную оценку. Мы
+          изучаем происхождение, период создания, сохранность и художественную
+          ценность, чтобы предоставить достоверную информацию и обеспечить
+          уверенность при выборе.
         </p>
         <p>
-          Мы работаем с самоварами, иконами, фарфором, мебелью, монетами и
-          живописью — от Императорской России до периода СССР. Среди брендов —
-          Фаберже, Кузнецовъ, Императорский фарфоровый завод, Гарднеръ,
-          Овчинниковъ и другие знаковые мануфактуры.
-        </p>
-        <p>
-          Доставка по России и миру выполняется в музейной упаковке со
-          страхованием на полную стоимость. А если нужного предмета нет в
-          наличии — займёмся персональным подбором под ваш запрос.
+          Мы придерживаемся принципов прозрачности, экспертности и уважения к
+          истории каждого произведения, предлагая только тщательно отобранные
+          предметы искусства и антиквариата.
         </p>
       </section>
 
       <GuaranteesStrip />
 
-      <section className="max-w-3xl">
-        <h2 className="mb-4 text-xl font-light tracking-tight">Связаться с нами</h2>
-        <ContactChannels />
-        <p className="mt-4 text-sm text-muted">
-          {site.address.city}, {site.address.street}. {site.hours}.
-        </p>
-      </section>
+      {(contactLinks().length > 0 || site.address || site.hours) && (
+        <section className="max-w-3xl">
+          <h2 className="mb-4 text-xl font-light tracking-tight">Связаться с нами</h2>
+          <ContactChannels />
+          {(site.address || site.hours) && (
+            <p className="mt-4 text-sm text-muted">
+              {[site.address && `${site.address.city}, ${site.address.street}`, site.hours]
+                .filter(Boolean)
+                .join(". ")}
+              .
+            </p>
+          )}
+        </section>
+      )}
     </div>
   );
 }

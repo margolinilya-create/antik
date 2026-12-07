@@ -1,1 +1,1309 @@
-@AGENTS.md
+# RELIQUA — антикварная витрина (рынок РФ)
+
+Единый документ проекта: правила, архитектура, регламент работы и история
+версий. **Читается в начале каждой сессии, обновляется в конце** — см.
+[«Регламент работы с этим файлом»](#регламент-работы-с-этим-файлом).
+
+Текущая версия: **0.16.6** (2026-12-07).
+
+---
+
+## 1. Что это
+
+Курируемая витрина антиквариата: подбор и продажа уникальных предметов в
+наличии. Бренд — RELIQUA, рынок — РФ, язык интерфейса и контента — русский.
+Цель — лучшая антикварная витрина России.
+
+Бизнес-модель: не классический e-commerce, а галерея. Посетитель оставляет
+заявку, дальше сделка ведётся вручную (телефон, Telegram, почта). Онлайн-оплаты
+нет и не планируется. Все цены — «по запросу».
+
+## 2. Правила, которые нельзя нарушать
+
+### 2.1. Это не тот Next.js, который вы знаете
+
+Next.js 16 содержит ломающие изменения — API, конвенции и структура файлов
+могут отличаться от того, что вы помните. **Перед написанием кода читайте
+нужный гайд в `node_modules/next/dist/docs/`.** Обращайте внимание на пометки
+об устаревании.
+
+### 2.2. Каждый предмет уникален
+
+`qty = 1` всегда. **Нет** таблиц склада, SKU, остатков и вариантов.
+Доступность — это поле `items.status`: `draft | in_stock | reserved | sold |
+archived`. Проданные предметы **не удаляем** — они ценны для SEO и как
+портфолио галереи. На уровне БД опубликованный предмет удалить нельзя (триггер,
+SQLSTATE P0001) — только перевести в статус «Архив».
+
+### 2.3. Фотографии предметов никогда не обрезаем
+
+`object-cover` для фото предметов **запрещён** — предмет всегда виден целиком:
+`object-contain` на спокойном фоне `bg-surface` (паспарту). Правило касается
+карточек товара, галереи предмета, корзины, обложек и любых превью в журнале. Сюда же лайтбокс (`components/item/Lightbox.tsx`)
+и OG-картинка предмета: фото целиком на паспарту. Размытое превью (`placeholder="blur"`) тоже не режет: у `next/image` ему нужен `style={{ objectFit: "contain" }}`.
+
+Единственное исключение — атмосферный фуллскрин-герой (`hero-gallery.jpg`): это
+не фото предмета.
+
+### 2.4. Никаких выдуманных фактов о галерее
+
+Год основания, стаж, число сделок, регалии — только то, что подтверждено
+владельцем. Однажды выдуманный «1999 год» уже пришлось вычищать (см. версию
+0.8.0). Контакты в `lib/site.ts` (телефон, почта, Telegram, WhatsApp, часы, адрес) — `null`,
+пока владелец не даст настоящие: компоненты выводят только заполненные поля
+(`contactLinks()`). Юридические реквизиты там же — плейсхолдеры с комментариями;
+подвал показывает строку «ИП … · ИНН … · ОГРН …» только с настоящими (`isLegalStub` в
+`scripts/launch-markers.mjs`), а `pnpm check:launch` падает, пока они и `NEXT_PUBLIC_SITE_URL` не настоящие.
+
+### 2.5. Тема доставки и страхования снята с витрины
+
+Начиная с 0.10.0 обещания про музейную упаковку, страхование и сроки доставки
+убраны с главной, «О галерее», карточки предмета и из FAQ. Не возвращайте их
+без прямого запроса. Юридические тексты (оферта, политика конфиденциальности)
+не трогали — они регулируются законом. Исключение по прямому поручению владельца (2026-12-07):
+в политике конфиденциальности разделы 1, 4 и 7 описывают Яндекс Метрику, Вебвизор и cookie
+`reliqua_ft` ровно так, как работает сайт (§9); при изменении аналитики текст нужно обновить.
+
+### 2.6. RELIQUA — витрина и галерея, не магазин
+
+В интерфейсе, мета-тегах и разметке слово «магазин» / «интернет-магазин» не
+используем: на сайте — «галерея», в документах проекта — «витрина». Тип
+организации в JSON-LD — `ArtGallery`. Механика «Приобрести» → корзина → заявка
+при этом остаётся (решение владельца, 2026-12-06). Юридические тексты
+(оферта, политика) — исключение: там терминология по закону.
+
+### 2.7. Отзывы — только с источником
+
+Отзыв без источника (`testimonials.source`) на витрине не показываем; под
+отзывом выводится «Источник: …» (со ссылкой, если есть `source_url`, только https).
+`aggregateRating` в JSON-LD строится лишь по опубликованным и проверенным
+(`is_verified`) отзывам и только когда их не меньше пяти
+(`MIN_REVIEWS_FOR_RATING`). Выдуманные отзывы и рейтинг запрещены так же, как
+выдуманные факты (§2.4): в боевой БД все старые демо-отзывы сняты с публикации.
+Правило держат три слоя: CHECK в БД (0021: опубликованный или проверенный отзыв — только с
+непустым источником), Zod-схема отзыва в админке и фильтр в `listTestimonials`.
+
+## 3. Стек
+
+| Слой | Технология | Версия |
+|---|---|---|
+| Фреймворк | Next.js (App Router, Server Components) | 16.4.6 |
+| UI | React / React DOM | 19.2.4 |
+| Язык | TypeScript | 5.x |
+| Стили | Tailwind CSS | 4.x (через `@tailwindcss/postcss`) |
+| БД / Auth / Storage | Supabase (`@supabase/ssr`, `supabase-js`) | 0.12 / 2.108 |
+| Состояние клиента | Zustand | 5.x |
+| Валидация | Zod | 4.x |
+| Иконки | lucide-react | 1.22 |
+| Шрифты | `next/font/local`: Manrope и Reliqua Display (Playfair Display, OFL, переименован) — `app/fonts/` | — |
+| Картинки | `next/image` + `images.loaderFile` (`lib/images/loader.ts`): фото — с домена сайта `/media/w<ширина>/<путь>` (route handler берёт Supabase render), `/_next/image` только для `public/` | — |
+| Rate limit | Upstash Redis + Ratelimit | опционально |
+| Юнит-тесты | Vitest + jsdom | 4.x |
+| E2E / визуальные | Playwright + axe-core | 1.61 |
+| Хостинг | Vercel | — |
+| Пакетный менеджер | pnpm | — |
+
+## 4. Структура
+
+```
+app/
+  (storefront)/          публичная витрина (SSG/ISR)
+    page.tsx             главная
+    catalog/             каталог с фасетами
+    item/[slug]/         карточка предмета (+ opengraph-image)
+    category/[slug]/     SEO-лендинг категории
+    era/[slug]/          SEO-лендинг эпохи
+    maker/[slug]/        страница мастера/мануфактуры
+    brands/              список брендов
+    search/              поиск по сайту (предметы + журнал)
+    cart/                корзина и оформление заявки
+    favorites/           избранное (localStorage)
+    journal/             журнал (+ [slug], opengraph-image)
+    about/ faq/ guarantees/ concierge/ sell/   контентные страницы
+    oferta/ politika-konfidencialnosti/        юридические страницы
+    leads.ts             server actions лидов (цена, фото, подбор, продажа, подписка,
+                         лист ожидания `waitlistRequest`)
+  (admin)/admin/         админка (защищена proxy.ts)
+    items/ taxonomy/ inquiries/ testimonials/ journal/ subscribers/
+                         CRUD предметов, справочники, заявки, отзывы, статьи журнала, подписчики
+    inquiries/actions.ts резерв из заявки; inquiries/export/route.ts и
+                         subscribers/export/route.ts — CSV (только `owner`)
+    actions.ts           все server actions админки
+                         (loading.tsx в админке нет и не будет — §10; индикатор перехода — в AdminNav)
+    error.tsx            экран «Не удалось загрузить данные» при сбое чтения из БД (меню остаётся) — §10
+  (auth)/login/          вход владельца
+  (auth)/layout.tsx      страж счётчиков (AnalyticsGuard) для /login
+  api/revalidate/        on-demand ISR по Supabase DB-webhook (секрет в x-revalidate-secret)
+  robots.txt/route.ts    robots.txt (текст собирает lib/seo/robots.ts)
+  media/[...path]/route.ts  фото с домена сайта: /media/w<ширина>/<путь в bucket> (логика — lib/images/media-proxy.ts)
+  indexnow-key.txt/route.ts  файл ключа IndexNow
+  sitemap.ts manifest.ts opengraph-image.tsx
+  favicon.ico icon.svg icon.png apple-icon.png   иконки по конвенции Next (16/32/48, SVG, 512, 180 без
+                         прозрачности; `scripts/generate-icons.mjs`; PNG 192 для манифеста — public/icon-192.png)
+  error.tsx not-found.tsx globals.css layout.tsx   (корневого loading.tsx нет — §8)
+  fonts/                 локальные шрифты (WOFF2) для `next/font/local`
+
+components/
+  catalog/   ItemCard, FacetSidebar, SortSelect
+  item/      Gallery, BuyButton, MakeOffer, RequestMedia, WaitlistForm,
+             FavoriteButton, RelatedItems, RecentlyViewed, Lightbox, StickyItemCta,
+             ConditionReport, RequestMediaLink, MessengerButtons, ShareButtons,
+             FormSuccess, useFormToggle,
+             item-specs.tsx (`itemSpecs`: строки характеристик, «Датировка» → /era/<slug>),
+             anchors.ts, styles.ts
+  search/    SearchOverlay (лупа в шапке)
+  layout/    SiteHeader, SiteFooter, TrustBar, CartLink, FavoritesLink
+  marketing/ GuaranteesStrip, TrustBadges, Testimonials, Newsletter,
+             MakerSpotlight, SellForm, SourcingForm, ContactChannels,
+             CookieBanner, CookieSettingsButton, ConsentCheckbox, Honeypot (ловушка для ботов)
+  journal/   JournalCard, JournalRow, JournalCover
+  admin/     AnalyticsGuard (счётчики витрины не пишут админку и вход),
+             ItemForm, ImageUploader, TaxonomyEditor, AddTermForm,
+             TestimonialEditor, AddTestimonialForm,
+             InquiryStatusSelect, InquiryNote, StatusBadge,
+             JournalForm, JournalCoverUploader, InquiryFilters, InquiryReservation,
+             DeleteSubscriberButton, ...
+  seo/       JsonLd, Breadcrumbs
+  analytics/ Analytics (шлюз согласия), YandexMetrica, GoogleAnalytics,
+             AttributionCapture, TrackedLink
+  ui/        PageSpinner (индикатор загрузки каталога и поиска; role="status"),
+             Pagination (каталог и админка)
+  content/   RichText
+
+lib/
+  supabase/  server.ts (RLS), client.ts (браузер), admin.ts (service-role,
+             только сервер), static.ts (сборка; таймаут запроса 8 с), storage.ts (URL картинок),
+             auth.ts (`ensureAdmin` / `ensureOwner` для actions и route handlers)
+  queries/   items.ts, content.ts, taxonomy.ts, makers.ts, admin.ts, admin-journal.ts,
+             admin-subscribers.ts; result.ts — «сбой или строки нет» (`must`, `mustMaybe`, `mustPage`,
+             `QueryError`, `bestEffort` для необязательных блоков layout) и пейджер `fetchAllRows` (sitemap, выгрузки CSV; читает до пустой страницы,
+             ровно `max` строк — полный список, `max + 1` — отказ `ROW_LIMIT`) — §8
+  validation/ item.ts, inquiry.ts, journal.ts, taxonomy.ts (поля мастера), text.ts (Zod-схемы,
+             `fieldErrorsOf`), slug.ts (правило адреса: `SLUG_PATTERN`, `SLUG_MAX`, транслит и нормализация — §10)
+  cart/store.ts, favorites/store.ts   (Zustand + localStorage)
+  admin/     revalidate, labels, ids, search, access, journal, reservation, public-page, inquiry-csv,
+             subscriber-csv, errors (человекочитаемые ошибки сохранения: предмет 23505/23514/42501,
+             статья, резерв RQ001–RQ004), storage (`removeStorageFiles`: удаление файлов с проверкой
+             ответа и логом)
+  pagination.ts  csv.ts   общая пагинация списков; CSV для Excel (BOM, `;`, CRLF)
+  safe-next-path.ts  `safeNextPath`: адрес возврата после входа — только этот сайт
+  revalidate/webhook.ts  схема DB-webhook, пути для ревалидации, сравнение секрета
+  indexnow.ts      пинг IndexNow (Яндекс) после изменений витрины
+  consent.ts       выбор согласия «Принять все» / «Только необходимые», «Настройки cookie»
+  reload.ts        перезагрузка документа (отзыв согласия, страж админки; подменяется в тестах)
+  analytics-cookies.ts  удаление кук и ключей хранилища Метрики и GA при «Только необходимых»
+  analytics.ts     цели Метрики (`reachGoal`, `useGoalOnSuccess`)
+  attribution.ts attribution-server.ts  first-touch атрибуция заявок (attribution.ts —
+                   без zod, его тянет клиент)
+  honeypot.ts lead-guard.ts log-code.ts  ловушка для ботов (имя поля `extra_info`; без зависимостей,
+                   его тянет клиент), её серверная проверка `honeypotTripped` и `errorCode` для журнала (§9)
+  attribution-schema.ts  server-only: Zod-схемы куки атрибуции и сохранённой атрибуции
+  security-headers.ts  заголовки безопасности для next.config.ts (§8)
+  seo/robots.ts    текст robots.txt (Clean-param), noindex для *.vercel.app
+  seo/meta.ts      `pageMeta()`: title, description, canonical и Open Graph страницы (og:url = canonical),
+                   `SITE_TITLE` / `SITE_DESCRIPTION`, `DEFAULT_OG_IMAGE` (§8)
+  validation/testimonial.ts  Zod-схема отзыва
+  redirects.ts     карта старых адресов → новые для 308 в proxy.ts (кеш 5 мин)
+  seo/jsonld.ts   Product (без Offer), BreadcrumbList, Organization, FAQ
+  seo/item-meta.ts  `<title>` и мета-описание карточки предмета (`itemMetaTitle`, `itemMetaDescription`,
+                  `truncateMeta`);  seo/title.ts  `stripBrand` — бренд в конце `seo_title` (§8)
+  seo/landing.ts  лендинги раздела, эпохи, мастера: `landingRobots` (noindex без предметов,
+                  `MIN_LANDING_ITEMS`) и `landingMetadata` (title через шаблон, canonical) — §8
+  seo/catalog-meta.ts  `catalogMetadata(sp, total)`: canonical и robots `/catalog` по адресу (§8)
+  format/index.ts цена, размеры, подписи состояний и статусов
+  site.ts env.ts notify.ts ratelimit.ts logger.ts utils.ts
+  journal-art.ts journal-covers.ts
+  images/    loader, storage-url, order (загрузчик картинок, адреса Storage и `IMAGE_BUCKET`, порядок фото),
+             media (адреса /media: ширины, проверка пути), media-proxy (server-only: /media → Storage),
+             blur, prepare, browser-codec, upload (сжатие в браузере, размытое превью, загрузка;
+             `registerUpload` удаляет загруженный файл, если действие его не приняло)
+  content/rich-text.ts  разбор текста для RichText (синтаксис для владельца — §8);  messengers.ts  ссылки мессенджеров
+  share.ts   ссылки «Поделиться»;  gallery.ts  логика ленты и лайтбокса
+  hooks/useBuyNow.ts, useMounted.ts  общий «Приобрести» для кнопки и липкой панели;  seo/og.ts  OG предмета
+
+supabase/
+  config.jsonc       локальный стек (Supabase CLI 3.5; bucket item-images создаётся сам)
+  migrations/        0001…0029 (см. раздел 6)
+  seed.sql           таксономии и примеры предметов (для БД «с нуля»)
+  seed.test.sql      публичный снимок витрины для локальной БД (`pnpm fixtures:dump`)
+  seed.fixtures.sql  только локально: владелец, e2e-фикстура редиректа
+  tests/database/    pgTAP: RLS, жизненный цикл, редиректы, save_item, цена «по запросу», отзывы, атрибуция, лист ожидания, фото, подписчики, резерв, видимость Storage, защита удаления справочников,
+                     роли (`profiles`), белый список редиректов, slug, правила анонимных заявок, пути Storage
+
+scripts/       dump-fixtures.mjs — выгрузка публичных данных в seed.test.sql;
+               check-launch.mjs — проверка готовности к запуску (`pnpm check:launch`);
+               launch-markers.mjs — маркеры заглушек и `isLegalStub` (общие для check-launch, подвала и тестов);
+               generate-icons.mjs — иконки сайта из app/icon.svg (§12);
+               backfill-blur.mjs + blur-lib.mjs — размытые превью для старых фото (§12);
+               cleanup-orphan-images.mjs + orphan-images-lib.mjs — удаление файлов-сирот из Storage (§12)
+
+.claude/       skills/ (vendored-скиллы), agents/ (проектные агенты), hooks/, settings.json
+docs/plans/    планы работ (общий — 2026-12-06-vitrina-roadmap.md); docs/specs/ — спеки
+
+vercel.json    только регион функций: fra1 (рядом с БД и Storage во Франкфурте)
+proxy.ts       сессия Supabase + гейт /admin + 308 со старых slug + 308 для путей с обратным
+               слэшем (`lib/backslash-path.ts`) (Next 16 proxy)
+next.config.ts редиректы (/checkout → /cart, /prodano → /catalog), заголовки безопасности и noindex
+tests/         unit (Vitest) и e2e (Playwright, включая визуальные снимки);
+               tests/e2e/env-guard.ts не пускает e2e в удалённую БД
+```
+
+## 5. Модель данных
+
+Таблицы (`supabase/migrations/0001_init.sql`, далее по номерам):
+
+| Таблица | Назначение |
+|---|---|
+| `items` | предметы; статус, цена, размеры, провенанс, SEO-поля |
+| `categories` `eras` `materials` `techniques` `makers` | справочники |
+| `item_materials` `item_techniques` | связи многие-ко-многим |
+| `slug_redirects` | старые адреса → новые (308), RLS: чтение публично, запись админом; CHECK (0029): адрес — `/item\|category\|era\|maker\|journal/<slug>`, цель — такая же страница или ровно `/catalog`, `/journal` |
+| `item_images` | фото предмета: `storage_path`, `alt_ru`, размеры, `blur_data_url` — размытое превью ≤ 4 КБ (data URL), CHECK в БД |
+| `item_reservations` | резерв предмета по заявке: не больше одного активного на предмет; закрывается продажей, снятием или сменой статуса предмета |
+| `inquiries` | заявки покупателей (все типы лидов, включая `waitlist`); `attribution` jsonb — источник первого визита |
+| `profiles` | роли пользователей: `owner`, `manager` (оба — админы, `is_admin()`), `viewer` (CHECK, 0029). Читают все профили оба админа, пишет только `owner`; свою роль не меняет и свой профиль не удаляет никто (`PR002`), последнего владельца не понизить и не удалить — даже из SQL и каскадом из `auth.users` (`PR001`; триггер `internal.profiles_role_guard`) |
+| `subscribers` | подписка на новинки; `attribution` jsonb; владелец удаляет подписчика по отзыву согласия (0026) |
+| `testimonials` | отзывы: `source`, `source_url` (только https), `is_verified`, рейтинг 1–5 (констрейнт); проверенные питают рейтинг в JSON-LD (§2.7) |
+| `journal_posts` | статьи журнала |
+| `collections` `collection_items` | **не используются** — код подборок удалён в 0.10.0, таблицы остались в БД |
+
+Используемую запись справочника (на неё ссылается хоть один предмет, любого статуса) удалить нельзя: триггер
+`before delete` (0028) отказывает с `23503`, а `detail` несёт число предметов; внешние ключи остались `set null` / `cascade`.
+Функции триггеров лежат в схеме `internal`: её нет в API, и добавлять её в открытые схемы (`schemas` в `config.jsonc`, Exposed schemas в Supabase) нельзя.
+
+`slug` предметов, справочников и статей — одно правило в коде и в БД: `^[a-z0-9]+(-[a-z0-9]+)*$`, не длиннее
+100 символов (`SLUG_PATTERN` / `SLUG_MAX` в `lib/validation/slug.ts`; CHECK `<таблица>_slug_check`, 0029; совпадение
+держит `tests/unit/db-rules-sync.test.ts`). Админка переводит отказ этих CHECK в «адрес (slug) — только латинские
+буквы, цифры и дефисы».
+
+Ключевые поля `items`: `slug`, `title_ru`, `subtitle_ru`, `description_ru`,
+`provenance_ru`, `condition`, `year_made_text` / `year_made_from` /
+`year_made_to`, размеры `height_mm` `width_mm` `depth_mm` `length_mm`
+`diameter_mm` `weight_g`, `price` `currency` `price_on_request`, `status`,
+`is_featured`, `published_at`, `sold_at`, `archived_at`, `seo_title` `seo_description`.
+
+Даты статусов (`published_at`, `sold_at`, `archived_at`) ставит триггер БД, не код.
+`attribution` (в `inquiries` и `subscribers`) — объект не больше 2 КБ только со строковыми
+значениями (проверяют insert-политики). Анонимные insert-политики (0022, 0029) пропускают только то,
+что пишет сайт: без `status` кроме `new`, без `admin_note`; дата — последние 5 минут (сайт её не передаёт,
+срабатывает `default now()`); снимок корзины — массив до 32 КБ, `source` — до 200 символов. Заявка (0029):
+непустое имя, хотя бы один непустой контакт (телефон, почта, Telegram), почта — по форме `x@y.z`; тип — из
+тех, что пишет сайт (`reserve`, `offer`, `question`, `sell`, `sourcing`, `waitlist`; не `buy`); `offer_amount`
+только у `offer` и больше нуля; `items_snapshot` и `total_estimate` только у `reserve`; `waitlist` только с
+`item_id`; `item_id` — пусто или опубликованный предмет (`in_stock`, `reserved`, `sold`). Подписка (0029): почта по
+форме, дата — последние 5 минут. Админка всё равно нормализует `attribution` и
+`items_snapshot` при чтении (`lib/queries/admin.ts`): строки, записанные мимо сайта, не роняют инбокс.
+Обложка предмета = первое фото (`sort_order`): порядок и обложку меняют только RPC
+`reorder_item_images` / `set_primary_image`.
+Файлы — в публичном bucket `item-images` (`items/<id>/`, `journal/<id>/`); по URL их читает кто угодно,
+список объектов — только админ (0027): Storage выполняет `remove()` как `DELETE … RETURNING` под RLS и
+без SELECT-политики не удаляет ничего. Загрузка и переименование (0029) — только по путям админки
+`^(items|journal)/<uuid>/<файл>$`; удаление путём не ограничено (файл с чужим путём можно убрать).
+
+Предметы заявки — RPC `inquiry_linked_items`: `inquiries.item_id` и снимок корзины (`item_id`, в
+заявках до 0.16.0 — `slug`). Резерв — RPC `reserve_from_inquiry` (всё или ничего), `mark_inquiry_sold`,
+`release_inquiry_reservation`; коды отказов `RQ001`–`RQ004`.
+Порядок и обложку фото пишут RPC и сами действия `addItemImage` (новое фото — в конец; первое становится обложкой) и `deleteItemImage` (после удаления порядок выравнивается через `reorder_item_images`).
+
+Инвариант: `price_on_request = true` ⇒ `price is null` (check-констрейнт, Zod-refine,
+по умолчанию новые предметы «по запросу») — цена скрытого предмета не хранится вовсе.
+
+RLS включён везде (RLS-first). Публично читаются только опубликованные записи;
+запись — через server actions с проверкой роли (`ensureAdmin`).
+
+Флаг `categories.is_visible` (0015) отделяет «раздел существует» от «раздел
+показан на витрине»: Самовары и Монеты скрыты, но их предметы и лендинги
+работают.
+
+## 6. Миграции
+
+| Файл | Что вносит |
+|---|---|
+| `0001_init.sql` | схема, RLS, FTS, индексы |
+| `0002_search.sql` | RPC `search_items` |
+| `0003_storage.sql` | политики bucket `item-images` |
+| `0004_advisor_fixes.sql` | правки по Supabase advisors |
+| `0005_makers_brand_fields.sql` | поля брендов у мастеров |
+| `0006_cro_content.sql` | `subscribers`, `testimonials`, `journal_posts` |
+| `0007_harden_insert_policies.sql` | ужесточение insert-политик |
+| `0009_taxonomy_intro.sql` | вводные тексты лендингов |
+| `0010_journal_featured.sql` | признак «в топе журнала» |
+| `0011_collections.sql` | подборки (сейчас не используются) |
+| `0012_landing_body.sql` | развёрнутые тексты лендингов |
+| `0013_concierge.sql` | заявки консьержа |
+| `0014_item_length.sql` | `items.length_mm` |
+| `0015_categories_visibility.sql` | `categories.is_visible` + новые разделы |
+| `0016_journal_search.sql` | tsvector и триграммный индекс для журнала |
+| `0017_items_lifecycle.sql` | `items.archived_at`, триггер дат статусов, бэкфилл дат, запрет удаления опубликованного |
+| `0018_slug_redirects.sql` | `slug_redirects`, `record_slug_redirect`, триггеры смены slug, занятия адреса, архива и удаления |
+| `0019_save_item_rpc.sql` | RPC `save_item` (предмет + материалы + техники в одной транзакции), `set_primary_image` |
+| `0020_price_on_request.sql` | обнуление цены у «по запросу», констрейнт `items_price_on_request_hides_price` |
+| `0021_testimonials_verified.sql` | `testimonials.source`, `source_url`, `is_verified`, констрейнт рейтинга 1–5, CHECK «опубликован/проверен ⇒ непустой источник» |
+| `0022_attribution.sql` | `inquiries.attribution`, `subscribers.attribution`; insert-политики через `alter policy`: атрибуция — объект ≤ 2 КБ из строк, статус `new`, без заметки и даты из будущего, снимок ≤ 32 КБ, `source` ≤ 200 |
+| `0023_inquiry_waitlist.sql` | значение `waitlist` в `inquiry_type` |
+| `0024_media.sql` | `item_images.blur_data_url`, лимиты bucket `item-images` (25 МиБ, jpeg/png/webp/avif), RPC `reorder_item_images`, `set_primary_image` ставит обложку первой, выравнивание порядка фото |
+| `0025_reservations.sql` | `item_reservations`, RPC `inquiry_linked_items`, `reserve_from_inquiry`, `mark_inquiry_sold`, `release_inquiry_reservation`, триггер закрытия резерва |
+| `0026_subscribers_delete.sql` | политика удаления подписчиков — только `owner` |
+| `0027_storage_admin_select.sql` | SELECT на `storage.objects` bucket `item-images` — только админам: без неё `remove()` и `list()` Storage молча ничего не находили, удалённые фото оставались по публичной ссылке; аноним список bucket по-прежнему не видит |
+| `0028_taxonomy_delete_guard.sql` | `before delete`-триггеры на `categories`, `eras`, `makers`, `materials`, `techniques` (функция `internal.taxonomy_delete_guard`, security definer): запись, на которую ссылается хоть один предмет (любого статуса), не удаляется — `23503`, `detail` = число предметов; раньше `set null` / `cascade` молча снимали категорию, эпоху, мастера, материал и технику с предметов |
+| `0029_roles_redirects_slugs_leads.sql` | роли: `profiles_admin_all` заменена политиками `profiles_owner_insert/update/delete` (писать — только `owner`), CHECK `profiles_role_check`, триггер `profiles_00_role_guard` (`internal.profiles_role_guard`: своя роль и свой профиль — `PR002`, последний владелец — `PR001`); `slug_redirects`: CHECK адреса и цели — белый список страниц витрины, `/catalog`, `/journal`; CHECK `<таблица>_slug_check` на `items`, `categories`, `eras`, `makers`, `materials`, `techniques`, `journal_posts`; `inquiries_public_insert` / `subscribers_public_insert` через `alter policy`: имя, контакт, почта по форме, дата — последние 5 минут, тип и поля типа, опубликованный предмет; `storage.objects`: insert / update админа — только `items\|journal/<uuid>/<файл>` |
+
+Статус в боевой БД: применены миграции 0001–0029 (0017–0026 — 2026-12-06, 0027–0029 — 2026-12-07, через MCP
+`apply_migration`, каждый раз до мержа кода в `main`; см. §14).
+
+Номер 0008 пропущен исторически — это не ошибка, не заполняйте.
+
+## 7. Поиск
+
+Нативный Postgres, без внешнего поискового движка:
+
+- `tsvector` с конфигом `russian` + `pg_trgm` для опечаток;
+- единая RPC `search_items(filters jsonb)` → `{ items, total, facets }`;
+- журнал ищется отдельно (`searchJournalPosts`, индексы из 0016);
+- страница `/search` показывает две независимые секции — предметы и статьи —
+  и запрашивает их параллельно;
+- вход в поиск — лупа в шапке (`components/search/SearchOverlay.tsx`);
+- слой `lib/queries` изолирует будущий своп на Meilisearch.
+
+## 8. SEO
+
+- SSG + ISR (`revalidate = 3600`) плюс on-demand ревалидация: админка ревалидирует
+  сама, а `app/api/revalidate` принимает стандартный Supabase DB-webhook
+  (`{ type, table, record, old_record }`; таблицы `items`, `categories`, `eras`,
+  `makers`, `journal_posts`) с секретом в заголовке `x-revalidate-secret`
+  (сравнение SHA-256 обоих значений за постоянное время; 401 при чужом секрете, 400 при
+  кривом теле; таблица ищется через `Object.hasOwn`). Лендинги ревалидируются шаблонами
+  **с route group**: `revalidatePath("/(storefront)/category/[slug]", "page")` — тег страницы
+  включает группу (`.next/server/app/category/*.meta`), без неё ничего не сбрасывается.
+  Правка раздела (админка и вебхук, `layoutsForWebhook`) сбрасывает layout витрины целиком —
+  `revalidatePath("/", "layout")`: колонка «Разделы» в подвале есть на каждой странице; правка
+  предмета ревалидирует и `/brands`. Вебхук нужен для правок мимо админки.
+- IndexNow: `lib/indexnow.ts` после ревалидации и действий админки шлёт POST на
+  `yandex.com/indexnow` (через `after()`, ошибки только в лог); работает лишь с
+  `INDEXNOW_KEY`, на боевом деплое и на своём домене (не `*.vercel.app`). Ключ
+  отдаёт `/indexnow-key.txt`. Адреса предметов — `itemIndexNowPaths` (`lib/admin/revalidate.ts`):
+  опубликованные и архивный (отвечает 308); при смене slug опубликованного предмета или статьи — и
+  старый адрес (теперь 308).
+- `robots.txt` — route handler `app/robots.txt/route.ts` (текст — `buildRobotsTxt` в
+  `lib/seo/robots.ts`): Disallow `/admin /api /login`, Clean-param для `utm_*` (и `utm_referrer`),
+  `yclid`, `ysclid`, `gclid`, `fbclid`, `_openstat`, `from` и для `sort` на `/catalog`, Sitemap.
+  `/cart` в robots.txt не закрыт: у корзины `noindex`, и робот должен его увидеть.
+  Копии на `*.vercel.app` получают `X-Robots-Tag: noindex`, если у сайта есть свой
+  домен (`vercelNoindexHeaders` в `next.config.ts`).
+- Несуществующие `/item|category|era|maker|journal/:slug` отвечают настоящим 404 с
+  `noindex` (в сыром HTML ровно один robots-мета); корневого `app/loading.tsx` нет —
+  индикатор загрузки (`components/ui/PageSpinner.tsx`) только у `catalog/` и `search/`. В админке
+  `loading.tsx` нет (§10).
+- Заголовки безопасности (`lib/security-headers.ts`): `X-Content-Type-Options: nosniff` везде;
+  `X-Frame-Options: DENY` и `Content-Security-Policy: frame-ancestors 'none'` — только `/admin/*`
+  и `/login`. Витрину во фрейме не закрываем: карта кликов и Вебвизор Метрики открывают её во фрейме.
+- Микроразметка в `lib/seo/jsonld.ts`: Product, BreadcrumbList,
+  Organization / ArtGallery (`@id …/#gallery`, `logo` — `/icon.png` 512 px) с агрегированным рейтингом,
+  FAQPage, SearchAction. Brand мастера — без `foundingDate` и `areaServed` (у Brand их нет; страна и год —
+  в тексте). Article: `image` — загруженная обложка (`/media`), иначе курируемая из `public/journal`;
+  `author` — «Редакция RELIQUA» (`JOURNAL_AUTHOR`, та же подпись на странице) с `url` `/about`;
+  `publisher` — ссылка на `#gallery`; `mainEntityOfPage` — адрес статьи.
+- **Метаданные страниц — `pageMeta()`** (`lib/seo/meta.ts`): title, description, canonical и Open Graph
+  с `og:url` = canonical; лендинги (`landingMetadata`), каталог (`catalogMetadata`; у noindex-вариантов без
+  canonical нет и `og:url`), предмет и статья (`ogType: "article"`, даты) строятся через неё. Поля OG
+  задаются явно: вложенный `openGraph` страницы заменяет родительский целиком, поэтому `pageMeta` кладёт
+  и карточку сайта (`DEFAULT_OG_IMAGE`), а сегменты со своим `opengraph-image` (предмет, статья) —
+  `ogImage: "segment"`, без `images`, иначе файл сегмента не подставится. В корневом layout
+  `openGraph.url` нет. `og:title` — без бренда (бренд — `og:site_name`). Юридические страницы
+  (`oferta`, `politika-konfidencialnosti`) пока без `og:url`.
+- **Иконки** — файлы `app/` по конвенции Next: `favicon.ico` (16/32/48), `icon.svg`, `icon.png` (512),
+  `apple-icon.png` (180, без прозрачности); `metadata.icons` в layout нет — он отменил бы файлы. Манифест —
+  SVG и PNG 192/512. Источник — `app/icon.svg`, растр — `scripts/generate-icons.mjs` (§12).
+- **Порядок заголовков** без пропусков: полоса гарантий (`GuaranteesStrip`) и фасеты каталога — `h2`,
+  над сеткой карточек (`h3`) в каталоге и на лендингах раздела и эпохи — скрытый `h2` «Предметы»;
+  e2e — axe `heading-order` на `/`, `/catalog`, `/category/farfor`.
+- **LCP-картинки** — `loading="eager"` + `fetchPriority="high"` (не устаревший `priority`): герой главной,
+  первое фото карточки, первые 4 карточки сетки (`ItemCard eager`). Preload-ссылку с `fetchPriority="high"`
+  для каждой такой картинки React 19 поднимает в `<head>` сам (у каталога и лендингов — 4).
+- **Карточка предмета: title, описание, Product.** `<title>` — `itemMetaTitle` (`lib/seo/item-meta.ts`):
+  `seo_title` владельца без бренда в конце (`stripBrand`, `lib/seo/title.ts`; им же — заголовок статьи
+  журнала), иначе название и раздел строчными, если раздела нет в названии и итог ≤ 55 символов
+  («Гейша, фарфор»); бренд добавляет только шаблон layout `%s — RELIQUA`. Описание — `itemMetaDescription`,
+  один текст для `description`, `og:description`, `twitter:description`: `seo_description`, иначе
+  `description_ru` от 120 символов (раньше `subtitle_ru` — «Фарфор» — перекрывал описание), иначе
+  предложения из фактов предмета; 120–160 символов, обрезка по концу предложения или слову с «…», без
+  цены, «магазина», доставки и «антикварный»; проданный начинается с «Продано», у резерва — пометка о резерве.
+  Product — **без Offer для любого статуса** (решение владельца: нет цены — нет Offer), с `@id`
+  `…/item/<slug>#product`, `url`, `itemCondition`, `productionDate` только для точного года; без `sku` и
+  `releaseDate`. Отчёт Search Console «Сниппеты товаров» поэтому ожидаемо красный — это цена решения.
+- `sitemap.ts` генерируется из БД; `robots.txt` — route handler (см. выше). Предмет — с датой
+  `updated_at` и до пяти фото (`images`, обложка первой, абсолютные адреса `/media` через
+  `publicImageUrl`); статья — `updated_at`, иначе `published_at`; лендинг — самая свежая правка его
+  опубликованных предметов (`getLandingStats`); статические страницы — без даты. Справочники sitemap
+  не читает: лендинг попадает туда только через свои предметы.
+- **Лендинги раздела, эпохи и мастера** (`lib/seo/landing.ts`) индексируются только с ≥ 1 опубликованным
+  предметом (`in_stock`, `reserved`, `sold`). Без предметов — 200 (текст и ссылки остаются), `noindex,
+  follow`, вне sitemap; адрес вернётся в индекс сам, когда у него появится предмет. Скрытые разделы
+  (`is_visible = false`) — по тому же правилу. Число берёт один мемоизированный запрос
+  `getLandingItems(kind, slug)` — его видят и `generateMetadata`, и страница. Заголовок — строка через
+  шаблон `%s — RELIQUA` (`seo_title` без бренда в конце — `stripBrand`), без `absolute`.
+- **Каталог** — `generateMetadata` с `catalogMetadata(sp, total)` (`lib/seo/catalog-meta.ts`) и общим с
+  страницей запросом `searchCatalog`: без фильтров страница 1 → canonical `/catalog`, страница N ≥ 2 →
+  `/catalog?page=N` и «— страница N» в заголовке; `sort` и метки (utm_*, yclid) canonical не меняют;
+  ровно один из `category` / `era` / `maker` → canonical на `/category|era|maker/<slug>` (`sort` и `page`
+  не важны); фасет без лендинга (`material`, `condition`, цена), комбинация фасетов, `q`, страница за
+  последней (ответ 200, «На первую страницу»), фасет лендинга без предметов или с кривым slug →
+  `noindex, follow` без canonical. `Disallow` для фасетов в robots.txt нет: робот должен увидеть
+  canonical и noindex. Метаданные `/catalog` стримятся (есть `loading.tsx`): ботам из `htmlLimitedBots`
+  Next (Яндекс, Google-*) они приходят в `<head>`, остальным — в `<body>`.
+- **Внутренние ссылки на лендинги.** В подвале колонка «Разделы» — видимые разделы
+  (`listFooterCategories`: best-effort, при сбое колонки нет, сбой в логе); в карточке предмета раздел
+  над заголовком ведёт на `/category/<slug>`, «Датировка» — на `/era/<slug>`, если у предмета есть
+  эпоха. Шапку не трогаем (решение владельца). `/brands`: сначала мастера с предметами, у пустых —
+  «Сейчас нет в наличии».
+- Пути с `\` или `%5C` — 308 на путь без них (`proxy.ts`, отдельная запись `matcher`). На Vercel
+  такие адреса давали 500 (`MODULE_NOT_FOUND` в лаунчере) или дубль страницы (выкачено в прод
+  раньше, `3e913b3`).
+- **Фото — с домена сайта.** Хост Supabase Storage отвечает `X-Robots-Tag: none` (и render, и object), поэтому
+  фото оттуда не попадают в Яндекс Картинки и Google Images. Загрузчик `next/image` отдаёт фото своего Storage
+  как `/media/w<ширина>/<путь в bucket>` (без query; ширины — умолчания `next/image`, выше 2500 → 2500,
+  `MEDIA_WIDTHS` в `lib/images/media.ts`); route handler `app/media/[...path]` берёт `render/image` с
+  `quality=75&resize=contain` (без обрезки, §2.3), пересылает только `Accept` (WebP или исходный формат) и
+  отвечает со своими заголовками, без `X-Robots-Tag`: браузеру `Cache-Control` на год (`immutable` — путь фото
+  не меняется: uuid, `upsert: false`), CDN Vercel — сутки (`Vercel-CDN-Cache-Control`, `stale-while-revalidate`
+  неделя), `Vary: Accept`. Неизвестный файл — 404 (минута, CDN 5 мин), неверный адрес — 400, query — 308 на
+  путь без него, сбой Storage — 502 с записью в лог. `image` в JSON-LD (Product, Article) — абсолютные
+  адреса `/media` (`publicImageUrl` в `lib/supabase/storage.ts`); `imageUrl()` по-прежнему адрес Storage —
+  его берут компоненты как `src` и OG-картинка. Next при отдаче снимает `Content-Length` и добавляет свой `Vary`.
+- Ссылки «Поделиться» несут `utm_source=share&utm_medium=<канал>`; `utm_*` в Clean-param.
+- OG-картинки: дефолтная для сайта, динамические для предмета (без цены, фото целиком) и статьи
+  (Satori — в шаблонах допустим только один текстовый узел на элемент, иначе
+  падает на `display:flex`). Обложка в OG предмета — только с публичного адреса (`ogCoverSrc` в
+  `lib/seo/og.ts`): `next/og` с 16.4 не грузит картинки с локальных и внутренних адресов, и ошибка
+  роняла весь ответ; в локальном стеке и CI карточка поэтому рисуется без фото.
+- Страницы поиска и корзины закрыты от индексации.
+- **Сбой БД — не «страницы нет».** Запросы витрины (`lib/queries/{items,content,makers,taxonomy}.ts`)
+  решают через `lib/queries/result.ts`: без env — пустое значение, как раньше; запрос прошёл и строки
+  нет — `null` / пустой список (настоящий 404 с одним `noindex`, пустое состояние); запрос **упал**
+  (сеть, таймаут 8 с в `lib/supabase/static.ts`, 5xx, любая ошибка PostgREST / Postgres) — запись в
+  лог и исключение `QueryError`. Неудачная плановая (по `revalidate`) регенерация ISR оставляет прошлую
+  удачную страницу (проверено живьём). Страница, только что сброшенная по требованию (действие
+  админки, вебхук `/api/revalidate`), до возврата БД отвечает 500; ничего неверного не кешируется, и
+  после восстановления свежая страница приходит без повторного сброса. `next build` падает с именем
+  запроса (scope); динамические `/catalog` и `/search` отвечают 200 (стриминг, `loading.tsx`): в сыром
+  HTML — индикатор загрузки, а `app/error.tsx` (с `noindex`) рисует уже браузер. supabase-js сам
+  повторяет GET при 503/520 и сетевой ошибке (до 3 раз, паузы 1 + 2 + 4 с): пока REST лежит, одно
+  неудачное чтение длится ≈ 7 с. Таймаут 8 с не повторяется — он приходит в supabase-js как
+  `AbortError` (иначе зависшая БД держала бы рендер ≈ 39 с). Поиск по slug — `.maybeSingle()` и React
+  `cache()`: `generateMetadata` и страница видят один ответ. Запасные запросы (статьи «в топе» →
+  последние, полнотекстовый поиск журнала → ILIKE) — только на пустой ответ, не на сбой. Списки для
+  sitemap и `generateStaticParams` читаются постранично и падают, а не усекаются, после 50 000 строк.
+  Исключение — отзывы (`listTestimonials`, `getTestimonialStats`) и разделы подвала
+  (`listFooterCategories`): их читает layout витрины, и при сбое они дают пустое значение с записью в
+  лог (`bestEffort`), чтобы необязательный блок не ронял каждую страницу.
+  Страницам, `generateMetadata`, OG-картинкам и `sitemap.ts` `try/catch` не нужен — ошибка уходит выше.
+- Синтаксис текстов журнала и лендингов (`RichText`) для владельца: `##` — заголовок; `-`, `*`, `•` —
+  маркированный список, `1.` или `1)` — нумерованный; `>` — цитата; `**жирный**`, `*курсив*`;
+  `[текст](адрес)` — ссылка (http(s), mailto, tel и адреса этого сайта; `title` в ссылке не
+  поддерживается). Строка из одних `* * *` станет списком, а не разделителем.
+- `aggregateRating` в Organization / ArtGallery — только от пяти проверенных отзывов (§2.7).
+- Смена slug (предмет после первой публикации, категория, эпоха, мастер, статья
+  журнала) и архивация опубликованного предмета пишут старый адрес в
+  `slug_redirects`; `proxy.ts` отвечает 308 для `/item|category|era|maker|journal/:slug`
+  (`lib/redirects.ts`: кеш 5 мин, таймаут 1,5 с, при сбое Supabase сайт работает без
+  редиректов). Цель 308 — только из белого списка (`REDIRECT_TARGET` в `lib/redirects.ts`: страница
+  `/item|category|era|maker|journal/<slug>` по правилу slug или ровно `/catalog`, `/journal` — тот же, что CHECK
+  `slug_redirects` в 0029), а `Location` собирается от origin самого запроса (`redirectLocation`): строка карты с
+  `/\evil`, табом, `//evil` или абсолютным адресом пропускается (в журнал — `scope: "redirects"`, без адреса),
+  страница отвечает как обычно. Раньше такая строка давала 308 на чужой сайт (QA D-02). Архив ведёт на категорию предмета (`/catalog`, если её нет); при переезде архивного предмета в другой раздел алиасы переписываются на новый. Запись, снова занявшая адрес (вставка или переименование, в т. ч. черновика), снимает алиас с этим адресом. Удаление раздела/эпохи/мастера/статьи уводит ведущие на него алиасы в `/catalog` (`/journal` для статей). Почему в
+  `proxy.ts`, а не в страницах: редирект отдаётся до рендера, это настоящий 308 без
+  стриминга и с кешем карты (раньше из-за корневого `app/loading.tsx` страницы
+  стримились и `permanentRedirect()` давал meta-тег; файл удалён, редиректы по-прежнему
+  живут в `proxy.ts`).
+- Редиректы удалённых разделов держат старые адреса живыми: `/checkout → /cart`,
+  `/prodano → /catalog`.
+
+## 9. Заявки и лиды
+
+Все типы лидов пишутся в `inquiries` и уведомляют владельца в Telegram
+(`lib/notify.ts`, работает только если заданы `TELEGRAM_*`):
+
+| Источник | Компонент / страница |
+|---|---|
+| «Приобрести» | `BuyButton` → корзина → оформление |
+| «Предложи свою цену» | `MakeOffer` на карточке предмета |
+| «Запросить фото / видео» | `RequestMedia` на карточке предмета |
+| Подбор под запрос | `SourcingForm`, `/concierge` |
+| Продать / оценка | `SellForm`, `/sell` |
+| Подписка на новинки | `Newsletter` (в `subscribers`) |
+| Лист ожидания | `WaitlistForm` на карточке предмета в статусе `reserved` (`waitlistRequest`, тип `waitlist`) |
+
+Предмет в резерве: вместо «Приобрести» — неактивная «В резерве» и форма «Сообщить, если
+освободится». Корзина принимает только `in_stock`: предметы в резерве и проданные называет по
+имени; архивные и переименованные (старый slug в localStorage) молча отбрасывает — их нет среди
+опубликованных; если не осталось ни одного — «Выбранные предметы недоступны».
+
+**Согласие и аналитика.** Баннер даёт выбор «Принять все» / «Только необходимые»
+(`lib/consent.ts`, `localStorage` `antik-cookie-consent`) и называет всё, что включает
+«Принять все»: Яндекс Метрику с записью действий на странице (Вебвизор), Google Analytics
+(только если задан `NEXT_PUBLIC_GA_ID`) и источник перехода в заявке. Старое значение `"1"`
+(баннер до 0.14.0 этого не называл) — не выбор: баннер спрашивает заново.
+`components/analytics/Analytics.tsx` подключает Яндекс Метрику (счётчик 114910294, новый
+`tag.js`, Вебвизор) и GA только после «Принять все» и только на **собственном домене**:
+`analyticsAllowed` — точный хост сайта и не `localhost`, не `*.vercel.app` (даже боевой — до
+привязки reliqua.ru аналитики нет вовсе); тот же гейт у `AttributionCapture`.
+Формы помечены `ym-hide-content`, поля с ПДн (имя, телефон, почта, Telegram, сообщение) —
+`ym-disable-keys`; у полей форм видимые подписи и `autocomplete`. Админка и вход счётчиков не монтируют; `AnalyticsGuard` перезагружает
+страницу, если счётчики попали в документ клиентским переходом с витрины; «← На сайт» —
+обычная ссылка, корень админки — `ym-hide-content`. Изменить или отозвать выбор —
+«Настройки cookie» в подвале (ниже).
+
+**Цели Метрики** (`lib/analytics.ts`: `reachGoal`, `useGoalOnSuccess`; ссылки —
+`TrackedLink`): `lead_cart` (корзина), `lead_offer`, `lead_media`, `lead_sell`,
+`lead_sourcing`, `lead_waitlist`, `subscribe` — после успешной отправки формы;
+`phone_click`, `email_click`, `messenger_click` (параметры `{ channel, place }`) — клики по
+контактам (подвал, `ContactChannels`, `MessengerButtons`); `share_click` (`network`),
+`sticky_cta_click`, `lightbox_open`. Сами цели создаёт владелец в интерфейсе Метрики (тип «JavaScript-событие»).
+
+**Мессенджеры.** `site.channels` (`telegram` — имя, `whatsapp` — номер, `max` — ссылка на профиль) —
+`null`, пока владелец не дал настоящие. На карточке блок «Спросить о предмете» с готовым текстом
+(`lib/messengers.ts`); у MAX текст не предзаполняется.
+
+**Атрибуция first-touch.** `AttributionCapture` по «Принять все» на своём домене сайта пишет
+cookie `reliqua_ft` (90 дней) из снимка страницы входа (UTM, `yclid`/`gclid`, домен
+реферера, посадочная); при «Только необходимых» cookie удаляется. Заявки читают её через
+`readAttribution()` (`lib/attribution-server.ts`) и пишут в `attribution`;
+`insertWithAttribution()` при ошибке повторяет вставку без атрибуции — атрибуция
+никогда не блокирует заявку. Источник виден в списке заявок админки и в Telegram («Источник: …»).
+
+Публичные формы защищены rate-limit (`lib/ratelimit.ts`, Upstash; без ключей
+деградирует в no-op) и требуют согласия на обработку данных (`ConsentCheckbox`,
+152-ФЗ).
+
+**Прямая вставка мимо сайта.** Заявки и подписки вставляются под анонимным ключом (RLS), поэтому их можно
+записать и прямым POST в REST — мимо согласия, Zod, ловушки, лимитера и уведомления в Telegram. Insert-политики
+(0022, 0029; правила — §5) пропускают только строки той же формы, что пишет сайт: с именем и контактом, почтой
+по форме, датой «сейчас», типом из форм сайта и его полями, только с опубликованным предметом. Чего политика не
+закрывает: сам факт мусорной заявки правильной формы (без лимита и без уведомления владельцу), `id` от клиента,
+снимок корзины с любыми предметами и повтор адреса подписки — он по-прежнему отвечает `23505`, то есть прямой
+POST узнаёт, подписан ли адрес (принятый риск). Меняете поля, которые пишет форма, — сверяйте с политикой и
+`supabase/tests/database/lead_insert_rules.test.sql` (там по строке на каждую форму сайта).
+
+**Ловушка для ботов.** Во всех семи публичных формах (предложение, запрос фото, лист ожидания,
+подбор, продажа, подписка, корзина) стоит `components/marketing/Honeypot.tsx`: текстовое поле
+`extra_info` с подписью «Не заполняйте это поле», `tabIndex={-1}`, `autoComplete="off"`, в обёртке
+`aria-hidden`, уведённой за экран стилем (не `display: none` и не `type="hidden"` — их простые боты
+пропускают). Первая проверка каждого из семи действий — `honeypotTripped` (`lib/lead-guard.ts`): поле
+непустое → обычное состояние успеха, **ничего не пишется, владелец не уведомляется, лимитер не
+вызывается**, в журнал одна строка (`scope: "honeypot"`): ложное срабатывание будет видно. Ни
+таймера, ни токена нет: страницы кешируются (ISR), метка времени в HTML устарела бы.
+
+**Лиды и логи: только scope и код.** В журнал сервера (`logError`) идёт статический текст и
+`{ scope, code }`: `scope` — имя действия или модуля, `code` — код Postgres / PostgREST / HTTP или
+`null` (`errorCode` в `lib/log-code.ts`). Ни имени, ни контактов, ни текста заявки, slug, id, ни
+`message` / `details` / `hint` ошибки БД (в `details` бывает вся отвергнутая строка); защищает
+`tests/unit/lead-logs-pii.test.ts`. Отказ вставки заявки пишет `insertWithAttribution` — одна запись
+на заявку, `scope` обязателен (повторная подписка не сбой). Сбой поиска предмета: корзина и лист
+ожидания отвечают «Не удалось отправить заявку. Попробуйте ещё раз чуть позже.» и заявку не сохраняют (сбой — в журнал);
+«предложение» и «запрос фото» сохраняют заявку без `item_id` и добавляют в текст строку
+«Предмет (slug): …», чтобы владелец видел предмет в инбоксе. Тихие места теперь тоже в журнале:
+`lib/notify.ts` (Telegram не принял на последней попытке — `scope: "notify"`; без настроенного Telegram
+только факт заявки, без текста), `lib/ratelimit.ts` (`scope: "ratelimit"`, лимитер по-прежнему
+fail-open), `lib/redirects.ts` (`scope: "redirects"`, карта редиректов по-прежнему fail-open).
+
+**Резерв из заявки.** В карточке заявки (`InquiryReservation`) три кнопки. «Зарезервировать» —
+`reserve_from_inquiry`: все предметы заявки уходят в `reserved`, заявка из «Новая» уходит в «В работе» (другие статусы не меняются); «всё или ничего»:
+если хоть один предмет недоступен, не резервируется ни один, а карточка называет мешающий предмет.
+«Продано» (`mark_inquiry_sold`) переводит предметы в `sold`, заявку — в «Сделка» (`won`); предмет остаётся на витрине (§2.2).
+«Снять резерв» (`release_inquiry_reservation`) возвращает предметы в `in_stock` и статус заявки не меняет.
+Статус «Сделка» или «Отказ» вручную, пока у заявки активный резерв, не ставится (`updateInquiryStatus`): нужны «Продано» или «Снять резерв».
+Лист ожидания владелец оповещает сам, отфильтровав заявки по типу «Лист ожидания», — автоматики нет.
+Выгрузки CSV (заявки, подписчики) доступны только роли `owner`; цен в них нет, из денег — лишь
+сумма, предложенная покупателем. Удаление подписчика безвозвратно, журнала удалений нет.
+
+### Изменить или отозвать согласие на cookie
+
+Согласие на аналитические cookie (отдельное от `ConsentCheckbox`) по 152-ФЗ отзывается в
+любой момент. Что включает «Принять все» — выше: «Согласие и аналитика», «Атрибуция
+first-touch». Любое изменение выбора — событие `reliqua:consent` на `window`, между
+вкладками — `storage`; `reachGoal` (`lib/analytics.ts`) без `all` ничего не отправляет.
+
+- **«Настройки cookie»** в нижней строке подвала (`CookieSettingsButton` →
+  `openConsentSettings()`) снова открывают тот же баннер и показывают текущий выбор; фокус
+  переходит в баннер и после выбора возвращается к кнопке. Сохранённый выбор действует,
+  пока посетитель не выберет заново; состояние «настройки открыты» живёт только в памяти —
+  новых ключей в хранилище нет.
+- **Отзыв** (`all` → `necessary`): `AttributionCapture` сразу удаляет `reliqua_ft`,
+  `Analytics` — куки и ключи хранилища счётчиков (`_ym*`, `_ga*`, `_gid`; на всех родительских
+  доменах, и при каждой загрузке с «Только необходимыми» — `lib/analytics-cookies.ts`); если
+  счётчики уже загружены в документе, `Analytics` перезагружает страницу (`lib/reload.ts`:
+  `next/script` не выгружает загруженный скрипт), и следующая загрузка идёт без аналитики.
+  Отзыв в другой вкладке срабатывает так же. Цена — несохранённый ввод на странице
+  пропадает: загруженный счётчик (вебвизор) иначе не остановить. Обратный переход на
+  «Принять все» включает аналитику без перезагрузки.
+
+## 10. Админка
+
+`/admin`, доступ — по ролям `owner` и `manager` в `profiles` (`is_admin()`), гейт в `proxy.ts`.
+Выгрузки CSV и удаление подписчика — только `owner` (`ensureOwner`, политика 0026). Роли меняет только
+`owner` (0029): менеджер не повышает себя, не выдаёт и не снимает роли, не удаляет профили; свою роль не
+меняет никто, последнего владельца не понизить и не удалить. Экрана ролей в админке нет — роли ставятся
+SQL-запросом (MCP), триггер действует и там.
+
+- **Без `loading.tsx`.** Suspense-граница над страницами админки (`loading.tsx` любого уровня)
+  вешала обновление после server action / `router.refresh()`: React 19.2.4 теряет «пинг»
+  перехода, приостановленного внутри уже показанной границы, и страница (новое фото, снятый
+  резерв, переход после «Создать») не менялась до следующего клика. Индикатор перехода —
+  `useLinkStatus` в `AdminNav`; юнит-тест `page-spinner.test.ts` не даёт вернуть `loading.tsx`. На телефоне
+  верхнее меню — своя горизонтальная прокрутка (`min-w-0`), страница вбок не прокручивается.
+- **Сбой чтения — не «пусто».** Чтения админки (`lib/queries/admin*.ts`) идут через `lib/queries/result.ts`,
+  как витрина (§8): упавший запрос — `QueryError` (одна запись в лог) и экран `admin/error.tsx`
+  «Не удалось загрузить данные» с кнопкой «Повторить», меню на месте; «строки нет» — 404, страница за концом
+  списка (PGRST103) — пустая. Иначе форма предмета без справочников при сохранении снимала бы с предмета
+  классификацию. Исключение — предметы заявок (RPC `inquiry_linked_items`): при сбое инбокс виден, над
+  списком баннер, резерв у заявок без кнопок. Списки страниц сортируются с последним ключом `id`.
+- **Формы не теряют ввод.** Формы с полями в админке не отправляются через `<form action>`: после action
+  React 19 сам вызывает `form.reset()`, а сброс возвращает `<select>` к значению на момент монтирования
+  (повторное «Сохранить» записывало старый статус и раздел) и стирает ввод после ошибки. Формы
+  отправляются через `onSubmit` + `startTransition`; после ошибки на месте всё введённое, после успеха
+  форма монтируется заново и показывает ровно сохранённое: предмет — по `key={updated_at}` (фото
+  `updated_at` предмета не меняют), статья — по ключу из своих полей (обложка меняет `updated_at`
+  статьи, и ключ по нему стёр бы несохранённый ввод), строка справочника — по ключу из всей строки.
+  Проверки по нескольким полям («Год от» ≤ «Год до», цена при «по запросу») идут вместе с ошибками
+  других полей (`when` в `refine`). Ошибки проверки — у самих полей (`fieldErrors` в
+  `ActionState`, `aria-invalid`), фокус — на первое поле с ошибкой.
+- **Адрес (slug) — одно правило** (`lib/validation/slug.ts`) для предметов, справочников и статей журнала:
+  `^[a-z0-9]+(?:-[a-z0-9]+)*$`, не длиннее 100. Введённое владельцем нормализуется (кириллица — транслитом,
+  пробелы, «/», «..» и знаки — дефис: «Ваза Мейсен» → `vaza-meisen`); пусто — из названия (длинное режется
+  по слову; у статьи при правке остаётся прежний); не вышло — ошибка «Адрес (slug): только латинские
+  буквы, цифры и дефисы».
+- **Числа предмета** (`lib/validation/item.ts`): размеры — целые 1…100 000 мм, вес — 1…10 000 000 г, годы —
+  1…текущий, «Год от» ≤ «Год до», цена — 0,01…9 999 999 999 (numeric(12,2)). Нарушение CHECK (23514)
+  разбирается по имени ограничения: текст про цену «по запросу» — только для
+  `items_price_on_request_hides_price`, ограничения адреса (`slug_redirects_*`, `*_slug_*`) — «Проверьте поля:
+  адрес (slug)…», неизвестное —
+  «Проверьте поля» и запись в журнал (`itemSaveError` в `lib/admin/errors.ts`).
+- **Ошибки действий.** PostgREST не считает ошибкой update / delete, не задевший ни одной строки (RLS,
+  устаревший id), поэтому действие по одной строке просит точный счёт (`{ count: "exact" }` или
+  `.select()`) и при нуле отвечает «… не найден(а) — обновите страницу.», без ревалидации; id из клиента
+  проверяет `isUuid`. Чтение, от которого зависит действие (резерв перед «Сделкой», число фото,
+  строка перед удалением), при сбое останавливает действие. Владелец видит настоящую причину:
+  занятый адрес, «Проверьте поля» (классы SQLSTATE 22/23) или «сбой сервера»; формы показывают
+  «Сохранено» только по `ok`, вход различает неверный пароль, лимит попыток и недоступный сервер.
+  Неожиданные сбои — в журнал только `{ scope, code }` (`errorCode`); ожидаемые исходы (23505,
+  23503, 23514, 42501, P0002, PGRST116, RQ001–RQ004, «строки нет») — нет: список один,
+  `isExpectedFailure` в `lib/admin/errors.ts`. `getAdminUser` по-прежнему закрыт при любом сбое, но
+  сеть и 5xx Auth и сбой чтения профиля пишет в журнал; не прочитанные для ревалидации предметы
+  сбрасываются по шаблонам с route group (`revalidateItems`).
+- **Предметы** — постранично по 50; CRUD, загрузка и переупорядочивание фото, alt-тексты, быстрая
+  смена статуса, поиск и миниатюры в списке (`object-contain` на `bg-surface`). Фото сжимаются в
+  браузере (≤ 2560 px по длинной стороне, WebP 0,85, без кадрирования, до 25 МБ), у каждого есть
+  размытое превью; обложка — первое фото.
+  Сохранение — одна транзакция (`save_item`). Удаляются только черновики, ни разу
+  не публиковавшиеся (`deleteDraftItem`, вместе с файлами в Storage); опубликованное
+  уходит в статус «Архив», страница редактирования это объясняет. «Открыть на сайте ↗» — только у предмета
+  в наличии, в резерве или проданного и у опубликованной статьи (`lib/admin/public-page.ts`).
+  «Удалить» у фото убирает строку, выравнивает порядок и затем удаляет файл из Storage — файл
+  больше не открывается по прямой ссылке, а копия в CDN сайта (`/media`) перестаёт отдаваться в течение суток. Если файл удалить не удалось, админка так и говорит
+  («Фото снято с предмета, но файл…»), сбой — в логе; так же проверяются удаление файлов черновика
+  и старой обложки статьи. Файл, загруженный, но не принятый действием, удаляется сразу.
+  Описание состояния (многострочное) видно на витрине в блоке «Состояние».
+- **Журнал** (`/admin/journal`) — черновик / публикация (`published_at`), превью как на сайте
+  (`RichText`), обложка без обрезки в `journal/<id>/`, ревалидация и IndexNow; удаления статей нет —
+  их снимают с публикации.
+- **Справочники** (`/admin/taxonomy`) — категории, эпохи, мастера, материалы,
+  техники: название, slug, порядок, SEO-поля и тексты лендингов; у мастеров — поля бренда. Используемую запись
+  удалить нельзя: триггер БД отказывает (`23503`), админка пишет, сколько предметов её используют, и просит сначала выбрать им
+  другое значение; неиспользуемая удаляется, витрина (лендинг, каталог, карта сайта, главная, `/brands`) ревалидируется.
+- **Отзывы** (`/admin/testimonials`) — создание, правка, удаление; поля источника,
+  ссылки на источник и «проверен» (§2.7).
+- **Заявки** — статусы и заметки по лидам; фильтры по статусу и типу, по 30 на странице, CSV
+  (только `owner`), резерв (§9); показан источник визита (атрибуция).
+- **Подписчики** (`/admin/subscribers`) — список, удаление (отзыв согласия), CSV (только `owner`).
+
+Изменения ревалидируют затронутые страницы витрины.
+
+## 11. Переменные окружения
+
+Обязательные: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
+`SUPABASE_SERVICE_ROLE_KEY` (только сервер), `NEXT_PUBLIC_SITE_URL`,
+`REVALIDATE_SECRET`.
+
+Опциональные (без них фича молча выключена): `TELEGRAM_BOT_TOKEN`,
+`TELEGRAM_CHAT_ID`, `NEXT_PUBLIC_YANDEX_METRICA_ID`, `NEXT_PUBLIC_GA_ID`,
+`NEXT_PUBLIC_YANDEX_VERIFICATION`, `NEXT_PUBLIC_GOOGLE_VERIFICATION`,
+`SENTRY_DSN`, `NEXT_PUBLIC_SENTRY_DSN`, `UPSTASH_REDIS_REST_URL`,
+`UPSTASH_REDIS_REST_TOKEN`, `INDEXNOW_KEY` (ключ публичный по протоколу IndexNow; без него
+пинг выключен).
+
+В `.env.production` лежит `NEXT_PUBLIC_YANDEX_METRICA_ID=114910294`. Выключатель
+`NEXT_PUBLIC_ANALYTICS_OFF=1` (Метрика, GA и cookie источника визита не работают нигде,
+`analyticsAllowed`) снят 2026-12-07 по решению владельца, когда политика конфиденциальности
+описала аналитику (§2.5); вернуть строку — значит снова выключить аналитику целиком;
+`NEXT_PUBLIC_SITE_URL=https://reliqua.ru` и `INDEXNOW_KEY` (домен привязан 2026-12-06;
+`www.reliqua.ru` и `antik-one.vercel.app` отвечают 308 на reliqua.ru). CI задаёт
+`NEXT_PUBLIC_SITE_URL=http://127.0.0.1:4187`, чтобы e2e не видели боевой адрес.
+`NEXT_PUBLIC_GA_ID` задавать только после решения юриста: GA — трансграничная передача
+персональных данных (ст. 12 152-ФЗ).
+
+`NEXT_PUBLIC_SUPABASE_STORAGE_URL` — необязательный, база URL картинок, если они
+лежат не в проекте из `NEXT_PUBLIC_SUPABASE_URL` (нужен только локальным запускам). Он же — источник,
+из которого `/media` берёт фото на сервере: для e2e его оставляют пустым (как в CI), иначе сервер приложения
+ходил бы за фото в боевой Storage, а фото, загруженное тестом в локальный стек, не нашлось бы.
+`E2E_ALLOW_REMOTE=1` — осознанно разрешает Playwright ходить в удалённую БД
+(см. §12); в обычной работе не задавать.
+
+Без env приложение собирается и работает: запросы деградируют в пустые
+результаты (`isSupabaseConfigured`), каталог показывает пустое состояние.
+С env упавший запрос витрины — исключение, а не пустой результат (§8).
+Шаблон — `.env.example`.
+
+## 12. Команды
+
+```
+pnpm dev              разработка
+pnpm build            сборка + проверка типов
+pnpm start            прод-сервер
+pnpm lint             ESLint
+pnpm test             юнит-тесты (Vitest)
+pnpm test:e2e         E2E и визуальные (Playwright)
+pnpm test:e2e:update  перегенерировать визуальные снимки
+pnpm test:all         всё сразу
+pnpm check:launch     проверка готовности к запуску: падает, пока в lib/site.ts есть
+                      заглушки, реквизиты — заглушка или ИНН/ОГРН не по формату (`isLegalStub`),
+                      не задана почта (site.email + emailHref «mailto:…»)
+                      и NEXT_PUBLIC_SITE_URL — не https://reliqua.ru (сверяется хост)
+node scripts/generate-icons.mjs
+                      иконки из app/icon.svg: app/favicon.ico (16/32/48, PNG RGBA внутри),
+                      app/icon.png 512, app/apple-icon.png 180 (без прозрачности), public/icon-192.png;
+                      «R» набрана системным serif — растр зависит от шрифтов машины, перегенерировать
+                      осознанно и смотреть результат
+node --env-file=.env.local scripts/backfill-blur.mjs [--dry-run] [--limit=N]
+                      размытые превью для старых фото; запись в удалённую БД —
+                      только с --confirm-host=<хост>
+SUPABASE_SERVICE_ROLE_KEY=… node --env-file=.env.local scripts/cleanup-orphan-images.mjs \
+  [--delete --confirm-host=<хост>]
+                      файлы-сироты в items/ и journal/ (на них не ссылается item_images,
+                      journal_posts или collections.cover_path); по умолчанию только отчёт
+                      (число, размер); удаление — с --delete и совпадающим --confirm-host (и
+                      локально); файлы моложе суток не трогает; страницы читает до пустой и сверяет
+                      число путей с Content-Range; не удаляет ничего при пустом или неполном наборе
+                      путей, сбое запроса или используемом пути без файла в bucket
+pnpm fixtures:dump    обновить supabase/seed.test.sql (читает .env.production,
+                      только публичные данные через anon-ключ)
+npx supabase start    локальный стек (Docker; с imgproxy — трансформацией картинок для /media)
+npx supabase status -o env   ключи локального стека для .env.local
+npx supabase db reset        миграции + seed.sql/seed.test.sql/seed.fixtures.sql
+npx supabase test db         pgTAP-тесты (supabase/tests/database)
+```
+
+`pnpm test:e2e` идёт **только против локального стека**: guard в
+`tests/e2e/global-setup.ts` падает, если env или сборка `.next` указывают на
+`https://<x>.supabase.co`. Обход — `E2E_ALLOW_REMOTE=1`, только осознанно.
+
+Флаги и фильтры Playwright передаются через `pnpm exec playwright test …`
+(например `--trace off`, `-g "название"`, `--update-snapshots`).
+
+Перед коммитом заметных изменений: `pnpm lint` и `pnpm build`. При правках
+вёрстки — `pnpm test:e2e`, снимки обновлять осознанно. Допуск снимков — 2 % пикселей
+(`maxDiffPixelRatio`), картинки замаскированы: смена данных (счётчики, фасеты) в него
+укладывается, и тест остаётся зелёным. Поэтому после смены `seed.test.sql` перегенерировать
+все снимки — `pnpm exec playwright test --update-snapshots=all` (`pnpm test:e2e:update`
+перезаписывает только упавшие) — и смотреть, что изменилось.
+
+E2E-фикстуры не привязаны к демо-слагам из `seed.sql`: предмет для проверок
+берётся первым из каталога, см. `tests/e2e/helpers.ts`. CI (`.github/workflows/ci.yml`)
+поднимает локальный Supabase, гоняет `supabase test db` и e2e — боевая БД не задействована.
+
+## 13. Настройка БД с нуля
+
+1. Создать проект Supabase, заполнить `.env` по `.env.example`.
+2. Применить миграции по порядку: `0001` → `0029`, затем `seed.sql`.
+3. Создать публичный bucket `item-images` в Storage.
+4. Зарегистрировать пользователя в Auth → вставить строку в `profiles`
+   с `role = 'owner'`.
+5. По желанию настроить DB-webhook Supabase на `items` / `journal_posts` (и справочники) →
+   `POST /api/revalidate` со стандартным телом `{ type, table, record, old_record }` и
+   секретом в заголовке `x-revalidate-secret` (значение `REVALIDATE_SECRET`). Админка
+   ревалидирует сама, вебхук нужен для правок мимо неё.
+
+### Локально
+
+1. В облачном контейнере сначала `dockerd > /tmp/dockerd.log 2>&1 &`.
+2. `npx supabase start` — поднимает стек по `supabase/config.jsonc`, bucket
+   `item-images` создаётся сам; `storage.image_transformation` включён (imgproxy), иначе `/media` локально
+   не отдаёт фото. Облегчённый запуск, как в CI:
+   `npx supabase start -x studio,mailpit,edge-runtime,logflare,vector,supavisor,realtime,postgres-meta`.
+3. `npx supabase status -o env` → значения в `.env.local` (git-ignored).
+4. `npx supabase db reset` — миграции и сиды (`seed.test.sql` — публичный снимок
+   витрины, `seed.fixtures.sql` — локальный владелец). Оба сида отказываются
+   работать, если в `auth.users` уже есть пользователи (защита от запуска не на
+   локальной БД); регистрация в локальном Auth отключена (`enable_signup = false`).
+5. `npx supabase test db` — pgTAP.
+6. Вход в `/login` локально: `owner@reliqua.test` / `reliqua-local-only` (только
+   локальный стек). Картинки предметов лежат в боевом Storage — для локального
+   запуска задайте `NEXT_PUBLIC_SUPABASE_STORAGE_URL`; для e2e — пустым (§11): фото сида на локальном
+   стеке отвечают 404, это ожидаемо.
+
+## 14. Известные хвосты
+
+- Таблицы `collections` и `collection_items` остались в БД после удаления кода
+  подборок (0.10.0). Дропать миграцией — по решению владельца.
+- Контакты в `lib/site.ts` — `null`, юридические реквизиты — плейсхолдеры; владелец даёт
+  настоящие (почта обязательна: политика конфиденциальности выводит её как контакт
+  оператора), `pnpm check:launch` должен стать зелёным.
+- Аналитика работает только на reliqua.ru и только после «Принять все» (§9); на `*.vercel.app` и
+  `localhost` Метрика, Вебвизор и `reliqua_ft` выключены.
+- Размытые превью старых фото в боевой БД ещё не заполнены (342 фото): разово выполнить
+  `node --env-file=… scripts/backfill-blur.mjs --confirm-host=…` (§12, нужен service-role ключ);
+  пока этого не сделали — старые фото без blur, новые получают превью при загрузке.
+- Файлы-сироты в Storage: до 0027 удаление фото, черновика и замена обложки не удаляли файл (в боевом
+  bucket — 40 файлов, ~30 МБ, открываются по прямой ссылке). 0027 в боевой БД применена (2026-12-07); разово:
+  `scripts/cleanup-orphan-images.mjs` пробным прогоном, затем с `--delete --confirm-host=<хост>` (§12,
+  нужен service-role ключ).
+- Онлайн-оплаты нет и не планируется (решение владельца, 2026-12-06): витрина работает через заявки.
+- Номер миграции 0008 пропущен.
+- Запуск на reliqua.ru: домен привязан, DNS у REG.RU настроен (2026-12-06). Шаги владельца:
+  создать цели
+  в Метрике (идентификаторы — §9); подтвердить сайт в Яндекс Вебмастере и Google Search
+  Console (коды — `NEXT_PUBLIC_YANDEX_VERIFICATION`, `NEXT_PUBLIC_GOOGLE_VERIFICATION`) и
+  отправить sitemap.
+- Политика конфиденциальности описывает Яндекс Метрику, Вебвизор, `reliqua_ft` и отзыв согласия
+  (разделы 1, 4, 7; редакция 2026-12-07, поручение владельца) — текст стоит показать юристу. Реквизиты
+  оператора в ней по-прежнему заглушки (см. выше). Google Analytics не подключён: с `NEXT_PUBLIC_GA_ID`
+  политику придётся дополнить (и решение юриста о трансграничной передаче, §11).
+- Каналы мессенджеров (`site.channels`) — `null`; владелец выбирает набор и даёт данные.
+- У опубликованных предметов в боевой БД не проставлены мастер и эпоха: все лендинги эпох и мастеров
+  отвечают `noindex, follow` и не попадают в sitemap (§8), пока владелец не свяжет с ними предметы в админке.
+- Ссылки шапки «Живопись / Иконы / Фарфор» ведут в фильтр каталога, а не на лендинги — решение
+  владельца.
+- Решения владельца по дизайн-ревью фазы 3 (`task-11-report.md`, «Пункты для владельца»):
+  1. две формы подписки на главной (блок и подвал) — оставить одну;
+  2. тезисы-гарантии трижды (полоса, плитки, значки) — решить, где нужны;
+  3. реквизиты-заглушки в подвале (известный хвост, `check:launch`) — строка скрыта, пока реквизиты
+     не настоящие (`isLegalStub`);
+  4. подзаголовок предмета дублирует раздел («Фарфор» / «Фарфор») — заполнить `subtitle_ru`;
+  5. подзаголовки статей («Проба.») выделить `**…**` или `##`;
+  6. сердечко «В избранное» поверх угла фото закрывает часть снимка у высоких фото — близко к
+     §2.3, приоритет: перенести в строку подписи или увеличить отступ фото;
+  7. бронзовые надписи: `.eyebrow` перебивает `text-accent` — включить бронзу или убрать мёртвые классы;
+  8. знак ₽ в Reliqua Display отсутствует — при числовых ценах выводить валюту Manrope.
+- Миграции в боевой БД применялись через MCP и имеют timestamp-версии, а не `00NN`.
+  **Никогда не `supabase db push` в прод** — новые миграции применяются точечно через MCP `apply_migration`.
+  Порядок: сначала миграция в БД, потом мерж кода в `main`. На миграции с `delete`/`revoke`
+  сервер Supabase спрашивает владельца отдельным окном подтверждения (около 4 минут на ответ;
+  «да» в чате не считается) — предупредите владельца перед вызовом.
+
+## 15. Дорожная карта
+
+Цель — лучшая антикварная витрина России. Все цены «по запросу», конверсия — заявки.
+Общий план работ — `docs/plans/2026-12-06-vitrina-roadmap.md`, детальные планы фаз — рядом в `docs/plans/`.
+
+0. ✅ Фундамент
+1. ✅ Каталог + SEO
+2. ✅ Поиск (предметы и журнал)
+3. ✅ Админка (Auth, CRUD, фото, статусы, справочники)
+4. ✅ Заявки → `inquiries` + Telegram; корзина-лайт
+5. ✅ Скиллы и проектные агенты, позиционирование «витрина» (0.12.0)
+6. ✅ Безопасность данных: тесты на
+   локальном Supabase, архив вместо удаления, редиректы slug, транзакционное сохранение,
+   цена «по запросу» не утекает (0.13.0)
+7. ✅ Запуск на reliqua.ru — код: ревалидация, IndexNow, robots/Clean-param, честные отзывы,
+   аналитика по согласию, цели и атрибуция заявок, лист ожидания (0.14.0). Осталось владельцу:
+   домен и DNS, контакты и реквизиты, цели в Метрике, Вебмастер/GSC, абзац в политике (§14)
+8. ✅ Витрина уровня топ-галерей: лайтбокс, состояние, липкая «Приобрести», мессенджеры,
+   «поделиться», локальные шрифты, дизайн-ревью и аудит доступности (0.15.0)
+9. ✅ Админка владельца: журнал, подписчики, мастера, пагинация, фото, заявка → резерв (0.16.0)
+
+## 16. Скиллы и агенты: что брать под задачу
+
+Проектные скиллы — `.claude/skills/` (каталог и источники — `.claude/skills/README.md`), проектные
+агенты — `.claude/agents/`. В облачных сессиях дополнительно доступны глобальные плагины
+(`superpowers:*`, `ecc:*`, `searchfit-seo:*`, `design:*`). **Если скилл есть и в проекте, и в плагине —
+берём проектный**: у него русские триггеры и пути под этот репозиторий (`docs/plans/`, `docs/specs/`).
+
+| Задача | Скилл / агент |
+|---|---|
+| Новая фича или правка витрины | `brainstorming` → `writing-plans` → `subagent-driven-development` |
+| Баг, падение, странное поведение | `systematic-debugging` |
+| Миграция, RPC, RLS, триггер | агент `supabase-migrator` + `supabase-postgres-best-practices`; ревью — `ecc:database-reviewer` |
+| Вёрстка, компоненты, React | `react-best-practices`, `web-design-guidelines`; доступность — `ecc:a11y-architect` |
+| Дизайн-ревью экранов | `design:design-critique` по скриншотам (десктоп + мобильный) |
+| SEO, Яндекс, разметка | агент `seo-ru`; разметка — `searchfit-seo:schema-markup` |
+| Формы и воронка заявок | агент `lead-funnel-qa` (только локальный Supabase) |
+| Безопасность (server actions, RLS, формы) | `vibesec`, `security-threat-model`, `ecc:security-reviewer` |
+| Перед коммитом / мержем | агент `reliqua-guardian` + `verification-before-completion` + `finishing-a-development-branch` |
+| Красный CI / замечания в PR | `gh-fix-ci` / `gh-address-comments` |
+| Что дописать в этот файл | `review-claudemd` |
+
+Агенты проекта:
+
+- **`reliqua-guardian`** — ревью диффа против правил §2 (фото не обрезаем, проданное не удаляем, нет
+  выдуманных фактов, нет обещаний доставки, цена «по запросу» не утекает, нет слова «магазин»). Только докладывает.
+- **`supabase-migrator`** — миграции RLS-first + pgTAP, обновление `types/database.ts` и §5–§6.
+  Боевую БД не трогает.
+- **`seo-ru`** — Яндекс и Google: canonical, robots/Clean-param, IndexNow, sitemap, JSON-LD.
+- **`lead-funnel-qa`** — Playwright + axe по всем точкам входа заявок; отказывается работать против боевой БД.
+
+---
+
+## История версий
+
+Версии проставлены ретроспективно по вехам разработки и не соответствуют
+git-тегам. Номер в `package.json` совпадает с последней записью здесь.
+
+### [0.16.6] — 2026-12-07 · 60fa3b1
+Полный тест проекта, волна исправлений 2 (часть 2): правила, которые держала только админка, теперь держит
+БД. Миграция 0029 проверена локально (pgTAP 174 → 293) и применена в боевой БД 2026-12-07 (MCP
+`apply_migration` с `lock_timeout` 5 с; объекты сверены, новых предупреждений advisors нет); затем код
+выкачен в `main`.
+- **Роли (0029).** Менеджер мог через прямой запрос к БД назначить себя владельцем, выдать роль owner
+  кому угодно и понизить или удалить владельца — и получить выгрузки CSV и удаление подписчиков. Теперь
+  роли меняет только владелец, свою роль не меняет никто, последнего владельца не понизить и не удалить
+  (§5, §10). В боевой БД сейчас один пользователь — владелец.
+- **Переадресации.** Таблица старых адресов принимает только адреса страниц витрины, а прокси
+  перепроверяет цель по тому же белому списку и строит адрес от своего домена: переход на чужой сайт через
+  обратный слэш, таб или перевод строки невозможен (§8).
+- **Адреса (slug) в БД.** CHECK на предметах, справочниках и статьях — то же правило, что в админке
+  (0.16.5); совпадение правил держит юнит-тест.
+- **Заявки и подписки.** Прямая запись в обход сайта больше не принимает заявку без имени и контакта, с
+  датой задним числом, с неопубликованным предметом или с полями чужого типа (§9). Лимитер и уведомление
+  в Telegram прямая запись по-прежнему обходит — закрыть это можно только записью заявок сервисным ключом.
+- **Хранилище фото.** Админ загружает файлы только по путям `items/<id>/…` и `journal/<id>/…`.
+- **Проверка.** Юнит-тестов 1526, pgTAP 293, e2e 81 из 81; на проде страницы отвечают как раньше, ошибок
+  выполнения нет.
+
+### [0.16.5] — 2026-12-07 · 5b28256, 609a9f2, 95db566
+Полный тест проекта, волна исправлений 2 (часть 1) и включение Яндекс Метрики. Миграций нет.
+- **Форма предмета больше не откатывает правки.** После «Сохранено» выпадающие списки (статус, раздел,
+  эпоха, мастер, состояние, валюта) показывали прежние значения, и повторное сохранение возвращало их —
+  опубликованный предмет мог снова стать черновиком. Причина — сброс формы React 19 после действия.
+  Теперь форма после сохранения показывает то, что в базе, а при ошибке — то, что ввёл владелец; так же
+  форма статьи (смена обложки не стирает несохранённый текст) и строки справочников (§10).
+- **Проверка полей.** Размеры и вес — только положительные, годы — от 1 до текущего и «с» ≤ «по»; ошибки
+  по-русски рядом с полем. Адрес (slug) у предметов, справочников и статей — одно правило
+  (`lib/validation/slug.ts`): «Ваза Мейсен» → `vaza-meisen`, пробелы, `/` и `..` не проходят. Ошибка CHECK
+  называет настоящую причину, а не «цену по запросу».
+- **Яндекс Метрика включена** (решение владельца). Политика конфиденциальности (разделы 1, 4, 7) описывает
+  Метрику с Вебвизором, cookie `reliqua_ft` и отзыв согласия; выключатель `NEXT_PUBLIC_ANALYTICS_OFF` снят.
+  Проверено на проде: до согласия запросов к Яндексу и cookie нет; после «Принять все» — `tag.js`, `_ym_*`,
+  `reliqua_ft`; после «Только необходимые» cookie удалены и счётчик больше не грузится.
+- **Проверка.** Юнит-тестов 1462, e2e 81 из 81; на проде ошибок выполнения нет.
+
+### [0.16.4] — 2026-12-07 · 78216e6, 5377da9, bb10328, 8a567a8, b1d0aa8, 40458fb, ba0d5f1, fed6ce6, 718cc36, b10dba1
+Полный тест проекта, волна исправлений 1 (часть 3): админка и SEO. Миграций нет.
+- **Админка говорит правду.** Действие, не задевшее ни одной строки, отвечает «… не найден — обновите
+  страницу», формы показывают «Сохранено» только при успехе, вход различает неверный пароль, лимит попыток
+  и недоступный сервер. Сбой чтения из БД — экран «Не удалось загрузить данные» с повтором, а не пустой
+  список; меню на телефоне не прокручивает страницу вбок (§10).
+- **Карточка предмета в поиске.** Заголовок без двойного бренда, описание из текста предмета (120–160
+  символов, без цены), Product без Offer, с `@id`, `url`, состоянием.
+- **Лендинги и каталог.** Раздел, эпоха и мастер без опубликованных предметов — `noindex, follow` и вне
+  sitemap; у каталога canonical по фильтру (один фасет лендинга — на лендинг); в подвале колонка «Разделы»,
+  в карточке — ссылки на раздел и эпоху; sitemap с датами и фото. В боевой БД у предметов нет мастеров и
+  эпох — их лендинги пока закрыты от индекса (§14).
+- **Весь сайт.** `og:url` равен canonical на каждой странице, иконки по конвенции Next (favicon.ico,
+  apple-icon), логотип и разметка статей журнала, robots без `Disallow: /cart` и с `ysclid`, `utm_referrer`;
+  реквизиты-заглушки не показываются в подвале (общая проверка с `check:launch`); IndexNow получает старые
+  адреса предмета при смене slug и архиве; правка разделов обновляет подвал на всех страницах, правка
+  предметов — `/brands`.
+- **Проверка.** Юнит-тестов 1406, e2e 77 из 77, визуальные 8; на проде: sitemap 106 адресов (9 разделов,
+  261 фото с `/media`), пустой мастер — `noindex`, `/favicon.ico` 200, ошибок выполнения нет.
+
+### [0.16.3] — 2026-12-07 · b8a9c69, c2b9237, 58aee32, 2e342ff, 996b905, 6b07890, c49c339, eabe314
+Полный тест проекта, волна исправлений 1 (часть 2). Миграция 0028 проверена локально (pgTAP) и
+применена в боевой БД 2026-12-07 (MCP `apply_migration`, новых предупреждений advisors нет), затем код
+выкачен в `main`.
+- **Фото с домена сайта.** Хост Supabase Storage запрещает индексацию (`X-Robots-Tag: none`), и фото
+  не попадали в Яндекс и Google Картинки. Теперь витрина и JSON-LD отдают их как `reliqua.ru/media/…`:
+  WebP или исходный формат по `Accept`, без обрезки, кеш браузера на год и CDN Vercel на сутки; функции
+  — во Франкфурте, рядом с БД (§8). Проверено на проде: 200, повторный запрос — HIT, неизвестный файл — 404.
+- **Используемый справочник не удаляется (0028).** Раньше удаление раздела, эпохи, мастера, материала
+  или техники молча снимало их со всех предметов. Теперь БД отказывает, а админка пишет, сколько
+  предметов используют запись; свободная запись удаляется, витрина ревалидируется.
+- **Заявки не теряются молча.** Сбой поиска предмета больше не выглядит как «предмет недоступен»;
+  отказ вставки пишется в журнал один раз на заявку; в журнале только `scope` и код ошибки — ни
+  контактов, ни текста заявки (тест-страж — белый список вызовов). Тихие места — Telegram, лимитер,
+  карта редиректов — теперь видны в журнале.
+- **Ловушка для ботов** во всех семи публичных формах: заполненное скрытое поле — «успех» без записи и
+  уведомления (§9).
+
+### [0.16.2] — 2026-12-07 · 23abed9, d1213fb, 73a6869, e6cd0c5, 7944a5e, 7b21c1b
+Полный тест проекта, волна исправлений 1 (часть 1). Миграция 0027 проверена локально (pgTAP) и
+применена в боевой БД 2026-12-07 (MCP `apply_migration`), затем код выкачен в `main`.
+- **Удалённое фото уходит из хранилища (0027).** Удаление фото, черновика и замена обложки статьи
+  молча оставляли файл в bucket: у админа не было права SELECT, и Storage не находил, что удалять.
+  Теперь файл удаляется, а если не удалось — админка так и говорит, сбой в логе. Для 40 старых
+  файлов-сирот — скрипт `cleanup-orphan-images.mjs`: по умолчанию только отчёт; не удаляет ничего,
+  если набор используемых путей неполон или используемый путь не найден в bucket (§12).
+- **Сбой базы не выглядит как «страницы нет».** Раньше при сбое Supabase карточка предмета отвечала
+  404, каталог — «ничего не найдено», а sitemap выходил пустым. Теперь упавший запрос — исключение:
+  плановая регенерация оставляет прошлую страницу, сборка падает с именем запроса, 404 — только когда
+  строки действительно нет; запрос к базе ограничен 8 с (§8).
+
+### [0.16.1] — 2026-12-06 · 23244c3, 5c406c7
+Полный тест проекта, шаг 1: закрыты уязвимости боевых зависимостей. Миграций нет.
+- **Зависимости.** Next.js 16.2.9 → 16.4.6, zod 4.6.7, транзитивные sharp, postcss, nanoid,
+  browserslist: `pnpm audit --prod` показывал 39 предупреждений (5 критических, 17 высоких), теперь
+  ни одного. React остался 19.2.4. В инструментах разработки (vitest, vite и др.) предупреждения ещё
+  есть — в боевую сборку они не попадают, обновление отдельной задачей.
+- **OG-картинка предмета.** В Next 16.4 `next/og` отказывается грузить картинки с локальных и
+  внутренних адресов (защита от SSRF), и ошибка роняла весь ответ. `ogCoverSrc` передаёт в карточку
+  только публичные адреса: на витрине фото на месте, в локальном стеке и CI карточка без фото (§8).
+- **Проверка.** Таблица маршрутов сборки та же; ревалидация по вебхуку (включая шаблоны с route
+  group), 404 с `noindex`, редиректы `proxy.ts` и заголовки безопасности работают как раньше;
+  юнит-тестов 650, pgTAP 142, e2e 75 из 75, пятикратный прогон e2e без «мигания».
+
+### [0.16.0] — 2026-12-06 · f191daf, a1efa6b, 69aad64, 5540435, 6520470, bccfeaf, 0bc1d1a, d61e056, 38d8008, dc3eab8, ee6e638, ec33914, 9349646, bdc3cde, 8306917, 66411a3, 7f62e60
+Фаза 4: админка владельца. Миграции 0024–0026 проверены локально (pgTAP) и применены в боевой БД
+2026-12-06 (MCP `apply_migration`; объекты сверены с локальной БД, новых предупреждений advisors
+нет); затем код выкачен в `main`.
+- **Журнал.** Статьи пишутся в админке: черновик и публикация, превью как на сайте, обложка без
+  обрезки; витрина и IndexNow узнают сразу, смена адреса опубликованной статьи — 308.
+- **Заявки.** Фильтры по статусу и типу, страницы, выгрузка CSV для Excel (только владелец).
+  Резерв из карточки заявки: «Зарезервировать» (всё или ничего), «Продано», «Снять резерв»;
+  корзина пишет `item_id` в снимок.
+- **Подписчики.** Список, удаление по отзыву согласия (152-ФЗ), CSV.
+- **Мастера.** Поля бренда в справочнике: имя латиницей, страна, год основания, девиз, биография,
+  «в топе»; ревалидация страницы мастера и брендов.
+- **Фото.** Сжатие в браузере без кадрирования, размытое превью на витрине, лимиты bucket; обложка
+  всегда первое фото — админка показывает порядок, как витрина. Старые фото — скриптом бэкфилла.
+- **Списки.** Общая пагинация для каталога и админки.
+- **Итоговое ревью.** Резерв: единый порядок блокировок (заявка → предметы → резервы), правка фото
+  блокирует предмет, у резервов нет прав на удаление, заявку с резервами удалить нельзя; «Сделка» и
+  «Отказ» вручную не ставятся, пока у заявки активный резерв. Даты в админке — по Москве; выгрузка
+  CSV при сбое или превышении лимита падает целиком, а не отдаёт неполный файл. Проверки id и путей
+  в действиях админки, белый список справочников.
+- **Админка без `loading.tsx`.** После действия (новое фото, снятие резерва, «Создать») страница
+  иногда не обновлялась до следующего клика: React терял сигнал приостановленного перехода внутри
+  Suspense-границы `loading.tsx`. Файл удалён, индикатор перехода — в меню (`useLinkStatus`);
+  от этого же «мигали» e2e админки в CI (§10).
+- **Юнит-тесты без «мигания».** Таймер фокуса формы «Запросить фото / видео» снимается при
+  размонтировании: раньше он мог сработать уже после разбора тестового окружения и ронял прогон
+  при зелёных тестах (так упал CI на правке документации).
+- **Выкатка.** `main` = `7f62e60`, боевой деплой проверен обходом: 132 страницы из sitemap отвечают
+  200, фото грузятся, закрытые таблицы анонимно не читаются, ошибок выполнения нет.
+
+### [0.15.0] — 2026-12-06 · 3e913b3, 5abf534, 3a0d71b, 2108a8c, bcabdb9, c5a57f0, 1e3f02a, d14e02c, 087cf8c, 9f889d8, 8f77c4d, 6bc7ef0, ffbed95, 1c92f1b, 7db8ea7, e37f178, 8cfb0b7, 6cc3340, f9aadd3, 2e6c4d1, a2dba97, d2a9205, f018eeb, 6a365b8, 05d9930, 2d424b0, 1eb5809, 38725da, e8a27e1, 7ee1319, 0c1a4c0, fe7901d, d757527, 4cce3a0, cd1bdab
+Фаза 3: витрина уровня топ-галерей. Миграций нет.
+- **Фото предмета.** Лента со свайпом, лайтбокс на `<dialog>` с зумом, клавишами и свайпом; фото по
+  порядку из админки (обложка первой). Картинки берутся прямо из Supabase render (`images.loaderFile`),
+  без второй трансформации на Vercel; `/_next/image` больше не проксирует Storage.
+- **Карточка.** «Вес», блок «Состояние» со ссылкой на запрос фото; на телефоне липкая «Приобрести»
+  (не перекрывает cookie-баннер); «Поделиться» (системное меню / Telegram / ВК / копирование);
+  мессенджеры с готовым текстом — появятся, когда владелец даст каналы.
+- **Журнал и лендинги.** RichText: списки, жирный, курсив, ссылки (белый список адресов), цитаты;
+  заголовок больше не глотает абзац; журнал рендерится через RichText.
+- **SEO.** OG-картинка предмета без цены и без обрезки; плитки разделов на главной ведут на лендинги;
+  пути с `\` / `%5C` — 308 (выкачено в прод раньше, `3e913b3`).
+- **Сборка.** Шрифты в репозитории (`next/font/local`), Playfair переименован в Reliqua Display по OFL.
+- **Дизайн-ревью.** 27 замечаний, 11 исправлено: блок подписки на главной не шире экрана телефона,
+  полоса преимуществ переносится, «Разделы коллекции» без пустой плитки, склонение «предмет/предмета/
+  предметов», поле касания ≥ 24 px у тихих ссылок, подписи у `<nav>`; новые снимки `item-mobile` и
+  `journal`. 8 пунктов переданы владельцу (§14).
+- **Доступность.** Лента фото — карусель с озвучкой «Фото k из n»; видимые подписи и `autocomplete`
+  у полей форм; фокус после «Отмены» и после отправки; контраст ошибок `red-700`; общий видимый
+  фокус (бронзовый); липкая панель не закрывает фокус.
+- **Итоговое ревью.** Лента фото не озвучивает промежуточные номера при плавной прокрутке; у полей
+  заявки в корзине видимые подписи; номер WhatsApp с 8 нормализуется в 7; «Поделиться» засчитывает
+  цель только после успешного `navigator.share` и копирует ссылку при отказе; липкая панель следит
+  только за scroll и resize; `tsc --noEmit` починен в тестах и добавлен в CI.
+
+### [0.14.1] — 2026-12-06
+Выключатель аналитики перед привязкой reliqua.ru (решение владельца): `NEXT_PUBLIC_ANALYTICS_OFF=1`
+в `.env.production` держит Метрику, GA и cookie источника визита выключенными и на своём домене,
+пока в политике конфиденциальности нет абзаца о них. Миграции 0021–0023 применены в боевой БД.
+reliqua.ru привязан к Vercel (`www` и `antik-one.vercel.app` → 308 на reliqua.ru);
+`NEXT_PUBLIC_SITE_URL` и `INDEXNOW_KEY` в `.env.production`; CI держит свой адрес сайта.
+
+### [0.14.0] — 2026-12-06 · `4466879`, `efad484`, `c385faa`, `9adfda6`, `5967c19`, `ef9529c`, `da8a707`, `7a3c287`, `5f18128`, `0536716`, `e64296a`, `ec95d1c`, `c1c997f`, `c5ce1bf`, `c6d4982`, `0679943`, `3f82a82`, `67a90e0`, `be02a12`, `01cf91d`, `9198f2d`, `52bf6d4`, `e7aae61`, `641b057`, `4004dfc`, `06b4bc3`, `4665a43`, `a7f341d`, `11793c2`, `cd84a00`, `4bec08a`
+Фаза 2: код готов к запуску на reliqua.ru. Миграции 0021–0023 проверены локально (pgTAP) и
+применены в боевой БД 2026-12-06 (MCP `apply_migration`, новых предупреждений advisors нет);
+затем код выкачен в `main`.
+- **Вход.** Адрес возврата `next` проверяет `safeNextPath` (разбор URL, только этот сайт;
+  отсекает `//`, `/\`, табы и приёмы с точками).
+- **404 без стриминга.** Корневой `app/loading.tsx` удалён (из-за него ответ был 200 до
+  `notFound()`); индикатор — `PageSpinner` у каталога и поиска; несуществующие slug дают 404
+  и один `noindex`.
+- **Поиск и индексация.** `robots.txt` — route handler с Clean-param для Яндекса;
+  `X-Robots-Tag: noindex` на копиях `*.vercel.app`; IndexNow (`lib/indexnow.ts`, ключ
+  `INDEXNOW_KEY`) после ревалидации и действий админки.
+- **Ревалидация.** `/api/revalidate` принимает стандартный Supabase DB-webhook, секрет в
+  заголовке `x-revalidate-secret`.
+- **Честные отзывы (0021).** Источник, ссылка, признак проверки; рейтинг в JSON-LD — от пяти
+  проверенных; раздел «Отзывы» в админке. В боевой БД демо-отзывы сняты с публикации, 6
+  демо-предметов переведены в черновики (решение владельца).
+- **Контакты.** Выдуманные контакты убраны: поля `null`, пока владелец не даст настоящие;
+  `pnpm check:launch`.
+- **Согласие и аналитика.** «Принять все» / «Только необходимые»; Метрика (114910294) и GA
+  только после согласия и на своём домене сайта; цели заявок, подписки и кликов по контактам.
+- **Отзыв согласия.** «Настройки cookie» в подвале снова открывают баннер с текущим выбором —
+  согласие можно изменить или отозвать в любой момент (152-ФЗ). «Принять все» → «Только
+  необходимые» сразу удаляет куку атрибуции, а если счётчики уже загружены — перезагружает
+  страницу, и дальше аналитики нет; цели без согласия не уходят. Новых ключей в хранилище нет.
+  Закрыт хвост «нет интерфейса для смены выбора».
+- **Атрибуция (0022).** Источник первого визита (UTM, yclid/gclid, реферер) в
+  `inquiries.attribution` / `subscribers.attribution`, виден в админке и Telegram; не блокирует заявку.
+- **Лист ожидания (0023).** Предмет в резерве — «В резерве» и форма «Сообщить, если
+  освободится»; корзина принимает только `in_stock`. Закрыт хвост про `BuyButton` и `reserved`.
+- **Снимок витрины.** `supabase/seed.test.sql` пересобран с боевой БД: 30 опубликованных предметов, отзывов 0,
+  все цены «по запросу». Визуальные снимки Playwright обновлялись осознанно: в задаче 8 — подвал
+  без выдуманных контактов; при слиянии «Настроек cookie» — нижняя строка подвала во всех шести
+  и каталог под новый сид (30 предметов вместо 36, нет фасета «Цена»); в итоговой волне — главная
+  (обычная и мобильная) без блока отзывов: опубликованных отзывов в снимке нет.
+- **e2e в облачном контейнере** находят Chromium через стабильный симлинк
+  `/opt/pw-browsers/chromium` (путь с номером ревизии устаревал).
+- **Итоговое ревью.** Инбокс заявок не падает от строк, записанных мимо сайта (нормализация
+  атрибуции и снимка корзины, ошибки запросов админки в лог); zod ушёл из клиентского бандла;
+  0021/0022 ужесточены (источник у опубликованных отзывов, insert-политики — только то, что пишет
+  сайт); лендинги снова ревалидируются по вебхуку (route group в шаблонах), секрет — по
+  SHA-256; Вебвизор не пишет админку и вход, `ym-disable-keys` на полях с ПДн, заголовки
+  `nosniff` и запрет фреймов в админке; без `priceRange` в разметке; баннер называет Вебвизор и
+  GA, старое согласие «1» спрашивается заново, аналитика — только на своём домене, отзыв
+  удаляет куки счётчиков; `check:launch` требует почту и сверяет хост; индикатор загрузки в
+  админке.
+
+### [0.13.0] — 2026-12-06 · `624abbc`, `910cb9b`, `49ef5bf`, `5a21108`, `300aad4`, `4761159`, `7a14848`, `d2e250e`, `40399dc`, `11bc696`
+Фаза 1: безопасность данных. Миграции 0017–0020 применены в боевой БД 2026-12-06
+(MCP `apply_migration`, новых предупреждений Supabase advisors нет); у всех предметов
+цена «по запросу», цен в БД не осталось. Код выкачен в `main`.
+- **Тесты не ходят в прод.** Playwright отказывается стартовать, если env или
+  сборка указывают на удалённый Supabase (`E2E_ALLOW_REMOTE=1` — осознанный обход).
+  Локальный стек (`supabase/config.jsonc`), публичный снимок витрины и локальный
+  владелец для сидов, pgTAP-тесты; CI поднимает всё это сам.
+- **Архив вместо удаления (0017).** Даты публикации, продажи и архива ставит
+  триггер; опубликованный предмет удалить нельзя ни из админки, ни из БД —
+  только «Архив». Удаляются лишь черновики.
+- **Редиректы со старых адресов (0018).** Смена slug и архив опубликованного
+  предмета сохраняют старый адрес; `proxy.ts` отдаёт 308, при сбое Supabase сайт
+  работает без редиректов.
+- **Сохранение предмета одной транзакцией (0019).** `save_item` пишет предмет,
+  материалы и техники разом (отсутствующий ключ в payload сохраняет значение, явный null очищает); обложка меняется одним запросом, чужое фото
+  отклоняется; ошибки сохранения показываются в админке по-русски.
+- **Цена «по запросу» не утекает (0020).** У таких предметов цена не хранится:
+  констрейнт БД, проверка в Zod, новые предметы по умолчанию «по запросу».
+- **Админка.** Превью фото без обрезки (`object-contain`), заявки типа
+  «подбор» подписаны «Подбор».
+- **Итоговое ревью.** Алиасы снимаются при занятии адреса; бэкфилл дат; частичное
+  сохранение предмета; `next` после входа проверяется; сиды защищены от запуска не
+  на локальной БД; CI: `supabase/setup-cli` 3.5.0, права `contents: read`.
+
+### [0.12.0] — 2026-12-06
+Курс на «лучшую антикварную витрину России»: инструменты и позиционирование.
+- **Синхронизация.** Ветка сессии пересобрана от `origin/main`: локальный чекаут
+  снова отставал на версию, а единый `CLAUDE.md` (0.11.0) и скиллы лежали в
+  невлитых ветках. Влиты оба.
+- **Скиллы и агенты.** Подключены 20 vendored-скиллов (`.claude/skills/`, см.
+  README там же). Добавлены проектные агенты `.claude/agents/`:
+  `reliqua-guardian` (ревью против правил §2), `supabase-migrator`, `seo-ru`,
+  `lead-funnel-qa`. Карта «задача → скилл/агент» — §16.
+- **Позиционирование.** RELIQUA — витрина и галерея, не магазин (правило §2.6):
+  заголовки документов, тип организации в JSON-LD `Store` → `ArtGallery`.
+  Механика «Приобрести» → корзина → заявка не менялась.
+- **Решения владельца.** Онлайн-оплаты не будет; все цены «по запросу»; домен —
+  reliqua.ru. Общий план работ — `docs/plans/2026-12-06-vitrina-roadmap.md`.
+
+### [0.11.0] — 2026-08-06
+Единый `CLAUDE.md`: вся документация проекта и история версий в одном файле.
+`AGENTS.md` стал указателем на него. Добавлены хуки Claude Code: `SessionStart`
+напоминает прочитать файл, `Stop` — обновить историю версий, если в сессии
+менялся код.
+
+### [0.10.0] — 2026-08-06 · `bfe4ae0`
+Крупная правка витрины по замечаниям владельца.
+- **Карточка предмета.** Один главный CTA «Приобрести» (кладёт предмет в
+  корзину и открывает оформление); «Запросить предмет», «Сделать предложение» и
+  «Добавить в подборку» как отдельные кнопки убраны. Под кнопкой две тихие
+  ссылки: «Предложи свою цену» и «Запросить фото / видео». «Эпоха» и «Год
+  создания» свёрнуты в одну строку «Датировка». Размеры без буквенных
+  префиксов: `120 × 60 × 75 см`; добавлено поле «Длина» (`length_mm`).
+- **Поиск по всему сайту.** Лупа в шапке → оверлей → `/search`. Раньше страница
+  поиска существовала, но поля ввода не было нигде. Выдача делится на предметы
+  и статьи журнала; для журнала добавлен tsvector и триграммный индекс.
+- **Корзина.** «Подборка» стала полноценной корзиной — заявка сразу на
+  несколько предметов. Отдельный шаг `/checkout` убран, редирект на `/cart`.
+- **Разделы коллекции.** Девять разделов вместо шести, набор берётся из БД.
+  Колонка `categories.is_visible` отделяет «существует» от «показан».
+- **Чистка.** Снята тема доставки и страхования (полоса над шапкой, плитка
+  гарантий, значок на карточке, два вопроса FAQ, блок на странице гарантий).
+  С главной убраны подзаголовок героя, «Кураторские подборки» и «Магазин по
+  эпохам»; подборки удалены целиком вместе с разделом админки. «Архив
+  проданного» убран, `/prodano` редиректит в каталог — страницы самих проданных
+  предметов остались. В «О галерее» убран показатель «1 / 1», текст «Экспертиза
+  и подход» заменён.
+
+### [0.9.0] — 2026-07-01 · `9fb0287`, `4beb24c`, `5a6c40d`
+Подборки, богатая главная, структурные лендинги и консьерж (ориентир —
+pucescollection). Убран тейк «возврат 14 дней», заменён на «Персональный
+подбор».
+
+### [0.8.0] — 2026-06-30
+Контент и SEO. Вводные тексты лендингов, +7 гидов в журнал, +5 отзывов,
+SEO-мета и провенанс для 15 предметов, FAQ с 8 до 13 вопросов. OG-картинки:
+дефолтная, карточки журнала, large twitter card. Журнал переверстан в
+журнальные строки с настоящими тематическими обложками. Зафиксировано правило
+«фото предметов не обрезаем». Убран выдуманный год основания «1999» и заявления
+о стаже.
+
+### [0.7.0] — 2026-06-30 · `7872941`, `5661bea`
+Админка: расширенный инбокс лидов, alt-тексты изображений, редактирование
+справочников, мобильная навигация, активные ссылки, поиск и миниатюры в списке
+предметов, переупорядочивание фото.
+
+### [0.6.0] — 2026-06-30 · `4f49747`, `5228148`
+Соответствие 152-ФЗ (согласия, политика, оферта, cookie-баннер), аналитика
+(Яндекс.Метрика, GA), SEO-схемы, страницы ошибок, ISR, rate limit,
+a11y-тесты, непрозрачная мобильная шапка.
+
+### [0.5.0] — 2026-06-30 · `c8ce7c9`, `fd51879`, `36056eb`, `24d6976`, `3d391d1`
+Ребрендинг в RELIQUA: светлый редакционный дизайн, фуллскрин-герой с интерьером
+галереи, крупный вордмарк. Правки по аудиту (a11y, SEO, CRO, перф, дизайн).
+
+### [0.4.0] — 2026-06-30 · `549d195`, `313bfc9`, `39c54ab`
+CRO-слой: доверие, удержание, продажи и SEO-конверсия. Правки по код-ревью и
+безопасности, починка путей браузеров Playwright в CI.
+
+### [0.3.0] — 2026-06-29 · `192cb56`, `864cb98`, `e4b5d8a`, `791a112`
+Премиум-редизайн витрины («Gallery Noir»), каталог из 15 предметов, раздел
+брендов (20 мануфактур с SEO-описаниями), тесты: Vitest + Playwright + CI.
+
+### [0.2.0] — 2026-06-29 · `7b701eb`, `b55126b`, `4f7587e`
+Админ-панель и корзина-лайт. Исправления адверсариального ревью (13 из 14),
+подключение живого Supabase, хардинг по advisors, готовность к деплою.
+
+### [0.1.0] — 2026-06-29 · `890b927`
+Фундамент: Next.js + Supabase, схема БД с RLS, каталог, карточка предмета,
+SEO-лендинги, поиск на Postgres.
+
+---
+
+## Регламент работы с этим файлом
+
+### В начале сессии
+
+1. Прочитать этот файл целиком — он и есть контекст проекта. Общение с владельцем —
+   только на русском (явное указание владельца).
+2. **Синхронизировать репозиторий перед любыми выводами о коде:**
+   `git fetch origin && git status`. Локальный чекаут может отставать от
+   `origin/main` — однажды это уже привело к плану работ, которые давно сделаны.
+3. Сверить последнюю запись в «Истории версий» с `git log -1`. Если код ушёл
+   вперёд, а истории нет — дописать её первым делом.
+
+### В конце сессии
+
+Если в сессии менялся код, дописать запись в «Историю версий»:
+
+- новый заголовок `### [x.y.z] — ГГГГ-ММ-ДД · <хэши>` **сверху** списка;
+- что изменилось — по смыслу, а не пересказом диффа;
+- поднять `Текущая версия` в шапке и `version` в `package.json`;
+- если менялись правила, структура, схема БД, миграции, env или команды —
+  обновить соответствующий раздел выше, а не только историю.
+
+Нумерация: `x` — смена продукта, `y` — заметная функциональность или правка
+витрины, `z` — мелкие исправления.
+
+### Автоматизация
+
+Хуки в `.claude/settings.json`:
+
+- `SessionStart` — напоминает прочитать этот файл и показывает текущее
+  состояние ветки;
+- `Stop` — один раз за сессию напоминает дописать историю версий, если код
+  менялся, а `CLAUDE.md` — нет.
+
+Скрипты лежат в `.claude/hooks/`. Хуки — страховка, а не замена регламенту.

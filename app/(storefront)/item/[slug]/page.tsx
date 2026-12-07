@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getItemBySlug, getPublishedSlugs } from "@/lib/queries/items";
+import { ConditionReport } from "@/components/item/ConditionReport";
+import { itemSpecs } from "@/components/item/item-specs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Gallery } from "@/components/item/Gallery";
-import { ReserveButton } from "@/components/item/ReserveButton";
-import { AddToCartButton } from "@/components/item/AddToCartButton";
+import { BuyButton } from "@/components/item/BuyButton";
+import { StickyItemCta } from "@/components/item/StickyItemCta";
+import { ITEM_CTA_ID } from "@/components/item/anchors";
+import type { CartItem } from "@/lib/cart/store";
 import { MakeOffer } from "@/components/item/MakeOffer";
+import { ShareButtons } from "@/components/item/ShareButtons";
+import { site } from "@/lib/site";
+import { MessengerButtons } from "@/components/item/MessengerButtons";
 import { RequestMedia } from "@/components/item/RequestMedia";
 import { FavoriteButton } from "@/components/item/FavoriteButton";
 import { RelatedItems } from "@/components/item/RelatedItems";
@@ -16,13 +24,9 @@ import { TrustBadges } from "@/components/marketing/TrustBadges";
 import { imageUrl } from "@/lib/supabase/storage";
 import { listRelatedItems } from "@/lib/queries/content";
 import { buildProductJsonLd } from "@/lib/seo/jsonld";
+import { itemMetaDescription, itemMetaTitle } from "@/lib/seo/item-meta";
 import type { ItemListRow } from "@/types/database";
-import {
-  formatPrice,
-  formatDimensions,
-  conditionLabel,
-  statusLabel,
-} from "@/lib/format";
+import { formatPrice, statusLabel } from "@/lib/format";
 
 // Pre-render published items + ISR; on-demand revalidate on DB change.
 export const revalidate = 3600;
@@ -40,26 +44,19 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const item = await getItemBySlug(slug);
-  if (!item) return { title: "Предмет не найден" };
+  if (!item) return { title: "Предмет не найден", robots: { index: false, follow: false } };
 
-  const title = item.seo_title ?? item.title_ru;
-  const description =
-    item.seo_description ??
-    item.subtitle_ru ??
-    item.description_ru?.slice(0, 160) ??
-    "Антикварный предмет в наличии.";
+  // Бренд допишет шаблон layout («%s — RELIQUA»); один текст — для поиска, OG и Twitter (§8).
+  const title = itemMetaTitle(item);
+  const description = itemMetaDescription(item);
 
   return {
-    title: item.seo_title ? { absolute: item.seo_title } : title,
-    description,
-    alternates: { canonical: `/item/${item.slug}` },
-    openGraph: {
+    // Картинка OG — файл сегмента (opengraph-image.tsx), поэтому ogImage: "segment".
+    ...pageMeta({ path: `/item/${item.slug}`, title, description, ogImage: "segment" }),
+    twitter: {
+      card: "summary_large_image",
       title,
       description,
-      type: "website",
-      url: `/item/${item.slug}`,
-      locale: "ru_RU",
-      siteName: "RELIQUA",
     },
   };
 }
@@ -99,30 +96,19 @@ export default async function ItemPage({
       : null,
   };
 
-  const dimensions = formatDimensions(item);
-  const specs: { label: string; value: React.ReactNode }[] = [
-    item.maker && {
-      label: "Мастер / автор",
-      value: <Link href={`/maker/${item.maker.slug}`} className="text-accent transition-colors hover:text-accent-soft">{item.maker.name_ru}</Link>,
-    },
-    item.era && {
-      label: "Эпоха",
-      value: <Link href={`/catalog?era=${item.era.slug}`} className="hover:underline">{item.era.name_ru}</Link>,
-    },
-    item.year_made_text && { label: "Год создания", value: item.year_made_text },
-    item.materials.length > 0 && {
-      label: "Материал",
-      value: item.materials.map((m) => m.name_ru).join(", "),
-    },
-    item.techniques.length > 0 && {
-      label: "Техника",
-      value: item.techniques.map((t) => t.name_ru).join(", "),
-    },
-    item.condition && { label: "Состояние", value: conditionLabel[item.condition] },
-    dimensions && { label: "Размеры", value: dimensions },
-  ].filter(Boolean) as { label: string; value: React.ReactNode }[];
+  const specs = itemSpecs(item);
+
+  const cartItem: CartItem = {
+    slug: item.slug,
+    title: item.title_ru,
+    price: item.price,
+    currency: item.currency,
+    price_on_request: item.price_on_request,
+    image: item.images[0] ? imageUrl(item.images[0].storage_path, { width: 200 }) : null,
+  };
 
   return (
+    <>
     <article className="space-y-16">
       <JsonLd data={buildProductJsonLd(item)} />
       <Breadcrumbs
@@ -141,7 +127,13 @@ export default async function ItemPage({
 
         <div className="space-y-6 md:pt-4">
           <div>
-            {item.category && <p className="eyebrow mb-3 text-accent">{item.category.name_ru}</p>}
+            {item.category && (
+              <p className="eyebrow mb-3 text-accent">
+                <Link href={`/category/${item.category.slug}`} className="transition-colors hover:text-accent-soft">
+                  {item.category.name_ru}
+                </Link>
+              </p>
+            )}
             <h1 className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
               {item.title_ru}
             </h1>
@@ -170,32 +162,20 @@ export default async function ItemPage({
             )}
           </div>
 
-          {/* CTA hierarchy: one solid primary, then secondary actions grouped. */}
-          <div className="space-y-2.5">
-            <ReserveButton slug={item.slug} status={item.status} />
-            {item.status !== "sold" ? (
-              <>
+          {/* CTA hierarchy: one solid primary, secondary actions as quiet links. */}
+          <div id={ITEM_CTA_ID} className="scroll-mt-28 space-y-4">
+            <BuyButton status={item.status} item={cartItem} />
+            {item.status !== "sold" && (
+              // Links sit side by side; an opened form takes the full row.
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                 <MakeOffer slug={item.slug} />
                 <RequestMedia slug={item.slug} />
-                <div className="grid grid-cols-2 gap-2.5">
-                  <AddToCartButton
-                    item={{
-                      slug: item.slug,
-                      title: item.title_ru,
-                      price: item.price,
-                      currency: item.currency,
-                      price_on_request: item.price_on_request,
-                      image: item.images[0]
-                        ? imageUrl(item.images[0].storage_path, { width: 200 })
-                        : null,
-                    }}
-                  />
-                  <FavoriteButton item={row} variant="full" />
-                </div>
-              </>
-            ) : (
-              <FavoriteButton item={row} variant="full" />
+              </div>
             )}
+            {item.status !== "sold" && (
+              <MessengerButtons title={item.title_ru} path={`/item/${item.slug}`} />
+            )}
+            <FavoriteButton item={row} variant="full" />
           </div>
 
           <TrustBadges />
@@ -212,6 +192,8 @@ export default async function ItemPage({
               ))}
             </dl>
           )}
+
+          <ShareButtons url={new URL(`/item/${item.slug}`, site.url).href} title={item.title_ru} />
         </div>
       </div>
 
@@ -225,6 +207,8 @@ export default async function ItemPage({
         </section>
       )}
 
+      <ConditionReport grade={item.condition} note={item.condition_note_ru} status={item.status} />
+
       {item.provenance_ru && (
         <section className="max-w-3xl">
           <h2 className="mb-3 font-display text-xl font-medium tracking-tight">Провенанс</h2>
@@ -236,5 +220,7 @@ export default async function ItemPage({
       <RelatedItems items={related} />
       <RecentlyViewed current={row} />
     </article>
+    <StickyItemCta item={cartItem} status={item.status} />
+    </>
   );
 }

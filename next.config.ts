@@ -1,13 +1,35 @@
 import type { NextConfig } from "next";
+import { env } from "./lib/env";
+import { vercelNoindexHeaders } from "./lib/seo/robots";
+import { securityHeaders } from "./lib/security-headers";
 
 const nextConfig: NextConfig = {
   images: {
-    // Prefer AVIF (smaller) with WebP fallback for all optimized images.
+    // Фото предметов загрузчик отдаёт с домена сайта: /media/w<ширина>/<путь> —
+    // route handler app/media/[...path] берёт трансформацию из Supabase Storage
+    // (render endpoint, resize=contain). Встроенный оптимизатор — только для файлов из public/;
+    // remotePatterns пуст, поэтому чужие адреса /_next/image отклоняет (400).
+    loaderFile: "./lib/images/loader.ts",
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [
-      // Supabase Storage (public objects + image transformations)
-      { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/**" },
-    ],
+  },
+  /**
+   * Разделы, снятые с витрины. Постоянные редиректы вместо 404 — внешние
+   * ссылки и выдача поисковиков переезжают на живые страницы.
+   */
+  async redirects() {
+    return [
+      // Оформление живёт в корзине; отдельного шага checkout больше нет.
+      { source: "/checkout", destination: "/cart", permanent: true },
+      // «Архив проданного» убран — сами страницы проданных предметов остались.
+      { source: "/prodano", destination: "/catalog", permanent: true },
+      // Кураторские подборки убраны целиком.
+      { source: "/collection/:slug", destination: "/catalog", permanent: true },
+    ];
+  },
+  // Заголовки безопасности (фреймы — только админка и вход); копии на *.vercel.app
+  // не индексируем, когда у сайта свой домен.
+  async headers() {
+    return [...securityHeaders(), ...vercelNoindexHeaders(env.siteUrl)];
   },
 };
 

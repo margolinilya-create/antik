@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { slugify, cn } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+// Транслит адреса живёт в lib/validation/slug.ts (общее правило адреса).
+import { normalizeSlug as slugify } from "@/lib/validation/slug";
 
 describe("slugify", () => {
   it("transliterates Cyrillic to a clean ASCII slug", () => {

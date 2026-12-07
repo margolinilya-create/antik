@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireAdmin, getAdminUser } from "@/lib/supabase/auth";
 import { AdminNav } from "@/components/admin/AdminNav";
+import { AnalyticsGuard } from "@/components/admin/AnalyticsGuard";
 import { signOut } from "./actions";
 
 export default async function AdminLayout({
@@ -12,13 +13,18 @@ export default async function AdminLayout({
   const admin = await getAdminUser();
 
   return (
-    <div className="flex min-h-screen flex-col bg-stone-100 md:flex-row">
+    // ym-hide-content: Вебвизор не пишет текст админки (заявки с ПДн), даже если
+    // счётчик витрины оказался в документе до перезагрузки стража.
+    <div className="ym-hide-content flex min-h-screen flex-col bg-stone-100 md:flex-row">
+      <AnalyticsGuard />
       {/* Mobile top bar */}
+      {/* min-w-0: меню сжимается до остатка строки и прокручивается само, а не раздвигает
+          страницу вбок (на 390 px документ был шириной 874 px). */}
       <header className="flex items-center gap-3 border-b border-stone-200 bg-white px-4 py-3 md:hidden">
-        <Link href="/admin" className="font-semibold">
+        <Link href="/admin" className="shrink-0 font-semibold">
           RELIQUA
         </Link>
-        <div className="ml-auto">
+        <div className="ml-auto min-w-0">
           <AdminNav orientation="top" />
         </div>
       </header>
@@ -33,9 +39,12 @@ export default async function AdminLayout({
           <p className="truncate">{admin?.email}</p>
           <p className="mb-2 text-stone-400">Роль: {admin?.role}</p>
           <div className="flex gap-3">
-            <Link href="/" className="hover:text-stone-900">
+            {/* Обычная ссылка, не <Link>: витрина открывается новым документом, и её
+                счётчики не попадают в документ, куда «Назад» вернёт админку. */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a href="/" className="hover:text-stone-900">
               ← На сайт
-            </Link>
+            </a>
             <form action={signOut}>
               <button type="submit" className="hover:text-stone-900">
                 Выйти

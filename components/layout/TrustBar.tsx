@@ -1,26 +1,30 @@
 /**
- * Thin site-wide trust strip ("authenticated · insured · delivered"),
- * shown above the header on every storefront page. Compact echo of the
- * homepage GuaranteesStrip — kept to one line.
+ * Thin site-wide trust strip, shown above the header on every storefront
+ * page. Compact echo of the homepage GuaranteesStrip. На телефоне пункты
+ * переносятся на вторую строку, а не уезжают за край: прокручиваемую полосу
+ * не видно и с клавиатуры до неё не добраться.
  */
 const POINTS = [
   "Гарантия подлинности",
-  "Страхование и музейная упаковка",
-  "Доставка по РФ и миру",
+  "Экспертиза и провенанс",
   "Персональный подбор",
 ];
 
 export function TrustBar() {
   return (
-    <div className="border-b border-line bg-elevated/60">
-      <div className="mx-auto flex max-w-[1280px] items-center justify-center gap-x-6 gap-y-1 overflow-x-auto whitespace-nowrap px-5 py-2 text-[0.62rem] uppercase tracking-[0.16em] text-faint">
+    <aside aria-label="Преимущества галереи" className="border-b border-line bg-elevated/60">
+      <ul className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-center gap-x-4 gap-y-1 px-5 py-2 text-[0.62rem] uppercase tracking-[0.16em] text-faint sm:gap-x-6">
         {POINTS.map((p, i) => (
-          <span key={p} className="flex items-center gap-x-6">
-            {i > 0 && <span aria-hidden className="text-line">·</span>}
+          <li key={p} className="flex items-center gap-x-6 whitespace-nowrap">
+            {i > 0 && (
+              <span aria-hidden className="hidden text-line sm:inline">
+                ·
+              </span>
+            )}
             {p}
-          </span>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </aside>
   );
 }

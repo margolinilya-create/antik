@@ -43,6 +43,15 @@ body {
   overflow-x: hidden;
 }
 
+/* Общий видимый фокус: бронзовая обводка там, где компонент не задал свою. В слое base,
+   чтобы утилиты (focus-visible:outline-*, outline-none) по-прежнему его перекрывали. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
 ::selection {
   background: var(--color-accent);
   color: var(--color-onaccent);
@@ -83,4 +92,22 @@ body {
 }
 .link-underline:hover {
   background-size: 100% 1px;
+}
+
+/* Пока открыт лайтбокс, страница под ним не прокручивается. */
+html:has(dialog[data-lightbox][open]) {
+  overflow: hidden;
+}
+
+/* Cookie-баннер тоже прижат к низу экрана: пока он открыт, липкая панель карточки не нужна. */
+html:has([data-cookie-banner]) [data-sticky-cta] {
+  display: none;
+}
+
+/* Липкая панель карточки на телефоне не закрывает элемент в фокусе (WCAG 2.4.11):
+   прокрутка к фокусу оставляет снизу место под панель. */
+@media (width < 48rem) {
+  html:has([data-sticky-cta]) {
+    scroll-padding-bottom: 5rem;
+  }
 }

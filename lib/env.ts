@@ -18,6 +18,9 @@ function resolveSiteUrl(): string {
 
 export const env = {
   supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
+  // База URL картинок. Только для локальных визуальных тестов отличается от supabaseUrl.
+  supabaseStorageUrl:
+    process.env.NEXT_PUBLIC_SUPABASE_STORAGE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "",
   supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
   supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY ?? "",
   siteUrl: resolveSiteUrl(),

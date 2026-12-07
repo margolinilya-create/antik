@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { Newsletter } from "@/components/marketing/Newsletter";
+import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { CookieSettingsButton } from "@/components/marketing/CookieSettingsButton";
+import type { TaxonomyLink } from "@/lib/queries/taxonomy";
+import { isLegalStub } from "@/scripts/launch-markers.mjs";
 
 const COLS = [
   {
@@ -8,7 +12,6 @@ const COLS = [
     links: [
       { href: "/catalog", label: "Весь каталог" },
       { href: "/brands", label: "Бренды" },
-      { href: "/prodano", label: "Архив проданного" },
       { href: "/favorites", label: "Избранное" },
     ],
   },
@@ -16,7 +19,7 @@ const COLS = [
     title: "Галерея",
     links: [
       { href: "/about", label: "О галерее" },
-      { href: "/guarantees", label: "Гарантии и доставка" },
+      { href: "/guarantees", label: "Гарантии" },
       { href: "/concierge", label: "Подбор под запрос" },
       { href: "/sell", label: "Продать / оценка" },
       { href: "/journal", label: "Журнал" },
@@ -25,10 +28,30 @@ const COLS = [
   },
 ];
 
-export function SiteFooter() {
+/**
+ * Подвал витрины. `categories` — видимые разделы (их лендинги): внутренние ссылки на каждый
+ * лендинг раздела с любой страницы. Пустой список (сбой чтения) — колонки «Разделы» нет.
+ */
+export function SiteFooter({ categories = [] }: { categories?: TaxonomyLink[] }) {
+  const cols =
+    categories.length > 0
+      ? [
+          COLS[0],
+          {
+            title: "Разделы",
+            links: categories.map((c) => ({ href: `/category/${c.slug}`, label: c.name_ru })),
+          },
+          ...COLS.slice(1),
+        ]
+      : COLS;
+  const withSections = cols.length > COLS.length;
   return (
     <footer className="mt-28 border-t border-line">
-      <div className="mx-auto grid max-w-[1280px] gap-12 px-5 py-16 md:grid-cols-4">
+      <div
+        className={`mx-auto grid max-w-[1280px] gap-12 px-5 py-16 ${
+          withSections ? "sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6" : "md:grid-cols-4"
+        }`}
+      >
         <div>
           <p className="font-display text-xl tracking-[0.3em] text-ink">
             {site.name}
@@ -38,19 +61,25 @@ export function SiteFooter() {
           </p>
           <div className="gold-rule my-4 max-w-[100px]" />
           <p className="text-sm leading-relaxed text-muted">{site.tagline}.</p>
-          <ul className="mt-5 space-y-1.5 text-sm text-muted">
-            <li>
-              <a href={site.phoneHref} className="hover:text-ink">{site.phone}</a>
-            </li>
-            <li>
-              <a href={site.emailHref} className="hover:text-ink">{site.email}</a>
-            </li>
-            <li>{site.address.city}, {site.address.street}</li>
-            <li className="text-faint">{site.hours}</li>
-          </ul>
+          {(site.phone || site.email || site.address || site.hours) && (
+            <ul className="mt-5 space-y-1.5 text-sm text-muted">
+              {site.phone && site.phoneHref && (
+                <li>
+                  <TrackedLink href={site.phoneHref} goal="phone_click" className="hover:text-ink">{site.phone}</TrackedLink>
+                </li>
+              )}
+              {site.email && site.emailHref && (
+                <li>
+                  <TrackedLink href={site.emailHref} goal="email_click" className="hover:text-ink">{site.email}</TrackedLink>
+                </li>
+              )}
+              {site.address && <li>{site.address.city}, {site.address.street}</li>}
+              {site.hours && <li className="text-faint">{site.hours}</li>}
+            </ul>
+          )}
         </div>
 
-        {COLS.map((c) => (
+        {cols.map((c) => (
           <div key={c.title}>
             <p className="eyebrow">{c.title}</p>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -65,7 +94,8 @@ export function SiteFooter() {
           </div>
         ))}
 
-        <div>
+        {/* С колонкой «Разделы» форме подписки — двойная ширина, иначе поле почты не помещается. */}
+        <div className={withSections ? "sm:col-span-2" : undefined}>
           <p className="eyebrow">Новые поступления</p>
           <p className="mt-4 mb-3 text-sm text-muted">
             Подпишитесь — сообщим о новинках первыми.
@@ -83,11 +113,16 @@ export function SiteFooter() {
             <Link href="/oferta" className="transition-colors hover:text-ink">
               Оферта
             </Link>
+            {/* Кнопка не наследует text-transform от строки — uppercase явно. */}
+            <CookieSettingsButton className="uppercase transition-colors hover:text-ink" />
           </span>
         </div>
-        <div className="mx-auto max-w-[1280px] px-5 pb-6 text-[0.68rem] normal-case tracking-normal text-faint">
-          {site.legal.entity} · ИНН {site.legal.inn} · ОГРН {site.legal.ogrn}
-        </div>
+        {/* Реквизиты — только настоящие (§2.4): заглушки подвал не показывает, check:launch падает. */}
+        {!isLegalStub(site.legal) && (
+          <div className="mx-auto max-w-[1280px] px-5 pb-6 text-[0.68rem] normal-case tracking-normal text-faint">
+            {site.legal.entity} · ИНН {site.legal.inn} · ОГРН {site.legal.ogrn}
+          </div>
+        )}
       </div>
     </footer>
   );

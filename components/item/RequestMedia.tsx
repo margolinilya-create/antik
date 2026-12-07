@@ -1,22 +1,51 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect } from "react";
 import { requestInfo, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
+import { Honeypot } from "@/components/marketing/Honeypot";
+import { fieldLabel, secondaryLink } from "./styles";
+import { useFormToggle } from "./useFormToggle";
+import { FormSuccess } from "./FormSuccess";
+import { REQUEST_MEDIA_EVENT, REQUEST_MEDIA_ID } from "./anchors";
+import { useGoalOnSuccess } from "@/lib/analytics";
 
+// ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
 const input =
-  "w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
+  "ym-disable-keys w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
 
 export function RequestMedia({ slug }: { slug: string }) {
-  const [open, setOpen] = useState(false);
+  const { open, setOpen, trigger, cancel } = useFormToggle();
   const [state, action, pending] = useActionState<LeadState, FormData>(requestInfo, {});
+  useGoalOnSuccess(state.ok, "lead_media");
+
+  // Ссылка «Запросить фото и отчёт о состоянии» (блок «Состояние») открывает эту форму.
+  useEffect(() => {
+    let focusTimer: number | undefined;
+    const openForm = () => {
+      setOpen(true);
+      // Переход по якорю после клика сбрасывает фокус, поэтому ставим его ещё раз, когда форма уже на странице.
+      window.clearTimeout(focusTimer);
+      focusTimer = window.setTimeout(() => {
+        document.querySelector<HTMLInputElement>(`#${REQUEST_MEDIA_ID} input[name="customer_name"]`)?.focus();
+      }, 50);
+    };
+    window.addEventListener(REQUEST_MEDIA_EVENT, openForm);
+    return () => {
+      window.removeEventListener(REQUEST_MEDIA_EVENT, openForm);
+      // Таймер не должен пережить компонент (и тест: после разбора jsdom document уже нет).
+      window.clearTimeout(focusTimer);
+    };
+  }, [setOpen]);
 
   if (!open) {
     return (
       <button
+        ref={trigger}
         type="button"
+        id={REQUEST_MEDIA_ID}
         onClick={() => setOpen(true)}
-        className="w-full border border-ink/25 px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-ink transition-colors hover:bg-ink hover:text-bg"
+        className={`${secondaryLink} scroll-mt-28`}
       >
         Запросить фото / видео
       </button>
@@ -25,33 +54,44 @@ export function RequestMedia({ slug }: { slug: string }) {
 
   if (state.ok) {
     return (
-      <p className="border border-accent/40 bg-surface px-4 py-4 text-center text-sm text-ink">
-        Запрос отправлен. Пришлём дополнительные материалы.
-      </p>
+      <FormSuccess id={REQUEST_MEDIA_ID}>Запрос отправлен. Пришлём дополнительные материалы.</FormSuccess>
     );
   }
 
   return (
-    <form action={action} className="space-y-2.5 border border-line p-4">
+    <form id={REQUEST_MEDIA_ID} action={action} className="ym-hide-content scroll-mt-28 w-full space-y-2.5 border border-line p-4">
       <input type="hidden" name="item_slug" value={slug} />
+      <Honeypot id="hp-media" />
       <p className="eyebrow mb-1">Доп. материалы</p>
       <p className="text-xs leading-relaxed text-muted">
         Пришлём дополнительные фото, видео-обзор и подробный отчёт о состоянии.
       </p>
-      <input name="customer_name" required placeholder="Имя" aria-label="Имя" className={input} />
-      <div className="grid gap-2.5 sm:grid-cols-2">
-        <input name="phone" type="tel" placeholder="Телефон" aria-label="Телефон" className={input} />
-        <input name="telegram" placeholder="Telegram" aria-label="Telegram" className={input} />
+      <div>
+        <label htmlFor="media-name" className={fieldLabel}>Имя *</label>
+        <input id="media-name" name="customer_name" autoComplete="name" required autoFocus className={input} />
       </div>
-      <textarea
-        name="message_ru"
-        rows={2}
-        placeholder="Что именно показать? (необязательно)"
-        aria-label="Комментарий"
-        className={input}
-      />
+      <div className="grid gap-2.5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="media-phone" className={fieldLabel}>Телефон</label>
+          <input id="media-phone" name="phone" autoComplete="tel" type="tel" placeholder="+7…" className={input} />
+        </div>
+        <div>
+          <label htmlFor="media-telegram" className={fieldLabel}>Telegram</label>
+          <input id="media-telegram" name="telegram" placeholder="@username" className={input} />
+        </div>
+      </div>
+      <div>
+        <label htmlFor="media-message" className={fieldLabel}>Комментарий</label>
+        <textarea
+          id="media-message"
+          name="message_ru"
+          rows={2}
+          placeholder="Что именно показать? (необязательно)"
+          className={input}
+        />
+      </div>
       {state.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-700">
           {state.error}
         </p>
       )}
@@ -66,7 +106,7 @@ export function RequestMedia({ slug }: { slug: string }) {
         </button>
         <button
           type="button"
-          onClick={() => setOpen(false)}
+          onClick={cancel}
           className="border border-line px-4 py-3 text-xs uppercase tracking-[0.14em] text-faint hover:text-ink"
         >
           Отмена

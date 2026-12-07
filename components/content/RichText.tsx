@@ -1,51 +1,101 @@
-/**
- * Minimal markdown-lite renderer for editorial bodies (landing pages, journal).
- * Supported syntax, intentionally tiny:
- *   - a line starting with "## " becomes an <h2>
- *   - a line starting with "### " becomes an <h3>
- *   - everything else is a paragraph; single newlines are preserved
- * Blocks are separated by blank lines.
- */
-export function RichText({
-  text,
-  className = "",
-}: {
-  text: string | null | undefined;
-  className?: string;
-}) {
-  if (!text || !text.trim()) return null;
-  const blocks = text.split(/\n\n+/).map((b) => b.trim()).filter(Boolean);
+import { Fragment, type ReactNode } from "react";
+import Link from "next/link";
+import { parseRichText, type Inline } from "@/lib/content/rich-text";
 
-  return (
-    <div
-      className={`space-y-5 text-[1.02rem] leading-[1.85] text-ink/85 ${className}`}
-    >
-      {blocks.map((block, i) => {
-        if (block.startsWith("## ")) {
+const LINK =
+  "text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent";
+
+function renderInline(nodes: Inline[]): ReactNode[] {
+  return nodes.map((node, i) => {
+    switch (node.type) {
+      case "text":
+        return <Fragment key={i}>{node.text}</Fragment>;
+      case "strong":
+        return (
+          <strong key={i} className="font-semibold text-ink">
+            {renderInline(node.children)}
+          </strong>
+        );
+      case "em":
+        return <em key={i}>{renderInline(node.children)}</em>;
+      case "link":
+        if (node.href.startsWith("/")) {
           return (
-            <h2
-              key={i}
-              className="pt-2 font-display text-xl font-medium tracking-tight text-ink"
-            >
-              {block.slice(3).trim()}
-            </h2>
-          );
-        }
-        if (block.startsWith("### ")) {
-          return (
-            <h3
-              key={i}
-              className="pt-1 font-display text-base font-medium tracking-tight text-ink"
-            >
-              {block.slice(4).trim()}
-            </h3>
+            <Link key={i} href={node.href} className={LINK}>
+              {renderInline(node.children)}
+            </Link>
           );
         }
         return (
-          <p key={i} className="whitespace-pre-line">
-            {block}
-          </p>
+          <a
+            key={i}
+            href={node.href}
+            className={LINK}
+            {...(node.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          >
+            {renderInline(node.children)}
+          </a>
         );
+    }
+  });
+}
+
+function renderLines(lines: Inline[][]): ReactNode[] {
+  return lines.map((line, i) => (
+    <Fragment key={i}>
+      {i > 0 && <br />}
+      {renderInline(line)}
+    </Fragment>
+  ));
+}
+
+/**
+ * Редакционный текст (журнал, лендинги категорий и эпох). Разбор — lib/content/rich-text.ts;
+ * здесь только React-элементы, HTML из базы в страницу не попадает.
+ */
+export function RichText({ text, className = "" }: { text: string | null | undefined; className?: string }) {
+  const blocks = parseRichText(text);
+  if (blocks.length === 0) return null;
+
+  return (
+    <div className={`space-y-5 text-[1.02rem] leading-[1.85] text-ink/85 ${className}`}>
+      {blocks.map((block, i) => {
+        switch (block.type) {
+          case "heading":
+            return block.level === 2 ? (
+              <h2 key={i} className="pt-2 font-display text-xl font-medium tracking-tight text-ink">
+                {renderInline(block.children)}
+              </h2>
+            ) : (
+              <h3 key={i} className="pt-1 font-display text-base font-medium tracking-tight text-ink">
+                {renderInline(block.children)}
+              </h3>
+            );
+          case "paragraph":
+            return <p key={i}>{renderLines(block.lines)}</p>;
+          case "list": {
+            const List = block.ordered ? "ol" : "ul";
+            return (
+              <List
+                key={i}
+                className={`${block.ordered ? "list-decimal" : "list-disc"} space-y-2 pl-6 marker:text-accent`}
+              >
+                {block.items.map((item, j) => (
+                  <li key={j}>{renderInline(item)}</li>
+                ))}
+              </List>
+            );
+          }
+          case "quote":
+            return (
+              <blockquote
+                key={i}
+                className="border-l-2 border-accent/50 pl-5 font-display text-lg leading-relaxed text-ink"
+              >
+                {renderLines(block.lines)}
+              </blockquote>
+            );
+        }
       })}
     </div>
   );

@@ -1,0 +1,67 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`buildProductJsonLd > снимок разметки для в наличии / в резерве / продано — одинаковая форма > in_stock 1`] = `
+"{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://example.test/item/test-item#product",
+  "url": "https://example.test/item/test-item",
+  "name": "Тестовый предмет",
+  "description": "описание",
+  "image": [
+    "https://example.test/media/w1200/items/x/a.jpg"
+  ],
+  "category": "Самовары",
+  "material": "Латунь",
+  "brand": {
+    "@type": "Brand",
+    "name": "Баташёвъ"
+  },
+  "itemCondition": "https://schema.org/UsedCondition",
+  "productionDate": "1890"
+}"
+`;
+
+exports[`buildProductJsonLd > снимок разметки для в наличии / в резерве / продано — одинаковая форма > reserved 1`] = `
+"{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://example.test/item/test-item#product",
+  "url": "https://example.test/item/test-item",
+  "name": "Тестовый предмет",
+  "description": "описание",
+  "image": [
+    "https://example.test/media/w1200/items/x/a.jpg"
+  ],
+  "category": "Самовары",
+  "material": "Латунь",
+  "brand": {
+    "@type": "Brand",
+    "name": "Баташёвъ"
+  },
+  "itemCondition": "https://schema.org/UsedCondition",
+  "productionDate": "1890"
+}"
+`;
+
+exports[`buildProductJsonLd > снимок разметки для в наличии / в резерве / продано — одинаковая форма > sold 1`] = `
+"{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://example.test/item/test-item#product",
+  "url": "https://example.test/item/test-item",
+  "name": "Тестовый предмет",
+  "description": "описание",
+  "image": [
+    "https://example.test/media/w1200/items/x/a.jpg"
+  ],
+  "category": "Самовары",
+  "material": "Латунь",
+  "brand": {
+    "@type": "Brand",
+    "name": "Баташёвъ"
+  },
+  "itemCondition": "https://schema.org/UsedCondition",
+  "productionDate": "1890"
+}"
+`;

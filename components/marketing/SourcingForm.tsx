@@ -3,9 +3,12 @@
 import { useActionState } from "react";
 import { sourcingRequest, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "./ConsentCheckbox";
+import { Honeypot } from "./Honeypot";
+import { useGoalOnSuccess } from "@/lib/analytics";
 
+// ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
 const input =
-  "w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
+  "ym-disable-keys w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
 const lbl = "mb-1.5 block text-[0.7rem] uppercase tracking-[0.14em] text-faint";
 
 export function SourcingForm() {
@@ -13,6 +16,7 @@ export function SourcingForm() {
     sourcingRequest,
     {},
   );
+  useGoalOnSuccess(state.ok, "lead_sourcing");
 
   if (state.ok) {
     return (
@@ -26,15 +30,16 @@ export function SourcingForm() {
   }
 
   return (
-    <form action={action} className="space-y-4">
+    <form action={action} className="ym-hide-content space-y-4">
+      <Honeypot id="hp-sourcing" />
       <div>
         <label htmlFor="src-name" className={lbl}>Имя *</label>
-        <input id="src-name" name="customer_name" required className={input} />
+        <input id="src-name" name="customer_name" autoComplete="name" required className={input} />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="src-phone" className={lbl}>Телефон</label>
-          <input id="src-phone" name="phone" type="tel" className={input} placeholder="+7…" />
+          <input id="src-phone" name="phone" autoComplete="tel" type="tel" className={input} placeholder="+7…" />
         </div>
         <div>
           <label htmlFor="src-telegram" className={lbl}>Telegram</label>
@@ -43,7 +48,7 @@ export function SourcingForm() {
       </div>
       <div>
         <label htmlFor="src-email" className={lbl}>Email</label>
-        <input id="src-email" name="email" type="email" className={input} />
+        <input id="src-email" name="email" autoComplete="email" type="email" className={input} />
       </div>
       <div>
         <label htmlFor="src-message" className={lbl}>Что ищете</label>
@@ -56,7 +61,7 @@ export function SourcingForm() {
         />
       </div>
       {state.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-700">
           {state.error}
         </p>
       )}

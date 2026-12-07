@@ -48,3 +48,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Claude Code: служебные файлы сессий
+.claude/tmp/
+
+# Superpowers brainstorming (визуальный компаньон) — runtime
+.superpowers/
+
+# Supabase CLI: локальное состояние
+supabase/.temp/
+
+# Supabase CLI: ветки
+supabase/.branches/

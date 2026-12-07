@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { GuaranteesStrip } from "@/components/marketing/GuaranteesStrip";
 import { ContactChannels } from "@/components/marketing/ContactChannels";
+import { contactLinks } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Гарантии и доставка",
+export const metadata: Metadata = pageMeta({
+  path: "/guarantees",
+  title: "Гарантии подлинности и честного описания",
   description:
-    "Гарантия подлинности и экспертизы, страхованная доставка по России и миру, персональный подбор предметов. Условия покупки антиквариата в галерее.",
-  alternates: { canonical: "/guarantees" },
-};
+    "Гарантия подлинности и экспертизы, честное описание состояния, персональный подбор предметов. Условия покупки антиквариата в галерее.",
+});
 
 const blocks = [
   {
@@ -20,11 +22,11 @@ const blocks = [
     ],
   },
   {
-    title: "Доставка",
+    title: "Состояние и описание",
     items: [
-      "Музейная упаковка и страхование на полную стоимость предмета.",
-      "Доставка по России и миру проверенными службами.",
-      "Возможен самовывоз из галереи по предварительной договорённости.",
+      "Сколы, трещины, реставрация и утраты указаны в описании прямо.",
+      "Сохранность подтверждается макрофотографиями предмета.",
+      "Дополнительные фото и видеообзор — по запросу с карточки предмета.",
     ],
   },
   {
@@ -50,7 +52,7 @@ export default function GuaranteesPage() {
       <header className="max-w-2xl">
         <p className="eyebrow text-accent">Условия покупки</p>
         <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
-          Гарантии и доставка
+          Гарантии
         </h1>
         <p className="mt-6 leading-relaxed text-muted">
           Мы отвечаем за подлинность и состояние каждого предмета. Покупка
@@ -77,10 +79,12 @@ export default function GuaranteesPage() {
         ))}
       </div>
 
-      <section className="max-w-2xl">
-        <h2 className="mb-4 text-lg font-light tracking-tight">Остались вопросы?</h2>
-        <ContactChannels />
-      </section>
+      {contactLinks().length > 0 && (
+        <section className="max-w-2xl">
+          <h2 className="mb-4 text-lg font-light tracking-tight">Остались вопросы?</h2>
+          <ContactChannels />
+        </section>
+      )}
     </div>
   );
 }

@@ -33,7 +33,7 @@ function FacetGroup({
   if (values.length === 0) return null;
   return (
     <div className="border-b border-line py-4">
-      <h3 className="eyebrow mb-3">{title}</h3>
+      <h2 className="eyebrow mb-3">{title}</h2>
       <ul className="space-y-1.5">
         {values.map((v) => {
           const active = params[facetKey] === v.slug;
@@ -99,7 +99,7 @@ export function FacetSidebar({
         <FacetGroup title="Материал" facetKey="material" values={facets.materials} params={params} />
         {facets.price && facets.price.min != null && (
           <div className="py-4 text-sm text-ink/80">
-            <h3 className="eyebrow mb-2">Цена</h3>
+            <h2 className="eyebrow mb-2">Цена</h2>
             от {formatPrice(facets.price.min)} до {formatPrice(facets.price.max)}
           </div>
         )}
