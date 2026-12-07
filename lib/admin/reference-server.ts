@@ -56,7 +56,11 @@ export function readFailed(scope: string, error: unknown): ActionState {
 }
 
 export function applyPaths(paths: ReferencePaths): void {
-  for (const p of paths.revalidate) revalidatePath(p);
+  // Шаблон с динамическим сегментом Next 16 сбрасывает только с type: "page" (доки revalidatePath).
+  for (const p of paths.revalidate) {
+    if (p.includes("[")) revalidatePath(p, "page");
+    else revalidatePath(p);
+  }
   // Пинг — после ответа: ошибки IndexNow только в лог (lib/indexnow.ts).
   if (paths.ping.length > 0) after(() => pingIndexNow(paths.ping));
 }
