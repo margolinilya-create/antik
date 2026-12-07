@@ -16,33 +16,49 @@ import {
   moveItemImage,
 } from "@/app/(admin)/admin/actions";
 
-/** Per-image alt-text field. Saves on blur when changed. */
+/**
+ * Per-image alt-text field. Saves on blur when changed. Ошибка — красная рамка и текст под полем;
+ * введённое остаётся, и следующий уход с поля сохраняет снова.
+ */
 function AltField({ id, alt }: { id: string; alt: string | null }) {
   const [value, setValue] = useState(alt ?? "");
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  const errorId = `alt-error-${id}`;
   return (
-    <input
-      value={value}
-      disabled={pending}
-      onChange={(e) => {
-        setValue(e.target.value);
-        setSaved(false);
-      }}
-      onBlur={() => {
-        if (value.trim() !== (alt ?? "").trim()) {
-          start(async () => {
-            await updateItemImageAlt(id, value);
-            setSaved(true);
-          });
-        }
-      }}
-      placeholder="alt-текст"
-      title="Описание изображения (alt) — для SEO и доступности"
-      className={`w-full rounded border px-1.5 py-0.5 text-[11px] outline-none focus:border-stone-500 ${
-        saved ? "border-green-400" : "border-stone-200"
-      }`}
-    />
+    <div>
+      <input
+        value={value}
+        disabled={pending}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : undefined}
+        onChange={(e) => {
+          setValue(e.target.value);
+          setSaved(false);
+          setError(null);
+        }}
+        onBlur={() => {
+          if (value.trim() !== (alt ?? "").trim()) {
+            start(async () => {
+              const res = await updateItemImageAlt(id, value);
+              setError(res.error ?? null);
+              setSaved(!res.error && Boolean(res.ok));
+            });
+          }
+        }}
+        placeholder="alt-текст"
+        title="Описание изображения (alt) — для SEO и доступности"
+        className={`w-full rounded border px-1.5 py-0.5 text-[11px] outline-none focus:border-stone-500 ${
+          error ? "border-red-700" : saved ? "border-green-400" : "border-stone-200"
+        }`}
+      />
+      {error && (
+        <p id={errorId} role="alert" className="mt-0.5 text-[11px] text-red-700">
+          {error}
+        </p>
+      )}
+    </div>
   );
 }
 

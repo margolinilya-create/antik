@@ -82,6 +82,77 @@ describe("ImageUploader — удаление фото", () => {
   });
 });
 
+describe("ImageUploader — alt-текст", () => {
+  const field = () => host.querySelectorAll<HTMLInputElement>('input[placeholder="alt-текст"]')[0];
+  async function type(text: string) {
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
+    await act(async () => {
+      setter.call(field(), text);
+      field().dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+  async function leave() {
+    await act(async () => {
+      field().focus();
+      field().blur();
+    });
+  }
+  const altAlert = () => field().parentElement?.querySelector('[role="alert"]') ?? null;
+
+  it("ошибка — без зелёной рамки: aria-invalid, красная рамка и своё сообщение; текст остаётся", async () => {
+    actions.updateItemImageAlt.mockResolvedValue({ error: "Фото не найдено — обновите страницу." });
+    act(() => root.render(createElement(ImageUploader, { itemId: ITEM, images })));
+    await type("Ваза, вид сбоку");
+    await leave();
+    expect(actions.updateItemImageAlt).toHaveBeenCalledWith("a", "Ваза, вид сбоку");
+    expect(field().getAttribute("aria-invalid")).toBe("true");
+    expect(field().className).toContain("border-red-700");
+    expect(field().className).not.toContain("border-green-400");
+    expect(altAlert()?.textContent).toBe("Фото не найдено — обновите страницу.");
+    expect(altAlert()?.className).toContain("text-[11px]");
+    expect(altAlert()?.className).toContain("text-red-700");
+    expect(field().value).toBe("Ваза, вид сбоку");
+  });
+
+  it("ввод убирает ошибку, повторный уход с поля сохраняет снова", async () => {
+    actions.updateItemImageAlt
+      .mockResolvedValueOnce({ error: "Не удалось сохранить alt-текст" })
+      .mockResolvedValueOnce({ ok: true });
+    act(() => root.render(createElement(ImageUploader, { itemId: ITEM, images })));
+    await type("Ваза");
+    await leave();
+    expect(altAlert()).not.toBeNull();
+    await type("Ваза, клеймо");
+    expect(altAlert()).toBeNull();
+    expect(field().hasAttribute("aria-invalid")).toBe(false);
+    await leave();
+    expect(actions.updateItemImageAlt).toHaveBeenCalledTimes(2);
+    expect(field().className).toContain("border-green-400");
+  });
+
+  it("ошибка и повтор без ввода — уход с поля снова сохраняет; успех убирает ошибку", async () => {
+    actions.updateItemImageAlt
+      .mockResolvedValueOnce({ error: "Не удалось сохранить alt-текст" })
+      .mockResolvedValueOnce({ ok: true });
+    act(() => root.render(createElement(ImageUploader, { itemId: ITEM, images })));
+    await type("Ваза");
+    await leave();
+    await leave();
+    expect(actions.updateItemImageAlt).toHaveBeenCalledTimes(2);
+    expect(altAlert()).toBeNull();
+    expect(field().hasAttribute("aria-invalid")).toBe(false);
+  });
+
+  it("успех — зелёная рамка, без ошибки", async () => {
+    actions.updateItemImageAlt.mockResolvedValue({ ok: true });
+    act(() => root.render(createElement(ImageUploader, { itemId: ITEM, images })));
+    await type("Ваза");
+    await leave();
+    expect(field().className).toContain("border-green-400");
+    expect(altAlert()).toBeNull();
+  });
+});
+
 describe("ImageUploader — вид (ADM-3, §2.3)", () => {
   it("стрелки — поле касания не меньше 24×24, «Удалить» — red-700, превью без обрезки", () => {
     act(() => root.render(createElement(ImageUploader, { itemId: ITEM, images })));

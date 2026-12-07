@@ -142,7 +142,11 @@ function Row({ row }: { row: AdminTestimonial }) {
         >
           Удалить
         </button>
-        {err && <span className="text-xs text-red-600">{err}</span>}
+        {err && (
+          <span role="alert" className="text-xs text-red-600">
+            {err}
+          </span>
+        )}
         {saved && !err && <span className="text-xs text-green-700">Сохранено</span>}
       </div>
     </li>

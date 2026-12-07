@@ -6,6 +6,7 @@ import { updateInquiryNote } from "@/app/(admin)/admin/actions";
 export function InquiryNote({ id, note }: { id: string; note: string | null }) {
   const [value, setValue] = useState(note ?? "");
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
   return (
@@ -26,8 +27,10 @@ export function InquiryNote({ id, note }: { id: string; note: string | null }) {
           disabled={pending}
           onClick={() =>
             start(async () => {
-              await updateInquiryNote(id, value);
-              setSaved(true);
+              // «Сохранено» — только если действие ответило ok: иначе его текст, введённое остаётся.
+              const res = await updateInquiryNote(id, value);
+              setError(res.error ?? null);
+              setSaved(!res.error && Boolean(res.ok));
             })
           }
           className="rounded-md bg-stone-900 px-3 py-1 text-xs text-white hover:bg-stone-700 disabled:opacity-50"
@@ -35,6 +38,11 @@ export function InquiryNote({ id, note }: { id: string; note: string | null }) {
           {pending ? "Сохранение…" : "Сохранить заметку"}
         </button>
         {saved && <span className="text-xs text-green-600">Сохранено</span>}
+        {error && (
+          <span role="alert" className="text-xs text-red-700">
+            {error}
+          </span>
+        )}
       </div>
     </div>
   );

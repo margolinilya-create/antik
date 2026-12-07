@@ -263,3 +263,178 @@ test("заявка → резерв: на витрине «В резерве», 
     }
   }
 });
+
+/** Ответ server action (POST на адрес страницы) — после него запись уже в БД. */
+const actionDone = (page: import("@playwright/test").Page) =>
+  page.waitForResponse((r) => r.request().method() === "POST" && r.request().headers()["next-action"] !== undefined);
+
+test("предмет: alt-текст фото и быстрая смена статуса в списке сохраняются", async ({ page }) => {
+  const title = `e2e-статус-${Date.now()}`;
+  await loginAsOwner(page);
+  await page.goto("/admin/items/new");
+  await page.locator('input[name="title_ru"]').fill(title);
+  await page.getByRole("button", { name: "Создать" }).click();
+  await page.waitForURL(/\/admin\/items\/[0-9a-f-]+\/edit$/);
+  const editUrl = page.url();
+
+  try {
+    const png = await page.evaluate(() => {
+      const c = document.createElement("canvas");
+      c.width = 40;
+      c.height = 30;
+      c.getContext("2d")!.fillRect(0, 0, 40, 30);
+      return c.toDataURL("image/png").split(",")[1];
+    });
+    await page.locator('input[type="file"]').setInputFiles({
+      name: "alt.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(png, "base64"),
+    });
+    const alt = page.getByPlaceholder("alt-текст");
+    await expect(alt).toHaveCount(1);
+
+    // updateItemImageAlt: строка фото изменена — зелёная рамка, после перезагрузки текст на месте.
+    const altText = "Ваза, вид спереди (e2e)";
+    await alt.fill(altText);
+    const altSaved = actionDone(page);
+    await alt.blur();
+    await altSaved;
+    await expect(alt).toHaveClass(/border-green-400/);
+    await expect(alt).not.toHaveAttribute("aria-invalid", "true");
+    await page.reload();
+    await expect(page.getByPlaceholder("alt-текст")).toHaveValue(altText);
+
+    // setItemStatus: черновик → архив и обратно из списка предметов.
+    await page.goto(`/admin/items?q=${encodeURIComponent(title)}`);
+    const row = page.locator("tr", { hasText: title });
+    const select = row.getByRole("combobox");
+    await expect(select).toHaveValue("draft");
+    let saved = actionDone(page);
+    await select.selectOption("archived");
+    await saved;
+    await expect(row.getByRole("alert")).toHaveCount(0);
+    await page.reload();
+    await expect(page.locator("tr", { hasText: title }).getByRole("combobox")).toHaveValue("archived");
+
+    saved = actionDone(page);
+    await page.locator("tr", { hasText: title }).getByRole("combobox").selectOption("draft");
+    await saved;
+    await page.reload();
+    await expect(page.locator("tr", { hasText: title }).getByRole("combobox")).toHaveValue("draft");
+  } finally {
+    // Черновик и его файлы — прочь (deleteDraftItem), даже если тест упал посередине.
+    await page.goto(editUrl);
+    await page.getByRole("button", { name: "Удалить черновик" }).click();
+    await page.getByRole("button", { name: "Да, удалить" }).click();
+    await page.waitForURL(/\/admin\/items$/);
+  }
+});
+
+test("заявка: заметка и статус сохраняются", async ({ page }) => {
+  const inquiryId = crypto.randomUUID();
+  const { error } = await anonClient().from("inquiries").insert({
+    id: inquiryId, type: "question", customer_name: "E2E заметка", phone: "+70000000000", source: "e2e",
+  });
+  expect(error).toBeNull();
+
+  await loginAsOwner(page);
+  await page.goto("/admin/inquiries?type=question");
+  const card = page.locator(`[data-inquiry="${inquiryId}"]`);
+
+  // updateInquiryNote: «Сохранено» только по ответу ok; после перезагрузки заметка на месте.
+  const note = `перезвонить после 18:00 (e2e ${Date.now()})`;
+  await card.locator("textarea").fill(note);
+  await card.getByRole("button", { name: "Сохранить заметку" }).click();
+  await expect(card.getByText("Сохранено")).toBeVisible();
+  await expect(card.getByRole("alert")).toHaveCount(0);
+
+  // updateInquiryStatus: «Новая» → «Отказ».
+  const saved = actionDone(page);
+  await card.getByRole("combobox").selectOption("lost");
+  await saved;
+  await expect(card.getByRole("alert")).toHaveCount(0);
+
+  await page.reload();
+  const fresh = page.locator(`[data-inquiry="${inquiryId}"]`);
+  await expect(fresh.locator("textarea")).toHaveValue(note);
+  await expect(fresh.getByRole("combobox")).toHaveValue("lost");
+});
+
+test("отзывы: создание, правка, удаление; сохранение в устаревшей вкладке — «Отзыв не найден»", async ({ page, context }) => {
+  const name = `E2E Отзыв ${Date.now()}`;
+  await loginAsOwner(page);
+  await page.goto("/admin/testimonials");
+
+  // createTestimonial — без публикации: витрина не меняется.
+  await page.locator('input[name="author_name"]').fill(name);
+  await page.locator('textarea[name="text_ru"]').fill("Первая версия текста отзыва для проверки.");
+  await page.locator('input[name="source"]').fill("e2e");
+  await page.getByRole("button", { name: "Добавить" }).click();
+  const row = (p: import("@playwright/test").Page) => p.locator("li", { has: p.locator(`input[value="${name}"]`) });
+  await expect(row(page)).toBeVisible();
+
+  // updateTestimonial: после перезагрузки новый текст на месте.
+  const text = "Вторая версия текста отзыва, сохранённая e2e.";
+  await row(page).locator("textarea").fill(text);
+  await row(page).getByRole("button", { name: "Сохранить" }).click();
+  await expect(row(page).getByText("Сохранено")).toBeVisible();
+  await page.reload();
+  await expect(row(page).locator("textarea")).toHaveValue(text);
+
+  // Вторая вкладка того же владельца — со старым списком.
+  const stale = await context.newPage();
+  await stale.goto("/admin/testimonials");
+  await expect(row(stale)).toBeVisible();
+
+  // deleteTestimonial в первой вкладке.
+  page.once("dialog", (d) => d.accept());
+  await row(page).getByRole("button", { name: "Удалить" }).click();
+  await expect(row(page)).toHaveCount(0);
+  await page.reload();
+  await expect(row(page)).toHaveCount(0);
+
+  // Устаревшая вкладка: update задел 0 строк — не «Сохранено», а «не найден».
+  await row(stale).getByRole("button", { name: "Сохранить" }).click();
+  await expect(row(stale).getByRole("alert")).toHaveText("Отзыв не найден — обновите страницу.");
+  await expect(row(stale).getByText("Сохранено")).toHaveCount(0);
+  await stale.close();
+});
+
+test("журнал: обложка ставится и убирается", async ({ page }) => {
+  const slug = `e2e-oblozhka-${Date.now()}`;
+  await loginAsOwner(page);
+  await page.goto("/admin/journal/new");
+  await page.getByLabel("Заголовок", { exact: true }).fill("E2E обложка статьи");
+  await page.getByLabel("Адрес (slug)").fill(slug);
+  await page.getByLabel("Текст").fill("Текст статьи для проверки обложки.");
+  await page.getByRole("button", { name: "Сохранить" }).click();
+  await page.waitForURL(/\/admin\/journal\/[0-9a-f-]+\/edit$/);
+
+  const png = await page.evaluate(() => {
+    const c = document.createElement("canvas");
+    c.width = 160;
+    c.height = 90;
+    c.getContext("2d")!.fillRect(0, 0, 160, 90);
+    return c.toDataURL("image/png").split(",")[1];
+  });
+  const cover = page.locator("section", { has: page.getByRole("heading", { name: "Обложка" }) });
+  // setJournalCover(путь): после перезагрузки обложка на месте.
+  await cover.locator('input[type="file"]').setInputFiles({
+    name: "cover.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(png, "base64"),
+  });
+  await expect(cover.getByRole("button", { name: "Убрать" })).toBeVisible();
+  await expect(cover.getByRole("alert")).toHaveCount(0);
+  await page.reload();
+  await expect(cover.getByRole("button", { name: "Убрать" })).toBeVisible();
+  await expect(cover.locator("img")).toHaveCount(1);
+
+  // setJournalCover(null): обложка снята и после перезагрузки.
+  page.once("dialog", (d) => d.accept());
+  await cover.getByRole("button", { name: "Убрать" }).click();
+  await expect(cover.getByText("Своей обложки нет")).toBeVisible();
+  await page.reload();
+  await expect(cover.getByText("Своей обложки нет")).toBeVisible();
+  await expect(cover.locator("img")).toHaveCount(0);
+});
