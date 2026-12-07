@@ -12,6 +12,10 @@ const NAV = [
   { href: "/admin/subscribers", label: "Подписчики" },
   { href: "/admin/testimonials", label: "Отзывы" },
   { href: "/admin/taxonomy", label: "Справочники" },
+  { href: "/admin/marks", label: "Марки" },
+  { href: "/admin/factories", label: "Фабрики" },
+  { href: "/admin/clues", label: "Надписи" },
+  { href: "/admin/sources", label: "Источники" },
 ];
 
 /**

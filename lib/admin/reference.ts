@@ -71,3 +71,11 @@ export function factoryPaths(p: { slug: string; countrySlugs: readonly string[];
     ping: p.published ? uniq([`/marki/${p.slug}`]) : [],
   };
 }
+
+/** Почему марка или надпись закрыта от поисковиков (порог — isMarkIndexable / isClueIndexable). */
+export function indexReasons(p: { textLength: number; sourceCount: number }): string[] {
+  const out: string[] = [];
+  if (p.textLength < 300) out.push(`описание короче 300 символов (сейчас ${p.textLength})`);
+  if (p.sourceCount === 0) out.push("нет ни одного источника");
+  return out;
+}

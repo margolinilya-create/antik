@@ -253,3 +253,14 @@ describe("isClueIndexable", () => {
     expect(isClueIndexable({ explanation_ru: null, sources: src })).toBe(false);
   });
 });
+
+describe("indexReasons — почему запись закрыта от поисковиков", () => {
+  it("коротко и по делу", async () => {
+    const { indexReasons } = await import("@/lib/admin/reference");
+    expect(indexReasons({ textLength: 299, sourceCount: 0 })).toEqual([
+      "описание короче 300 символов (сейчас 299)",
+      "нет ни одного источника",
+    ]);
+    expect(indexReasons({ textLength: 300, sourceCount: 1 })).toEqual([]);
+  });
+});
