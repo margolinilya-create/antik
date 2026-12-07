@@ -16,6 +16,8 @@ export interface Maker {
   seo_title: string | null;
   seo_description: string | null;
   is_featured: boolean;
+  /** false — фабрика только в справочнике (/marki): /maker/<slug> отвечает 308 на /marki/<slug>. */
+  show_in_store: boolean;
 }
 
 export interface BrandListItem extends Maker {
@@ -23,7 +25,7 @@ export interface BrandListItem extends Maker {
 }
 
 const SELECT =
-  "id, slug, name_ru, name_en, country, founded, tagline_ru, bio_ru, seo_title, seo_description, is_featured";
+  "id, slug, name_ru, name_en, country, founded, tagline_ru, bio_ru, seo_title, seo_description, is_featured, show_in_store";
 
 /**
  * All brand makers (those with a written profile), with visible-item counts.
@@ -37,6 +39,7 @@ export async function listBrands(): Promise<BrandListItem[]> {
       .from("makers")
       .select(SELECT)
       .not("bio_ru", "is", null)
+      .eq("show_in_store", true)
       .order("is_featured", { ascending: false })
       .order("name_ru")
       .then((result) => must("makers.brands", result) as Maker[]),
@@ -90,6 +93,7 @@ export async function getBrandSlugs(): Promise<string[]> {
         .from("makers")
         .select("slug")
         .not("bio_ru", "is", null)
+        .eq("show_in_store", true)
         .order("slug")
         .range(from, to),
     SITEMAP_ROW_LIMIT,

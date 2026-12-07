@@ -1,0 +1,121 @@
+import { describe, it, expect } from "vitest";
+import { mapMarkImages, mapSources, neighbors, toMarkSummary } from "@/lib/reference/map";
+import type { MarkSummary } from "@/lib/reference/types";
+
+describe("mapSources", () => {
+  it("первоисточники раньше вторичных, затем по году", () => {
+    const rows = [
+      { locator: null, supports: null, source: { id: "a", title: "Сайт", url: null, kind: "web", reliability: "secondary", year: 2010 } },
+      { locator: "с. 12", supports: ["years"], source: { id: "b", title: "Музей", url: "https://m.example", kind: "museum", reliability: "primary", year: 2020 } },
+      { locator: null, supports: [], source: { id: "c", title: "Книга", url: null, kind: "book", reliability: "primary", year: 1999 } },
+      { locator: null, supports: [], source: null },
+    ];
+    const s = mapSources(rows);
+    expect(s.map((x) => x.id)).toEqual(["c", "b", "a"]);
+    expect(s[1].locator).toBe("с. 12");
+    expect(s[2].supports).toEqual([]);
+    expect(s[2].author).toBeNull();
+  });
+
+  it("не массив — пусто", () => {
+    expect(mapSources(null)).toEqual([]);
+  });
+});
+
+describe("mapMarkImages", () => {
+  it("свои фото раньше Commons, дубли убраны", () => {
+    const imgs = mapMarkImages(
+      [
+        { source: "commons", storage_path: "reference/marks/1.webp", author: "A" },
+        { source: "own_upload", storage_path: "reference/marks/2.webp" },
+      ],
+      [
+        { storage_path: "items/x/3.webp", alt_ru: "Клеймо" },
+        { storage_path: "reference/marks/1.webp" },
+      ],
+    );
+    expect(imgs.map((i) => i.source)).toEqual(["own_upload", "item", "commons"]);
+    expect(imgs.map((i) => i.storage_path)).toEqual([
+      "reference/marks/2.webp",
+      "items/x/3.webp",
+      "reference/marks/1.webp",
+    ]);
+    expect(imgs[2].author).toBe("A");
+  });
+});
+
+describe("neighbors", () => {
+  const m = (slug: string, year_from: number | null, name_ru = slug): MarkSummary => ({
+    slug,
+    maker_slug: "f",
+    maker_name_ru: "F",
+    country_code: null,
+    name_ru,
+    inscription_text: null,
+    year_from,
+    year_to: null,
+    period_text: null,
+    colors: [],
+    mark_type: null,
+    confidence: "low",
+    image_path: null,
+  });
+  // Названия — кириллицей: в русской локали кириллица идёт раньше латиницы.
+  const list = [m("c", null, "в"), m("b", 1900, "б"), m("a", 1800, "а"), m("d", 1900, "я")];
+
+  it("соседи по годам, без года — в конце", () => {
+    expect(neighbors(list, "b")).toEqual({ prev: list[2], next: list[3] });
+    expect(neighbors(list, "a").prev).toBeNull();
+    expect(neighbors(list, "c").next).toBeNull();
+    expect(neighbors(list, "c").prev).toBe(list[3]);
+  });
+
+  it("неизвестный slug — оба null", () => {
+    expect(neighbors(list, "zzz")).toEqual({ prev: null, next: null });
+  });
+});
+
+describe("toMarkSummary", () => {
+  it("строка PostgREST → краткая марка, первое фото по порядку", () => {
+    const s = toMarkSummary({
+      slug: "m",
+      name_ru: "Марка",
+      inscription_text: "Meissen",
+      year_from: 1924,
+      year_to: null,
+      period_text: null,
+      colors: ["blue", 5],
+      mark_type: "underglaze",
+      confidence: "high",
+      maker: { slug: "meissen", name_ru: "Мейсен", country_code: "DE" },
+      images: [
+        { storage_path: "b.webp", sort_order: 2 },
+        { storage_path: "a.webp", sort_order: 1 },
+      ],
+    });
+    expect(s).toEqual({
+      slug: "m",
+      maker_slug: "meissen",
+      maker_name_ru: "Мейсен",
+      country_code: "DE",
+      name_ru: "Марка",
+      inscription_text: "Meissen",
+      year_from: 1924,
+      year_to: null,
+      period_text: null,
+      colors: ["blue"],
+      mark_type: "underglaze",
+      confidence: "high",
+      image_path: "a.webp",
+    });
+  });
+
+  it("без фабрики (скрыта RLS) или slug — null; мусорные тип и достоверность", () => {
+    expect(toMarkSummary({ slug: "m", name_ru: "x", maker: null })).toBeNull();
+    expect(toMarkSummary(null)).toBeNull();
+    const s = toMarkSummary({ slug: "m", name_ru: "x", mark_type: "foo", confidence: "zzz", maker: { slug: "f", name_ru: "F" } });
+    expect(s?.mark_type).toBeNull();
+    expect(s?.confidence).toBe("low");
+    expect(s?.colors).toEqual([]);
+  });
+});
