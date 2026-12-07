@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CATALOG_PAGE_SIZE, catalogMetadata } from "@/lib/seo/catalog-meta";
+import { CATALOG_PAGE_SIZE, catalogMetadata, isBlank } from "@/lib/seo/catalog-meta";
 
 const NOINDEX = { index: false, follow: true };
 /** 100 предметов — 5 страниц по 24. */
@@ -92,5 +92,34 @@ describe("catalogMetadata — canonical и robots каталога (CLAUDE.md §
 
   it("служебные параметры (utm_*, yclid) не меняют canonical", () => {
     expect(catalogMetadata({ utm_source: "share", yclid: "1" }, TOTAL).alternates).toEqual({ canonical: "/catalog" });
+  });
+});
+
+describe("пустой фасет — как отсутствующий (W2-P: ?material= не фильтрует)", () => {
+  it.each([
+    [{ material: "" }],
+    [{ material: "  " }],
+    [{ condition: "" }],
+    [{ material: "", sort: "price_asc" }],
+  ])("%j → canonical /catalog", (sp) => {
+    const meta = catalogMetadata(sp, TOTAL);
+    expect(meta.alternates?.canonical).toBe("/catalog");
+    expect(meta.robots).toBeUndefined();
+  });
+
+  it("пустой фасет рядом с лендинговым — canonical на лендинг", () => {
+    expect(catalogMetadata({ category: "farfor", material: "" }, TOTAL).alternates?.canonical).toBe("/category/farfor");
+  });
+});
+
+describe("isBlank — одна проверка пустого параметра для метаданных и страницы каталога", () => {
+  it.each([
+    [undefined, true],
+    ["", true],
+    ["  ", true],
+    ["serebro", false],
+    [["serebro"], false],
+  ] as const)("%j → %s", (v, blank) => {
+    expect(isBlank(v as string | string[] | undefined)).toBe(blank);
   });
 });

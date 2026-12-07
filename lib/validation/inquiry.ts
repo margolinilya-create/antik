@@ -1,16 +1,17 @@
 import { z } from "zod";
+import { hasContact, leadContactFields } from "@/lib/validation/lead";
 
+/**
+ * Заявка из корзины: те же лимиты, обрезка, проверка телефона и очистка, что у остальных форм
+ * заявок (`lib/validation/lead.ts`, B-09 / D-05); имя из пробелов — «Укажите имя».
+ */
 export const inquirySchema = z
   .object({
     item_slug: z.string().optional(),
     type: z.enum(["reserve", "buy", "question"]).default("reserve"),
-    customer_name: z.string().trim().min(2, "Укажите имя"),
-    phone: z.string().trim().optional(),
-    email: z.string().email("Некорректный email").optional().or(z.literal("")),
-    telegram: z.string().trim().optional(),
-    message_ru: z.string().max(2000).optional(),
+    ...leadContactFields,
   })
-  .refine((d) => d.phone || d.email || d.telegram, {
+  .refine(hasContact, {
     message: "Укажите хотя бы один контакт: телефон, email или Telegram",
     path: ["phone"],
   });

@@ -16,13 +16,14 @@ const DESCRIPTION =
 const LANDING_FACETS = ["category", "era", "maker"] as const;
 /** Фасеты без лендинга. */
 const OTHER_FACETS = ["material", "condition"] as const;
-/** Параметры, которые пустыми ничего не фильтруют (search_items: `nullif(…, '')`). */
+/** Параметры без фасета: пустыми ничего не фильтруют (search_items: `nullif(…, '')`). */
 const BLANK_IS_ABSENT = ["q", "price_min", "price_max"] as const;
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const NOINDEX = { index: false, follow: true } as const;
 
-function isBlank(v: string | string[] | undefined): boolean {
+/** Параметр адреса пуст: нет его или строка из пробелов (`?material=`). Общий для метаданных и страницы каталога. */
+export function isBlank(v: string | string[] | undefined): boolean {
   return v === undefined || (typeof v === "string" && v.trim() === "");
 }
 
@@ -46,9 +47,11 @@ export function catalogMetadata(sp: CatalogSearchParams, total: number): Metadat
     pageMeta({ path, title, description: DESCRIPTION, robots });
   const noindex = meta(null, { ...NOINDEX });
 
+  // Пустой фасет без лендинга (`?material=`) ничего не фильтрует — как отсутствующий (страница тоже его
+  // не передаёт). Пустой фасет лендинга (`?category=`) — по-прежнему кривой slug → noindex.
   const landing = LANDING_FACETS.filter((k) => sp[k] !== undefined);
   const filtered =
-    OTHER_FACETS.some((k) => sp[k] !== undefined) || BLANK_IS_ABSENT.some((k) => !isBlank(sp[k]));
+    OTHER_FACETS.some((k) => !isBlank(sp[k])) || BLANK_IS_ABSENT.some((k) => !isBlank(sp[k]));
   if (filtered || landing.length > 1) return noindex;
   if (page > countPages(total, CATALOG_PAGE_SIZE)) return noindex;
 

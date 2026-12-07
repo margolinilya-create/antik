@@ -48,7 +48,7 @@ export function SearchOverlay({ onOpen }: { onOpen?: () => void }) {
         }}
         aria-label="Поиск по сайту"
         aria-expanded={open}
-        className="flex items-center text-muted transition-colors hover:text-ink"
+        className="flex size-6 items-center justify-center text-muted transition-colors hover:text-ink"
       >
         <Search className="size-5" aria-hidden />
       </button>
@@ -82,7 +82,7 @@ export function SearchOverlay({ onOpen }: { onOpen?: () => void }) {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Закрыть поиск"
-                className="shrink-0 text-muted transition-colors hover:text-ink"
+                className="flex size-6 shrink-0 items-center justify-center text-muted transition-colors hover:text-ink"
               >
                 <X className="size-5" aria-hidden />
               </button>

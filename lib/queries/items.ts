@@ -3,6 +3,7 @@ import { cache } from "react";
 import { createStaticClient } from "@/lib/supabase/static";
 import { isSupabaseConfigured } from "@/lib/env";
 import { orderImages } from "@/lib/images/order";
+import { LIVE_STATUSES } from "@/lib/item-status";
 import { SITEMAP_ROW_LIMIT, fetchAllRows, must, mustMaybe } from "@/lib/queries/result";
 import type {
   ItemDetail,
@@ -20,7 +21,6 @@ const EMPTY_FACETS: Facets = {
 };
 
 /** Опубликованные статусы: предмет виден на витрине (проданные тоже, §2.2). */
-const LIVE_STATUSES = ["in_stock", "reserved", "sold"];
 
 export interface SearchFilters {
   q?: string;

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { pageMeta } from "@/lib/seo/meta";
 
-export const metadata: Metadata = {
+// Метаданные — через pageMeta (canonical = og:url); текст документа не меняется (§2.5, §8).
+export const metadata: Metadata = pageMeta({
+  path: "/oferta",
   title: "Публичная оферта",
   description:
     "Публичная оферта RELIQUA: условия подбора, бронирования и продажи антикварных предметов и доставки.",
-  alternates: { canonical: "/oferta" },
-};
+});
 
 const updated = "30 июня 2026 г.";
 
@@ -23,7 +25,7 @@ export default function OfferPage() {
         <div className="gold-rule mt-6 w-16" />
       </header>
 
-      <div className="space-y-6 text-sm leading-relaxed text-ink/85 [&_h2]:font-display [&_h2]:text-lg [&_h2]:font-medium [&_h2]:text-ink [&_h2]:tracking-tight [&_h2]:pt-4 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1 [&_p]:text-ink/85">
+      <div className="space-y-6 text-sm leading-relaxed text-ink/85 [&_a]:underline [&_a]:underline-offset-2 [&_h2]:font-display [&_h2]:text-lg [&_h2]:font-medium [&_h2]:text-ink [&_h2]:tracking-tight [&_h2]:pt-4 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1 [&_p]:text-ink/85">
         <p>
           Настоящий документ является публичной офертой {site.legal.entity} (далее
           — «Продавец»), ИНН {site.legal.inn}, ОГРН {site.legal.ogrn}, адрес:{" "}

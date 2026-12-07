@@ -13,11 +13,11 @@ export function FavoritesLink() {
     <Link
       href="/favorites"
       aria-label="Избранное"
-      className="relative flex items-center text-muted transition-colors hover:text-ink"
+      className="relative flex size-6 items-center justify-center text-muted transition-colors hover:text-ink"
     >
       <Heart className="size-5" aria-hidden />
       {mounted && count > 0 && (
-        <span className="absolute -right-2 -top-2 flex size-4 items-center justify-center rounded-full bg-accent text-[10px] font-semibold text-onaccent">
+        <span className="absolute -right-1.5 -top-1.5 flex size-4 items-center justify-center rounded-full bg-accent text-[10px] font-semibold text-onaccent">
           {count}
         </span>
       )}

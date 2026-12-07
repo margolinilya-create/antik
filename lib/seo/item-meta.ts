@@ -47,7 +47,8 @@ const DANGLING_TAIL = /[\s,;:—–\-«„“"(]+$/;
 
 const STATUS_LINE: Partial<Record<ItemMetaInput["status"], string>> = {
   in_stock: "В наличии в галерее RELIQUA, цена по запросу.",
-  reserved: "Сейчас в резерве — можно оставить заявку в лист ожидания.",
+  // «В резерве.» стоит в начале описания (как «Продано.»): обрезка по 160 её не съест.
+  reserved: "Можно оставить заявку в лист ожидания.",
   sold: "Галерея RELIQUA подберёт похожий предмет по запросу.",
 };
 const FILLERS = [
@@ -133,6 +134,7 @@ function factsHead(item: ItemMetaInput): string {
 function factsDescription(item: ItemMetaInput, shortDescription: string): string {
   const parts: string[] = [];
   if (item.status === "sold") parts.push("Продано.");
+  if (item.status === "reserved") parts.push("В резерве.");
   parts.push(factsHead(item));
 
   const title = clean(item.title_ru).toLowerCase();

@@ -2,15 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useActionState, useEffect } from "react";
+import { useEffect } from "react";
 import { useCart } from "@/lib/cart/store";
+import { cartEstimate } from "@/lib/cart/estimate";
 import { useMounted } from "@/lib/hooks/useMounted";
 import { formatPrice } from "@/lib/format";
-import { submitCartInquiry, type CartInquiryState } from "./actions";
+import { submitCartInquiry } from "./actions";
 import { fieldLabel } from "@/components/item/styles";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
 import { Honeypot } from "@/components/marketing/Honeypot";
 import { useGoalOnSuccess } from "@/lib/analytics";
+import { FormSuccess } from "@/components/forms/FormSuccess";
+import { FormError, useLeadForm } from "@/components/forms/lead-form";
 
 export function CartView() {
   const items = useCart((s) => s.items);
@@ -18,10 +21,7 @@ export function CartView() {
   const clear = useCart((s) => s.clear);
   // Cart lives in localStorage — render nothing until mounted to avoid mismatch.
   const mounted = useMounted();
-  const [state, formAction, pending] = useActionState<CartInquiryState, FormData>(
-    submitCartInquiry,
-    {},
-  );
+  const { state, pending, formProps, field, consent, error } = useLeadForm(submitCartInquiry, "cart");
   useGoalOnSuccess(state.ok, "lead_cart");
 
   useEffect(() => {
@@ -32,13 +32,13 @@ export function CartView() {
 
   if (state.ok) {
     return (
-      <div className="border border-accent/40 bg-surface px-4 py-8 text-center">
+      <FormSuccess className="border border-accent/40 bg-surface px-4 py-8 text-center">
         <p className="font-medium text-ink">Заявка отправлена</p>
         <p className="mt-1 text-sm text-muted">Мы свяжемся с вами в ближайшее время.</p>
         <Link href="/catalog" className="mt-4 inline-block text-xs uppercase tracking-[0.16em] text-accent link-underline pb-1">
           Вернуться в каталог
         </Link>
-      </div>
+      </FormSuccess>
     );
   }
 
@@ -53,10 +53,8 @@ export function CartView() {
     );
   }
 
-  const total = items.reduce(
-    (sum, i) => sum + (i.price_on_request ? 0 : (i.price ?? 0)),
-    0,
-  );
+  // Все цены «по запросу» — строки суммы нет вовсе (ни «0 ₽», ни «Ориентировочно»).
+  const estimate = cartEstimate(items);
   // ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
   const input =
     "ym-disable-keys w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
@@ -87,39 +85,48 @@ export function CartView() {
         ))}
       </ul>
 
-      <div className="flex justify-between text-sm">
-        <span className="eyebrow">Ориентировочно</span>
-        <span className="text-lg font-light text-ink">{formatPrice(total)}</span>
-      </div>
+      {estimate && (
+        <div className="flex justify-between gap-4 text-sm">
+          <span className="eyebrow">
+            Ориентировочно
+            {estimate.partial && (
+              <span className="mt-1 block normal-case tracking-normal text-faint">
+                без предметов с ценой по запросу
+              </span>
+            )}
+          </span>
+          <span className="text-lg font-light text-ink">{formatPrice(estimate.total, estimate.currency)}</span>
+        </div>
+      )}
 
-      <form action={formAction} className="ym-hide-content space-y-3 border border-line p-5">
+      <form {...formProps} className="ym-hide-content space-y-3 border border-line p-5">
         <input type="hidden" name="snapshot" value={JSON.stringify(items)} />
         <Honeypot id="hp-cart" />
         <p className="eyebrow mb-1">Оформление заявки</p>
         <div>
           <label htmlFor="cart-name" className={fieldLabel}>Имя *</label>
-          <input id="cart-name" name="customer_name" autoComplete="name" required className={input} />
+          <input id="cart-name" {...field("customer_name")} autoComplete="name" required className={input} />
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label htmlFor="cart-phone" className={fieldLabel}>Телефон</label>
-            <input id="cart-phone" name="phone" autoComplete="tel" type="tel" placeholder="+7…" className={input} />
+            <input id="cart-phone" {...field("phone")} autoComplete="tel" type="tel" placeholder="+7…" className={input} />
           </div>
           <div>
             <label htmlFor="cart-telegram" className={fieldLabel}>Telegram</label>
-            <input id="cart-telegram" name="telegram" placeholder="@username" className={input} />
+            <input id="cart-telegram" {...field("telegram")} placeholder="@username" className={input} />
           </div>
         </div>
         <div>
           <label htmlFor="cart-email" className={fieldLabel}>Email</label>
-          <input id="cart-email" name="email" autoComplete="email" type="email" className={input} />
+          <input id="cart-email" {...field("email")} autoComplete="email" type="email" className={input} />
         </div>
         <div>
           <label htmlFor="cart-message" className={fieldLabel}>Сообщение</label>
-          <textarea id="cart-message" name="message_ru" rows={2} className={input} />
+          <textarea id="cart-message" {...field("message_ru")} rows={2} className={input} />
         </div>
-        {state.error && <p className="text-sm text-red-700">{state.error}</p>}
-        <ConsentCheckbox id="cart-consent" />
+        <FormError {...error} />
+        <ConsentCheckbox id="cart-consent" {...consent} />
         <button
           type="submit"
           disabled={pending}

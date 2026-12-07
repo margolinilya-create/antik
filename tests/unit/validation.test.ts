@@ -153,14 +153,14 @@ describe("inquirySchema", () => {
   });
 
   it("requires a name of at least 2 chars", () => {
-    expect(inquirySchema.safeParse({ customer_name: "И", phone: "1" }).success).toBe(false);
+    expect(inquirySchema.safeParse({ customer_name: "И", phone: "+70000000000" }).success).toBe(false);
   });
 
   it("имя из одних пробелов — «Укажите имя», а не отказ БД (0029 требует непустое имя)", () => {
     const r = inquirySchema.safeParse({ customer_name: "   ", phone: "+70000000000" });
     expect(r.success).toBe(false);
     expect(r.error?.issues[0]?.message).toBe("Укажите имя");
-    expect(inquirySchema.safeParse({ customer_name: "  Иван ", phone: "1" }).data?.customer_name).toBe("Иван");
+    expect(inquirySchema.safeParse({ customer_name: "  Иван ", phone: "+70000000000" }).data?.customer_name).toBe("Иван");
   });
 
   it("rejects an invalid email", () => {

@@ -1,12 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
-import { waitlistRequest, type LeadState } from "@/app/(storefront)/leads";
+import { waitlistRequest } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
 import { Honeypot } from "@/components/marketing/Honeypot";
 import { fieldLabel, secondaryLink } from "./styles";
 import { useFormToggle } from "./useFormToggle";
-import { FormSuccess } from "./FormSuccess";
+import { FormSuccess } from "@/components/forms/FormSuccess";
+import { FormError, useLeadForm } from "@/components/forms/lead-form";
 import { useGoalOnSuccess } from "@/lib/analytics";
 
 // ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
@@ -15,7 +15,7 @@ const input =
 
 export function WaitlistForm({ itemSlug }: { itemSlug: string }) {
   const { open, setOpen, trigger, cancel } = useFormToggle();
-  const [state, action, pending] = useActionState<LeadState, FormData>(waitlistRequest, {});
+  const { state, pending, formProps, field, consent, error } = useLeadForm(waitlistRequest, "waitlist");
   useGoalOnSuccess(state.ok, "lead_waitlist");
 
   if (!open) {
@@ -33,7 +33,7 @@ export function WaitlistForm({ itemSlug }: { itemSlug: string }) {
   }
 
   return (
-    <form action={action} className="ym-hide-content w-full space-y-2.5 border border-line p-4">
+    <form {...formProps} className="ym-hide-content w-full space-y-2.5 border border-line p-4">
       <input type="hidden" name="item_slug" value={itemSlug} />
       <Honeypot id="hp-waitlist" />
       <p className="eyebrow mb-1">Лист ожидания</p>
@@ -42,28 +42,24 @@ export function WaitlistForm({ itemSlug }: { itemSlug: string }) {
       </p>
       <div>
         <label htmlFor="wait-name" className={fieldLabel}>Имя *</label>
-        <input id="wait-name" name="customer_name" autoComplete="name" required autoFocus className={input} />
+        <input id="wait-name" {...field("customer_name")} autoComplete="name" required autoFocus className={input} />
       </div>
       <div className="grid gap-2.5 sm:grid-cols-2">
         <div>
           <label htmlFor="wait-phone" className={fieldLabel}>Телефон</label>
-          <input id="wait-phone" name="phone" autoComplete="tel" type="tel" placeholder="+7…" className={input} />
+          <input id="wait-phone" {...field("phone")} autoComplete="tel" type="tel" placeholder="+7…" className={input} />
         </div>
         <div>
           <label htmlFor="wait-telegram" className={fieldLabel}>Telegram</label>
-          <input id="wait-telegram" name="telegram" placeholder="@username" className={input} />
+          <input id="wait-telegram" {...field("telegram")} placeholder="@username" className={input} />
         </div>
       </div>
       <div>
         <label htmlFor="wait-message" className={fieldLabel}>Комментарий</label>
-        <textarea id="wait-message" name="message_ru" rows={2} placeholder="Необязательно" className={input} />
+        <textarea id="wait-message" {...field("message_ru")} rows={2} placeholder="Необязательно" className={input} />
       </div>
-      {state.error && (
-        <p role="alert" className="text-sm text-red-700">
-          {state.error}
-        </p>
-      )}
-      <ConsentCheckbox id="waitlist-consent" />
+      <FormError {...error} />
+      <ConsentCheckbox id="waitlist-consent" {...consent} />
       <div className="flex gap-2">
         <button
           type="submit"

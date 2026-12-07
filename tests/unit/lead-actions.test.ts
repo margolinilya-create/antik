@@ -253,7 +253,7 @@ describe("корзина и лист ожидания: сбой поиска п�
 
   it.each([CASES[6], CASES[5]])("$name: текст повтора, без вставки и уведомления, в журнале scope и code", async (c) => {
     h.lookup = { data: null, error: dbError };
-    expect(await c.action({}, c.form())).toEqual({ error: RETRY });
+    expect(await c.action({}, c.form())).toEqual({ error: RETRY, values: expect.any(Object) });
     expect(h.inserts).toHaveLength(0);
     expect(h.notifyNewInquiry).not.toHaveBeenCalled();
     expect(h.logError).toHaveBeenCalledTimes(1);
@@ -270,7 +270,7 @@ describe("корзина и лист ожидания: сбой поиска п�
 
   it("лист ожидания: удачный поиск без строки — прежний текст «Предмет недоступен.»", async () => {
     h.lookup = { data: null, error: null };
-    expect(await waitlistRequest({}, CASES[5].form())).toEqual({ error: "Предмет недоступен." });
+    expect(await waitlistRequest({}, CASES[5].form())).toEqual({ error: "Предмет недоступен.", values: expect.any(Object) });
     expect(h.logError).not.toHaveBeenCalled();
   });
 
@@ -278,6 +278,7 @@ describe("корзина и лист ожидания: сбой поиска п�
     h.lookup = { data: [], error: null };
     expect(await submitCartInquiry({}, CASES[6].form())).toEqual({
       error: "Выбранные предметы недоступны.",
+      values: expect.any(Object),
     });
     expect(h.logError).not.toHaveBeenCalled();
   });
@@ -322,5 +323,137 @@ describe("предложение и запрос фото: сбой поиска
     await c.action({}, fd);
     const note = String(h.inserts[0].row.message_ru).match(/Предмет \(slug\): (x+)/);
     expect(note?.[1]).toHaveLength(200);
+  });
+});
+
+// ── W2-P: форма не теряет ввод (B-01), ошибка привязана к полю (B-05), лимиты и очистка ──
+
+describe.each(CASES)("$name: ошибка проверки возвращает введённое и поле ошибки (B-01, B-05)", (c) => {
+  it("ошибка в поле: текст по-русски, поле, введённые значения и согласие", async () => {
+    setLookup(c);
+    const fd = c.form();
+    const field = c.name === "subscribeNewsletter" ? "email" : "phone";
+    fd.set(field, "abc");
+    fd.set("message_ru", "Хочу узнать подробнее");
+    const res = await c.action({}, fd);
+    expect(res.ok).toBeUndefined();
+    expect(res).toMatchObject({ field, values: { [field]: "abc", consent: true } });
+    expect(res.error).toMatch(/[А-Яа-я]/);
+    if (c.name !== "subscribeNewsletter") {
+      expect(res).toMatchObject({ values: { customer_name: NAME, message_ru: "Хочу узнать подробнее" } });
+    }
+    expect(h.inserts).toHaveLength(0);
+  });
+
+  it("нет согласия: поле consent, введённое возвращается, согласие — false", async () => {
+    setLookup(c);
+    const fd = c.form();
+    fd.delete("consent");
+    const res = await c.action({}, fd);
+    expect(res).toMatchObject({
+      error: "Подтвердите согласие на обработку персональных данных",
+      field: "consent",
+      values: { consent: false },
+    });
+    expect(h.inserts).toHaveLength(0);
+  });
+
+  it("отказ БД: введённое тоже возвращается — посетитель повторит, не набирая заново", async () => {
+    setLookup(c);
+    h.insertError = { code: "08006", message: "connection failure" };
+    const res = await c.action({}, c.form());
+    expect(res.error).toBeTruthy();
+    expect(res).toMatchObject({ values: { consent: true } });
+    expect((res as { field?: string }).field).toBeUndefined();
+  });
+
+  it("эхо введённого ограничено: огромное поле не уходит обратно целиком", async () => {
+    setLookup(c);
+    const fd = c.form();
+    fd.set("message_ru", "я".repeat(50_000));
+    fd.set(c.name === "subscribeNewsletter" ? "email" : "customer_name", "x".repeat(50_000));
+    const res = (await c.action({}, fd)) as { values?: Record<string, string> };
+    for (const v of Object.values(res.values ?? {})) {
+      if (typeof v === "string") expect(v.length).toBeLessThanOrEqual(5000);
+    }
+  });
+});
+
+describe("управляющие символы не доходят до БД (B-11)", () => {
+  it.each(CASES.slice(1))("$name: NUL и C0 вырезаны из текста заявки", async (c) => {
+    setLookup(c);
+    const fd = c.form();
+    fd.set("customer_name", "Агра\u0000фена");
+    fd.set("message_ru", "a\u0000b\u0007c");
+    expect(await c.action({}, fd)).toEqual({ ok: true });
+    const row = h.inserts[0].row;
+    expect(row.customer_name).toBe("Аграфена");
+    expect(String(row.message_ru)).toContain("abc");
+    expect(JSON.stringify(row)).not.toMatch(/\\u000[0-7]/);
+  });
+});
+
+describe("предложение цены: сумма (D-07)", () => {
+  it.each([
+    ["10000000000", "Сумма: не больше 9 999 999 999"],
+    ["0.001", "Укажите сумму предложения"],
+    ["abc", "Укажите сумму предложения"],
+  ])("%s — «%s» у поля суммы, без вставки и без журнала", async (raw, error) => {
+    setLookup(CASES[1]);
+    const res = await makeOffer({}, contactForm({ offer_amount: raw, item_slug: "vaza" }));
+    expect(res).toMatchObject({ error, field: "offer_amount", values: { offer_amount: raw } });
+    expect(h.inserts).toHaveLength(0);
+    expect(h.logError).not.toHaveBeenCalled();
+  });
+
+  it("9 999 999 999 проходит и пишется как есть", async () => {
+    setLookup(CASES[1]);
+    expect(await makeOffer({}, contactForm({ offer_amount: "9 999 999 999", item_slug: "vaza" }))).toEqual({ ok: true });
+    expect(h.inserts[0].row.offer_amount).toBe(9_999_999_999);
+  });
+});
+
+describe("подписка: источник из белого списка (D-08)", () => {
+  it.each([
+    ["footer", "footer"],
+    ["home", "home"],
+    ["x".repeat(300), "site"],
+    ["<script>", "site"],
+  ])("source=%s → %s, подписка проходит", async (source, stored) => {
+    const fd = CASES[0].form();
+    fd.set("source", source);
+    expect(await subscribeNewsletter({}, fd)).toEqual({ ok: true });
+    expect(h.inserts[0].row.source).toBe(stored);
+  });
+});
+
+describe("корзина: недоступные предметы названы и когда в наличии нет ни одного (B-10)", () => {
+  const cart = (rows: unknown[]) => {
+    h.lookup = { data: rows, error: null };
+    const fd = contactForm({ snapshot: JSON.stringify(rows.map((r) => ({ slug: (r as { slug: string }).slug }))) });
+    fd.set("consent", "1");
+    return fd;
+  };
+  const row = (slug: string, title: string, status: string) => ({
+    id: `id-${slug}`,
+    slug,
+    title_ru: title,
+    price: null,
+    price_on_request: true,
+    status,
+  });
+
+  it("все в резерве или проданы — названы по имени", async () => {
+    const res = await submitCartInquiry(
+      {},
+      cart([row("lev", "«Лев» Bing & Grøndahl", "reserved"), row("vaza", "Ваза", "sold")]),
+    );
+    expect(res.error).toBe("Предметы уже в резерве или проданы: «Лев» Bing & Grøndahl, Ваза. Уберите их из корзины.");
+    expect(h.inserts).toHaveLength(0);
+  });
+
+  it("часть недоступна — прежний текст «Некоторые предметы…»", async () => {
+    const res = await submitCartInquiry({}, cart([row("lev", "Лев", "reserved"), row("vaza", "Ваза", "in_stock")]));
+    expect(res.error).toBe("Некоторые предметы уже в резерве или проданы: Лев. Уберите их из корзины.");
   });
 });

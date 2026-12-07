@@ -1,13 +1,13 @@
 "use client";
 
-import { useActionState } from "react";
-import { makeOffer, type LeadState } from "@/app/(storefront)/leads";
+import { makeOffer } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
 import { Honeypot } from "@/components/marketing/Honeypot";
 import { useGoalOnSuccess } from "@/lib/analytics";
 import { fieldLabel, secondaryLink } from "./styles";
 import { useFormToggle } from "./useFormToggle";
-import { FormSuccess } from "./FormSuccess";
+import { FormSuccess } from "@/components/forms/FormSuccess";
+import { FormError, useLeadForm } from "@/components/forms/lead-form";
 
 // ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
 const input =
@@ -15,7 +15,7 @@ const input =
 
 export function MakeOffer({ slug }: { slug: string }) {
   const { open, setOpen, trigger, cancel } = useFormToggle();
-  const [state, action, pending] = useActionState<LeadState, FormData>(makeOffer, {});
+  const { state, pending, formProps, field, consent, error } = useLeadForm(makeOffer, "offer");
   useGoalOnSuccess(state.ok, "lead_offer");
 
   if (!open) {
@@ -33,34 +33,30 @@ export function MakeOffer({ slug }: { slug: string }) {
   }
 
   return (
-    <form action={action} className="ym-hide-content w-full space-y-2.5 border border-line p-4">
+    <form {...formProps} className="ym-hide-content w-full space-y-2.5 border border-line p-4">
       <input type="hidden" name="item_slug" value={slug} />
       <Honeypot id="hp-offer" />
       <p className="eyebrow mb-1">Ваше предложение</p>
       <div>
         <label htmlFor="offer-amount" className={fieldLabel}>Сумма, ₽ *</label>
-        <input id="offer-amount" name="offer_amount" inputMode="numeric" required autoFocus className={input} />
+        <input id="offer-amount" {...field("offer_amount")} inputMode="numeric" required autoFocus className={input} />
       </div>
       <div>
         <label htmlFor="offer-name" className={fieldLabel}>Имя *</label>
-        <input id="offer-name" name="customer_name" autoComplete="name" required className={input} />
+        <input id="offer-name" {...field("customer_name")} autoComplete="name" required className={input} />
       </div>
       <div className="grid gap-2.5 sm:grid-cols-2">
         <div>
           <label htmlFor="offer-phone" className={fieldLabel}>Телефон</label>
-          <input id="offer-phone" name="phone" autoComplete="tel" type="tel" placeholder="+7…" className={input} />
+          <input id="offer-phone" {...field("phone")} autoComplete="tel" type="tel" placeholder="+7…" className={input} />
         </div>
         <div>
           <label htmlFor="offer-telegram" className={fieldLabel}>Telegram</label>
-          <input id="offer-telegram" name="telegram" placeholder="@username" className={input} />
+          <input id="offer-telegram" {...field("telegram")} placeholder="@username" className={input} />
         </div>
       </div>
-      {state.error && (
-        <p role="alert" className="text-sm text-red-700">
-          {state.error}
-        </p>
-      )}
-      <ConsentCheckbox id="offer-consent" />
+      <FormError {...error} />
+      <ConsentCheckbox id="offer-consent" {...consent} />
       <div className="flex gap-2">
         <button
           type="submit"

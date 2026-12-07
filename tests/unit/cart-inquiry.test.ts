@@ -50,6 +50,7 @@ describe("заявка из корзины", () => {
     items.error = { code: "57014", message: "canceling statement", details: "Тест +70000000000" };
     expect(await submitCartInquiry({}, form(["vaza"]))).toEqual({
       error: "Не удалось отправить заявку. Попробуйте ещё раз чуть позже.",
+      values: expect.any(Object),
     });
     expect(insertWithAttribution).not.toHaveBeenCalled();
     expect(notifyNewInquiry).not.toHaveBeenCalled();
@@ -60,7 +61,7 @@ describe("заявка из корзины", () => {
 
   it("удачный поиск без строк — прежний текст «Выбранные предметы недоступны.»", async () => {
     items.rows = [];
-    expect(await submitCartInquiry({}, form(["vaza"]))).toEqual({ error: "Выбранные предметы недоступны." });
+    expect(await submitCartInquiry({}, form(["vaza"]))).toEqual({ error: "Выбранные предметы недоступны.", values: expect.any(Object) });
     expect(logError).not.toHaveBeenCalled();
   });
 });

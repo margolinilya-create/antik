@@ -1,6 +1,5 @@
 "use server";
 
-import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
 import { notifyNewInquiry, notifyNewSubscriber } from "@/lib/notify";
@@ -10,67 +9,36 @@ import { describeAttribution } from "@/lib/attribution";
 import { LEAD_RETRY_ERROR, honeypotTripped } from "@/lib/lead-guard";
 import { logError } from "@/lib/logger";
 import { errorCode } from "@/lib/log-code";
-
-export interface LeadState {
-  ok?: boolean;
-  error?: string;
-}
+import { hasConsent, leadFailure, type LeadState } from "@/lib/lead-form";
+import {
+  contactInput,
+  contactSchema,
+  leadIssue,
+  newsletterEmail,
+  newsletterSource,
+  parseOfferAmount,
+} from "@/lib/validation/lead";
 
 const RATE_ERROR = "Слишком много обращений. Попробуйте позже.";
-
-const contact = z
-  .object({
-    customer_name: z.string().trim().min(2, "Укажите имя").max(120),
-    phone: z.string().trim().max(40).optional(),
-    email: z
-      .string()
-      .email("Некорректный email")
-      .max(254)
-      .optional()
-      .or(z.literal("")),
-    telegram: z.string().trim().max(80).optional(),
-    message_ru: z.string().max(3000).optional(),
-  })
-  .refine((d) => d.phone || d.email || d.telegram, {
-    message: "Укажите хотя бы один контакт",
-    path: ["phone"],
-  });
-
-function notConfigured(): LeadState {
-  return { error: "Сервер не настроен. Подключите Supabase." };
-}
-
-/** 152-ФЗ: a lead is only accepted with explicit personal-data consent. */
-function hasConsent(formData: FormData): boolean {
-  const v = formData.get("consent");
-  return v === "1" || v === "on" || v === "true";
-}
 const CONSENT_ERROR = "Подтвердите согласие на обработку персональных данных";
 
+function notConfigured(formData: FormData): LeadState {
+  return leadFailure(formData, "Сервер не настроен. Подключите Supabase.");
+}
+
 /**
- * Parse a Russian-formatted money string into a number.
- * Handles spaces / NBSP / ₽ as noise, "1 000,50" (comma decimal),
- * and "1.000.000" (dot thousands). Returns NaN if unparseable.
+ * Общие проверки заявки: форма (схема), согласие на обработку ПДн (152-ФЗ), лимит обращений.
+ * Ошибка — с полем и введённым: форма покажет его снова (B-01, B-05).
  */
-function parseRubAmount(raw: string): number {
-  let s = raw.replace(/[^\d.,]/g, ""); // keep digits + separators only
-  if (s.includes(",") && s.includes(".")) {
-    // Mixed separators: the last one is the decimal point.
-    s =
-      s.lastIndexOf(",") > s.lastIndexOf(".")
-        ? s.replace(/\./g, "").replace(",", ".")
-        : s.replace(/,/g, "");
-  } else if (s.includes(",")) {
-    const parts = s.split(",");
-    // One comma + ≤2 trailing digits = decimal; otherwise thousands grouping.
-    s =
-      parts.length === 2 && parts[1].length <= 2
-        ? parts.join(".")
-        : parts.join("");
-  } else if ((s.match(/\./g)?.length ?? 0) > 1) {
-    s = s.replace(/\./g, ""); // multiple dots = thousands grouping
+async function checkContact(formData: FormData) {
+  const parsed = contactSchema.safeParse(contactInput(formData));
+  if (!parsed.success) {
+    const { error, field } = leadIssue(parsed.error);
+    return { failure: leadFailure(formData, error, field) } as const;
   }
-  return Number(s);
+  if (!hasConsent(formData)) return { failure: leadFailure(formData, CONSENT_ERROR, "consent") } as const;
+  if (await leadRateLimited()) return { failure: leadFailure(formData, RATE_ERROR) } as const;
+  return { data: parsed.data } as const;
 }
 
 /**
@@ -115,24 +83,23 @@ export async function subscribeNewsletter(
   formData: FormData,
 ): Promise<LeadState> {
   if (honeypotTripped(formData)) return { ok: true };
-  const email = String(formData.get("email") ?? "").trim();
-  if (!z.string().email().max(254).safeParse(email).success) {
-    return { error: "Введите корректный email" };
-  }
-  if (!hasConsent(formData)) return { error: CONSENT_ERROR };
-  if (await leadRateLimited()) return { error: RATE_ERROR };
-  if (!isSupabaseConfigured) return notConfigured();
+  const parsed = newsletterEmail.safeParse(formData.get("email"));
+  if (!parsed.success) return leadFailure(formData, leadIssue(parsed.error).error, "email");
+  const email = parsed.data;
+  if (!hasConsent(formData)) return leadFailure(formData, CONSENT_ERROR, "consent");
+  if (await leadRateLimited()) return leadFailure(formData, RATE_ERROR);
+  if (!isSupabaseConfigured) return notConfigured(formData);
   const attribution = await readAttribution();
   const supabase = await createClient();
   const { error } = await insertWithAttribution(
     (row) => supabase.from("subscribers").insert(row),
-    { email, source: String(formData.get("source") ?? "site") },
+    { email, source: newsletterSource(formData.get("source")) },
     attribution,
     { scope: "subscribeNewsletter", isExpected: isDuplicateSubscriber },
   );
   const isDuplicate = isDuplicateSubscriber(error);
   if (error && !isDuplicate) {
-    return { error: "Не удалось подписаться. Попробуйте позже." };
+    return leadFailure(formData, "Не удалось подписаться. Попробуйте позже.");
   }
   if (!error) await notifyNewSubscriber(email); // new subscriber only
   return { ok: true };
@@ -144,22 +111,14 @@ export async function makeOffer(
   formData: FormData,
 ): Promise<LeadState> {
   if (honeypotTripped(formData)) return { ok: true };
-  const parsed = contact.safeParse({
-    customer_name: formData.get("customer_name"),
-    phone: formData.get("phone") || undefined,
-    email: formData.get("email") || undefined,
-    telegram: formData.get("telegram") || undefined,
-    message_ru: formData.get("message_ru") || undefined,
-  });
-  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Проверьте поля" };
-  if (!hasConsent(formData)) return { error: CONSENT_ERROR };
-  if (await leadRateLimited()) return { error: RATE_ERROR };
-
-  const amount = parseRubAmount(String(formData.get("offer_amount") ?? ""));
-  if (!Number.isFinite(amount) || amount <= 0) {
-    return { error: "Укажите сумму предложения" };
-  }
-  if (!isSupabaseConfigured) return notConfigured();
+  // Сумма — первое поле формы, её ошибка — первой; до лимитера, как и остальная проверка полей.
+  const offer = parseOfferAmount(formData.get("offer_amount"));
+  if ("error" in offer) return leadFailure(formData, offer.error, "offer_amount");
+  const amount = offer.amount;
+  const checked = await checkContact(formData);
+  if (checked.failure) return checked.failure;
+  const contact = checked.data;
+  if (!isSupabaseConfigured) return notConfigured(formData);
 
   const supabase = await createClient();
   const itemSlug = String(formData.get("item_slug") ?? "") || null;
@@ -170,25 +129,25 @@ export async function makeOffer(
   const { error } = await insertWithAttribution(
     (row) => supabase.from("inquiries").insert(row),
     {
-    item_id: itemId,
-    type: "offer",
-    customer_name: parsed.data.customer_name,
-    phone: parsed.data.phone,
-    email: parsed.data.email,
-    telegram: parsed.data.telegram,
-    message_ru: [parsed.data.message_ru, itemNote].filter(Boolean).join("\n\n") || undefined,
-    offer_amount: amount,
-    source: "make_offer",
+      item_id: itemId,
+      type: "offer",
+      customer_name: contact.customer_name,
+      phone: contact.phone,
+      email: contact.email,
+      telegram: contact.telegram,
+      message_ru: [contact.message_ru, itemNote].filter(Boolean).join("\n\n") || undefined,
+      offer_amount: amount,
+      source: "make_offer",
     },
     attribution,
     { scope: "makeOffer" },
   );
-  if (error) return { error: "Не удалось отправить предложение." };
+  if (error) return leadFailure(formData, "Не удалось отправить предложение.");
 
   await notifyNewInquiry({
     source: describeAttribution(attribution),
-    name: parsed.data.customer_name,
-    contact: parsed.data.phone ?? parsed.data.email ?? parsed.data.telegram ?? "",
+    name: contact.customer_name,
+    contact: contact.phone ?? contact.email ?? contact.telegram ?? "",
     item: `предложение ${amount.toLocaleString("ru-RU")} ₽ · ${itemSlug ?? ""}`,
   });
   return { ok: true };
@@ -200,40 +159,33 @@ export async function sellRequest(
   formData: FormData,
 ): Promise<LeadState> {
   if (honeypotTripped(formData)) return { ok: true };
-  const parsed = contact.safeParse({
-    customer_name: formData.get("customer_name"),
-    phone: formData.get("phone") || undefined,
-    email: formData.get("email") || undefined,
-    telegram: formData.get("telegram") || undefined,
-    message_ru: formData.get("message_ru") || undefined,
-  });
-  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Проверьте поля" };
-  if (!hasConsent(formData)) return { error: CONSENT_ERROR };
-  if (await leadRateLimited()) return { error: RATE_ERROR };
-  if (!isSupabaseConfigured) return notConfigured();
+  const checked = await checkContact(formData);
+  if (checked.failure) return checked.failure;
+  const contact = checked.data;
+  if (!isSupabaseConfigured) return notConfigured(formData);
 
   const supabase = await createClient();
   const attribution = await readAttribution();
   const { error } = await insertWithAttribution(
     (row) => supabase.from("inquiries").insert(row),
     {
-    type: "sell",
-    customer_name: parsed.data.customer_name,
-    phone: parsed.data.phone,
-    email: parsed.data.email,
-    telegram: parsed.data.telegram,
-    message_ru: parsed.data.message_ru,
-    source: "sell",
+      type: "sell",
+      customer_name: contact.customer_name,
+      phone: contact.phone,
+      email: contact.email,
+      telegram: contact.telegram,
+      message_ru: contact.message_ru,
+      source: "sell",
     },
     attribution,
     { scope: "sellRequest" },
   );
-  if (error) return { error: "Не удалось отправить заявку." };
+  if (error) return leadFailure(formData, "Не удалось отправить заявку.");
 
   await notifyNewInquiry({
     source: describeAttribution(attribution),
-    name: parsed.data.customer_name,
-    contact: parsed.data.phone ?? parsed.data.email ?? parsed.data.telegram ?? "",
+    name: contact.customer_name,
+    contact: contact.phone ?? contact.email ?? contact.telegram ?? "",
     item: "продать / оценка",
   });
   return { ok: true };
@@ -245,40 +197,33 @@ export async function sourcingRequest(
   formData: FormData,
 ): Promise<LeadState> {
   if (honeypotTripped(formData)) return { ok: true };
-  const parsed = contact.safeParse({
-    customer_name: formData.get("customer_name"),
-    phone: formData.get("phone") || undefined,
-    email: formData.get("email") || undefined,
-    telegram: formData.get("telegram") || undefined,
-    message_ru: formData.get("message_ru") || undefined,
-  });
-  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Проверьте поля" };
-  if (!hasConsent(formData)) return { error: CONSENT_ERROR };
-  if (await leadRateLimited()) return { error: RATE_ERROR };
-  if (!isSupabaseConfigured) return notConfigured();
+  const checked = await checkContact(formData);
+  if (checked.failure) return checked.failure;
+  const contact = checked.data;
+  if (!isSupabaseConfigured) return notConfigured(formData);
 
   const supabase = await createClient();
   const attribution = await readAttribution();
   const { error } = await insertWithAttribution(
     (row) => supabase.from("inquiries").insert(row),
     {
-    type: "sourcing",
-    customer_name: parsed.data.customer_name,
-    phone: parsed.data.phone,
-    email: parsed.data.email,
-    telegram: parsed.data.telegram,
-    message_ru: parsed.data.message_ru,
-    source: "concierge",
+      type: "sourcing",
+      customer_name: contact.customer_name,
+      phone: contact.phone,
+      email: contact.email,
+      telegram: contact.telegram,
+      message_ru: contact.message_ru,
+      source: "concierge",
     },
     attribution,
     { scope: "sourcingRequest" },
   );
-  if (error) return { error: "Не удалось отправить заявку." };
+  if (error) return leadFailure(formData, "Не удалось отправить заявку.");
 
   await notifyNewInquiry({
     source: describeAttribution(attribution),
-    name: parsed.data.customer_name,
-    contact: parsed.data.phone ?? parsed.data.email ?? parsed.data.telegram ?? "",
+    name: contact.customer_name,
+    contact: contact.phone ?? contact.email ?? contact.telegram ?? "",
     item: "подбор под запрос",
   });
   return { ok: true };
@@ -290,17 +235,10 @@ export async function requestInfo(
   formData: FormData,
 ): Promise<LeadState> {
   if (honeypotTripped(formData)) return { ok: true };
-  const parsed = contact.safeParse({
-    customer_name: formData.get("customer_name"),
-    phone: formData.get("phone") || undefined,
-    email: formData.get("email") || undefined,
-    telegram: formData.get("telegram") || undefined,
-    message_ru: formData.get("message_ru") || undefined,
-  });
-  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Проверьте поля" };
-  if (!hasConsent(formData)) return { error: CONSENT_ERROR };
-  if (await leadRateLimited()) return { error: RATE_ERROR };
-  if (!isSupabaseConfigured) return notConfigured();
+  const checked = await checkContact(formData);
+  if (checked.failure) return checked.failure;
+  const contact = checked.data;
+  if (!isSupabaseConfigured) return notConfigured(formData);
 
   const supabase = await createClient();
   const itemSlug = String(formData.get("item_slug") ?? "") || null;
@@ -308,8 +246,7 @@ export async function requestInfo(
   const itemNote = unlinkedItemNote(itemSlug, lookupFailed);
 
   const message = [
-    parsed.data.message_ru?.trim() ||
-      "Прошу прислать дополнительные фото / видео и отчёт о состоянии предмета.",
+    contact.message_ru || "Прошу прислать дополнительные фото / видео и отчёт о состоянии предмета.",
     itemNote,
   ]
     .filter(Boolean)
@@ -319,24 +256,24 @@ export async function requestInfo(
   const { error } = await insertWithAttribution(
     (row) => supabase.from("inquiries").insert(row),
     {
-    item_id: itemId,
-    type: "question",
-    customer_name: parsed.data.customer_name,
-    phone: parsed.data.phone,
-    email: parsed.data.email,
-    telegram: parsed.data.telegram,
-    message_ru: message,
-    source: "media_request",
+      item_id: itemId,
+      type: "question",
+      customer_name: contact.customer_name,
+      phone: contact.phone,
+      email: contact.email,
+      telegram: contact.telegram,
+      message_ru: message,
+      source: "media_request",
     },
     attribution,
     { scope: "requestInfo" },
   );
-  if (error) return { error: "Не удалось отправить запрос." };
+  if (error) return leadFailure(formData, "Не удалось отправить запрос.");
 
   await notifyNewInquiry({
     source: describeAttribution(attribution),
-    name: parsed.data.customer_name,
-    contact: parsed.data.phone ?? parsed.data.email ?? parsed.data.telegram ?? "",
+    name: contact.customer_name,
+    contact: contact.phone ?? contact.email ?? contact.telegram ?? "",
     item: `доп. материалы · ${itemSlug ?? ""}`,
   });
   return { ok: true };
@@ -348,17 +285,10 @@ export async function waitlistRequest(
   formData: FormData,
 ): Promise<LeadState> {
   if (honeypotTripped(formData)) return { ok: true };
-  const parsed = contact.safeParse({
-    customer_name: formData.get("customer_name"),
-    phone: formData.get("phone") || undefined,
-    email: formData.get("email") || undefined,
-    telegram: formData.get("telegram") || undefined,
-    message_ru: formData.get("message_ru") || undefined,
-  });
-  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Проверьте поля" };
-  if (!hasConsent(formData)) return { error: CONSENT_ERROR };
-  if (await leadRateLimited()) return { error: RATE_ERROR };
-  if (!isSupabaseConfigured) return notConfigured();
+  const checked = await checkContact(formData);
+  if (checked.failure) return checked.failure;
+  const contact = checked.data;
+  if (!isSupabaseConfigured) return notConfigured(formData);
 
   const supabase = await createClient();
   const itemSlug = String(formData.get("item_slug") ?? "");
@@ -372,16 +302,15 @@ export async function waitlistRequest(
       scope: "waitlistRequest",
       code: errorCode(lookupError),
     });
-    return { error: LEAD_RETRY_ERROR };
+    return leadFailure(formData, LEAD_RETRY_ERROR);
   }
   const item = data as { id: string; title_ru: string; status: string } | null;
   if (item?.status === "in_stock") {
-    return { error: "Предмет уже доступен — его можно приобрести на странице." };
+    return leadFailure(formData, "Предмет уже доступен — его можно приобрести на странице.");
   }
-  if (!item || item.status !== "reserved") return { error: "Предмет недоступен." };
+  if (!item || item.status !== "reserved") return leadFailure(formData, "Предмет недоступен.");
 
-  const message =
-    parsed.data.message_ru?.trim() || `Сообщить, если освободится: ${item.title_ru}`;
+  const message = contact.message_ru || `Сообщить, если освободится: ${item.title_ru}`;
 
   const attribution = await readAttribution();
   const { error } = await insertWithAttribution(
@@ -389,22 +318,22 @@ export async function waitlistRequest(
     {
       item_id: item.id,
       type: "waitlist",
-      customer_name: parsed.data.customer_name,
-      phone: parsed.data.phone,
-      email: parsed.data.email,
-      telegram: parsed.data.telegram,
+      customer_name: contact.customer_name,
+      phone: contact.phone,
+      email: contact.email,
+      telegram: contact.telegram,
       message_ru: message,
       source: "waitlist",
     },
     attribution,
     { scope: "waitlistRequest" },
   );
-  if (error) return { error: "Не удалось отправить заявку." };
+  if (error) return leadFailure(formData, "Не удалось отправить заявку.");
 
   await notifyNewInquiry({
     source: describeAttribution(attribution),
-    name: parsed.data.customer_name,
-    contact: parsed.data.phone ?? parsed.data.email ?? parsed.data.telegram ?? "",
+    name: contact.customer_name,
+    contact: contact.phone ?? contact.email ?? contact.telegram ?? "",
     item: `лист ожидания · ${item.title_ru}`,
   });
   return { ok: true };

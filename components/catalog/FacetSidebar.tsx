@@ -34,14 +34,15 @@ function FacetGroup({
   return (
     <div className="border-b border-line py-4">
       <h2 className="eyebrow mb-3">{title}</h2>
-      <ul className="space-y-1.5">
+      {/* Строка фасета — 24 px в высоту (WCAG 2.5.8), шаг строк прежний: 24 + 2 = 20 + 6. */}
+      <ul className="space-y-0.5">
         {values.map((v) => {
           const active = params[facetKey] === v.slug;
           return (
             <li key={v.slug}>
               <Link
                 href={toggleHref(params, facetKey, v.slug)}
-                className={`flex items-center justify-between text-sm transition-colors hover:text-accent ${
+                className={`flex min-h-6 items-center justify-between text-sm transition-colors hover:text-accent ${
                   active ? "font-medium text-accent" : "text-ink/80"
                 }`}
               >

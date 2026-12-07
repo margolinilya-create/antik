@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
+import { pageMeta } from "@/lib/seo/meta";
 
-export const metadata: Metadata = {
+// Метаданные — через pageMeta (canonical = og:url); текст документа не меняется (§2.5, §8).
+export const metadata: Metadata = pageMeta({
+  path: "/politika-konfidencialnosti",
   title: "Политика конфиденциальности",
   description:
     "Политика обработки персональных данных RELIQUA в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».",
-  alternates: { canonical: "/politika-konfidencialnosti" },
-};
+});
 
 const updated = "7 декабря 2026 г.";
 
@@ -22,7 +24,7 @@ export default function PrivacyPolicyPage() {
         <div className="gold-rule mt-6 w-16" />
       </header>
 
-      <div className="space-y-6 text-sm leading-relaxed text-ink/85 [&_h2]:font-display [&_h2]:text-lg [&_h2]:font-medium [&_h2]:text-ink [&_h2]:tracking-tight [&_h2]:pt-4 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1 [&_p]:text-ink/85">
+      <div className="space-y-6 text-sm leading-relaxed text-ink/85 [&_a]:underline [&_a]:underline-offset-2 [&_h2]:font-display [&_h2]:text-lg [&_h2]:font-medium [&_h2]:text-ink [&_h2]:tracking-tight [&_h2]:pt-4 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1 [&_p]:text-ink/85">
         <p>
           Настоящая Политика определяет порядок обработки и защиты персональных
           данных пользователей сайта {site.url} (далее — «Сайт»). Оператором

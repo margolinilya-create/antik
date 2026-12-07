@@ -1,7 +1,8 @@
 "use client";
 
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
+import { isItemListRow, isRecord, safeLocalStorage } from "@/lib/client-storage";
 import type { ItemListRow } from "@/types/database";
 
 interface FavState {
@@ -24,6 +25,13 @@ export const useFavorites = create<FavState>()(
       remove: (slug) => set((s) => ({ items: s.items.filter((i) => i.slug !== slug) })),
       has: (slug) => get().items.some((i) => i.slug === slug),
     }),
-    { name: "antik-favorites" },
+    {
+      name: "antik-favorites",
+      storage: createJSONStorage(() => safeLocalStorage),
+      merge: (persisted, current) =>
+        isRecord(persisted)
+          ? { ...current, items: Array.isArray(persisted.items) ? persisted.items.filter(isItemListRow) : [] }
+          : current,
+    },
   ),
 );

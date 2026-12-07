@@ -86,6 +86,9 @@ describe("страницы витрины: og:url совпадает с canonica
     ["/guarantees", () => import("@/app/(storefront)/guarantees/page")],
     ["/journal", () => import("@/app/(storefront)/journal/page")],
     ["/sell", () => import("@/app/(storefront)/sell/page")],
+    // Юридические страницы — только метаданные через pageMeta (текст не трогаем), W2-P.
+    ["/oferta", () => import("@/app/(storefront)/oferta/page")],
+    ["/politika-konfidencialnosti", () => import("@/app/(storefront)/politika-konfidencialnosti/page")],
   ] as const)("%s", async (path, load) => {
     const { metadata } = (await load()) as { metadata: Metadata };
     expect(metadata.alternates?.canonical).toBe(path);

@@ -10,12 +10,21 @@ import { buildItemListJsonLd } from "@/lib/seo/jsonld";
 import { formatItemCount } from "@/lib/format";
 import { Pagination } from "@/components/ui/Pagination";
 import { countPages, pageHref, parsePage } from "@/lib/pagination";
-import { CATALOG_PAGE_SIZE, catalogMetadata, type CatalogSearchParams } from "@/lib/seo/catalog-meta";
+import { CATALOG_PAGE_SIZE, catalogMetadata, isBlank, type CatalogSearchParams } from "@/lib/seo/catalog-meta";
 
 type SearchParams = Promise<CatalogSearchParams>;
 
 function str(v: string | string[] | undefined): string | undefined {
   return Array.isArray(v) ? v[0] : v;
+}
+
+/**
+ * Фасет без лендинга из адреса: пустой (`?material=`) — как отсутствующий, иначе search_items ищет slug «»
+ * и ничего не находит. Так же решает `catalogMetadata` (canonical `/catalog`).
+ */
+function facet(v: string | string[] | undefined): string | undefined {
+  const s = str(v);
+  return isBlank(s) ? undefined : s;
 }
 
 /** Фильтры каталога из адреса — одни и те же для generateMetadata и страницы (общий запрос). */
@@ -25,8 +34,8 @@ function catalogFilters(sp: CatalogSearchParams, page: number): SearchFilters {
     category: str(sp.category),
     era: str(sp.era),
     maker: str(sp.maker),
-    material: str(sp.material),
-    condition: str(sp.condition),
+    material: facet(sp.material),
+    condition: facet(sp.condition),
     price_min: str(sp.price_min) ? Number(str(sp.price_min)) : undefined,
     price_max: str(sp.price_max) ? Number(str(sp.price_max)) : undefined,
     sort: (str(sp.sort) as SearchFilters["sort"]) ?? "newest",
