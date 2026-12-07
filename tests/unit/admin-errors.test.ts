@@ -130,3 +130,44 @@ describe("taxonomySaveErrorMessage", () => {
     expect(taxonomySaveErrorMessage(code, verb)).toBe(text);
   });
 });
+
+describe("slug-CHECK 0029 в справочниках и журнале — текст про адрес", () => {
+  const SLUG_TEXT = "Проверьте поля: адрес (slug) — только латинские буквы, цифры и дефисы.";
+
+  it.each([
+    "categories_slug_check",
+    "eras_slug_check",
+    "makers_slug_check",
+    "materials_slug_check",
+    "techniques_slug_check",
+    "slug_redirects_old_path_check",
+    "slug_redirects_new_path_check",
+  ])("справочник: %s", (constraint) => {
+    expect(taxonomySaveErrorMessage("23514", "сохранить", constraint)).toBe(SLUG_TEXT);
+    expect(taxonomySaveErrorMessage("23514", "создать", constraint)).toBe(SLUG_TEXT);
+  });
+
+  it.each(["journal_posts_slug_check", "slug_redirects_old_path_check"])("статья: %s", (constraint) => {
+    expect(journalSaveErrorMessage("23514", constraint)).toBe(SLUG_TEXT);
+  });
+
+  it("предмет: items_slug_check — тот же текст и поле slug", () => {
+    expect(
+      itemSaveError({
+        code: "23514",
+        message: 'new row for relation "items" violates check constraint "items_slug_check"',
+      }),
+    ).toEqual({ error: SLUG_TEXT, field: "slug" });
+  });
+
+  it("прочие CHECK — по-прежнему «Проверьте поля»", () => {
+    expect(taxonomySaveErrorMessage("23514", "сохранить", "makers_founded_year_check")).toBe(
+      "Не удалось сохранить. Проверьте поля.",
+    );
+    expect(taxonomySaveErrorMessage("23514", "создать", null)).toBe("Не удалось создать. Проверьте поля.");
+    expect(journalSaveErrorMessage("23514", "journal_posts_cover_path_check")).toBe(
+      "Не удалось сохранить статью. Проверьте поля.",
+    );
+    expect(journalSaveErrorMessage("23514")).toBe("Не удалось сохранить статью. Проверьте поля.");
+  });
+});

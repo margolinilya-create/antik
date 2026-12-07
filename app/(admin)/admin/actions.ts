@@ -15,7 +15,7 @@ import { SLUG_ERROR, parseSlugInput, slugFromTitle } from "@/lib/validation/slug
 import { isUuid } from "@/lib/admin/ids";
 import { parseInquiryStatus } from "@/lib/admin/labels";
 import { pingIndexNow } from "@/lib/indexnow";
-import { isExpectedFailure, itemSaveError, taxonomySaveErrorMessage } from "@/lib/admin/errors";
+import { isExpectedFailure, itemSaveError, taxonomySaveErrorMessage, violatedConstraint } from "@/lib/admin/errors";
 import { SEO_TAXONOMY, LANDING_TAXONOMY, type TaxonomyTable } from "@/lib/queries/admin";
 import { isBlurDataUrl } from "@/lib/images/blur";
 import { removeStorageFiles } from "@/lib/admin/storage";
@@ -550,7 +550,7 @@ export async function updateTaxonomyTerm(
   const { error, count } = await supabase.from(table).update(patch, { count: "exact" }).eq("id", id);
   if (error) {
     if (unexpected(error)) logError("updateTaxonomyTerm failed", { scope: "updateTaxonomyTerm", code: errorCode(error) });
-    return { error: taxonomySaveErrorMessage(errorCode(error), "сохранить") };
+    return { error: taxonomySaveErrorMessage(errorCode(error), "сохранить", violatedConstraint(error)) };
   }
   if (!count) return { error: TERM_NOT_FOUND };
   revalidatePath("/admin/taxonomy");
@@ -632,7 +632,7 @@ export async function createTaxonomyTerm(
   const { error } = await supabase.from(table).insert({ name_ru: name, slug });
   if (error) {
     if (unexpected(error)) logError("createTaxonomyTerm failed", { scope: "createTaxonomyTerm", code: errorCode(error) });
-    return { error: taxonomySaveErrorMessage(errorCode(error), "создать") };
+    return { error: taxonomySaveErrorMessage(errorCode(error), "создать", violatedConstraint(error)) };
   }
   revalidatePath("/admin/taxonomy");
   revalidateFooterSections(table);

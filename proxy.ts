@@ -2,7 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { env, isSupabaseConfigured } from "@/lib/env";
 import { hasBackslash, stripBackslashes } from "@/lib/backslash-path";
-import { REDIRECTABLE, findRedirect } from "@/lib/redirects";
+import { REDIRECTABLE, findRedirect, redirectLocation } from "@/lib/redirects";
 
 /**
  * 0. Обратный слэш в пути (\ или %5C) — 308 на адрес без него (прод-баг на Vercel:
@@ -26,9 +26,10 @@ export async function proxy(request: NextRequest) {
 
   if (REDIRECTABLE.test(pathname)) {
     const target = await findRedirect(pathname);
-    if (!target) return NextResponse.next({ request });
-    const url = request.nextUrl.clone(); // query (utm и т.п.) сохраняется
-    url.pathname = target;
+    // Только цель из белого списка и только на свой origin (query сохраняется): строка карты
+    // не может увести на чужой сайт (QA D-02), даже если обошла CHECK в БД.
+    const url = target ? redirectLocation(target, request.nextUrl) : null;
+    if (!url) return NextResponse.next({ request });
     return NextResponse.redirect(url, 308);
   }
 

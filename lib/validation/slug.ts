@@ -3,8 +3,9 @@ import CyrillicToTranslitImport from "cyrillic-to-translit-js";
 
 /**
  * Адрес страницы (slug) — одно правило для предметов, справочников и статей журнала.
- * Латиница в нижнем регистре, цифры, одиночные дефисы между ними. Тот же шаблон позже станет
- * CHECK в БД — держите его здесь и в тестах (tests/unit/slug.test.ts).
+ * Латиница в нижнем регистре, цифры, одиночные дефисы между ними. Тот же шаблон и лимит — CHECK
+ * <таблица>_slug_check в БД (миграция 0029) и белый список редиректов (lib/redirects.ts): совпадение
+ * держит tests/unit/db-rules-sync.test.ts.
  */
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const SLUG_MAX = 100;

@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ensureAdmin } from "@/lib/supabase/auth";
 import { journalSchema } from "@/lib/validation/journal";
 import { journalPaths, nextPublishedAt } from "@/lib/admin/journal";
-import { isExpectedFailure, journalSaveErrorMessage } from "@/lib/admin/errors";
+import { isExpectedFailure, journalSaveErrorMessage, violatedConstraint } from "@/lib/admin/errors";
 import { isUuid } from "@/lib/admin/ids";
 import { pingIndexNow } from "@/lib/indexnow";
 import { removeStorageFiles } from "@/lib/admin/storage";
@@ -88,7 +88,7 @@ export async function saveJournalPost(_prev: ActionState, formData: FormData): P
     if (!isExpectedFailure(errorCode(error))) {
       logError("saveJournalPost failed", { scope: "saveJournalPost", code: errorCode(error) });
     }
-    return { error: journalSaveErrorMessage(errorCode(error)) };
+    return { error: journalSaveErrorMessage(errorCode(error), violatedConstraint(error)) };
   }
 
   applyPaths(

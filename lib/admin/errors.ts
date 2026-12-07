@@ -30,6 +30,13 @@ const isFieldError = (code?: string | null): boolean => typeof code === "string"
 export const PRICE_ON_REQUEST_CONSTRAINT = "items_price_on_request_hides_price";
 const SLUG_CHECK_MESSAGE = "Проверьте поля: адрес (slug) — только латинские буквы, цифры и дефисы.";
 
+/**
+ * Ограничения адреса: slug_redirects_* (0018, 0029) и <таблица>_slug_check (0029) — не любое
+ * «path» (storage_path, cover_path).
+ */
+const isSlugConstraint = (constraint?: string | null): boolean =>
+  typeof constraint === "string" && /(^|_)slug(_|$)/.test(constraint);
+
 /** Имя нарушенного ограничения из текста ошибки Postgres («… violates check constraint "имя"»). */
 export function violatedConstraint(error: unknown): string | null {
   const message = (error as { message?: unknown } | null | undefined)?.message;
@@ -48,8 +55,7 @@ export function itemSaveErrorMessage(code?: string | null, constraint?: string |
       return "Такой slug уже занят — измените название или укажите свой slug.";
     case "23514":
       if (constraint === PRICE_ON_REQUEST_CONSTRAINT) return "Цена «по запросу»: оставьте поле «Цена» пустым.";
-      // Ограничения адреса: slug_redirects_* (0018) и будущие *_slug_* — не любое «path» (storage_path).
-      if (constraint && /(^|_)slug(_|$)/.test(constraint)) return SLUG_CHECK_MESSAGE;
+      if (isSlugConstraint(constraint)) return SLUG_CHECK_MESSAGE;
       return "Ошибка сохранения. Проверьте поля.";
     case "42501":
       return "Нет доступа";
@@ -72,8 +78,9 @@ export function itemSaveError(error: unknown): { error: string; field?: "price" 
   return { error: message };
 }
 
-/** Ошибка сохранения статьи журнала по SQLSTATE. */
-export function journalSaveErrorMessage(code?: string | null): string {
+/** Ошибка сохранения статьи журнала по SQLSTATE; 23514 адреса (0029) — текст про slug. */
+export function journalSaveErrorMessage(code?: string | null, constraint?: string | null): string {
+  if (code === "23514" && isSlugConstraint(constraint)) return SLUG_CHECK_MESSAGE;
   switch (code) {
     case "23505":
       return "Статья с таким адресом уже есть — измените адрес (slug).";
@@ -88,9 +95,14 @@ export function journalSaveErrorMessage(code?: string | null): string {
   }
 }
 
-/** Ошибка сохранения записи справочника: адрес занят, поля или сбой сервера. */
-export function taxonomySaveErrorMessage(code: string | null, verb: "сохранить" | "создать"): string {
+/** Ошибка сохранения записи справочника: адрес занят, адрес не по правилу (0029), поля или сбой сервера. */
+export function taxonomySaveErrorMessage(
+  code: string | null,
+  verb: "сохранить" | "создать",
+  constraint?: string | null,
+): string {
   if (code === "23505") return "Такой адрес (slug) уже занят — укажите другой.";
+  if (code === "23514" && isSlugConstraint(constraint)) return SLUG_CHECK_MESSAGE;
   return isFieldError(code)
     ? `Не удалось ${verb}. Проверьте поля.`
     : `Не удалось ${verb}: сбой сервера. Попробуйте ещё раз.`;
