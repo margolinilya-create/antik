@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { waitlistRequest, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
+import { Honeypot } from "@/components/marketing/Honeypot";
 import { fieldLabel, secondaryLink } from "./styles";
 import { useFormToggle } from "./useFormToggle";
 import { FormSuccess } from "./FormSuccess";
@@ -34,6 +35,7 @@ export function WaitlistForm({ itemSlug }: { itemSlug: string }) {
   return (
     <form action={action} className="ym-hide-content w-full space-y-2.5 border border-line p-4">
       <input type="hidden" name="item_slug" value={itemSlug} />
+      <Honeypot id="hp-waitlist" />
       <p className="eyebrow mb-1">Лист ожидания</p>
       <p className="text-xs leading-relaxed text-muted">
         Предмет сейчас в резерве. Оставьте контакт — сообщим, если он освободится.

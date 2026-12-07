@@ -134,29 +134,52 @@ describe("insertWithAttribution", () => {
   it("первая вставка упала — повтор без ключа attribution", async () => {
     const { insertWithAttribution } = await import("@/lib/attribution-server");
     const insert = vi.fn().mockResolvedValueOnce({ error: { code: "22P05" } }).mockResolvedValueOnce({ error: null });
-    const r = await insertWithAttribution(insert, { a: 1 }, attr);
+    const r = await insertWithAttribution(insert, { a: 1 }, attr, { scope: "t" });
     expect(r.error).toBeNull();
     expect(insert).toHaveBeenCalledTimes(2);
     expect(insert.mock.calls[0][0]).toEqual({ a: 1, attribution: attr });
     expect("attribution" in insert.mock.calls[1][0]).toBe(false);
   });
-  it("ошибка первой вставки уходит в лог до повтора", async () => {
+  it("первая попытка с атрибуцией отклонена, повтор прошёл — в журнале причина без message", async () => {
     const { insertWithAttribution } = await import("@/lib/attribution-server");
     const insert = vi
       .fn()
       .mockResolvedValueOnce({ error: { code: "22P05", message: "unsupported Unicode escape sequence" } })
       .mockResolvedValueOnce({ error: null });
-    await insertWithAttribution(insert, { a: 1 }, attr);
+    await insertWithAttribution(insert, { a: 1 }, attr, { scope: "t" });
     expect(logError).toHaveBeenCalledTimes(1);
-    expect(logError).toHaveBeenCalledWith(
-      "unsupported Unicode escape sequence",
-      expect.objectContaining({ scope: "insertWithAttribution", code: "22P05" }),
-    );
+    expect(logError).toHaveBeenCalledWith(expect.any(String), { scope: "t", code: "22P05" });
+    expect(JSON.stringify(logError.mock.calls)).not.toContain("Unicode");
+  });
+  it("обе попытки отклонены — в журнале одна запись, с кодом повтора", async () => {
+    const { insertWithAttribution } = await import("@/lib/attribution-server");
+    const insert = vi
+      .fn()
+      .mockResolvedValueOnce({ error: { code: "22P05", message: "a" } })
+      .mockResolvedValueOnce({ error: { code: "42501", message: "b", details: "Failing row contains (Иван)" } });
+    await insertWithAttribution(insert, { a: 1 }, attr, { scope: "t" });
+    expect(logError).toHaveBeenCalledTimes(1);
+    expect(logError).toHaveBeenCalledWith(expect.any(String), { scope: "t", code: "42501" });
+    expect(JSON.stringify(logError.mock.calls)).not.toContain("Иван");
+  });
+  it("ожидаемый отказ (isExpected) в журнал не пишется", async () => {
+    const { insertWithAttribution } = await import("@/lib/attribution-server");
+    const insert = vi.fn().mockResolvedValue({ error: { code: "23505" } });
+    await insertWithAttribution(insert, {}, null, { scope: "t", isExpected: () => true });
+    await insertWithAttribution(insert, {}, attr, { scope: "t", isExpected: () => true });
+    expect(logError).not.toHaveBeenCalled();
+  });
+  it("без атрибуции отказ вставки пишется один раз", async () => {
+    const { insertWithAttribution } = await import("@/lib/attribution-server");
+    const insert = vi.fn().mockResolvedValue({ error: { code: "x" } });
+    await insertWithAttribution(insert, {}, null, { scope: "t" });
+    expect(logError).toHaveBeenCalledTimes(1);
+    expect(logError).toHaveBeenCalledWith(expect.any(String), { scope: "t", code: "x" });
   });
   it("без атрибуции — одна попытка, ключа нет", async () => {
     const { insertWithAttribution } = await import("@/lib/attribution-server");
     const insert = vi.fn().mockResolvedValue({ error: { code: "x" } });
-    const r = await insertWithAttribution(insert, { a: 1 }, null);
+    const r = await insertWithAttribution(insert, { a: 1 }, null, { scope: "t" });
     expect(insert).toHaveBeenCalledTimes(1);
     expect(r.error).toEqual({ code: "x" });
     expect("attribution" in insert.mock.calls[0][0]).toBe(false);
@@ -164,12 +187,12 @@ describe("insertWithAttribution", () => {
   it("обе попытки упали — возвращается ошибка повтора", async () => {
     const { insertWithAttribution } = await import("@/lib/attribution-server");
     const insert = vi.fn().mockResolvedValueOnce({ error: "first" }).mockResolvedValueOnce({ error: "second" });
-    expect((await insertWithAttribution(insert, {}, attr)).error).toBe("second");
+    expect((await insertWithAttribution(insert, {}, attr, { scope: "t" })).error).toBe("second");
   });
   it("успех с первой попытки — без повтора и без лога", async () => {
     const { insertWithAttribution } = await import("@/lib/attribution-server");
     const insert = vi.fn().mockResolvedValue({ error: null });
-    await insertWithAttribution(insert, {}, attr);
+    await insertWithAttribution(insert, {}, attr, { scope: "t" });
     expect(insert).toHaveBeenCalledTimes(1);
     expect(logError).not.toHaveBeenCalled();
   });

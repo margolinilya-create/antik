@@ -1,0 +1,305 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+// Общие для всех семи действий заявок: журнал отказов вставки, ловушка для ботов, ошибка поиска предмета.
+const h = vi.hoisted(() => ({
+  logError: vi.fn(),
+  notifyNewInquiry: vi.fn(async () => {}),
+  notifyNewSubscriber: vi.fn(async () => {}),
+  limited: vi.fn(async () => false),
+  lookup: { data: null as unknown, error: null as unknown },
+  insertError: null as unknown,
+  inserts: [] as { table: string; row: Record<string, unknown> }[],
+}));
+
+vi.mock("@/lib/env", () => ({ isSupabaseConfigured: true, env: { siteUrl: "https://reliqua.ru" } }));
+vi.mock("@/lib/logger", () => ({ logError: h.logError }));
+vi.mock("@/lib/notify", () => ({
+  notifyNewInquiry: h.notifyNewInquiry,
+  notifyNewSubscriber: h.notifyNewSubscriber,
+}));
+vi.mock("@/lib/ratelimit", () => ({ leadRateLimited: h.limited }));
+vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
+vi.mock("@/lib/supabase/server", () => ({
+  createClient: async () => ({
+    from: (table: string) => ({
+      insert: async (row: Record<string, unknown>) => {
+        h.inserts.push({ table, row });
+        return { error: h.insertError };
+      },
+      select: () => {
+        const q = {
+          eq: () => q,
+          in: async () => h.lookup,
+          maybeSingle: async () => h.lookup,
+          single: async () => h.lookup,
+        };
+        return q;
+      },
+    }),
+  }),
+}));
+
+import {
+  makeOffer,
+  requestInfo,
+  sellRequest,
+  sourcingRequest,
+  subscribeNewsletter,
+  waitlistRequest,
+} from "@/app/(storefront)/leads";
+import { submitCartInquiry } from "@/app/(storefront)/cart/actions";
+
+type Action = (prev: object, fd: FormData) => Promise<{ ok?: boolean; error?: string }>;
+
+const NAME = "Секретнова Аграфена";
+const PHONE = "+79991234567";
+
+function contactForm(extra: Record<string, string> = {}) {
+  const fd = new FormData();
+  fd.set("customer_name", NAME);
+  fd.set("phone", PHONE);
+  fd.set("consent", "on");
+  for (const [k, v] of Object.entries(extra)) fd.set(k, v);
+  return fd;
+}
+
+interface Case {
+  name: string;
+  action: Action;
+  scope: string;
+  table: string;
+  notify: "notifyNewInquiry" | "notifyNewSubscriber";
+  form: () => FormData;
+  lookup?: unknown;
+}
+
+const CASES: Case[] = [
+  {
+    name: "subscribeNewsletter",
+    action: subscribeNewsletter as Action,
+    scope: "subscribeNewsletter",
+    table: "subscribers",
+    notify: "notifyNewSubscriber",
+    form: () => {
+      const fd = new FormData();
+      fd.set("email", "agrafena@example.com");
+      fd.set("consent", "on");
+      return fd;
+    },
+  },
+  {
+    name: "makeOffer",
+    action: makeOffer as Action,
+    scope: "makeOffer",
+    table: "inquiries",
+    notify: "notifyNewInquiry",
+    form: () => contactForm({ offer_amount: "50000", item_slug: "vaza" }),
+    lookup: { id: "i1" },
+  },
+  {
+    name: "sellRequest",
+    action: sellRequest as Action,
+    scope: "sellRequest",
+    table: "inquiries",
+    notify: "notifyNewInquiry",
+    form: () => contactForm(),
+  },
+  {
+    name: "sourcingRequest",
+    action: sourcingRequest as Action,
+    scope: "sourcingRequest",
+    table: "inquiries",
+    notify: "notifyNewInquiry",
+    form: () => contactForm(),
+  },
+  {
+    name: "requestInfo",
+    action: requestInfo as Action,
+    scope: "requestInfo",
+    table: "inquiries",
+    notify: "notifyNewInquiry",
+    form: () => contactForm({ item_slug: "vaza" }),
+    lookup: { id: "i1" },
+  },
+  {
+    name: "waitlistRequest",
+    action: waitlistRequest as Action,
+    scope: "waitlistRequest",
+    table: "inquiries",
+    notify: "notifyNewInquiry",
+    form: () => contactForm({ item_slug: "vaza" }),
+    lookup: { id: "i1", title_ru: "Ваза", status: "reserved" },
+  },
+  {
+    name: "submitCartInquiry",
+    action: submitCartInquiry as Action,
+    scope: "submitCartInquiry",
+    table: "inquiries",
+    notify: "notifyNewInquiry",
+    form: () => {
+      const fd = contactForm({ snapshot: JSON.stringify([{ slug: "vaza" }]) });
+      fd.set("consent", "1");
+      return fd;
+    },
+    lookup: [
+      { id: "i1", slug: "vaza", title_ru: "Ваза", price: null, price_on_request: true, status: "in_stock" },
+    ],
+  },
+];
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  h.limited.mockImplementation(async () => false);
+  h.lookup = { data: null, error: null };
+  h.insertError = null;
+  h.inserts = [];
+});
+
+function setLookup(c: Case) {
+  h.lookup = { data: c.lookup ?? null, error: null };
+}
+
+describe.each(CASES)("$name", (c) => {
+  it("успешная заявка: вставка, уведомление, без записей в журнал", async () => {
+    setLookup(c);
+    expect(await c.action({}, c.form())).toEqual({ ok: true });
+    expect(h.inserts).toHaveLength(1);
+    expect(h[c.notify]).toHaveBeenCalledTimes(1);
+    expect(h.logError).not.toHaveBeenCalled();
+  });
+
+  it("отказ вставки пишется в журнал один раз: только scope и code", async () => {
+    setLookup(c);
+    h.insertError = {
+      code: "42501",
+      message: `new row violates policy for ${NAME}`,
+      details: `Failing row contains (${NAME}, ${PHONE})`,
+      hint: "agrafena@example.com",
+    };
+    const res = await c.action({}, c.form());
+    expect(res.ok).toBeUndefined();
+    expect(res.error).toBeTruthy();
+    expect(h.logError).toHaveBeenCalledTimes(1);
+    const [text, ctx] = h.logError.mock.calls[0] as unknown as [string, unknown];
+    expect(typeof text).toBe("string");
+    expect(ctx).toEqual({ scope: c.scope, code: "42501" });
+    const dump = JSON.stringify(h.logError.mock.calls);
+    for (const secret of [NAME, PHONE, "agrafena", "vaza", "violates", "Failing row"]) {
+      expect(dump).not.toContain(secret);
+    }
+    expect(h[c.notify]).not.toHaveBeenCalled();
+  });
+
+  it("ловушка заполнена: успех, без вставки, уведомления и лимитера, одна запись honeypot", async () => {
+    setLookup(c);
+    const fd = c.form();
+    fd.set("extra_info", "http://spam.example");
+    expect(await c.action({}, fd)).toEqual({ ok: true });
+    expect(h.inserts).toHaveLength(0);
+    expect(h.notifyNewInquiry).not.toHaveBeenCalled();
+    expect(h.notifyNewSubscriber).not.toHaveBeenCalled();
+    expect(h.limited).not.toHaveBeenCalled();
+    expect(h.logError).toHaveBeenCalledTimes(1);
+    const [text, ctx] = h.logError.mock.calls[0] as unknown as [string, unknown];
+    expect(typeof text).toBe("string");
+    expect(ctx).toEqual({ scope: "honeypot", code: null });
+    expect(JSON.stringify(h.logError.mock.calls)).not.toContain("spam.example");
+  });
+
+  it("ловушка пустая или из пробелов — поведение прежнее", async () => {
+    setLookup(c);
+    const fd = c.form();
+    fd.set("extra_info", "");
+    expect(await c.action({}, fd)).toEqual({ ok: true });
+    expect(h.inserts).toHaveLength(1);
+    expect(h.limited).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("подписка: повторный адрес — не отказ", () => {
+  it("23505 считается успехом и не пишется в журнал, уведомления нет", async () => {
+    h.insertError = { code: "23505", message: "duplicate key value" };
+    expect(await subscribeNewsletter({}, CASES[0].form())).toEqual({ ok: true });
+    expect(h.logError).not.toHaveBeenCalled();
+    expect(h.notifyNewSubscriber).not.toHaveBeenCalled();
+  });
+});
+
+describe("ловушка стоит до проверок формы", () => {
+  it("бот без имени и согласия тоже получает успех, а не ошибку проверки", async () => {
+    const fd = new FormData();
+    fd.set("extra_info", "x");
+    expect(await sellRequest({}, fd)).toEqual({ ok: true });
+    expect(h.logError).toHaveBeenCalledTimes(1);
+  });
+});
+
+const RETRY = "Не удалось отправить заявку. Попробуйте ещё раз чуть позже.";
+
+describe("корзина и лист ожидания: сбой поиска предмета", () => {
+  const dbError = { code: "57014", message: `timeout for ${NAME}`, details: "vaza" };
+
+  it.each([CASES[6], CASES[5]])("$name: текст повтора, без вставки и уведомления, в журнале scope и code", async (c) => {
+    h.lookup = { data: null, error: dbError };
+    expect(await c.action({}, c.form())).toEqual({ error: RETRY });
+    expect(h.inserts).toHaveLength(0);
+    expect(h.notifyNewInquiry).not.toHaveBeenCalled();
+    expect(h.logError).toHaveBeenCalledTimes(1);
+    const [, ctx] = h.logError.mock.calls[0] as unknown as [string, unknown];
+    expect(ctx).toEqual({ scope: c.scope, code: "57014" });
+    expect(JSON.stringify(h.logError.mock.calls)).not.toContain(NAME);
+  });
+
+  it("корзина: ошибка без кода — code null", async () => {
+    h.lookup = { data: null, error: { message: "fetch failed" } };
+    await submitCartInquiry({}, CASES[6].form());
+    expect(h.logError.mock.calls[0][1]).toEqual({ scope: "submitCartInquiry", code: null });
+  });
+
+  it("лист ожидания: удачный поиск без строки — прежний текст «Предмет недоступен.»", async () => {
+    h.lookup = { data: null, error: null };
+    expect(await waitlistRequest({}, CASES[5].form())).toEqual({ error: "Предмет недоступен." });
+    expect(h.logError).not.toHaveBeenCalled();
+  });
+
+  it("корзина: удачный поиск без строк — прежний текст «Выбранные предметы недоступны.»", async () => {
+    h.lookup = { data: [], error: null };
+    expect(await submitCartInquiry({}, CASES[6].form())).toEqual({
+      error: "Выбранные предметы недоступны.",
+    });
+    expect(h.logError).not.toHaveBeenCalled();
+  });
+});
+
+describe("предложение и запрос фото: сбой поиска предмета не блокирует заявку", () => {
+  const dbError = { code: "57014", message: "canceling statement", details: `row ${NAME}` };
+
+  it.each([CASES[1], CASES[4]])("$name: заявка сохранена и отправлена, ошибка в журнале, slug остаётся в заявке", async (c) => {
+    h.lookup = { data: null, error: dbError };
+    expect(await c.action({}, c.form())).toEqual({ ok: true });
+    expect(h.inserts).toHaveLength(1);
+    const row = h.inserts[0].row;
+    expect(row.item_id).toBeNull();
+    // Без item_id предмет опознаётся по slug в тексте заявки, который видит владелец в инбоксе.
+    expect(String(row.message_ru)).toContain("vaza");
+    expect(h.notifyNewInquiry).toHaveBeenCalledTimes(1);
+    const lead = (h.notifyNewInquiry.mock.calls[0] as unknown as [{ item: string }])[0];
+    expect(lead.item).toContain("vaza");
+    expect(h.logError).toHaveBeenCalledTimes(1);
+    expect(h.logError.mock.calls[0][1]).toEqual({ scope: c.scope, code: "57014" });
+    expect(JSON.stringify(h.logError.mock.calls)).not.toContain("vaza");
+  });
+
+  it.each([CASES[1], CASES[4]])("$name: предмета нет (не ошибка) — не логируется", async (c) => {
+    h.lookup = { data: null, error: null };
+    expect(await c.action({}, c.form())).toEqual({ ok: true });
+    expect(h.logError).not.toHaveBeenCalled();
+  });
+
+  it.each([CASES[1], CASES[4]])("$name: предмет найден — item_id проставлен, сообщение без служебной приписки", async (c) => {
+    h.lookup = { data: { id: "item-1" }, error: null };
+    await c.action({}, c.form());
+    expect(h.inserts[0].row.item_id).toBe("item-1");
+    expect(String(h.inserts[0].row.message_ru ?? "")).not.toContain("vaza");
+  });
+});

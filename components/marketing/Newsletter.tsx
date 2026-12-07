@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { subscribeNewsletter, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "./ConsentCheckbox";
+import { Honeypot } from "./Honeypot";
 import { useGoalOnSuccess } from "@/lib/analytics";
 
 export function Newsletter({
@@ -32,6 +33,7 @@ export function Newsletter({
       className={`ym-hide-content ${compact ? "space-y-2" : "space-y-3"}`}
     >
       <input type="hidden" name="source" value={source} />
+      <Honeypot id={`hp-news-${source}`} />
       <div className="flex gap-2">
         {/* ym-disable-keys: Метрика не записывает нажатия в поле с почтой. */}
         <input

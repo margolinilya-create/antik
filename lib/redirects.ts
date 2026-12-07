@@ -1,4 +1,5 @@
 import { env } from "@/lib/env";
+import { logError } from "@/lib/logger";
 
 /** Страницы, адрес которых может устареть: смена slug или уход предмета в архив. */
 export const REDIRECTABLE = /^\/(item|category|era|maker|journal)\/[^/]+\/?$/;
@@ -27,6 +28,8 @@ export function createRedirectCache(fetchRows: () => Promise<Row[]>, ttlMs = TTL
       const rows = await fetchRows();
       cached = { at: now, map: new Map(rows.map((r) => [r.old_path, r.new_path])) };
     } catch {
+      // Текст ошибки не пишем: код ответа не нужен, а в сообщении бывают адреса и ключи.
+      logError("Карта редиректов не загрузилась, оставлен прошлый снимок", { scope: "redirects", code: null });
       // Supabase недоступен: сайт важнее редиректов — отдаём прошлый снимок.
       cached = { at: now - ttlMs + Math.min(RETRY_MS, ttlMs), map: cached?.map ?? new Map() };
     }

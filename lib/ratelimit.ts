@@ -2,6 +2,7 @@ import "server-only";
 import { headers } from "next/headers";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
+import { logError } from "@/lib/logger";
 
 // Env-gated: a no-op limiter (always allows) until Upstash creds are provided.
 const url = process.env.UPSTASH_REDIS_REST_URL;
@@ -33,6 +34,9 @@ export async function leadRateLimited(): Promise<boolean> {
     const { success } = await limiter.limit(`lead:${ip}`);
     return !success;
   } catch {
+    // Заявка важнее лимита — не блокируем, но владелец должен узнать, что лимитер не работает.
+    // Текст ошибки не пишем: в нём бывает адрес Redis и IP посетителя.
+    logError("Лимитер заявок недоступен, пропускаем", { scope: "ratelimit", code: null });
     return false;
   }
 }

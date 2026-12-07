@@ -3,6 +3,7 @@
 import { useActionState, useEffect } from "react";
 import { requestInfo, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
+import { Honeypot } from "@/components/marketing/Honeypot";
 import { fieldLabel, secondaryLink } from "./styles";
 import { useFormToggle } from "./useFormToggle";
 import { FormSuccess } from "./FormSuccess";
@@ -60,6 +61,7 @@ export function RequestMedia({ slug }: { slug: string }) {
   return (
     <form id={REQUEST_MEDIA_ID} action={action} className="ym-hide-content scroll-mt-28 w-full space-y-2.5 border border-line p-4">
       <input type="hidden" name="item_slug" value={slug} />
+      <Honeypot id="hp-media" />
       <p className="eyebrow mb-1">Доп. материалы</p>
       <p className="text-xs leading-relaxed text-muted">
         Пришлём дополнительные фото, видео-обзор и подробный отчёт о состоянии.

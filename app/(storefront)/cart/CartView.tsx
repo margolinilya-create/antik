@@ -9,6 +9,7 @@ import { formatPrice } from "@/lib/format";
 import { submitCartInquiry, type CartInquiryState } from "./actions";
 import { fieldLabel } from "@/components/item/styles";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
+import { Honeypot } from "@/components/marketing/Honeypot";
 import { useGoalOnSuccess } from "@/lib/analytics";
 
 export function CartView() {
@@ -93,6 +94,7 @@ export function CartView() {
 
       <form action={formAction} className="ym-hide-content space-y-3 border border-line p-5">
         <input type="hidden" name="snapshot" value={JSON.stringify(items)} />
+        <Honeypot id="hp-cart" />
         <p className="eyebrow mb-1">Оформление заявки</p>
         <div>
           <label htmlFor="cart-name" className={fieldLabel}>Имя *</label>

@@ -2,14 +2,17 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/env", () => ({ isSupabaseConfigured: true, env: { siteUrl: "https://reliqua.ru" } }));
 vi.mock("@/lib/ratelimit", () => ({ leadRateLimited: async () => false }));
-vi.mock("@/lib/notify", () => ({ notifyNewInquiry: vi.fn() }));
+const notifyNewInquiry = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/notify", () => ({ notifyNewInquiry }));
+const logError = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/logger", () => ({ logError }));
 const insertWithAttribution = vi.hoisted(() => vi.fn(async () => ({ error: null })));
 vi.mock("@/lib/attribution-server", () => ({ readAttribution: async () => null, insertWithAttribution }));
 
-const items = vi.hoisted(() => ({ rows: [] as unknown[] }));
+const items = vi.hoisted(() => ({ rows: [] as unknown[], error: null as unknown }));
 vi.mock("@/lib/supabase/server", () => ({
   createClient: async () => ({
-    from: () => ({ select: () => ({ in: async () => ({ data: items.rows, error: null }) }) }),
+    from: () => ({ select: () => ({ in: async () => ({ data: items.error ? null : items.rows, error: items.error }) }) }),
   }),
 }));
 
@@ -24,7 +27,12 @@ function form(slugs: string[]) {
   return fd;
 }
 
-beforeEach(() => insertWithAttribution.mockClear());
+beforeEach(() => {
+  insertWithAttribution.mockClear();
+  notifyNewInquiry.mockClear();
+  logError.mockClear();
+  items.error = null;
+});
 
 describe("заявка из корзины", () => {
   it("снимок несёт item_id предмета из БД — по нему админка ставит резерв", async () => {
@@ -36,5 +44,23 @@ describe("заявка из корзины", () => {
     expect(calls[0][1].items_snapshot).toEqual([
       { item_id: "71000000-0000-4000-8000-000000000001", slug: "vaza", title: "Ваза", price: null },
     ]);
+  });
+
+  it("сбой БД при поиске предметов — не «недоступны»: текст повтора, без вставки и уведомления, в журнале scope и code", async () => {
+    items.error = { code: "57014", message: "canceling statement", details: "Тест +70000000000" };
+    expect(await submitCartInquiry({}, form(["vaza"]))).toEqual({
+      error: "Не удалось отправить заявку. Попробуйте ещё раз чуть позже.",
+    });
+    expect(insertWithAttribution).not.toHaveBeenCalled();
+    expect(notifyNewInquiry).not.toHaveBeenCalled();
+    expect(logError).toHaveBeenCalledTimes(1);
+    expect(logError.mock.calls[0][1]).toEqual({ scope: "submitCartInquiry", code: "57014" });
+    expect(JSON.stringify(logError.mock.calls)).not.toMatch(/Тест|70000000000|vaza/);
+  });
+
+  it("удачный поиск без строк — прежний текст «Выбранные предметы недоступны.»", async () => {
+    items.rows = [];
+    expect(await submitCartInquiry({}, form(["vaza"]))).toEqual({ error: "Выбранные предметы недоступны." });
+    expect(logError).not.toHaveBeenCalled();
   });
 });

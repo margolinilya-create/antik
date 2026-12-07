@@ -1,9 +1,15 @@
 import "server-only";
+import { logError } from "@/lib/logger";
 
-/** POST to Telegram with a timeout and one retry. Never throws. */
+/**
+ * POST to Telegram with a timeout and one retry. Never throws. Неудача на последней попытке —
+ * одна запись в журнал: только код ответа (или null при сбое сети), без текста заявки, адреса
+ * запроса (в нём токен бота) и текста ошибки fetch.
+ */
 async function sendTelegram(token: string, chatId: string, text: string) {
   const url = `https://api.telegram.org/bot${token}/sendMessage`;
   const body = JSON.stringify({ chat_id: chatId, text });
+  let failedStatus: number | null = null;
 
   for (let attempt = 0; attempt < 2; attempt++) {
     const controller = new AbortController();
@@ -17,21 +23,20 @@ async function sendTelegram(token: string, chatId: string, text: string) {
       });
       clearTimeout(timer);
       if (res.ok) return;
+      failedStatus = res.status;
       // 4xx won't get better on retry — stop.
-      if (res.status >= 400 && res.status < 500) {
-        console.error("[notify] telegram rejected", res.status);
-        return;
-      }
-    } catch (e) {
+      if (res.status >= 400 && res.status < 500) break;
+    } catch {
       clearTimeout(timer);
-      if (attempt === 1) console.error("[notify] telegram failed", e);
+      failedStatus = null;
     }
   }
+  logError("Telegram не принял уведомление", { scope: "notify", code: failedStatus });
 }
 
 /**
  * Lead notification to the owner. Telegram Bot API if configured; otherwise a
- * server log. Failures never block the inquiry from being saved.
+ * server log без текста заявки (имя и контакты в журнал не пишем). Failures never block the inquiry from being saved.
  */
 export async function notifyNewInquiry(lead: {
   name: string;
@@ -49,7 +54,7 @@ export async function notifyNewInquiry(lead: {
     (lead.source ? `\nИсточник: ${lead.source}` : "");
 
   if (!token || !chatId) {
-    console.info("[inquiry]", text);
+    console.info("[inquiry] новая заявка получена, Telegram не настроен");
     return;
   }
   await sendTelegram(token, chatId, text);
@@ -61,7 +66,7 @@ export async function notifyNewSubscriber(email: string): Promise<void> {
   const chatId = process.env.TELEGRAM_CHAT_ID;
   const text = `✉️ Новая подписка на рассылку\nEmail: ${email}`;
   if (!token || !chatId) {
-    console.info("[subscriber]", text);
+    console.info("[subscriber] новая подписка получена, Telegram не настроен");
     return;
   }
   await sendTelegram(token, chatId, text);

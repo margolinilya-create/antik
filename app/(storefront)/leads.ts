@@ -7,6 +7,9 @@ import { notifyNewInquiry, notifyNewSubscriber } from "@/lib/notify";
 import { leadRateLimited } from "@/lib/ratelimit";
 import { insertWithAttribution, readAttribution } from "@/lib/attribution-server";
 import { describeAttribution } from "@/lib/attribution";
+import { LEAD_RETRY_ERROR, honeypotTripped } from "@/lib/lead-guard";
+import { logError } from "@/lib/logger";
+import { errorCode } from "@/lib/log-code";
 
 export interface LeadState {
   ok?: boolean;
@@ -70,11 +73,48 @@ function parseRubAmount(raw: string): number {
   return Number(s);
 }
 
+/**
+ * Предмет по slug для заявки «предложение» / «запрос фото». Сбой поиска заявку не блокирует
+ * (потерянный лид дороже), но пишется в журнал; предмет тогда опознаётся по slug в тексте заявки.
+ */
+async function findItemForLead(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  itemSlug: string | null,
+  scope: string,
+): Promise<{ itemId: string | null; lookupFailed: boolean }> {
+  if (!itemSlug) return { itemId: null, lookupFailed: false };
+  const { data, error } = await supabase
+    .from("items")
+    .select("id")
+    .eq("slug", itemSlug)
+    .maybeSingle();
+  if (error) {
+    logError("Поиск предмета для заявки не удался, заявка сохранена без привязки", {
+      scope,
+      code: errorCode(error),
+    });
+    return { itemId: null, lookupFailed: true };
+  }
+  return { itemId: (data as { id: string } | null)?.id ?? null, lookupFailed: false };
+}
+
+/** Строка для текста заявки, когда предмет не удалось привязать по `item_id`. */
+function unlinkedItemNote(itemSlug: string | null, lookupFailed: boolean): string | null {
+  return lookupFailed && itemSlug ? `Предмет (slug): ${itemSlug}` : null;
+}
+
+/** Unique-violation (Postgres 23505) = already subscribed → treat as success. */
+function isDuplicateSubscriber(error: unknown): boolean {
+  const e = error as { code?: unknown; message?: unknown } | null | undefined;
+  return e?.code === "23505" || /duplicate|unique/i.test(typeof e?.message === "string" ? e.message : "");
+}
+
 /** Newsletter / new-arrivals subscription. */
 export async function subscribeNewsletter(
   _prev: LeadState,
   formData: FormData,
 ): Promise<LeadState> {
+  if (honeypotTripped(formData)) return { ok: true };
   const email = String(formData.get("email") ?? "").trim();
   if (!z.string().email().max(254).safeParse(email).success) {
     return { error: "Введите корректный email" };
@@ -88,10 +128,9 @@ export async function subscribeNewsletter(
     (row) => supabase.from("subscribers").insert(row),
     { email, source: String(formData.get("source") ?? "site") },
     attribution,
+    { scope: "subscribeNewsletter", isExpected: isDuplicateSubscriber },
   );
-  // Unique-violation (Postgres 23505) = already subscribed → treat as success.
-  const isDuplicate =
-    error?.code === "23505" || /duplicate|unique/i.test(error?.message ?? "");
+  const isDuplicate = isDuplicateSubscriber(error);
   if (error && !isDuplicate) {
     return { error: "Не удалось подписаться. Попробуйте позже." };
   }
@@ -104,6 +143,7 @@ export async function makeOffer(
   _prev: LeadState,
   formData: FormData,
 ): Promise<LeadState> {
+  if (honeypotTripped(formData)) return { ok: true };
   const parsed = contact.safeParse({
     customer_name: formData.get("customer_name"),
     phone: formData.get("phone") || undefined,
@@ -123,11 +163,8 @@ export async function makeOffer(
 
   const supabase = await createClient();
   const itemSlug = String(formData.get("item_slug") ?? "") || null;
-  let itemId: string | null = null;
-  if (itemSlug) {
-    const { data } = await supabase.from("items").select("id").eq("slug", itemSlug).single();
-    itemId = (data as { id: string } | null)?.id ?? null;
-  }
+  const { itemId, lookupFailed } = await findItemForLead(supabase, itemSlug, "makeOffer");
+  const itemNote = unlinkedItemNote(itemSlug, lookupFailed);
 
   const attribution = await readAttribution();
   const { error } = await insertWithAttribution(
@@ -139,11 +176,12 @@ export async function makeOffer(
     phone: parsed.data.phone,
     email: parsed.data.email,
     telegram: parsed.data.telegram,
-    message_ru: parsed.data.message_ru,
+    message_ru: [parsed.data.message_ru, itemNote].filter(Boolean).join("\n\n") || undefined,
     offer_amount: amount,
     source: "make_offer",
     },
     attribution,
+    { scope: "makeOffer" },
   );
   if (error) return { error: "Не удалось отправить предложение." };
 
@@ -161,6 +199,7 @@ export async function sellRequest(
   _prev: LeadState,
   formData: FormData,
 ): Promise<LeadState> {
+  if (honeypotTripped(formData)) return { ok: true };
   const parsed = contact.safeParse({
     customer_name: formData.get("customer_name"),
     phone: formData.get("phone") || undefined,
@@ -187,6 +226,7 @@ export async function sellRequest(
     source: "sell",
     },
     attribution,
+    { scope: "sellRequest" },
   );
   if (error) return { error: "Не удалось отправить заявку." };
 
@@ -204,6 +244,7 @@ export async function sourcingRequest(
   _prev: LeadState,
   formData: FormData,
 ): Promise<LeadState> {
+  if (honeypotTripped(formData)) return { ok: true };
   const parsed = contact.safeParse({
     customer_name: formData.get("customer_name"),
     phone: formData.get("phone") || undefined,
@@ -230,6 +271,7 @@ export async function sourcingRequest(
     source: "concierge",
     },
     attribution,
+    { scope: "sourcingRequest" },
   );
   if (error) return { error: "Не удалось отправить заявку." };
 
@@ -247,6 +289,7 @@ export async function requestInfo(
   _prev: LeadState,
   formData: FormData,
 ): Promise<LeadState> {
+  if (honeypotTripped(formData)) return { ok: true };
   const parsed = contact.safeParse({
     customer_name: formData.get("customer_name"),
     phone: formData.get("phone") || undefined,
@@ -261,15 +304,16 @@ export async function requestInfo(
 
   const supabase = await createClient();
   const itemSlug = String(formData.get("item_slug") ?? "") || null;
-  let itemId: string | null = null;
-  if (itemSlug) {
-    const { data } = await supabase.from("items").select("id").eq("slug", itemSlug).single();
-    itemId = (data as { id: string } | null)?.id ?? null;
-  }
+  const { itemId, lookupFailed } = await findItemForLead(supabase, itemSlug, "requestInfo");
+  const itemNote = unlinkedItemNote(itemSlug, lookupFailed);
 
-  const message =
+  const message = [
     parsed.data.message_ru?.trim() ||
-    "Прошу прислать дополнительные фото / видео и отчёт о состоянии предмета.";
+      "Прошу прислать дополнительные фото / видео и отчёт о состоянии предмета.",
+    itemNote,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 
   const attribution = await readAttribution();
   const { error } = await insertWithAttribution(
@@ -285,6 +329,7 @@ export async function requestInfo(
     source: "media_request",
     },
     attribution,
+    { scope: "requestInfo" },
   );
   if (error) return { error: "Не удалось отправить запрос." };
 
@@ -302,6 +347,7 @@ export async function waitlistRequest(
   _prev: LeadState,
   formData: FormData,
 ): Promise<LeadState> {
+  if (honeypotTripped(formData)) return { ok: true };
   const parsed = contact.safeParse({
     customer_name: formData.get("customer_name"),
     phone: formData.get("phone") || undefined,
@@ -316,11 +362,18 @@ export async function waitlistRequest(
 
   const supabase = await createClient();
   const itemSlug = String(formData.get("item_slug") ?? "");
-  const { data } = await supabase
+  const { data, error: lookupError } = await supabase
     .from("items")
     .select("id, title_ru, status")
     .eq("slug", itemSlug)
     .maybeSingle();
+  if (lookupError) {
+    logError("Поиск предмета для листа ожидания не удался", {
+      scope: "waitlistRequest",
+      code: errorCode(lookupError),
+    });
+    return { error: LEAD_RETRY_ERROR };
+  }
   const item = data as { id: string; title_ru: string; status: string } | null;
   if (item?.status === "in_stock") {
     return { error: "Предмет уже доступен — его можно приобрести на странице." };
@@ -344,6 +397,7 @@ export async function waitlistRequest(
       source: "waitlist",
     },
     attribution,
+    { scope: "waitlistRequest" },
   );
   if (error) return { error: "Не удалось отправить заявку." };
 

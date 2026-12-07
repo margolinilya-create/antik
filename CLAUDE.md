@@ -148,7 +148,7 @@ components/
   layout/    SiteHeader, SiteFooter, TrustBar, CartLink, FavoritesLink
   marketing/ GuaranteesStrip, TrustBadges, Testimonials, Newsletter,
              MakerSpotlight, SellForm, SourcingForm, ContactChannels,
-             CookieBanner, CookieSettingsButton, ConsentCheckbox
+             CookieBanner, CookieSettingsButton, ConsentCheckbox, Honeypot (ловушка для ботов)
   journal/   JournalCard, JournalRow, JournalCover
   admin/     AnalyticsGuard (счётчики витрины не пишут админку и вход),
              ItemForm, ImageUploader, TaxonomyEditor, AddTermForm,
@@ -186,6 +186,8 @@ lib/
   analytics.ts     цели Метрики (`reachGoal`, `useGoalOnSuccess`)
   attribution.ts attribution-server.ts  first-touch атрибуция заявок (attribution.ts —
                    без zod, его тянет клиент)
+  honeypot.ts lead-guard.ts log-code.ts  ловушка для ботов (имя поля `extra_info`; без зависимостей,
+                   его тянет клиент), её серверная проверка `honeypotTripped` и `errorCode` для журнала (§9)
   attribution-schema.ts  server-only: Zod-схемы куки атрибуции и сохранённой атрибуции
   security-headers.ts  заголовки безопасности для next.config.ts (§8)
   seo/robots.ts    текст robots.txt (Clean-param), noindex для *.vercel.app
@@ -476,6 +478,28 @@ cookie `reliqua_ft` (90 дней) из снимка страницы входа 
 Публичные формы защищены rate-limit (`lib/ratelimit.ts`, Upstash; без ключей
 деградирует в no-op) и требуют согласия на обработку данных (`ConsentCheckbox`,
 152-ФЗ).
+
+**Ловушка для ботов.** Во всех семи публичных формах (предложение, запрос фото, лист ожидания,
+подбор, продажа, подписка, корзина) стоит `components/marketing/Honeypot.tsx`: текстовое поле
+`extra_info` с подписью «Не заполняйте это поле», `tabIndex={-1}`, `autoComplete="off"`, в обёртке
+`aria-hidden`, уведённой за экран стилем (не `display: none` и не `type="hidden"` — их простые боты
+пропускают). Первая проверка каждого из семи действий — `honeypotTripped` (`lib/lead-guard.ts`): поле
+непустое → обычное состояние успеха, **ничего не пишется, владелец не уведомляется, лимитер не
+вызывается**, в журнал одна строка (`scope: "honeypot"`): ложное срабатывание будет видно. Ни
+таймера, ни токена нет: страницы кешируются (ISR), метка времени в HTML устарела бы.
+
+**Лиды и логи: только scope и код.** В журнал сервера (`logError`) идёт статический текст и
+`{ scope, code }`: `scope` — имя действия или модуля, `code` — код Postgres / PostgREST / HTTP или
+`null` (`errorCode` в `lib/log-code.ts`). Ни имени, ни контактов, ни текста заявки, slug, id, ни
+`message` / `details` / `hint` ошибки БД (в `details` бывает вся отвергнутая строка); защищает
+`tests/unit/lead-logs-pii.test.ts`. Отказ вставки заявки пишет `insertWithAttribution` — одна запись
+на заявку, `scope` обязателен (повторная подписка не сбой). Сбой поиска предмета: корзина и лист
+ожидания отвечают «Не удалось отправить заявку. Попробуйте ещё раз чуть позже.» и ничего не пишут;
+«предложение» и «запрос фото» сохраняют заявку без `item_id` и добавляют в текст строку
+«Предмет (slug): …», чтобы владелец видел предмет в инбоксе. Тихие места теперь тоже в журнале:
+`lib/notify.ts` (Telegram не принял на последней попытке — `scope: "notify"`; без настроенного Telegram
+только факт заявки, без текста), `lib/ratelimit.ts` (`scope: "ratelimit"`, лимитер по-прежнему
+fail-open), `lib/redirects.ts` (`scope: "redirects"`, карта редиректов по-прежнему fail-open).
 
 **Резерв из заявки.** В карточке заявки (`InquiryReservation`) три кнопки. «Зарезервировать» —
 `reserve_from_inquiry`: все предметы заявки уходят в `reserved`, заявка из «Новая» уходит в «В работе» (другие статусы не меняются); «всё или ничего»:

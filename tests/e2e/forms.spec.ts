@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { firstItemPath } from "./helpers";
+import { firstItemPath, loginAsOwner } from "./helpers";
 
 // Dismiss the cookie banner so it never overlays form controls.
 test.beforeEach(async ({ page }) => {
@@ -58,4 +58,34 @@ test("«Состояние»: ссылка открывает запрос фо�
   test.skip((await section.count()) === 0, "у первого предмета не заполнено состояние");
   await section.getByRole("link", { name: "Запросить фото и отчёт о состоянии" }).click();
   await expect(page.locator('#zapros-media input[name="customer_name"]')).toBeFocused();
+});
+
+test("ловушка для ботов: заполненное extra_info — обычный успех, но заявки нет; обычная заявка есть", async ({ page }) => {
+  const stamp = Date.now();
+  const botName = `Бот-ловушка-${stamp}`;
+  const humanName = `Человек-${stamp}`;
+
+  // Бот: человек поле не видит, поэтому значение ставим из теста.
+  await page.goto("/sell");
+  await page.locator("#sell-name").fill(botName);
+  await page.locator("#sell-email").fill("e2e-bot@example.com");
+  await page.locator("#sell-consent").check();
+  await page.locator("#hp-sell").evaluate((el: HTMLInputElement) => {
+    el.value = "https://spam.example";
+  });
+  await page.getByRole("button", { name: "Отправить на оценку" }).click();
+  await expect(page.getByText("Заявка отправлена")).toBeVisible();
+
+  // Человек: ловушка пустая.
+  await page.goto("/sell");
+  await page.locator("#sell-name").fill(humanName);
+  await page.locator("#sell-email").fill("e2e-human@example.com");
+  await page.locator("#sell-consent").check();
+  await page.getByRole("button", { name: "Отправить на оценку" }).click();
+  await expect(page.getByText("Заявка отправлена")).toBeVisible();
+
+  await loginAsOwner(page);
+  await page.goto("/admin/inquiries");
+  await expect(page.getByText(humanName)).toBeVisible();
+  await expect(page.getByText(botName)).toHaveCount(0);
 });

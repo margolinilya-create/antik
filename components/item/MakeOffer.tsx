@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { makeOffer, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
+import { Honeypot } from "@/components/marketing/Honeypot";
 import { useGoalOnSuccess } from "@/lib/analytics";
 import { fieldLabel, secondaryLink } from "./styles";
 import { useFormToggle } from "./useFormToggle";
@@ -34,6 +35,7 @@ export function MakeOffer({ slug }: { slug: string }) {
   return (
     <form action={action} className="ym-hide-content w-full space-y-2.5 border border-line p-4">
       <input type="hidden" name="item_slug" value={slug} />
+      <Honeypot id="hp-offer" />
       <p className="eyebrow mb-1">Ваше предложение</p>
       <div>
         <label htmlFor="offer-amount" className={fieldLabel}>Сумма, ₽ *</label>

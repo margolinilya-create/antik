@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { sellRequest, type LeadState } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "./ConsentCheckbox";
+import { Honeypot } from "./Honeypot";
 import { useGoalOnSuccess } from "@/lib/analytics";
 
 // ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
@@ -27,6 +28,7 @@ export function SellForm() {
 
   return (
     <form action={action} className="ym-hide-content space-y-4">
+      <Honeypot id="hp-sell" />
       <div>
         <label htmlFor="sell-name" className={lbl}>Имя *</label>
         <input id="sell-name" name="customer_name" autoComplete="name" required className={input} />
