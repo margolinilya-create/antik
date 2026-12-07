@@ -19,8 +19,8 @@ export const HAS_GA = /^G-[A-Z0-9]+$/.test(GA_ID);
  * VERCEL_PROJECT_PRODUCTION_URL; тот же признак, что у noindex для копий).
  */
 export function analyticsAllowed(siteHost: string, locationHost: string): boolean {
-  // Выключатель владельца: пока политика конфиденциальности не описывает Метрику и
-  // источник визита, «NEXT_PUBLIC_ANALYTICS_OFF=1» в .env.production держит их выключенными.
+  // Выключатель владельца: «NEXT_PUBLIC_ANALYTICS_OFF=1» выключает Метрику, GA и источник визита
+  // везде. Снят 2026-12-07, когда политика конфиденциальности описала аналитику (CLAUDE.md §11).
   if (process.env.NEXT_PUBLIC_ANALYTICS_OFF === "1") return false;
   const hostname = siteHost.replace(/:\d+$/, "");
   if (hostname === "localhost" || hostname === "127.0.0.1" || hostname.endsWith(".vercel.app")) return false;
