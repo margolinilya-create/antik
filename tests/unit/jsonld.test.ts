@@ -1,6 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import {
-  buildProductJsonLd,
   buildBrandJsonLd,
   buildBreadcrumbJsonLd,
   buildOrganizationJsonLd,
@@ -20,6 +19,8 @@ function makeItem(over: Partial<ItemDetail> = {}): ItemDetail {
     condition_note_ru: null,
     provenance_ru: null,
     year_made_text: "около 1890",
+    year_made_from: null,
+    year_made_to: null,
     height_mm: null,
     width_mm: null,
     depth_mm: null,
@@ -57,40 +58,79 @@ afterEach(() => {
 });
 
 describe("buildProductJsonLd", () => {
-  it("emits a Product with an Offer when priced", async () => {
-    // Env фиксируем сами (без Storage): результат не зависит от переменных оболочки.
+  it("Product без Offer, цены, sku и releaseDate — даже если у предмета есть цена", async () => {
+    const { buildProductJsonLd: build } = await loadJsonLd(false);
+    for (const status of ["in_stock", "reserved", "sold"] as const) {
+      for (const over of [{}, { price_on_request: true, price: null }] as Partial<ItemDetail>[]) {
+        const ld = build(makeItem({ status, ...over })) as Record<string, any>;
+        expect(ld["@type"]).toBe("Product");
+        expect(ld).not.toHaveProperty("offers");
+        expect(ld).not.toHaveProperty("price");
+        expect(ld).not.toHaveProperty("sku");
+        expect(ld).not.toHaveProperty("releaseDate");
+        expect(JSON.stringify(ld)).not.toContain("85000");
+        expect(JSON.stringify(ld)).not.toContain("Offer");
+      }
+    }
+  });
+
+  it("@id и url — абсолютные адреса карточки", async () => {
     const { buildProductJsonLd: build } = await loadJsonLd(false);
     const ld = build(makeItem()) as Record<string, any>;
-    expect(ld["@type"]).toBe("Product");
-    expect(ld.name).toBe("Тестовый предмет");
-    // Без Storage фото нет — свойство image не выводится; с Storage — тест ниже.
-    expect(ld).not.toHaveProperty("image");
-    expect(ld.offers).toBeDefined();
-    expect(ld.offers.price).toBe(85000);
-    expect(ld.offers.priceCurrency).toBe("RUB");
-    expect(ld.offers.availability).toBe("https://schema.org/InStock");
-    expect(ld.brand.name).toBe("Баташёвъ");
+    expect(ld.url).toBe("https://example.test/item/test-item");
+    expect(ld["@id"]).toBe("https://example.test/item/test-item#product");
   });
 
-  it("omits the Offer entirely for price-on-request", () => {
-    const ld = buildProductJsonLd(
-      makeItem({ price_on_request: true, price: null }),
-    ) as Record<string, any>;
-    expect(ld["@type"]).toBe("Product");
-    expect(ld.offers).toBeUndefined();
+  it("description: полный текст владельца, иначе мета-описание; пустой строки нет", async () => {
+    const { buildProductJsonLd: build } = await loadJsonLd(false);
+    expect(build(makeItem({ description_ru: "  Ваза  с\nкрышкой. " })).description).toBe("Ваза с крышкой.");
+    for (const description_ru of [null, "", "   "]) {
+      const ld = build(makeItem({ description_ru, subtitle_ru: null })) as Record<string, any>;
+      expect(ld.description.length).toBeGreaterThan(0);
+      expect(ld.description).toContain("Тестовый предмет");
+    }
   });
 
-  it("maps reserved -> OutOfStock and sold -> SoldOut", () => {
-    const av = (status: ItemStatus) =>
-      (buildProductJsonLd(makeItem({ status })) as Record<string, any>).offers
-        .availability;
-    expect(av("reserved")).toBe("https://schema.org/OutOfStock");
-    expect(av("sold")).toBe("https://schema.org/SoldOut");
+  it("itemCondition на Product: restored → Refurbished, иначе Used; без состояния — нет", async () => {
+    const { buildProductJsonLd: build } = await loadJsonLd(false);
+    expect((build(makeItem({ condition: "restored" })) as Record<string, any>).itemCondition).toBe(
+      "https://schema.org/RefurbishedCondition",
+    );
+    expect((build(makeItem({ condition: "good" })) as Record<string, any>).itemCondition).toBe(
+      "https://schema.org/UsedCondition",
+    );
+    expect(build(makeItem({ condition: null }))).not.toHaveProperty("itemCondition");
   });
 
-  it("maps restored condition to RefurbishedCondition", () => {
-    const ld = buildProductJsonLd(makeItem({ condition: "restored" })) as Record<string, any>;
-    expect(ld.offers.itemCondition).toBe("https://schema.org/RefurbishedCondition");
+  it("productionDate — только точный год (from === to)", async () => {
+    const { buildProductJsonLd: build } = await loadJsonLd(false);
+    expect(build(makeItem({ year_made_from: 1934, year_made_to: 1934 })).productionDate).toBe("1934");
+    expect(build(makeItem({ year_made_from: 1912, year_made_to: 1915 }))).not.toHaveProperty("productionDate");
+    expect(build(makeItem({ year_made_from: null, year_made_to: null }))).not.toHaveProperty("productionDate");
+  });
+
+  it("без раздела, материалов и мастера — ключей нет (а не undefined/null)", async () => {
+    const { buildProductJsonLd: build } = await loadJsonLd(false);
+    const ld = build(makeItem({ category: null, materials: [], maker: null })) as Record<string, any>;
+    expect(ld).not.toHaveProperty("category");
+    expect(ld).not.toHaveProperty("material");
+    expect(ld).not.toHaveProperty("brand");
+  });
+
+  it("снимок разметки для в наличии / в резерве / продано — одинаковая форма", async () => {
+    const { buildProductJsonLd: build } = await loadJsonLd(true);
+    const base = {
+      price_on_request: true,
+      price: null,
+      year_made_from: 1890,
+      year_made_to: 1890,
+    } as Partial<ItemDetail>;
+    const json = (status: ItemStatus) => JSON.stringify(build(makeItem({ ...base, status })), null, 2);
+    for (const status of ["in_stock", "reserved", "sold"] as const) {
+      expect(json(status)).toMatchSnapshot(status);
+    }
+    expect(json("reserved")).toBe(json("in_stock"));
+    expect(json("sold")).toBe(json("in_stock"));
   });
 });
 

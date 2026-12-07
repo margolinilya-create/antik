@@ -74,7 +74,7 @@ export const getItemBySlug = cache(async (slug: string): Promise<ItemDetail | nu
     .from("items")
     .select(
       `id, slug, title_ru, subtitle_ru, description_ru, condition, condition_note_ru,
-       provenance_ru, year_made_text, length_mm, height_mm, width_mm, depth_mm, diameter_mm,
+       provenance_ru, year_made_text, year_made_from, year_made_to, length_mm, height_mm, width_mm, depth_mm, diameter_mm,
        weight_g, price, currency, price_on_request, status, seo_title, seo_description,
        updated_at,
        category:categories(slug, name_ru),

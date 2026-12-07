@@ -195,7 +195,9 @@ lib/
   seo/robots.ts    текст robots.txt (Clean-param), noindex для *.vercel.app
   validation/testimonial.ts  Zod-схема отзыва
   redirects.ts     карта старых адресов → новые для 308 в proxy.ts (кеш 5 мин)
-  seo/jsonld.ts   Product+Offer, BreadcrumbList, Organization, FAQ
+  seo/jsonld.ts   Product (без Offer), BreadcrumbList, Organization, FAQ
+  seo/item-meta.ts  `<title>` и мета-описание карточки предмета (`itemMetaTitle`, `itemMetaDescription`,
+                  `truncateMeta`);  seo/title.ts  `stripBrand` — бренд в конце `seo_title` (§8)
   format/index.ts цена, размеры, подписи состояний и статусов
   site.ts env.ts notify.ts ratelimit.ts logger.ts utils.ts
   journal-art.ts journal-covers.ts
@@ -364,9 +366,20 @@ RLS включён везде (RLS-first). Публично читаются т�
 - Заголовки безопасности (`lib/security-headers.ts`): `X-Content-Type-Options: nosniff` везде;
   `X-Frame-Options: DENY` и `Content-Security-Policy: frame-ancestors 'none'` — только `/admin/*`
   и `/login`. Витрину во фрейме не закрываем: карта кликов и Вебвизор Метрики открывают её во фрейме.
-- Микроразметка в `lib/seo/jsonld.ts`: Product + Offer, BreadcrumbList,
+- Микроразметка в `lib/seo/jsonld.ts`: Product, BreadcrumbList,
   Organization / ArtGallery (`@id …/#gallery`) с агрегированным рейтингом, FAQPage,
   SearchAction.
+- **Карточка предмета: title, описание, Product.** `<title>` — `itemMetaTitle` (`lib/seo/item-meta.ts`):
+  `seo_title` владельца без бренда в конце (`stripBrand`, `lib/seo/title.ts`; им же — заголовок статьи
+  журнала), иначе название и раздел строчными, если раздела нет в названии и итог ≤ 55 символов
+  («Гейша, фарфор»); бренд добавляет только шаблон layout `%s — RELIQUA`. Описание — `itemMetaDescription`,
+  один текст для `description`, `og:description`, `twitter:description`: `seo_description`, иначе
+  `description_ru` от 120 символов (раньше `subtitle_ru` — «Фарфор» — перекрывал описание), иначе
+  предложения из фактов предмета; 120–160 символов, обрезка по концу предложения или слову с «…», без
+  цены, «магазина», доставки и «антикварный»; проданный начинается с «Продано», у резерва — пометка о резерве.
+  Product — **без Offer для любого статуса** (решение владельца: нет цены — нет Offer), с `@id`
+  `…/item/<slug>#product`, `url`, `itemCondition`, `productionDate` только для точного года; без `sku` и
+  `releaseDate`. Отчёт Search Console «Сниппеты товаров» поэтому ожидаемо красный — это цена решения.
 - `sitemap.ts` генерируется из БД; `robots.txt` — route handler (см. выше).
 - Пути с `\` или `%5C` — 308 на путь без них (`proxy.ts`, отдельная запись `matcher`). На Vercel
   такие адреса давали 500 (`MODULE_NOT_FOUND` в лаунчере) или дубль страницы (выкачено в прод

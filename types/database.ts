@@ -81,6 +81,8 @@ export interface ItemDetail {
   condition_note_ru: string | null;
   provenance_ru: string | null;
   year_made_text: string | null;
+  year_made_from: number | null;
+  year_made_to: number | null;
   length_mm: number | null;
   height_mm: number | null;
   width_mm: number | null;

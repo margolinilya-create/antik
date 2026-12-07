@@ -22,6 +22,7 @@ import { TrustBadges } from "@/components/marketing/TrustBadges";
 import { imageUrl } from "@/lib/supabase/storage";
 import { listRelatedItems } from "@/lib/queries/content";
 import { buildProductJsonLd } from "@/lib/seo/jsonld";
+import { itemMetaDescription, itemMetaTitle } from "@/lib/seo/item-meta";
 import type { ItemListRow } from "@/types/database";
 import {
   formatPrice,
@@ -50,15 +51,12 @@ export async function generateMetadata({
   const item = await getItemBySlug(slug);
   if (!item) return { title: "Предмет не найден", robots: { index: false, follow: false } };
 
-  const title = item.seo_title ?? item.title_ru;
-  const description =
-    item.seo_description ??
-    item.subtitle_ru ??
-    item.description_ru?.slice(0, 160) ??
-    "Антикварный предмет в наличии.";
+  // Бренд допишет шаблон layout («%s — RELIQUA»); один текст — для поиска, OG и Twitter (§8).
+  const title = itemMetaTitle(item);
+  const description = itemMetaDescription(item);
 
   return {
-    title: item.seo_title ? { absolute: item.seo_title } : title,
+    title,
     description,
     alternates: { canonical: `/item/${item.slug}` },
     openGraph: {
@@ -68,6 +66,11 @@ export async function generateMetadata({
       url: `/item/${item.slug}`,
       locale: "ru_RU",
       siteName: "RELIQUA",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
     },
   };
 }

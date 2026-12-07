@@ -2,64 +2,58 @@ import { env } from "@/lib/env";
 import { publicImageUrl } from "@/lib/supabase/storage";
 import { site } from "@/lib/site";
 import { messengerLinks } from "@/lib/messengers";
-import type { ItemDetail, ItemStatus } from "@/types/database";
+import { itemMetaDescription } from "@/lib/seo/item-meta";
+import type { ItemDetail } from "@/types/database";
 
-/** Map our status to a schema.org availability URL. */
-function availability(status: ItemStatus): string {
-  switch (status) {
-    case "in_stock":
-      return "https://schema.org/InStock";
-    case "reserved":
-      // A unique antique on hold is unavailable for purchase, not a pre-order.
-      return "https://schema.org/OutOfStock";
-    case "sold":
-      return "https://schema.org/SoldOut";
-    default:
-      return "https://schema.org/OutOfStock";
-  }
+/** Состояние предмета → schema.org itemCondition (на уровне Product: Offer у нас нет). */
+function itemCondition(condition: ItemDetail["condition"]): string | undefined {
+  if (!condition) return undefined;
+  return condition === "restored"
+    ? "https://schema.org/RefurbishedCondition"
+    : "https://schema.org/UsedCondition";
 }
 
-/** Product + Offer JSON-LD for a unique antique item. */
+/**
+ * Product JSON-LD уникального предмета — **без Offer для любого статуса** (решение владельца: цены нет —
+ * нет и Offer; Offer без `price` Google тоже считает ошибкой). Поэтому отчёт Google Search Console
+ * «Сниппеты товаров» ожидаемо помечает эти страницы: для расширенного сниппета товара Google нужен
+ * `offers`, `review` или `aggregateRating`, а честной формы без цены нет. На ранжирование это не влияет.
+ * Статус (в наличии / в резерве / продано) виден на странице. Нет `sku` (у уникальных предметов
+ * артикулов нет, §2.2) и `releaseDate` (ждёт дату, а у нас «конец XIX века»); `productionDate` —
+ * только точный год (`year_made_from === year_made_to`).
+ */
 export function buildProductJsonLd(item: ItemDetail) {
   const url = `${env.siteUrl}/item/${item.slug}`;
-  const hasPrice = !item.price_on_request && item.price != null;
-
-  // Google requires `price` (or priceSpecification) on an Offer. For
-  // "цена по запросу" items we omit the Offer entirely rather than emit an
-  // invalid price-less Offer — the Product stays valid, just without a price.
-  const offers = hasPrice
-    ? {
-        "@type": "Offer",
-        url,
-        price: item.price,
-        priceCurrency: item.currency,
-        availability: availability(item.status),
-        itemCondition:
-          item.condition === "restored"
-            ? "https://schema.org/RefurbishedCondition"
-            : "https://schema.org/UsedCondition",
-      }
-    : undefined;
 
   // Фото — с домена сайта (/media): Storage отвечает X-Robots-Tag: none.
   const images = item.images
     .map((img) => publicImageUrl(img.storage_path, 1200))
     .filter((u): u is string => u !== null);
 
+  // Полный текст владельца; без него — то же, что в мета-описании. Пустой строки не бывает.
+  const description = item.description_ru?.replace(/\s+/g, " ").trim() || itemMetaDescription(item);
+  const condition = itemCondition(item.condition);
+  const material = item.materials.map((m) => m.name_ru).join(", ");
+  const exactYear =
+    item.year_made_from != null && item.year_made_from === item.year_made_to
+      ? String(item.year_made_from)
+      : null;
+
   return {
     "@context": "https://schema.org",
     "@type": "Product",
+    "@id": `${url}#product`,
+    url,
     name: item.title_ru,
-    description: item.seo_description ?? item.subtitle_ru ?? item.description_ru ?? "",
+    ...(description ? { description } : {}),
     ...(images.length > 0 ? { image: images } : {}),
-    sku: item.id,
-    category: item.category?.name_ru,
-    material: item.materials.map((m) => m.name_ru).join(", ") || undefined,
+    ...(item.category ? { category: item.category.name_ru } : {}),
+    ...(material ? { material } : {}),
     ...(item.maker
       ? { brand: { "@type": "Brand", name: item.maker.name_ru } }
       : {}),
-    ...(item.year_made_text ? { releaseDate: item.year_made_text } : {}),
-    ...(offers ? { offers } : {}),
+    ...(condition ? { itemCondition: condition } : {}),
+    ...(/^\d{4}$/.test(exactYear ?? "") ? { productionDate: exactYear } : {}),
   };
 }
 

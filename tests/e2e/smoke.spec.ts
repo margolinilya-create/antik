@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { firstItemPath, searchableTerm } from "./helpers";
+import { firstItemPath, firstJournalPath, searchableTerm } from "./helpers";
 
 test("home renders hero, nav and item cards", async ({ page }) => {
   await page.goto("/");
@@ -25,9 +25,47 @@ test("item page has price and valid Product JSON-LD", async ({ page }) => {
   const joined = blocks.join("\n");
   expect(joined).toContain('"Product"');
   expect(joined).toContain('"BreadcrumbList"');
-  // Offer требует цены: у предметов «цена по запросу» его намеренно нет.
-  const onRequest = await page.getByText("Цена по запросу").count();
-  if (onRequest === 0) expect(joined).toContain('"Offer"');
+});
+
+test("item page: one <title> with the brand once, meta description 120–160, Product without Offer", async ({ page }) => {
+  const path = await firstItemPath(page);
+  await page.goto(path);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+  const titles = await page.locator("title:not(svg title)").allTextContents();
+  expect(titles).toHaveLength(1);
+  expect(titles[0]).toMatch(/ — RELIQUA$/);
+  expect(titles[0].match(/RELIQUA/g)).toHaveLength(1);
+
+  const descriptions = page.locator('meta[name="description"]');
+  await expect(descriptions).toHaveCount(1);
+  const description = (await descriptions.getAttribute("content")) ?? "";
+  // Описания снимка длинные: 120–160 символов, обрезка по слову, без цены и «магазина».
+  expect(description.length).toBeGreaterThanOrEqual(120);
+  expect(description.length).toBeLessThanOrEqual(160);
+  expect(description).not.toMatch(/магазин|доставк|₽/i);
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", description);
+  await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute("content", description);
+
+  const products = (await page.locator('script[type="application/ld+json"]').allTextContents())
+    .map((t) => JSON.parse(t) as Record<string, unknown>)
+    .filter((ld) => ld["@type"] === "Product");
+  expect(products).toHaveLength(1);
+  const product = products[0];
+  expect(product).not.toHaveProperty("offers");
+  expect(product).not.toHaveProperty("sku");
+  expect(product).not.toHaveProperty("releaseDate");
+  expect(String(product.description ?? "").length).toBeGreaterThan(0);
+  expect(product.url).toBe(new URL(path, page.url()).href);
+  expect(product["@id"]).toBe(`${product.url}#product`);
+});
+
+test("journal article title carries the brand exactly once", async ({ page }) => {
+  await page.goto(await firstJournalPath(page));
+  const titles = await page.locator("title:not(svg title)").allTextContents();
+  expect(titles).toHaveLength(1);
+  expect(titles[0]).toMatch(/ — RELIQUA$/);
+  expect(titles[0].match(/RELIQUA/g)).toHaveLength(1);
 });
 
 test("brands index lists 20 brands", async ({ page }) => {

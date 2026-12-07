@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { RichText } from "@/components/content/RichText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildArticleJsonLd } from "@/lib/seo/jsonld";
+import { stripBrand } from "@/lib/seo/title";
 import { JournalCover } from "@/components/journal/JournalCover";
 import { journalTheme, readingMinutes } from "@/lib/journal-art";
 import { coverFor } from "@/lib/journal-covers";
@@ -29,7 +30,8 @@ export async function generateMetadata({
   const post = await getJournalPost(slug);
   if (!post) return { title: "Статья не найдена", robots: { index: false, follow: false } };
   return {
-    title: post.seo_title ?? post.title_ru,
+    // Бренд в конце seo_title снимаем: его допишет шаблон layout, иначе «… | RELIQUA — RELIQUA».
+    title: (post.seo_title && stripBrand(post.seo_title)) || post.title_ru,
     description: post.seo_description ?? post.excerpt_ru ?? undefined,
     alternates: { canonical: `/journal/${slug}` },
     openGraph: {
