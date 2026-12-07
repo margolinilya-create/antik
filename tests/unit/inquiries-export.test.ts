@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const owner = vi.hoisted(() => ({ fn: vi.fn() }));
+vi.mock("@/lib/logger", () => ({ logError: vi.fn() }));
 vi.mock("@/lib/supabase/auth", async () => {
   const real = await vi.importActual<typeof import("@/lib/supabase/auth")>("@/lib/supabase/auth");
   return { AdminAccessError: real.AdminAccessError, ensureOwner: owner.fn };

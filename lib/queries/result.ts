@@ -50,6 +50,18 @@ export function mustMaybe<T>(scope: string, result: QueryResult<T>): T | null {
   return result.data ?? null;
 }
 
+/**
+ * Страница списка с `.range()` и `count`: строки или исключение. PGRST103 — страница за концом
+ * списка (адрес `?page=` больше последней): не сбой, а пустая страница.
+ */
+export function mustPage<T>(
+  scope: string,
+  result: QueryResult<T[]> & { count?: number | null },
+): { rows: T[]; total: number } {
+  if (result.error?.code === "PGRST103") return { rows: [], total: result.count ?? 0 };
+  return { rows: must(scope, result), total: result.count ?? 0 };
+}
+
 /** Один запрос PostgREST отдаёт не больше 1000 строк (`max_rows`) — длинные списки читаем пачками. */
 const PAGE_SIZE = 1000;
 
@@ -58,8 +70,11 @@ export const SITEMAP_ROW_LIMIT = 50_000;
 
 /**
  * Весь список постранично: `page(from, to)` — запрос в устойчивом порядке с `.range(from, to)`.
- * Читает до неполной страницы. Ошибка любой страницы или выход за `max` — исключение:
- * лучше отказ, чем молча усечённый список (sitemap, выгрузки CSV).
+ * Читает до **пустой** страницы, а не до неполной: `max_rows` сервера может быть меньше
+ * PAGE_SIZE, и неполная страница ещё не конец списка. Следующая страница начинается сразу за
+ * полученными строками. Запрашивает не больше `max + 1` строк: ровно `max` — полный список,
+ * `max + 1` — отказ. Ошибка любой страницы или выход за `max` — исключение: лучше отказ, чем
+ * молча усечённый список (sitemap, выгрузки CSV).
  */
 export async function fetchAllRows<T>(
   scope: string,
@@ -67,10 +82,15 @@ export async function fetchAllRows<T>(
   max = 20000,
 ): Promise<T[]> {
   const out: T[] = [];
-  for (let from = 0; from < max; from += PAGE_SIZE) {
-    const batch = must(scope, await page(from, Math.min(from + PAGE_SIZE, max) - 1)) as T[];
+  for (;;) {
+    const from = out.length;
+    const batch = must(scope, await page(from, Math.min(from + PAGE_SIZE, max + 1) - 1)) as T[];
+    if (batch.length === 0) return out;
     out.push(...batch);
-    if (batch.length < PAGE_SIZE) return out;
+    if (out.length > max) {
+      const error = new QueryError(scope, "ROW_LIMIT", new Error(`more than ${max} rows`));
+      logError(error, { scope, code: "ROW_LIMIT", limit: max });
+      throw error;
+    }
   }
-  return fail(scope, "ROW_LIMIT", new Error(`more than ${max} rows`));
 }

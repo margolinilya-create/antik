@@ -1,10 +1,9 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
-import { logError } from "@/lib/logger";
 import { likePattern } from "@/lib/admin/search";
 import { pageRange, type PageResult } from "@/lib/pagination";
-import { fetchAllRows } from "@/lib/queries/result";
+import { fetchAllRows, mustPage, type QueryResult } from "@/lib/queries/result";
 import { parseStoredAttribution } from "@/lib/attribution-schema";
 import type { Attribution } from "@/lib/attribution";
 
@@ -36,12 +35,16 @@ export async function listSubscribers(
   if (!isSupabaseConfigured) return { rows: [], total: 0 };
   const supabase = await createClient();
   const { from, to } = pageRange(f.page ?? 1, SUBSCRIBERS_PAGE_SIZE);
-  let q = supabase.from("subscribers").select(COLUMNS, { count: "exact" }).order("created_at", { ascending: false });
+  let q = supabase
+    .from("subscribers")
+    .select(COLUMNS, { count: "exact" })
+    .order("created_at", { ascending: false })
+    // Последний ключ — уникальный: подписчики с одинаковой датой не повторяются между страницами.
+    .order("id");
   const like = likePattern(f.q);
   if (like) q = q.ilike("email", like);
-  const { data, error, count } = await q.range(from, to);
-  if (error && error.code !== "PGRST103") logError(error.message, { scope: "listSubscribers", code: error.code });
-  return { rows: ((data as Record<string, unknown>[]) ?? []).map(toSubscriber), total: count ?? 0 };
+  const page = mustPage("listSubscribers", (await q.range(from, to)) as QueryResult<Record<string, unknown>[]>);
+  return { rows: page.rows.map(toSubscriber), total: page.total };
 }
 
 export async function listSubscribersForExport(): Promise<AdminSubscriber[]> {

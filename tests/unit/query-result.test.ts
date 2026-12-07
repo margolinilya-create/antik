@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const logError = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/logger", () => ({ logError }));
 
-import { QueryError, fetchAllRows, must, mustMaybe } from "@/lib/queries/result";
+import { QueryError, fetchAllRows, must, mustMaybe, mustPage } from "@/lib/queries/result";
 
 beforeEach(() => {
   logError.mockClear();
@@ -67,38 +67,100 @@ describe("mustMaybe — поиск одной строки", () => {
 });
 
 describe("fetchAllRows — чтение постранично", () => {
-  it("склеивает страницы по порядку и останавливается на неполной", async () => {
+  it("0 строк — пустой список после одного запроса", async () => {
+    const page = vi.fn().mockResolvedValue({ data: [], error: null });
+    expect(await fetchAllRows("items.slugs", page)).toEqual([]);
+    expect(page).toHaveBeenCalledTimes(1);
+    expect(page).toHaveBeenNthCalledWith(1, 0, 999);
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it("неполная первая страница — читает дальше до пустой (max_rows сервера мог быть меньше)", async () => {
+    const page = vi
+      .fn()
+      .mockResolvedValueOnce({ data: rows(3), error: null })
+      .mockResolvedValueOnce({ data: [], error: null });
+    const out = await fetchAllRows<{ i: number }>("items.slugs", page);
+    expect(out.map((r) => r.i)).toEqual([0, 1, 2]);
+    expect(page).toHaveBeenCalledTimes(2);
+    expect(page).toHaveBeenNthCalledWith(2, 3, 1002);
+  });
+
+  it("сервер режет страницы до 100 строк — список всё равно полный и по порядку", async () => {
+    const all = rows(250);
+    const page = vi.fn(async (from: number, to: number) => ({
+      data: all.slice(from, Math.min(to + 1, from + 100)),
+      error: null,
+    }));
+    const out = await fetchAllRows<{ i: number }>("items.slugs", page, 50_000);
+    expect(out.map((r) => r.i)).toEqual(all.map((r) => r.i));
+    expect(page.mock.calls.map(([from]) => from)).toEqual([0, 100, 200, 250]);
+  });
+
+  it("склеивает полные страницы по порядку", async () => {
     const page = vi
       .fn()
       .mockResolvedValueOnce({ data: rows(1000), error: null })
       .mockResolvedValueOnce({ data: rows(1000, 1000), error: null })
-      .mockResolvedValueOnce({ data: rows(3, 2000), error: null });
+      .mockResolvedValueOnce({ data: rows(3, 2000), error: null })
+      .mockResolvedValueOnce({ data: [], error: null });
     const out = await fetchAllRows<{ i: number }>("items.slugs", page, 50_000);
-    expect(out).toHaveLength(2003);
     expect(out.map((r) => r.i)).toEqual(rows(2003).map((r) => r.i));
-    expect(page).toHaveBeenCalledTimes(3);
     expect(page).toHaveBeenNthCalledWith(1, 0, 999);
     expect(page).toHaveBeenNthCalledWith(3, 2000, 2999);
+    expect(page).toHaveBeenNthCalledWith(4, 2003, 3002);
   });
 
-  it("пустая первая страница — пустой список", async () => {
-    const page = vi.fn().mockResolvedValue({ data: [], error: null });
-    expect(await fetchAllRows("items.slugs", page)).toEqual([]);
-    expect(page).toHaveBeenCalledTimes(1);
+  it("ровно max строк — полный список, не отказ", async () => {
+    const all = rows(2500);
+    const page = vi.fn(async (from: number, to: number) => ({ data: all.slice(from, to + 1), error: null }));
+    const out = await fetchAllRows<{ i: number }>("items.slugs", page, 2500);
+    expect(out).toHaveLength(2500);
+    // Последний запрос — одна строка сверх лимита: её нет, значит список полный.
+    expect(page).toHaveBeenLastCalledWith(2500, 2500);
+    expect(logError).not.toHaveBeenCalled();
   });
 
-  it("ошибка страницы — QueryError, а не частичный результат", async () => {
+  it("max + 1 строк — исключение ROW_LIMIT, в логе scope, код и лимит", async () => {
+    const all = rows(2501);
+    const page = vi.fn(async (from: number, to: number) => ({ data: all.slice(from, to + 1), error: null }));
+    await expect(fetchAllRows("items.slugs", page, 2500)).rejects.toMatchObject({
+      scope: "items.slugs",
+      code: "ROW_LIMIT",
+    });
+    // Больше max + 1 строк не запрашиваем.
+    expect(page.mock.calls.at(-1)).toEqual([2000, 2500]);
+    expect(logError).toHaveBeenCalledTimes(1);
+    expect(logError.mock.calls[0][1]).toEqual({ scope: "items.slugs", code: "ROW_LIMIT", limit: 2500 });
+  });
+
+  it("ошибка второй страницы — QueryError, ничего не возвращается", async () => {
     const page = vi
       .fn()
       .mockResolvedValueOnce({ data: rows(1000), error: null })
       .mockResolvedValueOnce({ data: null, error: { code: "57014", message: "timeout" } });
     await expect(fetchAllRows("items.slugs", page)).rejects.toMatchObject({ scope: "items.slugs", code: "57014" });
+    expect(page).toHaveBeenCalledTimes(2);
     expect(logError).toHaveBeenCalledTimes(1);
   });
+});
 
-  it("больше лимита — исключение, а не усечённый список", async () => {
-    const page = vi.fn().mockResolvedValue({ data: rows(1000), error: null });
-    await expect(fetchAllRows("items.slugs", page, 3000)).rejects.toMatchObject({ scope: "items.slugs", code: "ROW_LIMIT" });
-    expect(page).toHaveBeenCalledTimes(3);
+describe("mustPage — страница списка админки", () => {
+  it("строки и total из count", () => {
+    expect(mustPage("t.page", { data: [{ a: 1 }], error: null, count: 7 })).toEqual({ rows: [{ a: 1 }], total: 7 });
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it("PGRST103 (страница за концом) — пустая страница без записи в лог", () => {
+    expect(mustPage("t.page", { data: null, error: { code: "PGRST103", message: "range" }, count: 40 })).toEqual({
+      rows: [],
+      total: 40,
+    });
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it("любой другой сбой — QueryError и одна запись в лог", () => {
+    expect(() => mustPage("t.page", { data: null, error: { code: "57014", message: "timeout" } })).toThrow(QueryError);
+    expect(logError).toHaveBeenCalledTimes(1);
   });
 });

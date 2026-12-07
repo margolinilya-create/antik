@@ -92,7 +92,7 @@ describe("getItemForEdit — фото в порядке витрины", () => {
         ],
       },
     };
-    const item = await getItemForEdit("i1");
+    const item = await getItemForEdit("71000000-0000-4000-8000-000000000001");
     expect(item?.images.map((i) => i.id)).toEqual(["b", "a"]);
   });
 });

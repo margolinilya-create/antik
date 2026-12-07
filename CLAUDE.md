@@ -127,6 +127,7 @@ app/
                          subscribers/export/route.ts — CSV (только `owner`)
     actions.ts           все server actions админки
                          (loading.tsx в админке нет и не будет — §10; индикатор перехода — в AdminNav)
+    error.tsx            экран «Не удалось загрузить данные» при сбое чтения из БД (меню остаётся) — §10
   (auth)/login/          вход владельца
   (auth)/layout.tsx      страж счётчиков (AnalyticsGuard) для /login
   api/revalidate/        on-demand ISR по Supabase DB-webhook (секрет в x-revalidate-secret)
@@ -168,8 +169,9 @@ lib/
              только сервер), static.ts (сборка; таймаут запроса 8 с), storage.ts (URL картинок),
              auth.ts (`ensureAdmin` / `ensureOwner` для actions и route handlers)
   queries/   items.ts, content.ts, taxonomy.ts, makers.ts, admin.ts, admin-journal.ts,
-             admin-subscribers.ts; result.ts — «сбой или строки нет» (`must`, `mustMaybe`,
-             `QueryError`) и пейджер `fetchAllRows` (sitemap, выгрузки CSV) — §8
+             admin-subscribers.ts; result.ts — «сбой или строки нет» (`must`, `mustMaybe`, `mustPage`,
+             `QueryError`) и пейджер `fetchAllRows` (sitemap, выгрузки CSV; читает до пустой страницы,
+             ровно `max` строк — полный список, `max + 1` — отказ `ROW_LIMIT`) — §8
   validation/ item.ts, inquiry.ts, journal.ts, taxonomy.ts (поля мастера), text.ts (Zod-схемы)
   cart/store.ts, favorites/store.ts   (Zustand + localStorage)
   admin/     revalidate, labels, ids, search, access, journal, reservation, inquiry-csv,
@@ -543,6 +545,12 @@ first-touch». Любое изменение выбора — событие `re
   перехода, приостановленного внутри уже показанной границы, и страница (новое фото, снятый
   резерв, переход после «Создать») не менялась до следующего клика. Индикатор перехода —
   `useLinkStatus` в `AdminNav`; юнит-тест `page-spinner.test.ts` не даёт вернуть `loading.tsx`.
+- **Сбой чтения — не «пусто».** Чтения админки (`lib/queries/admin*.ts`) идут через `lib/queries/result.ts`,
+  как витрина (§8): упавший запрос — `QueryError` (одна запись в лог) и экран `admin/error.tsx`
+  «Не удалось загрузить данные» с кнопкой «Повторить», меню на месте; «строки нет» — 404, страница за концом
+  списка (PGRST103) — пустая. Иначе форма предмета без справочников при сохранении снимала бы с предмета
+  классификацию. Исключение — предметы заявок (RPC `inquiry_linked_items`): при сбое инбокс виден, над
+  списком баннер, резерв у заявок без кнопок. Списки страниц сортируются с последним ключом `id`.
 - **Ошибки действий.** PostgREST не считает ошибкой update / delete, не задевший ни одной строки (RLS,
   устаревший id), поэтому действие по одной строке просит точный счёт (`{ count: "exact" }` или
   `.select()`) и при нуле отвечает «… не найден(а) — обновите страницу.», без ревалидации; id из клиента

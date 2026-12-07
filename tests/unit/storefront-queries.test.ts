@@ -243,11 +243,12 @@ describe("listBrands — два запроса", () => {
     state.respond = (c) => {
       if (c[0][1] === "makers") return ok(makers);
       const range = c.find(([n]) => n === "range") as Call;
-      return ok(range[1] === 0 ? page(0, 1000) : page(1000, 1));
+      return ok(range[1] === 0 ? page(0, 1000) : range[1] === 1000 ? page(1000, 1) : []);
     };
     expect(await listBrands()).toEqual([{ ...makers[0], item_count: 501 }]);
     const itemChains = state.chains.filter((c) => c[0][1] === "items");
-    expect(itemChains).toHaveLength(2);
+    // Две страницы со строками и одна пустая: пейджер читает до пустой.
+    expect(itemChains).toHaveLength(3);
     expect(itemChains.every((c) => has(c, "order", "id"))).toBe(true);
   });
 });
@@ -304,21 +305,39 @@ describe("списки для sitemap и generateStaticParams — постран
     state.respond = (c) => {
       const range = c.find(([n]) => n === "range") as Call;
       const from = range[1] as number;
-      const n = from === 0 ? 1000 : 7;
+      const n = from === 0 ? 1000 : from === 1000 ? 7 : 0;
       return ok(Array.from({ length: n }, (_, i) => ({ slug: `s${from + i}`, updated_at: "2026-12-06" })));
     };
     expect(await run()).toHaveLength(1007);
-    expect(state.chains).toHaveLength(2);
+    // Две страницы со строками и одна пустая: пейджер читает до пустой.
+    expect(state.chains).toHaveLength(3);
     expect(state.chains.every((c) => has(c, "order", "slug"))).toBe(true);
   });
 
   it.each(slugLists)("%s — больше 50 000 строк — исключение, а не усечённый список", async (_n, run) => {
     state.respond = () => ok(Array.from({ length: 1000 }, (_, i) => ({ slug: `s${i}`, updated_at: "x" })));
     await expect(run()).rejects.toMatchObject({ code: "ROW_LIMIT" });
-    expect(state.chains).toHaveLength(50);
+    // 50 полных страниц и запрос одной строки сверх лимита (max + 1).
+    expect(state.chains).toHaveLength(51);
   });
 });
 
 it("listTaxonomyTerms удалён — у него не было ни одного вызова", () => {
   expect("listTaxonomyTerms" in taxonomy).toBe(false);
+});
+
+describe("scope в журнале — у каждого запроса свой", () => {
+  it("бренд-мастер (makers.ts) и справочник «мастера» (taxonomy.ts) пишут разные scope", async () => {
+    state.respond = () => DB_DOWN;
+    const runs = [
+      () => getMakerBySlug("kuznetsov"),
+      () => getTaxonomyTerm("makers", "kuznetsov"),
+      () => getBrandSlugs(),
+      () => getTaxonomySlugs("makers"),
+    ];
+    const scopes: string[] = [];
+    for (const run of runs) scopes.push(((await run().catch((e: unknown) => e)) as QueryError).scope);
+    expect(scopes.every(Boolean)).toBe(true);
+    expect(new Set(scopes).size).toBe(runs.length);
+  });
 });

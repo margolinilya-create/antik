@@ -1,7 +1,7 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
-import { logError } from "@/lib/logger";
+import { must, mustMaybe } from "@/lib/queries/result";
 
 export interface AdminJournalRow {
   id: string;
@@ -24,25 +24,25 @@ export interface AdminJournalEdit extends AdminJournalRow {
 export async function listAdminJournal(): Promise<AdminJournalRow[]> {
   if (!isSupabaseConfigured) return [];
   const supabase = await createClient();
-  const { data, error } = await supabase
+  const result = await supabase
     .from("journal_posts")
     .select("id, slug, title_ru, published_at, is_featured, cover_path, updated_at")
     .order("published_at", { ascending: false, nullsFirst: true })
     .order("updated_at", { ascending: false });
-  if (error) logError(error.message, { scope: "listAdminJournal", code: error.code });
-  return (data as AdminJournalRow[] | null) ?? [];
+  // Сбой — исключение (экран ошибки админки), а не «Статей пока нет».
+  return must("listAdminJournal", result) as AdminJournalRow[];
 }
 
+/** Статья для правки: `null` — статьи нет (404); сбой БД — исключение. */
 export async function getJournalForEdit(id: string): Promise<AdminJournalEdit | null> {
   if (!isSupabaseConfigured) return null;
   const supabase = await createClient();
-  const { data, error } = await supabase
+  const result = await supabase
     .from("journal_posts")
     .select(
       "id, slug, title_ru, excerpt_ru, body_ru, cover_path, seo_title, seo_description, is_featured, published_at, updated_at",
     )
     .eq("id", id)
     .maybeSingle();
-  if (error) logError(error.message, { scope: "getJournalForEdit", code: error.code });
-  return (data as AdminJournalEdit | null) ?? null;
+  return mustMaybe("getJournalForEdit", result) as AdminJournalEdit | null;
 }

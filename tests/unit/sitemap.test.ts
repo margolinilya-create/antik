@@ -35,22 +35,23 @@ import sitemap from "@/app/sitemap";
 const table = (c: Call[]) => c[0][1] as string;
 const rangeFrom = (c: Call[]) => (c.find(([n]) => n === "range")?.[1] as number | undefined) ?? 0;
 
-/** Ответ «БД жива»: по одной записи в каждой таблице, у предметов — две страницы. */
+/** Ответ «БД жива»: по одной записи в каждой таблице, у предметов — две страницы; дальше пусто. */
 function healthy(c: Call[]): Res {
   switch (table(c)) {
     case "items": {
       const from = rangeFrom(c);
-      const n = from === 0 ? 1000 : 2;
+      // Как настоящий сервер: строки кончаются — страница пустая (пейджер читает до пустой).
+      const n = from === 0 ? 1000 : from === 1000 ? 2 : 0;
       return { data: Array.from({ length: n }, (_, i) => ({ slug: `item-${from + i}`, updated_at: "2026-12-06T10:00:00Z" })), error: null };
     }
     case "categories":
-      return { data: [{ slug: "farfor" }], error: null };
+      return { data: rangeFrom(c) === 0 ? [{ slug: "farfor" }] : [], error: null };
     case "eras":
-      return { data: [{ slug: "modern" }], error: null };
+      return { data: rangeFrom(c) === 0 ? [{ slug: "modern" }] : [], error: null };
     case "makers":
-      return { data: [{ slug: "kuznetsov" }], error: null };
+      return { data: rangeFrom(c) === 0 ? [{ slug: "kuznetsov" }] : [], error: null };
     case "journal_posts":
-      return { data: [{ slug: "kak-otlichit" }], error: null };
+      return { data: rangeFrom(c) === 0 ? [{ slug: "kak-otlichit" }] : [], error: null };
     default:
       return { data: [], error: null };
   }

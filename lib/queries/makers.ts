@@ -76,7 +76,7 @@ export const getMakerBySlug = cache(async (slug: string): Promise<Maker | null> 
     .select(SELECT)
     .eq("slug", slug)
     .maybeSingle();
-  return mustMaybe("makers.bySlug", result) as Maker | null;
+  return mustMaybe("makers.brandBySlug", result) as Maker | null;
 });
 
 /** Brand slugs (with a profile) for generateStaticParams / sitemap — постранично, без усечения. */
@@ -84,7 +84,7 @@ export async function getBrandSlugs(): Promise<string[]> {
   if (!isSupabaseConfigured) return [];
   const supabase = createStaticClient();
   const rows = await fetchAllRows<{ slug: string }>(
-    "makers.slugs",
+    "makers.brandSlugs",
     (from, to) =>
       supabase
         .from("makers")

@@ -11,16 +11,19 @@ import { likePattern } from "@/lib/admin/search";
 import { orderImages } from "@/lib/images/order";
 import { pageRange, type PageResult } from "@/lib/pagination";
 import { isUuid } from "@/lib/admin/ids";
-import { fetchAllRows } from "@/lib/queries/result";
-
-type QueryError = { message?: string; code?: string } | null | undefined;
+import { errorCode } from "@/lib/log-code";
+import { fetchAllRows, must, mustMaybe, mustPage, type QueryResult } from "@/lib/queries/result";
 
 /**
- * Ошибка запроса админки — в лог (иначе страница молча показывает пустой список,
- * например если код выкатили раньше миграции). Страница при этом не падает.
+ * Чтения админки решают «сбой или пусто» так же, как витрина (`lib/queries/result.ts`, CLAUDE.md
+ * §8): сбой запроса — исключение `QueryError` (одна запись в лог: scope и код), страница админки
+ * показывает свой экран ошибки (`app/(admin)/admin/error.tsx`). Пустой список и «строки нет» —
+ * обычный ответ. Без env — пустое значение, как раньше.
  */
-function logQueryError(scope: string, error: QueryError): void {
-  if (error) logError(error.message ?? "query failed", { scope, code: error.code });
+
+/** Счётчик `select("*", { count: "exact", head: true })`: число или исключение (строк нет вовсе). */
+function mustCount(scope: string, result: { count: number | null; error: QueryResult<unknown>["error"] }): number {
+  return must(scope, { data: result.count, error: result.error });
 }
 
 export interface AdminItemRow {
@@ -98,14 +101,14 @@ export async function listAdminItems(
       "id, slug, title_ru, status, price, currency, updated_at, images:item_images(storage_path, is_primary, sort_order)",
       { count: "exact" },
     )
-    .order("updated_at", { ascending: false });
+    .order("updated_at", { ascending: false })
+    // Последний ключ — уникальный: строки с одинаковым updated_at не повторяются между страницами.
+    .order("id");
   if (f.status && ITEM_STATUSES.includes(f.status as ItemStatus)) query = query.eq("status", f.status);
   const like = likePattern(f.q);
   if (like) query = query.ilike("title_ru", like);
-  const { data, error, count } = await query.range(from, to);
-  // PGRST103 — страница за концом списка: не сбой, страница покажет пустой список.
-  if (error?.code !== "PGRST103") logQueryError("listAdminItems", error);
-  const rows = ((data as Record<string, unknown>[]) ?? []).map((r) => {
+  const page = mustPage("listAdminItems", (await query.range(from, to)) as QueryResult<Record<string, unknown>[]>);
+  const rows = page.rows.map((r) => {
     const imgs = (r.images as { storage_path: string; is_primary: boolean; sort_order: number }[]) ?? [];
     const cover = orderImages(imgs)[0] ?? null;
     return {
@@ -119,13 +122,16 @@ export async function listAdminItems(
       image: cover?.storage_path ?? null,
     };
   });
-  return { rows, total: count ?? 0 };
+  return { rows, total: page.total };
 }
 
+/** Предмет для правки: `null` — предмета нет (404); сбой БД — исключение. */
 export async function getItemForEdit(id: string): Promise<AdminItemEdit | null> {
   if (!isSupabaseConfigured) return null;
+  // Не-uuid в адресе — «нет такого предмета», а не ошибка Postgres 22P02.
+  if (!isUuid(id)) return null;
   const supabase = await createClient();
-  const { data, error } = await supabase
+  const result = await supabase
     .from("items")
     .select(
       `*,
@@ -134,12 +140,10 @@ export async function getItemForEdit(id: string): Promise<AdminItemEdit | null> 
        images:item_images(id, storage_path, alt_ru, width, height, sort_order, is_primary)`,
     )
     .eq("id", id)
-    .single();
-  // PGRST116 — строки нет: это «не найдено», а не сбой.
-  if (error?.code !== "PGRST116") logQueryError("getItemForEdit", error);
-  if (error || !data) return null;
+    .maybeSingle();
+  const row = mustMaybe("getItemForEdit", result) as Record<string, unknown> | null;
+  if (!row) return null;
 
-  const row = data as Record<string, unknown>;
   return {
     ...(row as object),
     material_ids: ((row.material_ids as { material_id: string }[]) ?? []).map(
@@ -163,23 +167,22 @@ export async function getTaxonomyOptions(): Promise<{
   if (!isSupabaseConfigured) return empty;
   const supabase = await createClient();
   const sel = "id, slug, name_ru";
+  // Сбой любого списка — исключение: форма с пустыми списками при сохранении сняла бы с
+  // предмета категорию, эпоху, мастера, материалы и техники.
+  const read = (t: TaxonomyTable) =>
+    supabase
+      .from(t)
+      .select(sel)
+      .order("sort_order")
+      .then((r) => must(`getTaxonomyOptions.${t}`, r) as TaxonomyOption[]);
   const [categories, eras, makers, materials, techniques] = await Promise.all([
-    supabase.from("categories").select(sel).order("sort_order"),
-    supabase.from("eras").select(sel).order("sort_order"),
-    supabase.from("makers").select(sel).order("sort_order"),
-    supabase.from("materials").select(sel).order("sort_order"),
-    supabase.from("techniques").select(sel).order("sort_order"),
+    read("categories"),
+    read("eras"),
+    read("makers"),
+    read("materials"),
+    read("techniques"),
   ]);
-  for (const r of [categories, eras, makers, materials, techniques]) {
-    logQueryError("getTaxonomyOptions", r.error);
-  }
-  return {
-    categories: (categories.data as TaxonomyOption[]) ?? [],
-    eras: (eras.data as TaxonomyOption[]) ?? [],
-    makers: (makers.data as TaxonomyOption[]) ?? [],
-    materials: (materials.data as TaxonomyOption[]) ?? [],
-    techniques: (techniques.data as TaxonomyOption[]) ?? [],
-  };
+  return { categories, eras, makers, materials, techniques };
 }
 
 export interface InquirySnapshotItem {
@@ -270,12 +273,6 @@ const INQUIRY_COLUMNS = `id, item_id, type, status, customer_name, phone, email,
   message_ru, offer_amount, admin_note, total_estimate, items_snapshot,
   source, attribution, created_at, item:items(title_ru, slug)`;
 
-/**
- * Выгрузки читают пачками через общий пейджер (`lib/queries/result.ts`): ошибка пачки или выход
- * за лимит строк — исключение, а не молча усечённый или частичный CSV.
- */
-export { fetchAllRows, QueryError as ExportIncompleteError } from "@/lib/queries/result";
-
 interface LinkedItemRow {
   inquiry_id: string;
   item_id: string;
@@ -285,38 +282,47 @@ interface LinkedItemRow {
   reserved_here: boolean;
 }
 
-/** Предметы заявок страницы — одним вызовом RPC, источник правды для резерва. */
+/**
+ * Предметы заявок страницы — одним вызовом RPC, источник правды для резерва. Сбой RPC не прячет
+ * инбокс: заявки остаются, `failed` поднимает баннер, а резерв у заявок недоступен.
+ */
 async function attachLinkedItems(
   supabase: Awaited<ReturnType<typeof createClient>>,
   rows: AdminInquiry[],
-): Promise<AdminInquiry[]> {
-  if (rows.length === 0) return rows;
+): Promise<{ rows: AdminInquiry[]; failed: boolean }> {
+  if (rows.length === 0) return { rows, failed: false };
   const { data, error } = await supabase.rpc("inquiry_linked_items", { p_inquiry_ids: rows.map((r) => r.id) });
-  logQueryError("inquiryLinkedItems", error);
+  if (error || !Array.isArray(data)) {
+    logError("inquiry_linked_items failed", { scope: "inquiryLinkedItems", code: errorCode(error) });
+    return { rows, failed: true };
+  }
   const byInquiry = new Map<string, LinkedItem[]>();
-  for (const r of (data as LinkedItemRow[] | null) ?? []) {
+  for (const r of data as LinkedItemRow[]) {
     const linked: LinkedItem = {
       id: r.item_id, slug: r.slug, title_ru: r.title_ru, status: r.status, reserved_here: r.reserved_here,
     };
     byInquiry.set(r.inquiry_id, [...(byInquiry.get(r.inquiry_id) ?? []), linked]);
   }
-  return rows.map((r) => ({ ...r, linked_items: byInquiry.get(r.id) ?? [] }));
+  return { rows: rows.map((r) => ({ ...r, linked_items: byInquiry.get(r.id) ?? [] })), failed: false };
 }
 
-export async function listInquiries(f: InquiryFilters = {}): Promise<PageResult<AdminInquiry>> {
-  if (!isSupabaseConfigured) return { rows: [], total: 0 };
+/** Страница инбокса. `linkedItemsFailed` — предметы заявок не загрузились (резерв недоступен). */
+export type InquiryPage = PageResult<AdminInquiry> & { linkedItemsFailed: boolean };
+
+export async function listInquiries(f: InquiryFilters = {}): Promise<InquiryPage> {
+  if (!isSupabaseConfigured) return { rows: [], total: 0, linkedItemsFailed: false };
   const supabase = await createClient();
   const { from, to } = pageRange(f.page ?? 1, INQUIRIES_PAGE_SIZE);
   let q = supabase
     .from("inquiries")
     .select(INQUIRY_COLUMNS, { count: "exact" })
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: false })
+    .order("id");
   if (f.status) q = q.eq("status", f.status);
   if (f.type) q = q.eq("type", f.type);
-  const { data, error, count } = await q.range(from, to);
-  if (error?.code !== "PGRST103") logQueryError("listInquiries", error);
-  const rows = ((data as Record<string, unknown>[]) ?? []).map(toAdminInquiry);
-  return { rows: await attachLinkedItems(supabase, rows), total: count ?? 0 };
+  const page = mustPage("listInquiries", (await q.range(from, to)) as QueryResult<Record<string, unknown>[]>);
+  const linked = await attachLinkedItems(supabase, page.rows.map(toAdminInquiry));
+  return { rows: linked.rows, total: page.total, linkedItemsFailed: linked.failed };
 }
 
 export async function listInquiriesForExport(
@@ -384,12 +390,17 @@ export async function getTaxonomyFull(): Promise<
     "techniques",
   ];
   const results = await Promise.all(
-    tables.map((t) => supabase.from(t).select("*").order("sort_order")),
+    tables.map((t) =>
+      supabase
+        .from(t)
+        .select("*")
+        .order("sort_order")
+        .then((r) => must(`getTaxonomyFull.${t}`, r) as Record<string, unknown>[]),
+    ),
   );
   const out = { ...empty };
   tables.forEach((t, i) => {
-    logQueryError("getTaxonomyFull", results[i].error);
-    out[t] = ((results[i].data as Record<string, unknown>[]) ?? []).map((r) => ({
+    out[t] = results[i].map((r) => ({
       id: r.id as string,
       slug: r.slug as string,
       name_ru: r.name_ru as string,
@@ -415,17 +426,27 @@ export async function getDashboardCounts(): Promise<{
 }> {
   if (!isSupabaseConfigured) return { byStatus: {}, newInquiries: 0 };
   const supabase = await createClient();
-  const [items, inquiries] = await Promise.all([
-    supabase.from("items").select("status"),
-    supabase.from("inquiries").select("id").eq("status", "new"),
+  // Только счётчики (head: строки не читаются); сбой любого — исключение, а не нули.
+  const count = { count: "exact", head: true } as const;
+  const [statusCounts, newInquiries] = await Promise.all([
+    Promise.all(
+      ITEM_STATUSES.map((s) =>
+        supabase
+          .from("items")
+          .select("*", count)
+          .eq("status", s)
+          .then((r) => mustCount(`getDashboardCounts.${s}`, r)),
+      ),
+    ),
+    supabase
+      .from("inquiries")
+      .select("*", count)
+      .eq("status", "new")
+      .then((r) => mustCount("getDashboardCounts.newInquiries", r)),
   ]);
-  logQueryError("getDashboardCounts", items.error);
-  logQueryError("getDashboardCounts", inquiries.error);
   const byStatus: Record<string, number> = {};
-  for (const r of (items.data as { status: string }[]) ?? []) {
-    byStatus[r.status] = (byStatus[r.status] ?? 0) + 1;
-  }
-  return { byStatus, newInquiries: (inquiries.data ?? []).length };
+  ITEM_STATUSES.forEach((s, i) => (byStatus[s] = statusCounts[i]));
+  return { byStatus, newInquiries };
 }
 
 export type AdminTestimonial = TestimonialInput & { id: string; created_at: string };
@@ -433,13 +454,12 @@ export type AdminTestimonial = TestimonialInput & { id: string; created_at: stri
 export async function listAdminTestimonials(): Promise<AdminTestimonial[]> {
   if (!isSupabaseConfigured) return [];
   const supabase = await createClient();
-  const { data, error } = await supabase
+  const result = await supabase
     .from("testimonials")
     .select(
       "id, created_at, author_name, author_role, text_ru, rating, source, source_url, is_verified, is_published, sort_order",
     )
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: false });
-  logQueryError("listAdminTestimonials", error);
-  return (data ?? []) as AdminTestimonial[];
+  return must("listAdminTestimonials", result) as AdminTestimonial[];
 }

@@ -2,7 +2,7 @@ import { formatDateTimeMsk } from "@/lib/format";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { describeAttribution } from "@/lib/attribution";
-import { INQUIRIES_PAGE_SIZE, listInquiries } from "@/lib/queries/admin";
+import { INQUIRIES_PAGE_SIZE, listInquiries, type AdminInquiry } from "@/lib/queries/admin";
 import { getAdminUser } from "@/lib/supabase/auth";
 import { countPages, pageHref, parsePage } from "@/lib/pagination";
 import { Pagination } from "@/components/ui/Pagination";
@@ -14,6 +14,9 @@ import { InquiryNote } from "@/components/admin/InquiryNote";
 import { InquiryReservation } from "@/components/admin/InquiryReservation";
 
 export const dynamic = "force-dynamic";
+
+/** Заявка ссылается на предметы каталога (предмет или снимок корзины) — у неё есть блок резерва. */
+const referencesItems = (q: AdminInquiry) => Boolean(q.item_id) || (q.items_snapshot?.length ?? 0) > 0;
 
 const rub = (n: number | null | undefined) =>
   n != null ? `${n.toLocaleString("ru-RU")} ₽` : "—";
@@ -27,7 +30,7 @@ export default async function AdminInquiriesPage({
   const status = parseInquiryStatus(sp.status);
   const type = parseInquiryType(sp.type);
   const page = parsePage(sp.page);
-  const [{ rows: inquiries, total }, admin] = await Promise.all([
+  const [{ rows: inquiries, total, linkedItemsFailed }, admin] = await Promise.all([
     listInquiries({ status, type, page }),
     getAdminUser(),
   ]);
@@ -51,6 +54,12 @@ export default async function AdminInquiriesPage({
       </div>
 
       <InquiryFilters status={status} type={type} />
+
+      {linkedItemsFailed && (
+        <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          Не удалось загрузить предметы заявок: резерв временно недоступен. Обновите страницу.
+        </p>
+      )}
 
       <div className="space-y-3">
         {inquiries.map((q) => (
@@ -135,7 +144,9 @@ export default async function AdminInquiriesPage({
               <InquiryStatusSelect key={q.status} id={q.id} status={q.status} />
             </div>
 
-            {q.linked_items.length > 0 && <InquiryReservation inquiryId={q.id} items={q.linked_items} />}
+            {linkedItemsFailed
+              ? referencesItems(q) && <InquiryReservation inquiryId={q.id} items={[]} failed />
+              : q.linked_items.length > 0 && <InquiryReservation inquiryId={q.id} items={q.linked_items} />}
 
             <InquiryNote id={q.id} note={q.admin_note} />
           </div>

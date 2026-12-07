@@ -15,11 +15,25 @@ import type { ActionState } from "@/app/(admin)/admin/actions";
 
 const btn = "rounded-md px-3 py-1.5 text-sm font-medium disabled:opacity-60";
 
-export function InquiryReservation({ inquiryId, items }: { inquiryId: string; items: LinkedItem[] }) {
+/**
+ * Резерв из заявки. `failed` — RPC `inquiry_linked_items` не ответил: предметов заявки мы не
+ * знаем, поэтому кнопок нет (резерв вслепую нельзя), а вместо списка — заметка.
+ */
+export function InquiryReservation({
+  inquiryId,
+  items,
+  failed = false,
+}: {
+  inquiryId: string;
+  items: LinkedItem[];
+  failed?: boolean;
+}) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
-  const { canReserve, canSettle, blocked } = reservationActions(items);
+  const { canReserve, canSettle, blocked } = failed
+    ? { canReserve: false, canSettle: false, blocked: [] }
+    : reservationActions(items);
 
   function act(action: (id: string) => Promise<ActionState>, question?: string) {
     if (question && !confirm(question)) return;
@@ -34,8 +48,9 @@ export function InquiryReservation({ inquiryId, items }: { inquiryId: string; it
   return (
     <div data-reservation className="mt-3 rounded-md border border-stone-200 bg-stone-50 p-3">
       <p className="mb-2 text-xs font-medium uppercase tracking-wide text-stone-500">Предметы заявки</p>
+      {failed && <p className="text-sm text-stone-500">Предметы заявки не загрузились.</p>}
       <ul className="space-y-1 text-sm">
-        {items.map((i) => (
+        {(failed ? [] : items).map((i) => (
           <li key={i.id} className="flex items-center gap-2">
             <Link href={`/admin/items/${i.id}/edit`} className="hover:underline">{i.title_ru}</Link>
             <StatusBadge status={i.status} />

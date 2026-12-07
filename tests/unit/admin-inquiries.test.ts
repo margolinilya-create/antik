@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
+import { QueryError } from "@/lib/queries/result";
 
 const logError = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/logger", () => ({ logError }));
@@ -27,7 +28,10 @@ vi.mock("@/lib/supabase/server", () => {
 });
 // Клиентские части инбокса для серверного рендера не нужны.
 vi.mock("@/components/admin/InquiryStatusSelect", () => ({ InquiryStatusSelect: () => null }));
-vi.mock("@/components/admin/InquiryReservation", () => ({ InquiryReservation: () => null }));
+const reservationProps = vi.hoisted(() => [] as Record<string, unknown>[]);
+vi.mock("@/components/admin/InquiryReservation", () => ({
+  InquiryReservation: (p: Record<string, unknown>) => (reservationProps.push(p), null),
+}));
 vi.mock("@/components/admin/InquiryNote", () => ({ InquiryNote: () => null }));
 vi.mock("@/lib/supabase/auth", () => ({
   getAdminUser: async () => ({ id: "u1", email: null, role: "owner", full_name: null }),
@@ -71,6 +75,7 @@ const hostile = [
 
 beforeEach(() => {
   logError.mockClear();
+  reservationProps.length = 0;
   db.result = { data: null, error: null };
   db.rpc = { data: [], error: null };
 });
@@ -144,13 +149,51 @@ describe("предметы заявки", () => {
     ]);
   });
 
-  it("ошибка RPC — заявки видны, предметов нет, запись в лог", async () => {
+  it("ошибка RPC — заявки видны, предметов нет, флаг сбоя поднят, одна запись в лог", async () => {
     db.result = { data: [row({ id: "q1" })], error: null };
     db.rpc = { data: null, error: { message: "function inquiry_linked_items does not exist", code: "42883" } };
     const { listInquiries } = await import("@/lib/queries/admin");
-    const { rows } = await listInquiries();
+    const { rows, linkedItemsFailed } = await listInquiries();
     expect(rows[0].linked_items).toEqual([]);
-    expect(logError).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({ scope: "inquiryLinkedItems" }));
+    expect(linkedItemsFailed).toBe(true);
+    expect(logError).toHaveBeenCalledTimes(1);
+    expect(logError).toHaveBeenCalledWith(expect.any(String), { scope: "inquiryLinkedItems", code: "42883" });
+  });
+});
+
+describe("инбокс: предметы заявок не загрузились (B11)", () => {
+  const BANNER = "Не удалось загрузить предметы заявок: резерв временно недоступен. Обновите страницу.";
+  const render = async () => {
+    const { default: Page } = await import("@/app/(admin)/admin/inquiries/page");
+    return renderToString(await Page({ searchParams: Promise.resolve({}) }));
+  };
+
+  it("RPC упал — заявки видны, один баннер role=alert над списком, резерв без кнопок", async () => {
+    db.result = {
+      data: [
+        row({ id: "q1", customer_name: "Первый", item_id: "71000000-0000-4000-8000-000000000001" }),
+        row({ id: "q2", customer_name: "Второй", items_snapshot: [{ slug: "vaza", title: "Ваза", price: null }] }),
+        row({ id: "q3", customer_name: "Третий", type: "sell", source: "sell" }),
+      ],
+      error: null,
+    };
+    db.rpc = { data: null, error: { message: "timeout", code: "57014" } };
+    const html = await render();
+    expect(html).toContain("Первый");
+    expect(html).toContain("Второй");
+    expect(html.split(BANNER)).toHaveLength(2);
+    expect(html).toMatch(new RegExp(`role="alert"[^>]*>${BANNER}`));
+    expect(html.indexOf(BANNER)).toBeLessThan(html.indexOf("Первый"));
+    // Заметка «не загрузились» — у заявок, которые ссылаются на предметы; у «продать» предметов нет.
+    expect(reservationProps.map((p) => [p.inquiryId, p.failed])).toEqual([
+      ["q1", true],
+      ["q2", true],
+    ]);
+  });
+
+  it("RPC ответил — баннера нет", async () => {
+    db.result = { data: [row({ id: "q1" })], error: null };
+    expect(await render()).not.toContain(BANNER);
   });
 });
 
@@ -159,40 +202,44 @@ describe("инбокс заявок: фильтры и страницы", () => 
     db.result = { data: [], error: null };
     const { listInquiries } = await import("@/lib/queries/admin");
     const res = await listInquiries({ status: "new", type: "waitlist", page: 2 });
-    expect(res).toEqual({ rows: [], total: 0 });
+    expect(res).toEqual({ rows: [], total: 0, linkedItemsFailed: false });
   });
 });
 
 describe("запросы админки не глотают ошибки молча", () => {
+  // Было «пустой список и запись в лог»; теперь сбой — исключение (QueryError) и экран ошибки
+  // админки, подробные проверки — tests/unit/admin-reads.test.ts.
   const fail = { message: "column inquiries.attribution does not exist", code: "42703" };
 
-  it("listInquiries: пустой список и запись в лог", async () => {
-    db.result = { data: null, error: fail };
-    const { listInquiries } = await import("@/lib/queries/admin");
-    expect(await listInquiries()).toEqual({ rows: [], total: 0 });
-    expect(logError).toHaveBeenCalledWith(fail.message, expect.objectContaining({ scope: "listInquiries", code: "42703" }));
-  });
-
   it.each([
+    "listInquiries",
     "listAdminItems",
     "getTaxonomyOptions",
     "getTaxonomyFull",
     "getDashboardCounts",
     "listAdminTestimonials",
-  ] as const)("%s пишет ошибку в лог", async (name) => {
+  ] as const)("%s: сбой — исключение, по записи в лог на упавший запрос (scope и код, без текста БД)", async (name) => {
     db.result = { data: null, error: fail };
     const mod = await import("@/lib/queries/admin");
-    await (mod[name] as () => Promise<unknown>)();
-    expect(logError).toHaveBeenCalledWith(fail.message, expect.objectContaining({ scope: name }));
+    await expect((mod[name] as () => Promise<unknown>)()).rejects.toBeInstanceOf(QueryError);
+    // Каждый упавший запрос — ровно одна запись (у параллельных запросов scope свой у каждого).
+    const scopes = logError.mock.calls.map(([, ctx]) => (ctx as { scope: string }).scope);
+    expect(scopes.length).toBeGreaterThan(0);
+    expect(new Set(scopes).size).toBe(scopes.length);
+    for (const [message, ctx] of logError.mock.calls) {
+      expect(ctx).toEqual({ scope: expect.stringMatching(new RegExp(`^${name}`)), code: "42703" });
+      expect(String(message)).not.toContain(fail.message);
+    }
   });
 
-  it("getItemForEdit: «не найдено» (PGRST116) — не ошибка, прочее — в лог", async () => {
+  it("getItemForEdit: строки нет — null без лога, сбой — исключение", async () => {
     const { getItemForEdit } = await import("@/lib/queries/admin");
-    db.result = { data: null, error: { message: "0 rows", code: "PGRST116" } };
-    expect(await getItemForEdit("x")).toBeNull();
+    const id = "71000000-0000-4000-8000-000000000001";
+    db.result = { data: null, error: null };
+    expect(await getItemForEdit(id)).toBeNull();
     expect(logError).not.toHaveBeenCalled();
     db.result = { data: null, error: fail };
-    expect(await getItemForEdit("x")).toBeNull();
-    expect(logError).toHaveBeenCalledWith(fail.message, expect.objectContaining({ scope: "getItemForEdit" }));
+    await expect(getItemForEdit(id)).rejects.toBeInstanceOf(QueryError);
+    expect(logError).toHaveBeenCalledWith(expect.any(QueryError), { scope: "getItemForEdit", code: "42703" });
   });
 });
