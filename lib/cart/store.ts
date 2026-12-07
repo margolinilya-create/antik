@@ -1,7 +1,8 @@
 "use client";
 
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
+import { isRecord, safeLocalStorage } from "@/lib/client-storage";
 import type { Currency } from "@/types/database";
 
 export interface CartItem {
@@ -21,6 +22,19 @@ interface CartState {
   has: (slug: string) => boolean;
 }
 
+/** Запись корзины, которую витрина нарисует без ошибки; прочее из хранилища отбрасывается (D7). */
+export function isCartItem(v: unknown): v is CartItem {
+  return (
+    isRecord(v) &&
+    typeof v.slug === "string" &&
+    v.slug !== "" &&
+    typeof v.title === "string" &&
+    (v.price === null || typeof v.price === "number") &&
+    typeof v.price_on_request === "boolean" &&
+    (v.image === undefined || v.image === null || typeof v.image === "string")
+  );
+}
+
 export const useCart = create<CartState>()(
   persist(
     (set, get) => ({
@@ -36,6 +50,15 @@ export const useCart = create<CartState>()(
       clear: () => set({ items: [] }),
       has: (slug) => get().items.some((i) => i.slug === slug),
     }),
-    { name: "antik-cart" },
+    {
+      name: "antik-cart",
+      // Квота и запрет хранилища не роняют «Приобрести»: корзина живёт в памяти.
+      storage: createJSONStorage(() => safeLocalStorage),
+      // Испорченное хранилище (items не массив, мусор в списке) не роняет страницу.
+      merge: (persisted, current) =>
+        isRecord(persisted)
+          ? { ...current, items: Array.isArray(persisted.items) ? persisted.items.filter(isCartItem) : [] }
+          : current,
+    },
   ),
 );

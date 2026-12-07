@@ -1,10 +1,11 @@
 "use client";
 
-import { useActionState } from "react";
-import { sourcingRequest, type LeadState } from "@/app/(storefront)/leads";
+import { sourcingRequest } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "./ConsentCheckbox";
 import { Honeypot } from "./Honeypot";
 import { useGoalOnSuccess } from "@/lib/analytics";
+import { FormSuccess } from "@/components/forms/FormSuccess";
+import { FormError, useLeadForm } from "@/components/forms/lead-form";
 
 // ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
 const input =
@@ -12,60 +13,53 @@ const input =
 const lbl = "mb-1.5 block text-[0.7rem] uppercase tracking-[0.14em] text-faint";
 
 export function SourcingForm() {
-  const [state, action, pending] = useActionState<LeadState, FormData>(
-    sourcingRequest,
-    {},
-  );
+  const { state, pending, formProps, field, consent, errorId } = useLeadForm(sourcingRequest, "sourcing");
   useGoalOnSuccess(state.ok, "lead_sourcing");
 
   if (state.ok) {
     return (
-      <div className="border border-accent/40 bg-surface px-4 py-8 text-center">
+      <FormSuccess className="border border-accent/40 bg-surface px-4 py-8 text-center">
         <p className="font-medium text-ink">Заявка принята</p>
         <p className="mt-1 text-sm text-muted">
           Начнём поиск и свяжемся с вами, как только найдём подходящее.
         </p>
-      </div>
+      </FormSuccess>
     );
   }
 
   return (
-    <form action={action} className="ym-hide-content space-y-4">
+    <form {...formProps} className="ym-hide-content space-y-4">
       <Honeypot id="hp-sourcing" />
       <div>
         <label htmlFor="src-name" className={lbl}>Имя *</label>
-        <input id="src-name" name="customer_name" autoComplete="name" required className={input} />
+        <input id="src-name" {...field("customer_name")} autoComplete="name" required className={input} />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="src-phone" className={lbl}>Телефон</label>
-          <input id="src-phone" name="phone" autoComplete="tel" type="tel" className={input} placeholder="+7…" />
+          <input id="src-phone" {...field("phone")} autoComplete="tel" type="tel" className={input} placeholder="+7…" />
         </div>
         <div>
           <label htmlFor="src-telegram" className={lbl}>Telegram</label>
-          <input id="src-telegram" name="telegram" className={input} placeholder="@username" />
+          <input id="src-telegram" {...field("telegram")} className={input} placeholder="@username" />
         </div>
       </div>
       <div>
         <label htmlFor="src-email" className={lbl}>Email</label>
-        <input id="src-email" name="email" autoComplete="email" type="email" className={input} />
+        <input id="src-email" {...field("email")} autoComplete="email" type="email" className={input} />
       </div>
       <div>
         <label htmlFor="src-message" className={lbl}>Что ищете</label>
         <textarea
           id="src-message"
-          name="message_ru"
+          {...field("message_ru")}
           rows={4}
           className={input}
           placeholder="Опишите предмет мечты: что это, эпоха, стиль, материалы, бюджет. Чем подробнее — тем точнее подбор."
         />
       </div>
-      {state.error && (
-        <p role="alert" className="text-sm text-red-700">
-          {state.error}
-        </p>
-      )}
-      <ConsentCheckbox id="src-consent" />
+      <FormError id={errorId} message={state.error} />
+      <ConsentCheckbox id="src-consent" {...consent} />
       <button
         type="submit"
         disabled={pending}

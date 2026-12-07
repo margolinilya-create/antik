@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ItemCard } from "@/components/catalog/ItemCard";
+import { isItemListRow, readStoredArray, writeStored } from "@/lib/client-storage";
 import type { ItemListRow } from "@/types/database";
 
 const KEY = "antik-recent";
@@ -12,18 +13,14 @@ export function RecentlyViewed({ current }: { current: ItemListRow }) {
   const [items, setItems] = useState<ItemListRow[]>([]);
 
   useEffect(() => {
-    let prev: ItemListRow[] = [];
-    try {
-      prev = JSON.parse(localStorage.getItem(KEY) ?? "[]");
-    } catch {
-      prev = [];
-    }
+    // Хранилище бывает испорчено, запрещено или переполнено — карточка предмета не падает (D6).
+    const prev = readStoredArray(KEY).filter(isItemListRow);
     // Render the others BEFORE adding the current one (client-only localStorage
     // read on mount — intentionally setState in effect to avoid hydration drift).
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setItems(prev.filter((i) => i.slug !== current.slug).slice(0, 4));
     const next = [current, ...prev.filter((i) => i.slug !== current.slug)].slice(0, MAX);
-    localStorage.setItem(KEY, JSON.stringify(next));
+    writeStored(KEY, next);
     // record once per item view
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current.slug]);

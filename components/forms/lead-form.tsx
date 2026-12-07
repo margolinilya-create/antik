@@ -1,0 +1,63 @@
+"use client";
+
+import { startTransition, useActionState, type FormEvent } from "react";
+import { LEAD_LIMITS, type LeadField, type LeadState, type LeadTextField } from "@/lib/lead-form";
+
+type LeadAction = (prev: LeadState, formData: FormData) => Promise<LeadState>;
+
+const MAX_LENGTH: Partial<Record<LeadTextField, number>> = { ...LEAD_LIMITS, offer_amount: 30 };
+
+/**
+ * Общая механика публичных форм заявок и подписки (CLAUDE.md §9):
+ *
+ * - **Ввод не пропадает (B-01).** React 19 после действия `<form action>` вызывает `form.reset()`, и
+ *   неуправляемые поля пустели после любой ошибки сервера. С JS форма отправляется из `onSubmit`
+ *   (`preventDefault` + `startTransition`): сброса нет вовсе, введённое и флажок согласия на месте.
+ *   `action` остаётся для работы без JS: тогда страница приходит заново, а поля берут введённое из
+ *   ответа (`state.values` → `defaultValue` / `defaultChecked`).
+ * - **Ошибка привязана к полю (B-04, B-05).** Текст — `role="alert"` с id; поле из `state.field` —
+ *   `aria-invalid` и `aria-describedby` на этот текст.
+ * - **Лимиты** полей с ПДн — `maxLength`, те же, что у схемы на сервере.
+ */
+export function useLeadForm(action: LeadAction, formId: string) {
+  const [state, formAction, pending] = useActionState<LeadState, FormData>(action, {});
+  const errorId = `${formId}-error`;
+
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    startTransition(() => formAction(formData));
+  };
+
+  const invalid = (name: LeadField) =>
+    state.error && state.field === name
+      ? { "aria-invalid": true as const, "aria-describedby": errorId }
+      : {};
+
+  /** Свойства текстового поля: имя, введённое после ошибки, лимит и связь с ошибкой. */
+  const field = (name: LeadTextField) => ({
+    name,
+    defaultValue: state.values?.[name],
+    maxLength: MAX_LENGTH[name],
+    ...invalid(name),
+  });
+
+  /** Свойства флажка согласия (`ConsentCheckbox`). */
+  const consent = {
+    defaultChecked: state.values?.consent,
+    invalid: Boolean(state.error && state.field === "consent"),
+    describedBy: errorId,
+  };
+
+  return { state, pending, formProps: { action: formAction, onSubmit }, field, consent, errorId };
+}
+
+/** Ошибка формы: `role="alert"`, id — для `aria-describedby` поля с ошибкой. */
+export function FormError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return (
+    <p id={id} role="alert" className="text-sm text-red-700">
+      {message}
+    </p>
+  );
+}

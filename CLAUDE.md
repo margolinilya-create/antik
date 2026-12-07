@@ -148,7 +148,7 @@ components/
   item/      Gallery, BuyButton, MakeOffer, RequestMedia, WaitlistForm,
              FavoriteButton, RelatedItems, RecentlyViewed, Lightbox, StickyItemCta,
              ConditionReport, RequestMediaLink, MessengerButtons, ShareButtons,
-             FormSuccess, useFormToggle,
+             useFormToggle,
              item-specs.tsx (`itemSpecs`: строки характеристик, «Датировка» → /era/<slug>),
              anchors.ts, styles.ts
   search/    SearchOverlay (лупа в шапке)
@@ -169,6 +169,8 @@ components/
   ui/        PageSpinner (индикатор загрузки каталога и поиска; role="status"),
              Pagination (каталог и админка)
   content/   RichText
+  forms/     lead-form.tsx (`useLeadForm`, `FormError`: общая механика семи форм заявок и подписки — §9),
+             FormSuccess (успех: role="status" и фокус)
 
 lib/
   supabase/  server.ts (RLS), client.ts (браузер), admin.ts (service-role,
@@ -178,9 +180,14 @@ lib/
              admin-subscribers.ts; result.ts — «сбой или строки нет» (`must`, `mustMaybe`, `mustPage`,
              `QueryError`, `bestEffort` для необязательных блоков layout) и пейджер `fetchAllRows` (sitemap, выгрузки CSV; читает до пустой страницы,
              ровно `max` строк — полный список, `max + 1` — отказ `ROW_LIMIT`) — §8
-  validation/ item.ts, inquiry.ts, journal.ts, taxonomy.ts (поля мастера), text.ts (Zod-схемы,
+  validation/ item.ts, inquiry.ts (корзина), lead.ts (формы заявок и подписки: лимиты, телефон, сумма,
+             источник подписки — §9), journal.ts, taxonomy.ts (поля мастера), text.ts (Zod-схемы,
              `fieldErrorsOf`), slug.ts (правило адреса: `SLUG_PATTERN`, `SLUG_MAX`, транслит и нормализация — §10)
-  cart/store.ts, favorites/store.ts   (Zustand + localStorage)
+  cart/store.ts, favorites/store.ts   (Zustand + localStorage); cart/estimate.ts — сумма корзины (§9)
+  client-storage.ts  localStorage без падений (запрет, квота, испорченные записи): корзина, избранное,
+                   «Вы недавно смотрели»
+  lead-form.ts     состояние форм заявок (`LeadState`, `leadFailure`, `LEAD_LIMITS`; без zod — тянет клиент)
+  item-status.ts   `LIVE_STATUSES` (в наличии, в резерве, продано), `isLiveStatus`
   admin/     revalidate, labels, ids, search, access, journal, reservation, public-page, inquiry-csv,
              subscriber-csv, errors (человекочитаемые ошибки сохранения: предмет 23505/23514/42501,
              статья, резерв RQ001–RQ004), storage (`removeStorageFiles`: удаление файлов с проверкой
@@ -535,8 +542,39 @@ RLS включён везде (RLS-first). Публично читаются т�
 
 Предмет в резерве: вместо «Приобрести» — неактивная «В резерве» и форма «Сообщить, если
 освободится». Корзина принимает только `in_stock`: предметы в резерве и проданные называет по
-имени; архивные и переименованные (старый slug в localStorage) молча отбрасывает — их нет среди
-опубликованных; если не осталось ни одного — «Выбранные предметы недоступны».
+имени — и когда в наличии не осталось ни одного («Предметы уже в резерве или проданы: …»); архивные и
+переименованные (старый slug в localStorage) молча отбрасывает — их нет среди опубликованных; если не
+нашлось ни одного — «Выбранные предметы недоступны». Суммы в корзине нет, пока у всех предметов цена «по
+запросу» (сейчас — всегда): ни «0 ₽», ни «Ориентировочно» (`cartEstimate`, `lib/cart/estimate.ts`); если у
+предмета появится цена — «Ориентировочно» только по предметам с ценой и пометка «без предметов с ценой по
+запросу». Корзина, избранное и «Вы недавно смотрели» переживают запрет и переполнение localStorage и
+испорченные записи (`lib/client-storage.ts`, `merge` у zustand): битая запись отбрасывается, страница не падает.
+
+**Поведение форм заявок** (семь форм: предложение, запрос фото, лист ожидания, продажа, подбор,
+корзина, подписка) — одна механика, `useLeadForm` (`components/forms/lead-form.tsx`):
+
+- **Ввод не пропадает.** React 19 после действия `<form action>` вызывает `form.reset()` — после
+  ошибки сервера неуправляемые поля пустели. С JS форма отправляется из `onSubmit` (`preventDefault` +
+  `startTransition`): сброса нет, введённое и флажок согласия на месте. `action` остаётся — без JS
+  форма работает: страница приходит заново, а поля берут введённое из ответа (`state.values` →
+  `defaultValue`, `defaultChecked`; эхо — только известные поля, до 5000 символов, ловушка не
+  возвращается).
+- **Ошибка — у поля.** Ответ действия с ошибкой — `leadFailure` (`lib/lead-form.ts`): текст, поле
+  (`field`) и введённое. Текст — `role="alert"` с id; поле с ошибкой (и флажок согласия) —
+  `aria-invalid` и `aria-describedby` на этот текст. Успех — `FormSuccess`: `role="status"`, фокус на
+  сообщении. Тексты ошибок — по-русски и по полю («Имя: не длиннее 120 символов»).
+- **Лимиты** (`lib/validation/lead.ts`, одна схема контактов и у корзины — `inquirySchema`; `maxLength`
+  полей — `LEAD_LIMITS`): имя 2–120 символов после обрезки, телефон ≤ 40 символов — только цифры,
+  пробелы и `+ - ( )`, от 7 до 20 цифр; почта ≤ 254 и вида x@y.z (строже 0029); Telegram ≤ 80;
+  сообщение ≤ 3000; нужен хотя бы один контакт. Пустые и пробельные поля — `null`, а не `""`. Из всех
+  текстовых полей вырезаются NUL и прочие управляющие символы C0, кроме `\n` и `\t` (`\r` тоже: CRLF →
+  LF). Сумма предложения — от 0,01 до 9 999 999 999 (numeric(12,2), округление до копеек как в БД),
+  иначе «Укажите сумму предложения» / «Сумма: не больше 9 999 999 999». Источник подписки — только
+  `footer` и `home` (то, что шлёт `<Newsletter source>`), иначе `site`. Так правильно заполненная форма
+  не упирается в отказ insert-политики (42501).
+- **Предложение и запрос фото без предмета** (несуществующий или архивный slug) — по-прежнему успех с
+  `item_id = null`; строка «Предмет (slug): …» в тексте — только при сбое поиска (полный тест, B-08:
+  поведение не меняем).
 
 **Согласие и аналитика.** Баннер даёт выбор «Принять все» / «Только необходимые»
 (`lib/consent.ts`, `localStorage` `antik-cookie-consent`) и называет всё, что включает

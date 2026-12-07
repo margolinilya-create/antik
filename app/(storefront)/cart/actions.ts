@@ -10,11 +10,11 @@ import { describeAttribution } from "@/lib/attribution";
 import { LEAD_RETRY_ERROR, honeypotTripped } from "@/lib/lead-guard";
 import { logError } from "@/lib/logger";
 import { errorCode } from "@/lib/log-code";
+import { leadFailure, type LeadState } from "@/lib/lead-form";
+import { contactInput, leadIssue } from "@/lib/validation/lead";
 
-export interface CartInquiryState {
-  ok?: boolean;
-  error?: string;
-}
+/** Состояние формы корзины — общее с остальными формами заявок (`lib/lead-form.ts`). */
+export type CartInquiryState = LeadState;
 
 interface SnapshotItem {
   item_id: string;
@@ -44,32 +44,26 @@ export async function submitCartInquiry(
   formData: FormData,
 ): Promise<CartInquiryState> {
   if (honeypotTripped(formData)) return { ok: true };
-  const parsed = inquirySchema.safeParse({
-    type: "reserve",
-    customer_name: formData.get("customer_name"),
-    phone: formData.get("phone") || undefined,
-    email: formData.get("email") || undefined,
-    telegram: formData.get("telegram") || undefined,
-    message_ru: formData.get("message_ru") || undefined,
-  });
+  const parsed = inquirySchema.safeParse({ type: "reserve", ...contactInput(formData) });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Проверьте поля формы" };
+    const { error, field } = leadIssue(parsed.error);
+    return leadFailure(formData, error, field);
   }
 
   // 152-ФЗ personal-data consent is required.
   if (formData.get("consent") !== "1") {
-    return { error: "Подтвердите согласие на обработку персональных данных" };
+    return leadFailure(formData, "Подтвердите согласие на обработку персональных данных", "consent");
   }
 
   if (await leadRateLimited()) {
-    return { error: "Слишком много обращений. Попробуйте позже." };
+    return leadFailure(formData, "Слишком много обращений. Попробуйте позже.");
   }
 
   const slugs = parseSlugs(formData.get("snapshot"));
-  if (slugs.length === 0) return { error: "Корзина пуста" };
+  if (slugs.length === 0) return leadFailure(formData, "Корзина пуста");
 
   if (!isSupabaseConfigured) {
-    return { error: "Сервер не настроен. Подключите Supabase." };
+    return leadFailure(formData, "Сервер не настроен. Подключите Supabase.");
   }
 
   const supabase = await createClient();
@@ -86,7 +80,7 @@ export async function submitCartInquiry(
       scope: "submitCartInquiry",
       code: errorCode(lookupError),
     });
-    return { error: LEAD_RETRY_ERROR };
+    return leadFailure(formData, LEAD_RETRY_ERROR);
   }
 
   const found = (rows as {
@@ -100,15 +94,15 @@ export async function submitCartInquiry(
   const inStock = found.filter((r) => r.status === "in_stock");
   const unavailable = found.filter((r) => r.status !== "in_stock");
 
-  if (inStock.length === 0) {
-    return { error: "Выбранные предметы недоступны." };
-  }
+  // Резерв и проданное называем по имени (§9), даже если в наличии не осталось ни одного (B-10).
+  // Архивных и переименованных среди опубликованных нет — их корзина молча отбрасывает.
   if (unavailable.length > 0) {
-    return {
-      error: `Некоторые предметы уже в резерве или проданы: ${unavailable
-        .map((r) => r.title_ru)
-        .join(", ")}. Уберите их из корзины.`,
-    };
+    const names = unavailable.map((r) => r.title_ru).join(", ");
+    const lead = inStock.length > 0 ? "Некоторые предметы" : "Предметы";
+    return leadFailure(formData, `${lead} уже в резерве или проданы: ${names}. Уберите их из корзины.`);
+  }
+  if (inStock.length === 0) {
+    return leadFailure(formData, "Выбранные предметы недоступны.");
   }
 
   const snapshot: SnapshotItem[] = inStock.map((r) => ({
@@ -136,7 +130,7 @@ export async function submitCartInquiry(
     attribution,
     { scope: "submitCartInquiry" },
   );
-  if (error) return { error: "Не удалось отправить заявку. Попробуйте позже." };
+  if (error) return leadFailure(formData, "Не удалось отправить заявку. Попробуйте позже.");
 
   await notifyNewInquiry({
     source: describeAttribution(attribution),
