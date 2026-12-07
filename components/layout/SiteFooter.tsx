@@ -4,6 +4,7 @@ import { Newsletter } from "@/components/marketing/Newsletter";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { CookieSettingsButton } from "@/components/marketing/CookieSettingsButton";
 import type { TaxonomyLink } from "@/lib/queries/taxonomy";
+import { isLegalStub } from "@/scripts/launch-markers.mjs";
 
 const COLS = [
   {
@@ -116,9 +117,12 @@ export function SiteFooter({ categories = [] }: { categories?: TaxonomyLink[] })
             <CookieSettingsButton className="uppercase transition-colors hover:text-ink" />
           </span>
         </div>
-        <div className="mx-auto max-w-[1280px] px-5 pb-6 text-[0.68rem] normal-case tracking-normal text-faint">
-          {site.legal.entity} · ИНН {site.legal.inn} · ОГРН {site.legal.ogrn}
-        </div>
+        {/* Реквизиты — только настоящие (§2.4): заглушки подвал не показывает, check:launch падает. */}
+        {!isLegalStub(site.legal) && (
+          <div className="mx-auto max-w-[1280px] px-5 pb-6 text-[0.68rem] normal-case tracking-normal text-faint">
+            {site.legal.entity} · ИНН {site.legal.inn} · ОГРН {site.legal.ogrn}
+          </div>
+        )}
       </div>
     </footer>
   );

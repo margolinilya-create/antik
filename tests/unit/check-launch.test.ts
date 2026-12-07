@@ -25,7 +25,14 @@ function checkLaunch(siteTs: string, env: Record<string, string> = {}, envProduc
   }
 }
 
-const site = (email: string, emailHref = `"mailto:${email.replace(/"/g, "")}"`) => `type Site = {
+const LEGAL = `{
+    entity: "ИП Иванов Иван Иванович",
+    inn: "771234567890",
+    ogrn: "312774600000123",
+    legalAddress: "101000, г. Москва, ул. Мясницкая, 1",
+    dataController: "Антикварная галерея RELIQUA",
+  }`;
+const site = (email: string, emailHref = `"mailto:${email.replace(/"/g, "")}"`, legal = LEGAL) => `type Site = {
   email: string | null;
   emailHref: string | null;
 };
@@ -33,7 +40,7 @@ export const site = {
   phone: null,
   email: ${email},
   emailHref: ${emailHref},
-  legal: { entity: "ИП Иванов Иван Иванович", inn: "771234567890" },
+  legal: ${legal},
 };
 `;
 const READY = site(`"info@reliqua.ru"`);
@@ -67,6 +74,16 @@ describe("pnpm check:launch", () => {
     const r = checkLaunch(site(`"info@reliqua.gallery"`), PROD);
     expect(r.code).toBe(1);
     expect(r.out).toContain("reliqua.gallery");
+  });
+
+  it.each([
+    ["ИНН не по формату", LEGAL.replace('"771234567890"', '"7712345"')],
+    ["ОГРН из нулей", LEGAL.replace('"312774600000123"', '"000000000000000"')],
+    ["нет ОГРН", LEGAL.replace('ogrn: "312774600000123",', "")],
+  ])("реквизиты — заглушка (%s): не готово, тот же признак, что прячет строку в подвале", (_name, legal) => {
+    const r = checkLaunch(site(`"info@reliqua.ru"`, undefined, legal), PROD);
+    expect(r.code).toBe(1);
+    expect(r.out).toContain("site.legal");
   });
 
   it.each([

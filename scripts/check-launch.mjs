@@ -1,7 +1,7 @@
 // Проверка готовности к запуску на reliqua.ru. Не входит в сборку:
 //   pnpm check:launch
 import { readFileSync, existsSync } from "node:fs";
-import { PLACEHOLDER_MARKERS } from "./launch-markers.mjs";
+import { PLACEHOLDER_MARKERS, isLegalStub } from "./launch-markers.mjs";
 
 const failures = [];
 const warnings = [];
@@ -12,6 +12,21 @@ for (const m of PLACEHOLDER_MARKERS) {
   if (siteSrc.includes(m)) {
     failures.push(`lib/site.ts: остался плейсхолдер «${m}» — замените реальными данными владельца`);
   }
+}
+
+// 1а. Юридические реквизиты: тот же признак, что прячет строку реквизитов в подвале.
+const legalField = (key) => siteSrc.match(new RegExp(`\\b${key}:\\s*(["'])(.*?)\\1`))?.[2];
+const legal = {
+  entity: legalField("entity"),
+  inn: legalField("inn"),
+  ogrn: legalField("ogrn"),
+  legalAddress: legalField("legalAddress"),
+};
+if (isLegalStub(legal)) {
+  failures.push(
+    "lib/site.ts: юридические реквизиты (site.legal) — заглушка или ИНН/ОГРН не по формату; " +
+      "пока так, подвал их не показывает",
+  );
 }
 
 // 2. Почта обязательна: политика конфиденциальности выводит её как контакт
