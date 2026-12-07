@@ -54,7 +54,7 @@ jobs:
           version: 3.5.0
       # Локальный Supabase: миграции + seed.test.sql + фикстуры. Боевая БД в CI не участвует.
       - name: Start local Supabase
-        run: supabase start -x studio,imgproxy,mailpit,edge-runtime,logflare,vector,supavisor,realtime,postgres-meta
+        run: supabase start -x studio,mailpit,edge-runtime,logflare,vector,supavisor,realtime,postgres-meta
       - name: Database tests (pgTAP)
         run: supabase test db
       - name: Point the app at local Supabase

@@ -133,11 +133,12 @@ test("обратный слэш в адресе — 308 на адрес без �
   }
 });
 
-test("картинки: фото предметов — прямо из Storage, файлы сайта — через /_next/image", async ({ page, request }) => {
+test("картинки: фото предметов — с домена сайта через /media, файлы сайта — через /_next/image", async ({ page, request }) => {
   await page.goto("/catalog");
   const srcset = (await page.locator('main .group img').first().getAttribute("srcset")) ?? "";
   test.skip(!srcset || srcset.includes("placeholder.svg"), "Storage не настроен — у карточек заглушка");
-  expect(srcset).toContain("/storage/v1/render/image/public/");
+  expect(srcset).toContain("/media/w");
+  expect(srcset).not.toContain("/storage/v1/");
   expect(srcset).not.toContain("/_next/image");
 
   await page.goto("/");
@@ -150,6 +151,18 @@ test("картинки: фото предметов — прямо из Storage,
 
   const remote = encodeURIComponent("https://abc.supabase.co/storage/v1/object/public/item-images/x.jpg");
   expect((await request.get(`/_next/image?url=${remote}&w=640&q=75`)).status()).toBe(400);
+});
+
+test("/media: неизвестный файл — 404, неверный адрес — 400, query — 308 без запроса в Storage", async ({ request }) => {
+  const file = "items/00000000-0000-4000-8000-000000000000/00000000-0000-4000-8000-000000000000.jpg";
+  expect((await request.get(`/media/w640/${file}`)).status()).toBe(404);
+  expect((await request.get(`/media/w641/${file}`)).status()).toBe(400);
+  for (const path of ["/media/w640/secrets/a/b.jpg", "/media/w640/items/a/b.svg", "/media/w640/items/a"]) {
+    expect((await request.get(path)).status(), path).toBe(400);
+  }
+  const res = await request.get(`/media/w640/${file}?x=1`, { maxRedirects: 0 });
+  expect(res.status()).toBe(308);
+  expect(res.headers()["location"]).toBe(`/media/w640/${file}`);
 });
 
 test("шрифты свои: заголовок и текст набраны загруженными гарнитурами, не запасными", async ({ page }) => {

@@ -93,7 +93,7 @@ SQLSTATE P0001) — только перевести в статус «Архив
 | Валидация | Zod | 4.x |
 | Иконки | lucide-react | 1.22 |
 | Шрифты | `next/font/local`: Manrope и Reliqua Display (Playfair Display, OFL, переименован) — `app/fonts/` | — |
-| Картинки | `next/image` + `images.loaderFile` (`lib/images/loader.ts`): фото из Supabase render, `/_next/image` только для `public/` | — |
+| Картинки | `next/image` + `images.loaderFile` (`lib/images/loader.ts`): фото — с домена сайта `/media/w<ширина>/<путь>` (route handler берёт Supabase render), `/_next/image` только для `public/` | — |
 | Rate limit | Upstash Redis + Ratelimit | опционально |
 | Юнит-тесты | Vitest + jsdom | 4.x |
 | E2E / визуальные | Playwright + axe-core | 1.61 |
@@ -131,6 +131,7 @@ app/
   (auth)/layout.tsx      страж счётчиков (AnalyticsGuard) для /login
   api/revalidate/        on-demand ISR по Supabase DB-webhook (секрет в x-revalidate-secret)
   robots.txt/route.ts    robots.txt (текст собирает lib/seo/robots.ts)
+  media/[...path]/route.ts  фото с домена сайта: /media/w<ширина>/<путь в bucket> (логика — lib/images/media-proxy.ts)
   indexnow-key.txt/route.ts  файл ключа IndexNow
   sitemap.ts manifest.ts opengraph-image.tsx
   error.tsx not-found.tsx globals.css layout.tsx   (корневого loading.tsx нет — §8)
@@ -194,7 +195,8 @@ lib/
   format/index.ts цена, размеры, подписи состояний и статусов
   site.ts env.ts notify.ts ratelimit.ts logger.ts utils.ts
   journal-art.ts journal-covers.ts
-  images/    loader, storage-url, order (загрузчик картинок, адреса Storage, порядок фото),
+  images/    loader, storage-url, order (загрузчик картинок, адреса Storage и `IMAGE_BUCKET`, порядок фото),
+             media (адреса /media: ширины, проверка пути), media-proxy (server-only: /media → Storage),
              blur, prepare, browser-codec, upload (сжатие в браузере, размытое превью, загрузка;
              `registerUpload` удаляет загруженный файл, если действие его не приняло)
   content/rich-text.ts  разбор текста для RichText (синтаксис для владельца — §8);  messengers.ts  ссылки мессенджеров
@@ -218,6 +220,7 @@ scripts/       dump-fixtures.mjs — выгрузка публичных дан�
 .claude/       skills/ (vendored-скиллы), agents/ (проектные агенты), hooks/, settings.json
 docs/plans/    планы работ (общий — 2026-12-06-vitrina-roadmap.md); docs/specs/ — спеки
 
+vercel.json    только регион функций: fra1 (рядом с БД и Storage во Франкфурте)
 proxy.ts       сессия Supabase + гейт /admin + 308 со старых slug + 308 для путей с обратным
                слэшем (`lib/backslash-path.ts`) (Next 16 proxy)
 next.config.ts редиректы (/checkout → /cart, /prodano → /catalog), заголовки безопасности и noindex
@@ -359,6 +362,17 @@ RLS включён везде (RLS-first). Публично читаются т�
 - Пути с `\` или `%5C` — 308 на путь без них (`proxy.ts`, отдельная запись `matcher`). На Vercel
   такие адреса давали 500 (`MODULE_NOT_FOUND` в лаунчере) или дубль страницы (выкачено в прод
   раньше, `3e913b3`).
+- **Фото — с домена сайта.** Хост Supabase Storage отвечает `X-Robots-Tag: none` (и render, и object), поэтому
+  фото оттуда не попадают в Яндекс Картинки и Google Images. Загрузчик `next/image` отдаёт фото своего Storage
+  как `/media/w<ширина>/<путь в bucket>` (без query; ширины — умолчания `next/image`, выше 2500 → 2500,
+  `MEDIA_WIDTHS` в `lib/images/media.ts`); route handler `app/media/[...path]` берёт `render/image` с
+  `quality=75&resize=contain` (без обрезки, §2.3), пересылает только `Accept` (WebP или исходный формат) и
+  отвечает со своими заголовками, без `X-Robots-Tag`: браузеру `Cache-Control` на год (`immutable` — путь фото
+  не меняется: uuid, `upsert: false`), CDN Vercel — сутки (`Vercel-CDN-Cache-Control`, `stale-while-revalidate`
+  неделя), `Vary: Accept`. Неизвестный файл — 404 (минута, CDN 5 мин), неверный адрес — 400, query — 308 на
+  путь без него, сбой Storage — 502 с записью в лог. `image` в JSON-LD (Product, Article) — абсолютные
+  адреса `/media` (`publicImageUrl` в `lib/supabase/storage.ts`); `imageUrl()` по-прежнему адрес Storage —
+  его берут компоненты как `src` и OG-картинка. Next при отдаче снимает `Content-Length` и добавляет свой `Vary`.
 - Ссылки «Поделиться» несут `utm_source=share&utm_medium=<канал>`; `utm_*` в Clean-param.
 - OG-картинки: дефолтная для сайта, динамические для предмета (без цены, фото целиком) и статьи
   (Satori — в шаблонах допустим только один текстовый узел на элемент, иначе
@@ -508,7 +522,7 @@ first-touch». Любое изменение выбора — событие `re
   не публиковавшиеся (`deleteDraftItem`, вместе с файлами в Storage); опубликованное
   уходит в статус «Архив», страница редактирования это объясняет.
   «Удалить» у фото убирает строку, выравнивает порядок и затем удаляет файл из Storage — файл
-  больше не открывается по прямой ссылке. Если файл удалить не удалось, админка так и говорит
+  больше не открывается по прямой ссылке, а копия в CDN сайта (`/media`) перестаёт отдаваться в течение суток. Если файл удалить не удалось, админка так и говорит
   («Фото снято с предмета, но файл…»), сбой — в логе; так же проверяются удаление файлов черновика
   и старой обложки статьи. Файл, загруженный, но не принятый действием, удаляется сразу.
   Описание состояния (многострочное) видно на витрине в блоке «Состояние».
@@ -550,7 +564,9 @@ first-touch». Любое изменение выбора — событие `re
 персональных данных (ст. 12 152-ФЗ).
 
 `NEXT_PUBLIC_SUPABASE_STORAGE_URL` — необязательный, база URL картинок, если они
-лежат не в проекте из `NEXT_PUBLIC_SUPABASE_URL` (нужен только локальным запускам).
+лежат не в проекте из `NEXT_PUBLIC_SUPABASE_URL` (нужен только локальным запускам). Он же — источник,
+из которого `/media` берёт фото на сервере: для e2e его оставляют пустым (как в CI), иначе сервер приложения
+ходил бы за фото в боевой Storage, а фото, загруженное тестом в локальный стек, не нашлось бы.
 `E2E_ALLOW_REMOTE=1` — осознанно разрешает Playwright ходить в удалённую БД
 (см. §12); в обычной работе не задавать.
 
@@ -586,7 +602,7 @@ SUPABASE_SERVICE_ROLE_KEY=… node --env-file=.env.local scripts/cleanup-orphan-
                       путей, сбое запроса или используемом пути без файла в bucket
 pnpm fixtures:dump    обновить supabase/seed.test.sql (читает .env.production,
                       только публичные данные через anon-ключ)
-npx supabase start    локальный стек (Docker)
+npx supabase start    локальный стек (Docker; с imgproxy — трансформацией картинок для /media)
 npx supabase status -o env   ключи локального стека для .env.local
 npx supabase db reset        миграции + seed.sql/seed.test.sql/seed.fixtures.sql
 npx supabase test db         pgTAP-тесты (supabase/tests/database)
@@ -626,7 +642,9 @@ E2E-фикстуры не привязаны к демо-слагам из `seed
 
 1. В облачном контейнере сначала `dockerd > /tmp/dockerd.log 2>&1 &`.
 2. `npx supabase start` — поднимает стек по `supabase/config.jsonc`, bucket
-   `item-images` создаётся сам.
+   `item-images` создаётся сам; `storage.image_transformation` включён (imgproxy), иначе `/media` локально
+   не отдаёт фото. Облегчённый запуск, как в CI:
+   `npx supabase start -x studio,mailpit,edge-runtime,logflare,vector,supavisor,realtime,postgres-meta`.
 3. `npx supabase status -o env` → значения в `.env.local` (git-ignored).
 4. `npx supabase db reset` — миграции и сиды (`seed.test.sql` — публичный снимок
    витрины, `seed.fixtures.sql` — локальный владелец). Оба сида отказываются
@@ -635,7 +653,8 @@ E2E-фикстуры не привязаны к демо-слагам из `seed
 5. `npx supabase test db` — pgTAP.
 6. Вход в `/login` локально: `owner@reliqua.test` / `reliqua-local-only` (только
    локальный стек). Картинки предметов лежат в боевом Storage — для локального
-   запуска задайте `NEXT_PUBLIC_SUPABASE_STORAGE_URL`.
+   запуска задайте `NEXT_PUBLIC_SUPABASE_STORAGE_URL`; для e2e — пустым (§11): фото сида на локальном
+   стеке отвечают 404, это ожидаемо.
 
 ## 14. Известные хвосты
 

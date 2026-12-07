@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { anonClient, loginAsOwner } from "./helpers";
+import { anonClient, localStorageObjectUrl, loginAsOwner } from "./helpers";
 
 // Тесты меняют данные локальной БД и возвращают их обратно — строго по очереди.
 test.describe.configure({ mode: "serial" });
@@ -108,6 +108,21 @@ test("фото: PNG 3000×1000 уменьшается до 2560×853 и ложи
   await expect(thumb).toHaveAttribute("data-image-size", "2560×853");
   await expect(thumb.locator("img")).toHaveAttribute("src", /\.webp/);
 
+  // Настоящее фото с домена сайта: превью раскодировано, адрес — /media, заголовки свои.
+  const origin = new URL(page.url()).origin;
+  const firstImg = thumb.first().locator("img");
+  await expect.poll(() => firstImg.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth)).toBeGreaterThan(0);
+  const current = await firstImg.evaluate((i: HTMLImageElement) => i.currentSrc);
+  expect(current.startsWith(`${origin}/media/w`), current).toBe(true);
+  const media = await page.request.get(current);
+  expect(media.status()).toBe(200);
+  const h = media.headers();
+  expect(h["content-type"]).toMatch(/^image\//);
+  expect(h["cache-control"]).toContain("immutable");
+  expect(h["vary"]).toContain("Accept");
+  expect(h["vercel-cdn-cache-control"]).toBeTruthy();
+  expect(h["x-robots-tag"]).toBeUndefined();
+
   // Второе фото: одно удалим кнопкой «Удалить», второе уйдёт вместе с черновиком.
   await page.locator('input[type="file"]').setInputFiles({
     name: "second.png",
@@ -116,11 +131,11 @@ test("фото: PNG 3000×1000 уменьшается до 2560×853 и ложи
   });
   await expect(thumb).toHaveCount(2);
   const files = await thumb.locator("img").evaluateAll((imgs) => imgs.map((i) => i.getAttribute("src") ?? ""));
-  // Превью — render endpoint Storage; файл целиком отдаёт object endpoint того же хоста.
+  // Превью — /media/w…/<путь>; файл целиком отдаёт object endpoint локального Storage.
   const objectUrl = (src: string) => {
-    const m = src.match(/^(https?:\/\/[^/]+)\/storage\/v1\/render\/image\/public\/item-images\/([^?]+)/);
-    if (!m) throw new Error(`Не адрес Storage: ${src}`);
-    return `${m[1]}/storage/v1/object/public/item-images/${m[2]}`;
+    const m = src.match(/^\/media\/w\d+\/(items\/[^?]+)$/);
+    if (!m) throw new Error(`Не адрес /media: ${src}`);
+    return localStorageObjectUrl(m[1]);
   };
   const [kept, removed] = files.map(objectUrl);
   for (const url of [kept, removed]) expect((await page.request.get(url)).status()).toBe(200);

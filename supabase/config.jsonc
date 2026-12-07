@@ -148,10 +148,11 @@
       "enabled": true
     },
 
-    // Image transformation API is available to Supabase Pro plan.
-    // "image_transformation": {
-    //   "enabled": true
-    // },
+    // Трансформация картинок (imgproxy): /media сайта берёт фото через render endpoint,
+    // e2e проверяют настоящее фото (CLAUDE.md §8, §13). В облаке — тариф Pro.
+    "image_transformation": {
+      "enabled": true
+    },
 
     // Store analytical data in S3 for running ETL jobs over Iceberg Catalog
     // This feature is only available on the hosted platform.

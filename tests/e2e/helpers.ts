@@ -73,3 +73,16 @@ export function anonClient(): SupabaseClient {
   }
   return createClient(url, key, { auth: { persistSession: false } });
 }
+
+/**
+ * Прямой адрес файла в локальном Storage (object endpoint) — проверить, что файл есть или удалён.
+ * Фото админка загружает в локальный стек, поэтому база — локальный NEXT_PUBLIC_SUPABASE_URL.
+ */
+export function localStorageObjectUrl(storagePath: string): string {
+  const url = resolveNextEnv("NEXT_PUBLIC_SUPABASE_URL");
+  if (!url) throw new Error("Нет NEXT_PUBLIC_SUPABASE_URL локального стека");
+  if (!isLocalSupabaseUrl(url) && process.env.E2E_ALLOW_REMOTE !== "1") {
+    throw new Error(`e2e админки читают только локальный Storage, а не ${url}`);
+  }
+  return `${url.replace(/\/$/, "")}/storage/v1/object/public/item-images/${storagePath}`;
+}
