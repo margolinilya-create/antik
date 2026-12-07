@@ -42,12 +42,28 @@ function makeItem(over: Partial<ItemDetail> = {}): ItemDetail {
   } as ItemDetail;
 }
 
+async function loadJsonLd(configured: boolean) {
+  vi.resetModules();
+  vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://example.test");
+  vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", configured ? "https://abc.supabase.co" : "");
+  vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", configured ? "anon" : "");
+  vi.stubEnv("NEXT_PUBLIC_SUPABASE_STORAGE_URL", "");
+  return import("@/lib/seo/jsonld");
+}
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.resetModules();
+});
+
 describe("buildProductJsonLd", () => {
-  it("emits a Product with an Offer when priced", () => {
-    const ld = buildProductJsonLd(makeItem()) as Record<string, any>;
+  it("emits a Product with an Offer when priced", async () => {
+    // Env фиксируем сами (без Storage): результат не зависит от переменных оболочки.
+    const { buildProductJsonLd: build } = await loadJsonLd(false);
+    const ld = build(makeItem()) as Record<string, any>;
     expect(ld["@type"]).toBe("Product");
     expect(ld.name).toBe("Тестовый предмет");
-    // Без Storage в env фото нет — свойство image не выводится (адреса фото — блок ниже).
+    // Без Storage фото нет — свойство image не выводится; с Storage — тест ниже.
     expect(ld).not.toHaveProperty("image");
     expect(ld.offers).toBeDefined();
     expect(ld.offers.price).toBe(85000);
@@ -158,20 +174,6 @@ describe("buildOrganizationJsonLd", () => {
 });
 
 describe("фото в JSON-LD — адреса на домене сайта", () => {
-  afterEach(() => {
-    vi.unstubAllEnvs();
-    vi.resetModules();
-  });
-
-  async function load(configured: boolean) {
-    vi.resetModules();
-    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://example.test");
-    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", configured ? "https://abc.supabase.co" : "");
-    vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", configured ? "anon" : "");
-    vi.stubEnv("NEXT_PUBLIC_SUPABASE_STORAGE_URL", "");
-    return import("@/lib/seo/jsonld");
-  }
-
   const post = {
     slug: "statya",
     title_ru: "Статья",
@@ -181,7 +183,7 @@ describe("фото в JSON-LD — адреса на домене сайта", ()
   };
 
   it("Product: фото — /media/w1200 на сайте, не Storage; не-фото отброшены", async () => {
-    const { buildProductJsonLd: build } = await load(true);
+    const { buildProductJsonLd: build } = await loadJsonLd(true);
     const img = (storage_path: string) => ({ storage_path, alt_ru: null, width: 1, height: 1, blurhash: null });
     const ld = build(
       makeItem({ images: [img("items/x/a.jpg"), img("items/x/b.svg"), img("items/x/c.webp")] } as Partial<ItemDetail>),
@@ -193,19 +195,19 @@ describe("фото в JSON-LD — адреса на домене сайта", ()
   });
 
   it("Product без фото или без Storage — без свойства image (а не /placeholder.svg)", async () => {
-    let { buildProductJsonLd: build } = await load(true);
+    let { buildProductJsonLd: build } = await loadJsonLd(true);
     expect(build(makeItem({ images: [] })) as Record<string, any>).not.toHaveProperty("image");
-    ({ buildProductJsonLd: build } = await load(false));
+    ({ buildProductJsonLd: build } = await loadJsonLd(false));
     expect(build(makeItem()) as Record<string, any>).not.toHaveProperty("image");
   });
 
   it("Article: обложка — /media/w1200 на сайте; без обложки или Storage — без image", async () => {
-    let { buildArticleJsonLd: build } = await load(true);
+    let { buildArticleJsonLd: build } = await loadJsonLd(true);
     expect(build({ ...post, cover_path: "journal/p1/cover.jpg" }).image).toEqual([
       "https://example.test/media/w1200/journal/p1/cover.jpg",
     ]);
     expect(build({ ...post, cover_path: null })).not.toHaveProperty("image");
-    ({ buildArticleJsonLd: build } = await load(false));
+    ({ buildArticleJsonLd: build } = await loadJsonLd(false));
     expect(build({ ...post, cover_path: "journal/p1/cover.jpg" })).not.toHaveProperty("image");
   });
 });
