@@ -5,6 +5,8 @@ import { coverFor } from "@/lib/journal-covers";
 import { messengerLinks } from "@/lib/messengers";
 import { itemMetaDescription } from "@/lib/seo/item-meta";
 import type { ItemDetail } from "@/types/database";
+import type { FactoryReference, MarkDetail, MarkImage } from "@/lib/reference/types";
+import { markDescription, markTitle } from "@/lib/seo/reference";
 
 /** Состояние предмета → schema.org itemCondition (на уровне Product: Offer у нас нет). */
 function itemCondition(condition: ItemDetail["condition"]): string | undefined {
@@ -234,5 +236,78 @@ export function buildArticleJsonLd(post: {
     // Автор — та же подпись, что под заголовком статьи; издатель — галерея из layout витрины.
     author: { "@type": "Organization", name: JOURNAL_AUTHOR, url: `${site.url}/about` },
     publisher: { "@id": `${site.url}/#gallery` },
+  };
+}
+
+// --- Справочник марок (/marki) ---------------------------------------------
+
+/** Страница марки — справочная статья о марке фабрики; без Offer (товара нет). */
+export function buildMarkJsonLd(m: MarkDetail) {
+  const url = `${site.url}/marki/${m.maker_slug}/${m.slug}`;
+  const images = m.images
+    .map((img) => publicImageUrl(img.storage_path, 1200))
+    .filter((u): u is string => Boolean(u));
+  const citation = m.sources.map((s) => s.url ?? s.title);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: markTitle(m),
+    description: markDescription(m),
+    inLanguage: "ru",
+    dateModified: m.updated_at,
+    url,
+    mainEntityOfPage: url,
+    about: {
+      "@type": "Organization",
+      name: m.maker_name_ru,
+      url: `${site.url}/marki/${m.maker_slug}`,
+    },
+    ...(images.length ? { image: images } : {}),
+    ...(citation.length ? { citation } : {}),
+    author: { "@type": "Organization", name: JOURNAL_AUTHOR, url: `${site.url}/about` },
+    publisher: { "@id": `${site.url}/#gallery` },
+  };
+}
+
+/** Фото марки с Wikimedia Commons: автор и лицензия (CC BY / BY-SA требуют атрибуции). */
+export function buildImageObjectJsonLd(img: MarkImage) {
+  if (img.source !== "commons") return null;
+  const contentUrl = publicImageUrl(img.storage_path, 1200);
+  if (!contentUrl) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    contentUrl,
+    ...(img.author ? { creator: { "@type": "Person", name: img.author }, creditText: img.author } : {}),
+    ...(img.license_url ? { license: img.license_url } : {}),
+    ...(img.source_page_url ? { acquireLicensePage: img.source_page_url } : {}),
+  };
+}
+
+/** Фабрика в справочнике. Дата закрытия — только если фабрика закрыта. */
+export function buildFactoryJsonLd(f: FactoryReference) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: f.name_ru,
+    ...(f.name_original ? { alternateName: f.name_original } : {}),
+    ...(f.active_from != null ? { foundingDate: String(f.active_from) } : {}),
+    ...(f.active_to != null ? { dissolutionDate: String(f.active_to) } : {}),
+    ...(f.city ? { address: { "@type": "PostalAddress", addressLocality: f.city } } : {}),
+    url: `${site.url}/marki/${f.slug}`,
+  };
+}
+
+/** Список ссылок на страницы сайта (фабрики, марки). buildItemListJsonLd ведёт только на /item/. */
+export function buildLinkListJsonLd(entries: { url: string; name: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: entries.map((e, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: e.name,
+      url: new URL(e.url, site.url).href,
+    })),
   };
 }

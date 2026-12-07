@@ -26,12 +26,15 @@ export function mediaWidth(width: number): number {
   return MEDIA_WIDTHS.find((w) => w >= width) ?? MEDIA_WIDTHS[MEDIA_WIDTHS.length - 1];
 }
 
-/** items|journal / папка / файл-картинка — и ничего больше (без .., %, слэшей, пробелов). */
+/** Верхние папки bucket с фото: предметы, обложки журнала, фото марок справочника (/marki). */
+const MEDIA_TOPS = new Set(["items", "journal", "marks"]);
+
+/** items|journal|marks / папка / файл-картинка — и ничего больше (без .., %, слэшей, пробелов). */
 export function isMediaStoragePath(path: string): boolean {
   const parts = path.split("/");
   if (parts.length !== 3) return false;
   const [top, folder, file] = parts;
-  if (top !== "items" && top !== "journal") return false;
+  if (!MEDIA_TOPS.has(top)) return false;
   if (!FOLDER.test(folder)) return false;
   return FILE.test(file) && EXTENSION.test(file) && !file.includes("..");
 }

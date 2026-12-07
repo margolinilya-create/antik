@@ -12,40 +12,59 @@ export const webhookSchema = z.object({
 });
 export type DbWebhook = z.infer<typeof webhookSchema>;
 
-const PREFIX: Record<string, string> = {
-  items: "/item/",
-  categories: "/category/",
-  eras: "/era/",
-  makers: "/maker/",
-  journal_posts: "/journal/",
-};
-const EXTRA: Record<string, string[]> = {
-  // Лендинги показывают предметы. Шаблон — путь к файлу страницы, с route group:
-  // без неё revalidatePath(p, "page") сбрасывает тег, которого у страниц нет.
-  // /brands: мастера с предметами идут первыми, у пустых — «Сейчас нет в наличии».
-  items: [
-    "/(storefront)/category/[slug]",
-    "/(storefront)/era/[slug]",
-    "/(storefront)/maker/[slug]",
-    "/brands",
-  ],
-  makers: ["/brands"],
-  journal_posts: ["/journal"],
+/** Витрина: главная, каталог и sitemap устаревают при любой правке её таблиц. */
+const STOREFRONT = ["/", "/catalog", "/sitemap.xml"];
+/** Справочник марок (/marki) живёт отдельно от каталога: свой хаб, свои шаблоны. */
+const REFERENCE = ["/marki", "/sitemap.xml"];
+const FACTORY = "/(storefront)/marki/[maker]";
+const MARK = "/(storefront)/marki/[maker]/[mark]";
+const COUNTRY = "/(storefront)/marki/strana/[country]";
+
+interface TableRule {
+  /** Адрес страницы строки: prefix + slug; null — у строки нет своего адреса из одного slug. */
+  prefix: string | null;
+  /** Шаблоны — путь к файлу страницы, с route group: без неё revalidatePath(p, "page") сбрасывает
+   *  тег, которого у страниц нет. */
+  paths: string[];
+}
+
+const RULES: Record<string, TableRule> = {
+  // Лендинги показывают предметы. /brands: мастера с предметами идут первыми, у пустых — «Сейчас нет в наличии».
+  items: {
+    prefix: "/item/",
+    paths: [
+      ...STOREFRONT,
+      "/(storefront)/category/[slug]",
+      "/(storefront)/era/[slug]",
+      "/(storefront)/maker/[slug]",
+      "/brands",
+    ],
+  },
+  categories: { prefix: "/category/", paths: STOREFRONT },
+  eras: { prefix: "/era/", paths: STOREFRONT },
+  // Мастер — и коммерческая страница /maker, и фабрика в справочнике /marki.
+  makers: { prefix: "/maker/", paths: [...STOREFRONT, "/brands", "/marki", FACTORY, COUNTRY] },
+  journal_posts: { prefix: "/journal/", paths: [...STOREFRONT, "/journal"] },
+  // Адрес марки — /marki/<фабрика>/<марка>, а в строке только maker_id: сбрасываем шаблоны.
+  marks: { prefix: null, paths: [...REFERENCE, FACTORY, MARK, COUNTRY] },
+  // Надпись показана на страницах марок, которые её несут.
+  dating_clues: { prefix: "/marki/priznaki/", paths: [...REFERENCE, "/marki/priznaki", MARK] },
 };
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-/** Какие страницы устарели после изменения строки. Шаблоны с [slug] — для revalidatePath(p, "page"). */
+/** Какие страницы устарели после изменения строки. Шаблоны с [..] — для revalidatePath(p, "page"). */
 export function pathsForWebhook(p: DbWebhook): string[] {
   // Имя таблицы приходит снаружи: Object.hasOwn, иначе "constructor" и "__proto__" — из прототипа.
-  if (!Object.hasOwn(PREFIX, p.table)) return [];
-  const prefix = PREFIX[p.table];
-  const extra = Object.hasOwn(EXTRA, p.table) ? EXTRA[p.table] : [];
+  if (!Object.hasOwn(RULES, p.table)) return [];
+  const { prefix, paths } = RULES[p.table];
   const slugs = new Set<string>();
-  for (const r of [p.record, p.old_record]) {
-    const s = r?.slug;
-    if (typeof s === "string" && SLUG.test(s)) slugs.add(s);
+  if (prefix) {
+    for (const r of [p.record, p.old_record]) {
+      const s = r?.slug;
+      if (typeof s === "string" && SLUG.test(s)) slugs.add(prefix + s);
+    }
   }
-  return ["/", "/catalog", "/sitemap.xml", ...extra, ...[...slugs].map((s) => prefix + s)];
+  return [...new Set([...paths, ...slugs])];
 }
 
 /**

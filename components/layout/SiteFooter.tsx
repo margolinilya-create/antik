@@ -12,6 +12,7 @@ const COLS = [
     links: [
       { href: "/catalog", label: "Весь каталог" },
       { href: "/brands", label: "Бренды" },
+      { href: "/marki", label: "Справочник марок" },
       { href: "/favorites", label: "Избранное" },
     ],
   },

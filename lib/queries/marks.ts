@@ -1,0 +1,509 @@
+import "server-only";
+import { cache } from "react";
+import { createStaticClient } from "@/lib/supabase/static";
+import { isSupabaseConfigured } from "@/lib/env";
+import { SITEMAP_ROW_LIMIT, fetchAllRows, must, mustMaybe } from "@/lib/queries/result";
+import { orderImages } from "@/lib/images/order";
+import { mapMarkImages, mapSources, toMarkSummary } from "@/lib/reference/map";
+import { filtersToRpc, type MarkFilters } from "@/lib/reference/filters";
+import { countryByCode } from "@/lib/reference/countries";
+import { isMarkIndexable } from "@/lib/seo/reference";
+import type {
+  ClueDetail,
+  ClueSummary,
+  FactoryReference,
+  FactoryRelation,
+  FactorySummary,
+  MakerKind,
+  MarkDetail,
+  MarkSummary,
+  ReferenceStatus,
+} from "@/lib/reference/types";
+import type { ItemListRow } from "@/types/database";
+
+// Чтения справочника марок (/marki). Публичность решает RLS (0030): аноним видит только
+// опубликованные марки опубликованных фабрик и опубликованные надписи. Конвенция
+// lib/queries/result.ts: без env — пусто; строки нет — null; сбой БД — QueryError.
+
+const LIVE_STATUSES = ["in_stock", "reserved", "sold"];
+
+const MARK_SUMMARY =
+  "slug, name_ru, inscription_text, year_from, year_to, period_text, colors, mark_type, confidence, sort_order, " +
+  "maker:makers!inner(slug, name_ru, country_code), images:mark_images(storage_path, sort_order)";
+
+const SOURCE = "locator, supports, source:reference_sources(id, title, author, year, publisher, url, kind, reliability)";
+
+const CLUE_SUMMARY = "slug, phrase, year_from, year_to, confidence";
+
+type Row = Record<string, unknown>;
+
+const summaries = (rows: unknown): MarkSummary[] =>
+  (Array.isArray(rows) ? rows : [])
+    .map(toMarkSummary)
+    .filter((m): m is MarkSummary => m !== null)
+    .sort(
+      (a, b) =>
+        (a.year_from ?? Infinity) - (b.year_from ?? Infinity) ||
+        a.name_ru.localeCompare(b.name_ru, "ru"),
+    );
+
+const clueSummary = (r: Row): ClueSummary => ({
+  slug: String(r.slug),
+  phrase: String(r.phrase),
+  year_from: (r.year_from as number | null) ?? null,
+  year_to: (r.year_to as number | null) ?? null,
+  confidence: (r.confidence as ClueSummary["confidence"]) ?? "low",
+});
+
+// --- Фабрики ------------------------------------------------------------------
+
+const FACTORY_FIELDS = "slug, name_ru, name_original, country_code, city, active_from, active_to";
+
+/** Опубликованные фабрики справочника (страна — ISO-код) с числом опубликованных марок. */
+export const listReferenceFactories = cache(
+  async (countryCode?: string): Promise<FactorySummary[]> => {
+    if (!isSupabaseConfigured) return [];
+    const supabase = createStaticClient();
+    const [factories, marks] = await Promise.all([
+      fetchAllRows<Row>(
+        "marks.factories",
+        (from, to) => {
+          let q = supabase
+            .from("makers")
+            .select(`id, ${FACTORY_FIELDS}`)
+            .eq("reference_status", "published");
+          if (countryCode) q = q.eq("country_code", countryCode);
+          return q.order("name_ru").order("id").range(from, to);
+        },
+        SITEMAP_ROW_LIMIT,
+      ),
+      fetchAllRows<{ maker_id: string }>(
+        "marks.factoryMarkCounts",
+        (from, to) => supabase.from("marks").select("maker_id").order("id").range(from, to),
+        SITEMAP_ROW_LIMIT,
+      ),
+    ]);
+    const counts = new Map<string, number>();
+    for (const m of marks) counts.set(m.maker_id, (counts.get(m.maker_id) ?? 0) + 1);
+    return factories.map((f) => ({
+      slug: String(f.slug),
+      name_ru: String(f.name_ru),
+      name_original: (f.name_original as string | null) ?? null,
+      country_code: (f.country_code as string | null) ?? null,
+      city: (f.city as string | null) ?? null,
+      active_from: (f.active_from as number | null) ?? null,
+      active_to: (f.active_to as number | null) ?? null,
+      mark_count: counts.get(String(f.id)) ?? 0,
+    }));
+  },
+);
+
+type RelationRow = { relation: FactoryRelation["relation"]; year: number | null; note_ru: string | null; other: Row | null };
+
+/** Фабрика справочника со всеми опубликованными марками. `null` — нет или не опубликована. */
+/** Встроенная 1:1 строка maker_reference_texts: PostgREST отдаёт объект, null или (без FK-подсказки) массив. */
+function bodyOf(embed: unknown): string | null {
+  const one = Array.isArray(embed) ? embed[0] : embed;
+  const body = (one as { body_ru?: unknown } | null | undefined)?.body_ru;
+  return typeof body === "string" && body.trim() ? body : null;
+}
+
+export const getFactoryReference = cache(
+  async (makerSlug: string): Promise<FactoryReference | null> => {
+    if (!isSupabaseConfigured) return null;
+    const supabase = createStaticClient();
+    const result = await supabase
+      .from("makers")
+      .select(
+        `id, ${FACTORY_FIELDS}, kind, show_in_store, reference_updated_at, ` +
+          // История — в своей таблице (RLS: только у опубликованной фабрики), связь 1:1 по maker_id.
+          "text:maker_reference_texts(body_ru), " +
+          `sources:maker_sources(${SOURCE}), ` +
+          "rel_from:maker_relations!maker_relations_from_maker_id_fkey(relation, year, note_ru, " +
+          "other:makers!maker_relations_to_maker_id_fkey(slug, name_ru, reference_status)), " +
+          "rel_to:maker_relations!maker_relations_to_maker_id_fkey(relation, year, note_ru, " +
+          "other:makers!maker_relations_from_maker_id_fkey(slug, name_ru, reference_status))",
+      )
+      .eq("slug", makerSlug)
+      .eq("reference_status", "published")
+      .maybeSingle();
+    const row = mustMaybe("marks.factory", result) as Row | null;
+    if (!row) return null;
+
+    const marksResult = await supabase
+      .from("marks")
+      .select(MARK_SUMMARY)
+      .eq("maker_id", String(row.id));
+    const marks = summaries(must("marks.factoryMarks", marksResult));
+
+    // Связь показываем, только если у второй фабрики есть опубликованная страница справочника.
+    const relations: FactoryRelation[] = [];
+    for (const [key, direction] of [["rel_from", "from"], ["rel_to", "to"]] as const) {
+      for (const r of (row[key] as RelationRow[] | null) ?? []) {
+        if (!r.other || r.other.reference_status !== "published") continue;
+        relations.push({
+          relation: r.relation,
+          year: r.year,
+          note_ru: r.note_ru,
+          direction,
+          other: { slug: String(r.other.slug), name_ru: String(r.other.name_ru) },
+        });
+      }
+    }
+    relations.sort((a, b) => (a.year ?? Infinity) - (b.year ?? Infinity));
+
+    return {
+      id: String(row.id),
+      slug: String(row.slug),
+      name_ru: String(row.name_ru),
+      name_original: (row.name_original as string | null) ?? null,
+      country_code: (row.country_code as string | null) ?? null,
+      city: (row.city as string | null) ?? null,
+      active_from: (row.active_from as number | null) ?? null,
+      active_to: (row.active_to as number | null) ?? null,
+      kind: row.kind as MakerKind,
+      reference_body_ru: bodyOf(row.text),
+      show_in_store: row.show_in_store !== false,
+      reference_updated_at: (row.reference_updated_at as string | null) ?? null,
+      marks,
+      relations,
+      sources: mapSources(row.sources),
+    };
+  },
+);
+
+/** slug опубликованных фабрик — для generateStaticParams. */
+export async function getFactorySlugs(): Promise<string[]> {
+  if (!isSupabaseConfigured) return [];
+  const supabase = createStaticClient();
+  const rows = await fetchAllRows<{ slug: string }>(
+    "marks.factorySlugs",
+    (from, to) =>
+      supabase
+        .from("makers")
+        .select("slug")
+        .eq("reference_status", "published")
+        .order("slug")
+        .range(from, to),
+    SITEMAP_ROW_LIMIT,
+  );
+  return rows.map((r) => r.slug);
+}
+
+// --- Марки ----------------------------------------------------------------------
+
+const MARK_DETAIL =
+  "id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type, " +
+  "colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, " +
+  "description_ru, dating_ru, fakes_ru, confusions_ru, notes_ru, seo_title, seo_description, status, " +
+  "verified_at, updated_at, " +
+  "maker:makers!inner(slug, name_ru, country_code), " +
+  "images:mark_images(source, storage_path, alt_ru, author, license, license_url, source_page_url, width, height, sort_order), " +
+  `sources:mark_sources(${SOURCE}), ` +
+  `clues:mark_dating_clues(clue:dating_clues(${CLUE_SUMMARY})), ` +
+  "item_marks(item:items(status, photos:item_images(storage_path, alt_ru, width, height, sort_order, shows_mark)))";
+
+/**
+ * Марка по адресу /marki/<фабрика>/<марка>. Фильтр по slug фабрики: slug марки чужой фабрики
+ * даёт null (404). Мемоизирована на запрос.
+ */
+export const getMark = cache(
+  async (makerSlug: string, markSlug: string): Promise<MarkDetail | null> => {
+    if (!isSupabaseConfigured) return null;
+    const supabase = createStaticClient();
+    const result = await supabase
+      .from("marks")
+      .select(MARK_DETAIL)
+      .eq("slug", markSlug)
+      .eq("maker.slug", makerSlug)
+      .maybeSingle();
+    const row = mustMaybe("marks.mark", result) as Row | null;
+    if (!row) return null;
+    const summary = toMarkSummary(row);
+    if (!summary || summary.maker_slug !== makerSlug) return null;
+
+    const markImages = ((row.images as Row[] | null) ?? [])
+      .slice()
+      .sort((a, b) => Number(a.sort_order ?? 0) - Number(b.sort_order ?? 0));
+    const itemPhotos = ((row.item_marks as { item: Row | null }[] | null) ?? [])
+      .map((im) => im.item)
+      .filter((it): it is Row => !!it && LIVE_STATUSES.includes(String(it.status)))
+      .flatMap((it) =>
+        ((it.photos as Row[] | null) ?? [])
+          .filter((p) => p.shows_mark === true)
+          .sort((a, b) => Number(a.sort_order ?? 0) - Number(b.sort_order ?? 0)),
+      );
+    const images = mapMarkImages(markImages, itemPhotos);
+    const clues = ((row.clues as { clue: Row | null }[] | null) ?? [])
+      .map((c) => c.clue)
+      .filter((c): c is Row => !!c)
+      .map(clueSummary);
+
+    return {
+      ...summary,
+      image_path: images[0]?.storage_path ?? null,
+      id: String(row.id),
+      is_approximate: row.is_approximate === true,
+      inscription_translation_ru: (row.inscription_translation_ru as string | null) ?? null,
+      inscription_translit: (row.inscription_translit as string | null) ?? null,
+      motifs: Array.isArray(row.motifs) ? (row.motifs as string[]) : [],
+      placement_ru: (row.placement_ru as string | null) ?? null,
+      description_ru: (row.description_ru as string | null) ?? null,
+      dating_ru: (row.dating_ru as string | null) ?? null,
+      fakes_ru: (row.fakes_ru as string | null) ?? null,
+      confusions_ru: (row.confusions_ru as string | null) ?? null,
+      notes_ru: (row.notes_ru as string | null) ?? null,
+      seo_title: (row.seo_title as string | null) ?? null,
+      seo_description: (row.seo_description as string | null) ?? null,
+      status: row.status as ReferenceStatus,
+      verified_at: (row.verified_at as string | null) ?? null,
+      updated_at: String(row.updated_at),
+      images,
+      sources: mapSources(row.sources),
+      clues,
+    };
+  },
+);
+
+/** Определитель: RPC search_marks (только опубликованное). */
+export async function searchMarks(
+  filters: MarkFilters,
+): Promise<{ marks: MarkSummary[]; total: number }> {
+  if (!isSupabaseConfigured) return { marks: [], total: 0 };
+  const supabase = createStaticClient();
+  const result = await supabase.rpc("search_marks", { filters: filtersToRpc(filters) });
+  const data = must("marks.search", result) as { marks?: unknown[]; total?: number } | null;
+  const marks = (data?.marks ?? [])
+    .map((m) => {
+      const r = m as Row;
+      return toMarkSummary({
+        ...r,
+        maker: { slug: r.maker_slug, name_ru: r.maker_name_ru, country_code: r.country_code },
+      });
+    })
+    .filter((m): m is MarkSummary => m !== null);
+  return { marks, total: data?.total ?? 0 };
+}
+
+/** Пары { maker, mark } опубликованных марок — для generateStaticParams. */
+export async function getMarkParams(): Promise<{ maker: string; mark: string }[]> {
+  if (!isSupabaseConfigured) return [];
+  const supabase = createStaticClient();
+  const rows = await fetchAllRows<{ slug: string; maker: { slug: string } | null }>(
+    "marks.markParams",
+    (from, to) =>
+      supabase.from("marks").select("slug, maker:makers!inner(slug)").order("id").range(from, to),
+    SITEMAP_ROW_LIMIT,
+  );
+  return rows.filter((r) => r.maker).map((r) => ({ maker: r.maker!.slug, mark: r.slug }));
+}
+
+/** Похожие марки других фабрик: общий мотив (с чем путают). Без мотивов — пусто. */
+export async function listConfusableMarks(m: MarkDetail, limit = 4): Promise<MarkSummary[]> {
+  if (!isSupabaseConfigured || m.motifs.length === 0) return [];
+  const supabase = createStaticClient();
+  const result = await supabase
+    .from("marks")
+    .select(MARK_SUMMARY)
+    .overlaps("motifs", m.motifs)
+    .neq("id", m.id)
+    .neq("maker.slug", m.maker_slug)
+    .order("sort_order")
+    .limit(limit);
+  return summaries(must("marks.confusable", result));
+}
+
+/** Марки предмета (блок «Клеймо» карточки). Скрытые RLS марки не попадают. */
+export async function listMarksForItem(itemId: string): Promise<MarkSummary[]> {
+  if (!isSupabaseConfigured) return [];
+  const supabase = createStaticClient();
+  const result = await supabase
+    .from("item_marks")
+    .select(`mark:marks(${MARK_SUMMARY})`)
+    .eq("item_id", itemId);
+  const rows = must("marks.forItem", result) as { mark: unknown }[];
+  return summaries(rows.map((r) => r.mark));
+}
+
+const ITEM_CARD =
+  "id, slug, title_ru, subtitle_ru, price, currency, price_on_request, status, " +
+  "category:categories(name_ru), era:eras(name_ru), maker:makers(name_ru), " +
+  "images:item_images(storage_path, alt_ru, width, height, blurhash, blur_data_url, sort_order, is_primary), " +
+  "item_marks!inner(mark_id)";
+
+type ItemCardRow = Omit<ItemListRow, "category" | "era" | "maker" | "image"> & {
+  category: { name_ru: string } | null;
+  era: { name_ru: string } | null;
+  maker: { name_ru: string } | null;
+  images: NonNullable<ItemListRow["image"]>[] | null;
+};
+
+/** Предметы галереи с этой маркой: в наличии первыми, затем резерв и проданные. */
+export async function listItemsWithMark(markId: string, limit = 8): Promise<ItemListRow[]> {
+  if (!isSupabaseConfigured) return [];
+  const supabase = createStaticClient();
+  const result = await supabase
+    .from("items")
+    .select(ITEM_CARD)
+    .eq("item_marks.mark_id", markId)
+    .in("status", LIVE_STATUSES)
+    .order("published_at", { ascending: false })
+    .limit(limit * 3);
+  const rows = must("marks.items", result) as unknown as ItemCardRow[];
+  const rank = (s: string) => LIVE_STATUSES.indexOf(s);
+  return rows
+    .map(
+      (r): ItemListRow => ({
+        id: r.id,
+        slug: r.slug,
+        title_ru: r.title_ru,
+        subtitle_ru: r.subtitle_ru,
+        price: r.price,
+        currency: r.currency,
+        price_on_request: r.price_on_request,
+        status: r.status,
+        category: r.category?.name_ru ?? null,
+        era: r.era?.name_ru ?? null,
+        maker: r.maker?.name_ru ?? null,
+        image: orderImages(r.images ?? [])[0] ?? null,
+      }),
+    )
+    .sort((a, b) => rank(a.status) - rank(b.status))
+    .slice(0, limit);
+}
+
+// --- Датирующие надписи ---------------------------------------------------------
+
+export async function listDatingClues(): Promise<ClueSummary[]> {
+  if (!isSupabaseConfigured) return [];
+  const supabase = createStaticClient();
+  const result = await supabase
+    .from("dating_clues")
+    .select(CLUE_SUMMARY)
+    .order("sort_order")
+    .order("phrase");
+  return (must("marks.clues", result) as Row[]).map(clueSummary);
+}
+
+export const getDatingClue = cache(async (slug: string): Promise<ClueDetail | null> => {
+  if (!isSupabaseConfigured) return null;
+  const supabase = createStaticClient();
+  const result = await supabase
+    .from("dating_clues")
+    .select(
+      `${CLUE_SUMMARY}, explanation_ru, seo_title, seo_description, updated_at, ` +
+        `sources:clue_sources(${SOURCE}), marks:mark_dating_clues(mark:marks(${MARK_SUMMARY}))`,
+    )
+    .eq("slug", slug)
+    .maybeSingle();
+  const row = mustMaybe("marks.clue", result) as Row | null;
+  if (!row) return null;
+  return {
+    ...clueSummary(row),
+    explanation_ru: (row.explanation_ru as string | null) ?? null,
+    seo_title: (row.seo_title as string | null) ?? null,
+    seo_description: (row.seo_description as string | null) ?? null,
+    updated_at: String(row.updated_at),
+    sources: mapSources(row.sources),
+    marks: summaries(((row.marks as { mark: unknown }[] | null) ?? []).map((m) => m.mark)),
+  };
+});
+
+export async function getClueSlugs(): Promise<string[]> {
+  if (!isSupabaseConfigured) return [];
+  const supabase = createStaticClient();
+  const rows = await fetchAllRows<{ slug: string }>(
+    "marks.clueSlugs",
+    (from, to) => supabase.from("dating_clues").select("slug").order("slug").range(from, to),
+    SITEMAP_ROW_LIMIT,
+  );
+  return rows.map((r) => r.slug);
+}
+
+// --- Sitemap ----------------------------------------------------------------------
+
+export interface ReferenceSitemapEntry {
+  path: string;
+  lastModified: string | null;
+  /** Пути фото в bucket. */
+  images: string[];
+}
+
+type SitemapMarkRow = {
+  slug: string;
+  status: ReferenceStatus;
+  updated_at: string;
+  description_ru: string | null;
+  maker: { slug: string; country_code: string | null; reference_updated_at: string | null } | null;
+  sources: { source_id: string }[] | null;
+  images: { storage_path: string; sort_order: number | null }[] | null;
+};
+
+const later = (a: string | null, b: string | null) => (!a ? b : !b ? a : a > b ? a : b);
+
+/**
+ * Страницы справочника для sitemap: страны и фабрики с опубликованными марками, индексируемые
+ * марки (isMarkIndexable), опубликованные надписи. Неопубликованное скрывает RLS.
+ */
+export async function getReferenceSitemapEntries(): Promise<ReferenceSitemapEntry[]> {
+  if (!isSupabaseConfigured) return [];
+  const supabase = createStaticClient();
+  const [marks, clues] = await Promise.all([
+    fetchAllRows<SitemapMarkRow>(
+      "marks.sitemap",
+      (from, to) =>
+        supabase
+          .from("marks")
+          .select(
+            "slug, status, updated_at, description_ru, " +
+              "maker:makers!inner(slug, country_code, reference_updated_at), " +
+              "sources:mark_sources(source_id), images:mark_images(storage_path, sort_order)",
+          )
+          .order("id")
+          .range(from, to),
+      SITEMAP_ROW_LIMIT,
+    ),
+    fetchAllRows<{ slug: string; updated_at: string }>(
+      "marks.sitemapClues",
+      (from, to) =>
+        supabase.from("dating_clues").select("slug, updated_at").order("slug").range(from, to),
+      SITEMAP_ROW_LIMIT,
+    ),
+  ]);
+
+  const factories = new Map<string, string | null>();
+  const countries = new Map<string, string | null>();
+  const entries: ReferenceSitemapEntry[] = [];
+  for (const m of marks) {
+    if (!m.maker) continue;
+    const factoryDate = later(factories.get(m.maker.slug) ?? m.maker.reference_updated_at, m.updated_at);
+    factories.set(m.maker.slug, factoryDate);
+    const country = countryByCode(m.maker.country_code);
+    if (country) countries.set(country.slug, later(countries.get(country.slug) ?? null, factoryDate));
+    if (
+      isMarkIndexable({
+        status: m.status,
+        description_ru: m.description_ru,
+        sources: (m.sources ?? []) as unknown as MarkDetail["sources"],
+      })
+    ) {
+      entries.push({
+        path: `/marki/${m.maker.slug}/${m.slug}`,
+        lastModified: m.updated_at,
+        images: [...(m.images ?? [])]
+          .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+          .map((i) => i.storage_path),
+      });
+    }
+  }
+  for (const [slug, date] of countries) {
+    entries.push({ path: `/marki/strana/${slug}`, lastModified: date, images: [] });
+  }
+  for (const [slug, date] of factories) {
+    entries.push({ path: `/marki/${slug}`, lastModified: date, images: [] });
+  }
+  for (const c of clues) {
+    entries.push({ path: `/marki/priznaki/${c.slug}`, lastModified: c.updated_at, images: [] });
+  }
+  return entries;
+}

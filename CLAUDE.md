@@ -4,7 +4,7 @@
 версий. **Читается в начале каждой сессии, обновляется в конце** — см.
 [«Регламент работы с этим файлом»](#регламент-работы-с-этим-файлом).
 
-Текущая версия: **0.16.7** (2026-12-07).
+Текущая версия: **0.17.0** (2026-12-07).
 
 ---
 
@@ -119,6 +119,8 @@ app/
     cart/                корзина и оформление заявки
     favorites/           избранное (localStorage)
     journal/             журнал (+ [slug], opengraph-image)
+    marki/               справочник марок фарфора: хаб-определитель, strana/[country], [maker] (фабрика),
+                         [maker]/[mark] (марка), priznaki/ (датирующие надписи) — §8
     about/ faq/ guarantees/ concierge/ sell/   контентные страницы
     oferta/ politika-konfidencialnosti/        юридические страницы
     leads.ts             server actions лидов (цена, фото, подбор, продажа, подписка,
@@ -159,6 +161,8 @@ components/
              MakerSpotlight, SellForm, SourcingForm, ContactChannels,
              CookieBanner, CookieSettingsButton, ConsentCheckbox, Honeypot (ловушка для ботов)
   journal/   JournalCard, JournalRow, JournalCover
+  reference/ MarkCard, MarkTimeline, MarkFacts, MarkFigure (фото марки целиком + атрибуция),
+             ConfidenceBadge, SourcesList, MarkFinder (GET-форма определителя)
   admin/     AnalyticsGuard (счётчики витрины не пишут админку и вход),
              ItemForm, ImageUploader, TaxonomyEditor, AddTermForm,
              TestimonialEditor, AddTestimonialForm,
@@ -211,6 +215,11 @@ lib/
   attribution-schema.ts  server-only: Zod-схемы куки атрибуции и сохранённой атрибуции
   security-headers.ts  заголовки безопасности для next.config.ts (§8)
   seo/robots.ts    текст robots.txt (Clean-param), noindex для *.vercel.app
+  seo/reference.ts  справочник марок: `isMarkIndexable` (published, описание ≥ 300, ≥ 1 источник),
+                  `markTitle`, `markDescription`, `factoryTitle`, `countryTitle`, `clueTitle`
+  reference/       справочник марок: types, vocab (типы, цвета, мотивы), countries (код ISO ↔ slug),
+                  years (`formatYears`, таймлайн), filters (определитель → RPC), map (строки → типы,
+                  источники, фото, соседние марки); запросы — lib/queries/marks.ts
   seo/meta.ts      `pageMeta()`: title, description, canonical и Open Graph страницы (og:url = canonical),
                    `SITE_TITLE` / `SITE_DESCRIPTION`, `DEFAULT_OG_IMAGE` (§8)
   validation/testimonial.ts  Zod-схема отзыва
@@ -234,12 +243,13 @@ lib/
 
 supabase/
   config.jsonc       локальный стек (Supabase CLI 3.5; bucket item-images создаётся сам)
-  migrations/        0001…0029 (см. раздел 6)
+  migrations/        0001…0030 (см. раздел 6)
   seed.sql           таксономии и примеры предметов (для БД «с нуля»)
   seed.test.sql      публичный снимок витрины для локальной БД (`pnpm fixtures:dump`)
   seed.fixtures.sql  только локально: владелец, вошедший без роли (viewer), e2e-фикстура редиректа
   tests/database/    pgTAP: RLS, жизненный цикл, редиректы, save_item, цена «по запросу», отзывы, атрибуция, лист ожидания, фото, подписчики, резерв, видимость Storage, защита удаления справочников,
-                     роли (`profiles`), белый список редиректов, slug, правила анонимных заявок, пути Storage
+                     роли (`profiles`), белый список редиректов, slug, правила анонимных заявок, пути Storage,
+                     справочник марок (видимость, CHECK, `search_marks`)
 
 scripts/       dump-fixtures.mjs — выгрузка публичных данных в seed.test.sql;
                check-launch.mjs — проверка готовности к запуску (`pnpm check:launch`);
@@ -276,6 +286,11 @@ tests/         unit (Vitest) и e2e (Playwright, включая визуальн
 | `subscribers` | подписка на новинки; `attribution` jsonb; владелец удаляет подписчика по отзыву согласия (0026) |
 | `testimonials` | отзывы: `source`, `source_url` (только https), `is_verified`, рейтинг 1–5 (констрейнт); проверенные питают рейтинг в JSON-LD (§2.7) |
 | `journal_posts` | статьи журнала |
+| `marks` | марки фабрик (справочник `/marki`): надпись, перевод, транслит, тип, цвета, мотивы, годы, `confidence`, тексты разделов, `status` (`draft \| review \| published`) |
+| `mark_images` `mark_sources` `mark_dating_clues` `mark_private_notes` | фото марки (Commons — с автором и лицензией), источники фактов (`locator`, `supports`), надписи, заметки владельца (только админ) |
+| `reference_sources` `maker_sources` `maker_relations` `maker_reference_texts` | источники справочника, источники фабрики, владельцы и преемники фабрик, история фабрики (не в `makers`: строки `makers` читает кто угодно, а черновик до проверки владельцем публичным быть не должен) |
+| `dating_clues` `clue_sources` | датирующие надписи («Made in Germany», «Bavaria»…) и их источники |
+| `item_marks` | марка предмета галереи; `item_images.shows_mark` — фото клейма, оно же фото марки на справочнике |
 | `collections` `collection_items` | **не используются** — код подборок удалён в 0.10.0, таблицы остались в БД |
 
 Используемую запись справочника (на неё ссылается хоть один предмет, любого статуса) удалить нельзя: триггер
@@ -359,7 +374,9 @@ RLS включён везде (RLS-first). Публично читаются т�
 | `0028_taxonomy_delete_guard.sql` | `before delete`-триггеры на `categories`, `eras`, `makers`, `materials`, `techniques` (функция `internal.taxonomy_delete_guard`, security definer): запись, на которую ссылается хоть один предмет (любого статуса), не удаляется — `23503`, `detail` = число предметов; раньше `set null` / `cascade` молча снимали категорию, эпоху, мастера, материал и технику с предметов |
 | `0029_roles_redirects_slugs_leads.sql` | роли: `profiles_admin_all` заменена политиками `profiles_owner_insert/update/delete` (писать — только `owner`), CHECK `profiles_role_check`, триггер `profiles_00_role_guard` (`internal.profiles_role_guard`: своя роль и свой профиль — `PR002`, последний владелец — `PR001`); `slug_redirects`: CHECK адреса и цели — белый список страниц витрины, `/catalog`, `/journal`; CHECK `<таблица>_slug_check` на `items`, `categories`, `eras`, `makers`, `materials`, `techniques`, `journal_posts`; `inquiries_public_insert` / `subscribers_public_insert` через `alter policy`: имя, контакт, почта по форме, дата — последние 5 минут, тип и поля типа, опубликованный предмет; `storage.objects`: insert / update админа — только `items\|journal/<uuid>/<файл>` |
 
-Статус в боевой БД: применены миграции 0001–0029 (0017–0026 — 2026-12-06, 0027–0029 — 2026-12-07, через MCP
+| `0030_reference_marks.sql` | справочник марок: в `makers` — `kind`, `name_original`, `country_code`, `city`, `active_from` / `active_to`, `show_in_store`, `reference_status`, `reference_updated_at` (slug `strana` / `priznaki` запрещены); таблицы `maker_reference_texts` (история фабрики — отдельно от публичной строки `makers`, видна только у опубликованной фабрики), `marks`, `mark_images`, `mark_sources`, `mark_dating_clues`, `mark_private_notes`, `reference_sources`, `maker_sources`, `maker_relations`, `dating_clues`, `clue_sources`, `item_marks`, `item_images.shows_mark`; RLS: аноним видит опубликованную марку только у опубликованной фабрики, историю, связи и источники фабрики — только у опубликованной, заметки — только админ; RPC `search_marks(filters jsonb)` (security definer, триграммы по надписи и транслиту) |
+
+Статус в боевой БД: применены миграции 0001–0030 (0017–0026 — 2026-12-06, 0027–0030 — 2026-12-07, через MCP
 `apply_migration`, каждый раз до мержа кода в `main`; см. §14).
 
 Номер 0008 пропущен исторически — это не ошибка, не заполняйте.
@@ -539,6 +556,18 @@ RLS включён везде (RLS-first). Публично читаются т�
   живут в `proxy.ts`).
 - Редиректы удалённых разделов держат старые адреса живыми: `/checkout → /cart`,
   `/prodano → /catalog`.
+- **Справочник марок `/marki`** — отдельный от каталога SEO-раздел (интент «определить и датировать»,
+  а не «купить»). Хаб `/marki` с определителем: любая выдача (`q`, страна, цвет, мотив, тип, год,
+  страница) — `noindex, follow` без canonical; страны `/marki/strana/<slug>`, фабрики `/marki/<maker>`,
+  марки `/marki/<maker>/<mark>`, надписи `/marki/priznaki/<slug>`. Марка индексируется только опубликованной,
+  с описанием ≥ 300 символов и хотя бы одним источником (`isMarkIndexable`); тонкая — `noindex, follow` без
+  canonical и вне sitemap. JSON-LD: марка — Article (`about` — фабрика, `citation` — источники), фото с
+  Commons — ImageObject (автор, лицензия); фабрика и страна — список ссылок, вопросы фабрики — FAQPage только
+  из данных справочника. Фото марок — `marks/<mark_id>/<файл>` в bucket `item-images`, отдаются через `/media`.
+  `/maker/<slug>` фабрики с `show_in_store = false` — 308 на `/marki/<slug>` (если справочник опубликован,
+  иначе 404); `/brands` такие фабрики не показывает. Вебхук ревалидирует `marks`, `dating_clues` и
+  справочник фабрики при правке `makers`. Перелинковка: «Клеймо» в карточке предмета (`item_marks`), блок
+  «Марки и клейма» у бренда, «Справочник марок» в подвале (шапку не трогаем).
 
 ## 9. Заявки и лиды
 
@@ -921,7 +950,7 @@ E2E-фикстуры не привязаны к демо-слагам из `seed
 ## 13. Настройка БД с нуля
 
 1. Создать проект Supabase, заполнить `.env` по `.env.example`.
-2. Применить миграции по порядку: `0001` → `0029`, затем `seed.sql`.
+2. Применить миграции по порядку: `0001` → `0030`, затем `seed.sql`.
 3. Создать публичный bucket `item-images` в Storage.
 4. Зарегистрировать пользователя в Auth → вставить строку в `profiles`
    с `role = 'owner'`.
@@ -1055,6 +1084,29 @@ E2E-фикстуры не привязаны к демо-слагам из `seed
 
 Версии проставлены ретроспективно по вехам разработки и не соответствуют
 git-тегам. Номер в `package.json` совпадает с последней записью здесь.
+
+### [0.17.0] — 2026-12-07 · 2afb9ce, 8112172, d5bcc1c, 68e257f, 8ea9a90, c3437d2, d1e1329, 4abba0e, 6c00111, fd1fba6, b64df20, 39cca29
+Справочник марок фарфора `/marki` — фундамент (план `docs/plans/2026-12-07-marks-reference-foundation.md`,
+спека `docs/specs/2026-12-07-porcelain-marks-reference-design.md`). Миграция 0030 проверена локально (pgTAP
+293 → 314) и применена в боевой БД 2026-12-07 по разрешению владельца (MCP `apply_migration` с `lock_timeout`
+5 с; таблицы, политики и права сверены с локальной БД; советники: новое — только ожидаемое предупреждение о
+публичной `search_marks`, как у `search_items`, и «неиспользуемые индексы» пустых пока таблиц); затем код
+выкачен в `main` (`22f4d3c`). На проде `/marki` и `/marki/priznaki` — 200 с canonical, выдача определителя —
+`noindex, follow`, несуществующие адреса — 404, оба хаба в sitemap, ссылка в подвале. Данных справочника пока нет:
+страницы показывают пустые состояния, наполнение — план 3, админка марок — план 2.
+- **Зачем.** Русскоязычного справочника марок с хронологией, переводом надписей и источниками нет — это
+  отдельный поисковый интент («определить и датировать»), который приводит людей в галерею.
+- **Точность.** У каждого факта — источник (с местом в источнике и тем, что он подтверждает), у датировки —
+  достоверность (высокая / средняя / низкая); марка без собственного текста и источника на витрине есть, но
+  закрыта от индекса.
+- **Страницы.** Хаб с определителем (надпись латиницей или кириллицей, страна, цвет, мотив, способ нанесения,
+  год), страны, фабрики (таймлайн марок, история, владельцы и преемники, вопросы из данных), марки (факты, фото
+  целиком с атрибуцией, как датировать, с чем путают, подделки, соседние марки, предметы галереи с этой маркой),
+  датирующие надписи. Правила индексации и разметки — §8.
+- **Связь с галереей.** Клеймо в карточке предмета, блок «Марки и клейма» у бренда, ссылка в подвале; фабрика
+  без предметов галереи уводит `/maker/<slug>` в справочник и не попадает в `/brands`.
+- **Проверка** (после слияния с 0.16.7). Юнит-тестов 1761, pgTAP 314, e2e 122 (новый `marki.spec.ts`: коды,
+  canonical, noindex выдачи, 404, sitemap, axe); визуальные снимки перегенерированы осознанно — в подвале новая строка «Справочник марок».
 
 ### [0.16.7] — 2026-12-07 · 0426092, 739953b, 99b66b2, 3ed7563
 Полный тест проекта, волна исправлений 2 (часть 3): формы заявок и мелочи витрины. Миграций нет.

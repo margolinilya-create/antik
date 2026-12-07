@@ -53,6 +53,7 @@ describe("isMediaStoragePath", () => {
     "items/6c63a1f0-0000-4000-8000-00000000b42f/3B98AA00-0000-4000-8000-000000004720.JPG",
     "items/6c63a1f0-0000-4000-8000-00000000b42f/3b98aa00-0000-4000-8000-000000004720.webp",
     "journal/1f0a/cover.jpeg",
+    "marks/6c63a1f0-0000-4000-8000-00000000b42f/commons-1.webp",
     "items/x/a.png",
     "items/x/a.avif",
   ])("принимает %s", (p) => {
@@ -63,6 +64,7 @@ describe("isMediaStoragePath", () => {
     ["другая верхняя папка", "secrets/a/b.jpg"],
     ["два сегмента", "items/a.jpg"],
     ["четыре сегмента", "items/a/b/c.jpg"],
+    ["марка с лишней вложенностью", "reference/marks/a/b.jpg"],
     ["пустой сегмент", "items//a.jpg"],
     ["пустая папка в конце", "items/a/"],
     ["..", "items/../a.jpg"],

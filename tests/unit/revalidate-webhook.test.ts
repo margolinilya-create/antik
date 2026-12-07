@@ -32,7 +32,9 @@ describe("pathsForWebhook", () => {
   });
 
   it("шаблоны [slug] указывают на настоящие файлы страниц (с route group)", () => {
-    const templates = pathsForWebhook(upd("items", { slug: "x" })).filter((p) => p.includes("["));
+    const templates = ["items", "makers", "marks", "dating_clues"]
+      .flatMap((t) => pathsForWebhook(upd(t, { slug: "x" })))
+      .filter((p) => p.includes("["));
     expect(templates.length).toBeGreaterThan(0);
     for (const t of templates) {
       expect(existsSync(path.resolve(__dirname, "../../app", `.${t}`, "page.tsx")), t).toBe(true);
@@ -48,6 +50,35 @@ describe("pathsForWebhook", () => {
   it("удаление: адрес берётся из old_record", () => {
     const p = webhookSchema.parse({ type: "DELETE", table: "makers", record: null, old_record: { slug: "meissen" } });
     expect(pathsForWebhook(p)).toEqual(expect.arrayContaining(["/maker/meissen", "/brands"]));
+  });
+
+  it("марка: хаб /marki, sitemap и шаблоны страниц фабрики, марки и страны (адрес марки — через фабрику)", () => {
+    const paths = pathsForWebhook(upd("marks", { slug: "mechi" }));
+    expect(paths).toEqual(
+      expect.arrayContaining([
+        "/marki", "/sitemap.xml",
+        "/(storefront)/marki/[maker]", "/(storefront)/marki/[maker]/[mark]", "/(storefront)/marki/strana/[country]",
+      ]),
+    );
+    // Марка не живёт по адресу /<slug> и не показывается в каталоге.
+    expect(paths).not.toContain("/mechi");
+    expect(paths).not.toContain("/catalog");
+  });
+
+  it("датирующая надпись: список, её адрес (оба при смене slug) и шаблон марки", () => {
+    const paths = pathsForWebhook(upd("dating_clues", { slug: "bavaria" }, { slug: "bavariya" }));
+    expect(paths).toEqual(
+      expect.arrayContaining([
+        "/marki/priznaki", "/marki/priznaki/bavaria", "/marki/priznaki/bavariya",
+        "/sitemap.xml", "/(storefront)/marki/[maker]/[mark]",
+      ]),
+    );
+  });
+
+  it("мастер: и коммерческая страница, и справочник фабрики", () => {
+    expect(pathsForWebhook(upd("makers", { slug: "meissen" }))).toEqual(
+      expect.arrayContaining(["/maker/meissen", "/brands", "/marki", "/(storefront)/marki/[maker]"]),
+    );
   });
 
   it("неизвестная таблица и мусорный slug ничего не ревалидируют", () => {

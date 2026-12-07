@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { getMakerBySlug, getBrandSlugs } from "@/lib/queries/makers";
 import { getLandingItems } from "@/lib/queries/items";
+import { getFactoryReference } from "@/lib/queries/marks";
 import { ItemCard } from "@/components/catalog/ItemCard";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -18,6 +19,15 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
+/**
+ * Справочная фабрика без предметов галереи (`show_in_store = false`): коммерческой страницы нет.
+ * Опубликован справочник — 308 на /marki/<slug>; нет — 404, а не переадресация на 404.
+ */
+async function leaveStore(slug: string): Promise<never> {
+  if (await getFactoryReference(slug)) permanentRedirect(`/marki/${slug}`);
+  notFound();
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -26,6 +36,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const maker = await getMakerBySlug(slug);
   if (!maker) return { title: "Бренд не найден", robots: { index: false, follow: false } };
+  if (!maker.show_in_store) await leaveStore(slug);
   const { total } = await getLandingItems("maker", slug);
   return landingMetadata("maker", slug, maker, total);
 }
@@ -38,8 +49,12 @@ export default async function MakerPage({
   const { slug } = await params;
   const maker = await getMakerBySlug(slug);
   if (!maker) notFound();
+  if (!maker.show_in_store) await leaveStore(slug);
 
-  const { items, total } = await getLandingItems("maker", slug);
+  const [{ items, total }, reference] = await Promise.all([
+    getLandingItems("maker", slug),
+    getFactoryReference(slug),
+  ]);
   const meta = [maker.country, maker.founded && `Основан: ${maker.founded}`]
     .filter(Boolean)
     .join(" · ");
@@ -80,6 +95,22 @@ export default async function MakerPage({
           <div className="whitespace-pre-line text-[0.95rem] leading-[1.8] text-ink/85">
             {maker.bio_ru}
           </div>
+        </section>
+      )}
+
+      {reference && (
+        <section aria-labelledby="reference-title" className="max-w-3xl border-l-2 border-accent/60 pl-5">
+          <h2 id="reference-title" className="text-xl font-light tracking-tight">
+            Марки и клейма {maker.name_ru}
+          </h2>
+          <p className="mt-2 text-sm text-muted">
+            {reference.marks.length > 0
+              ? `В справочнике — марки фабрики с годами использования и признаками датировки (${reference.marks.length}).`
+              : "История фабрики и её марки — в справочнике."}
+          </p>
+          <Link href={`/marki/${slug}`} className="mt-3 inline-block text-sm text-accent link-underline pb-0.5">
+            Открыть справочник марок →
+          </Link>
         </section>
       )}
 
