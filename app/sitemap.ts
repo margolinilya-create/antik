@@ -3,6 +3,7 @@ import { env } from "@/lib/env";
 import { getSitemapItems } from "@/lib/queries/items";
 import { getLandingStats, type LandingStat } from "@/lib/queries/taxonomy";
 import { getJournalSitemapEntries } from "@/lib/queries/content";
+import { getReferenceSitemapEntries } from "@/lib/queries/marks";
 import { publicImageUrl } from "@/lib/supabase/storage";
 import { MIN_LANDING_ITEMS } from "@/lib/seo/landing";
 
@@ -18,10 +19,11 @@ const IMAGES_PER_ITEM = 5;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = env.siteUrl.replace(/\/$/, "");
 
-  const [items, landings, journal] = await Promise.all([
+  const [items, landings, journal, reference] = await Promise.all([
     getSitemapItems(),
     getLandingStats(),
     getJournalSitemapEntries(),
+    getReferenceSitemapEntries(),
   ]);
 
   const staticPages: MetadataRoute.Sitemap = [
@@ -29,6 +31,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/catalog`, changeFrequency: "daily", priority: 0.9 },
     { url: `${base}/brands`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/journal`, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${base}/marki`, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${base}/marki/priznaki`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/about`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/guarantees`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/concierge`, changeFrequency: "monthly", priority: 0.6 },
@@ -74,6 +78,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
+  // Справочник марок: страны, фабрики, индексируемые марки и надписи (отбор — в запросе).
+  const referencePages: MetadataRoute.Sitemap = reference.map((r) => {
+    const images = r.images
+      .map((path) => publicImageUrl(path))
+      .filter((url): url is string => url !== null)
+      .slice(0, IMAGES_PER_ITEM);
+    return {
+      url: `${base}${r.path}`,
+      ...(r.lastModified ? { lastModified: new Date(r.lastModified) } : {}),
+      changeFrequency: "monthly",
+      priority: 0.6,
+      ...(images.length > 0 ? { images } : {}),
+    };
+  });
+
   return [
     ...staticPages,
     ...itemPages,
@@ -81,5 +100,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...landingPages("era", landings.era, 0.6),
     ...landingPages("maker", landings.maker, 0.7),
     ...journalPages,
+    ...referencePages,
   ];
 }

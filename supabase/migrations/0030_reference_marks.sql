@@ -119,7 +119,8 @@ create index mark_private_notes_created_by_idx on mark_private_notes (created_by
 create trigger mark_private_notes_updated_at before update on mark_private_notes
   for each row execute function set_updated_at();
 
--- Файлы — bucket item-images, префикс reference/marks/ (политика загрузки — в плане админки).
+-- Файлы — bucket item-images, путь marks/<mark_id>/<файл> (как items/ и journal/: так их отдаёт /media;
+-- политика загрузки — в плане админки).
 create table mark_images (
   id uuid primary key default gen_random_uuid(),
   mark_id uuid not null references marks (id) on delete cascade,

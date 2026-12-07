@@ -26,19 +26,19 @@ describe("mapMarkImages", () => {
   it("свои фото раньше Commons, дубли убраны", () => {
     const imgs = mapMarkImages(
       [
-        { source: "commons", storage_path: "reference/marks/1.webp", author: "A" },
-        { source: "own_upload", storage_path: "reference/marks/2.webp" },
+        { source: "commons", storage_path: "marks/1.webp", author: "A" },
+        { source: "own_upload", storage_path: "marks/2.webp" },
       ],
       [
         { storage_path: "items/x/3.webp", alt_ru: "Клеймо" },
-        { storage_path: "reference/marks/1.webp" },
+        { storage_path: "marks/1.webp" },
       ],
     );
     expect(imgs.map((i) => i.source)).toEqual(["own_upload", "item", "commons"]);
     expect(imgs.map((i) => i.storage_path)).toEqual([
-      "reference/marks/2.webp",
+      "marks/2.webp",
       "items/x/3.webp",
-      "reference/marks/1.webp",
+      "marks/1.webp",
     ]);
     expect(imgs[2].author).toBe("A");
   });

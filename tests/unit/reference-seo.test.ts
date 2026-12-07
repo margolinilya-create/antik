@@ -38,7 +38,7 @@ const source: Source = {
 
 const commons: MarkImage = {
   source: "commons",
-  storage_path: "reference/marks/x/1.webp",
+  storage_path: "marks/x/1.webp",
   alt_ru: "Марка",
   author: "Автор",
   license: "CC BY-SA 4.0",
@@ -148,7 +148,7 @@ describe("JSON-LD справочника", () => {
   it("ImageObject — только для Commons", () => {
     expect(buildImageObjectJsonLd({ ...commons, source: "own_upload" })).toBeNull();
     const ld = buildImageObjectJsonLd(commons) as Record<string, unknown>;
-    expect(ld.contentUrl).toBe("https://site.test/media/w1200/reference/marks/x/1.webp");
+    expect(ld.contentUrl).toBe("https://site.test/media/w1200/marks/x/1.webp");
     expect(ld.license).toBe(commons.license_url);
     expect(ld.acquireLicensePage).toBe(commons.source_page_url);
     expect(ld.creditText).toBe("Автор");

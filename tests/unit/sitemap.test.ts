@@ -61,6 +61,19 @@ const LANDING_ROWS = [
   { updated_at: "2026-11-20T10:00:00Z", category: { slug: "samovary" }, era: null, maker: null },
 ];
 
+/** Марки: полная (текст ≥ 300 и источник) и тонкая — у тонкой нет своей страницы в sitemap. */
+const MAKER = { slug: "meissen", country_code: "DE", reference_updated_at: "2026-11-01T10:00:00Z" };
+const MARK_ROWS = [
+  {
+    slug: "mechi", status: "published", updated_at: "2026-12-02T10:00:00Z", description_ru: "а".repeat(300),
+    maker: MAKER, sources: [{ source_id: "s1" }], images: [{ storage_path: `marks/${ID}/mechi.webp`, sort_order: 0 }],
+  },
+  {
+    slug: "tonkaya", status: "published", updated_at: "2026-12-04T10:00:00Z", description_ru: "коротко",
+    maker: MAKER, sources: [], images: [],
+  },
+];
+
 /** Ответ «БД жива»: у предметов две страницы; дальше пусто. */
 function healthy(c: Call[]): Res {
   const from = rangeFrom(c);
@@ -90,6 +103,10 @@ function healthy(c: Call[]): Res {
             : [],
         error: null,
       };
+    case "marks":
+      return { data: from === 0 ? MARK_ROWS : [], error: null };
+    case "dating_clues":
+      return { data: from === 0 ? [{ slug: "bavaria", updated_at: "2026-12-03T10:00:00Z" }] : [], error: null };
     default:
       return { data: [], error: null };
   }
@@ -154,6 +171,16 @@ describe("sitemap.xml", () => {
       expect(map.get(`https://reliqua.test${path}`)).toBeDefined();
       expect(map.get(`https://reliqua.test${path}`)?.lastModified).toBeUndefined();
     }
+  });
+
+  it("справочник марок: хабы, страна, фабрика, индексируемая марка с фото и надпись; тонкой марки нет", async () => {
+    const map = await byUrl();
+    for (const path of ["/marki", "/marki/priznaki", "/marki/strana/germaniya", "/marki/meissen", "/marki/priznaki/bavaria"]) {
+      expect(map.has(`https://reliqua.test${path}`), path).toBe(true);
+    }
+    const mark = map.get("https://reliqua.test/marki/meissen/mechi");
+    expect(mark?.images).toEqual([`https://reliqua.test/media/w1200/marks/${ID}/mechi.webp`]);
+    expect(map.has("https://reliqua.test/marki/meissen/tonkaya")).toBe(false);
   });
 
   it("больше одной страницы предметов — читается целиком", async () => {
