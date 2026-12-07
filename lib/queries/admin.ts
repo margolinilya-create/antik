@@ -77,6 +77,8 @@ export interface AdminItemEdit {
   updated_at: string;
   material_ids: string[];
   technique_ids: string[];
+  /** Марки справочника на предмете (item_marks): «Клеймо» в карточке предмета. */
+  mark_ids: string[];
   images: {
     id: string;
     storage_path: string;
@@ -85,6 +87,8 @@ export interface AdminItemEdit {
     height: number | null;
     sort_order: number;
     is_primary: boolean;
+    /** Фото клейма: показывается и на странице марки справочника. */
+    shows_mark: boolean;
   }[];
 }
 
@@ -139,7 +143,8 @@ export async function getItemForEdit(id: string): Promise<AdminItemEdit | null> 
       `*,
        material_ids:item_materials(material_id),
        technique_ids:item_techniques(technique_id),
-       images:item_images(id, storage_path, alt_ru, width, height, sort_order, is_primary)`,
+       mark_ids:item_marks(mark_id),
+       images:item_images(id, storage_path, alt_ru, width, height, sort_order, is_primary, shows_mark)`,
     )
     .eq("id", id)
     .maybeSingle();
@@ -154,6 +159,7 @@ export async function getItemForEdit(id: string): Promise<AdminItemEdit | null> 
     technique_ids: ((row.technique_ids as { technique_id: string }[]) ?? []).map(
       (t) => t.technique_id,
     ),
+    mark_ids: ((row.mark_ids as { mark_id: string }[]) ?? []).map((m) => m.mark_id),
     images: orderImages((row.images as AdminItemEdit["images"]) ?? []),
   } as AdminItemEdit;
 }

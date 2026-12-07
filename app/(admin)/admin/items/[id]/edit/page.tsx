@@ -4,6 +4,8 @@ import { requireAdmin } from "@/lib/supabase/auth";
 import { getItemForEdit, getTaxonomyOptions } from "@/lib/queries/admin";
 import { ItemForm } from "@/components/admin/ItemForm";
 import { ImageUploader } from "@/components/admin/ImageUploader";
+import { ItemMarks } from "@/components/admin/ItemMarks";
+import { listMarkOptions } from "@/lib/queries/admin-reference";
 import { DeleteItemButton } from "@/components/admin/DeleteItemButton";
 import { itemHasPublicPage } from "@/lib/admin/public-page";
 
@@ -16,9 +18,10 @@ export default async function EditItemPage({
 }) {
   await requireAdmin();
   const { id } = await params;
-  const [item, options] = await Promise.all([
+  const [item, options, markOptions] = await Promise.all([
     getItemForEdit(id),
     getTaxonomyOptions(),
+    listMarkOptions(),
   ]);
   if (!item) notFound();
 
@@ -43,6 +46,15 @@ export default async function EditItemPage({
       </section>
 
       <ItemForm item={item} options={options} />
+
+      <section className="space-y-3 rounded-lg border border-stone-200 bg-white p-5">
+        <h2 className="text-sm font-semibold text-stone-700">Марки и клейма</h2>
+        <p className="text-sm text-stone-500">
+          Марка из справочника: в карточке предмета появится блок «Клеймо», а предмет — на странице марки. Фото клейма
+          отметьте флажком «фото клейма» у самого фото.
+        </p>
+        <ItemMarks itemId={item.id} markIds={item.mark_ids} options={markOptions} />
+      </section>
 
       <section className="rounded-lg border border-red-200 bg-red-50 p-5">
         <h2 className="text-sm font-semibold text-red-700">Опасная зона</h2>

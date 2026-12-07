@@ -16,6 +16,8 @@ vi.mock("@/lib/queries/admin", () => ({
 vi.mock("@/lib/queries/admin-journal", () => ({ getJournalForEdit: async () => data.post }));
 vi.mock("@/components/admin/ItemForm", () => ({ ItemForm: () => null }));
 vi.mock("@/components/admin/ImageUploader", () => ({ ImageUploader: () => null }));
+vi.mock("@/components/admin/ItemMarks", () => ({ ItemMarks: () => null }));
+vi.mock("@/lib/queries/admin-reference", () => ({ listMarkOptions: async () => [] }));
 vi.mock("@/components/admin/DeleteItemButton", () => ({ DeleteItemButton: () => null }));
 vi.mock("@/components/admin/JournalForm", () => ({ JournalForm: () => null }));
 vi.mock("@/components/admin/JournalCoverUploader", () => ({ JournalCoverUploader: () => null }));

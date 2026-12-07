@@ -15,6 +15,7 @@ import {
   updateItemImageAlt,
   moveItemImage,
 } from "@/app/(admin)/admin/actions";
+import { updateItemImageShowsMark } from "@/app/(admin)/admin/items/marks-actions";
 
 /**
  * Per-image alt-text field. Saves on blur when changed. Ошибка — красная рамка и текст под полем;
@@ -62,6 +63,43 @@ function AltField({ id, alt }: { id: string; alt: string | null }) {
   );
 }
 
+/** «Фото клейма»: такое фото показывается и на странице марки в справочнике. */
+function ShowsMarkField({ id, checked }: { id: string; checked: boolean }) {
+  const router = useRouter();
+  const [value, setValue] = useState(checked);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, start] = useTransition();
+  return (
+    <div>
+      <label className="flex items-center gap-1 text-[11px] text-stone-600">
+        <input
+          type="checkbox"
+          checked={value}
+          disabled={pending}
+          onChange={(e) => {
+            const next = e.target.checked;
+            setValue(next);
+            setError(null);
+            start(async () => {
+              const res = await updateItemImageShowsMark(id, next);
+              if (res.error) {
+                setValue(!next);
+                setError(res.error);
+              } else router.refresh();
+            });
+          }}
+        />
+        фото клейма
+      </label>
+      {error && (
+        <p role="alert" className="mt-0.5 text-[11px] text-red-700">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
 interface ExistingImage {
   id: string;
   storage_path: string;
@@ -69,6 +107,7 @@ interface ExistingImage {
   width: number | null;
   height: number | null;
   is_primary: boolean;
+  shows_mark?: boolean;
 }
 
 export function ImageUploader({
@@ -201,6 +240,7 @@ export function ImageUploader({
               </button>
             </div>
             <AltField id={img.id} alt={img.alt_ru} />
+            <ShowsMarkField id={img.id} checked={Boolean(img.shows_mark)} />
           </div>
         ))}
       </div>
