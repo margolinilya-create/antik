@@ -31,7 +31,6 @@ alter table makers
   add column city text,
   add column active_from int,
   add column active_to int,
-  add column reference_body_ru text,
   add column show_in_store boolean not null default true,
   add column reference_status reference_status not null default 'draft',
   add column reference_updated_at timestamptz;
@@ -42,6 +41,17 @@ alter table makers
     check (active_from is null or active_to is null or active_from <= active_to),
   -- /marki/strana и /marki/priznaki — статические сегменты рядом с /marki/[maker].
   add constraint makers_reference_slug_reserved check (slug not in ('strana', 'priznaki'));
+
+-- История фабрики — отдельно от makers: строки makers читает кто угодно (makers_public_read, 0001),
+-- а черновик истории до проверки владельцем публичным быть не должен.
+create table maker_reference_texts (
+  maker_id uuid primary key references makers (id) on delete cascade,
+  body_ru text not null,
+  updated_at timestamptz not null default now()
+);
+alter table maker_reference_texts enable row level security;
+create trigger maker_reference_texts_set_updated_at before update on maker_reference_texts
+  for each row execute function set_updated_at();
 
 create index makers_country_code_idx on makers (country_code);
 
@@ -257,9 +267,23 @@ create policy mark_dating_clues_read on mark_dating_clues for select using (
 create policy clue_sources_read on clue_sources for select using (
   exists (select 1 from dating_clues c where c.id = clue_sources.clue_id));
 
-create policy maker_relations_read on maker_relations for select using (true);
+-- Справочные данные фабрики видны, только когда её справочник опубликован (связь — когда обе).
+create policy maker_reference_texts_read on maker_reference_texts for select using (
+  exists (select 1 from makers mk
+          where mk.id = maker_reference_texts.maker_id and mk.reference_status = 'published')
+  or (select is_admin()));
+create policy maker_relations_read on maker_relations for select using (
+  (exists (select 1 from makers mk
+           where mk.id = maker_relations.from_maker_id and mk.reference_status = 'published')
+   and exists (select 1 from makers mk
+               where mk.id = maker_relations.to_maker_id and mk.reference_status = 'published'))
+  or (select is_admin()));
+create policy maker_sources_read on maker_sources for select using (
+  exists (select 1 from makers mk
+          where mk.id = maker_sources.maker_id and mk.reference_status = 'published')
+  or (select is_admin()));
+-- Сам список источников (книги, музеи, ссылки) не секрет: виден всем.
 create policy reference_sources_read on reference_sources for select using (true);
-create policy maker_sources_read on maker_sources for select using (true);
 
 create policy mark_private_notes_admin_read on mark_private_notes
   for select using ((select is_admin()));
@@ -270,7 +294,7 @@ declare
   t text;
 begin
   foreach t in array array[
-    'maker_relations', 'marks', 'mark_private_notes', 'mark_images', 'item_marks',
+    'maker_relations', 'maker_reference_texts', 'marks', 'mark_private_notes', 'mark_images', 'item_marks',
     'reference_sources', 'mark_sources', 'maker_sources', 'dating_clues',
     'mark_dating_clues', 'clue_sources']
   loop

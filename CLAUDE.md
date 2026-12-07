@@ -277,7 +277,7 @@ tests/         unit (Vitest) и e2e (Playwright, включая визуальн
 | `journal_posts` | статьи журнала |
 | `marks` | марки фабрик (справочник `/marki`): надпись, перевод, транслит, тип, цвета, мотивы, годы, `confidence`, тексты разделов, `status` (`draft \| review \| published`) |
 | `mark_images` `mark_sources` `mark_dating_clues` `mark_private_notes` | фото марки (Commons — с автором и лицензией), источники фактов (`locator`, `supports`), надписи, заметки владельца (только админ) |
-| `reference_sources` `maker_sources` `maker_relations` | источники справочника, источники фабрики, владельцы и преемники фабрик |
+| `reference_sources` `maker_sources` `maker_relations` `maker_reference_texts` | источники справочника, источники фабрики, владельцы и преемники фабрик, история фабрики (не в `makers`: строки `makers` читает кто угодно, а черновик до проверки владельцем публичным быть не должен) |
 | `dating_clues` `clue_sources` | датирующие надписи («Made in Germany», «Bavaria»…) и их источники |
 | `item_marks` | марка предмета галереи; `item_images.shows_mark` — фото клейма, оно же фото марки на справочнике |
 | `collections` `collection_items` | **не используются** — код подборок удалён в 0.10.0, таблицы остались в БД |
@@ -363,7 +363,7 @@ RLS включён везде (RLS-first). Публично читаются т�
 | `0028_taxonomy_delete_guard.sql` | `before delete`-триггеры на `categories`, `eras`, `makers`, `materials`, `techniques` (функция `internal.taxonomy_delete_guard`, security definer): запись, на которую ссылается хоть один предмет (любого статуса), не удаляется — `23503`, `detail` = число предметов; раньше `set null` / `cascade` молча снимали категорию, эпоху, мастера, материал и технику с предметов |
 | `0029_roles_redirects_slugs_leads.sql` | роли: `profiles_admin_all` заменена политиками `profiles_owner_insert/update/delete` (писать — только `owner`), CHECK `profiles_role_check`, триггер `profiles_00_role_guard` (`internal.profiles_role_guard`: своя роль и свой профиль — `PR002`, последний владелец — `PR001`); `slug_redirects`: CHECK адреса и цели — белый список страниц витрины, `/catalog`, `/journal`; CHECK `<таблица>_slug_check` на `items`, `categories`, `eras`, `makers`, `materials`, `techniques`, `journal_posts`; `inquiries_public_insert` / `subscribers_public_insert` через `alter policy`: имя, контакт, почта по форме, дата — последние 5 минут, тип и поля типа, опубликованный предмет; `storage.objects`: insert / update админа — только `items\|journal/<uuid>/<файл>` |
 
-| `0030_reference_marks.sql` | справочник марок: в `makers` — `kind`, `name_original`, `country_code`, `city`, `active_from` / `active_to`, `reference_body_ru`, `show_in_store`, `reference_status`, `reference_updated_at` (slug `strana` / `priznaki` запрещены); таблицы `marks`, `mark_images`, `mark_sources`, `mark_dating_clues`, `mark_private_notes`, `reference_sources`, `maker_sources`, `maker_relations`, `dating_clues`, `clue_sources`, `item_marks`, `item_images.shows_mark`; RLS: аноним видит опубликованную марку только у опубликованной фабрики, заметки — только админ; RPC `search_marks(filters jsonb)` (security definer, триграммы по надписи и транслиту) |
+| `0030_reference_marks.sql` | справочник марок: в `makers` — `kind`, `name_original`, `country_code`, `city`, `active_from` / `active_to`, `show_in_store`, `reference_status`, `reference_updated_at` (slug `strana` / `priznaki` запрещены); таблицы `maker_reference_texts` (история фабрики — отдельно от публичной строки `makers`, видна только у опубликованной фабрики), `marks`, `mark_images`, `mark_sources`, `mark_dating_clues`, `mark_private_notes`, `reference_sources`, `maker_sources`, `maker_relations`, `dating_clues`, `clue_sources`, `item_marks`, `item_images.shows_mark`; RLS: аноним видит опубликованную марку только у опубликованной фабрики, историю, связи и источники фабрики — только у опубликованной, заметки — только админ; RPC `search_marks(filters jsonb)` (security definer, триграммы по надписи и транслиту) |
 
 Статус в боевой БД: применены миграции 0001–0029 (0017–0026 — 2026-12-06, 0027–0029 — 2026-12-07, через MCP
 `apply_migration`, каждый раз до мержа кода в `main`; см. §14).
@@ -979,7 +979,7 @@ git-тегам. Номер в `package.json` совпадает с послед�
 ### [0.17.0] — 2026-12-07 · 2afb9ce, 8112172, d5bcc1c, 68e257f, 8ea9a90, c3437d2, d1e1329, 4abba0e, 6c00111, fd1fba6, b64df20, 39cca29
 Справочник марок фарфора `/marki` — фундамент (план `docs/plans/2026-12-07-marks-reference-foundation.md`,
 спека `docs/specs/2026-12-07-porcelain-marks-reference-design.md`). Миграция 0030 проверена локально (pgTAP
-293 → 309); в боевой БД — **после разрешения владельца**, до мержа в `main` (§14). Данных справочника пока нет:
+293 → 314); в боевой БД — **после разрешения владельца**, до мержа в `main` (§14). Данных справочника пока нет:
 страницы показывают пустые состояния, наполнение — план 3, админка марок — план 2.
 - **Зачем.** Русскоязычного справочника марок с хронологией, переводом надписей и источниками нет — это
   отдельный поисковый интент («определить и датировать»), который приводит людей в галерею.
@@ -992,7 +992,7 @@ git-тегам. Номер в `package.json` совпадает с послед�
   датирующие надписи. Правила индексации и разметки — §8.
 - **Связь с галереей.** Клеймо в карточке предмета, блок «Марки и клейма» у бренда, ссылка в подвале; фабрика
   без предметов галереи уводит `/maker/<slug>` в справочник и не попадает в `/brands`.
-- **Проверка.** Юнит-тестов 1572, pgTAP 309, e2e 111 (новый `marki.spec.ts`: коды, canonical, noindex выдачи,
+- **Проверка.** Юнит-тестов 1572, pgTAP 314, e2e 111 (новый `marki.spec.ts`: коды, canonical, noindex выдачи,
   404, sitemap, axe); визуальные снимки перегенерированы осознанно — в подвале новая строка «Справочник марок».
 
 ### [0.16.6] — 2026-12-07 · 60fa3b1

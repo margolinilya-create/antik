@@ -101,6 +101,13 @@ export const listReferenceFactories = cache(
 type RelationRow = { relation: FactoryRelation["relation"]; year: number | null; note_ru: string | null; other: Row | null };
 
 /** Фабрика справочника со всеми опубликованными марками. `null` — нет или не опубликована. */
+/** Встроенная 1:1 строка maker_reference_texts: PostgREST отдаёт объект, null или (без FK-подсказки) массив. */
+function bodyOf(embed: unknown): string | null {
+  const one = Array.isArray(embed) ? embed[0] : embed;
+  const body = (one as { body_ru?: unknown } | null | undefined)?.body_ru;
+  return typeof body === "string" && body.trim() ? body : null;
+}
+
 export const getFactoryReference = cache(
   async (makerSlug: string): Promise<FactoryReference | null> => {
     if (!isSupabaseConfigured) return null;
@@ -108,7 +115,9 @@ export const getFactoryReference = cache(
     const result = await supabase
       .from("makers")
       .select(
-        `id, ${FACTORY_FIELDS}, kind, reference_body_ru, show_in_store, reference_updated_at, ` +
+        `id, ${FACTORY_FIELDS}, kind, show_in_store, reference_updated_at, ` +
+          // История — в своей таблице (RLS: только у опубликованной фабрики), связь 1:1 по maker_id.
+          "text:maker_reference_texts(body_ru), " +
           `sources:maker_sources(${SOURCE}), ` +
           "rel_from:maker_relations!maker_relations_from_maker_id_fkey(relation, year, note_ru, " +
           "other:makers!maker_relations_to_maker_id_fkey(slug, name_ru, reference_status)), " +
@@ -153,7 +162,7 @@ export const getFactoryReference = cache(
       active_from: (row.active_from as number | null) ?? null,
       active_to: (row.active_to as number | null) ?? null,
       kind: row.kind as MakerKind,
-      reference_body_ru: (row.reference_body_ru as string | null) ?? null,
+      reference_body_ru: bodyOf(row.text),
       show_in_store: row.show_in_store !== false,
       reference_updated_at: (row.reference_updated_at as string | null) ?? null,
       marks,

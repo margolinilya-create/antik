@@ -2,7 +2,7 @@
 -- фабрик; приватные заметки — только админу; search_marks не падает на мусорном вводе.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(16);
+select plan(21);
 
 insert into makers (id, slug, name_ru, reference_status, country_code, name_original)
 values
@@ -17,6 +17,17 @@ values
    'Марка на проверке', 'Review', null, null, null, 'review', '{}'),
   ('00000000-0000-4000-8000-00000000e103', '00000000-0000-4000-8000-00000000e002', 'hidden-mark',
    'Марка черновой фабрики', 'Hidden', null, 1900, null, 'published', '{}');
+
+-- Тексты фабрик, связи и источники: у черновой фабрики не видны анониму (черновик не проверен).
+insert into maker_reference_texts (maker_id, body_ru)
+values ('00000000-0000-4000-8000-00000000e001', 'История опубликованной фабрики'),
+       ('00000000-0000-4000-8000-00000000e002', 'Черновик истории, не проверен');
+insert into reference_sources (id, title) values ('00000000-0000-4000-8000-00000000e201', 'Источник');
+insert into maker_sources (maker_id, source_id)
+values ('00000000-0000-4000-8000-00000000e001', '00000000-0000-4000-8000-00000000e201'),
+       ('00000000-0000-4000-8000-00000000e002', '00000000-0000-4000-8000-00000000e201');
+insert into maker_relations (from_maker_id, to_maker_id, relation)
+values ('00000000-0000-4000-8000-00000000e002', '00000000-0000-4000-8000-00000000e001', 'acquired');
 
 insert into mark_private_notes (mark_id, note)
 values ('00000000-0000-4000-8000-00000000e101', 'Приватная заметка владельца');
@@ -74,6 +85,23 @@ select is(
 select is(
   (search_marks('{"q":"100%_"}')->>'total')::int, 0,
   'спецсимволы ilike экранируются');
+select results_eq(
+  $$select body_ru from maker_reference_texts$$,
+  array['История опубликованной фабрики'],
+  'аноним видит историю только опубликованной фабрики');
+select is(
+  (select count(*)::int from maker_sources), 1,
+  'аноним видит источники только опубликованной фабрики');
+select is(
+  (select count(*)::int from maker_relations), 0,
+  'связь с черновой фабрикой анониму не видна');
+select is(
+  (select count(*)::int from information_schema.columns
+   where table_schema = 'public' and table_name = 'makers' and column_name = 'reference_body_ru'),
+  0, 'черновик истории не лежит в публичной строке makers');
+select throws_ok(
+  $$insert into maker_reference_texts (maker_id, body_ru) values ('00000000-0000-4000-8000-00000000e001', 'x')$$,
+  '42501', null, 'аноним не пишет тексты фабрик');
 select throws_ok(
   $$insert into marks (maker_id, slug, name_ru) values ('00000000-0000-4000-8000-00000000e001', 'anon-mark', 'x')$$,
   '42501', null, 'аноним не пишет марки');
