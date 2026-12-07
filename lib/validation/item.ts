@@ -52,6 +52,10 @@ const optStr = z
     return s === "" ? null : s;
   });
 
+/** Нет ошибок у этих полей — значит, их значения уже разобраны и межполевую проверку можно делать. */
+const fieldsValid = (issues: readonly { path?: readonly PropertyKey[] }[], keys: readonly string[]) =>
+  !issues.some((i) => keys.includes(String(i.path?.[0])));
+
 export const itemSchema = z.object({
   title_ru: z.string().trim().min(2, "Укажите название"),
   slug: slugField,
@@ -87,13 +91,17 @@ export const itemSchema = z.object({
   material_ids: z.array(z.string()).default([]),
   technique_ids: z.array(z.string()).default([]),
 })
+  // Проверки по нескольким полям идут и при ошибках в других полях (по умолчанию Zod их пропускает,
+  // и владелец увидел бы их только со второй попытки) — но не при ошибке в своих полях.
   .refine((d) => !(d.price_on_request && d.price != null), {
     path: ["price"],
     message: "Цена «по запросу»: оставьте поле «Цена» пустым.",
+    when: ({ issues }) => fieldsValid(issues, ["price", "price_on_request"]),
   })
   .refine((d) => d.year_made_from == null || d.year_made_to == null || d.year_made_from <= d.year_made_to, {
     path: ["year_made_to"],
     message: "«Год до» не может быть раньше «Год от»",
+    when: ({ issues }) => fieldsValid(issues, ["year_made_from", "year_made_to"]),
   });
 
 export type ItemInput = z.infer<typeof itemSchema>;

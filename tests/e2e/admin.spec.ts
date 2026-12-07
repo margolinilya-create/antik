@@ -618,6 +618,10 @@ test("адрес (slug): кириллица и пробелы становятс
     await term.getByRole("button", { name: "Сохранить" }).click();
     const saved = eras.locator(`[data-term="eras:vaza-meisen-${ts}"]`);
     await expect(saved).toBeVisible();
+    // data-term берётся из props; поле адреса — из состояния строки: после сохранения строка
+    // смонтирована заново и показывает сохранённый адрес, а не введённую кириллицу.
+    await saved.getByTitle("Подробнее").click();
+    await expect(saved.getByLabel("slug (ЧПУ)")).toHaveValue(`vaza-meisen-${ts}`);
     expect((await page.request.get(`/era/vaza-meisen-${ts}`)).status()).toBe(200);
   } finally {
     await page.goto("/admin/taxonomy");
@@ -625,4 +629,51 @@ test("адрес (slug): кириллица и пробелы становятс
     await row.getByTitle("Удалить").click();
     await expect(row).toHaveCount(0);
   }
+});
+
+test("журнал: смена обложки не стирает несохранённый ввод; после сохранения — сохранённое", async ({ page }) => {
+  const ts = Date.now();
+  await loginAsOwner(page);
+  await page.goto("/admin/journal/new");
+  await page.getByLabel("Заголовок", { exact: true }).fill(`E2E ввод и обложка ${ts}`);
+  // Кириллица в адресе статьи становится латиницей (общее правило адреса).
+  await page.getByLabel("Адрес (slug)").fill(`Статья Обложка ${ts}`);
+  await page.getByRole("button", { name: "Сохранить" }).click();
+  await page.waitForURL(/\/admin\/journal\/[0-9a-f-]+\/edit$/);
+  await expect(page.getByLabel("Адрес (slug)")).toHaveValue(`statya-oblozhka-${ts}`);
+
+  // Несохранённые правки, затем обложка: setJournalCover меняет updated_at и обновляет страницу.
+  const title = page.getByLabel("Заголовок", { exact: true });
+  const featured = page.getByLabel("В «Топе журнала» на главной");
+  await title.fill(`Несохранённый заголовок ${ts}`);
+  await featured.check();
+  const png = await page.evaluate(() => {
+    const c = document.createElement("canvas");
+    c.width = 160;
+    c.height = 90;
+    c.getContext("2d")!.fillRect(0, 0, 160, 90);
+    return c.toDataURL("image/png").split(",")[1];
+  });
+  const cover = page.locator("section", { has: page.getByRole("heading", { name: "Обложка" }) });
+  await cover.locator('input[type="file"]').setInputFiles({
+    name: "cover.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(png, "base64"),
+  });
+  await expect(cover.getByRole("button", { name: "Убрать" })).toBeVisible();
+  await expect(cover.locator("img")).toHaveCount(1);
+  await expect(title).toHaveValue(`Несохранённый заголовок ${ts}`);
+  await expect(featured).toBeChecked();
+
+  // Настоящее сохранение: форма показывает сохранённое (адрес — уже латиницей) и без перезагрузки.
+  await page.getByLabel("Адрес (slug)").fill(`Вторая Версия ${ts}`);
+  await page.getByRole("button", { name: "Сохранить" }).click();
+  await expect(page.getByRole("status")).toHaveText("Сохранено");
+  await expect(page.getByLabel("Адрес (slug)")).toHaveValue(`vtoraya-versiya-${ts}`);
+  await expect(title).toHaveValue(`Несохранённый заголовок ${ts}`);
+  await expect(featured).toBeChecked();
+  await page.reload();
+  await expect(page.getByLabel("Адрес (slug)")).toHaveValue(`vtoraya-versiya-${ts}`);
+  await expect(page.getByLabel("Заголовок", { exact: true })).toHaveValue(`Несохранённый заголовок ${ts}`);
+  await expect(page.getByLabel("В «Топе журнала» на главной")).toBeChecked();
 });

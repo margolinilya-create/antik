@@ -24,7 +24,15 @@ describe("itemSaveErrorMessage", () => {
         "Проверьте поля: адрес (slug) — только латинские буквы, цифры и дефисы.",
       );
     }
-    for (const c of [null, undefined, "items_weight_check", "something_else"]) {
+    for (const c of [
+      null,
+      undefined,
+      "items_weight_check",
+      "something_else",
+      "item_images_storage_path_check",
+      "journal_posts_cover_path_check",
+      "items_slugline_check",
+    ]) {
       expect(itemSaveErrorMessage("23514", c), String(c)).toBe("Ошибка сохранения. Проверьте поля.");
       expect(itemSaveErrorMessage("23514", c)).not.toMatch(/по запросу/);
     }

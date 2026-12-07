@@ -48,7 +48,8 @@ export function itemSaveErrorMessage(code?: string | null, constraint?: string |
       return "Такой slug уже занят — измените название или укажите свой slug.";
     case "23514":
       if (constraint === PRICE_ON_REQUEST_CONSTRAINT) return "Цена «по запросу»: оставьте поле «Цена» пустым.";
-      if (constraint && /slug|path/.test(constraint)) return SLUG_CHECK_MESSAGE;
+      // Ограничения адреса: slug_redirects_* (0018) и будущие *_slug_* — не любое «path» (storage_path).
+      if (constraint && /(^|_)slug(_|$)/.test(constraint)) return SLUG_CHECK_MESSAGE;
       return "Ошибка сохранения. Проверьте поля.";
     case "42501":
       return "Нет доступа";

@@ -95,6 +95,28 @@ describe("itemSchema: числа (C-03)", () => {
     expect(itemSchema.safeParse({ title_ru: "Самовар", year_made_to: "1800" }).success).toBe(true);
   });
 
+  it("порядок лет и «по запросу» с ценой проверяются вместе с ошибками других полей", () => {
+    const r = itemSchema.safeParse({
+      title_ru: "Самовар",
+      height_mm: "-5",
+      year_made_from: "1950",
+      year_made_to: "1800",
+      price: "100",
+      price_on_request: true,
+    });
+    expect(r.success).toBe(false);
+    expect(fieldErrorsOf(r.error!.issues)).toEqual({
+      height_mm: "Высота: целое число от 1 до 100 000 мм",
+      year_made_to: "«Год до» не может быть раньше «Год от»",
+      price: "Цена «по запросу»: оставьте поле «Цена» пустым.",
+    });
+  });
+
+  it("год с ошибкой — порядок лет не проверяется (одна ошибка на поле)", () => {
+    const r = itemSchema.safeParse({ title_ru: "Самовар", year_made_from: "abc", year_made_to: "1800" });
+    expect(fieldErrorsOf(r.error!.issues)).toEqual({ year_made_from: `Год от: целое число от 1 до ${YEAR}` });
+  });
+
   it("цена: больше нуля и не больше 9 999 999 999 (numeric(12,2))", () => {
     expect(issue({ price: "-1" })).toMatchObject({ path: ["price"], message: "Цена: число от 0,01 до 9 999 999 999" });
     expect(issue({ price: "0" }).path).toEqual(["price"]);
