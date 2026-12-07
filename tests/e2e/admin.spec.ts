@@ -82,6 +82,35 @@ test("мастер: девиз из справочника виден на ст�
   await setTagline(before);
 });
 
+test("справочники: используемую запись удалить нельзя, новую — можно", async ({ page }) => {
+  // Категория, у которой есть предметы, — прямо из витрины, без привязки к демо-слагам.
+  const { data } = await anonClient().from("items").select("categories!inner(slug)").limit(1);
+  const slug = (data as unknown as { categories: { slug: string } }[])[0].categories.slug;
+
+  await loginAsOwner(page);
+  page.on("dialog", (d) => d.accept());
+  await page.goto("/admin/taxonomy");
+  const used = page.locator(`[data-term="categories:${slug}"]`);
+  await expect(used).toBeVisible();
+  await used.getByTitle("Удалить").click();
+  await expect(used.getByRole("alert")).toHaveText(
+    /^Нельзя удалить: запись используется \(\d+ предмет[а-я]*\)\. Сначала выберите для этих предметов другое значение\.$/,
+  );
+  await page.reload();
+  await expect(page.locator(`[data-term="categories:${slug}"]`)).toBeVisible();
+
+  const name = `e2e term ${Date.now()}`;
+  const techniques = page.locator("section", { has: page.getByRole("heading", { name: "Техники" }) });
+  await techniques.getByPlaceholder("Новое значение").fill(name);
+  await techniques.getByRole("button", { name: "+" }).click();
+  const created = techniques.locator("[data-term]", { has: page.locator(`input[value="${name}"]`) });
+  await expect(created).toBeVisible();
+  await created.getByTitle("Удалить").click();
+  await expect(created).toHaveCount(0);
+  await page.reload();
+  await expect(techniques.locator(`input[value="${name}"]`)).toHaveCount(0);
+});
+
 test("фото: PNG 3000×1000 уменьшается до 2560×853 и ложится в WebP; удалённое фото и черновик уходят из Storage", async ({ page }) => {
   await loginAsOwner(page);
   await page.goto("/admin/items/new");

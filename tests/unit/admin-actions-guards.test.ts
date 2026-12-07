@@ -4,6 +4,7 @@ vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("next/navigation", () => ({ redirect: vi.fn() }));
 vi.mock("next/server", () => ({ after: vi.fn() }));
 vi.mock("@/lib/indexnow", () => ({ pingIndexNow: vi.fn() }));
+vi.mock("@/lib/logger", () => ({ logError: vi.fn() }));
 vi.mock("@/lib/admin/revalidate", () => ({ revalidateItem: vi.fn(), revalidateItems: vi.fn() }));
 vi.mock("@/lib/supabase/auth", () => {
   const admin = { id: "u1", email: null, role: "owner", full_name: null };
@@ -32,6 +33,8 @@ vi.mock("@/lib/supabase/server", () => {
   return { createClient: async () => ({ from: (t: string) => (tables.push(t), query(t)) }) };
 });
 
+import { revalidatePath } from "next/cache";
+import { logError } from "@/lib/logger";
 import {
   createTaxonomyTerm,
   deleteDraftItem,
@@ -102,6 +105,96 @@ describe("справочники — белый список таблиц", () =
   });
 
   it("свои таблицы работают", async () => {
+    db.byTable.materials = { data: null, error: null, count: 1 } as never;
     expect(await deleteTaxonomyTerm("materials", ID)).toEqual({ ok: true });
+  });
+});
+
+describe("deleteTaxonomyTerm — настоящая причина отказа", () => {
+  const reply = (r: Record<string, unknown>) => {
+    db.byTable.categories = { data: null, error: null, ...r } as never;
+  };
+  const revalidated = () => vi.mocked(revalidatePath).mock.calls.map(([p]) => p);
+
+  beforeEach(() => {
+    vi.mocked(logError).mockClear();
+    vi.mocked(revalidatePath).mockClear();
+  });
+
+  it("не-uuid — «не найдена», запросов нет", async () => {
+    expect(await deleteTaxonomyTerm("categories", "1 or 1=1")).toEqual({
+      error: "Запись не найдена — обновите страницу.",
+    });
+    expect(tables).toEqual([]);
+  });
+
+  it.each([
+    ["1", "1 предмет"],
+    ["3", "3 предмета"],
+    ["36", "36 предметов"],
+  ])("23503 с числом %s — называет «%s»", async (details, phrase) => {
+    reply({ error: { code: "23503", details } });
+    expect(await deleteTaxonomyTerm("categories", ID)).toEqual({
+      error: `Нельзя удалить: запись используется (${phrase}). Сначала выберите для этих предметов другое значение.`,
+    });
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it.each([null, "", "abc", "Key (id)=(x) is still referenced", "0"])(
+    "23503 без пригодных details (%j) — общий текст",
+    async (details) => {
+      reply({ error: { code: "23503", details } });
+      expect(await deleteTaxonomyTerm("categories", ID)).toEqual({
+        error: "Нельзя удалить: запись используется предметами. Сначала выберите для них другое значение.",
+      });
+      expect(logError).not.toHaveBeenCalled();
+    },
+  );
+
+  it("другая ошибка БД — «сбой сервера», в лог только scope и code", async () => {
+    reply({ error: { code: "57014", message: "секрет", details: "тоже секрет" } });
+    expect(await deleteTaxonomyTerm("categories", ID)).toEqual({
+      error: "Не удалось удалить: сбой сервера. Попробуйте ещё раз.",
+    });
+    expect(logError).toHaveBeenCalledTimes(1);
+    const [message, ctx] = vi.mocked(logError).mock.calls[0];
+    expect(message).toBe("deleteTaxonomyTerm failed");
+    expect(Object.keys(ctx as object).sort()).toEqual(["code", "scope"]);
+    expect(ctx).toEqual({ scope: "deleteTaxonomyTerm", code: "57014" });
+  });
+
+  it("ни ошибки, ни удалённых строк — «не найдена», без ревалидации", async () => {
+    reply({ count: 0 });
+    expect(await deleteTaxonomyTerm("categories", ID)).toEqual({
+      error: "Запись не найдена — обновите страницу.",
+    });
+    expect(revalidated()).toEqual([]);
+  });
+
+  it("запрашивает точное число удалённых строк", async () => {
+    reply({ count: 1 });
+    await deleteTaxonomyTerm("categories", ID);
+    expect(calls.find(([n]) => n === "delete")?.[1]).toEqual([{ count: "exact" }]);
+  });
+
+  it("категория: сбрасывает лендинг, каталог, карту сайта и главную", async () => {
+    reply({ data: { slug: "farfor" }, count: 1 });
+    expect(await deleteTaxonomyTerm("categories", ID)).toEqual({ ok: true });
+    expect(revalidated()).toEqual(
+      expect.arrayContaining(["/admin/taxonomy", "/catalog", "/sitemap.xml", "/category/farfor", "/"]),
+    );
+  });
+
+  it("мастер: ещё и /brands; материал — без лендинга и главной", async () => {
+    db.byTable.makers = { data: { slug: "meissen" }, error: null, count: 1 } as never;
+    await deleteTaxonomyTerm("makers", ID);
+    expect(revalidated()).toEqual(
+      expect.arrayContaining(["/maker/meissen", "/brands", "/", "/catalog", "/sitemap.xml"]),
+    );
+    vi.mocked(revalidatePath).mockClear();
+    db.byTable.materials = { data: null, error: null, count: 1 } as never;
+    await deleteTaxonomyTerm("materials", ID);
+    expect(revalidated()).toEqual(expect.arrayContaining(["/admin/taxonomy", "/catalog", "/sitemap.xml"]));
+    expect(revalidated()).not.toContain("/");
   });
 });

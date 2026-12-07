@@ -217,7 +217,11 @@ function TermRow({
         >
           {pending ? "…" : "Сохранить"}
         </button>
-        {err && <span className="text-xs text-red-600">{err}</span>}
+        {err && (
+          <span role="alert" className="text-xs text-red-600">
+            {err}
+          </span>
+        )}
       </div>
     </li>
   );

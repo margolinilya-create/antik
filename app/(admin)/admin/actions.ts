@@ -20,6 +20,7 @@ import { isBlurDataUrl } from "@/lib/images/blur";
 import { removeStorageFiles } from "@/lib/admin/storage";
 import { IMAGE_BUCKET } from "@/lib/images/upload";
 import { logError } from "@/lib/logger";
+import { formatItemCount } from "@/lib/format";
 import type { ItemStatus } from "@/types/database";
 
 export interface ActionState {
@@ -455,12 +456,37 @@ export async function deleteTaxonomyTerm(
     return { error: "Нет доступа" };
   }
   if (!isTaxonomyTable(table)) return { error: "Неизвестный справочник" };
+  if (!isUuid(id)) return { error: "Запись не найдена — обновите страницу." };
   const supabase = await createClient();
-  const { error } = await supabase.from(table).delete().eq("id", id);
+  // Адрес лендинга нужен после удаления: его страницу и сайтмап надо сбросить.
+  const { data: before } = await supabase.from(table).select("slug").eq("id", id).maybeSingle();
+  const slug = (before as { slug: string } | null)?.slug;
+  const { error, count } = await supabase.from(table).delete({ count: "exact" }).eq("id", id);
   if (error) {
-    return { error: "Нельзя удалить: справочник используется предметами." };
+    // 23503 — триггер 0028: запись используется предметами; details — число таких строк.
+    if (error.code === "23503") {
+      const n = /^\d+$/.test(error.details ?? "") ? Number(error.details) : 0;
+      return {
+        error:
+          n > 0
+            ? `Нельзя удалить: запись используется (${formatItemCount(n)}). Сначала выберите для этих предметов другое значение.`
+            : "Нельзя удалить: запись используется предметами. Сначала выберите для них другое значение.",
+      };
+    }
+    logError("deleteTaxonomyTerm failed", { scope: "deleteTaxonomyTerm", code: error.code });
+    return { error: "Не удалось удалить: сбой сервера. Попробуйте ещё раз." };
   }
+  // 0 строк: id устарел или RLS молча отфильтровал.
+  if (!count) return { error: "Запись не найдена — обновите страницу." };
   revalidatePath("/admin/taxonomy");
+  revalidatePath("/catalog");
+  revalidatePath("/sitemap.xml");
+  const landing = TAXONOMY_LANDING[table];
+  const pages = landing && slug ? [landing + slug] : [];
+  if (table === "categories" || table === "makers") pages.push("/");
+  if (table === "makers") pages.push("/brands");
+  for (const p of pages) revalidatePath(p);
+  after(() => pingIndexNow(pages.length ? pages : ["/catalog"]));
   return { ok: true };
 }
 
