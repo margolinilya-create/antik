@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { SourcingForm } from "@/components/marketing/SourcingForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/concierge",
   title: "Подбор антиквариата под запрос — консьерж-сервис",
   description:
     "Ищете конкретный предмет — икону, самовар, фарфор, мебель или живопись определённой эпохи? Подберём под запрос: поиск, экспертиза, проверка состояния. Бесплатно при покупке через галерею.",
-  alternates: { canonical: "/concierge" },
-};
+});
 
 const steps = [
   { n: "01", t: "Опишите предмет", d: "Расскажите, что ищете: эпоха, стиль, материалы, бюджет и важные детали." },

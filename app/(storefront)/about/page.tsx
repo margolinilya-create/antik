@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { GuaranteesStrip } from "@/components/marketing/GuaranteesStrip";
 import { ContactChannels } from "@/components/marketing/ContactChannels";
 import { contactLinks, site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/about",
   title: "О галерее — экспертиза и провенанс",
   description:
     "Антикварная галерея с экспертизой и провенансом: атрибуция, честное описание состояния, персональный подбор. Продажа уникальных предметов.",
-  alternates: { canonical: "/about" },
-};
+});
 
 const stats = [
   { value: "100%", label: "предметов с атрибуцией" },

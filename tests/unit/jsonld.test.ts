@@ -1,4 +1,6 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import {
   buildBrandJsonLd,
   buildBreadcrumbJsonLd,
@@ -135,7 +137,7 @@ describe("buildProductJsonLd", () => {
 });
 
 describe("buildBrandJsonLd", () => {
-  it("emits a Brand with name and founding date", () => {
+  it("Brand с именем и адресом; без foundingDate и areaServed (их нет у Brand / неверная семантика)", () => {
     const ld = buildBrandJsonLd({
       slug: "faberge",
       name_ru: "Фаберже",
@@ -147,8 +149,10 @@ describe("buildBrandJsonLd", () => {
     }) as Record<string, any>;
     expect(ld["@type"]).toBe("Brand");
     expect(ld.name).toBe("Фаберже");
-    expect(ld.foundingDate).toBe("1842");
     expect(ld.url).toContain("/maker/faberge");
+    // Страна и год основания видны в тексте страницы мастера; в Brand таких свойств нет.
+    expect(ld).not.toHaveProperty("foundingDate");
+    expect(ld).not.toHaveProperty("areaServed");
   });
 });
 
@@ -170,6 +174,29 @@ describe("buildOrganizationJsonLd", () => {
     const ld = buildOrganizationJsonLd() as Record<string, any>;
     expect(ld["@type"]).toBe("ArtGallery");
     expect(ld["@id"]).toMatch(/#gallery$/);
+  });
+
+  it("logo — растровая иконка 512 px на домене сайта (app/icon.png)", () => {
+    const ld = buildOrganizationJsonLd() as Record<string, any>;
+    expect(ld.logo).toBe(`${site.url}/icon.png`);
+  });
+
+  it("с адресом владельца — PostalAddress; без адреса ключа address нет", () => {
+    expect(buildOrganizationJsonLd()).not.toHaveProperty("address");
+    const saved = site.address;
+    try {
+      site.address = { region: "Москва", city: "Москва", street: "улица, 1", postalCode: "101000", country: "RU" };
+      const org = buildOrganizationJsonLd() as Record<string, any>;
+      expect(org.address).toEqual({
+        "@type": "PostalAddress",
+        streetAddress: "улица, 1",
+        addressLocality: "Москва",
+        postalCode: "101000",
+        addressCountry: "RU",
+      });
+    } finally {
+      site.address = saved;
+    }
   });
 
   it("sameAs — профили Telegram и MAX; WhatsApp — не профиль, в sameAs не идёт", () => {
@@ -249,5 +276,54 @@ describe("фото в JSON-LD — адреса на домене сайта", ()
     expect(build({ ...post, cover_path: null })).not.toHaveProperty("image");
     ({ buildArticleJsonLd: build } = await loadJsonLd(false));
     expect(build({ ...post, cover_path: "journal/p1/cover.jpg" })).not.toHaveProperty("image");
+  });
+
+  it("Article без загруженной обложки — курируемая обложка из public/journal, абсолютный адрес", async () => {
+    const { buildArticleJsonLd: build } = await loadJsonLd(true);
+    expect(build({ ...post, slug: "samovary-istoriya-i-vybor", cover_path: null }).image).toEqual([
+      "https://example.test/journal/samovary-istoriya-i-vybor.jpg",
+    ]);
+    // Загруженная обложка важнее курируемой — как на странице статьи.
+    expect(build({ ...post, slug: "samovary-istoriya-i-vybor", cover_path: "journal/p1/cover.jpg" }).image).toEqual([
+      "https://example.test/media/w1200/journal/p1/cover.jpg",
+    ]);
+  });
+});
+
+describe("buildArticleJsonLd — автор, издатель, страница", () => {
+  const post = {
+    slug: "statya",
+    title_ru: "Статья",
+    excerpt_ru: null,
+    seo_description: null,
+    published_at: "2026-01-01T00:00:00Z",
+  };
+
+  it("автор — подпись со страницы статьи; издатель — галерея (#gallery); mainEntityOfPage — адрес статьи", async () => {
+    const { buildArticleJsonLd: build } = await loadJsonLd(true);
+    const { JOURNAL_AUTHOR } = await import("@/lib/site");
+    const ld = build(post) as Record<string, any>;
+    expect(JOURNAL_AUTHOR).toBe("Редакция RELIQUA");
+    expect(ld.author).toEqual({ "@type": "Organization", name: JOURNAL_AUTHOR, url: "https://example.test/about" });
+    expect(ld.publisher).toEqual({ "@id": "https://example.test/#gallery" });
+    expect(ld.url).toBe("https://example.test/journal/statya");
+    expect(ld.mainEntityOfPage).toBe(ld.url);
+  });
+
+  it("страница статьи подписывает текст тем же автором", () => {
+    const src = readFileSync(path.join(process.cwd(), "app/(storefront)/journal/[slug]/page.tsx"), "utf8");
+    expect(src).toContain("{JOURNAL_AUTHOR}");
+    expect(src).not.toContain(">Редакция RELIQUA<");
+  });
+
+  it("у каждой статьи снимка витрины есть image[0] с абсолютным адресом", async () => {
+    const { buildArticleJsonLd: build } = await loadJsonLd(true);
+    const seed = readFileSync(path.join(process.cwd(), "supabase/seed.test.sql"), "utf8");
+    const slugs = [...seed.matchAll(/^insert into journal_posts \([^)]*\) values \('[^']*', '([a-z0-9-]+)'/gm)].map((m) => m[1]);
+    expect(slugs.length).toBeGreaterThan(0);
+    for (const slug of slugs) {
+      const ld = build({ ...post, slug, cover_path: null }) as Record<string, any>;
+      expect(ld.image?.[0], slug).toMatch(/^https:\/\/example\.test\//);
+    }
   });
 });

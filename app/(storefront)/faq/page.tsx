@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildFaqJsonLd } from "@/lib/seo/jsonld";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/faq",
   title: "Вопросы и ответы",
   description:
     "Подлинность, экспертиза, оплата и подбор антиквариата — ответы на частые вопросы покупателей галереи.",
-  alternates: { canonical: "/faq" },
-};
+});
 
 const FAQ: { q: string; a: string }[] = [
   {

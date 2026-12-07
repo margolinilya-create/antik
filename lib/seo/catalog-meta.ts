@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { countPages, parsePage } from "@/lib/pagination";
+import { pageMeta } from "@/lib/seo/meta";
 
 /** Предметов на странице каталога. */
 export const CATALOG_PAGE_SIZE = 24;
@@ -7,8 +8,9 @@ export const CATALOG_PAGE_SIZE = 24;
 export type CatalogSearchParams = Record<string, string | string[] | undefined>;
 
 const TITLE = "Каталог антиквариата";
+// Без «в наличии» (в каталоге и проданные) и без «цены» (фасета цены нет) — §2.4.
 const DESCRIPTION =
-  "Каталог антикварных предметов в наличии: фильтры по эпохе, материалу, мастеру и цене. Каждый предмет уникален.";
+  "Каталог галереи RELIQUA: фарфор, стекло, серебро, мебель, живопись, иконы. Фильтры по разделу и материалу. Каждый предмет — в единственном экземпляре.";
 
 /** Фасеты, у которых есть свой лендинг: `/catalog?category=x` — тот же набор, что `/category/x`. */
 const LANDING_FACETS = ["category", "era", "maker"] as const;
@@ -38,11 +40,11 @@ function isBlank(v: string | string[] | undefined): boolean {
  */
 export function catalogMetadata(sp: CatalogSearchParams, total: number): Metadata {
   const page = parsePage(sp.page);
-  const base: Metadata = {
-    title: page > 1 ? `${TITLE} — страница ${page}` : TITLE,
-    description: DESCRIPTION,
-  };
-  const noindex: Metadata = { ...base, robots: { ...NOINDEX } };
+  const title = page > 1 ? `${TITLE} — страница ${page}` : TITLE;
+  // og:url = canonical (pageMeta); у noindex-вариантов canonical нет — нет и og:url.
+  const meta = (path: string | null, robots?: Metadata["robots"]) =>
+    pageMeta({ path, title, description: DESCRIPTION, robots });
+  const noindex = meta(null, { ...NOINDEX });
 
   const landing = LANDING_FACETS.filter((k) => sp[k] !== undefined);
   const filtered =
@@ -54,8 +56,8 @@ export function catalogMetadata(sp: CatalogSearchParams, total: number): Metadat
     const key = landing[0];
     const slug = sp[key];
     if (typeof slug !== "string" || !SLUG.test(slug) || total === 0) return noindex;
-    return { ...base, alternates: { canonical: `/${key}/${slug}` } };
+    return meta(`/${key}/${slug}`);
   }
 
-  return { ...base, alternates: { canonical: page > 1 ? `/catalog?page=${page}` : "/catalog" } };
+  return meta(page > 1 ? `/catalog?page=${page}` : "/catalog");
 }

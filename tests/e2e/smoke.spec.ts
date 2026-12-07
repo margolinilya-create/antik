@@ -361,3 +361,44 @@ test("подвал: ссылки на лендинги разделов с гл�
   const href = await eyebrow.getAttribute("href");
   expect((await request.get(href!)).status()).toBe(200);
 });
+
+test("иконки: /favicon.ico — 200 и тип иконки; в <head> apple-touch-icon PNG, иконки SVG и PNG", async ({ page, request }) => {
+  const fav = await request.get("/favicon.ico");
+  expect(fav.status()).toBe(200);
+  expect(fav.headers()["content-type"]).toMatch(/^image\/(x-icon|vnd\.microsoft\.icon)/);
+
+  await page.goto("/");
+  const apple = await page.locator('head link[rel="apple-touch-icon"]').getAttribute("href");
+  expect(apple).toMatch(/^\/apple-icon\.png/);
+  const icons = await page.locator('head link[rel="icon"]').evaluateAll((els) => els.map((e) => e.getAttribute("href")));
+  expect(icons.some((h) => h?.startsWith("/favicon.ico"))).toBe(true);
+  expect(icons.some((h) => h?.startsWith("/icon.svg"))).toBe(true);
+  expect(icons.some((h) => h?.startsWith("/icon.png"))).toBe(true);
+  for (const href of [apple!, "/icon.png", "/icon-192.png"]) {
+    const r = await request.get(href);
+    expect(r.status(), href).toBe(200);
+    expect(r.headers()["content-type"], href).toBe("image/png");
+  }
+});
+
+test("og:url: ровно один на странице и совпадает с canonical", async ({ page }) => {
+  const paths = ["/", "/catalog", await firstItemPath(page), await firstJournalPath(page), "/category/farfor", "/about"];
+  for (const path of paths) {
+    await page.goto(path);
+    const ogUrls = await page.locator('head meta[property="og:url"]').evaluateAll((els) => els.map((e) => e.getAttribute("content")));
+    const canonicals = await page.locator('head link[rel="canonical"]').evaluateAll((els) => els.map((e) => e.getAttribute("href")));
+    expect(canonicals, path).toHaveLength(1);
+    expect(ogUrls, path).toEqual(canonicals);
+    // Карточка для соцсетей на месте и у страниц со своим openGraph.
+    await expect(page.locator('head meta[property="og:image"]').first(), path).toHaveAttribute("content", /^http/);
+  }
+});
+
+test("подвал: реквизиты-заглушки не показываются (ИНН и ОГРН — только настоящие)", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.locator("footer");
+  await expect(footer).toContainText("Политика конфиденциальности");
+  await expect(footer).not.toContainText("ИНН");
+  await expect(footer).not.toContainText("Фамилия Имя Отчество");
+  await expect(footer).not.toContainText("000000000000");
+});

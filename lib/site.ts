@@ -65,6 +65,9 @@ export const site: Site = {
   },
 };
 
+/** Подпись статей журнала: и под заголовком, и `author` в разметке Article. */
+export const JOURNAL_AUTHOR = "Редакция RELIQUA";
+
 export type ContactLink = {
   kind: "phone" | "email" | MessengerKind;
   label: string;

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getItemBySlug, getPublishedSlugs } from "@/lib/queries/items";
 import { ConditionReport } from "@/components/item/ConditionReport";
+import { itemSpecs } from "@/components/item/item-specs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Gallery } from "@/components/item/Gallery";
@@ -24,14 +26,7 @@ import { listRelatedItems } from "@/lib/queries/content";
 import { buildProductJsonLd } from "@/lib/seo/jsonld";
 import { itemMetaDescription, itemMetaTitle } from "@/lib/seo/item-meta";
 import type { ItemListRow } from "@/types/database";
-import {
-  formatPrice,
-  formatDimensions,
-  formatWeight,
-  formatDating,
-  conditionLabel,
-  statusLabel,
-} from "@/lib/format";
+import { formatPrice, statusLabel } from "@/lib/format";
 
 // Pre-render published items + ISR; on-demand revalidate on DB change.
 export const revalidate = 3600;
@@ -56,17 +51,8 @@ export async function generateMetadata({
   const description = itemMetaDescription(item);
 
   return {
-    title,
-    description,
-    alternates: { canonical: `/item/${item.slug}` },
-    openGraph: {
-      title,
-      description,
-      type: "website",
-      url: `/item/${item.slug}`,
-      locale: "ru_RU",
-      siteName: "RELIQUA",
-    },
+    // Картинка OG — файл сегмента (opengraph-image.tsx), поэтому ogImage: "segment".
+    ...pageMeta({ path: `/item/${item.slug}`, title, description, ogImage: "segment" }),
     twitter: {
       card: "summary_large_image",
       title,
@@ -110,34 +96,7 @@ export default async function ItemPage({
       : null,
   };
 
-  const dimensions = formatDimensions(item);
-  const dating = formatDating(item);
-  const weight = formatWeight(item.weight_g);
-  const specs: { label: string; value: React.ReactNode }[] = [
-    item.maker && {
-      label: "Мастер / автор",
-      value: <Link href={`/maker/${item.maker.slug}`} className="text-accent transition-colors hover:text-accent-soft">{item.maker.name_ru}</Link>,
-    },
-    dating && {
-      label: "Датировка",
-      value: item.era ? (
-        <Link href={`/era/${item.era.slug}`} className="text-accent transition-colors hover:text-accent-soft">{dating}</Link>
-      ) : (
-        dating
-      ),
-    },
-    item.materials.length > 0 && {
-      label: "Материал",
-      value: item.materials.map((m) => m.name_ru).join(", "),
-    },
-    item.techniques.length > 0 && {
-      label: "Техника",
-      value: item.techniques.map((t) => t.name_ru).join(", "),
-    },
-    item.condition && { label: "Состояние", value: conditionLabel[item.condition] },
-    dimensions && { label: "Размеры", value: dimensions },
-    weight && { label: "Вес", value: weight },
-  ].filter(Boolean) as { label: string; value: React.ReactNode }[];
+  const specs = itemSpecs(item);
 
   const cartItem: CartItem = {
     slug: item.slug,

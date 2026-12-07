@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import {
   listJournalPosts,
   listFeaturedJournalPosts,
@@ -8,12 +9,12 @@ import { JournalRow } from "@/components/journal/JournalRow";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/journal",
   title: "Журнал — гиды коллекционеру",
   description:
     "Журнал об антиквариате: как отличить подлинник, гиды по самоварам, фарфору, клеймам и атрибуции. Знания для коллекционеров.",
-  alternates: { canonical: "/journal" },
-};
+});
 
 export default async function JournalPage() {
   const [featured, posts] = await Promise.all([

@@ -111,7 +111,8 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
                   src={imageUrl(img.storage_path)}
                   alt={img.alt_ru ?? `${title} — фото ${i + 1}`}
                   fill
-                  preload={i === 0}
+                  // Первое фото — LCP карточки: сразу и с высоким приоритетом (не preload, Next 16).
+                  {...(i === 0 ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
                   sizes={SIZES}
                   className="object-contain"
                   {...blurPlaceholder(img.blur_data_url)}

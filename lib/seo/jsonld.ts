@@ -1,6 +1,7 @@
 import { env } from "@/lib/env";
 import { publicImageUrl } from "@/lib/supabase/storage";
-import { site } from "@/lib/site";
+import { JOURNAL_AUTHOR, site } from "@/lib/site";
+import { coverFor } from "@/lib/journal-covers";
 import { messengerLinks } from "@/lib/messengers";
 import { itemMetaDescription } from "@/lib/seo/item-meta";
 import type { ItemDetail } from "@/types/database";
@@ -76,8 +77,8 @@ export function buildBrandJsonLd(maker: {
   slug: string;
   name_ru: string;
   name_en: string | null;
-  country: string | null;
-  founded: string | null;
+  country?: string | null;
+  founded?: string | null;
   bio_ru: string | null;
   seo_description: string | null;
 }) {
@@ -88,8 +89,8 @@ export function buildBrandJsonLd(maker: {
     alternateName: maker.name_en ?? undefined,
     url: `${env.siteUrl}/maker/${maker.slug}`,
     description: maker.seo_description ?? maker.bio_ru ?? undefined,
-    foundingDate: maker.founded ?? undefined,
-    ...(maker.country ? { areaServed: maker.country } : {}),
+    // Без foundingDate (у Brand его нет) и areaServed (страна мануфактуры — не зона обслуживания):
+    // страна и год основания видны в тексте страницы мастера.
   };
 }
 
@@ -109,6 +110,8 @@ export function buildOrganizationJsonLd(rating?: {
     alternateName: site.name,
     url: site.url,
     image: `${site.url}/opengraph-image`,
+    // Растровый логотип 512 px (app/icon.png, scripts/generate-icons.mjs): Google ждёт ≥ 112 px.
+    logo: `${site.url}/icon.png`,
     description: site.tagline,
     ...(site.phone ? { telephone: site.phone } : {}),
     ...(site.email ? { email: site.email } : {}),
@@ -215,7 +218,11 @@ export function buildArticleJsonLd(post: {
   published_at: string | null;
   updated_at?: string | null;
 }) {
-  const cover = publicImageUrl(post.cover_path, 1200);
+  // Обложка — как на странице: загруженное фото (с домена сайта, /media), иначе курируемая из public/journal.
+  const curated = coverFor(post.slug);
+  const cover =
+    publicImageUrl(post.cover_path, 1200) ?? (curated ? new URL(curated.src, site.url).href : null);
+  const url = `${site.url}/journal/${post.slug}`;
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -224,8 +231,10 @@ export function buildArticleJsonLd(post: {
     ...(cover ? { image: [cover] } : {}),
     datePublished: post.published_at ?? undefined,
     dateModified: post.updated_at ?? post.published_at ?? undefined,
-    url: `${site.url}/journal/${post.slug}`,
-    author: { "@type": "Organization", name: site.legalName },
-    publisher: { "@type": "Organization", name: site.legalName },
+    url,
+    mainEntityOfPage: url,
+    // Автор — та же подпись, что под заголовком статьи; издатель — галерея из layout витрины.
+    author: { "@type": "Organization", name: JOURNAL_AUTHOR, url: `${site.url}/about` },
+    publisher: { "@id": `${site.url}/#gallery` },
   };
 }

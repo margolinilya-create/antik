@@ -136,6 +136,8 @@ app/
   media/[...path]/route.ts  фото с домена сайта: /media/w<ширина>/<путь в bucket> (логика — lib/images/media-proxy.ts)
   indexnow-key.txt/route.ts  файл ключа IndexNow
   sitemap.ts manifest.ts opengraph-image.tsx
+  favicon.ico icon.svg icon.png apple-icon.png   иконки по конвенции Next (16/32/48, SVG, 512, 180 без
+                         прозрачности; `scripts/generate-icons.mjs`; PNG 192 для манифеста — public/icon-192.png)
   error.tsx not-found.tsx globals.css layout.tsx   (корневого loading.tsx нет — §8)
   fonts/                 локальные шрифты (WOFF2) для `next/font/local`
 
@@ -145,6 +147,7 @@ components/
              FavoriteButton, RelatedItems, RecentlyViewed, Lightbox, StickyItemCta,
              ConditionReport, RequestMediaLink, MessengerButtons, ShareButtons,
              FormSuccess, useFormToggle,
+             item-specs.tsx (`itemSpecs`: строки характеристик, «Датировка» → /era/<slug>),
              anchors.ts, styles.ts
   search/    SearchOverlay (лупа в шапке)
   layout/    SiteHeader, SiteFooter, TrustBar, CartLink, FavoritesLink
@@ -194,6 +197,8 @@ lib/
   attribution-schema.ts  server-only: Zod-схемы куки атрибуции и сохранённой атрибуции
   security-headers.ts  заголовки безопасности для next.config.ts (§8)
   seo/robots.ts    текст robots.txt (Clean-param), noindex для *.vercel.app
+  seo/meta.ts      `pageMeta()`: title, description, canonical и Open Graph страницы (og:url = canonical),
+                   `SITE_TITLE` / `SITE_DESCRIPTION`, `DEFAULT_OG_IMAGE` (§8)
   validation/testimonial.ts  Zod-схема отзыва
   redirects.ts     карта старых адресов → новые для 308 в proxy.ts (кеш 5 мин)
   seo/jsonld.ts   Product (без Offer), BreadcrumbList, Organization, FAQ
@@ -224,6 +229,7 @@ supabase/
 scripts/       dump-fixtures.mjs — выгрузка публичных данных в seed.test.sql;
                check-launch.mjs — проверка готовности к запуску (`pnpm check:launch`);
                launch-markers.mjs — маркеры заглушек и `isLegalStub` (общие для check-launch, подвала и тестов);
+               generate-icons.mjs — иконки сайта из app/icon.svg (§12);
                backfill-blur.mjs + blur-lib.mjs — размытые превью для старых фото (§12);
                cleanup-orphan-images.mjs + orphan-images-lib.mjs — удаление файлов-сирот из Storage (§12)
 
@@ -363,8 +369,9 @@ RLS включён везде (RLS-first). Публично читаются т�
   опубликованные и архивный (отвечает 308); при смене slug опубликованного предмета или статьи — и
   старый адрес (теперь 308).
 - `robots.txt` — route handler `app/robots.txt/route.ts` (текст — `buildRobotsTxt` в
-  `lib/seo/robots.ts`): Disallow `/admin /api /cart /login`, Clean-param для `utm_*`,
-  `yclid`, `gclid`, `fbclid`, `_openstat`, `from` и для `sort` на `/catalog`, Sitemap.
+  `lib/seo/robots.ts`): Disallow `/admin /api /login`, Clean-param для `utm_*` (и `utm_referrer`),
+  `yclid`, `ysclid`, `gclid`, `fbclid`, `_openstat`, `from` и для `sort` на `/catalog`, Sitemap.
+  `/cart` в robots.txt не закрыт: у корзины `noindex`, и робот должен его увидеть.
   Копии на `*.vercel.app` получают `X-Robots-Tag: noindex`, если у сайта есть свой
   домен (`vercelNoindexHeaders` в `next.config.ts`).
 - Несуществующие `/item|category|era|maker|journal/:slug` отвечают настоящим 404 с
@@ -375,8 +382,27 @@ RLS включён везде (RLS-first). Публично читаются т�
   `X-Frame-Options: DENY` и `Content-Security-Policy: frame-ancestors 'none'` — только `/admin/*`
   и `/login`. Витрину во фрейме не закрываем: карта кликов и Вебвизор Метрики открывают её во фрейме.
 - Микроразметка в `lib/seo/jsonld.ts`: Product, BreadcrumbList,
-  Organization / ArtGallery (`@id …/#gallery`) с агрегированным рейтингом, FAQPage,
-  SearchAction.
+  Organization / ArtGallery (`@id …/#gallery`, `logo` — `/icon.png` 512 px) с агрегированным рейтингом,
+  FAQPage, SearchAction. Brand мастера — без `foundingDate` и `areaServed` (у Brand их нет; страна и год —
+  в тексте). Article: `image` — загруженная обложка (`/media`), иначе курируемая из `public/journal`;
+  `author` — «Редакция RELIQUA» (`JOURNAL_AUTHOR`, та же подпись на странице) с `url` `/about`;
+  `publisher` — ссылка на `#gallery`; `mainEntityOfPage` — адрес статьи.
+- **Метаданные страниц — `pageMeta()`** (`lib/seo/meta.ts`): title, description, canonical и Open Graph
+  с `og:url` = canonical; лендинги (`landingMetadata`), каталог (`catalogMetadata`; у noindex-вариантов без
+  canonical нет и `og:url`), предмет и статья (`ogType: "article"`, даты) строятся через неё. Поля OG
+  задаются явно: вложенный `openGraph` страницы заменяет родительский целиком, поэтому `pageMeta` кладёт
+  и карточку сайта (`DEFAULT_OG_IMAGE`), а сегменты со своим `opengraph-image` (предмет, статья) —
+  `ogImage: "segment"`, без `images`, иначе файл сегмента не подставится. В корневом layout
+  `openGraph.url` нет. `og:title` — без бренда (бренд — `og:site_name`). Юридические страницы
+  (`oferta`, `politika-konfidencialnosti`) пока без `og:url`.
+- **Иконки** — файлы `app/` по конвенции Next: `favicon.ico` (16/32/48), `icon.svg`, `icon.png` (512),
+  `apple-icon.png` (180, без прозрачности); `metadata.icons` в layout нет — он отменил бы файлы. Манифест —
+  SVG и PNG 192/512. Источник — `app/icon.svg`, растр — `scripts/generate-icons.mjs` (§12).
+- **Порядок заголовков** без пропусков: полоса гарантий (`GuaranteesStrip`) и фасеты каталога — `h2`,
+  над сеткой карточек (`h3`) в каталоге и на лендингах раздела и эпохи — скрытый `h2` «Предметы»;
+  e2e — axe `heading-order` на `/`, `/catalog`, `/category/farfor`.
+- **LCP-картинки** — `loading="eager"` + `fetchPriority="high"` (не устаревший `priority`): герой главной,
+  первое фото карточки, первые 4 карточки сетки (`ItemCard eager`).
 - **Карточка предмета: title, описание, Product.** `<title>` — `itemMetaTitle` (`lib/seo/item-meta.ts`):
   `seo_title` владельца без бренда в конце (`stripBrand`, `lib/seo/title.ts`; им же — заголовок статьи
   журнала), иначе название и раздел строчными, если раздела нет в названии и итог ≤ 55 символов
@@ -688,6 +714,11 @@ pnpm check:launch     проверка готовности к запуску: �
                       заглушки, реквизиты — заглушка или ИНН/ОГРН не по формату (`isLegalStub`),
                       не задана почта (site.email + emailHref «mailto:…»)
                       и NEXT_PUBLIC_SITE_URL — не https://reliqua.ru (сверяется хост)
+node scripts/generate-icons.mjs
+                      иконки из app/icon.svg: app/favicon.ico (16/32/48, PNG RGBA внутри),
+                      app/icon.png 512, app/apple-icon.png 180 (без прозрачности), public/icon-192.png;
+                      «R» набрана системным serif — растр зависит от шрифтов машины, перегенерировать
+                      осознанно и смотреть результат
 node --env-file=.env.local scripts/backfill-blur.mjs [--dry-run] [--limit=N]
                       размытые превью для старых фото; запись в удалённую БД —
                       только с --confirm-host=<хост>

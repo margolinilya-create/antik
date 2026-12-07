@@ -5,14 +5,18 @@ describe("buildRobotsTxt", () => {
   const txt = buildRobotsTxt("https://reliqua.ru/");
 
   it("закрывает служебные разделы", () => {
-    for (const p of ["/admin", "/api", "/cart", "/login"]) {
+    for (const p of ["/admin", "/api", "/login"]) {
       expect(txt).toContain(`Disallow: ${p}\n`);
     }
   });
 
+  it("корзину не закрывает: робот должен увидеть её noindex (иначе URL попадёт в индекс без содержимого)", () => {
+    expect(txt).not.toContain("/cart");
+  });
+
   it("склеивает метки рекламы и сортировку каталога для Яндекса", () => {
     expect(txt).toContain(
-      "Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid&fbclid&_openstat&from\n",
+      "Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&utm_referrer&yclid&ysclid&gclid&fbclid&_openstat&from\n",
     );
     expect(txt).toContain("Clean-param: sort /catalog\n");
   });

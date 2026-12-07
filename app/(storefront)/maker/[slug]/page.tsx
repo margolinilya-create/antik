@@ -94,7 +94,7 @@ export default async function MakerPage({
         {items.length > 0 ? (
           <div className="grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
             {items.map((item, i) => (
-              <ItemCard key={item.id} item={item} priority={i < 4} />
+              <ItemCard key={item.id} item={item} eager={i < 4} />
             ))}
           </div>
         ) : (

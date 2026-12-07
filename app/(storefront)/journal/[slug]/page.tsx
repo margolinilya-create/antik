@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ShareButtons } from "@/components/item/ShareButtons";
-import { site } from "@/lib/site";
+import { JOURNAL_AUTHOR, site } from "@/lib/site";
 import { getJournalPost, getJournalSlugs } from "@/lib/queries/content";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { RichText } from "@/components/content/RichText";
@@ -29,17 +30,24 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getJournalPost(slug);
   if (!post) return { title: "Статья не найдена", robots: { index: false, follow: false } };
-  return {
+  const meta = pageMeta({
+    path: `/journal/${slug}`,
     // Бренд в конце seo_title снимаем: его допишет шаблон layout, иначе «… | RELIQUA — RELIQUA».
     title: (post.seo_title && stripBrand(post.seo_title)) || post.title_ru,
     description: post.seo_description ?? post.excerpt_ru ?? undefined,
-    alternates: { canonical: `/journal/${slug}` },
+    ogType: "article",
+    publishedTime: post.published_at,
+    modifiedTime: post.updated_at ?? post.published_at,
+    // Картинка OG — файл сегмента (opengraph-image.tsx).
+    ogImage: "segment",
+  });
+  // В превью соцсетей — название статьи и её анонс, как раньше.
+  return {
+    ...meta,
     openGraph: {
+      ...meta.openGraph,
       title: post.title_ru,
-      description: post.excerpt_ru ?? undefined,
-      type: "article",
-      locale: "ru_RU",
-      siteName: "RELIQUA",
+      ...(post.excerpt_ru ? { description: post.excerpt_ru } : {}),
     },
   };
 }
@@ -82,7 +90,7 @@ export default async function JournalPostPage({
 
         {/* Byline: source, date, reading time */}
         <div className="mt-7 border-y border-line py-4 text-sm">
-          <p className="font-medium text-ink">Редакция RELIQUA</p>
+          <p className="font-medium text-ink">{JOURNAL_AUTHOR}</p>
           <p className="text-[0.72rem] uppercase tracking-[0.12em] text-faint">
             {post.published_at &&
               new Date(post.published_at).toLocaleDateString("ru-RU", {

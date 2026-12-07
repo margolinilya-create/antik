@@ -60,11 +60,15 @@ export default async function CategoryPage({
       )}
 
       {items.length > 0 ? (
-        <div className="grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
-          {items.map((item, i) => (
-            <ItemCard key={item.id} item={item} priority={i < 4} />
-          ))}
-        </div>
+        <section>
+          {/* Карточки — h3: без h2 над сеткой уровень заголовков перескакивал бы. */}
+          <h2 className="sr-only">Предметы</h2>
+          <div className="grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
+            {items.map((item, i) => (
+              <ItemCard key={item.id} item={item} eager={i < 4} />
+            ))}
+          </div>
+        </section>
       ) : (
         <p className="border border-dashed border-line px-4 py-16 text-center text-sm text-muted">
           В этой категории пока нет предметов.

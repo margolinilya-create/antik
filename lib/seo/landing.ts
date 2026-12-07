@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { stripBrand } from "@/lib/seo/title";
+import { pageMeta } from "@/lib/seo/meta";
 
 /**
  * Порог индексации лендинга раздела, эпохи или мастера: столько опубликованных предметов
@@ -58,11 +59,11 @@ export function landingMetadata(
 ): Metadata {
   const ownTitle = term.seo_title ? stripBrand(term.seo_title) : "";
   const robots = landingRobots(total);
-  return {
+  return pageMeta({
+    path: `/${kind}/${slug}`,
     title: ownTitle || fallbackTitle(kind, term.name_ru),
     description:
       term.seo_description || term.tagline_ru || fallbackDescription(kind, term.name_ru),
-    alternates: { canonical: `/${kind}/${slug}` },
-    ...(robots ? { robots } : {}),
-  };
+    robots,
+  });
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import Link from "next/link";
 import { listBrands } from "@/lib/queries/makers";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -6,12 +7,12 @@ import { formatItemCount } from "@/lib/format";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/brands",
   title: "Бренды и мануфактуры антиквариата",
   description:
-    "Знаковые мастера и мануфактуры: Фаберже, Кузнецовъ, Императорский фарфоровый завод, Гарднеръ, Овчинниковъ, Сазиковъ, Баташёвъ, Мейсен, Севр и другие. История, клейма, коллекционная ценность.",
-  alternates: { canonical: "/brands" },
-};
+    "Мастера и мануфактуры в истории антиквариата: Фаберже, Кузнецовъ, ИФЗ, Гарднеръ, Мейсен, Севр и другие. История, клейма и признаки подлинности.",
+});
 
 export default async function BrandsPage() {
   // Сначала мастера с предметами в галерее (по числу), дальше — прежний порядок: «в топе», имя.

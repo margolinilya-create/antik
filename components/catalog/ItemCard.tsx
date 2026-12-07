@@ -5,7 +5,12 @@ import { formatPrice, statusLabel } from "@/lib/format";
 import { FavoriteButton } from "@/components/item/FavoriteButton";
 import type { ItemListRow } from "@/types/database";
 
-export function ItemCard({ item, priority = false }: { item: ItemListRow; priority?: boolean }) {
+/**
+ * `eager` — карточка в первом экране (первые 4 в сетке): грузится сразу и с высоким приоритетом.
+ * Не `preload` (`priority` в Next 16 устарел): кандидатов в LCP несколько, preload-ссылки в head
+ * для каждой отняли бы канал у героя страницы.
+ */
+export function ItemCard({ item, eager = false }: { item: ItemListRow; eager?: boolean }) {
   const sold = item.status === "sold";
   return (
     <div className="group relative">
@@ -14,7 +19,7 @@ export function ItemCard({ item, priority = false }: { item: ItemListRow; priori
           src={imageUrl(item.image?.storage_path, { width: 700 })}
           alt={item.image?.alt_ru ?? item.title_ru}
           fill
-          priority={priority}
+          {...(eager ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
           sizes="(max-width: 768px) 50vw, 320px"
           // Contain (never crop): the whole item is always visible, gallery-style.
           className="object-contain p-4"

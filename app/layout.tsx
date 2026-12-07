@@ -4,6 +4,7 @@ import "./globals.css";
 import { env } from "@/lib/env";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildWebsiteJsonLd } from "@/lib/seo/jsonld";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo/meta";
 
 const yandexVerification = process.env.NEXT_PUBLIC_YANDEX_VERIFICATION;
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION;
@@ -32,11 +33,11 @@ const display = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
   title: {
-    default: "RELIQUA — антикварная галерея: подбор и продажа",
+    default: SITE_TITLE,
     template: "%s — RELIQUA",
   },
-  description:
-    "Курируемая антикварная галерея с провенансом и экспертизой: самовары, иконы, фарфор, мебель, монеты, живопись. Подбор и продажа уникальных предметов.",
+  description: SITE_DESCRIPTION,
+  // Без url: адрес каждая страница задаёт сама (pageMeta), иначе все унаследовали бы «/».
   openGraph: {
     type: "website",
     locale: "ru_RU",
@@ -45,10 +46,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/icon.svg" }],
-  },
+  // Иконки — файлами app/ (favicon.ico, icon.svg, icon.png, apple-icon.png; scripts/generate-icons.mjs):
+  // metadata.icons отменил бы их.
   verification: {
     ...(yandexVerification ? { yandex: yandexVerification } : {}),
     ...(googleVerification ? { google: googleVerification } : {}),

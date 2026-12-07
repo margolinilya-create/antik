@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { SellForm } from "@/components/marketing/SellForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/sell",
   title: "Продать антиквариат — бесплатная оценка",
   description:
     "Продайте антиквариат или закажите бесплатную оценку: самовары, иконы, фарфор, серебро, живопись, монеты. Выкуп и комиссионная продажа, экспертиза.",
-  alternates: { canonical: "/sell" },
-};
+});
 
 const steps = [
   { n: "01", t: "Опишите предмет", d: "Заполните форму и приложите фото — что это, эпоха, состояние, клейма." },

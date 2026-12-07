@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo/meta";
 import Link from "next/link";
 import Image from "next/image";
 import { Sparkles, Landmark, KeyRound } from "lucide-react";
@@ -15,9 +16,12 @@ import { Newsletter } from "@/components/marketing/Newsletter";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = pageMeta({
+  path: "/",
+  title: SITE_TITLE,
+  absoluteTitle: true,
+  description: SITE_DESCRIPTION,
+});
 
 const MARKERS = [
   { Icon: Sparkles, title: "Кураторский отбор" },
@@ -44,7 +48,9 @@ export default async function HomePage() {
           src="/hero-gallery.jpg"
           alt=""
           fill
-          priority
+          // LCP главной: высокий приоритет вместо устаревшего priority (Next 16), без preload в head.
+          loading="eager"
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover object-center"
         />

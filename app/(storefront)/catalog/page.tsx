@@ -84,12 +84,14 @@ export default async function CatalogPage({
         <div className="flex-1">
           {items.length > 0 ? (
             <>
+              {/* Карточки — h3: без h2 над сеткой уровень заголовков перескакивал бы. */}
+              <h2 className="sr-only">Предметы</h2>
               <div className="mb-6 flex items-center justify-end">
                 <SortSelect current={filters.sort ?? "newest"} params={flatParams} />
               </div>
               <div className="grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
                 {items.map((item, i) => (
-                  <ItemCard key={item.id} item={item} priority={i < 4} />
+                  <ItemCard key={item.id} item={item} eager={i < 4} />
                 ))}
               </div>
               {totalPages > 1 && (

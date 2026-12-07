@@ -13,8 +13,11 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "ru",
     background_color: "#f4f1ea",
     theme_color: "#f4f1ea",
+    // SVG — app/icon.svg; PNG — scripts/generate-icons.mjs (512 — файловая иконка app/icon.png).
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
+      { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/icon.png", sizes: "512x512", type: "image/png", purpose: "any" },
     ],
   };
 }

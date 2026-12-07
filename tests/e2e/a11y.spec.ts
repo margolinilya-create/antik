@@ -72,3 +72,14 @@ test("a11y: липкая панель на телефоне", async ({ page }) =
   await expect(page.locator("[data-sticky-cta]")).toBeVisible();
   await scan(page, "[data-sticky-cta]");
 });
+
+// Порядок заголовков (axe heading-order — best practice, не WCAG-тег, поэтому отдельно):
+// h1 → h2 → h3 без пропусков на главной (полоса гарантий), в каталоге (фасеты, карточки) и на лендинге.
+for (const path of ["/", "/catalog", "/category/farfor"]) {
+  test(`a11y: порядок заголовков ${path}`, async ({ page }) => {
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    const results = await new AxeBuilder({ page }).withRules(["heading-order"]).analyze();
+    expect(results.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) }))).toEqual([]);
+  });
+}

@@ -11,9 +11,10 @@ export function GuaranteesStrip() {
         return (
           <div key={g.title} className="bg-bg p-6">
             <Icon className="size-6 text-ink" strokeWidth={1} aria-hidden />
-            <h3 className="mt-4 text-sm font-medium tracking-tight text-ink">
+            {/* h2: полоса стоит сразу под h1 страницы (главная, «О галерее», «Гарантии»). */}
+            <h2 className="mt-4 text-sm font-medium tracking-tight text-ink">
               {g.title}
-            </h3>
+            </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">{g.text}</p>
           </div>
         );

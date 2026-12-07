@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { GuaranteesStrip } from "@/components/marketing/GuaranteesStrip";
 import { ContactChannels } from "@/components/marketing/ContactChannels";
 import { contactLinks } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/guarantees",
   title: "Гарантии подлинности и честного описания",
   description:
     "Гарантия подлинности и экспертизы, честное описание состояния, персональный подбор предметов. Условия покупки антиквариата в галерее.",
-  alternates: { canonical: "/guarantees" },
-};
+});
 
 const blocks = [
   {
