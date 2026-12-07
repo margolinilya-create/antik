@@ -100,7 +100,7 @@ async function findItemForLead(
 
 /** Строка для текста заявки, когда предмет не удалось привязать по `item_id`. */
 function unlinkedItemNote(itemSlug: string | null, lookupFailed: boolean): string | null {
-  return lookupFailed && itemSlug ? `Предмет (slug): ${itemSlug}` : null;
+  return lookupFailed && itemSlug ? `Предмет (slug): ${itemSlug.slice(0, 200)}` : null;
 }
 
 /** Unique-violation (Postgres 23505) = already subscribed → treat as success. */

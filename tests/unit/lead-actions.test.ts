@@ -206,13 +206,25 @@ describe.each(CASES)("$name", (c) => {
     expect(JSON.stringify(h.logError.mock.calls)).not.toContain("spam.example");
   });
 
-  it("ловушка пустая или из пробелов — поведение прежнее", async () => {
+  it("ловушка пустая — поведение прежнее", async () => {
     setLookup(c);
     const fd = c.form();
     fd.set("extra_info", "");
     expect(await c.action({}, fd)).toEqual({ ok: true });
     expect(h.inserts).toHaveLength(1);
     expect(h.limited).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("ловушка из одних пробелов — всё равно бот", () => {
+  it.each(CASES)("$name", async (c) => {
+    setLookup(c);
+    const fd = c.form();
+    fd.set("extra_info", " ");
+    expect(await c.action({}, fd)).toEqual({ ok: true });
+    expect(h.inserts).toHaveLength(0);
+    expect(h.limited).not.toHaveBeenCalled();
+    expect(h.logError.mock.calls[0][1]).toEqual({ scope: "honeypot", code: null });
   });
 });
 
@@ -301,5 +313,14 @@ describe("предложение и запрос фото: сбой поиска
     await c.action({}, c.form());
     expect(h.inserts[0].row.item_id).toBe("item-1");
     expect(String(h.inserts[0].row.message_ru ?? "")).not.toContain("vaza");
+  });
+
+  it.each([CASES[1], CASES[4]])("$name: длинный slug при сбое поиска обрезается в заявке до 200 символов", async (c) => {
+    h.lookup = { data: null, error: { code: "57014" } };
+    const fd = c.form();
+    fd.set("item_slug", "x".repeat(500));
+    await c.action({}, fd);
+    const note = String(h.inserts[0].row.message_ru).match(/Предмет \(slug\): (x+)/);
+    expect(note?.[1]).toHaveLength(200);
   });
 });
