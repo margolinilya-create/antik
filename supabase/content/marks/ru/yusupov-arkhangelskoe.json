@@ -262,94 +262,39 @@
       "url": "https://hermitagefineart.com/en/lots/2021-june-russian-art/180/",
       "kind": "web",
       "reliability": "secondary"
+    },
+    {
+      "key": "ver_christies_tome",
+      "title": "A Porcelain Plate by the Yusupov Factory, Archangelskoe, 1826",
+      "author": null,
+      "year": null,
+      "publisher": "Christie's (аукцион)",
+      "url": "https://www.christies.com.cn/lot/lot-5684355",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "ver_hfa_2025_671",
+      "title": "A Porcelain Plate from the 'Roses' series, Yusupov Porcelain Factory, Arkhangelskoe, 1827 (лот 671)",
+      "author": null,
+      "year": 2025,
+      "publisher": "Hermitage Fine Art (аукцион)",
+      "url": "https://hermitagefineart.com/ru/lots/2025-july-design-and-jewellery/671",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "ver_met_yusupov",
+      "title": "Cup and saucer, Yusupoff Factory, 1826 (obj. 200964), данные Open Access API",
+      "author": null,
+      "year": null,
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/200964",
+      "kind": "museum",
+      "reliability": "authoritative"
     }
   ],
   "marks": [
-    {
-      "slug": "monogramma-jn-1814-1815",
-      "name_ru": "Литеры «J. N.» с датой росписи",
-      "inscription_text": "J. N.",
-      "inscription_translation_ru": "инициалы; расшифровка спорна — имя и фамилия князя Н. Б. Юсупова или живописец И. А. Новиков",
-      "inscription_translit": null,
-      "mark_type": "handwritten",
-      "colors": [
-        "gray",
-        "purple",
-        "brown"
-      ],
-      "motifs": [
-        "monogram"
-      ],
-      "year_from": 1814,
-      "year_to": 1815,
-      "is_approximate": true,
-      "period_text": "1814–1815 (по датам на предметах)",
-      "confidence": "low",
-      "placement_ru": "На донце предмета, кистью по глазури; под литерами — подробная дата росписи с числом и месяцем.",
-      "description_ru": "Ранняя рукописная пометка, которую исследователи связывают с первыми годами юсуповской живописной мастерской, ещё до появления надписи с названием усадьбы. Это две латинские литеры «J. N.», написанные кистью поверх глазури серой, пурпурной или коричневой краской. Над буквами бывает рисунок: на чайнике и молочнике из Екатеринбургского музея — три скрещённые стрелы в полумесяце (их сопоставляют с луком, стрелами и полумесяцем в гербе Юсуповых), на тарелке Русского музея — стилизованная лилия. Ниже всегда стоит очень подробная дата росписи: год, месяц и число. Названия «Архангельское» в этой пометке нет, и это главное отличие от официальной золотой марки 1820-х годов.",
-      "dating_ru": "Известные предметы с этой пометкой датированы самим живописцем 1814 и 1815 годами. Если на предмете литеры «J. N.» с подробной датой и нет надписи «Archangelski», речь идёт о самом раннем периоде мастерской — но принадлежность таких вещей Юсупову признана не всеми исследователями.",
-      "fakes_ru": null,
-      "confusions_ru": null,
-      "notes_ru": "Атрибуция спорна. Статья в «Вестнике ЮУрГУ» (2022) относит предметы ЕМИИ 1814 года к мастерской Юсупова. Н. Л. Бережная в каталоге «Юсуповский фарфор» (2009, по пересказу той же статьи) ставит под вопрос принадлежность тарелок ГРМ мастерской, так как ждала бы литеру «Y», и предлагает видеть в «J. N.» инициалы живописца И. А. Новикова. Сам каталог 2009 года не открыт — сведения о нём взяты из статьи.",
-      "sort_order": 10,
-      "sources": [
-        {
-          "source": "susu",
-          "locator": "с. 70–71, описание чайника Ф-266 (рис. 1–2)",
-          "supports": [
-            "years",
-            "description",
-            "placement"
-          ],
-          "quote": "серым цветом надглазурно в виде литер «J.N.» над изображением трех перекрещенных стрел, заключенных в полумесяц, ниже указана дата «1814 года. Дек. 4-го.»"
-        },
-        {
-          "source": "susu",
-          "locator": "с. 71, молочник Ф-275 (рис. 3–4)",
-          "supports": [
-            "years",
-            "description"
-          ],
-          "quote": "Аналогичное начертание марки пурпурного цвета находится на дне молочника с датой «Д. 11. 1814»"
-        },
-        {
-          "source": "susu",
-          "locator": "с. 71, о тарелках кат. 1–2 каталога «Юсуповский фарфор»",
-          "supports": [
-            "years",
-            "description"
-          ],
-          "quote": "опубликованы две тарелки (кат. 1, кат. 2), датированные 1815 годом, где в качестве марок указаны литеры «J. N.» коричневого цвета."
-        },
-        {
-          "source": "susu",
-          "locator": "с. 71, тарелка ГРМ",
-          "supports": [
-            "description"
-          ],
-          "quote": "имеет марку в виде обозначенных букв «под стилизованным цветком» лилии, а под ней вновь подробно указана дата «1815. окт. 21»."
-        },
-        {
-          "source": "susu",
-          "locator": "с. 71, о спорной атрибуции",
-          "supports": [
-            "description"
-          ],
-          "quote": "ставится под вопрос принадлежность тарелок ГРМ к мастерской Н. Б. Юсупова ввиду несогласия с трактовкой ГРМ инициалов «J. N.» в качестве первых букв фамилии и имени Юсупова."
-        },
-        {
-          "source": "susu",
-          "locator": "с. 71–72, версия Н. Л. Бережной",
-          "supports": [
-            "description"
-          ],
-          "quote": "связывает их с мастером Иваном Андреевичем Новиковым (1774 (?)–1844) – живописцем и позолотчиком, служившим у князя Н. Б. Юсупова с 1809 года"
-        }
-      ],
-      "clues": [],
-      "verification": "Годы — только по датам на четырёх опубликованных предметах (статья ЮУрГУ 2022, со ссылкой на каталог Бережной 2009); второго независимого источника, который бы описывал марку, не найдено; атрибуция спорна — достоверность низкая.",
-      "outside_active_years": null
-    },
     {
       "slug": "archangelski-s-godom-zolotom-1823-1831",
       "name_ru": "Надпись «Archangelski» с годом, золотом",
@@ -498,10 +443,18 @@
             "dating"
           ],
           "quote": "The first series bears only the inscription Archangelski in French or Russian and the date on the reverse, while the second includes the volume and page number from Redouté."
+        },
+        {
+          "source": "ver_met_yusupov",
+          "locator": "поле objectDate; изготовитель «Yusupoff Factory», годы 1814–1831",
+          "supports": [
+            "years"
+          ],
+          "quote": "1826"
         }
       ],
       "clues": [],
-      "verification": "Годы сверены: ЮУрГУ 2022 (марка с 1823), сборник ГМУ «Архангельское» 2010 (маркировка при Ламбере, примеры 1824 и 1827), Селиванов 1903 (рисунки 1826 и 1831), Hillwood и Чикаго (1826), Hermitage Fine Art (1831) — расхождений нет; 1823 как первый год назван только в одной статье.",
+      "verification": "Независимая проверка годов (2026-12-08): 1823–1831; источники проверяющего: vestnik.susu.ru, arhangelskoe.su, collectionapi.metmuseum.org, api.artic.edu. Совпало: ЮУрГУ — официальная марка с 1823 г.; ГМУ «Архангельское» — заведение работало до 1831 г., сервиз Виельгорских с «Archangelski 1824»; Met и AIC — предметы 1826 г.",
       "outside_active_years": null
     },
     {
@@ -577,10 +530,26 @@
             "placement"
           ],
           "quote": "at the base of the cavetto and on the reverse, also in gilt letters, Archangelski 1827 and Tome 1er p. 51"
+        },
+        {
+          "source": "ver_christies_tome",
+          "locator": "описание лота",
+          "supports": [
+            "years"
+          ],
+          "quote": "the reverse with gilt inscription 'Archangelski 1826 Tome 2. p 5'"
+        },
+        {
+          "source": "ver_hfa_2025_671",
+          "locator": "описание лота (тарелка из серии «Розы», 1827)",
+          "supports": [
+            "years"
+          ],
+          "quote": "The reverse inscribed with the factory mark 'Archangelski 1827' and a reference to the source of the design"
         }
       ],
       "clues": [],
-      "verification": "Годы 1826–1827 названы только в каталожной статье Sotheby's (вторичный источник со ссылкой на каталог Бережной); датированные примеры в Чикагском институте искусств (1826), у Селиванова (1826) и на Sotheby's (1827) им не противоречат — достоверность средняя.",
+      "verification": "Независимая проверка годов (2026-12-08): 1826–1827 (по датированным предметам); источники проверяющего: api.artic.edu, christies.com.cn, hermitagefineart.com. Совпало: «Tome … p. …» на тарелках 1826 г. (AIC — «Tome 3. p. 15»; Christie's — «Tome 2. p 5») и 1827 г. (Hermitage Fine Art). Источника, который сам называл бы границы серии, кроме пересказа Sotheby's, не нашёл — оставлено medium.",
       "outside_active_years": null
     },
     {
@@ -657,7 +626,7 @@
         }
       ],
       "clues": [],
-      "verification": "Кириллический вариант подтверждают Селиванов (1903, рисунок 1827 года) и описание лота Sotheby's 2006 (1827); нижняя граница 1824 — только из пересказа Sotheby's о первом комплекте роз; музейных описаний с кириллической надписью не найдено — достоверность низкая.",
+      "verification": "Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: archive.org (Селиванов). Не подтверждено: Селиванов в тексте называет кириллическую надпись без годов; музейного предмета или статьи с датированной надписью «Архангельское» не нашёл.",
       "outside_active_years": null
     }
   ],
