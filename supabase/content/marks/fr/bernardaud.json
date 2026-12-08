@@ -1,0 +1,562 @@
+{
+  "maker": {
+    "slug": "bernardaud",
+    "name_ru": "Фарфоровая мануфактура Bernardaud (Бернардо)",
+    "name_original": "Bernardaud (L. Bernardaud & Cie; до 1900 — R. Delinières & Cie)",
+    "kind": "factory",
+    "country_code": "FR",
+    "city": "Лимож",
+    "active_from": 1863,
+    "active_to": null
+  },
+  "history_ru": "## Фабрика 1863 года\nФабрика, из которой выросла фирма Bernardaud, появилась в Лиможе в 1863 году. По данным французской государственной описи культурного наследия, её построил Пьер Герри, до того руководивший фарфоровой фабрикой в Солиньяке под Лиможем; вместе с цехами он возвёл и дом владельца. Улица, на которой стоит фабрика, теперь называется авеню Альбера Тома. Сама фирма в своей истории говорит о «двух промышленниках из Лиможа», не называя имён. В 1869 году к Герри присоединился его шурин Реми Делиньер, и предприятие стало товариществом Пьера Герри и Реми Делиньера. После смерти Герри в 1878 году дело продолжилось под именем «Rémi Delinières et Cie»; с этим временем связана марка «D & C°».\n\n## Леонар Бернардо\nЛеонар Бернардо работал у Делиньера и с 1895 года был его компаньоном. В 1900 году он стал управляющим нового товарищества «Léonard Bernardaud et Cie» — отсюда марки «B & C°» и «L. Bernardaud & Cie». Фирма рассказывает, что Бернардо пришёл на фабрику учеником, через двадцать лет возглавил продажи и стал компаньоном основателей, и подчёркивает его ставку на американский рынок. По данным описи, в 1906 году построили новые мастерские росписи, а в 1911 году Жак Бернардо открыл торговую контору в Нью-Йорке. Само здание фабрики семья выкупила в 1919 году.\n\n## Сыновья и внуки\nЛеонар Бернардо умер в 1923 году, дело перешло к сыновьям Мишелю и Жаку. После смерти Мишеля в 1949 году Жак руководил один, а с 1962 года фирму возглавил его племянник Пьер Бернардо. В 1949 году на фабрике пустили туннельную печь — фирма называет её первой во Франции. В 1970 году Bernardaud купила лиможскую фабрику братьев Виньо на улице Шеншово, в 1979 году построила завод белого фарфора в Орадур-сюр-Глан, а в 1986 году приобрела «Ancienne Manufacture Royale». После расширения завода в Орадуре в 1991 году фарфор в самом Лиможе больше не формуют и не обжигают: там остались мастерские росписи, а часть старых цехов отдана под музей и магазин. С 1994 года фирму возглавляет Мишель Бернардо, сын Пьера.\n\n## «Limoges» — это город, а не фабрика\nНадпись «Limoges» или «Limoges France» на донце сама по себе не указывает на Bernardaud. В Лиможе работало много фарфоровых фабрик — государственная опись наследия описывает, например, кроме фабрики Bernardaud, фабрику Аллюо, позднее Хэвиленда, и фабрику братьев Виньо. С 2017 года «Limoges» — защищённое географическое указание: им вправе пользоваться все производители, которые делают и расписывают изделия в Лиможе или в департаменте Верхняя Вьенна. Поэтому фирму определяют по её собственным буквам и имени — «D & C°», «B & C°», «L. Bernardaud & Cie», «Bernardaud» — а слово «Limoges» говорит только о месте.",
+  "history_sources": [
+    {
+      "source": "pop_guerry",
+      "locator": "раздел «Historique»",
+      "supports": [
+        "history"
+      ],
+      "quote": "En 1863, Pierre Guerry, exploitant de la fabrique de porcelaine de Solignac (87) , édifie cette nouvelle usine de porcelaine, ainsi qu'un logement patronal."
+    },
+    {
+      "source": "pop_guerry",
+      "locator": "раздел «Historique»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Son beau-frère, Rémi Delinières, qui l'a remplacé à Solignac, le rejoint en 1869 pour former la société Pierre Guerry et Rémi Delinières."
+    },
+    {
+      "source": "pop_guerry",
+      "locator": "раздел «Historique»",
+      "supports": [
+        "history"
+      ],
+      "quote": "A la mort de Guerry en 1878, son gendre Pierre Malaud rejoint Delinières (Rémi Delinières et Cie)."
+    },
+    {
+      "source": "pop_guerry",
+      "locator": "раздел «Historique»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Léonard Bernardaud, collaborateur de Delinières et associé depuis 1895, devient gérant de la société en commandite Léonard Bernardaud et Cie en 1900."
+    },
+    {
+      "source": "pop_guerry",
+      "locator": "раздел «Historique»",
+      "supports": [
+        "history"
+      ],
+      "quote": "De nouveaux ateliers de décoration sont construits en 1906, tandis que Jacques Bernardaud ouvre en 1911 un bureau de commerce à New-York."
+    },
+    {
+      "source": "pop_guerry",
+      "locator": "раздел «Historique»",
+      "supports": [
+        "history"
+      ],
+      "quote": "A la mort de L. Bernardaud en 1923, quatre ans après l'acquisition de l'usine, succèdent à la direction ses deux fils Michel et Jacques."
+    },
+    {
+      "source": "pop_guerry",
+      "locator": "раздел «Historique»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Ce dernier reste seul à la mort de son frère en 1949, puis remplacé à la direction, à son décès, par son neveu Pierre Bernardaud en 1962."
+    },
+    {
+      "source": "pop_guerry",
+      "locator": "раздел «Historique»",
+      "supports": [
+        "history"
+      ],
+      "quote": "L'extension de ce site en 1991 marque la fin de la fabrication proprement dite sur le site de Limoges, où seuls les ateliers de décoration restent actifs."
+    },
+    {
+      "source": "pop_alluaud",
+      "locator": "заголовок notice",
+      "supports": [
+        "history"
+      ],
+      "quote": "usine de porcelaine Alluaud, puis Charles Field Haviland, puis G.D.M., puis G.D.A., puis S.L.G.P., puis Royal-Limoges"
+    },
+    {
+      "source": "pop_vignaud",
+      "locator": "раздел «Historique»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Après cette date, Albert Vignaud reste seul jusqu'en 1970, date de rachat par la société porcelainière Bernardaud, implantée rue Albert-Thomas."
+    },
+    {
+      "source": "bern_history",
+      "locator": "абзац о начале истории",
+      "supports": [
+        "history"
+      ],
+      "quote": "The story began in 1863, when two industrialists from Limoges opened a factory to meet increased demand for porcelain dinnerware services"
+    },
+    {
+      "source": "bern_history",
+      "locator": "абзац о начале истории",
+      "supports": [
+        "history"
+      ],
+      "quote": "Twenty years later, he was promoted to head of sales and the founders made him a partner."
+    },
+    {
+      "source": "bern_history",
+      "locator": "раздел «A taste for innovation»",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1949, they boldly introduced France’s first tunnel kiln, which operated 24 hours a day."
+    },
+    {
+      "source": "bern_history",
+      "locator": "раздел «Innovate, modernize and create»",
+      "supports": [
+        "history"
+      ],
+      "quote": "He reorganized the business in 1979, opening a new white porcelain plant in Oradour-sur-Glane and acquiring several porcelain production facilities, including the Ancienne Manufacture Royale in 1986."
+    },
+    {
+      "source": "bern_history",
+      "locator": "раздел «Stepping into the third millennium»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Michel Bernardaud, heir to five generations of porcelain manufacturers, took over in 1994."
+    },
+    {
+      "source": "bern_faq",
+      "locator": "вопрос «Is the name \"Limoges\" an assurance of quality?»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Only companies that manufacture and decorate their products in Limoges or the département of Haute-Vienne may claim it."
+    },
+    {
+      "source": "bern_faq",
+      "locator": "тот же ответ",
+      "supports": [
+        "history"
+      ],
+      "quote": "Since 2017, \"Limoges\" has been recognized and protected as an appellation of origin in the form of a protected geographic indication (PGI)."
+    }
+  ],
+  "sources": [
+    {
+      "key": "pop_guerry",
+      "title": "Usine de porcelaine Guerry et Delinières, puis Bernardaud et Cie (notice IA87000210)",
+      "author": null,
+      "year": null,
+      "publisher": "Ministère de la Culture, Inventaire général du patrimoine culturel (base Mérimée, POP)",
+      "url": "https://pop.culture.gouv.fr/notice/merimee/IA87000210",
+      "kind": "archive",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "pop_vignaud",
+      "title": "Usine de porcelaine Vignaud Brothers, puis Bernardaud (notice IA87000249)",
+      "author": null,
+      "year": null,
+      "publisher": "Ministère de la Culture, Inventaire général du patrimoine culturel (base Mérimée, POP)",
+      "url": "https://pop.culture.gouv.fr/notice/merimee/IA87000249",
+      "kind": "archive",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "pop_alluaud",
+      "title": "Usine de porcelaine Alluaud, puis Charles Field Haviland, puis G.D.M., puis G.D.A., puis S.L.G.P., puis Royal-Limoges (notice IA87000220)",
+      "author": null,
+      "year": null,
+      "publisher": "Ministère de la Culture, Inventaire général du patrimoine culturel (base Mérimée, POP)",
+      "url": "https://pop.culture.gouv.fr/notice/merimee/IA87000220",
+      "kind": "archive",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "bern_history",
+      "title": "The history of a unique brand (Itinéraire d'une marque)",
+      "author": null,
+      "year": null,
+      "publisher": "Bernardaud",
+      "url": "https://www.bernardaud.com/fr/la-maison-bernardaud/itineraire-d-une-marque",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "bern_faq",
+      "title": "FAQ",
+      "author": null,
+      "year": null,
+      "publisher": "Bernardaud",
+      "url": "https://www.bernardaud.com/fr/faq",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "pma",
+      "title": "Dessert Plate, c. 1900 (Bernardaud, Limoges; retailed by Dulin and Martin Company), accession 2006-4-22",
+      "author": null,
+      "year": null,
+      "publisher": "Philadelphia Museum of Art",
+      "url": "https://www.philamuseum.org/objects/296268",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "tos",
+      "title": "Porcelain and pottery marks — Bernardaud marks",
+      "author": null,
+      "year": null,
+      "publisher": "TheOldStuff.com",
+      "url": "https://www.theoldstuff.com/en/porcelain-marks/category/294-bernardaud-marks",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "proantic",
+      "title": "Porcelain Dessert Service — Art Deco Period — Bernardaud & Co In Limoges (объявление антиквара)",
+      "author": null,
+      "year": null,
+      "publisher": "Proantic",
+      "url": "https://www.proantic.com/en/953081-porcelain-dessert-service-art-deco-period-bernardaud-amp-co-in-limoges.html",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "cw",
+      "title": "French porcelain plates, Limoges, France (обсуждение коллекционеров)",
+      "author": null,
+      "year": null,
+      "publisher": "Collectors Weekly",
+      "url": "https://collectorsweekly.com/stories/307042-french-porcelain-plates-limoges-france",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "d-co-france-delinieres",
+      "name_ru": "«D & C° / FRANCE» — марка Delinières",
+      "inscription_text": "D & C° FRANCE",
+      "inscription_translation_ru": "D & C° — «Делиньер и компания» (R. Delinières & Cie); FRANCE — «Франция»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1894,
+      "year_to": 1900,
+      "is_approximate": true,
+      "period_text": "последние годы товарищества Delinières, до 1900 года",
+      "confidence": "low",
+      "placement_ru": "На дне изделия.",
+      "description_ru": "Марка предшественника Bernardaud — товарищества «R. Delinières & Cie», которое владело той же фабрикой на нынешней авеню Альбера Тома. Две строки печатных заглавных букв: вверху «D & C°» с подчёркнутой маленькой «o», под чертой — «FRANCE». Ни имени, ни слова «Limoges» в ней нет. По начертанию это прямой предок марки «B & C°»: та же схема «инициал владельца, амперсанд, C° и название страны», только буква другая. Поэтому на донце важно разглядеть первую букву: «D» — время Делиньера, «B» — уже Бернардо.",
+      "dating_ru": "Буква «D» относит белое изделие ко времени товарищества Делиньера, то есть до 1900 года, когда его сменило товарищество Леонара Бернардо. Слово «FRANCE» на экспортном фарфоре обычно появляется после 1891 года (см. датирующую надпись «France» в справочнике), что согласуется с годами 1894–1900 у справочника марок; точное начало употребления не подтверждено.",
+      "fakes_ru": null,
+      "confusions_ru": "Легко принять за «B & C°» при стёртой или смазанной первой букве. Надпись «Limoges» или «Limoges France» без букв фирмы — не марка Bernardaud: так обозначают город, и ею пользуются все лиможские фабрики и мастерские (с 2017 года это защищённое географическое указание). Атрибутирует предмет только имя или инициалы фирмы.",
+      "notes_ru": "Годы 1894–1900 даёт только справочник theoldstuff.com (вторичный источник). Товарищество «Rémi Delinières et Cie» существовало с 1878 года (опись Mérimée), поэтому марка с «D» могла ставиться и раньше 1894 года; независимого подтверждения начальной даты не найдено. Тот же сайт пишет, что фабрику в 1863 году основал Реми Делиньер, — опись Mérimée называет основателем Пьера Герри, а Делиньер присоединился в 1869 году.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "tos",
+          "locator": "подпись к марке «Delinières mark»",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "D&Co France R. Delinières Limoges 1894 - 1900 mark"
+        },
+        {
+          "source": "pop_guerry",
+          "locator": "раздел «Historique»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "A la mort de Guerry en 1878, son gendre Pierre Malaud rejoint Delinières (Rémi Delinières et Cie)."
+        },
+        {
+          "source": "pop_guerry",
+          "locator": "раздел «Historique»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Léonard Bernardaud, collaborateur de Delinières et associé depuis 1895, devient gérant de la société en commandite Léonard Bernardaud et Cie en 1900."
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: годы 1894–1900 — только theoldstuff.com; рамки товарищества Delinières (1878–1900) — опись Mérimée IA87000210. Второго источника по самой марке нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "b-co-france-zelenaya",
+      "name_ru": "«B & C° / FRANCE» зелёная",
+      "inscription_text": "B & C° FRANCE",
+      "inscription_translation_ru": "B & C° — «Бернардо и компания» (L. Bernardaud & Cie); FRANCE — «Франция»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1900,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "с 1900 года; когда перестали ставить — источники расходятся",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, обычно в центре; рядом может стоять отдельная марка росписи или магазина.",
+      "description_ru": "Главная марка фирмы после 1900 года: зелёные печатные заглавные буквы «B & C°» с подчёркнутой маленькой «o», под ними — «FRANCE»; встречается и вариант с добавленной строкой «LIMOGES» между ними. Буква «B» — инициал товарищества «L. Bernardaud & Cie», сменившего в 1900 году товарищество Делиньера. На десертной тарелке около 1900 года из Филадельфийского художественного музея зелёная «B & C° / FRANCE» стоит выше оранжевой надписи вашингтонского магазина «Dulin & Martin Co.», продававшего этот фарфор. Схема марки повторяет прежнюю «D & C°» — меняется только первая буква.",
+      "dating_ru": "Буква «B» вместо «D» означает, что изделие сделано не раньше 1900 года. Верхней границы марка сама не даёт: коллекционеры и торговцы называют то 1920-е годы, то конец 1970-х, поэтому точнее датировать по марке росписи, рядом стоящей марке магазина или по стилю декора. Слово «FRANCE» — признак экспортного фарфора (см. надпись «France» в справочнике).",
+      "fakes_ru": null,
+      "confusions_ru": "При смазанной первой букве её путают с маркой предшественника «D & C° / FRANCE» (до 1900 года). Надпись «Limoges» или «Limoges France» без букв фирмы — не марка Bernardaud: так обозначают город, и ею пользуются все лиможские фабрики и мастерские (с 2017 года это защищённое географическое указание). Атрибутирует предмет только имя или инициалы фирмы.",
+      "notes_ru": "Начало — 1900 год: theoldstuff.com («used from 1900»), тарелка Филадельфийского музея датирована «c. 1900» (зелёная марка видна на фото оборота). Конец не установлен: участник форума Collectors Weekly со ссылкой на справочные сайты пишет «possibly until 1979», антиквар на Proantic датирует сервиз с подписью L. Bernardaud & Co 1900–1927. Цвет и вариант с «LIMOGES» — по фотографиям на theoldstuff.com и в музее.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "tos",
+          "locator": "подпись к марке «B&Co mark»",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "B&Co FRANCE Bernardaud mark used from 1900"
+        },
+        {
+          "source": "pma",
+          "locator": "карточка предмета, датировка; фото оборота (дополнительный снимок 2006-4-22det)",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Bernardaud, Limoges, France, Dessert Plate, c. 1900"
+        },
+        {
+          "source": "pma",
+          "locator": "карточка предмета, поле Retailer",
+          "supports": [
+            "description"
+          ],
+          "quote": "Dulin and Martin Company, Washington, D.C."
+        },
+        {
+          "source": "cw",
+          "locator": "комментарий о марках B & Co",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Replacements doesn't date the pattern, but per these sites, those backstamps was used from 1900, and possibly until 1979"
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: начало 1900 года — theoldstuff.com и датировка тарелки «c. 1900» в Филадельфийском музее (разные сайты, согласны); но музей датирует предмет, а не срок марки, и конец употребления источники называют по-разному (форум — до 1979, антиквар — до 1927), поэтому — средняя.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "l-bernardaud-cie-limoges-krasnaya",
+      "name_ru": "«L. Bernardaud & Cie / Limoges» красная",
+      "inscription_text": "L. Bernardaud & Cie Limoges",
+      "inscription_translation_ru": "«Л. Бернардо и компания, Лимож»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1900,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "с 1900 года, ранний период товарищества Леонара Бернардо",
+      "confidence": "low",
+      "placement_ru": "На дне изделия.",
+      "description_ru": "Полное имя товарищества в две строки: «L. Bernardaud & Cie», под ним — «Limoges». На известных снимках буквы красные, строчные с заглавными, с засечками, слово «Limoges» написано тем же шрифтом мельче. В отличие от зелёной «B & C°», которая называет фабрику инициалом, здесь имя фирмы выписано целиком, без слова «FRANCE». Это более «говорящая» марка: по ней фирму узнают сразу, без знания того, что значит буква «B», а строка «Limoges» здесь лишь указывает город.",
+      "dating_ru": "Имя «L. Bernardaud & Cie» могло появиться не раньше 1900 года, когда было создано это товарищество. Красный цвет и шрифт с засечками без строки «FRANCE» справочник коллекционеров относит к раннему периоду; более поздний вариант (с 1940-х) набран чёрными заглавными и сопровождается названием декора.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с поздней чёрной «L. BERNARDAUD & Cie / LIMOGES» с названием декора. Надпись «Limoges» или «Limoges France» без букв фирмы — не марка Bernardaud: так обозначают город, и ею пользуются все лиможские фабрики и мастерские (с 2017 года это защищённое географическое указание). Атрибутирует предмет только имя или инициалы фирмы.",
+      "notes_ru": "Начало 1900 года — theoldstuff.com («red mark used from 1900») и антиквар на Proantic (подпись L. Bernardaud & Co, «stamped between 1900 & 1927»); оба источника вторичные, верхняя граница не подтверждена. Способ нанесения (над или под глазурью) по источникам не установлен.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "tos",
+          "locator": "подпись к марке «Bernardaud red mark»",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "L. Bernardaud & Cie Limoges red mark used from 1900"
+        },
+        {
+          "source": "proantic",
+          "locator": "описание лота",
+          "supports": [
+            "years"
+          ],
+          "quote": "L.BERNARDAUD & CO in Limoges.(stamped between 1900 & 1927)"
+        },
+        {
+          "source": "pop_guerry",
+          "locator": "раздел «Historique»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Léonard Bernardaud, collaborateur de Delinières et associé depuis 1895, devient gérant de la société en commandite Léonard Bernardaud et Cie en 1900."
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: год начала 1900 — theoldstuff.com и Proantic (оба вторичные), согласуется с созданием товарищества в 1900 году по описи Mérimée. Конец периода источники не дают или дают без оснований (1927).",
+      "outside_active_years": null
+    },
+    {
+      "slug": "l-bernardaud-cie-limoges-s-nazvaniem-dekora",
+      "name_ru": "«L. BERNARDAUD & Cie / LIMOGES» с названием декора",
+      "inscription_text": "L. BERNARDAUD & Cie LIMOGES",
+      "inscription_translation_ru": "«Л. Бернардо и компания, Лимож»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "black",
+        "purple"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1942,
+      "year_to": 1956,
+      "is_approximate": true,
+      "period_text": "около 1942 — около 1956",
+      "confidence": "low",
+      "placement_ru": "На дне изделия.",
+      "description_ru": "Имя фирмы набрано чёрными заглавными буквами с засечками в две строки — «L. BERNARDAUD & Cie» и «LIMOGES», а под ним другим цветом и курсивом в кавычках стоит название рисунка: на снимке у справочника коллекционеров это розово-пурпурное «Arbre des Indes» («Индийское дерево»). От ранней красной марки её отличают заглавные буквы, чёрный цвет и именно строка с названием декора: фирма начала подписывать рисунки, и по этому названию сервиз можно найти в каталогах и у дилеров, подбирающих посуду.",
+      "dating_ru": "Справочник коллекционеров относит марку с названием декора к периоду около 1942–1956 годов. Надёжнее датировать по самому рисунку: зная название декора, можно найти годы его выпуска.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с ранней красной «L. Bernardaud & Cie / Limoges» без названия рисунка. Надпись «Limoges» или «Limoges France» без букв фирмы — не марка Bernardaud: так обозначают город, и ею пользуются все лиможские фабрики и мастерские (с 2017 года это защищённое географическое указание). Атрибутирует предмет только имя или инициалы фирмы.",
+      "notes_ru": "Годы «circa 1942 - 1956» — только theoldstuff.com; других подтверждений не найдено. Цвет названия декора — по снимку на том же сайте; в других декорах цвет строки может быть иным.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "tos",
+          "locator": "подпись к марке «Bernardaud Limoges mark» (фото с декором «Arbre des Indes»)",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "L. Bernardaud & Cie Limoges plus decoration mark circa 1942 - 1956"
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: годы около 1942–1956 — один вторичный источник (theoldstuff.com); второго не найдено.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "les-residences-de-bernardaud",
+      "name_ru": "«Les Résidences de Bernardaud» — марка серии",
+      "inscription_text": "Les Résidences de Bernardaud Limoges France",
+      "inscription_translation_ru": "«Резиденции Бернардо», Лимож, Франция",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1995,
+      "year_to": 2007,
+      "is_approximate": true,
+      "period_text": "по годам выпуска декора «Café Paris»",
+      "confidence": "low",
+      "placement_ru": "На дне изделия.",
+      "description_ru": "Марка отдельной линии посуды фирмы: вместо имени товарищества стоит название серии «Les Résidences de Bernardaud», под ним — название рисунка (на известном снимке «Café Paris») и «Limoges France». В отличие от старых марок с «& Cie» здесь нет ни инициала, ни формы товарищества: имя Bernardaud уже работает как торговая марка, а название линии и декора набрано крупнее, чем место изготовления. Это поздний фарфор конца XX — начала XXI века, к антиквариату он не относится, но по нему видно, как фирма маркировала отдельные серии.",
+      "dating_ru": "Сама марка серии годов не даёт; датирует название декора. Для «Café Paris» справочник коллекционеров называет выпуск 1995–2007 годов; у других декоров этой линии годы свои.",
+      "fakes_ru": null,
+      "confusions_ru": "Надпись «Limoges» или «Limoges France» без букв фирмы — не марка Bernardaud: так обозначают город, и ею пользуются все лиможские фабрики и мастерские (с 2017 года это защищённое географическое указание). Атрибутирует предмет только имя или инициалы фирмы.",
+      "notes_ru": "Годы 1995–2007 относятся к выпуску декора «Café Paris», а не ко всей линии «Les Résidences»; источник один (theoldstuff.com, в подписи опечатка «Bernardeud»). Годы существования самой линии не найдены.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "tos",
+          "locator": "подпись к марке «Cafe Paris mark»",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Les Residences de Bernardeud Cafe Paris Limoges France mark. The Cafe Paris pattern was produced between 1995-2007"
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: годы декора 1995–2007 — один вторичный источник; линия «Les Résidences» другими источниками не подтверждена.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "bernardaud-limoges-france-sovremennaya",
+      "name_ru": "«BERNARDAUD / LIMOGES / FRANCE» — современная марка",
+      "inscription_text": "BERNARDAUD LIMOGES FRANCE",
+      "inscription_translation_ru": "«Бернардо, Лимож, Франция»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "gold"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": null,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "современная марка; год введения не установлен",
+      "confidence": "low",
+      "placement_ru": "На дне изделия.",
+      "description_ru": "Нынешний знак фирмы: крупное слово «BERNARDAUD» тонкими заглавными, ниже — «LIMOGES» курсивом и мелкое «FRANCE»; над надписью — небольшая эмблема. На известном снимке марка золотая; у современных серий под ней обычно стоит и название коллекции. Здесь уже нет ни «& Cie», ни инициала «B & C°»: фирма подписывает изделия просто фамилией. Сама фирма пишет, что все изделия с её маркой, продаваемые в её магазинах, сделаны во Франции — на заводе в Орадур-сюр-Глан и в Лиможе.",
+      "dating_ru": "Марка с одной фамилией без «& Cie» указывает на современную продукцию фирмы, но год перехода к ней в найденных источниках не назван. Точнее датировать по названию коллекции под маркой.",
+      "fakes_ru": null,
+      "confusions_ru": "Надпись «Limoges» или «Limoges France» без букв фирмы — не марка Bernardaud: так обозначают город, и ею пользуются все лиможские фабрики и мастерские (с 2017 года это защищённое географическое указание). Атрибутирует предмет только имя или инициалы фирмы.",
+      "notes_ru": "Источник по виду марки — theoldstuff.com («contemporary mark»), без годов; с какого года ставится марка без «& Cie», не установлено. Сведения о месте изготовления — FAQ фирмы. Фирма также сообщает, что по своему архиву может подтвердить, что предмет сделан на её фабрике и несёт её марку.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "tos",
+          "locator": "подпись к марке «Golden Bernardaud mark»",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "Bernardaud Limoges France contemporary mark"
+        },
+        {
+          "source": "bern_faq",
+          "locator": "вопрос «Are Bernardaud products still made in France?»",
+          "supports": [
+            "description"
+          ],
+          "quote": "All of the pieces bearing the Bernardaud stamp that are sold on our website and at our physical stores are made in France."
+        },
+        {
+          "source": "bern_faq",
+          "locator": "вопрос «Can Bernardaud appraise my dinnerware set?»",
+          "supports": [
+            "description"
+          ],
+          "quote": "However, Bernardaud has extensive archives and can often certify that a particular piece was made at its manufacturing site and bears its mark."
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: годов нет ни в одном найденном источнике; вид марки — theoldstuff.com, современность и место изготовления — сайт фирмы.",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}
