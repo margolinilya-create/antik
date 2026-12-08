@@ -1,0 +1,1002 @@
+{
+  "maker": {
+    "slug": "volkstedt",
+    "name_ru": "Старейшая Фолькштедтская фарфоровая мануфактура",
+    "name_original": "Aelteste Volkstedter Porzellanmanufaktur",
+    "kind": "factory",
+    "country_code": "DE",
+    "city": "Рудольштадт (Фолькштедт)",
+    "active_from": 1762,
+    "active_to": null
+  },
+  "history_ru": "## Привилегия и основание\nСтарейшая фарфоровая мануфактура Тюрингии обязана своим появлением Георгу Генриху Махелейду. 8 сентября 1760 года он представил князю Иоганну Фридриху Шварцбург-Рудольштадтскому результаты своих опытов и проект привилегии; Шнорр фон Карольсфельд датирует 1760 годом и саму исключительную концессию на выделку фарфора в княжестве. 15 апреля 1762 года был заключён договор товарищества, пайщиками которого стали княжеский дом и придворные чиновники, а 15 мая князь велел купить для фабрики усадьбу в Фолькштедте, рядом со своей резиденцией Рудольштадтом. Поэтому годом основания фабрика считает 1762-й — эта дата стоит и на её марках XX века.\n\n## Время Нонне\nВ 1767 году мануфактуру сдали в аренду эрфуртскому купцу Кристиану Нонне; договор сначала действовал до 1781 года, затем был продлён до 1800-го. При Нонне фабрика перешла от домашней посуды к сервизам, фигурам и бюстам из бисквита; по прейскуранту 1795 года она предлагала 90 разных групп, фигур, бюстов, барельефов и животных. Шнорр относит расцвет Фолькштедта к 1780-м годам. Ранний фарфор — сероватый, с нечистой глазурью, к концу века масса стала легче и прозрачнее. Марка этих лет — вилы из герба Шварцбургов: сначала скрещённые, нарисованные так, что их легко принять за мейсенские мечи, а после протеста саксонского курфюрста в 1787 году — одиночные.\n\n## Смена владельцев в XIX веке\nПосле роспуска товарищества в 1797 году фабрику купил принц Эрнст Константин Гессен-Филипстальский и вскоре перепродал её рудольштадтским купцам Грейнеру и Хольцапфелю; при них с 1804 года вилы сменила буква R. Справочник theoldstuff.com называет дальнейшие фирмы: 1815–1860 — Greiner, Stauch & Co., 1861–1875 — Macheleid, Triebner & Co.; в 1832 году фабрика, по тем же сведениям, утратила исключительную привилегию, и в Фолькштедте появились другие фарфоровые заводы. Их марки (Ackermann & Fritze, Karl Ens, Müller & Co., Beyer & Bock, Richard Eckert & Co.) к этой мануфактуре не относятся.\n\n## Акционерное общество и союз с Унтервайсбахом\nВ 1899 году фирма Triebner, Ens & Co. стала акционерным обществом «Aelteste Volkstedter Porzellanfabrik, vorm. Triebner». Адресная книга керамической промышленности 1906 года называет его владельцем фарфоровую фабрику Унтервайсбах (бывш. Mann & Porzelius) и описывает производство: дорогой декоративный фарфор — фигуры, вазы, часы, канделябры, — около 200 рабочих. В 1909 году, по справочнику PM&M, оба предприятия объединились, а в 1910-м правление перенесли в Фолькштедт. Около 1920 года здесь формовали большие скульптуры Хуго Мейзеля и Артура Шторха для лейпцигского «Фарфорового дворца». Мировой экономический кризис привёл общество к банкротству, после которого Унтервайсбах выделили из его состава.\n\n## После 1945 года\nПосле Второй мировой войны мануфактура работала как народное предприятие (VEB) и вошла в объединение декоративного фарфора в Лихте; в 1960-е годы она выпускала, в частности, фигуры по моделям Пауля Бёрнера 1920-х годов. В 2006–2007 годах фабричное здание XVIII века перестроили в «Стеклянную мануфактуру», где под общей вывеской «die porzellanmanufakturen» работают Фолькштедт, Унтервайсбах, Шайбе-Альсбах и Плауэ. Владельцы называют «Старейшую Фолькштедтскую» самой старой из действующих фарфоровых мануфактур Тюрингии.",
+  "history_sources": [
+    {
+      "source": "kerbe2023",
+      "locator": "раздел о привилегии 1760 года",
+      "supports": [
+        "history"
+      ],
+      "quote": "Am 8. September 1760 legte Macheleid seinem Landesherrn, dem Fürsten Johann Friedrich von Schwarzburg-Rudolstadt (*1721, † 1767), die Ergebnisse seiner Experimente und einen Privilegs-Entwurf zur Errichtung einer Porzellanfabrik vor."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 225, глава «Volkstedt»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Im Jahre 1760 erhielt Georg Heinrich Macheleid die alleinige Konzession zur Fabrikation von Porzellan in Schwarzburg-Rudolstadt."
+    },
+    {
+      "source": "kerbe2023",
+      "locator": "раздел о договоре товарищества 1762 года",
+      "supports": [
+        "history"
+      ],
+      "quote": "Am 15. April 1762 wurde der „Haupt-Societätsvertrag“ abgeschlossen und eine Art Aktiengesellschaft gegründet, deren Teilhaber das Fürstenhaus sowie Hofbeamte waren."
+    },
+    {
+      "source": "kerbe2023",
+      "locator": "там же",
+      "supports": [
+        "history"
+      ],
+      "quote": "bereits am 15. Mai 1762 ließ der Fürst das Bergmannsche Gut in Volkstedt aufkaufen, in dem sich vorher schon eine Fayencefabrik befand."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 225, глава «Volkstedt»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Die Volkstedter Fabrik wurde 1762 von Macheleid gegründet und 1767 an den Erfurter Christian Nonne verpachtet."
+    },
+    {
+      "source": "kerbe2023",
+      "locator": "раздел об аренде Нонне",
+      "supports": [
+        "history"
+      ],
+      "quote": "Und so wurde am 30. März 1767 mit dem Erfurter Kaufmann und Materialwarenhändler Christian Nonne ein Pachtvertrag abgeschlossen, zunächst mit einer Laufzeit bis 1781, später verlängert bis zum Jahr 1800."
+    },
+    {
+      "source": "kerbe2023",
+      "locator": "там же",
+      "supports": [
+        "history"
+      ],
+      "quote": "Nonne erweiterte das Sortiment beträchtlich, ließ Tafel- und Kaffeeservice, figürliches Porzellan und Büsten aus Biskuitporzellan fertigen"
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 228, глава «Volkstedt»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Nach einem Preisverzeichnis von 1795, das 90 verschiedene Gruppen, Figuren, Büsten, Basreliefs und Tiere anführt, kann die figürliche Produktion nicht gering gewesen sein."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 226, глава «Volkstedt» (о сервизе 1780-х годов)",
+      "supports": [
+        "history"
+      ],
+      "quote": "In dieser Zeit hat die Volkstedter Fabrik ihren Höhepunkt erreicht."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 226, там же",
+      "supports": [
+        "history"
+      ],
+      "quote": "Gegen Ende des 18. Jahrhunderts wurde der Scherben leichter und transparenter, die Glasur fast rein weiß, zugleich aber auch „speckiger“."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 225–226, там же",
+      "supports": [
+        "history"
+      ],
+      "quote": "Nach Auflösung der Volkstedter Sozietät 1797 ging sie durch Kauf an den Prinzen Ernst Constantin von Hessen-Philippsthal über, der sie an die Kaufleute Greiner und Holzapfel in Rudolstadt verkaufte."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 226, там же",
+      "supports": [
+        "history"
+      ],
+      "quote": "Unter Holzapfel und Greiner trat seit 1804 an Stelle der Gabelmarke ein R (Rudolstadt)."
+    },
+    {
+      "source": "theoldstuff",
+      "locator": "вводный текст раздела",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1832 the factory lost its exclusive privilege. Other porcelain manufacturers appeared in Volkstedt and nearby region. Next changes of ownership were: 1815-60 Greiner, Stauch & Co., 1861-75 Macheleid, Triebner & Co."
+    },
+    {
+      "source": "theoldstuff",
+      "locator": "вводный текст раздела",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1899, the factory became a stock company. The name was changed to Aelteste Volkstedter Porzellanfabrik AG."
+    },
+    {
+      "source": "adressbuch1906",
+      "locator": "с. 706, «Anhang zu dem Fabrikmarken-Register», № 1",
+      "supports": [
+        "history"
+      ],
+      "quote": "1. Aelteste Volkstedter Porzellanfabrik, Triebner, Ens & Co., jetzt Aelteste Volkstedter Porzellanfabrik, vorm. Triebner, Aktien-Gesellschaft, Volkstedt."
+    },
+    {
+      "source": "adressbuch1906",
+      "locator": "с. 1, статья о фабрике",
+      "supports": [
+        "history"
+      ],
+      "quote": "Inhaber: Porzellanfabrik Unterweissbach, vormals Mann & Porzelius, Aktiengesellschaft."
+    },
+    {
+      "source": "adressbuch1906",
+      "locator": "с. 1, статья о фабрике",
+      "supports": [
+        "history"
+      ],
+      "quote": "Wurde prämiiert in Melbourne 1881 und in Chicago 1893. — Besteht seit 1762."
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [4] Aelteste Volkstedter Porzellanmanufaktur, Unterweißbach (1909 until 1936)",
+      "supports": [
+        "history"
+      ],
+      "quote": "Companies went through takeovers and alliances to survive and so during 1909, the Aelteste Volkstedter Porzellanmanufaktur in Volkstedt and the former Mann & Porzelius AG which in the meantime was only named Porzellanfabrik Unterweißbach, formed a union."
+    },
+    {
+      "source": "pmm",
+      "locator": "там же",
+      "supports": [
+        "history"
+      ],
+      "quote": "As a consequence of the World Financial Crisis (from 1929 until around 1933) the company had to file for bankruptcy and the 'Porzellanfabrik Unterweißbach' was split out of the assets"
+    },
+    {
+      "source": "tlmh_15346",
+      "locator": "описание объекта",
+      "supports": [
+        "history"
+      ],
+      "quote": "Die Großplastiken aus der Zeit um 1920, die in der Aeltesten Volkstedter Porzellanfabrik AG ausgeformt wurden, bilden einen Höhepunkt im Schaffen des Thüringer Porzellankünstlers Hugo Meisel."
+    },
+    {
+      "source": "theoldstuff",
+      "locator": "вводный текст раздела",
+      "supports": [
+        "history"
+      ],
+      "quote": "After the WWII, the manufactory was transferred to the VEB Zierporzellanwerke Lichte as the VEB Aelteste Volkstedter  Porzellanmanufaktur."
+    },
+    {
+      "source": "halle_6638",
+      "locator": "описание объекта; события: Created 1966, Template creation 1925",
+      "supports": [
+        "history"
+      ],
+      "quote": "Die Figur der Galathea bildete mit zwei weiteren Figuren Paul Börners (Eroten auf je einem kleineren Delphin) eine Gruppe."
+    },
+    {
+      "source": "owner",
+      "locator": "текст «Über uns»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Im Jahre 2006/2007 wurde das Fabrikgebäude der Aeltesten Volkstedter Porzellanmanufaktur aus dem 18. Jahrhundert zu der Gläsernen Porzellanmanufaktur umgebaut"
+    },
+    {
+      "source": "owner",
+      "locator": "текст «Über uns», о марке Aelteste Volkstedter",
+      "supports": [
+        "history"
+      ],
+      "quote": "Bereits 1762 in Rudolstadt gegründet, ist die \"Aelteste Volkstedt\" die älteste der noch produzierenden Porzellanmanufakturen Thüringens."
+    }
+  ],
+  "sources": [
+    {
+      "key": "schnorr1912",
+      "title": "Porzellan der europäischen Fabriken des 18. Jahrhunderts",
+      "author": "Ludwig Schnorr von Carolsfeld",
+      "year": 1912,
+      "publisher": "Richard Carl Schmidt & Co., Berlin",
+      "url": "https://archive.org/details/porzellandereuro00schn",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "burton1909",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "William Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan and Co., London",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "chaffers1912",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain",
+      "author": "William Chaffers (ред. F. Litchfield, R. L. Hobson, J. Brinckmann)",
+      "year": 1912,
+      "publisher": "Reeves and Turner, London",
+      "url": "https://archive.org/details/marksmonogra00chaf",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "graesse1919",
+      "title": "Führer für Sammler von Porzellan und Fayence, Steinzeug, Steingut usw.",
+      "author": "J. G. Th. Graesse, F. Jaennicke, E. Zimmermann",
+      "year": 1919,
+      "publisher": "R. C. Schmidt, Berlin",
+      "url": "https://archive.org/details/fhrerfrsammlervo00grss",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "adressbuch1906",
+      "title": "Adressbuch der Keramischen Industrie. Neunte Auflage",
+      "author": null,
+      "year": 1906,
+      "publisher": "Verlag von Müller & Schmidt, Coburg",
+      "url": "https://archive.org/details/AdressbuchDerKeramischenIndustrie",
+      "kind": "book",
+      "reliability": "primary"
+    },
+    {
+      "key": "kerbe2023",
+      "title": "Georg Heinrich Macheleid (*1723, † 1801) zum 300. Geburtstag. Die Erfindung des Thüringer Porzellans",
+      "author": "Friedmar Kerbe, Udo Dittrich",
+      "year": 2023,
+      "publisher": "Deutsche Keramische Gesellschaft (dkg.de)",
+      "url": "https://www.dkg.de/_default_upload_bucket/Kerbe%2C%20Dittrich%20%C2%B7%20Macheleid.pdf",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o277542",
+      "title": "Plate, Volkstedt porcelain factory, ca. 1770-1780 (C.3-1916)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O277542/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o333201",
+      "title": "Vase and cover, Volkstedt porcelain factory, ca. 1770 (C.146&A-1940)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O333201/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o345517",
+      "title": "Cup and saucer, Volkstedt, early 19th century (CIRC.286&A-1916)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O345517/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o306981",
+      "title": "Sugar bowl and cover, Volkstedt porcelain factory, second half of 18th century (129&A-1872)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O306981/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "tlmh_15351",
+      "title": "Speiseservice mit Palmbaumdekor. 1766 (TLMH K 3569 - 3574)",
+      "author": "Jeanette Lauterbach",
+      "year": null,
+      "publisher": "Thüringer Landesmuseum Heidecksburg (museum-digital)",
+      "url": "https://global.museum-digital.org/object/15351",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "tlmh_15352",
+      "title": "Deckelvase mit Opferszenen in Sepiamalerei. Um 1785 (TLMH K 1223)",
+      "author": "Jeanette Lauterbach",
+      "year": null,
+      "publisher": "Thüringer Landesmuseum Heidecksburg (museum-digital)",
+      "url": "https://global.museum-digital.org/object/15352",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "tlmh_15346",
+      "title": "Hugo Meisel: „Schlechte Zeiten“ oder „Untergang“. 1921 (TLMH K 1170)",
+      "author": null,
+      "year": null,
+      "publisher": "Thüringer Landesmuseum Heidecksburg (museum-digital)",
+      "url": "https://global.museum-digital.org/object/15346",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "halle_6638",
+      "title": "Nereide auf Delphin, Galathea, Modellnummer EB 128 (MOKHWPO01103)",
+      "author": null,
+      "year": null,
+      "publisher": "Kulturstiftung Sachsen-Anhalt — Kunstmuseum Moritzburg Halle (Saale) (museum-digital)",
+      "url": "https://global.museum-digital.org/object/6638",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "owner",
+      "title": "Über uns — die porzellanmanufakturen",
+      "author": null,
+      "year": null,
+      "publisher": "Die Porzellanmanufakturen, Rudolstadt-Volkstedt",
+      "url": "https://www.die-porzellanmanufakturen.de/Information/UEber-uns/",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "theoldstuff",
+      "title": "Porcelain and pottery marks — Volkstedt marks",
+      "author": null,
+      "year": null,
+      "publisher": "theoldstuff.com",
+      "url": "https://www.theoldstuff.com/en/porcelain-marks/category/255-volkstedt-marks",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "pmm",
+      "title": "Unterweißbach — PM&M (Porcelain Marks & More)",
+      "author": null,
+      "year": null,
+      "publisher": "porcelainmarksandmore.com",
+      "url": "https://www.porcelainmarksandmore.com/germany/thuringia/unterweissbach-01/",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "fakes_ru": "Чафферс (1912) предупреждал, что потомок Готхельфа Грейнера незадолго до того выпустил на рынок очень посредственный фарфор с марками в виде вил — скрещённых и одиночных, — который продавали как подлинный старый «Рудольштадт». Поздние фабрики Фолькштедта тоже ставили вилы в своих марках (например, Eckert & Co. — вилы с лучами над зубцами), так что сама по себе вилка возраст вещи не доказывает.",
+      "confusions_ru": "Главная путаница заложена в самой марке: по Шнорру фон Карольсфельду, вилы намеренно рисовали так, чтобы покупатель принял их за мечи Мейсена. Чафферс описывает чашку с таким знаком, сделанную под мейсенский фарфор времени Марколини — вплоть до формы и ручек. От мечей вилы отличают раздвоенные концы: у мечей наверху рукояти с перекрестьями, у вил — два зубца.",
+      "notes_ru": "Шнорр (1912): скрещённые вилы — первоначальная марка, до 1787 года. Бёртон и Хобсон (1909): 1762–87 — вилы и «скрещённые мечи», то есть к этому периоду они относят и одиночную вилу. theoldstuff.com называет началом 1760 год (год привилегии), но фабрика в Фолькштедте работает с 1762-го. Грессе (1919) даёт рисунки (№ 3–7, 9–12) без дат.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "skreshchennye-vily-kobaltom",
+      "name_ru": "Скрещённые вилы",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [],
+      "year_from": 1762,
+      "year_to": 1787,
+      "is_approximate": false,
+      "period_text": "1762–1787, время Махелейда и аренды Нонне",
+      "confidence": "high",
+      "placement_ru": "На дне изделия, синей краской под глазурью. На фигуре из берлинского собрания Дармштедтера рядом с синей маркой в массе процарапано «Greiner 1768».",
+      "description_ru": "Две перекрещённые двузубые вилы для сена, нарисованные от руки кобальтом под глазурью. Вилы взяты из герба Шварцбургов, на чьей земле и под чьим покровительством работала мануфактура: в гербе они соседствуют со скребницей. Рисунок сильно меняется от предмета к предмету — зубцы то широко разведены, то едва намечены, и тогда знак почти не отличить от мейсенских мечей; в таблице Грессе есть и варианты с поперечной чёрточкой или звёздочкой на перекрестье. Это первая марка фабрики и единственная, под которой вышли её лучшие вещи XVIII века: сервизы с цветами в мейсенском вкусе, вазы-попурри, фигуры. От более поздней одиночной вилы она отличается именно парностью и перекрестьем.",
+      "dating_ru": "Скрещённые вилы указывают на первые четверть века мануфактуры — до 1787 года, когда после протеста саксонского курфюрста их заменили одной вилой. Музейные предметы с этой маркой датированы внутри этого промежутка: сервиз в Хайдексбурге — 1766 годом, тарелка в V&A — около 1770–1780 годов, ваза в Хайдексбурге — около 1785 года. Внутри периода точнее датируют по массе и глазури: ранний черепок сероватый, с пузырями и копотью в глазури, поздний — легче и белее.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "schnorr1912",
+          "locator": "с. 226, глава «Volkstedt»",
+          "supports": [
+            "years",
+            "description",
+            "dating"
+          ],
+          "quote": "Die anfangs von Volkstedt gebrauchte Marke, die gekreuzten Gabeln des Schwarzburgischen Wappens, wurde zweifellos in der Absicht, die Käufer zu täuschen, so gezeichnet, daß sie von der Meißener Schwertermarke schwer zu unterscheiden war."
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 226, там же",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Als 1787 der Kurfürst von Sachsen energisch dagegen protestieren ließ, begnügte sich Volkstedt mit einer Gabel."
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 38, таблица «German porcelain — Thuringia», Volkstedt",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1762-87 used hayfork (from arms of Ruddstadt), and cross swords"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 522, Volkstedt",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Dr. Darmstaedter of Berlin has a figure of a man with a basket of grapes, with this mark in blue, and “Greiner 1768” scratched in the paste."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 522, Volkstedt",
+          "supports": [
+            "description"
+          ],
+          "quote": "This mark is made expressly to imitate the Dresden, the style of the Marcolini period being closely copied, as well as the form of the cup"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 1038, «Imitations of other Continental factories»",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "it is a descendant of his who has recently put on the market some very inferior china, bearing these marks, which is sold for genuine old Rudolstadt."
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 206, таблица «Volkstädt-Rudolstadt», № 3–7, 9–12; с. 329 — откуда взяты рисунки",
+          "supports": [
+            "description"
+          ],
+          "quote": "1 — 17: Graul u. Kurzwelly. 18: Eisenach, Thüringer Museum."
+        },
+        {
+          "source": "tlmh_15351",
+          "locator": "описание объекта (сервиз 1766 года)",
+          "supports": [
+            "years",
+            "placement",
+            "dating"
+          ],
+          "quote": "Provenienz: Ankauf 2000; gekreuzte Gabelmarke, blau unter der Glasur"
+        },
+        {
+          "source": "tlmh_15352",
+          "locator": "описание объекта (ваза около 1785 года)",
+          "supports": [
+            "dating",
+            "placement"
+          ],
+          "quote": "gekreuzte Gabelmarke, blau unter der Glasur"
+        },
+        {
+          "source": "vam_o277542",
+          "locator": "Brief description; Marks and inscriptions: «Crossed hayforks, in blue»",
+          "supports": [
+            "dating",
+            "description"
+          ],
+          "quote": "Plate, hard-paste porcelain, moulded, painted in enamels, Volkstedt porcelain factory, Germany (Thuringia), ca. 1770-1780"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "вводный текст раздела",
+          "supports": [
+            "years"
+          ],
+          "quote": "The crossed pitchforks were the factory mark from 1760."
+        }
+      ],
+      "verification": "Годы сверены по Шнорру (1912, с. 226: до 1787) и Бёртону—Хобсону (1909, с. 38: 1762–87) — оба на archive.org; независимо подтверждают датированные музейные предметы: Хайдексбург (1766; около 1785) и V&A (около 1770–1780). theoldstuff.com расходится в начале (1760)."
+    },
+    {
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "fakes_ru": "Одиночная вила есть среди марок, которые Чафферс (1912) приводит как знаки посредственного нового фарфора, продававшегося под видом старого «Рудольштадта».",
+      "confusions_ru": "С маркой фирмы Triebner, Ens & Eckert (1877–1894), которая тоже ставила одиночную вилу, и с вилами фабрики Eckert & Co. в том же Фолькштедте — у тех над зубцами лучи. Трилистник, общий для нескольких тюрингских фабрик круга Грейнеров, по Чафферсу тоже встречается на фолькштедтских вещах.",
+      "notes_ru": "Источники расходятся. Шнорр (1912): одна вила — после 1787 года, с 1804 — R. Бёртон и Хобсон (1909): одиночная вила и скрещённые — 1762–87, после 1787 — особая марка Нонне (скрещённые вилы с поперечной чертой). V&A: ваза C.146&A-1940 с маркой «A hayfork» — около 1770 года. Грессе (1919) даёт рисунки № 1–2 без дат. Верхняя граница 1804 — год появления R по Шнорру; фабрика сменила владельцев раньше.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "odinochnye-vily-kobaltom",
+      "name_ru": "Одиночные вилы",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [],
+      "year_from": 1787,
+      "year_to": 1804,
+      "is_approximate": true,
+      "period_text": "по Шнорру — с 1787 года до замены буквой R в 1804 году",
+      "confidence": "low",
+      "placement_ru": "На дне изделия, синей краской; Чафферс видел её на паре подсвечников с синими цветами, на кружке и на продолговатом подносе из собрания Фрэнкса.",
+      "description_ru": "Одна двузубая вила для сена на длинном черенке, нарисованная синей краской, — половина прежней марки из скрещённых вил и тот же мотив шварцбургского герба. В таблице Грессе это два первых рисунка: вертикальная черта с раздвоенным верхом, без каких-либо букв. По Шнорру фон Карольсфельду, одной вилой фабрика «удовольствовалась» после того, как в 1787 году саксонский курфюрст потребовал прекратить подражание мейсенским мечам. Бёртон и Хобсон рисуют для времени после 1787 года другой знак — скрещённые вилы, перечёркнутые поперечной чертой, — и называют его маркой арендатора Нонне. Одиночную вилу в XIX веке вернули в марку поздние владельцы (Триебнер), поэтому знак встречается и на гораздо более молодых вещах.",
+      "dating_ru": "Если следовать Шнорру, одиночная вила — признак последних лет аренды Нонне и первых лет Грейнера и Хольцапфеля, 1787–1804 годы. Полагаться только на неё нельзя: Бёртон и Хобсон относят одиночную вилу и к 1762–1787 годам, а в V&A ваза с маркой «A hayfork» датирована около 1770 года. Вилы на вещах в стиле историзма с пышной лепкой — уже марка фирмы Триебнера второй половины XIX века.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "schnorr1912",
+          "locator": "с. 226, глава «Volkstedt»",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Als 1787 der Kurfürst von Sachsen energisch dagegen protestieren ließ, begnügte sich Volkstedt mit einer Gabel."
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 226, там же",
+          "supports": [
+            "years"
+          ],
+          "quote": "Unter Holzapfel und Greiner trat seit 1804 an Stelle der Gabelmarke ein R (Rudolstadt)."
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 38, таблица «German porcelain — Thuringia», Volkstedt",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Mark of Nonne at Volkstedt 1787 onwards. p. in blue"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 522, Volkstedt",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "This mark, a hayfork, is part of the arms of Schwartzburg (a hayfork and curry-comb); it is on a pair of candlesticks with blue flowers, formerly in possession of the author"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 522, Volkstedt",
+          "supports": [
+            "description"
+          ],
+          "quote": "The trefoil mark common to several of those Thuringian factories was also used, painted in different colours."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 1038, «Imitations of other Continental factories»",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "it is a descendant of his who has recently put on the market some very inferior china, bearing these marks, which is sold for genuine old Rudolstadt."
+        },
+        {
+          "source": "vam_o333201",
+          "locator": "Brief description; Marks and inscriptions: «A hayfork»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Vase and cover of hard-paste porcelain painted with enamels, moulded and gilded, probably painted by J.K. Gerlach, Volkstedt porcelain factory, Thuringia, ca. 1770."
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 206, таблица «Volkstädt-Rudolstadt», № 1–2; с. 329 — откуда взяты рисунки",
+          "supports": [
+            "description"
+          ],
+          "quote": "1 — 17: Graul u. Kurzwelly. 18: Eisenach, Thüringer Museum."
+        }
+      ],
+      "verification": "Годы — только по Шнорру (1912, с. 226). Бёртон—Хобсон (1909, с. 38) и запись V&A O333201 (одиночная вила на вазе около 1770 года) с ним расходятся, поэтому достоверность низкая."
+    },
+    {
+      "inscription_text": "R",
+      "inscription_translation_ru": "начальная буква названия Рудольштадт (по Шнорру фон Карольсфельду)",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "С маркой Готы: Чафферс пишет, что R и «R—n» означают Ротберга, основателя готской фабрики, и что многие книги ошибочно толкуют их как Рудольштадт; у Бёртона и Хобсона R стоит в ряду марок Готы. Немецкие авторы (Шнорр, Грессе вслед за Граулем и Курцвелли) относят R к Фолькштедту.",
+      "notes_ru": "Шнорр (1912): R с 1804 года. theoldstuff.com: около 1800 года. Чафферс (1912) и Бёртон—Хобсон (1909): R — марка Готы (Ротберг), а не Рудольштадта. V&A приписывает Фолькштедту и чашку начала XIX века с малиновой R, и сахарницу «второй половины XVIII века» с R. Конец употребления марки в доступных источниках не назван; year_to оставлен пустым именно поэтому, а не потому, что марка действует.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "r-rudolstadt",
+      "name_ru": "Буква R (Рудольштадт)",
+      "mark_type": "handwritten",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1804,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "с 1804 года, при Грейнере и Хольцапфеле; когда вышла из употребления — источники не говорят",
+      "confidence": "low",
+      "placement_ru": "На дне изделия; на чашке с блюдцем начала XIX века в V&A буква написана малиновой краской.",
+      "description_ru": "Одиночная прописная буква R, написанная от руки. У Грессе под заголовком «Фолькштедт-Рудольштадт» семь её вариантов: простая, с длинным хвостом, с точкой, со звёздочкой под буквой и с росчерком. По Шнорру фон Карольсфельду, R означает Рудольштадт и заменила вилы в 1804 году, когда фабрикой владели рудольштадтские купцы Грейнер и Хольцапфель. Марка относится уже к посуде в духе классицизма и ампира, а не к рокайльному фарфору времени Нонне. Это самый спорный знак фабрики: английские авторы начала XX века отдавали букву R мануфактуре в Готе и прямо отрицали её связь с Рудольштадтом.",
+      "dating_ru": "По Шнорру — не раньше 1804 года; справочник theoldstuff.com говорит осторожнее: «около 1800». Чашка с малиновой R в V&A отнесена к началу XIX века. Вместе с тем в том же музее сахарница с маркой «R» числится за Фолькштедтом и датирована второй половиной XVIII века, так что одной буквы для датировки мало — нужны форма и роспись.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "schnorr1912",
+          "locator": "с. 226, глава «Volkstedt»",
+          "supports": [
+            "years",
+            "inscription",
+            "dating"
+          ],
+          "quote": "Unter Holzapfel und Greiner trat seit 1804 an Stelle der Gabelmarke ein R (Rudolstadt)."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "вводный текст раздела",
+          "supports": [
+            "years"
+          ],
+          "quote": "Around 1800 was added \"R\" as Rudolstadt."
+        },
+        {
+          "source": "vam_o345517",
+          "locator": "Brief description",
+          "supports": [
+            "dating",
+            "placement",
+            "inscription"
+          ],
+          "quote": "Teacup and Saucer, porcelain, with painted decoration, Mark \"R\" in crimson. German (Volkstedt); early 19th century"
+        },
+        {
+          "source": "vam_o306981",
+          "locator": "Brief description; Marks and inscriptions: «'R'»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Sugar bowl and cover of hard-paste porcelain painted in red, Volkstedt porcelain factory, Thuringia, second half of 18th century"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 524, Gotha",
+          "supports": [
+            "description"
+          ],
+          "quote": "The mark of R—n, and of R, which stand for Rotberg, have been given erroneously in many books as indicating Rothenberg and Rudolstadt."
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 206, таблица «Volkstädt-Rudolstadt», № 13–19; с. 329 — откуда взяты рисунки",
+          "supports": [
+            "description",
+            "inscription"
+          ],
+          "quote": "1 — 17: Graul u. Kurzwelly. 18: Eisenach, Thüringer Museum."
+        }
+      ],
+      "verification": "Год 1804 — по Шнорру (1912, с. 226); theoldstuff.com даёт «около 1800». Чафферс (1912, с. 524) и Бёртон—Хобсон (1909, с. 38) относят R к Готе; записи V&A дают для R и начало XIX, и вторую половину XVIII века. Расхождение не снято — достоверность низкая."
+    },
+    {
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "С вилами XVIII века той же мануфактуры и с маркой отделившейся фабрики Richard Eckert & Co. в Фолькштедте: у неё, по таблице Грессе 1919 года, над зубцами вил расходятся лучи.",
+      "notes_ru": "Годы 1877–1894 даёт только вторичный справочник theoldstuff.com (подписи «Triebner Ens & Eckert 1877 - 1894 mark» и «Two pitchforks Triebner, ENS & Eckert 1877 - 1894 mark»). В его же вводном тексте владельцем в 1861–1875 годах названа фирма Macheleid, Triebner & Co. Первичный источник — Адресная книга 1906 года — показывает рисунки старых марок, но без дат и связывает их с фирмой Triebner, Ens & Co. Способ нанесения и цвет в текстах не названы.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "vily-triebner-ens-eckert",
+      "name_ru": "Вилы фирмы Triebner, Ens & Eckert",
+      "mark_type": null,
+      "colors": [],
+      "motifs": [],
+      "year_from": 1877,
+      "year_to": 1894,
+      "is_approximate": true,
+      "period_text": "1877–1894 (по справочнику theoldstuff.com)",
+      "confidence": "low",
+      "placement_ru": null,
+      "description_ru": "Возвращение к старому знаку фабрики во второй половине XIX века: одиночная двузубая вила, а также пара скрещённых вил. Справочник theoldstuff.com приписывает обе формы фирме Triebner, Ens & Eckert и датирует их 1877–1894 годами. В приложении к Адресной книге керамической промышленности 1906 года под № 1 собраны прежние, уже не употреблявшиеся марки фабрики: крупная вила с раздвоенным верхом, маленькая вилка со звёздочкой на черенке и вензель из букв «T E Co.» — знак следующей фирмы, Triebner, Ens & Co. От марок XVIII века эти вилы отличаются не рисунком, а самими вещами: это декоративный фарфор историзма — фигуры, вазы, канделябры.",
+      "dating_ru": "Марка датирует предмет последней четвертью XIX века: по theoldstuff.com — 1877–1894 годы. Адресная книга 1906 года подтверждает только то, что к 1906 году вилы и вензель «T E Co.» уже числились среди оставленных марок. Отличить такую вилу от вилы 1780–1800-х годов по одному знаку нельзя — смотрят на массу, роспись и стиль.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, подпись к снимку «Hayfork mark»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Triebner Ens & Eckert 1877 - 1894 mark"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, подпись к снимку «Two pitchforks mark»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Two pitchforks Triebner, ENS & Eckert 1877 - 1894 mark"
+        },
+        {
+          "source": "adressbuch1906",
+          "locator": "с. 694, «Anhang zu dem Fabrikmarken-Register», вводный текст; рисунки № 1",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Zusammenstellung der in den früheren Auflagen des Adressbuches enthalten gewesenen feinkeramischen Fabrikmarken inzwischen erloschener Firmen, derjenigen Marken, welche von den betreffenden Fabriken nicht mehr geführt werden"
+        },
+        {
+          "source": "adressbuch1906",
+          "locator": "с. 706, список к приложению, № 1",
+          "supports": [
+            "description"
+          ],
+          "quote": "1. Aelteste Volkstedter Porzellanfabrik, Triebner, Ens & Co., jetzt Aelteste Volkstedter Porzellanfabrik, vorm. Triebner, Aktien-Gesellschaft, Volkstedt."
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 215, таблица «Deutsches Porzellan 19.—20. Jahrhundert», клетка «Volkstedt» с подписью «Eckert & Co.»",
+          "supports": [
+            "description"
+          ],
+          "quote": "Eckert & Co."
+        }
+      ],
+      "verification": "Годы — только по theoldstuff.com (вторичный). Адресная книга 1906 года (с. 694, 706) подтверждает рисунки и то, что к 1906 году марки вышли из употребления, но не годы."
+    },
+    {
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "С марками фабрики Richard Eckert & Co. в том же Фолькштедте: в таблице Грессе 1919 года у неё вилы с венцом лучей над зубцами. У «Старейшей» лучи окружают кружок на середине черты.",
+      "notes_ru": "theoldstuff.com: «Triebner Ens & Co. 1894 - 1900 mark». Адресная книга 1906 года: тот же знак — текущая марка фирмы «vorm. Triebner» (АО), «Blau unter Glasur». Справочник PM&M утверждает, что марку «AeV» ввели уже в 1899 году, — с адресной книгой 1906 года это не согласуется. Верхняя граница 1906 — год последнего свидетельства, а не год отмены.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "luchistaya-zvezda-na-cherte",
+      "name_ru": "Лучистая звезда на черте",
+      "mark_type": "underglaze",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "star"
+      ],
+      "year_from": 1894,
+      "year_to": 1906,
+      "is_approximate": true,
+      "period_text": "рубеж XIX–XX веков: по theoldstuff.com — 1894–1900, в адресной книге 1906 года — действующая марка",
+      "confidence": "low",
+      "placement_ru": "Синей краской под глазурью — так подписан рисунок марки в Адресной книге керамической промышленности 1906 года.",
+      "description_ru": "Горизонтальная черта, посередине которой сидит кружок с расходящимися во все стороны лучами — маленькое солнце или звезда. Справочник theoldstuff.com описывает её как «одиночную вилу с солнцем»: черта — это черенок старой фолькштедтской вилы, положенный набок. В Адресной книге керамической промышленности 1906 года этот рисунок с пометкой «синяя под глазурью» стоит в статье «Aelteste Volkstedter Porzellanfabrik vorm. Triebner» как действующая марка акционерного общества; ассортимент там же — тонкий декоративный фарфор: фигуры, жардиньерки, вазы, часы, подсвечники, канделябры. Букв и названия фабрики в марке нет, что и отличает её от коронованных знаков XX века.",
+      "dating_ru": "Марка рубежа XIX и XX веков. theoldstuff.com относит её к фирме Triebner, Ens & Co. и к 1894–1900 годам; первичный источник показывает, что в 1906 году, уже при акционерном обществе, ею продолжали пользоваться. Когда её сменили коронованные марки, доступные источники не сообщают.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, подпись к снимку «Triebner Ens & Co»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Triebner Ens & Co. 1894 - 1900 mark"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "вводный текст раздела",
+          "supports": [
+            "description"
+          ],
+          "quote": "Later, in the 19th century a mark was single pitchfork with sun."
+        },
+        {
+          "source": "adressbuch1906",
+          "locator": "с. 1, статья о фабрике, рисунок марки с подписью",
+          "supports": [
+            "years",
+            "description",
+            "placement",
+            "dating"
+          ],
+          "quote": "Blau unter Glasur."
+        },
+        {
+          "source": "adressbuch1906",
+          "locator": "с. 1, статья о фабрике",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Aelteste Volkstedter Porzellanfabrik vorm. Triebner in Volkstedt bei Rudolstadt"
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 215, таблица «Deutsches Porzellan 19.—20. Jahrhundert», клетка «Volkstedt» с подписью «Eckert & Co.»",
+          "supports": [
+            "description"
+          ],
+          "quote": "Eckert & Co."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Comment(s)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The stylized \"AVP\" in an \"U\" was a development out of the \"AeV\" mark used from 1899 by the Aelteste Volkstedter after they became a limited company."
+        }
+      ],
+      "verification": "Нижняя граница — по theoldstuff.com (1894–1900), верхняя — по Адресной книге 1906 года (archive.org), где марка показана как действующая. Источники расходятся в конце периода; PM&M (AeV с 1899) противоречит адресной книге."
+    },
+    {
+      "inscription_text": "AeV",
+      "inscription_translation_ru": "Aelteste Volkstedter — «Старейшая Фолькштедтская»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "С маркой унтервайсбахского отделения того же общества — «AVP» в букве U под короной (1899–1909 по PM&M) — и с послевоенным коронованным вензелем с годом «1762».",
+      "notes_ru": "Годы расходятся: theoldstuff.com — 1915–1936 (подпись «AEN Aelteste Porzellanmanufaktur Volkstedt 1915 - 1936 mark»; «AEN» там — прочтение тех же букв AeV); PM&M — с 1899 года; первичная Адресная книга 1906 года показывает в 1906 году другую марку. Способ нанесения в текстах не назван. Музейного описания с этой маркой найти не удалось.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "aev-pod-koronoy",
+      "name_ru": "Вензель AeV под короной",
+      "mark_type": null,
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1915,
+      "year_to": 1936,
+      "is_approximate": true,
+      "period_text": "1915–1936 по theoldstuff.com; по PM&M вензель AeV введён уже в 1899 году",
+      "confidence": "low",
+      "placement_ru": null,
+      "description_ru": "Сплетённые буквы A, e и V под короной — сокращение названия «Aelteste Volkstedter», которым фабрика отделяла себя от остальных фарфоровых заводов Фолькштедта. На снимке в справочнике theoldstuff.com марка синяя, буквы слиты в один знак, корона невысокая, с дужками. Это марка акционерного общества времени союза с Унтервайсбахом — тех лет, когда в Фолькштедте формовали скульптуру Хуго Мейзеля и Артура Шторха. От неё произошла марка унтервайсбахского отделения — буквы «AVP» в щитке в форме U. Надписи с годом «1762» в этой марке нет: она появляется в коронованном вензеле, который ставили после 1945 года.",
+      "dating_ru": "По theoldstuff.com — 1915–1936 годы. PM&M относит появление вензеля «AeV» к 1899 году, сразу после преобразования в акционерное общество, однако в Адресной книге 1906 года действующей маркой фабрики показана ещё лучистая звезда на черте. Надёжнее всего считать марку знаком межвоенного времени и проверять датировку по модели и автору фигуры.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, подпись к снимку «AEN crown mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "AEN Aelteste Porzellanmanufaktur Volkstedt 1915 - 1936 mark"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "вводный текст раздела",
+          "supports": [
+            "description",
+            "inscription"
+          ],
+          "quote": "Latest mark are \"AeV\" letters with crown."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Comment(s)",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "The stylized \"AVP\" in an \"U\" was a development out of the \"AeV\" mark used from 1899 by the Aelteste Volkstedter after they became a limited company."
+        },
+        {
+          "source": "adressbuch1906",
+          "locator": "с. 1, статья о фабрике, рисунок марки (лучистая звезда на черте) с подписью",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Blau unter Glasur."
+        },
+        {
+          "source": "tlmh_15346",
+          "locator": "описание объекта",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Die Großplastiken aus der Zeit um 1920, die in der Aeltesten Volkstedter Porzellanfabrik AG ausgeformt wurden, bilden einen Höhepunkt im Schaffen des Thüringer Porzellankünstlers Hugo Meisel."
+        }
+      ],
+      "verification": "Годы 1915–1936 — по theoldstuff.com; PM&M называет 1899 год. Оба источника вторичные и не согласны; Адресная книга 1906 года косвенно против 1899 года. Достоверность низкая."
+    },
+    {
+      "inscription_text": "1762",
+      "inscription_translation_ru": "год основания мануфактуры в Фолькштедте",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "Год «1762» в марке часто принимают за дату вещи. Вензель без года, по theoldstuff.com, ставили и раньше — в 1915–1934 годах; кроме того, в годы ГДР фабрика, по замечанию специалиста на форуме Antiquers, повторяла и старые марки с вилами.",
+      "notes_ru": "Границы — по вторичным справочникам: theoldstuff.com («Volkstedt 1762 crown mark used from 1945»; «1958 - 1976»; «1951 - 1990») и PM&M («a mark version used after 1945»). Музей Морицбург подтверждает марку на предмете 1966 года. theoldstuff.com показывает похожий коронованный вензель с датой 1915–1934 («Aelteste Volkstedter Porzellanfabrik 1915 -1934 mark») — он в отдельную марку не выделен: один нечёткий снимок без второго источника. Марки после 1990 года не включены — источников с датами нет.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "korona-venzel-i-1762",
+      "name_ru": "Вензель под короной с годом «1762»",
+      "mark_type": "underglaze",
+      "colors": [
+        "blue",
+        "green",
+        "red"
+      ],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1945,
+      "year_to": 1990,
+      "is_approximate": true,
+      "period_text": "с 1945 года; варианты с «Made in GDR» — до 1990 года",
+      "confidence": "low",
+      "placement_ru": "Штамп синей краской под глазурью; на фигуре 1966 года из музея Морицбург в Галле марка стоит сверху на цоколе.",
+      "description_ru": "Корона над пышным каллиграфическим вензелем из двух зеркально сплетённых букв, под ним — год «1762». Музей Морицбург в Галле читает буквы как «FG»; так же их называет справочник theoldstuff.com. Год под вензелем — дата основания мануфактуры в Фолькштедте, а не год изготовления вещи. Основной вариант — синий подглазурный штамп; на снимках в theoldstuff.com есть зелёный и красно-оранжевый варианты с добавленной строкой «Made in GDR» и синий с надписями «Echt Kobalt» и «Made in GDR». Под этой маркой в 1960-е годы выпускали, в частности, фигуры по моделям Пауля Бёрнера 1920-х годов, поэтому модель может быть на сорок лет старше самого предмета.",
+      "dating_ru": "Вензель с годом «1762» без названия страны справочники относят ко времени после 1945 года. Строка «Made in GDR» сужает дату: зелёный и красный варианты theoldstuff.com датирует 1958–1976 годами, вариант «Echt Kobalt» — 1951–1990. Музейный пример: «Галатея» Бёрнера, отформованная в 1966 году, несёт синий штамп с короной, вензелем и «1762».",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, подпись к снимку «AEV 1762 mark»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Volkstedt 1762 crown mark used from 1945"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, подпись к снимку «Green Volkstedt mark»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Green Volkstedt 1762 Made in GDR 1958 - 1976 mark"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, подпись к снимку «Volkstedt GDR mark»",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "1762 Echt Cobalt Made in GDR 1951 - 1990 mark"
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, подпись к Image 0112-046-06-02",
+          "supports": [
+            "years"
+          ],
+          "quote": "... in this case marked by the Aelteste Volkstedter factory in Volkstedt (here a mark version used after 1945)."
+        },
+        {
+          "source": "halle_6638",
+          "locator": "описание объекта; события: Created 1966",
+          "supports": [
+            "description",
+            "placement",
+            "inscription",
+            "dating"
+          ],
+          "quote": "Stempelmarke: Unterglasurblau oben auf dem Sockel: Krone, verschlungene Initialien FG und 1762"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "вводный текст раздела",
+          "supports": [
+            "description"
+          ],
+          "quote": "At the beginning of the 20th century the mark were \"FG\" letters with crown."
+        }
+      ],
+      "verification": "Начало (после 1945) — theoldstuff.com и PM&M, оба вторичные; предмет 1966 года с этой маркой — музей Морицбург (museum-digital). Годы вариантов с «Made in GDR» — только theoldstuff.com."
+    }
+  ],
+  "commons_candidates": []
+}
