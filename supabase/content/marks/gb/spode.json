@@ -1,0 +1,1654 @@
+{
+  "maker": {
+    "slug": "spode",
+    "name_ru": "Фабрика Spode (Споуд), Сток-он-Трент",
+    "name_original": "Spode; Copeland & Garrett; W. T. Copeland & Sons; Spode Ltd",
+    "kind": "factory",
+    "country_code": "GB",
+    "city": "Сток-он-Трент",
+    "active_from": 1770,
+    "active_to": null
+  },
+  "history_ru": "## Основатель и фабрика в Стоке\nДжосайя Споуд I родился в 1733 году и шестнадцатилетним поступил работать к стаффордширскому гончару Томасу Уилдону. С конца 1760-х он вёл дела в товариществах, а в 1776 году купил действующую гончарную мастерскую на Черч-стрит в Стоке — на этом месте изделия Spode делали до 2008 года. Сама фирма считала годом своего начала 1770-й; позднейшие исследования показали, что с компаньонами Споуд работал не позже 1767 года, а самостоятельным хозяином стал в 1776-м. В справочнике указан традиционный 1770 год.\n\nОколо 1784 года фабрика освоила подглазурную печать по фаянсу, и синие печатные сервизы сделали её имя. Ранние изделия почти не маркировались, поэтому вещи первых десятилетий определить по клейму трудно.\n\n## Костяной фарфор\nSpode считают фабрикой, которая довела до совершенства рецепт костяного фарфора: около половины массы — жжёная кость, остальное — фарфоровый камень и каолин. Музей Spode относит новую массу к 1796 году (поначалу её называли «Stoke China»), бывший куратор музея Пэм Вуллискрофт — вероятнее всего к 1799-му; документа с точной датой не найдено. После смерти Споуда I в 1797 году дело вёл его сын Джосайя Споуд II вместе с Уильямом Коплендом, который управлял лондонской торговлей. В 1806 году Споуд II получил звание поставщика принца Уэльского, около 1816 года появился узор «Italian», а с 1822 года — «полевошпатный фарфор» (Felspar Porcelain), производный от костяного. Делали и плотную каменную массу «Stone China».\n\n## Копленды\nУильям Копленд умер в 1826 году, Споуд II — по данным музея в 1828-м (Чаффер и Вуллискрофт называют 1827 год). В 1833 году дело приобрёл сын Копленда, Уильям Тейлор Копленд, в товариществе с Томасом Гарретом; до 1847 года фирма работала как Copeland & Garrett. Музей пишет, что единственным владельцем Копленд стал в 1846 году, Чаффер — что товарищество распалось в 1847-м. Затем фирма называлась W. T. Copeland, а с 1867 года, когда в дело вошли четыре сына, — W. T. Copeland & Sons. Копленд был членом парламента и лордом-мэром Лондона. При нём фабрика делала статуэтки из бисквитного пароса, майолику, плитку (в 1868 году — облицовку куполов читального зала Национальной библиотеки в Париже) и огромный ассортимент посуды. Имя Spode при этом не исчезло: его часто ставили рядом с фамилией Копленд.\n\n## Снова Spode\nВ 1966 году компания перестала принадлежать семье Копленд, в 1970-м, к условному двухсотлетию, получила название Spode Limited, а в 1976-м объединилась с Королевской фарфоровой мануфактурой в Вустере. Историческая фабрика в Стоке закрылась в 2008 году; в апреле 2009 года марку купила группа Portmeirion, которая выпускает посуду Spode на своей фабрике неподалёку.",
+  "history_sources": [
+    {
+      "source": "smt_first",
+      "locator": "раздел «The First Spode Period 1776-1833», абзац 1",
+      "supports": [
+        "history"
+      ],
+      "quote": "Josiah Spode I was born in 1733 and after several years working for other local potters, established his own company in 1776 in Church Street, (then known as High Street) Stoke"
+    },
+    {
+      "source": "pw_bone",
+      "locator": "раздел «Who were the Spode Potters?»",
+      "supports": [
+        "history"
+      ],
+      "quote": "at the age of 16, he found employment with Thomas Whieldon"
+    },
+    {
+      "source": "pw_logo",
+      "locator": "абзац о 1770 годе",
+      "supports": [
+        "history"
+      ],
+      "quote": "1770 was traditionally the date adopted by the company as the 'start date' of the Spode business."
+    },
+    {
+      "source": "pw_logo",
+      "locator": "абзац о 1770 годе",
+      "supports": [
+        "history"
+      ],
+      "quote": "Spode I had been in business with partners from at least 1767 and was independent in 1776."
+    },
+    {
+      "source": "smt_factory",
+      "locator": "абзац 1",
+      "supports": [
+        "history"
+      ],
+      "quote": "Josiah Spode l acquired the site in what is now Church Street, Stoke in 1776 and Spode wares were made there continuously until 2008."
+    },
+    {
+      "source": "smt_first",
+      "locator": "абзац 2",
+      "supports": [
+        "history"
+      ],
+      "quote": "He is particularly recognised as having developed the technique for underglaze transfer printing on earthenware c.1784"
+    },
+    {
+      "source": "smt_first",
+      "locator": "подзаголовок раздела",
+      "supports": [
+        "history"
+      ],
+      "quote": "his productions were unmarked and therefore very few of the earliest Spode pieces can be easily identified."
+    },
+    {
+      "source": "smt_first",
+      "locator": "абзац 2",
+      "supports": [
+        "history"
+      ],
+      "quote": "introducing in 1796 a new type of porcelain which he first called “Stoke China” but shortly afterwards renamed “Bone China”"
+    },
+    {
+      "source": "pw_bone",
+      "locator": "раздел «The Invention of Bone China»",
+      "supports": [
+        "history"
+      ],
+      "quote": "1799 is the most likely date but it could perhaps be even a little earlier from circumstantial evidence."
+    },
+    {
+      "source": "pw_bone",
+      "locator": "раздел о составе",
+      "supports": [
+        "history"
+      ],
+      "quote": "The Spode manufactory was the first to perfect a body using about 50% animal bone combined with the ingredients for true porcelain ie china stone and china clay."
+    },
+    {
+      "source": "smt_first",
+      "locator": "абзац 3",
+      "supports": [
+        "history"
+      ],
+      "quote": "Spode II was appointed “Potter to the Prince of Wales” when the Prince Regent visited the factory in 1806."
+    },
+    {
+      "source": "smt_first",
+      "locator": "абзац 4",
+      "supports": [
+        "history"
+      ],
+      "quote": "Josiah II’s china bodies, first Bone China and, from 1822, its derivative, Felspar Porcelain"
+    },
+    {
+      "source": "smt_first",
+      "locator": "абзац 5",
+      "supports": [
+        "history"
+      ],
+      "quote": "The most famous pattern of which, “Italian”, introduced in 1816"
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 724, Stoke-upon-Trent, Spode и Copeland",
+      "supports": [
+        "history"
+      ],
+      "quote": "These were the stamps used upon the celebrated ironstone china."
+    },
+    {
+      "source": "smt_cop1",
+      "locator": "абзац 1",
+      "supports": [
+        "history"
+      ],
+      "quote": "William Copeland died in 1826 and Josiah Spode II died in 1828."
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 722, Stoke-upon-Trent, Spode",
+      "supports": [
+        "history"
+      ],
+      "quote": "The second Josiah Spode died in 1827"
+    },
+    {
+      "source": "smt_cop1",
+      "locator": "абзац 2",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1833 William Taylor Copeland, William Copeland’s son, acquired the business in partnership with a Thomas Garrett until 1847"
+    },
+    {
+      "source": "smt_cop1",
+      "locator": "абзац 3",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1846, William Taylor Copeland acquired the company outright"
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 724",
+      "supports": [
+        "history"
+      ],
+      "quote": "from 1833 until 1847, when a dissolution of partnership took place"
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 724",
+      "supports": [
+        "history"
+      ],
+      "quote": "the firm continued to trade until 1867, when Alderman Copeland took his four sons into partnership"
+    },
+    {
+      "source": "smt_cop1",
+      "locator": "абзац 3",
+      "supports": [
+        "history"
+      ],
+      "quote": "combining ownership of the factory with a career in politics and public life – as an MP and as Lord Mayor of London."
+    },
+    {
+      "source": "smt_cop1",
+      "locator": "абзац о плитке",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1868 the roof of the Reading Room at the National Library in Paris was completed."
+    },
+    {
+      "source": "smt_cop1",
+      "locator": "абзац об ассортименте",
+      "supports": [
+        "history"
+      ],
+      "quote": "New ceramic bodies were developed, including Parian (an unglazed form of porcelain that looked like marble) and new forms of majolica."
+    },
+    {
+      "source": "pw_logo",
+      "locator": "абзац о бренде",
+      "supports": [
+        "history"
+      ],
+      "quote": "the Spode brand was always used alongside their name often styled"
+    },
+    {
+      "source": "smt_cop2",
+      "locator": "конец раздела",
+      "supports": [
+        "history"
+      ],
+      "quote": "The company passed out of the hands of the Copeland family in 1966."
+    },
+    {
+      "source": "smt_second",
+      "locator": "абзац 1",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1970 the name of the company was changed to Spode Limited to honour the founder."
+    },
+    {
+      "source": "smt_second",
+      "locator": "абзац 1",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1976 a merger was arranged between the Worcester Royal Porcelain Company and Spode"
+    },
+    {
+      "source": "smt_second",
+      "locator": "абзац о закрытии",
+      "supports": [
+        "history"
+      ],
+      "quote": "the historic Spode works closed in 2008."
+    },
+    {
+      "source": "smt_present",
+      "locator": "абзац 1",
+      "supports": [
+        "history"
+      ],
+      "quote": "Acquired by Portmeirion Group in April 2009"
+    }
+  ],
+  "sources": [
+    {
+      "key": "smt_first",
+      "title": "The First Spode Period 1776-1833",
+      "author": null,
+      "year": null,
+      "publisher": "The Spode Museum Trust",
+      "url": "https://spodemuseumtrust.org/history/timeline/the-first-spode-period-1776-1833/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "smt_cop1",
+      "title": "The Copeland Period Part 1, 1833-1900",
+      "author": null,
+      "year": null,
+      "publisher": "The Spode Museum Trust",
+      "url": "https://spodemuseumtrust.org/history/timeline/the-copeland-period-part-1-1833-1900/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "smt_cop2",
+      "title": "The Copeland Period Part 2, 1901-1966",
+      "author": null,
+      "year": null,
+      "publisher": "The Spode Museum Trust",
+      "url": "https://spodemuseumtrust.org/history/timeline/the-copeland-period-part-2-1901-1966/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "smt_second",
+      "title": "The Second Spode Period 1966-2008",
+      "author": null,
+      "year": null,
+      "publisher": "The Spode Museum Trust",
+      "url": "https://spodemuseumtrust.org/history/timeline/the-second-spode-period-1966-2008/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "smt_present",
+      "title": "The Present Day",
+      "author": null,
+      "year": null,
+      "publisher": "The Spode Museum Trust",
+      "url": "https://spodemuseumtrust.org/history/timeline/the-present-day/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "smt_factory",
+      "title": "Factory",
+      "author": null,
+      "year": null,
+      "publisher": "The Spode Museum Trust",
+      "url": "https://spodemuseumtrust.org/history/factory/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "pw_dating",
+      "title": "Dating Your Spode Pieces (блог «Spode History»)",
+      "author": "Pam Woolliscroft (бывший куратор музея Spode)",
+      "year": 2011,
+      "publisher": "Spode History",
+      "url": "https://spodehistory.blogspot.com/2011/01/dating-your-spode-pieces.html",
+      "kind": "web",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "pw_1830s",
+      "title": "More on Dating Spode Pieces in the early 1800s (блог «Spode History»)",
+      "author": "Pam Woolliscroft (бывший куратор музея Spode)",
+      "year": 2011,
+      "publisher": "Spode History",
+      "url": "https://spodehistory.blogspot.com/2011/09/dating-your-spode-pieces-in-1830s.html",
+      "kind": "web",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "pw_owners",
+      "title": "Who Owned Spode? (блог «Spode History»)",
+      "author": "Pam Woolliscroft (бывший куратор музея Spode)",
+      "year": null,
+      "publisher": "Spode History",
+      "url": "https://spodehistory.blogspot.com/p/spode-owners.html",
+      "kind": "web",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "pw_logo",
+      "title": "The Spode Logo and the Spode Museum Trust Logo (блог «Spode History»)",
+      "author": "Pam Woolliscroft (бывший куратор музея Spode)",
+      "year": 2011,
+      "publisher": "Spode History",
+      "url": "https://spodehistory.blogspot.com/2011/01/spode-logo-and-spode-museum-trust-logo.html",
+      "kind": "web",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "pw_italian",
+      "title": "Spode and Italian Backstamps (блог «Spode History»)",
+      "author": "Pam Woolliscroft (бывший куратор музея Spode)",
+      "year": 2011,
+      "publisher": "Spode History",
+      "url": "https://spodehistory.blogspot.com/2011/12/spode-and-italian-backstamp.html",
+      "kind": "web",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "pw_bone",
+      "title": "Bone China: A Particularly English Porcelain (блог «Spode History»)",
+      "author": "Pam Woolliscroft (бывший куратор музея Spode)",
+      "year": 2015,
+      "publisher": "Spode History",
+      "url": "https://spodehistory.blogspot.com/p/bone-china.html",
+      "kind": "web",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "tp_spode",
+      "title": "Ceramic Trade Marks — Josiah Spode",
+      "author": "Steve Birks",
+      "year": null,
+      "publisher": "thepotteries.org",
+      "url": "https://thepotteries.org/mark/s/spode.html",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "tp_copeland",
+      "title": "Ceramic Trade Marks — W. T. Copeland",
+      "author": "Steve Birks",
+      "year": null,
+      "publisher": "thepotteries.org",
+      "url": "https://thepotteries.org/mark/c/copelandWT.html",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "tp_history",
+      "title": "Spode & Copelands — Famous Potters of Stoke-on-Trent",
+      "author": "Steve Birks",
+      "year": null,
+      "publisher": "thepotteries.org",
+      "url": "https://www.thepotteries.org/potters/spode_copeland.htm",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "chaffers",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain",
+      "author": "William Chaffers",
+      "year": 1912,
+      "publisher": "Reeves & Turner, London (скан — Internet Archive)",
+      "url": "https://archive.org/details/marksmonogra00chaf",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "burton1909",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "William Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan, London (скан — Internet Archive)",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O334612",
+      "title": "Coffee cup, ca. 1810 (V&A, O334612)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334612/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O335260",
+      "title": "Candlestick, ca. 1825 (V&A, O335260)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O335260/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O1258692",
+      "title": "Plate, ca. 1830 (V&A, O1258692)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1258692/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O77999",
+      "title": "Plate, 1800-1820 (V&A, O77999)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O77999/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O280327",
+      "title": "Plate, ca. 1815 (V&A, O280327)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O280327/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O149176",
+      "title": "Dish, ca. 1820-1830 (V&A, O149176)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O149176/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O81001",
+      "title": "Dessert plate, ca. 1831 (V&A, O81001)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O81001/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O77674",
+      "title": "Meat dish, ca. 1820 (V&A, O77674)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O77674/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O11589",
+      "title": "Dish, 1833-1847 (V&A, O11589)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O11589/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O307373",
+      "title": "Fingerplate, 1838-1847 (V&A, O307373)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O307373/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O278601",
+      "title": "Plate, 1838-1847 (V&A, O278601)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O278601/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O279714",
+      "title": "Plate, 1833-1847 (V&A, O279714)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O279714/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O1160496",
+      "title": "Candlestick, second half 19th century (V&A, O1160496)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1160496/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O334935",
+      "title": "Cup and saucer, 1850-1871 (V&A, O334935)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334935/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O100760",
+      "title": "Bottle and stopper, 1911 (V&A, O100760)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O100760/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O344644",
+      "title": "Figure «Night», 1873 (V&A, O344644)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O344644/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "tp_cg",
+      "title": "Copeland & Garrett — Pottery manufacturers",
+      "author": "Steve Birks",
+      "year": null,
+      "publisher": "thepotteries.org",
+      "url": "https://thepotteries.org/allpotters/311.htm",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "stoke-china",
+      "name_ru": "«Stoke China» оттиском",
+      "inscription_text": "Stoke China",
+      "inscription_translation_ru": "«стокский фарфор»",
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1796,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "около 1796 года — начало 1800-х",
+      "confidence": "low",
+      "placement_ru": "Вдавлена в массу на дне, до обжига.",
+      "description_ru": "Слова «Stoke China», вдавленные штампом в ещё сырую массу, — одно из самых ранних обозначений массы с костью у Споуда. Знак ставили на изделия, которые на просвет не светятся, но анализ, на который ссылается бывший куратор музея Spode, нашёл в такой массе от 20 до 40 процентов кости. Музей Spode пишет, что новую массу сначала назвали «Stoke China», а вскоре переименовали в «Bone China». Имени Споуда в этой надписи нет, поэтому знак легко не узнать: без сопоставления с узором и номером узора его трудно связать с фабрикой.",
+      "dating_ru": "Указывает на самые ранние годы костяного фарфора Spode: около 1796 года и первые годы XIX века. Верхнюю границу источники не дают — бывший куратор видела заказы на «Stoke China» и после 1800 года, а в иллюстрации к её статье знак стоит на узоре 282 около 1802 года. Номер узора помогает уточнить дату.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Пэм Вуллискрофт пишет, что раньше знак датировали 1796–1800 годами, но она видела письменные заказы на «Stoke China» и позже 1800 года; музей Spode называет 1796 год годом введения массы под этим названием. Точных границ употребления знака нет, поэтому year_to пуст, а достоверность низкая.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "pw_bone",
+          "locator": "раздел «What's in a name?»",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "Stoke China was used as a backstamp on a body which was not translucent but analysis by the British Ceramic Research Association showed it to contain 20%-40% bone."
+        },
+        {
+          "source": "pw_bone",
+          "locator": "раздел «What's in a name?»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Until recently the backstamp was thought to date from 1796-1800 but I have seen written orders specifying Stoke China from later dates than this"
+        },
+        {
+          "source": "pw_bone",
+          "locator": "подпись к иллюстрации",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "Stoke China backstamp, impressed on pattern 282 c1802"
+        },
+        {
+          "source": "smt_first",
+          "locator": "абзац 2",
+          "supports": [
+            "years"
+          ],
+          "quote": "introducing in 1796 a new type of porcelain which he first called “Stoke China” but shortly afterwards renamed “Bone China”"
+        }
+      ],
+      "verification": "Годы: музей Spode — масса «Stoke China» с 1796 года; Вуллискрофт — знак прежде датировали 1796–1800, но он встречается и позже (иллюстрация — около 1802). Верхней границы нет ни в одном источнике.",
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "spode-ot-ruki",
+      "name_ru": "«Spode» от руки — красным, чёрным или золотом",
+      "inscription_text": "Spode; SPODE",
+      "inscription_translation_ru": "Споуд (фамилия владельцев)",
+      "inscription_translit": null,
+      "mark_type": "handwritten",
+      "colors": [
+        "red",
+        "black",
+        "gold"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1799,
+      "year_to": 1833,
+      "is_approximate": true,
+      "period_text": "около 1799 — 1833",
+      "confidence": "medium",
+      "placement_ru": "На дне, поверх глазури; обычно рядом — номер узора, написанный той же рукой.",
+      "description_ru": "Фамилия «Spode», написанная кистью: то прописными буквами, то строчными, чаще всего красной надглазурной краской, реже чёрной или золотом (золотую музей Виктории и Альберта называет редкой). Обычно под ней или рядом стоит номер узора по книгам образцов фабрики, иногда ещё маленький значок — метка живописца или рабочего. Такую марку ставил декоратор на фарфоре, прежде всего костяном, но встречается она и на фаянсе. Надпись делалась от руки, поэтому почерк, размер и наклон от вещи к вещи заметно разнятся.",
+      "dating_ru": "Время фабрики Споудов: от последних лет XVIII века до смены владельцев в 1833 году. Номер узора уточняет дату: книги образцов фабрики позволяют понять, когда узор появился. Если рядом стоит марка Copeland & Garrett, вещь сделана уже после 1833 года.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Музей Виктории и Альберта пишет «factory mark in use 1799-1833» (чашка около 1810 года, подсвечник около 1825, тарелка около 1830); Бёртон и Хобсон (1909) дают для Споуда 1797–1833 с пометкой «p. in colours and gold», то есть от смерти Споуда I. Конец совпадает, начало расходится на два года, поэтому достоверность средняя.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "vam_O334612",
+          "locator": "раздел Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'SPODE' Written in red - factory mark in use 1799-1833"
+        },
+        {
+          "source": "vam_O335260",
+          "locator": "раздел Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'SPODE' written in gold - rare factory mark in use 1799-1833"
+        },
+        {
+          "source": "vam_O1258692",
+          "locator": "раздел Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "'SPODE' painted in black - factory mark in use 1799-1833"
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 99, таблица Staffordshire, строка Spode (Stoke-upon-Trent)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Spode 1797-1833 p. in colours and gold"
+        },
+        {
+          "source": "pw_logo",
+          "locator": "подпись к иллюстрации и абзац о ранних марках",
+          "supports": [
+            "description"
+          ],
+          "quote": "an elegant handpainted Spode in script - sometimes in upper case and sometimes in lowercase; usually neat and nearly always in red"
+        },
+        {
+          "source": "pw_logo",
+          "locator": "подпись к иллюстрации",
+          "supports": [
+            "description"
+          ],
+          "quote": "Backstamp hand painted in red. Also seen in black and in gold."
+        },
+        {
+          "source": "pw_dating",
+          "locator": "раздел «Start of the Spode business to 1833»",
+          "supports": [
+            "description",
+            "placement",
+            "years"
+          ],
+          "quote": "the pattern number 967 and another small red cypher, which is a workman's mark"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 724, Marks on Spode and Copeland's china and earthenware",
+          "supports": [
+            "placement"
+          ],
+          "quote": "On china it was usually done with the pencil by the decorator."
+        }
+      ],
+      "verification": "Сверено: V&A (три предмета, «factory mark in use 1799-1833») и Бёртон — Хобсон 1909 (1797–1833); конец 1833 совпадает, начало расходится.",
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "spode-ottiskom",
+      "name_ru": "«SPODE» оттиском в массе",
+      "inscription_text": "SPODE",
+      "inscription_translation_ru": "Споуд",
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1800,
+      "year_to": 1833,
+      "is_approximate": true,
+      "period_text": "около 1800 — 1833",
+      "confidence": "low",
+      "placement_ru": "Вдавлена в массу на дне или на обороте тарелки, до первого обжига; бесцветная.",
+      "description_ru": "Прописное «SPODE», вдавленное ручным штампом в сырую массу, пока изделие ещё не обжигали. Оттиск бесцветный и потому легко теряется под глазурью; бывает неполным, если штамп держали под углом. Часто на одной вещи стоит и оттиск, и печатная или рукописная марка. Обожжённые неукрашенные заготовки могли долго лежать на складе, поэтому встречаются вещи с оттиском «SPODE», которые расписаны и помечены уже при Копленде и Гаррете.",
+      "dating_ru": "Один оттиск «SPODE» указывает на время Споудов, примерно 1800–1833 годы. Если рядом печатная марка Copeland & Garrett, заготовку сделали до 1833 года, а расписали после — такие вещи музей Spode датирует самым началом товарищества, около 1833 года.",
+      "fakes_ru": null,
+      "confusions_ru": "Чаффер отмечает, что имя Spode иногда ставили оттиском и позднее, при Коплендах, поэтому один оттиск без других марок — ещё не доказательство времени до 1833 года.",
+      "notes_ru": "thepotteries.org даёт «c.1800-20» и пишет, что оттиск обычно на фарфоре; у V&A оттиск «SPODE» на фаянсовой тарелке 1800–1820 годов. Вуллискрофт пишет, что марки Spode в разных видах ставили до 1833 года; там же — заготовки с оттиском Spode и печатной маркой Copeland & Garrett. Ранний редкий оттиск «Spode» строчными thepotteries относит к 1780–1790 годам — в эту марку не включён. Надёжной датировки самого знака нет — достоверность низкая.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "tp_spode",
+          "locator": "таблица марок, строка 2",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Impressed mark, normally found on porcelain. c.1800-20"
+        },
+        {
+          "source": "vam_O77999",
+          "locator": "раздел Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "Impressed mark 'SPODE'"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 724, Marks on Spode and Copeland's china and earthenware",
+          "supports": [
+            "description"
+          ],
+          "quote": "This was sometimes stamped in the clay"
+        },
+        {
+          "source": "pw_1830s",
+          "locator": "абзац о тарелке Portland Vase",
+          "supports": [
+            "description",
+            "dating",
+            "placement"
+          ],
+          "quote": "The impressed mark was stamped into the clay by hand when the plate was first made, prior to it being fired when the clay was still malleable."
+        },
+        {
+          "source": "pw_1830s",
+          "locator": "абзац о тарелке Portland Vase",
+          "supports": [
+            "years"
+          ],
+          "quote": "Spode marks in various forms were used up to the change of ownership to Copeland and Garrett in 1833."
+        },
+        {
+          "source": "pw_dating",
+          "locator": "раздел «1833 to 1847»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "You may also find pieces which are impressed Spode and then printed Copeland & Garrett."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 726",
+          "supports": [
+            "description"
+          ],
+          "quote": "The name Spode is sometimes impressed."
+        }
+      ],
+      "verification": "thepotteries — c.1800–1820 (на фарфоре); Вуллискрофт — марки Spode до 1833; V&A — пример на фаянсе 1800–1820. Начало — только вторичный источник.",
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "spode-pechatnaya",
+      "name_ru": "«SPODE» печатью в цвет узора",
+      "inscription_text": "SPODE",
+      "inscription_translation_ru": "Споуд",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "blue",
+        "black"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1810,
+      "year_to": 1833,
+      "is_approximate": true,
+      "period_text": "около 1810 — 1833",
+      "confidence": "medium",
+      "placement_ru": "На обороте, напечатана той же краской, что и узор.",
+      "description_ru": "Прописное «SPODE», отпечатанное на обороте с медной гравированной доски той же краской, что и сам узор: на синих печатных сервизах — синим, на чёрных — чёрным. Это самая простая печатная марка фабрики Споудов, без рамки, короны и названия массы. Её часто сопровождает оттиск «SPODE» в массе. Чаффер описывает именно такую марку: имя, напечатанное сзади в цвет рисунка. Бывают огрехи печати — бывший куратор музея приводит пример, где выпала первая буква и получилось «PODE».",
+      "dating_ru": "Марка указывает на время Споудов, примерно 1810–1833 годы. Для узора «Italian», введённого около 1816 года, вещь с одной этой маркой датируется 1816–1833 годами: нижнюю границу задаёт появление узора.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы — по статье Пэм Вуллискрофт об узоре «Italian» (марка c1810–1833); Чаффер описывает марку без дат. Другого независимого источника с годами нет.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "pw_italian",
+          "locator": "подпись к иллюстрации 2 и абзац под ней",
+          "supports": [
+            "years",
+            "description",
+            "dating"
+          ],
+          "quote": "Note that the mark was in use from about 1810 but as the 'Italian' pattern was not introduced till about 1816 this starts the date range for the piece."
+        },
+        {
+          "source": "pw_italian",
+          "locator": "подпись к иллюстрации 2",
+          "supports": [
+            "years"
+          ],
+          "quote": "Backstamp c1810-1833"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 724, Marks on Spode and Copeland's china and earthenware",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Spode printed at back in the colour of the pattern."
+        },
+        {
+          "source": "pw_dating",
+          "locator": "раздел «Start of the Spode business to 1833»",
+          "supports": [
+            "description"
+          ],
+          "quote": "marks can also appear printed usually in blue or black, (although other colours were used)"
+        },
+        {
+          "source": "pw_1830s",
+          "locator": "абзац об ошибках в марках",
+          "supports": [
+            "description"
+          ],
+          "quote": "the S of Spode can be omitted in error from a printed backstamp giving a maker of PODE!"
+        }
+      ],
+      "verification": "Годы — только Вуллискрофт (c1810–1833); Чаффер подтверждает вид марки без дат.",
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "spode-stone-china",
+      "name_ru": "«SPODE / Stone-China» с китайской печатью",
+      "inscription_text": "SPODE / Stone-China",
+      "inscription_translation_ru": "Споуд / «каменный фарфор»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [],
+      "year_from": 1805,
+      "year_to": 1830,
+      "is_approximate": true,
+      "period_text": "около 1805 — 1830",
+      "confidence": "low",
+      "placement_ru": "На обороте, печатная.",
+      "description_ru": "Печатная марка в подражание китайской: квадратная «печать» из мнимых китайских знаков, поперёк которой лента или табличка с именем «SPODE», а ниже — слова «Stone-China» или «Stone China». Так фабрика метила плотную каменную массу, которую Чаффер называет знаменитым «ironstone china». Сама вещь — не фарфор, а плотная непрозрачная масса, поэтому слово «China» в марке нельзя понимать буквально. В Музее Виктории и Альберта такая марка есть и на фаянсовом блюде, и на тарелке из каменной массы.",
+      "dating_ru": "Указывает на время Споудов, примерно с середины 1800-х до 1830 года. Предметы с этой маркой в Музее Виктории и Альберта датированы около 1815–1830 годов. Марка с названием «Spode's New Stone» и марки Copeland & Garrett на той же массе относятся к другим годам.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы марки (c.1805–30) — только у thepotteries.org; Чаффер приводит марку без дат; V&A датирует сами предметы с ней около 1815–1830 годов. Достоверность низкая.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "tp_spode",
+          "locator": "таблица марок",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Printed mark found on 'Stone China'. c.1805-30"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 725",
+          "supports": [
+            "description"
+          ],
+          "quote": "These were the stamps used upon the celebrated ironstone china."
+        },
+        {
+          "source": "vam_O280327",
+          "locator": "раздел Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "A Chinese seal mark [copied]with 'SPODE' across it and 'STONE CHINA' below it"
+        },
+        {
+          "source": "vam_O149176",
+          "locator": "раздел Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "'SPODE' across a simulated Chinese character above 'Stone-China'"
+        }
+      ],
+      "verification": "thepotteries — c.1805–1830; V&A — предметы около 1815–1830; Чаффер — без дат. Независимой датировки знака нет.",
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "spode-felspar-porcelain",
+      "name_ru": "«Spode Felspar Porcelain» в венке",
+      "inscription_text": "Spode / Felspar Porcelain",
+      "inscription_translation_ru": "Споуд / полевошпатный фарфор",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "purple",
+        "red"
+      ],
+      "motifs": [
+        "wreath"
+      ],
+      "year_from": 1822,
+      "year_to": 1833,
+      "is_approximate": true,
+      "period_text": "около 1822 — 1833",
+      "confidence": "high",
+      "placement_ru": "На дне, печатная.",
+      "description_ru": "Печатная марка: имя «Spode» и слова «Felspar Porcelain» внутри венка из розы, чертополоха и трилистника — растительных символов Англии, Шотландии и Ирландии. Так фабрика метила свой полевошпатный фарфор, производный от костяного, который выпускала с 1822 года и который музей Spode считает предшественником современного английского костяного фарфора. Цвет печати бывает разный: в Музее Виктории и Альберта есть марки сиреневого и красного цвета. Рядом часто стоит рукописный номер узора.",
+      "dating_ru": "Время от введения полевошпатного фарфора (1822) до смены владельцев (1833). При Копленде и Гаррете марку сменили надписи «Copeland & Garrett Felspar Porcelain, late Spode»; если на вещи такая надпись — она уже после 1833 года.",
+      "fakes_ru": null,
+      "confusions_ru": "Венок из розы, чертополоха и трилистника потом перешёл в марку Copeland & Garrett под короной: там вместо «Spode Felspar Porcelain» внутри венка стоит «Copeland and Garrett».",
+      "notes_ru": null,
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "vam_O81001",
+          "locator": "раздел Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'Spode Felspar Porcelain' surrounded by a wreath of the rose, thistle and shamrock -Printed in mauve. Factory mark in use 1822-33"
+        },
+        {
+          "source": "vam_O77674",
+          "locator": "раздел Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "Printed in red 'Spode Felspar Porcelain' surrounded by a wreath of the rose, thistle and shamrock"
+        },
+        {
+          "source": "smt_first",
+          "locator": "абзац 4",
+          "supports": [
+            "years"
+          ],
+          "quote": "Josiah II’s china bodies, first Bone China and, from 1822, its derivative, Felspar Porcelain"
+        },
+        {
+          "source": "smt_first",
+          "locator": "абзац 4",
+          "supports": [
+            "description"
+          ],
+          "quote": "Spode’s Felspar Porcelain is recognised as the forerunner of all modern English Bone China."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 725",
+          "supports": [
+            "description"
+          ],
+          "quote": "These were printed on the china when felspar was introduced."
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 99, таблица Staffordshire, строка Spode",
+          "supports": [
+            "description"
+          ],
+          "quote": "in a wreath pr."
+        }
+      ],
+      "verification": "V&A — «factory mark in use 1822-33»; музей Spode — Felspar Porcelain с 1822 года; конец — смена владельцев в 1833 (V&A, Чаффер). Совпадает.",
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "copeland-garrett-late-spode",
+      "name_ru": "«Copeland & Garrett / Late Spode» по кругу",
+      "inscription_text": "COPELAND & GARRETT / LATE SPODE",
+      "inscription_translation_ru": "«Копленд и Гаррет, прежде Споуд»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1833,
+      "year_to": 1847,
+      "is_approximate": false,
+      "period_text": "1833 — 1847, товарищество Copeland & Garrett",
+      "confidence": "high",
+      "placement_ru": "На обороте, печатная (бывает и оттиском); часто рядом — название узора или массы.",
+      "description_ru": "Название новой фирмы «COPELAND & GARRETT», расположенное по кругу, а в центре — «LATE SPODE», то есть «прежде Споуд». Владельцы сохраняли в марке старое имя, потому что оно было хорошо известно покупателям. Встречаются варианты с названием узора («Venice», «Bologna», «Lausanne») или массы («New Fayence», «Felspar Porcelain»), печатные и вдавленные. На синей печатной посуде марку печатали той же краской, что и узор.",
+      "dating_ru": "Имя «Copeland & Garrett» в любом виде указывает на 1833–1847 годы — время товарищества. Если рядом стоит оттиск «SPODE», заготовку сделали ещё при Споудах, и вещь, вероятнее всего, относится к самому началу товарищества, около 1833 года.",
+      "fakes_ru": null,
+      "confusions_ru": "Около 1997 года Spode Ltd в рекламных целях воспроизвела марку Copeland & Garrett на посуде нового рисунка — такая вещь к товариществу 1833–1847 годов отношения не имеет.",
+      "notes_ru": "Годы — годы товарищества: 1833–1847 у музея Spode, Чаффера, Вуллискрофт и V&A. Музей пишет также, что единственным владельцем Копленд стал в 1846 году; Бёртон и Хобсон (1909) называют Гаррета компаньоном 1835–1847 годов. Конец товарищества — 1847 год у большинства источников (thepotteries.org — 24 июня 1847 года).",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "vam_O11589",
+          "locator": "раздел Marks and inscriptions; дата предмета 1833-1847",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'COPELAND & GARRETT  I' arranged in a circle round 'LATE SPODE'"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 724",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "from 1833 until 1847, when a dissolution of partnership took place, the style of the firm was “ Copeland and Garrett,” which is the mark distinguishing the pro- ductions of this period."
+        },
+        {
+          "source": "pw_dating",
+          "locator": "раздел «1833 to 1847»",
+          "supports": [
+            "years",
+            "description",
+            "inscription"
+          ],
+          "quote": "Marks appear with this name printed or impressed and often include ‘late Spode'. This means formerly Spode as the name continued to be used because the Spode brand had become so well-known."
+        },
+        {
+          "source": "smt_cop1",
+          "locator": "абзац 2",
+          "supports": [
+            "years"
+          ],
+          "quote": "the factory’s productions from this period were marked ‘Copeland and Garrett’"
+        },
+        {
+          "source": "pw_1830s",
+          "locator": "абзац о тарелке Portland Vase",
+          "supports": [
+            "dating"
+          ],
+          "quote": "having the Spode mark too suggests a date at the beginning of the partnership of c1833"
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 99, таблица Staffordshire",
+          "supports": [
+            "years"
+          ],
+          "quote": "Garrett a partner 1835-47"
+        },
+        {
+          "source": "tp_cg",
+          "locator": "раздел «Copeland and Garrett marks resurrected by Spode post 1997»",
+          "supports": [
+            "fakes",
+            "description"
+          ],
+          "quote": "Around 1997 Spode Ltd introduced a reproduction of the Copeland & Garrett mark as a part of a marketing campaign, although the ware was newly designed and not reflective of the original."
+        },
+        {
+          "source": "tp_history",
+          "locator": "абзац 1",
+          "supports": [
+            "years"
+          ],
+          "quote": "up to June 24,1847,when Garrett retired."
+        }
+      ],
+      "verification": "Годы товарищества 1833–1847: V&A, Чаффер (1912), музей Spode, Вуллискрофт — совпадают; Бёртон — Хобсон дают для Гаррета 1835–1847, музей — выкуп в 1846.",
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "copeland-garrett-korona-venok",
+      "name_ru": "«Copeland and Garrett» под короной в венке",
+      "inscription_text": "COPELAND AND GARRETT",
+      "inscription_translation_ru": "«Копленд и Гаррет»",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "green",
+        "blue"
+      ],
+      "motifs": [
+        "crown",
+        "wreath"
+      ],
+      "year_from": 1838,
+      "year_to": 1847,
+      "is_approximate": true,
+      "period_text": "около 1838 — 1847",
+      "confidence": "high",
+      "placement_ru": "На дне, печатная под глазурью; номер узора часто написан рядом красным поверх глазури.",
+      "description_ru": "Самая узнаваемая марка товарищества: надпись «COPELAND AND GARRETT» по кругу в центре венка из розы, чертополоха и трилистника, а над венком — корона. Печаталась под глазурью, обычно зелёным или сине-зелёным цветом. Венок унаследован от марки «Spode Felspar Porcelain», но вместо имени Споуда здесь стоит название новой фирмы, а корона добавлена сверху. Марка встречается на фарфоре и на плотных массах; в Музее Виктории и Альберта она есть на тарелке, накладке для двери, чайной посуде.",
+      "dating_ru": "Указывает на последние годы товарищества — примерно 1838–1847. Номер узора, написанный рядом, позволяет сузить срок: бывший куратор музея приводит пример, где узор 7487 появился около 1846 года, и вещь датируется 1846–1847 годами.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с ранней маркой «Spode Felspar Porcelain» в таком же венке без короны (1822–1833).",
+      "notes_ru": "Обе границы — по V&A («factory mark in use 1838-47», два предмета) и Вуллискрофт («c1838 to 1847»; на её снимке — именно корона над венком). При этом V&A датирует многие другие предметы с этой маркой шире, 1833–1847, — по годам товарищества.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "vam_O307373",
+          "locator": "раздел Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'COPELAND AND GARRETT' under a crown, within a wreath of the rose, thistle and shamrock - factory mark in use from 1838-47"
+        },
+        {
+          "source": "vam_O278601",
+          "locator": "раздел Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Printed in green. Factory mark in use 1838-47."
+        },
+        {
+          "source": "pw_1830s",
+          "locator": "абзац о номере 7487",
+          "supports": [
+            "years",
+            "description",
+            "dating"
+          ],
+          "quote": "This time it is printed underglaze in a blue-green and dates from c1838 to 1847."
+        },
+        {
+          "source": "pw_1830s",
+          "locator": "абзац о номере 7487",
+          "supports": [
+            "dating"
+          ],
+          "quote": "This pattern number was first recorded in the pattern books in about 1846 so with the two marks together the piece can be dated to c1846-1847."
+        },
+        {
+          "source": "pw_owners",
+          "locator": "подпись к снимку марки",
+          "supports": [
+            "years"
+          ],
+          "quote": "Copeland & Garrett backstamp c1838-1847"
+        }
+      ],
+      "verification": "V&A (два предмета, 1838–47) и Вуллискрофт (c1838–1847, снимок марки с короной и венком) — совпадают.",
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "copeland-garrett-felspar-porcelain",
+      "name_ru": "«Copeland and Garrett Felspar Porcelain, late Spode» в картуше",
+      "inscription_text": "COPELAND AND GARRETT / FELSPAR PORCELAIN / LATE SPODE",
+      "inscription_translation_ru": "«Копленд и Гаррет, полевошпатный фарфор, прежде Споуд»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1833,
+      "year_to": 1847,
+      "is_approximate": false,
+      "period_text": "1833 — 1847",
+      "confidence": "medium",
+      "placement_ru": "На дне, печатная.",
+      "description_ru": "Трёхчастная надпись «COPELAND AND GARRETT — FELSPAR PORCELAIN — LATE SPODE» внутри фигурного картуша с завитками. Это продолжение марки «Spode Felspar Porcelain»: та же масса, но уже под именем новой фирмы, с напоминанием, что она «прежде Споуд». В Музее Виктории и Альберта она стоит на тарелке из костяного фарфора с росписью эмалями. От круговой марки «Copeland & Garrett / Late Spode» на фаянсе её отличают название массы и рамка-картуш вместо круга.",
+      "dating_ru": "Годы товарищества Copeland & Garrett, 1833–1847. По сравнению с маркой «Spode Felspar Porcelain» в венке это более поздний вариант: имя Споуда здесь только в словах «late Spode».",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Датировка марки — по датам предметов V&A (1833–1847) и годам товарищества у Чаффера; отдельного исследования о времени именно этого варианта в открытых источниках нет.",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "vam_O279714",
+          "locator": "раздел Marks and inscriptions; дата предмета 1833-1847",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'COPELAND AND GARRETT FELSPAR PORCELAIN, LATE SPODE' within a scrolled compartment"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 724",
+          "supports": [
+            "years"
+          ],
+          "quote": "from 1833 until 1847, when a dissolution of partnership took place"
+        }
+      ],
+      "verification": "V&A — предметы 1833–1847; годы совпадают с годами товарищества у Чаффера. Датировки самого варианта отдельно нет.",
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "copeland-ottiskom",
+      "name_ru": "«COPELAND» оттиском в массе",
+      "inscription_text": "COPELAND",
+      "inscription_translation_ru": "Копленд",
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1847,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "с 1847 года; встречается и в XX веке",
+      "confidence": "medium",
+      "placement_ru": "Вдавлена в массу на дне, на обороте тарелок, на подставках статуэток.",
+      "description_ru": "Прописное «COPELAND», вдавленное в массу. Это основная оттискная марка фирмы после выхода Гаррета: она стоит на фаянсе, фарфоре и особенно часто на статуэтках и группах из бисквитного пароса, которыми фирма славилась. Бывает прямой строкой и дугой; на статуэтках рядом вдавлены авторская подпись скульптора, надпись «Copyright reserved» или название общества-заказчика. Оттиск бесцветный и на глазурованной вещи иногда почти не виден.",
+      "dating_ru": "Указывает на время после 1847 года. Сама по себе эта марка дату не сужает — её ставили много десятилетий. Помогают другие знаки: оттиск «ENGLAND» (на вещах конца XIX — XX века), дата-оттиск из буквы над двумя цифрами (с 1870 года) и печатные марки.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "thepotteries.org: стандартный оттиск c.1847+, вариант дугой без короны — c.1850–1867. В V&A оттиск «COPELAND» есть на статуэтке 1873 года и на флаконе 1911 года. Верхней границы источники не дают.",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "tp_copeland",
+          "locator": "таблица марок, строка 1",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Standard impressed mark found on earthenware, porcelain and especially the parian figures and groups popularized by this firm. c.1847+"
+        },
+        {
+          "source": "tp_copeland",
+          "locator": "таблица марок",
+          "supports": [
+            "description"
+          ],
+          "quote": "impressed word \"COPELAND\" in curved form without a crown above. c. 1850-67"
+        },
+        {
+          "source": "vam_O344644",
+          "locator": "раздел Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "'Copyright reserved, Copeland', and 'L/73' (for July 1873), impressed"
+        },
+        {
+          "source": "vam_O100760",
+          "locator": "раздел Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "impressed mark 'COPELAND'"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 725",
+          "supports": [
+            "years"
+          ],
+          "quote": "The marks that follow have been used by the firm from 1847 to the present date."
+        }
+      ],
+      "verification": "Нижняя граница 1847 — thepotteries и Чаффер (марки Копленда с 1847); примеры V&A 1873 и 1911. Верхняя граница не установлена.",
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "copeland-dvoynoe-c",
+      "name_ru": "Две скрещённые «C» и «COPELAND»",
+      "inscription_text": "COPELAND",
+      "inscription_translation_ru": "Копленд",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1850,
+      "year_to": 1890,
+      "is_approximate": true,
+      "period_text": "около 1850 — 1890",
+      "confidence": "medium",
+      "placement_ru": "На дне, печатная; встречается на фарфоре с росписью и позолотой.",
+      "description_ru": "Печатная марка из двух переплетённых букв «C» (Copeland) с фамилией «COPELAND». В Музее Виктории и Альберта она есть, например, на подсвечнике и на чашке с блюдцем, расписанных эмалями и золотом; на чашке марка напечатана зелёным. В отличие от оттиска «COPELAND» это печатный знак фабрики для фарфора с декором, а не для бисквитных статуэток. Иногда при печати выходили ошибки в фамилии — у V&A есть экземпляры с «COPERLAND».",
+      "dating_ru": "Музей Виктории и Альберта указывает годы употребления марки 1850–1890. Сами предметы с ней музей датирует от 1847 до 1871 года, так что вещь с этой маркой, скорее всего, середины — второй половины XIX века.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы марки — только V&A («factory mark in use from 1850-90» и «Mark in use by the factory 1850-90»); на других карточках V&A предметы с той же маркой датированы 1847–1871. Второго независимого источника с годами не найдено.",
+      "sort_order": 110,
+      "sources": [
+        {
+          "source": "vam_O1160496",
+          "locator": "раздел Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Double 'C' and 'COPELAND' - factory mark in use from 1850-90."
+        },
+        {
+          "source": "vam_O334935",
+          "locator": "раздел Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Double 'C' and 'COPELAND' in green - Mark in use by the factory 1850-90."
+        }
+      ],
+      "verification": "Только V&A (две карточки, 1850–90). Независимого подтверждения не найдено.",
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "datirovochnyy-ottisk-bukva-cifry",
+      "name_ru": "Дата-оттиск: буква месяца над двумя цифрами года",
+      "inscription_text": "например, J / 33",
+      "inscription_translation_ru": "январь 1933 года",
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1870,
+      "year_to": 1963,
+      "is_approximate": false,
+      "period_text": "1870 — 1963",
+      "confidence": "medium",
+      "placement_ru": "Вдавлен в массу, обычно на плоских предметах (блюдце, тарелка); на чашках, как правило, нет.",
+      "description_ru": "Небольшой оттиск из буквы над двумя цифрами. Буква — месяц: J — январь, F — февраль, M — март, A — апрель, Y — май, U — июнь, L — июль, T — август, S — сентябрь, O — октябрь, N — ноябрь, D — декабрь; цифры — две последние цифры года. Так, «T над 23» — август 1923 года, а у статуэтки «Ночь» в Музее Виктории и Альберта «L/73» означает июль 1873 года. Оттиск мелкий и легко теряется среди других цифр и букв — номеров рабочих, форм и узоров.",
+      "dating_ru": "Самый точный признак для вещей Копленда: даёт месяц и год. На фаянсе такие оттиски ставили с 1870 до 1957 года, на костяном фарфоре и массе fine stone — с 1870 до 1963 года. Считать датой можно только сочетание из одной буквы над двумя цифрами.",
+      "fakes_ru": null,
+      "confusions_ru": "На вещах Spode много других вдавленных букв и цифр — это не даты; бывший куратор музея предупреждает, что датой бывает только одна буква над двумя цифрами.",
+      "notes_ru": "Годы системы (1870–1963, для фаянса до 1957) — по Вуллискрофт; пример расшифровки «L/73» — V&A. До 1870 года, кроме серии 1860-х с неизвестным ключом, дата-оттисков не было; с 1963 по 1976 год — печатные буквы, своя серия для каждой массы.",
+      "sort_order": 120,
+      "sources": [
+        {
+          "source": "pw_dating",
+          "locator": "раздел «Datemarks»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "From 1870 to 1963 impressed datemarks were used - on earthenware from 1870 until 1957 and on bone china and fine stone from 1870 until 1963."
+        },
+        {
+          "source": "pw_dating",
+          "locator": "раздел «Datemarks»",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "These are usually on flat pieces, for example on a saucer but not on a cup."
+        },
+        {
+          "source": "pw_dating",
+          "locator": "подпись к иллюстрации",
+          "supports": [
+            "description"
+          ],
+          "quote": "Impressed datemark T over 23 for August 1923"
+        },
+        {
+          "source": "pw_dating",
+          "locator": "раздел «Datemarks»",
+          "supports": [
+            "description"
+          ],
+          "quote": "Remember other numbers and letters appear on pieces which are not datemarks so you have to be certain they appear as one letter above two numbers."
+        },
+        {
+          "source": "vam_O344644",
+          "locator": "раздел Marks and inscriptions",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "'Copyright reserved, Copeland', and 'L/73' (for July 1873), impressed"
+        }
+      ],
+      "verification": "Годы — Вуллискрофт; V&A подтверждает чтение (L/73 — июль 1873), но не границы системы.",
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "copeland-spode-england",
+      "name_ru": "Печатные марки «Copeland — Spode» со словом «England»",
+      "inscription_text": "COPELAND / SPODE / ENGLAND; Spode's Italian",
+      "inscription_translation_ru": "Копленд — Споуд — Англия",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [],
+      "year_from": 1891,
+      "year_to": 1970,
+      "is_approximate": true,
+      "period_text": "около 1891 — 1970",
+      "confidence": "medium",
+      "placement_ru": "На обороте, печатная; нередко с оттисками «COPELAND», «ENGLAND» и дата-оттиском.",
+      "description_ru": "Группа печатных марок конца XIX — XX века, в которых фамилия Копленд соседствует с именем Spode и словом «England»: печать с надписью «Copeland, late Spode», марки «Copeland Spode England» и овальная марка «Spode's Italian» на одноимённом синем узоре. Имя Spode здесь — уже торговая марка, а не фамилия владельцев: Копленды подчёркивали преемственность с прославленной фабрикой а название «Spode's Italian» отличало их узор от подражаний. Рисунок марок много раз менялся: за всю историю фабрики их набралось несколько сотен.",
+      "dating_ru": "Слово «England» и имя Spode в печатной марке Копленда указывают на время примерно с 1891 года до переименования фирмы в Spode Ltd в 1970 году. Овальная марка узора «Italian» держалась почти без изменений весь этот срок, поэтому точнее датировать по дата-оттиску (буква над двумя цифрами, до 1963 года) и по форме предмета.",
+      "fakes_ru": null,
+      "confusions_ru": "Слова «late Spode» встречаются и в более ранних марках: Чаффер помещает «Copeland late Spode» среди марок, которыми фирма пользовалась с 1847 года. Без слова «England» такую марку нельзя автоматически относить к 1891 году и позже.",
+      "notes_ru": "thepotteries.org: имя Spode вводится в марки с 1890 года; Вуллискрофт: овальная марка «Spode's Italian» — около 1891–1970; V&A: печать «COPELAND, late Spode» с оттиском «ENGLAND» на флаконе 1911 года. Чаффер же относит «Copeland late Spode» к маркам с 1847 года — то есть само «late Spode» начинается раньше 1890 года. Достоверность средняя.",
+      "sort_order": 130,
+      "sources": [
+        {
+          "source": "pw_italian",
+          "locator": "подпись к иллюстрации 1 и абзац о ней",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Probably introduced in about 1891 it was used until 1970."
+        },
+        {
+          "source": "pw_italian",
+          "locator": "абзац о марке «Italian»",
+          "supports": [
+            "description"
+          ],
+          "quote": "they often incorporated the Spode name to perpetuate the brand and use it for marketing purposes sometimes prefixing pattern names with the word"
+        },
+        {
+          "source": "tp_copeland",
+          "locator": "таблица марок",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "From 1890 onwards the name of SPODE was introduced to the marks. With and without the name COPELAND."
+        },
+        {
+          "source": "vam_O100760",
+          "locator": "раздел Marks and inscriptions; дата предмета 1911",
+          "supports": [
+            "description"
+          ],
+          "quote": "printed in a seal 'COPELAND, late Spode'"
+        },
+        {
+          "source": "vam_O100760",
+          "locator": "раздел Marks and inscriptions",
+          "supports": [
+            "dating"
+          ],
+          "quote": "impressed mark 'ENGLAND'"
+        },
+        {
+          "source": "pw_owners",
+          "locator": "подпись к снимку марки",
+          "supports": [
+            "description"
+          ],
+          "quote": "Copeland Spode England backstamp 1923"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 725",
+          "supports": [
+            "description"
+          ],
+          "quote": "The marks that follow have been used by the firm from 1847 to the present date."
+        },
+        {
+          "source": "pw_dating",
+          "locator": "раздел о марках",
+          "supports": [
+            "description"
+          ],
+          "quote": "Spode used hundreds of different styles of backstamps in its nearly 250 year history."
+        },
+        {
+          "source": "smt_cop2",
+          "locator": "абзац о печатных узорах",
+          "supports": [
+            "description"
+          ],
+          "quote": "‘Spode’s Italian’ (so named to distinguish Spode’s product from its imitators)"
+        }
+      ],
+      "verification": "Вуллискрофт (около 1891–1970) и thepotteries (с 1890) согласны о начале; Чаффер показывает «late Spode» уже с 1847 — расхождение отмечено.",
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "spode-logotip-sutherland-hawes",
+      "name_ru": "Красный логотип «Spode» 1970 года",
+      "inscription_text": "Spode",
+      "inscription_translation_ru": "Споуд",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1970,
+      "year_to": 2009,
+      "is_approximate": false,
+      "period_text": "1970 — 2009",
+      "confidence": "medium",
+      "placement_ru": "На обороте, печатная, вместе с названием узора и массы.",
+      "description_ru": "Слово «Spode» в «готическом» начертании, красным цветом. Логотип заказали дизайнеру Джону Сазерленду-Хоузу к условному двухсотлетию фирмы в 1970 году, когда компания снова стала называться Spode Limited. Образцом послужили красные рукописные марки «Spode» начала XIX века и их позднейшие печатные переработки. Логотип ставили не только на посуду, но и на упаковку, бланки и вывески. На посуде он соседствует с названием узора, массы (Fine Bone China, Fine Stone) и печатной буквой года.",
+      "dating_ru": "Указывает на 1970 год и позже, до закрытия фабрики в Стоке. Точнее помогает буква года в марке: с 1976 года — общая для всех масс, A–N для 1976–1989, P–W для 1990–1997 (буквы O и X не использовались), Y–Z для 1998–1999, с 2000 года — A0, A1 и так далее.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы — Вуллискрофт: введён в 1970 году, использовался до закрытия фабрики в 2009. Музей Spode подтверждает переименование в Spode Limited в 1970 году, но фабрику называет закрытой в 2008 году. С 2009 года марку Spode выпускает Portmeirion; её нынешние марки здесь не описываются.",
+      "sort_order": 140,
+      "sources": [
+        {
+          "source": "pw_logo",
+          "locator": "подпись к первой иллюстрации",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The famous red Spode logo was introduced, in its well-known design, in 1970."
+        },
+        {
+          "source": "pw_logo",
+          "locator": "абзац о дизайнере",
+          "supports": [
+            "description"
+          ],
+          "quote": "Taking inspiration from the early 19th century red painted Spode marks plus later printed adaptations he produced the 'Gothic' style logo in red which became world famous."
+        },
+        {
+          "source": "pw_logo",
+          "locator": "абзац о бренде",
+          "supports": [
+            "years"
+          ],
+          "quote": "From 1970 the Sutherland-Hawes Spode logo design was used exclusively, lasting until the closure of the factory in 2009."
+        },
+        {
+          "source": "smt_second",
+          "locator": "абзац 1",
+          "supports": [
+            "years"
+          ],
+          "quote": "In 1970 the name of the company was changed to Spode Limited to honour the founder."
+        },
+        {
+          "source": "pw_dating",
+          "locator": "раздел «Datemarks»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "By 1976 the date letters were the same for bone china, fine stone and earthenware starting at A as follows:"
+        },
+        {
+          "source": "pw_dating",
+          "locator": "раздел «Datemarks»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "In 2000 a new series of letters began."
+        }
+      ],
+      "verification": "Вуллискрофт — 1970–2009; музей Spode — переименование в 1970, закрытие фабрики в 2008. Дата закрытия расходится на год.",
+      "clues": [],
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}
