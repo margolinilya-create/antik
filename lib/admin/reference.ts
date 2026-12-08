@@ -8,6 +8,8 @@ export const CLUE_TEMPLATE = "/(storefront)/marki/priznaki/[slug]";
 // Название марки видно и на витрине галереи: «Клеймо» в карточке предмета, «Марки и клейма» у бренда.
 export const ITEM_TEMPLATE = "/(storefront)/item/[slug]";
 export const MAKER_TEMPLATE = "/(storefront)/maker/[slug]";
+// Словарь (/slovar): источники у него общие со справочником марок.
+export const GLOSSARY_TEMPLATE = "/(storefront)/slovar/[term]";
 
 export interface ReferencePaths {
   /** Для revalidatePath: адреса и шаблоны страниц. */
@@ -58,6 +60,15 @@ export function cluePaths(p: { slug: string; oldSlug?: string | null; published:
   return {
     revalidate: uniq(["/marki/priznaki", current, old, "/sitemap.xml", MARK_TEMPLATE, "/admin/clues"]),
     ping: p.published ? uniq([current, "/marki/priznaki", old]) : [],
+  };
+}
+
+export function glossaryPaths(p: { slug: string; oldSlug?: string | null; published: boolean }): ReferencePaths {
+  const current = `/slovar/${p.slug}`;
+  const old = p.oldSlug && p.oldSlug !== p.slug ? `/slovar/${p.oldSlug}` : null;
+  return {
+    revalidate: uniq(["/slovar", current, old, "/sitemap.xml", "/admin/glossary"]),
+    ping: p.published ? uniq([current, "/slovar", old]) : [],
   };
 }
 

@@ -15,6 +15,7 @@ const NAV = [
   { href: "/admin/marks", label: "Марки" },
   { href: "/admin/factories", label: "Фабрики" },
   { href: "/admin/clues", label: "Надписи" },
+  { href: "/admin/glossary", label: "Словарь" },
   { href: "/admin/sources", label: "Источники" },
 ];
 

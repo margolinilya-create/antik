@@ -35,7 +35,7 @@ vi.mock("@/lib/supabase/server", () => {
   return { createClient: async () => ({ from: () => query() }) };
 });
 
-import { createSource, deleteSource } from "@/app/(admin)/admin/sources/actions";
+import { createSource, deleteSource, updateSource } from "@/app/(admin)/admin/sources/actions";
 import { deleteClue, saveClue, setClueStatus } from "@/app/(admin)/admin/clues/actions";
 
 const form = (fields: Record<string, string>) => {
@@ -72,10 +72,16 @@ describe("источники", () => {
     expect(revalidatePath).toHaveBeenCalledWith("/admin/sources");
   });
 
+  it("правка источника сбрасывает и страницы терминов словаря (источник общий)", async () => {
+    queue.push({ count: 1 });
+    expect(await updateSource({}, form({ id: ID, title: "Röntgen", kind: "book", reliability: "authoritative" }))).toEqual({ ok: true });
+    expect(revalidatePath).toHaveBeenCalledWith("/(storefront)/slovar/[term]", "page");
+  });
+
   it("используемый источник не удаляется: число ссылок в тексте, в журнал не пишем", async () => {
     queue.push({ error: { code: "23503", message: "Источник используется", details: "3" } });
     expect(await deleteSource(ID)).toEqual({
-      error: "Источник используется (3 ссылки) — сначала уберите его из марок, фабрик и надписей.",
+      error: "Источник используется (3 ссылки) — сначала уберите его из марок, фабрик, надписей и терминов словаря.",
     });
     expect(logError).not.toHaveBeenCalled();
   });

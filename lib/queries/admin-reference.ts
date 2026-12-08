@@ -463,3 +463,87 @@ export async function getFactoryForEdit(id: string): Promise<AdminFactory | null
     })),
   };
 }
+
+// --- Словарь (/slovar, 0032) ------------------------------------------------------------------
+
+export interface AdminGlossaryRow {
+  id: string;
+  slug: string;
+  term_ru: string;
+  status: ReferenceStatus;
+  body_length: number;
+  source_count: number;
+}
+
+export async function listAdminGlossary(): Promise<AdminGlossaryRow[]> {
+  if (!isSupabaseConfigured) return [];
+  const supabase = await createClient();
+  const rows = must(
+    "listAdminGlossary",
+    (await supabase
+      .from("glossary_terms")
+      .select("id, slug, term_ru, status, body_ru, sources:glossary_sources(source_id)")
+      .order("term_ru")
+      .order("id")) as QueryResult<Row[]>,
+  );
+  return rows.map((r) => ({
+    id: r.id as string,
+    slug: r.slug as string,
+    term_ru: r.term_ru as string,
+    status: r.status as ReferenceStatus,
+    body_length: ((r.body_ru as string | null) ?? "").trim().length,
+    source_count: arr(r.sources).length,
+  }));
+}
+
+export interface AdminGlossaryTerm {
+  id: string;
+  slug: string;
+  term_ru: string;
+  term_original: string | null;
+  short_def_ru: string | null;
+  body_ru: string | null;
+  material_id: string | null;
+  technique_id: string | null;
+  status: ReferenceStatus;
+  verified_at: string | null;
+  seo_title: string | null;
+  seo_description: string | null;
+  sort_order: number;
+  updated_at: string;
+  sources: AdminSourceLink[];
+}
+
+export async function getGlossaryTermForEdit(id: string): Promise<AdminGlossaryTerm | null> {
+  if (!isSupabaseConfigured) return null;
+  const supabase = await createClient();
+  const r = mustMaybe(
+    "getGlossaryTermForEdit",
+    (await supabase
+      .from("glossary_terms")
+      .select(`*, sources:glossary_sources(${SOURCE_EMBED})`)
+      .eq("id", id)
+      .maybeSingle()) as QueryResult<Row | null>,
+  );
+  if (!r) return null;
+  return { ...(r as unknown as AdminGlossaryTerm), sources: toSourceLinks(r.sources) };
+}
+
+export interface TaxonomyOption {
+  id: string;
+  name_ru: string;
+}
+
+/** Материалы и техники каталога — для привязки термина словаря. */
+export async function listMaterialAndTechniqueOptions(): Promise<{ materials: TaxonomyOption[]; techniques: TaxonomyOption[] }> {
+  if (!isSupabaseConfigured) return { materials: [], techniques: [] };
+  const supabase = await createClient();
+  const [materials, techniques] = await Promise.all([
+    supabase.from("materials").select("id, name_ru").order("sort_order").order("name_ru").order("id"),
+    supabase.from("techniques").select("id, name_ru").order("sort_order").order("name_ru").order("id"),
+  ]);
+  return {
+    materials: must("listMaterialOptions", materials as QueryResult<TaxonomyOption[]>),
+    techniques: must("listTechniqueOptions", techniques as QueryResult<TaxonomyOption[]>),
+  };
+}

@@ -193,3 +193,21 @@ export const makerRelationSchema = z.object({
 });
 
 export type MakerRelationInput = z.infer<typeof makerRelationSchema>;
+
+const optionalUuid = (message: string) => z.preprocess(blankToNull, uuid(message).nullable());
+
+/** Термин словаря (/slovar, 0032). Статус меняет отдельное действие. */
+export const glossaryTermSchema = z.object({
+  term_ru: z.string().trim().min(1, "Укажите термин").max(200, "Термин: не длиннее 200 символов"),
+  slug: slugField,
+  term_original: text(200, "Оригинальное название"),
+  short_def_ru: text(300, "Краткое определение"),
+  body_ru: text(20000, "Текст"),
+  material_id: optionalUuid("Материал: выберите из списка"),
+  technique_id: optionalUuid("Техника: выберите из списка"),
+  seo_title: text(120, "SEO title"),
+  seo_description: text(300, "SEO description"),
+  sort_order: sortOrder,
+});
+
+export type GlossaryTermInput = z.infer<typeof glossaryTermSchema>;

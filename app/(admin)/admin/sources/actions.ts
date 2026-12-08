@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { isUuid } from "@/lib/admin/ids";
-import { CLUE_TEMPLATE, FACTORY_TEMPLATE, MARK_TEMPLATE } from "@/lib/admin/reference";
+import { CLUE_TEMPLATE, FACTORY_TEMPLATE, GLOSSARY_TEMPLATE, MARK_TEMPLATE } from "@/lib/admin/reference";
 import { NO_ACCESS, adminSession, failed, invalid } from "@/lib/admin/reference-server";
 import { errorCode } from "@/lib/log-code";
 import { sourceSchema } from "@/lib/validation/reference";
@@ -39,7 +39,7 @@ function parse(fd: FormData) {
 
 function revalidateSources() {
   revalidatePath("/admin/sources");
-  for (const t of [MARK_TEMPLATE, FACTORY_TEMPLATE, CLUE_TEMPLATE]) revalidatePath(t, "page");
+  for (const t of [MARK_TEMPLATE, FACTORY_TEMPLATE, CLUE_TEMPLATE, GLOSSARY_TEMPLATE]) revalidatePath(t, "page");
 }
 
 export async function createSource(_prev: ActionState, fd: FormData): Promise<ActionState> {
@@ -79,7 +79,7 @@ export async function deleteSource(id: string): Promise<ActionState> {
     if (errorCode(error) === "23503") {
       const n = Number.parseInt(String((error as { details?: unknown }).details ?? ""), 10);
       const uses = Number.isFinite(n) && n > 0 ? ` (${linkCount(n)})` : "";
-      return { error: `Источник используется${uses} — сначала уберите его из марок, фабрик и надписей.` };
+      return { error: `Источник используется${uses} — сначала уберите его из марок, фабрик, надписей и терминов словаря.` };
     }
     return failed("deleteSource", error);
   }

@@ -44,6 +44,19 @@ export const CLUE_FORM_FIELDS = [
   "seo_description",
 ] as const;
 
+export const GLOSSARY_FORM_FIELDS = [
+  "term_ru",
+  "slug",
+  "term_original",
+  "short_def_ru",
+  "body_ru",
+  "material_id",
+  "technique_id",
+  "sort_order",
+  "seo_title",
+  "seo_description",
+] as const;
+
 export const FACTORY_FORM_FIELDS = [
   "kind",
   "name_original",

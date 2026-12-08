@@ -255,7 +255,7 @@ const glossary = () => ({
         { source: "bre", locator: "статья", supports: ["definition"], quote: "Бисквит — неглазурованный фарфор." },
         { source: "vam", locator: "Biscuit", supports: ["identification"], quote: "Unglazed porcelain." },
       ],
-      related: [],
+      related: [] as string[],
     },
   ],
 });
