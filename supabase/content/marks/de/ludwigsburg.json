@@ -1,0 +1,1335 @@
+{
+  "maker": {
+    "slug": "ludwigsburg",
+    "name_ru": "Людвигсбургская фарфоровая мануфактура",
+    "name_original": "Porzellan-Manufaktur Ludwigsburg",
+    "kind": "factory",
+    "country_code": "DE",
+    "city": "Людвигсбург",
+    "active_from": 1758,
+    "active_to": 2016
+  },
+  "history_ru": "## Герцогская мануфактура\nФарфоровое производство в Людвигсбурге, резиденции герцогов Вюртембергских близ Штутгарта, стало государственным делом в 1758 году: декретом от 5 апреля герцог Карл Евгений взял на себя фабрику, которую двумя годами раньше начал устраивать инженер-капитан Хеккер. Техническую сторону доверили арканисту Йозефу Якобу Ринглеру, работавшему до того в Вене и под Мюнхеном; директором его назначили 16 февраля 1759 года, и он прослужил мануфактуре около сорока лет. Место было неудобным: своей пригодной глины не нашлось, каолин приходилось везти из-под Пассау, не хватало и дров. Поэтому черепок людвигсбургского фарфора даже в лучшие годы бывает сероватым. Рядом работала фаянсовая фабрика, доходы которой должны были покрывать убытки фарфоровой.\n\n## Расцвет\nС переездом двора в Людвигсбург дела пошли в гору: в 1766 году на мануфактуре числилось 154 работника и художника. Главным живописцем с 1759 по 1779 год был Готлиб Фридрих Ридель, выходец из Мейсена; ему приписывают и рельефный «чешуйчатый» узор, ставший приметой людвигсбургской посуды. Модели для фигур делали придворные скульпторы, прежде всего Иоганн Кристиан Вильгельм Бейер. Но уже через год после возвращения двора в Штутгарт число работников упало до 81.\n\n## Упадок и закрытие\nПосле смерти Карла Евгения в 1793 году мануфактура слабела. Последний подъём пришёлся на правление Фридриха — сначала герцога, потом курфюрста и с 1806 года короля, — который привлёк французских мастеров. Король умер 30 октября 1816 года, а 11 октября 1824 года декретом его преемника Вильгельма I мануфактуру упразднили; запасы и оборудование распродали в декабре того же года.\n\n## Марки старой мануфактуры\nМарку писали синей краской под глазурью. Главный знак — два скрещённых «C» герцога Карла, с герцогской короной или без неё; из-за короны этот фарфор за границей называли «кроненбургским». При Людвиге Евгении (1793–1795) ставили «L» под короной, при короле Фридрихе — вензель «FR», при Вильгельме I — «WR». На посуде встречается и герб Вюртемберга: щит с тремя оленьими рогами или один рог.\n\n## Возрождение в XX веке\nПопытки воспользоваться старым именем начались ещё до Первой мировой войны. Фабрике в Шорндорфе в 1918 году разрешили ставить старые марки с добавлением букв «WPM»; основанная в 1919 году в Людвигсбурге фирма «Alt-Ludwigsburg» к герцогской мануфактуре отношения не имела и просуществовала до 1927 года. Права на марку в 1926 году купил Отто Ваннер-Брандт — издатель альбома изделий старой мануфактуры (1906). Новое производство он открыл только после Второй мировой войны: дворцовое управление называет 1947 год, Земельный музей Вюртемберга — 1948-й. С 1967 года мануфактура работала в Людвигсбургском дворце и повторяла старые формы и росписи вручную. В 2004 году контрольный пакет перешёл к группе «Egana Goldpfeil», в августе 2008 года мануфактура объявила о несостоятельности, с 2009 года работала под названием «Schlossmanufaktur Ludwigsburg». В 2016 году производство прекратили, а фирму ликвидировали. Исторический людвигсбургский фарфор показывает Музей керамики в Людвигсбургском дворце — филиал Земельного музея Вюртемберга.",
+  "history_sources": [
+    {
+      "source": "schnorr1912",
+      "locator": "с. 191, глава «Die Manufaktur zu Ludwigsburg seit 1758»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Durch Dekret vom 5. April 1758 wurde die zwei Jahre früher vom Ingenieurkapitän Häcker in Ludwigsburg bei Stuttgart begründete Fabrik vom Herzog übernommen."
+    },
+    {
+      "source": "ssg",
+      "locator": "вводный абзац",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1758, Duke Carl Eugen von Württemberg established a porcelain factory in Ludwigsburg."
+    },
+    {
+      "source": "pfeiffer1906",
+      "locator": "статья Б. Пфайффера, раздел II, «Einrichtung und Betrieb. — Ringler»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Ringler wurde am 16. Februar 1759 zum Direktor der Manufaktur zu Ludwigsburg ernannt."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 191",
+      "supports": [
+        "history"
+      ],
+      "quote": "Ringler hat der Ludwigsburger Manufaktur 40 Jahre hindurch seine Dienste gewidmet."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 191",
+      "supports": [
+        "history"
+      ],
+      "quote": "Die heimische Porzellanerde hatte sich bei früheren Versuchen als gänzlich unbrauchbar erwiesen, und so war man genötigt, das Kaolin aus Hafnerzell bei Passau herbeizuschaffen."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 191",
+      "supports": [
+        "history"
+      ],
+      "quote": "Neben der Porzellanmanufaktur wurde eine Fayencefabrik betrieben, deren Überschüsse die Unkosten der Porzellanfabrikation decken sollten."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 191",
+      "supports": [
+        "history"
+      ],
+      "quote": "Im Jahre 1766 beschäftigte sie nicht weniger als 154 Arbeiter und Künstler, aber bereits ein Jahr, nachdem der Hof wieder nach Stuttgart zurückverlegt worden war, sank die Zahl auf 81."
+    },
+    {
+      "source": "ssg",
+      "locator": "раздел «Creations of the highest quality»",
+      "supports": [
+        "history"
+      ],
+      "quote": "For a good 20 years, between 1759 and 1779, Gottlieb Friedrich Riedel (1724–1784) was the head painter for the factory."
+    },
+    {
+      "source": "ssg",
+      "locator": "раздел «Creations of the highest quality»",
+      "supports": [
+        "history"
+      ],
+      "quote": "He also created the famous scale pattern that became the trademark of the Ludwigsburg factory."
+    },
+    {
+      "source": "ssg",
+      "locator": "раздел «Court sculptors included»",
+      "supports": [
+        "history"
+      ],
+      "quote": "The figures by Johann Christian Wilhelm Beyer (1725–1796) are some of the most important creations to come from the Ludwigsburg porcelain inventory."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 191–192",
+      "supports": [
+        "history"
+      ],
+      "quote": "Seit dem Tode des Herzogs Karl Eugen (1793) geriet die Manufaktur mehr und mehr in Verfall."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 192",
+      "supports": [
+        "history"
+      ],
+      "quote": "doch blieb der erwartete Erfolg aus und man entschloß sich 1824 zur Auflösung der Fabrik."
+    },
+    {
+      "source": "pfeiffer1906",
+      "locator": "статья Б. Пфайффера, раздел III «Kurfürsten- und Königszeit (1803—1824)»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Aber König Friedrich, der die Fabrik durch planmässige Fürsorge, durch so viele mit Geldopfern verknüpfte Massnahmen gefördert hatte, schied am 30. Oktober 1816 aus dem Leben."
+    },
+    {
+      "source": "pfeiffer1906",
+      "locator": "статья Б. Пфайффера, раздел III, конец",
+      "supports": [
+        "history"
+      ],
+      "quote": "erfolgte durch Dekret des Königs Wilhelm d. d. Stuttgart 11. Oktober 1824 die Aufhebung."
+    },
+    {
+      "source": "pfeiffer1906",
+      "locator": "статья Б. Пфайффера, раздел II, абзац о фабричных марках",
+      "supports": [
+        "history",
+        "description"
+      ],
+      "quote": "weshalb dieses Porzellan im Ausland, besonders in Holland, oft nur unter dem seltsamen Namen „Kronenburger“ ging."
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [2] Herzoglich-Königliche Porzellan-Manufaktur Ludwigsburg",
+      "supports": [
+        "history"
+      ],
+      "quote": "It was in 1918 even allowed to use the old marks, but had to add the initials WPM for Württembergische Porzellanmanufaktur as to not confuse potential customers."
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [2]",
+      "supports": [
+        "history"
+      ],
+      "quote": "Business however was short-lived, they decided to go into liquidation on 1925-06-18 and were removed from the trade register in 1927."
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [3] Porzellan-Manufaktur Ludwigsburg GmbH",
+      "supports": [
+        "history"
+      ],
+      "quote": "Otto Wanner-Brandt in 1926 purchased the trademark rights for a period of fifty years, however it took him until 1948 before he was able to re-establish the Ludwigbsburg factory."
+    },
+    {
+      "source": "ssg",
+      "locator": "раздел «The porcelain factory to 2016»",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1947, Otto Wanner-Brandt revived the Ludwigsburg porcelain factory and in 1971 it became a GmbH."
+    },
+    {
+      "source": "lmw_29039",
+      "locator": "описание предмета",
+      "supports": [
+        "history"
+      ],
+      "quote": "Katharina war die Frau von Otto Wanner-Brandt, der die Ludwigsburger Porzellanmanufaktur in ihrer letzten Form 1948 wiederbegründet hatte."
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [3]",
+      "supports": [
+        "history"
+      ],
+      "quote": "especially notable in this context is the 1967 relocation of the factory to its location in the Ludwigsburg castle."
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [3]",
+      "supports": [
+        "history"
+      ],
+      "quote": "The Egana Goldpfeil holding (a group concentrating on luxury goods manufacturers) in 2004 took over 87.5 percent of shares while the remaining 12.5 percent remained in the hands of the city of Ludwigsburg."
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [3]–[4]",
+      "supports": [
+        "history"
+      ],
+      "quote": "On 2009-02-16 the factory was taken over by the Lucas AG (a Russian investment group registered in Switzerland) and renamed to Schlossmanufaktur Ludwigsburg GmbH."
+    },
+    {
+      "source": "ssg",
+      "locator": "раздел «The porcelain factory to 2016»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Still, the Ludwigsburg porcelain factory's 250-year history finally came to an end in 2016 due to a lack of demand for fine porcelain. Production was stopped and the factory was dissolved."
+    },
+    {
+      "source": "lmw_29039",
+      "locator": "раздел «Laufende Ausstellungen»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Das Keramikmuseum in Schloss Ludwigsburg wurde 2004 als Zweigmuseum des Landesmuseums Württemberg eröffnet."
+    }
+  ],
+  "sources": [
+    {
+      "key": "pfeiffer1906",
+      "title": "Album der Erzeugnisse der ehemaligen württembergischen Manufaktur Alt-Ludwigsburg, nebst kunstgeschichtlicher Abhandlung von Bertold Pfeiffer",
+      "author": "Otto Wanner-Brandt (изд.), Bertold Pfeiffer",
+      "year": 1906,
+      "publisher": "Otto Wanner-Brandt, Stuttgart",
+      "url": "https://archive.org/details/gri_33125012030082",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "schnorr1912",
+      "title": "Porzellan der europäischen Fabriken des 18. Jahrhunderts",
+      "author": "Ludwig Schnorr von Carolsfeld",
+      "year": 1912,
+      "publisher": "Richard Carl Schmidt & Co., Berlin",
+      "url": "https://archive.org/details/porzellandereuro00schn",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "chaffers1912",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain",
+      "author": "William Chaffers (ред. F. Litchfield, R. L. Hobson, J. Brinckmann)",
+      "year": 1912,
+      "publisher": "Reeves and Turner, London",
+      "url": "https://archive.org/details/marksmonogra00chaf",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "graesse1919",
+      "title": "Führer für Sammler von Porzellan und Fayence, Steinzeug, Steingut usw.",
+      "author": "J. G. Th. Graesse, F. Jaennicke, E. Zimmermann",
+      "year": 1919,
+      "publisher": "R. C. Schmidt, Berlin",
+      "url": "https://archive.org/details/fhrerfrsammlervo00grss",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "burton1909",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "William Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan and Co., London",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "ssg",
+      "title": "The porcelain factory. White gold for the duke",
+      "author": null,
+      "year": null,
+      "publisher": "Staatliche Schlösser und Gärten Baden-Württemberg, Residenzschloss Ludwigsburg",
+      "url": "https://www.schloss-ludwigsburg.de/en/interesting-amusing/collections/the-porcelain-factory",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "lmw_60241",
+      "title": "Untertasse, Porzellan-Manufaktur Ludwigsburg, 1770–1775 (Inv. 2020-22)",
+      "author": "Sarah Dolde",
+      "year": null,
+      "publisher": "Landesmuseum Württemberg (museum-digital)",
+      "url": "https://bawue.museum-digital.de/object/60241",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "lmw_60229",
+      "title": "Teller, tief, Ludwigsburg, 1782–1800 (Inv. 2020-6)",
+      "author": "Sarah Dolde",
+      "year": null,
+      "publisher": "Landesmuseum Württemberg (museum-digital)",
+      "url": "https://bawue.museum-digital.de/object/60229",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "lmw_124787",
+      "title": "Empire-Kanne mit Blumenmotiv und Goldbändern (Inv. 2022-42)",
+      "author": "Vivien Schiefer",
+      "year": null,
+      "publisher": "Landesmuseum Württemberg (museum-digital)",
+      "url": "https://bawue.museum-digital.de/object/124787",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "lmw_124784",
+      "title": "Tasse mit Untertasse in Camaieumalerei, 1806–1810 (Inv. 2022-45 a-b)",
+      "author": "Vivien Schiefer",
+      "year": null,
+      "publisher": "Landesmuseum Württemberg (museum-digital)",
+      "url": "https://bawue.museum-digital.de/object/124784",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "lmw_124785",
+      "title": "Handbemalte Tasse mit Untertasse und persönlicher Widmung, 1818 (Inv. 2022-44 a-b)",
+      "author": "Vivien Schiefer",
+      "year": null,
+      "publisher": "Landesmuseum Württemberg (museum-digital)",
+      "url": "https://bawue.museum-digital.de/object/124785",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "lmw_124783",
+      "title": "Tasse mit Untertasse und Ortsansicht (Inv. 2022-46 a-b)",
+      "author": "Vivien Schiefer",
+      "year": null,
+      "publisher": "Landesmuseum Württemberg (museum-digital)",
+      "url": "https://bawue.museum-digital.de/object/124783",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "lmw_29039",
+      "title": "Teekanne mit Ansicht der Ludwigsburger Manufaktur (Inv. 1997-127)",
+      "author": "Saskia Watzl",
+      "year": null,
+      "publisher": "Landesmuseum Württemberg (museum-digital)",
+      "url": "https://bawue.museum-digital.de/object/29039",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o9333",
+      "title": "Teacup and saucer, Ludwigsburg porcelain factory, ca. 1759-1763 (C.1592&A-1919)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O9333/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o163619",
+      "title": "Cup and cover, Ludwigsburg porcelain factory, probably 1780s (CIRC.785&A-1956)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O163619/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o334025",
+      "title": "Fiddle player, Ludwigsburg porcelain factory, 1763 (C.674-1917)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334025/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o333997",
+      "title": "Figure group, Ludwigsburg porcelain factory, ca. 1770 (C.94-1927)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O333997/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o342199",
+      "title": "Figure, reproduction of a Ludwigsburg dancing figure, before 1846 (532-1905)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O342199/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o307221",
+      "title": "Coffee pot and cover, Ludwigsburg porcelain factory, second half of 18th century (53&A-1872)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O307221/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o334417",
+      "title": "Cup and saucer, Ludwigsburg porcelain factory, middle of 18th century (C.45&A-1915)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334417/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o342179",
+      "title": "Figure of Augustus Caesar, Ludwigsburg porcelain factory, 19th century (C.313-1916)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O342179/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o334429",
+      "title": "Coffee cup and saucer, Ludwigsburg porcelain factory, 1806-1816 (C.427&A-1918)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334429/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "pmm",
+      "title": "Ludwigsburg (01): Ludwigsburger Porzellan-Fabrik … Schlossmanufaktur Ludwigsburg GmbH",
+      "author": "C. S. Marshall",
+      "year": null,
+      "publisher": "PM&M — PorcelainMarksAndMore.com",
+      "url": "https://www.porcelainmarksandmore.com/germany/baden/ludwigsburg-01/",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "theoldstuff",
+      "title": "Ludwigsburg marks",
+      "author": null,
+      "year": null,
+      "publisher": "theoldstuff.com",
+      "url": "https://www.theoldstuff.com/en/porcelain-marks/category/390-ludwigsburg-marks",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "dvoynoe-c-pod-gertsogskoy-koronoy",
+      "name_ru": "Двойное «C» под герцогской короной",
+      "inscription_text": "CC",
+      "inscription_translation_ru": "вензель герцога Карла (Carl) Евгения Вюртембергского",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1759,
+      "year_to": 1806,
+      "is_approximate": true,
+      "period_text": "с первых лет мануфактуры (около 1759) до 1806 года",
+      "confidence": "medium",
+      "placement_ru": "Писалась синей краской под глазурью на дне посуды; у фигур — на нижней стороне подставки или внутри полости. Рядом часто стоят метки живописцев краской и вдавленные или процарапанные буквы и цифры формовщиков.",
+      "description_ru": "Главная марка старой Людвигсбургской мануфактуры: две буквы «C», одна из которых зеркальная, переплетены так, что образуют подобие вытянутого овала, а над ними — высокая герцогская корона (Herzogshut) с крестом. Буквы — начальная литера имени герцога Карла Евгения, основателя мануфактуры. Марку писали от руки кобальтом под глазурью, поэтому её рисунок сильно меняется от предмета к предмету: корона то подробная, с дужками и жемчугом, то сведена к нескольким мазкам. Из-за короны людвигсбургский фарфор за границей называли «кроненбургским». Земельный музей Вюртемберга считает корону знаком качества: лучшие по формовке и росписи вещи помечены «CC» под короной, более простые — «CC» без короны, худшие не помечены вовсе.",
+      "dating_ru": "Сама по себе марка указывает только на время от начала выпуска до 1806 года: вензель Карла Евгения продолжали ставить и после смерти герцога в 1793 году. Варианты с короной и без неё существовали одновременно, и ни один из них не говорит о времени изготовления. Внутри этого полувека предмет датируют по форме, росписи и меткам мастеров.",
+      "fakes_ru": "Чафферс предупреждал о ловких подделках старых людвигсбургских групп и фигур с маркой, в точности повторяющей подлинную. В Музее Виктории и Альберта хранятся повторения людвигсбургских танцоров, купленные в 1846 году, с синим двойным «C» под короной. Мануфактура, возрождённая в XX веке, ставила тот же знак с надписью «Ludwigsburg», а для особых выпусков — и без надписи.",
+      "confusions_ru": "Два «C» под графской короной — марка Нидервиллера (Лотарингия), а не Людвигсбурга. С 1947 года новая мануфактура, по справочнику PM&M, зарегистрировала для особых выпусков и рисунки старых марок: «CC» под короной, «L» под короной, «L» над щитом, вензели «FR» и «WR» под короной. Поэтому сам рисунок марки ещё не доказывает XVIII или начало XIX века.",
+      "notes_ru": "Конец периода: Пфайффер (1906), Чафферс (1912) и Грессе (1919) пишут, что вензель «CC» ставили до 1806 года; справочники PM&M и theoldstuff ограничивают марку правлением Карла Евгения (до 1793). Начало: мануфактура основана в 1758 году, самый ранний предмет с этой маркой в Музее Виктории и Альберта датирован около 1759–1763; PM&M начинает ряд марок с 1759 года. У Бёртона и Хобсона марка дана без дат, только годы мануфактуры (1758–1824).",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "pfeiffer1906",
+          "locator": "статья Б. Пфайффера, раздел II, абзац о фабричных марках; таблица «Fabrik-Marken», с. V",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Das Fabrikzeichen wurde unter der Glasur in Blau angebracht; die Hauptmarke bestand bis 1806 in den bekannten zwei gekreuzten C Herzog „Carls“ mit dem kronenartigen Herzogshut darüber"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 517, Ludwigsburg",
+          "supports": [
+            "years"
+          ],
+          "quote": "Although Charles Eugene died in 1793, the same ciphers (CC) were used until 1806, when the letters under the crown were changed to T.R., and in 1818 to W.R., but these are rarely met with."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 516, Ludwigsburg",
+          "supports": [
+            "description",
+            "fakes"
+          ],
+          "quote": "The mark is the double C, for the name of Duke Charles, combined with a high German ducal crown surmounted by a cross. The mark of two C's with a Count's coronet, which is frequently attributed to this town, belongs to Niderviller."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 516, Ludwigsburg",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Collectors are cautioned against very clever imitations of old Ludwigsburg groups and figures bearing a mark precisely the same as that on the genuine old productions"
+        },
+        {
+          "source": "graesse1919",
+          "locator": "пояснения к таблице с. 203 (Ludwigsburg)",
+          "supports": [
+            "years"
+          ],
+          "quote": "1 — 5: 18. Jahrh. bis 1806. 15: seit 1806. 16: seit 1818."
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 192",
+          "supports": [
+            "dating",
+            "description"
+          ],
+          "quote": "Beide Arten kommen gleichzeitig nebeneinander vor, und keine der beiden Marken ist für die Entstehungszeit eines Stückes maßgebend."
+        },
+        {
+          "source": "lmw_60241",
+          "locator": "описание предмета",
+          "supports": [
+            "description"
+          ],
+          "quote": "Wobei die Porzellane ohne Marke eine mindere Qualität aufweisen und die Gruppe der Tassen und Untertassen mit Doppel C unter Krone sich durch höchste Qualität auszeichnen."
+        },
+        {
+          "source": "lmw_60229",
+          "locator": "описание предмета (тарелка 1782–1800)",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Dieser runde Teller zeigt auf der Mitte der Rückseite zum einen die blaue CC-Marke unter der Fürstenkrone und in Aufglasurmalerei im Standring zwei ligierte V."
+        },
+        {
+          "source": "vam_o9333",
+          "locator": "Marks and inscriptions; предмет датирован ca. 1759-1763",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Two interlaced 'C's' under a crown"
+        },
+        {
+          "source": "vam_o163619",
+          "locator": "Marks and inscriptions; предмет датирован 1780s",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "A crown over interlaced 'C's"
+        },
+        {
+          "source": "vam_o342199",
+          "locator": "Marks and inscriptions; Brief description",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "reproduction of one of a set of dancing figures made at Ludwigsburg in the 18th century. Germany, 19th century"
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 37, таблица Ludwigsburg 1758-1824",
+          "supports": [
+            "description"
+          ],
+          "quote": "Cypher of Charles, Duke of Würtemberg. p. in blue"
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, № 0101-003-01-08 … 01-12",
+          "supports": [
+            "years"
+          ],
+          "quote": "Period of Duke Carl Eugen (1744-1793), mark used between 1764 and 1793."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, № 0101-003-03-04 … 03-08 (повторения старых марок)",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Used since 1947, registered for special editions only."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по Пфайфферу (1906), Чафферсу (1912) и Грессе (1919): все три дают «до 1806». PM&M и theoldstuff дают 1759/1764–1793 — расхождение по концу периода. Начало около 1759 — по датированным предметам V&A и PM&M. Все три книги лежат на archive.org, независимого подтверждения границы 1806 с другого сайта нет, поэтому достоверность средняя.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "dvoynoe-c-bez-korony",
+      "name_ru": "Двойное «C» без короны",
+      "inscription_text": "CC",
+      "inscription_translation_ru": "вензель герцога Карла (Carl) Евгения Вюртембергского",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1759,
+      "year_to": 1806,
+      "is_approximate": true,
+      "period_text": "одновременно с маркой под короной: около 1759 — до 1806 года",
+      "confidence": "medium",
+      "placement_ru": "Синей краской под глазурью на дне посуды или на нижней стороне подставки фигуры; у курильницы из Музея Виктории и Альберта марка стоит на одной из ножек.",
+      "description_ru": "Тот же вензель герцога Карла Евгения — две переплетённые буквы «C», одна из них зеркальная, — но без герцогской короны. Писали его кобальтом под глазурью от руки, обычно мелко и бегло. По Шнорру фон Карольсфельду, оба варианта, с короной и без неё, ставили в одно и то же время; исследователь людвигсбургской пластики Лео Балет видел в короне знак качества: её почти всегда несут самые тщательно отформованные и расписанные вещи. К тому же выводу приходит Земельный музей Вюртемберга: «CC» без короны — средний из трёх разрядов, между вещами с короной и вовсе без марки. При этом Шнорр оговаривает, что фарфор без короны не обязательно хуже.",
+      "dating_ru": "Отсутствие короны не делает предмет ни более ранним, ни более поздним: оба варианта шли параллельно. Датированные предметы с этой маркой в Музее Виктории и Альберта относятся к 1763 — около 1770 года. Точнее датируют по модели, росписи и меткам мастеров.",
+      "fakes_ru": null,
+      "confusions_ru": "Такой же знак — скрещённые «C» без короны — ставила мануфактура Нидервиллер в Лотарингии при графе Кюстине (1780–1793), а также Буэн-Ретиро под Мадридом; путаница, по Пфайфферу, случается. Чафферс тоже предупреждает не смешивать марку с переплетёнными «C» Нидервиллера. Среди повторений XIX века в Музее Виктории и Альберта есть фигура с синим двойным «C» без короны.",
+      "notes_ru": "Отдельных годов для варианта без короны книги не дают: Шнорр (1912) пишет, что оба варианта одновременны, Чафферс — что вензель «CC» ставили до 1806 года. PM&M датирует свой образец без короны 1764–1793 годами. В Музее Виктории и Альберта фигура скрипача с такой маркой датирована 1763 годом.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "schnorr1912",
+          "locator": "с. 192",
+          "supports": [
+            "years",
+            "description",
+            "dating"
+          ],
+          "quote": "Als Marke führte die Ludwigsburger Fabrik ein doppeltes C, den Anfangsbuchstaben des Namens von Herzog Carl, mit oder ohne die Krone. Beide Arten kommen gleichzeitig nebeneinander vor, und keine der beiden Marken ist für die Entstehungszeit eines Stückes maßgebend."
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 192",
+          "supports": [
+            "description"
+          ],
+          "quote": "Balet vermutet in der Kronenmarke eine Qualitätsbezeichnung."
+        },
+        {
+          "source": "pfeiffer1906",
+          "locator": "статья Б. Пфайффера, раздел II, абзац о фабричных марках",
+          "supports": [
+            "description"
+          ],
+          "quote": "Weitere Ludwigsburger Fabrikmarken sind die gekreuzten C ohne Herzogskrone — ein Zeichen, welches auch die Fabrik Niederweiler in Lothringen unter Custine (1780 — 1793) sowie Buen Retiro bei Madrid führte, weshalb Verwechslungen vorkommen"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 517, Ludwigsburg",
+          "supports": [
+            "description"
+          ],
+          "quote": "Another mark of the cipher without a crown ; must not be confounded with the interlaced C's of Niderviller."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 517, Ludwigsburg",
+          "supports": [
+            "years"
+          ],
+          "quote": "Although Charles Eugene died in 1793, the same ciphers (CC) were used until 1806, when the letters under the crown were changed to T.R., and in 1818 to W.R., but these are rarely met with."
+        },
+        {
+          "source": "lmw_60241",
+          "locator": "описание предмета",
+          "supports": [
+            "description"
+          ],
+          "quote": "darüber hinaus existieren Porzellane, die zwei in sich verschlungene CC als Marke tragen und drittens sind Porzellane mit dem Doppel C unter der Fürstenkrone gemarkt."
+        },
+        {
+          "source": "vam_o334025",
+          "locator": "Marks and inscriptions; предмет датирован 1763",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Interlaced 'C's' in underglaze blue"
+        },
+        {
+          "source": "vam_o333997",
+          "locator": "Marks and inscriptions; предмет датирован ca. 1770",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Two intersecting 'C's"
+        },
+        {
+          "source": "vam_o342199",
+          "locator": "Marks and inscriptions (повторение XIX века)",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Double C in blue, 5 and m3 incised"
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, № 0101-003-01-07",
+          "supports": [
+            "years"
+          ],
+          "quote": "Period of Duke Carl Eugen (1744-1793), mark used between 1764 and 1793."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено по Шнорру (1912), Пфайфферу (1906), Чафферсу (1912), записям V&A и LMW. Одновременность с маркой под короной подтверждают Шнорр и LMW; собственных границ у варианта без короны в книгах нет — взяты те же, что у вензеля «CC» (до 1806 по Чафферсу). PM&M даёт 1764–1793.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "l-pod-koronoy",
+      "name_ru": "«L» под короной (герцог Людвиг Евгений)",
+      "inscription_text": "L",
+      "inscription_translation_ru": "начальная буква имени герцога Людвига Евгения",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1793,
+      "year_to": 1795,
+      "is_approximate": false,
+      "period_text": "правление герцога Людвига Евгения",
+      "confidence": "high",
+      "placement_ru": "Синей краской на дне посуды, как и остальные марки старой мануфактуры.",
+      "description_ru": "Курсивная прописная «L» под герцогской короной с крестом — марка короткого правления Людвига Евгения, брата и преемника основателя мануфактуры Карла Евгения. Она заменяет привычный вензель «CC» буквой нового государя, сама корона остаётся прежней. В Музее Виктории и Альберта так помечен кофейник: «L» под княжеской короной, синим. Буква «L» встречается и в другом сочетании — над гербовым щитом Вюртемберга с тремя оленьими рогами или над одним рогом; о такой разновидности пишет Пфайффер, а PM&M относит её к тем же 1793–1795 годам. Это самая короткая по времени из марок герцогской мануфактуры, и встречается она редко.",
+      "dating_ru": "Марка даёт очень узкую дату: 1793–1795 годы. Но проверять её нужно по черепку, форме и росписи — мануфактура XX века зарегистрировала «L» под короной для особых выпусков, а в 1919–1927 годах букву «L» под короной ставила посторонняя людвигсбургская фирма.",
+      "fakes_ru": null,
+      "confusions_ru": "С 1947 года новая мануфактура, по справочнику PM&M, зарегистрировала для особых выпусков и рисунки старых марок: «CC» под короной, «L» под короной, «L» над щитом, вензели «FR» и «WR» под короной. Поэтому сам рисунок марки ещё не доказывает XVIII или начало XIX века. Справочник theoldstuff показывает и марки с «L» фирмы Ludwigsburger Porzellanmanufaktur AG 1919–1927 годов.",
+      "notes_ru": "Шнорр (1912), PM&M и theoldstuff согласны: 1793–1795. Чафферс при этом пишет, что вензель «CC» ставили без перерыва до 1806 года, то есть «L» не вытеснила старую марку полностью. Запись V&A датирует свой кофейник с этой маркой широко — второй половиной XVIII века.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "schnorr1912",
+          "locator": "с. 192",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Während der kurzen Regierungszeit von Ludwig Eugen (1793—1795) führte die Manufaktur ein gekröntes L."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, № 0101-003-01-18 … 01-21",
+          "supports": [
+            "years"
+          ],
+          "quote": "Period of Duke Ludwig Eugen (1793-1795), mark used between 1793 and 1795."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "подпись к изображению «L mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Ludwigsburg L crown 1793 - 1795 mark"
+        },
+        {
+          "source": "vam_o307221",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "'L' under a prince's crown"
+        },
+        {
+          "source": "pfeiffer1906",
+          "locator": "статья Б. Пфайффера, раздел II, абзац о фабричных марках",
+          "supports": [
+            "description"
+          ],
+          "quote": "Auf dem Porzellangeschirr befindet sich oft nur ein Wappenschild mit den drei Hirschhörnern, oder eine einzelne Hirschstange ohne Schild; doch kommt beides auch mit L darüber vor."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "подпись к изображению «L mark»",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Ludwigsburger Porzellanmanufaktur AG 1919 - 1927 mark"
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, № 0101-003-03-04 … 03-08 (повторения старых марок)",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Used since 1947, registered for special editions only."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы 1793–1795 подтверждают Шнорр фон Карольсфельд (1912, archive.org), PM&M и theoldstuff — три разных сайта, расхождений нет. Вид марки — по записи V&A O307221 и таблицам PM&M.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "shchit-s-olenimi-rogami",
+      "name_ru": "Щит с тремя оленьими рогами (герб Вюртемберга)",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "shield"
+      ],
+      "year_from": 1793,
+      "year_to": 1815,
+      "is_approximate": true,
+      "period_text": "поздний период герцогской мануфактуры, около 1793 — около 1815",
+      "confidence": "low",
+      "placement_ru": "Синей краской под глазурью на дне посуды. В Музее Виктории и Альберта есть и кофейник, где щит оттиснут в массе вместе с буквой «K».",
+      "description_ru": "Вместо вензеля государя на посуде нередко стоит только герб Вюртемберга: небольшой щит, в котором одна над другой лежат три оленьих рога. Упрощённый вариант — один рог без щита. Оба знака, по Пфайфферу, встречаются и с буквой «L» над ними. Рисовали марку синей краской под глазурью, от руки, так что щит бывает и остроконечным, и почти квадратным, а рога превращаются в три волнистые черты с зубцами. В отличие от «CC», «FR» и «WR» эта марка не называет правителя, поэтому старые авторы говорят о ней неопределённо: Чафферс относит олений рог к «позднему периоду» мануфактуры и приводит чашку с блюдцем, где на чашке стоит только «L», а на блюдце — герб.",
+      "dating_ru": "Надёжных границ нет. Справочники клейм относят щит примерно к 1793–1815 годам, а одиночный рог — к 1800–1810-м; книги начала XX века дат не дают. Марку стоит рассматривать как указание на конец XVIII — начало XIX века и подтверждать датировку формой и росписью.",
+      "fakes_ru": null,
+      "confusions_ru": "Мануфактура XX века ставила щит с тремя рогами под короной с надписью «Ludwigsburg» и, по PM&M, зарегистрировала для особых выпусков знак «L» над щитом — их не следует принимать за марку рубежа XVIII–XIX веков.",
+      "notes_ru": "Годы взяты у PM&M («Generic mark», около 1793 — около 1815; одиночный рог — 1800–1810) и theoldstuff (1793–1815) — оба источника вторичные. Пфайффер (1906) и Бёртон с Хобсоном (1909) описывают марку без дат, Чафферс (1912) — «at a later period». Музей Виктории и Альберта датирует чашку со щитом серединой XVIII века, а фигуру с «L» и щитом — XIX веком, что с этими границами не согласуется.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "pfeiffer1906",
+          "locator": "статья Б. Пфайффера, раздел II, абзац о фабричных марках",
+          "supports": [
+            "description"
+          ],
+          "quote": "Auf dem Porzellangeschirr befindet sich oft nur ein Wappenschild mit den drei Hirschhörnern, oder eine einzelne Hirschstange ohne Schild; doch kommt beides auch mit L darüber vor."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 518, Ludwigsburg",
+          "supports": [
+            "dating",
+            "description"
+          ],
+          "quote": "This mark of a stag's horn, from the arms of Würtemberg, was used at a later period"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 517, Ludwigsburg",
+          "supports": [
+            "description"
+          ],
+          "quote": "the cup has the L only, the saucer the arms of Würtemberg, the three stags' horns."
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 37, таблица Ludwigsburg 1758-1824",
+          "supports": [
+            "description"
+          ],
+          "quote": "Arms of Würtemberg, 3 stags' horns. p. in blue"
+        },
+        {
+          "source": "vam_o334417",
+          "locator": "Marks and inscriptions; предмет датирован middle of 18th century",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "The shield of Württemberg"
+        },
+        {
+          "source": "vam_o342179",
+          "locator": "Marks and inscriptions; предмет датирован 19th century",
+          "supports": [
+            "description"
+          ],
+          "quote": "'L' and the shield of Würtemburg"
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, № 0101-003-01/02-01",
+          "supports": [
+            "years"
+          ],
+          "quote": "Generic mark used between around 1793 and around 1815."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, № 0101-003-01/02-02 (одиночный рог)",
+          "supports": [
+            "years"
+          ],
+          "quote": "Generic mark used between 1800 and 1810."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "подпись к изображению «Antlers mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Stags antlers Ludwigsburg 1793 - 1815 mark"
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, № 0101-003-03-04 … 03-08 (повторения старых марок)",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Used since 1947, registered for special editions only."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы есть только у вторичных справочников (PM&M, theoldstuff), они согласны между собой: около 1793–1815. Книги (Пфайффер, Чафферс, Бёртон) дат не дают, датировки предметов V&A расходятся — достоверность низкая.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "fr-pod-korolevskoy-koronoy",
+      "name_ru": "Вензель «FR» под королевской короной",
+      "inscription_text": "FR",
+      "inscription_translation_ru": "Fridericus Rex — король Фридрих",
+      "inscription_translit": null,
+      "mark_type": "handwritten",
+      "colors": [
+        "red",
+        "blue"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1806,
+      "year_to": 1818,
+      "is_approximate": true,
+      "period_text": "с 1806 года; по одним источникам до 1816-го (смерть короля Фридриха), по другим до 1818-го",
+      "confidence": "medium",
+      "placement_ru": "На дне предмета — чашки, блюдца, чайника. На вещах Земельного музея Вюртемберга марка красная, надглазурная; на чашке с блюдцем из Музея Виктории и Альберта — синяя.",
+      "description_ru": "В 1806 году Вюртемберг стал королевством, и мануфактура сменила вензель герцога Карла на монограмму первого короля: слитные курсивные буквы «F» и «R» — Fridericus Rex. Чаще всего над монограммой стоит королевская корона, реже вензель пишут без неё. В отличие от синих подглазурных марок XVIII века, «FR» обычно выполнен красной краской поверх глазури; известны и синие экземпляры. Для вещей второй жены короля, английской принцессы Шарлотты Матильды, по Пфайфферу, существовал особый золотой знак «CM». Марка сопровождает ампирный фарфор последнего подъёма мануфактуры — цилиндрические чашки с видами, сплошным золочением и росписью сепией. В издании Чафферса 1912 года буквы ошибочно прочитаны как «T.R.».",
+      "dating_ru": "Нижняя граница твёрдая — 1806 год, первый год королевства. Верхнюю дают по-разному: 1816 (смерть Фридриха) или 1818 (появление вензеля «WR»). В Земельном музее Вюртемберга есть блюдце с этой маркой при чашке, расписанной любительницей и датированной 19 марта 1818 года, — значит, белый фарфор с «FR» был в ходу и после смерти короля.",
+      "fakes_ru": null,
+      "confusions_ru": "С 1947 года новая мануфактура, по справочнику PM&M, зарегистрировала для особых выпусков и рисунки старых марок: «CC» под короной, «L» под короной, «L» над щитом, вензели «FR» и «WR» под короной. Поэтому сам рисунок марки ещё не доказывает XVIII или начало XIX века.",
+      "notes_ru": "Начало 1806 — Пфайффер (1906), Чафферс (1912), Грессе (1919), PM&M. Конец: Чафферс — до 1818; Пфайффер и Грессе — «WR» с 1818; запись V&A датирует чашку 1806–1816; PM&M — 1806–1816; theoldstuff — 1803–1816; Бёртон и Хобсон указывают годы правления (1805–16) и красный цвет. Цвет: LMW — красная надглазурная, V&A — синяя. В файле принят 1818 год как самая поздняя граница из книг.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "pfeiffer1906",
+          "locator": "статья Б. Пфайффера, раздел II, абзац о фабричных марках",
+          "supports": [
+            "years",
+            "description",
+            "inscription"
+          ],
+          "quote": "dann seit 1806 das verschlungene F(ridericus) R(ex) in Kursivschrift, häufiger dasselbe mit Königskrone darüber"
+        },
+        {
+          "source": "pfeiffer1906",
+          "locator": "там же",
+          "supports": [
+            "description"
+          ],
+          "quote": "erhielt ein besonderes Zeichen in Gold: CM; seit 1818 WR mit einer noch reicheren Krone."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 517, Ludwigsburg",
+          "supports": [
+            "years"
+          ],
+          "quote": "The letters T.R. under a crown were used from 1806 (the first year of the King's reign) until 1818."
+        },
+        {
+          "source": "graesse1919",
+          "locator": "пояснения к таблице с. 203 (Ludwigsburg)",
+          "supports": [
+            "years"
+          ],
+          "quote": "1 — 5: 18. Jahrh. bis 1806. 15: seit 1806. 16: seit 1818."
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 37, таблица Ludwigsburg 1758-1824",
+          "supports": [
+            "description",
+            "inscription"
+          ],
+          "quote": "F R, cypher of Frederick I. King of Würtemberg (1805-16). p. in red."
+        },
+        {
+          "source": "vam_o334429",
+          "locator": "Brief description; Marks and inscriptions: «'F.R' [In monogram] surmounted by a crown», «In blue, for Frederick I of Wurttemberg.»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Coffee-cup and saucer of hard-paste porcelain painted in colours and gilded, Ludwigsburg porcelain factory, Ludwigsburg, 1806-1816"
+        },
+        {
+          "source": "lmw_124787",
+          "locator": "описание предмета",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Die Kanne trägt auf ihrem Boden eine rote, bekrönte Marke, die aus dem Monogramm König Friedrichs I. von Württemberg (FR) besteht."
+        },
+        {
+          "source": "lmw_124784",
+          "locator": "описание предмета (датирован 1806–1810)",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Auf dem Boden der Tasse befindet sich die bekrönte FR-Marke in Überglasur."
+        },
+        {
+          "source": "lmw_124785",
+          "locator": "описание предмета (роспись датирована 19 марта 1818 года)",
+          "supports": [
+            "dating",
+            "placement"
+          ],
+          "quote": "Die rote, bekrönte und stark abgeriebene FR-Marke auf dem Boden der Untertasse verweist auf die Ludwigsburger Porzellanmanufaktur."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, № 0101-003-02-01",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "mark used between 1806 and 1816; the \"FR\" stands for \"Fridericus Rex\"."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "подпись к изображению «Friedrich II mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Ludwigsburg Duke Friedrich II 1803 - 1816 mark"
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, № 0101-003-03-04 … 03-08 (повторения старых марок)",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Used since 1947, registered for special editions only."
+        }
+      ],
+      "clues": [],
+      "verification": "Начало 1806 подтверждают Пфайффер, Чафферс, Грессе (archive.org), PM&M и запись V&A. Конец расходится: 1816 (V&A, PM&M, theoldstuff) или 1818 (Чафферс; у Пфайффера и Грессе «WR» с 1818). Блюдце LMW с маркой «FR» при росписи 1818 года говорит в пользу поздней границы. Достоверность средняя из-за расхождения в 2 года.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "wr-pod-koronoy",
+      "name_ru": "Вензель «WR» под короной",
+      "inscription_text": "WR",
+      "inscription_translation_ru": "Wilhelmus Rex — король Вильгельм",
+      "inscription_translit": null,
+      "mark_type": "handwritten",
+      "colors": [
+        "gold"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1818,
+      "year_to": 1824,
+      "is_approximate": true,
+      "period_text": "последние годы мануфактуры при короле Вильгельме I, до закрытия в 1824 году",
+      "confidence": "medium",
+      "placement_ru": "На дне предмета; на чашке с видом Тайнаха из Земельного музея Вюртемберга марка золотая и стоит на дне чашки.",
+      "description_ru": "Последняя марка старой мануфактуры: слитные буквы «W» и «R» — Wilhelmus Rex, вензель короля Вильгельма I, вступившего на престол после смерти Фридриха в 1816 году. Над буквами — королевская корона, по словам Пфайффера, «ещё более богатая», чем у вензеля «FR». Земельный музей Вюртемберга описывает марку как золотую; она стоит на поздних ампирных вещах с цветными фонами и золотым орнаментом. Король Вильгельм мануфактуру не поддерживал, выпуск сокращался, и в октябре 1824 года её упразднили, поэтому предметов с «WR» немного — Чафферс уже в начале XX века отмечал, что королевские вензели встречаются редко.",
+      "dating_ru": "Марка указывает на последние годы работы: не раньше 1816 года (воцарение Вильгельма I), а по книгам начала XX века — с 1818 года, и не позже закрытия в 1824 году.",
+      "fakes_ru": null,
+      "confusions_ru": "С 1947 года новая мануфактура, по справочнику PM&M, зарегистрировала для особых выпусков и рисунки старых марок: «CC» под короной, «L» под короной, «L» над щитом, вензели «FR» и «WR» под короной. Поэтому сам рисунок марки ещё не доказывает XVIII или начало XIX века.",
+      "notes_ru": "Начало: Пфайффер (1906), Чафферс (1912) и Грессе (1919) — с 1818 года; PM&M — 1816–1824, по годам правления. Конец — закрытие мануфактуры в 1824 году. Чашка с золотой маркой «WR» в базе Земельного музея Вюртемберга датирована в поле «изготовлено» 1810 годом, что с вензелем Вильгельма I не согласуется; на датировку марки эта запись не влияет.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "pfeiffer1906",
+          "locator": "статья Б. Пфайффера, раздел II, абзац о фабричных марках",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "erhielt ein besonderes Zeichen in Gold: CM; seit 1818 WR mit einer noch reicheren Krone."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 517, Ludwigsburg",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "This mark of the letters W.R. under a crown was used from 1818."
+        },
+        {
+          "source": "graesse1919",
+          "locator": "пояснения к таблице с. 203 (Ludwigsburg)",
+          "supports": [
+            "years"
+          ],
+          "quote": "1 — 5: 18. Jahrh. bis 1806. 15: seit 1806. 16: seit 1818."
+        },
+        {
+          "source": "lmw_124783",
+          "locator": "описание предмета",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "verweist die goldene, bekrönte WR-Marke auf dem Boden der Tasse."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, № 0101-003-02-04",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "Period of King Wilhelm I (1816-1856), used between 1816 and 1824, the ligated \"WR\" stands for \"Wilhelmus Rex\"."
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 192",
+          "supports": [
+            "years"
+          ],
+          "quote": "doch blieb der erwartete Erfolg aus und man entschloß sich 1824 zur Auflösung der Fabrik."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, № 0101-003-03-04 … 03-08 (повторения старых марок)",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Used since 1947, registered for special editions only."
+        }
+      ],
+      "clues": [],
+      "verification": "«С 1818 года» — Пфайффер, Чафферс, Грессе (все на archive.org); PM&M даёт 1816–1824. Конец 1824 — закрытие мануфактуры (Шнорр, Пфайффер). Золотой цвет — по записи LMW. Независимого подтверждения 1818 года с другого сайта нет — достоверность средняя.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "korona-dvoynoe-c-nadpis-ludwigsburg",
+      "name_ru": "Корона, двойное «C» и надпись «Ludwigsburg»",
+      "inscription_text": "Ludwigsburg",
+      "inscription_translation_ru": "Людвигсбург",
+      "inscription_translit": "Людвигсбург",
+      "mark_type": "stamp",
+      "colors": [
+        "blue",
+        "green"
+      ],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1947,
+      "year_to": 2016,
+      "is_approximate": true,
+      "period_text": "возрождённая мануфактура: с 1947–1948 годов до прекращения производства",
+      "confidence": "low",
+      "placement_ru": "На дне предмета; рядом, по сведениям PM&M, всегда стоят инициалы живописца.",
+      "description_ru": "Основная марка мануфактуры, возрождённой Отто Ваннер-Брандтом после Второй мировой войны. Она повторяет старый герцогский знак — корону с крестом над переплетённым двойным «C», — но под вензелем дугой идёт название города «Ludwigsburg», набранное готическим шрифтом. Именно надпись отличает марку XX века от марки XVIII: на старом фарфоре слова нет никогда, а корона и буквы написаны кистью и неровны, тогда как здесь рисунок ровный и одинаковый от предмета к предмету. На образцах, опубликованных справочниками клейм, марка синяя; встречается и зелёная. Рядом должна стоять метка живописца: всё производство новой мануфактуры расписывалось вручную.",
+      "dating_ru": "Марка с надписью «Ludwigsburg» означает изделие второй половины XX — начала XXI века. Точнее предмет по ней не датировать: справочники не различают вариантов по годам. По сведениям PM&M, производство фактически остановилось в 2010 году; официально история мануфактуры закончилась в 2016-м.",
+      "fakes_ru": null,
+      "confusions_ru": "От марки XVIII века отличается надписью «Ludwigsburg». PM&M указывает, что кроме этой марки мануфактура с 1947 года зарегистрировала для особых выпусков знаки без надписи, повторяющие старые («CC» под короной, «L» под короной, «FR», «WR»).",
+      "notes_ru": "Начало: PM&M — «с 1947 года», theoldstuff — «с 1948 года»; дворцовое управление Баден-Вюртемберга датирует возрождение мануфактуры 1947 годом, Земельный музей Вюртемберга — 1948-м. Конец: по дворцовому управлению, производство остановлено и мануфактура ликвидирована в 2016 году; PM&M пишет, что печь вышла из строя и выпуск прекратился уже в 2010 году, а метки живописцев относит к 1948–2009 годам. Способ нанесения марки источники не описывают — «штамп» указан по виду опубликованных образцов.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, № 0101-003-03-01 (изображение: корона, CC, «Ludwigsburg»)",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Used since 1947, always accompanied with the decorator initials."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "подписи к изображениям «Double C mark» и «Green mark»",
+          "supports": [
+            "years",
+            "description",
+            "inscription"
+          ],
+          "quote": "Ludwigsburg double C crown mark used since 1948"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "подпись к изображению «Green mark»",
+          "supports": [
+            "description"
+          ],
+          "quote": "Green Ludwigsburg mark used since 1948"
+        },
+        {
+          "source": "ssg",
+          "locator": "раздел «The porcelain factory to 2016»",
+          "supports": [
+            "years"
+          ],
+          "quote": "In 1947, Otto Wanner-Brandt revived the Ludwigsburg porcelain factory and in 1971 it became a GmbH."
+        },
+        {
+          "source": "ssg",
+          "locator": "раздел «The porcelain factory to 2016»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Production was stopped and the factory was dissolved."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Comment(s)",
+          "supports": [
+            "placement",
+            "dating"
+          ],
+          "quote": "Note that between 1948 and 2009, all pieces from this factory (in addition to the normal mark) also show a decorator mark"
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел [4] Schlossmanufaktur Ludwigsburg GmbH",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The kiln then failed under mysterious circmstances and in a way which would have required very costly repairs; production had to be aborted."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, № 0101-003-03-04 … 03-08 (повторения старых марок)",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Used since 1947, registered for special editions only."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено по PM&M (с 1947) и theoldstuff (с 1948) — оба вторичные, расходятся на год; годы работы мануфактуры — по сайту дворцового управления (1947–2016) и записи LMW (1948). Вид марки описан по изображениям в этих справочниках. Достоверность низкая.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "korona-shchit-nadpis-ludwigsburg",
+      "name_ru": "Корона, щит с оленьими рогами и надпись «Ludwigsburg»",
+      "inscription_text": "Ludwigsburg",
+      "inscription_translation_ru": "Людвигсбург",
+      "inscription_translit": "Людвигсбург",
+      "mark_type": "stamp",
+      "colors": [
+        "blue",
+        "green"
+      ],
+      "motifs": [
+        "crown",
+        "shield"
+      ],
+      "year_from": 1947,
+      "year_to": 2016,
+      "is_approximate": true,
+      "period_text": "возрождённая мануфактура: с 1947–1948 годов; по PM&M — только особые выпуски",
+      "confidence": "low",
+      "placement_ru": "На дне предмета.",
+      "description_ru": "Вторая марка возрождённой мануфактуры строится на гербе Вюртемберга, а не на вензеле Карла Евгения: под королевской короной стоит щит с тремя оленьими рогами, лежащими один над другим, а ниже дугой идёт надпись «Ludwigsburg» тем же готическим шрифтом, что и на основной марке с двойным «C». Знак отсылает к старой марке рубежа XVIII–XIX веков — синему щиту с рогами, — но отличается от неё короной над щитом, ровным печатным рисунком и, главное, названием города, которого на старом фарфоре не бывает. Справочники клейм публикуют синие и зелёные образцы. По сведениям PM&M, марка была зарегистрирована только для особых выпусков, поэтому встречается реже основной.",
+      "dating_ru": "Указывает на изделие новой мануфактуры второй половины XX — начала XXI века. Вариантов по годам справочники не различают.",
+      "fakes_ru": null,
+      "confusions_ru": "Старая марка — щит с тремя рогами без короны и без надписи, написанный кобальтом от руки, — относится к рубежу XVIII–XIX веков; здесь щит увенчан короной и сопровождается словом «Ludwigsburg».",
+      "notes_ru": "PM&M: «с 1947 года, только для особых выпусков»; theoldstuff подписывает образцы «Ludwigsburg crown mark used since 1948» и «Ludwigsburg mark used since 1948». Оба источника вторичные; первичного описания марки (товарный знак, документы мануфактуры) найти не удалось. Способ нанесения источники не описывают — «штамп» указан по виду образцов. Конец — ликвидация мануфактуры в 2016 году.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, № 0101-003-03-02 (изображение: корона, щит, «Ludwigsburg»)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Used since 1947, registered for special editions only."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "подпись к изображению «Ludwigsburg mark» (корона, щит, «Ludwigsburg»)",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "Ludwigsburg crown mark used since 1948"
+        },
+        {
+          "source": "ssg",
+          "locator": "раздел «The porcelain factory to 2016»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Still, the Ludwigsburg porcelain factory's 250-year history finally came to an end in 2016 due to a lack of demand for fine porcelain."
+        },
+        {
+          "source": "pfeiffer1906",
+          "locator": "статья Б. Пфайффера, раздел II, абзац о фабричных марках (старая марка-прототип)",
+          "supports": [
+            "description"
+          ],
+          "quote": "Auf dem Porzellangeschirr befindet sich oft nur ein Wappenschild mit den drei Hirschhörnern, oder eine einzelne Hirschstange ohne Schild; doch kommt beides auch mit L darüber vor."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено по PM&M (с 1947, особые выпуски) и theoldstuff (с 1948). Только вторичные источники, расхождение в год — достоверность низкая. Вид марки описан по изображениям этих справочников.",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": [
+    {
+      "mark_slug": "dvoynoe-c-bez-korony",
+      "file_page_url": "https://commons.wikimedia.org/wiki/File:The_Coiffure_MET_SF64_101_326_marks.jpg",
+      "author": "The Metropolitan Museum of Art",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ]
+}
