@@ -1,0 +1,1718 @@
+{
+  "maker": {
+    "slug": "rosenthal",
+    "name_ru": "Фарфоровая фабрика Rosenthal (Розенталь)",
+    "name_original": "Porzellanfabrik Ph. Rosenthal & Co. AG (ныне Rosenthal GmbH)",
+    "kind": "factory",
+    "country_code": "DE",
+    "city": "Зельб",
+    "active_from": 1879,
+    "active_to": null
+  },
+  "history_ru": "## Росписная мастерская в Эркерсройте\nФилипп Розенталь (1855–1937) родился в вестфальском Верле. Юношей он уехал в США и, по его собственным рассказам, работал там мойщиком посуды, лифтёром и служащим фирмы, ввозившей фарфор. Вернувшись в 1879 году, он открыл в замке Эркерсройт под Зельбом, в Верхней Франконии, мастерскую росписи фарфора; этот год фирма считает годом своего основания. Своего фарфора у мастерской не было: белые изделия под роспись поставляли соседи, в том числе фабрика Якоба Цайдлера в Зельбе, основанная в 1866 году. Первым крупным успехом в 1886 году стала расписная пепельница.\n\n## Собственная фабрика в Зельбе\nВ 1891 году Розенталь начал выпускать собственный фарфор на новой фабрике в Зельбе. В 1897 году предприятие стало акционерным обществом Porzellanfabrik Ph. Rosenthal & Co. AG и получило ещё один завод — в Кронахе. К 25-летию фирмы, в 1904 году, на ней работало 1200 человек. Дальше концерн рос за счёт покупок: в 1908 году куплена фабрика Thomas в Марктредвице, в 1917 году — фабрика Цайдлера в Зельбе-Плёсберге.\n\nВ 1910 году в Зельбе открыт художественный отдел (Kunstabteilung) — для фигур, ваз и декоративных вещей по моделям приглашённых скульпторов; среди его авторов были Фриц Хайденрайх, Карл Химмельштосс, Фердинанд Либерман и Герхард Шлипштейн. После Первой мировой войны отдел разместился на бывшей фабрике Цайдлера. Широко известными стали сервизные формы «Donatello» и «Maria». К 50-летию фирмы, в 1929 году, у Rosenthal было около 7000 работников.\n\n## Вытеснение основателя\nПосле прихода национал-социалистов к власти новый наблюдательный совет добился отставки Филиппа Розенталя из-за его еврейского происхождения. В 1934 году он был вынужден уйти из собственной компании, в 1936 году над ним учредили опеку, а в 1937 году он умер.\n\n## Филип Розенталь и дизайн\nСын основателя Филип Розенталь (1916–2001) пришёл в компанию в 1950 году и с 1958 по 1981 год руководил ею. При нём Rosenthal начал систематически работать с художниками и дизайнерами со всего мира: в 1961 году появилась дизайнерская линия Rosenthal studio-line (на марках того времени — «studio-linie»), а в 1967 году — новый завод Rosenthal am Rothbühl в Зельбе по проекту Вальтера Гропиуса. Старый художественный отдел в Плёсберге проработал до 1969 года.\n\n## Новейшее время\nВ 1997 году контрольный пакет Rosenthal AG получила британско-ирландская группа Waterford Wedgwood, в 2000 году Rosenthal купил марку Hutschenreuther. С 2009 года фирма входит в итальянскую группу Arcturus вместе с Sambonet и Paderno. В 2004 году, к 125-летию, в Европейском промышленном музее фарфора в Зельбе (ныне Porzellanikon) открылся музей Rosenthal.",
+  "history_sources": [
+    {
+      "source": "ndb",
+      "locator": "шапка статьи: Lebensdaten",
+      "supports": [
+        "history"
+      ],
+      "quote": "1855 – 1937"
+    },
+    {
+      "source": "ndb",
+      "locator": "раздел «Biographie»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Nach seiner Schulzeit in Werl ging R. 1872 in die USA, wo er nach eigenen Angaben u. a. als Tellerwäscher, Fahrstuhlführer und Angestellter einer Porzellanimportfirma arbeitete."
+    },
+    {
+      "source": "ndb",
+      "locator": "раздел «Biographie»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Nach seiner Rückkehr 1879 gründete er in Erkersreuth (Oberfranken) eine Werkstatt für Porzellanmalerei, aus der 1891 in Selb eine Porzellanfabrik entstand."
+    },
+    {
+      "source": "ros_history",
+      "locator": "«1879 - Foundation of the company»",
+      "supports": [
+        "history"
+      ],
+      "quote": "He was full of drive when he returned to Germany in 1879, and laid the foundations for his company when he set up a porcelain painting business in Erkersreuth Castle in Selb."
+    },
+    {
+      "source": "pmm_selb",
+      "locator": "раздел [1] Porzellanfabrik Jacob Zeidler & Co.",
+      "supports": [
+        "history"
+      ],
+      "quote": "The factory was founded 1866 (taking up production in late autumn 1867)"
+    },
+    {
+      "source": "pmm_selb",
+      "locator": "раздел [1] Porzellanfabrik Jacob Zeidler & Co.",
+      "supports": [
+        "history"
+      ],
+      "quote": "concentrated on household items and restaurantware as well as supplying blanks for Rosenthal which at that time was still a small decoration company located in the Erkersreuth mansion."
+    },
+    {
+      "source": "ros_history",
+      "locator": "«1886 - The first big commercial success»",
+      "supports": [
+        "history"
+      ],
+      "quote": "The “little resting place for burning cigars” ashtray was the first big commercial success."
+    },
+    {
+      "source": "ros_history",
+      "locator": "«1891 - Building his own porcelain factory»",
+      "supports": [
+        "history"
+      ],
+      "quote": "After his initial commercial success, Philipp Rosenthal decided to produce his own porcelain in 1891."
+    },
+    {
+      "source": "ros_history",
+      "locator": "«1897 - New company name»",
+      "supports": [
+        "history"
+      ],
+      "quote": "The company changed its name to Porzellanfabrik Ph. Rosenthal & Co. AG, Selb and built an additional production facility in Kronach / Upper Franconia."
+    },
+    {
+      "source": "ros_history",
+      "locator": "«1904 - Production & working conditions»",
+      "supports": [
+        "history"
+      ],
+      "quote": "On its 25th anniversary in 1904, Rosenthal already had 1,200 employees."
+    },
+    {
+      "source": "ros_history",
+      "locator": "«1908 - Purchase of the \"Thomas\" porcelain factory»",
+      "supports": [
+        "history"
+      ],
+      "quote": "factory which had been founded in 1904 in Marktredwitz."
+    },
+    {
+      "source": "pmm_selb",
+      "locator": "раздел [2] Porzellanfabrik Rosenthal (1917 until 1969)",
+      "supports": [
+        "history"
+      ],
+      "quote": "the former factory in Selb-Plößberg went on to become the newly created art department in 1920."
+    },
+    {
+      "source": "ndb",
+      "locator": "раздел «Biographie»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Für die Mitarbeit an seiner 1910 in Selb gegründeten Kunstabteilung zur Produktion künstlerisch anspruchsvoller moderner Zierartikel, Figuren und Dekore gewann R. namhafte Künstler"
+    },
+    {
+      "source": "ndb",
+      "locator": "раздел «Biographie»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Bekannt wurden Serviceformen wie „Donatello“ oder „Maria“."
+    },
+    {
+      "source": "ros_history",
+      "locator": "«1929 - 1937 - Rosenthal during the \"Third Reich\"»",
+      "supports": [
+        "history"
+      ],
+      "quote": "On the company’s fiftieth anniversary in 1929, its success story could be read in terms of figures: 7,000 employees were producing porcelain that was elaborately crafted by hand."
+    },
+    {
+      "source": "ros_history",
+      "locator": "там же",
+      "supports": [
+        "history"
+      ],
+      "quote": "Privy Counsellor Philipp Rosenthal had to leave his company in 1934 because of his Jewish ancestry."
+    },
+    {
+      "source": "ndb",
+      "locator": "раздел «Biographie»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Nach seinem erzwungenen Rücktritt 1934 wurde er 1936 unter Vormundschaft gestellt."
+    },
+    {
+      "source": "ros_history",
+      "locator": "«1950 - A new beginning with Philip Rosenthal (Jnr)»",
+      "supports": [
+        "history"
+      ],
+      "quote": "As CEO, Philip Rosenthal had a crucial influence in the development of Rosenthal AG between 1958 and 1981"
+    },
+    {
+      "source": "pmm_selb",
+      "locator": "раздел [2] Porzellanfabrik Rosenthal (1917 until 1969)",
+      "supports": [
+        "history"
+      ],
+      "quote": "(*1916, †2001)"
+    },
+    {
+      "source": "ros_history",
+      "locator": "«1961 - Creation of the Rosenthal studio-line»",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1961, Philip Rosenthal set the course for product development with the development of the “Rosenthal studio-line” brand."
+    },
+    {
+      "source": "ros_history",
+      "locator": "«1967 - A porcelain factory writes architectural history»",
+      "supports": [
+        "history"
+      ],
+      "quote": "The new \"Rosenthal am Rothbühl” porcelain factory was designed by Walter Gropius, built in 1967, and even wrote architectural history."
+    },
+    {
+      "source": "pmm_selb",
+      "locator": "раздел [2] Porzellanfabrik Rosenthal (1917 until 1969)",
+      "supports": [
+        "history"
+      ],
+      "quote": "the old art department remained operational until 1969, finally to be deleted from the register in 1971."
+    },
+    {
+      "source": "ros_history",
+      "locator": "«1997 - New strategic partner»",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1997, Rosenthal AG entered into a strategic partnership with Waterford Wedgwood plc., Dublin with the British-Irish group acquiring a majority shareholding in the company."
+    },
+    {
+      "source": "ros_history",
+      "locator": "«2000 - Under the symbol of the lion»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Rosenthal acquired a traditional and very well-known brand in 2000 when it purchased the Hutschenreuther name"
+    },
+    {
+      "source": "ros_history",
+      "locator": "«2009 - Rosenthal becomes part of the Arcturus Group»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Rosenthal has been part of the Arcturus Group since 2009. Sambonet, Paderno, Ercuis and Raynaud also belong to this Group"
+    },
+    {
+      "source": "ros_history",
+      "locator": "«2004 - The opening of the Rosenthal museum»",
+      "supports": [
+        "history"
+      ],
+      "quote": "During the year of its 125th anniversary, Rosenthal opened the Rosenthal Museum with a ceremony at the “Europäisches IndustrieMuseum für Porzellan (IP)”, the European industrial museum for porcelain."
+    }
+  ],
+  "sources": [
+    {
+      "key": "ros_tips",
+      "title": "Tips for collectors: Rosenthal porcelain age determination – factory marks and design features",
+      "author": null,
+      "year": null,
+      "publisher": "Rosenthal GmbH",
+      "url": "https://www.rosenthal.de/en-de/tips-for-collectors.html",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "ros_history",
+      "title": "History (Fascination of Rosenthal)",
+      "author": null,
+      "year": null,
+      "publisher": "Rosenthal GmbH",
+      "url": "https://www.rosenthal.de/en-de/Fascination-of-Rosenthal/history.html",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "ndb",
+      "title": "Rosenthal, Philipp",
+      "author": "Wolfgang Schilling",
+      "year": 2005,
+      "publisher": "Neue Deutsche Biographie 22 (2005), S. 79–80",
+      "url": "https://www.deutsche-biographie.de/pnd132466325.html",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "graesse",
+      "title": "Führer für Sammler von Porzellan und Fayence, Steinzeug, Steingut usw.",
+      "author": "J. G. Th. Grässe, F. Jaennicke, E. Zimmermann",
+      "year": 1919,
+      "publisher": "Berlin: R. C. Schmidt",
+      "url": "https://archive.org/details/fhrerfrsammlervo00grss/page/n230",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o169610",
+      "title": "Sugar bowl and cover, Rosenthal, 1908",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O169610/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o170896",
+      "title": "Plate, earthenware, Rosenthal, ca. 1931",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O170896/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o172259",
+      "title": "Jug and cover, Rosenthal AG, Selb, ca. 1935",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O172259/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o171099",
+      "title": "Plate, form TAC, designed by Walter Gropius, Rosenthal AG, ca. 1966",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O171099/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o173455",
+      "title": "'Gold Marguerites' vase, Rosenthal AG, Selb, ca. 1974",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O173455/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o175500",
+      "title": "'Cupola' coffee pot and cover, Rosenthal AG, Selb, 1996",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O175500/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o170684",
+      "title": "'Romanze' tureen, cover and stand, Rosenthal",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O170684/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o1190907",
+      "title": "Bowl, 'Spirit' range, Rosenthal, 1999",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1190907/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o1176375",
+      "title": "Milk jug, 'Free Spirit' range, Rosenthal, 2004",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1176375/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o1137388",
+      "title": "Bowl 'Henkel', 'Tectonics' range, Rosenthal, 2005",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1137388/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "md_wernigerode",
+      "title": "Symbolische Darstellung des Herbstes im Art Déco-Stil, von Gerhard Schliepstein 1928 (Kg 000971)",
+      "author": null,
+      "year": null,
+      "publisher": "Schloß Wernigerode GmbH (museum-digital)",
+      "url": "https://global.museum-digital.org/object/3477609",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "md_weissenfels",
+      "title": "Deckeldose mit Blumendekor, um 1910",
+      "author": null,
+      "year": null,
+      "publisher": "Museum Weißenfels – Schloss Neu-Augustusburg (museum-digital)",
+      "url": "https://global.museum-digital.org/object/3632090",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "md_werdau",
+      "title": "Rosenthal-Porzellan, Selb-Germany, Porzellanteller",
+      "author": null,
+      "year": null,
+      "publisher": "Stadt- und Dampfmaschinenmuseum Werdau (museum-digital)",
+      "url": "https://global.museum-digital.org/object/2452603",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "cr_dates",
+      "title": "Rosenthal Porcelain Marks in Date Sequence",
+      "author": null,
+      "year": null,
+      "publisher": "CollectRosenthal.com",
+      "url": "https://collectrosenthal.com/markingsdate.html",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "cr_uszone",
+      "title": "Rosenthal Marks including 'U.S. Zone'",
+      "author": null,
+      "year": null,
+      "publisher": "CollectRosenthal.com",
+      "url": "https://collectrosenthal.com/markingsuszone.html",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "oldstuff_1",
+      "title": "Porcelain and pottery marks – Rosenthal marks (page 1)",
+      "author": null,
+      "year": null,
+      "publisher": "theoldstuff.com",
+      "url": "https://theoldstuff.com/en/porcelain-marks/category/51-rosenthal-marks",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "oldstuff_2",
+      "title": "Porcelain and pottery marks – Rosenthal marks (page 2)",
+      "author": null,
+      "year": null,
+      "publisher": "theoldstuff.com",
+      "url": "https://theoldstuff.com/en/porcelain-marks/category/51-rosenthal-marks?start=20",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "pmm_selb",
+      "title": "Selb: Porzellanfabrik Jacob Zeidler & Co. / Porzellanfabrik Rosenthal (Selb-Plößberg)",
+      "author": "C. S. Marshall",
+      "year": null,
+      "publisher": "porcelainmarksandmore.com",
+      "url": "https://www.porcelainmarksandmore.com/germany/bavaria/selb-01/",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "palitra-ph-r-co-1887-1891",
+      "name_ru": "Палитра художника с инициалами «Ph.R.&Co.»",
+      "inscription_text": "Ph.R.&Co.",
+      "inscription_translation_ru": "Philipp Rosenthal & Co. — «Филипп Розенталь и компания»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1887,
+      "year_to": 1891,
+      "is_approximate": true,
+      "period_text": "время росписной мастерской, до пуска собственной фабрики",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия.",
+      "description_ru": "Самая ранняя марка в хронологии самой фирмы: овальная палитра живописца с торчащими из неё кистями, а на палитре — сокращение «Ph.R.&Co.», то есть Philipp Rosenthal & Co. Эмблема художника выбрана не случайно: Филипп Розенталь начинал как владелец мастерской, которая расписывала покупной белый фарфор, а не как фабрикант. В этой марке ещё нет ни короны, ни перекрещённых линий, ни написанного от руки слова «Rosenthal» — всего того, из чего сложатся все последующие знаки фирмы, поэтому спутать её с поздними марками трудно. Сама фирма называет вещи с палитрой редкими.",
+      "dating_ru": "Палитра с «Ph.R.&Co.» относит предмет к 1887–1891 годам — ко времени, когда собственной фарфоровой фабрики у Rosenthal ещё не было: она начала работать в Зельбе в 1891 году. После этого на смену палитре приходит корона над перекрещёнными линиями с буквами R. C.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы 1887–1891 дают сайт Rosenthal (раздел о марках в советах коллекционерам) и collectrosenthal.com (подпись «1887-1891» к рисунку палитры). Фирма основана в 1879 году как росписная мастерская (сайт Rosenthal, NDB), поэтому не ясно, ставили ли палитру раньше 1887 года; второй источник, вероятно, опирается на ту же фирменную хронологию, поэтому достоверность — средняя, а границы — условные.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "ros_tips",
+          "locator": "раздел «1887–1891: First Rosenthal mark from the founding period»",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Rosenthal's earliest porcelain mark (1887–1891) showed a painter's palette with brushes and the initials “Ph.R.&Co.” for Philipp Rosenthal & Co."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "там же",
+          "supports": [
+            "description"
+          ],
+          "quote": "Pieces from this period are rare and can be easily distinguished from later productions by this unique factory mark."
+        },
+        {
+          "source": "cr_dates",
+          "locator": "первая строка таблицы, подпись к рисунку палитры",
+          "supports": [
+            "years"
+          ],
+          "quote": "1887-1891"
+        },
+        {
+          "source": "ndb",
+          "locator": "раздел «Biographie»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Nach seiner Rückkehr 1879 gründete er in Erkersreuth (Oberfranken) eine Werkstatt für Porzellanmalerei, aus der 1891 in Selb eine Porzellanfabrik entstand."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "раздел «Rosenthal porcelain age determination», вступление",
+          "supports": [
+            "placement"
+          ],
+          "quote": "The factory marks in particular – the porcelain marks on the underside – have changed several times over the course of Rosenthal's 140-year company history and allow for rough dating."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: сайт Rosenthal (1887–1891, палитра с «Ph.R.&Co.») и collectrosenthal.com (подпись «1887-1891», на рисунке — палитра с кистями и «Ph.R.&Co.»): годы совпадают; NDB — мастерская росписи с 1879, фабрика в Зельбе с 1891, что согласуется с концом периода.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "korona-nad-perekreshchennymi-liniyami-r-c-1891-1906",
+      "name_ru": "Корона над перекрещёнными линиями и буквы R. C.",
+      "inscription_text": "R. & C.",
+      "inscription_translation_ru": "Rosenthal & Co. — «Розенталь и компания»",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1891,
+      "year_to": 1906,
+      "is_approximate": true,
+      "period_text": "первые годы собственной фабрики в Зельбе",
+      "confidence": "high",
+      "placement_ru": "На дне изделия; под маркой часто стоит название формы или сервиза.",
+      "description_ru": "Корона над двумя тонкими перекрещёнными линиями (сама фирма называет их перекрещёнными жезлами), а по сторонам креста — буквы R и C, обозначающие Rosenthal & Co.; на части оттисков между ними, ниже креста, виден знак «&». Это первая марка с короной и крестом — композицией, из которой выросла вся последующая эмблема Rosenthal; слова «Rosenthal» в ней ещё нет. Ставили её, как правило, зелёной краской под глазурью. Под маркой часто стоит название формы или сервиза — «Versailles», «Moliere», «Louis XIV» и другие. Рисунок марки с подписью «Ph. Rosenthal & Co.» есть в немецком справочнике марок Грессе 1919 года.",
+      "dating_ru": "Знак с буквами R. C. без написанного слова «Rosenthal» относит предмет примерно к 1891–1906 годам, первым годам собственной фабрики в Зельбе. С 1907 года на смену ему приходит марка, где корона с крестом разрывает курсивное «Rosenthal». Если под короной стоит «Rosenthal», предмет моложе.",
+      "fakes_ru": null,
+      "confusions_ru": "Буквы R. C. под короной встречаются и на марках завода в Кронахе, но там к ним добавлено «Kronach» (и нередко «Elfenbein» или слово «Rosenthal»), а справочники коллекционеров относят такие марки к 1901 — примерно 1933 году. Поэтому одних букв R. C. для ранней датировки мало: важно, нет ли рядом названия Кронаха.",
+      "notes_ru": "Годы: сайт Rosenthal — «ab ca. 1891» и раздел «1891–1906»; theoldstuff.com и collectrosenthal.com — 1891–1906. Начало условное («from around 1891»). Марки Кронаха с R. C.: collectrosenthal.com — 1901 — ca. 1933, theoldstuff.com — 1901–1927 и 1901–1933.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "ros_tips",
+          "locator": "раздел «1891–1906: Crown and crossed rods – Rosenthal & Co.»",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "From around 1891, Rosenthal introduced a trademark featuring crossed rods with a crown above them, flanked by the letters “R.&C.”."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "там же",
+          "supports": [
+            "description"
+          ],
+          "quote": "This stamp – usually applied as a green underglaze mark – forms the origin of the Rosenthal logo that later became world-famous."
+        },
+        {
+          "source": "oldstuff_1",
+          "locator": "галерея марок, подпись «Rosenthal & Company 1891-1906 mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Rosenthal & Company 1891-1906 mark."
+        },
+        {
+          "source": "oldstuff_1",
+          "locator": "галерея марок, подпись «RC Moliere Bavaria mark»",
+          "supports": [
+            "description"
+          ],
+          "quote": "RC Moliere Bavaria 1891 - 1906 mark."
+        },
+        {
+          "source": "oldstuff_1",
+          "locator": "галерея марок, подпись «Rosenthal Kronach Bavaria mark»",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "1901 - 1927 period mark:R. C. KRONACH - BAVARIAELSE"
+        },
+        {
+          "source": "cr_dates",
+          "locator": "строки 1891–1906, подпись к марке «Versailles»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1891-1906 Ph. Rosenthal Green Underglaze"
+        },
+        {
+          "source": "cr_dates",
+          "locator": "строки 1901 — ca. 1933, завод в Кронахе",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1901-ca. 1933 Ph. Rosenthal & Co Werk Kronach Green Underglaze"
+        },
+        {
+          "source": "graesse",
+          "locator": "с. 215, таблица «Deutsches Porzellan, 19.—20. Jahrhundert», раздел «Selb», марка 2",
+          "supports": [
+            "description"
+          ],
+          "quote": "Ph. Rosenthal & Co."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "раздел «Rosenthal porcelain age determination», вступление",
+          "supports": [
+            "placement"
+          ],
+          "quote": "The factory marks in particular – the porcelain marks on the underside – have changed several times over the course of Rosenthal's 140-year company history and allow for rough dating."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: сайт Rosenthal (1891–1906, корона над перекрещёнными линиями, «R.&C.», зелёная подглазурная), theoldstuff.com (1891–1906) и collectrosenthal.com (1891–1906, Green Underglaze) — годы совпадают; рисунок марки — Грессе 1919, с. 215, Selb № 2.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "rosenthal-selb-bavaria-1907-1933",
+      "name_ru": "«Rosenthal» курсивом с короной и «Selb-Bavaria»",
+      "inscription_text": "Rosenthal / Selb-Bavaria",
+      "inscription_translation_ru": "Розенталь / Зельб, Бавария",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "crown"
+      ],
+      "year_from": 1907,
+      "year_to": 1933,
+      "is_approximate": true,
+      "period_text": "1900-е — начало 1930-х",
+      "confidence": "high",
+      "placement_ru": "На дне изделия, у фигур — под постаментом.",
+      "description_ru": "Главная довоенная марка Rosenthal. Слово «Rosenthal» написано наклонным рукописным шрифтом и разорвано посередине знаком из короны над перекрещёнными линиями — между «Rosen» и «thal»; под словом идёт длинный росчерк, а ниже стоит «Selb-Bavaria», место производства — Зельб в Баварии. От предыдущей марки она отличается полным именем фирмы вместо букв R. C., от более поздних — словом «Bavaria» вместо «Germany». Именно в таком виде знак нарисован у Грессе в 1919 году, а в музейных собраниях он стоит на вещах от 1908 до 1929 года — от сахарницы «Donatello» до юбилейной фигуры Герхарда Шлипштейна. Часто рядом с надписью видны мелкие точки или черточки: коллекционные справочники связывают их положение с годом выпуска.",
+      "dating_ru": "Марка указывает примерно на 1907–1933 годы. Внутри периода коллекционеры уточняют год по добавочным знакам: в их таблицах одна точка под словом «Rosenthal» соответствует 1924 году, точка над крестом — 1926-му, черточки по обе стороны «Selb-Bavaria» — 1930-му, косая черта под «Rosenthal» — 1932-му. Это сведения вторичных справочников, а не фирменная таблица, поэтому полагаться на них стоит осторожно.",
+      "fakes_ru": null,
+      "confusions_ru": "С маркой 1934–1956 годов: рисунок у неё тот же, но вместо «Bavaria» стоит «Germany» («Selb-Germany»). Фирма предупреждает, что довоенные формы и декоры выпускали и в 1950-е годы, иногда с прежней маркой.",
+      "notes_ru": "Начало: сайт Rosenthal — «From 1907»; theoldstuff.com — пример «circa 1910»; V&A — сахарница 1908 года с коронованной маркой «Rosenthal … BAVARIA». Датированные примеры внутри периода: theoldstuff.com — 1924, 1926, 1927, 1928, 1930, 1932; collectrosenthal.com — по годам с 1922 по 1933; museum-digital — шкатулка около 1910 года (Вайсенфельс) и фигура 1928 года к 50-летию фирмы (Вернигероде). Конец условный: у Rosenthal — 1933, в V&A уже около 1935 года стоит «Selb-Germany», а collectrosenthal.com помещает «Selb-Bavaria» и в 1934 год.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "ros_tips",
+          "locator": "раздел «1907–1933: Script logo “Rosenthal” in curved lettering»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "From 1907, Rosenthal used a curved logo with the word “Rosenthal”, complemented by a crown and crossed rods as part of the design."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "там же",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "Brands from this era often bear additions such as “Selb Bavaria,” which refers to the place of production in Bavaria."
+        },
+        {
+          "source": "oldstuff_2",
+          "locator": "галерея марок, подпись «Rosenthal Selb Bavaria mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Rosenthal Selb Bavaria circa 1910 mark."
+        },
+        {
+          "source": "oldstuff_1",
+          "locator": "галерея марок, подпись «Rosenthal 1924»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Rosenthal 1924 mark with one dot under a 'Rosenthal' inscription."
+        },
+        {
+          "source": "oldstuff_1",
+          "locator": "галерея марок, подпись «1926 Rosenthal mark»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1926 Rosenthal mark with a dot over cross"
+        },
+        {
+          "source": "oldstuff_2",
+          "locator": "галерея марок, подпись «Rosenthal Selb Bavaria mark» (1930)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Rosenthal Selb Bavaria 1930 mark with dashes left and right Selb Bavaria words."
+        },
+        {
+          "source": "oldstuff_2",
+          "locator": "галерея марок, подпись «Rosenthal 1932 mark»",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Rosenthal Selb Bavaria 1932 mark with a slash below Rosenthal word (Maria pattern)."
+        },
+        {
+          "source": "vam_o169610",
+          "locator": "Marks and inscriptions; brief description",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Crowned mark of 'Rosenthal DONATELLO unterglasur Pâte sur Pâte BAVARIA'"
+        },
+        {
+          "source": "md_weissenfels",
+          "locator": "описание предмета",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Boden mit der Marke Rosenthal Selb-Bavaria gekennzeichnet."
+        },
+        {
+          "source": "md_wernigerode",
+          "locator": "описание предмета (фигура к 50-летию Rosenthal)",
+          "supports": [
+            "placement",
+            "description",
+            "dating"
+          ],
+          "quote": "Unter dem Sockel befindet sich die Marke \"Rosenthal/ Selb-Bavaria\"."
+        },
+        {
+          "source": "graesse",
+          "locator": "с. 215, таблица «Deutsches Porzellan, 19.—20. Jahrhundert», раздел «Selb», марка 1 (общая подпись под марками 1–2)",
+          "supports": [
+            "description"
+          ],
+          "quote": "Ph. Rosenthal & Co."
+        },
+        {
+          "source": "cr_dates",
+          "locator": "строки 1919–1935",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1922 Ph. Rosenthal & Co Green Underglaze"
+        },
+        {
+          "source": "ros_tips",
+          "locator": "раздел «1934–1956: Continuity and change in times of crisis»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Collectors should note that many pre-war designs continued to be produced in the 1950s, some with the stamp unchanged."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "раздел «Rosenthal porcelain age determination», вступление",
+          "supports": [
+            "placement"
+          ],
+          "quote": "The factory marks in particular – the porcelain marks on the underside – have changed several times over the course of Rosenthal's 140-year company history and allow for rough dating."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: сайт Rosenthal (1907–1933, «Selb Bavaria») и theoldstuff.com (примеры около 1910 — 1932) — годы согласуются; музейные предметы с этой маркой — V&A (1908), Вайсенфельс (около 1910), Вернигероде (1928); рисунок — Грессе 1919, с. 215, Selb № 1.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "kunstabteilung-selb-1910-e-1950-e",
+      "name_ru": "Марка художественного отдела: «Rosenthal» и «Kunstabteilung Selb»",
+      "inscription_text": "Rosenthal / Kunstabteilung / Selb",
+      "inscription_translation_ru": "Розенталь / Художественный отдел / Зельб",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "crown"
+      ],
+      "year_from": 1912,
+      "year_to": 1957,
+      "is_approximate": true,
+      "period_text": "1910-е — 1950-е",
+      "confidence": "low",
+      "placement_ru": "На дне или под постаментом фигуры.",
+      "description_ru": "Фигуры, вазы и другие художественные вещи, выпущенные художественным отделом (Kunstabteilung), помечали обычным знаком — «Rosenthal» курсивом с короной над перекрещёнными линиями, — под которым добавлена строка «Kunstabteilung» или «Kunst-Abteilung», а ниже — «Selb», «Selb-Bavaria» или «Germany». Отдел основан в Зельбе в 1910 году для выпуска фигур и декоративных вещей по моделям приглашённых скульпторов, так что для фарфоровой пластики Rosenthal эта марка особенно важна. В годы Первой мировой войны к ней добавляли щиток с крестом и годами — сверху «1914», снизу год выпуска; на поздних вариантах бывает и слово «handgemalt» («расписано вручную»).",
+      "dating_ru": "Сама строка «Kunstabteilung» говорит о вещи художественного отдела, но узкого периода не даёт: в справочниках коллекционеров она встречается на марках от начала 1910-х до 1957 года. Уточнять стоит по нижней строке — «Selb-Bavaria» указывает на довоенное время, «Germany» — на более позднее, — а вещи военных лет датирует щиток с годами (известны марки 1915–1918 годов).",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Отдел основан в 1910 году (NDB, сайт Rosenthal). Годы марки только по вторичным источникам: collectrosenthal.com — около 1912–1914, 1915–1918 (с годами в щитке), 1934–1956, 1944; theoldstuff.com — 1916, 1938, 1944, 1957. По porcelainmarksandmore.com, бывшая фабрика Цайдлера в Зельбе-Плёсберге стала художественным отделом в 1920 году, а её марку 1917–1921 годов сменила марка «Kunstabteilung Selb». Точных границ ни один источник не даёт — достоверность низкая.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "ndb",
+          "locator": "раздел «Biographie»",
+          "supports": [
+            "history",
+            "description"
+          ],
+          "quote": "Für die Mitarbeit an seiner 1910 in Selb gegründeten Kunstabteilung zur Produktion künstlerisch anspruchsvoller moderner Zierartikel, Figuren und Dekore gewann R. namhafte Künstler"
+        },
+        {
+          "source": "ros_history",
+          "locator": "«1910 - Its own art department»",
+          "supports": [
+            "description"
+          ],
+          "quote": "The creation of the factory’s own art department for the production of porcelain figures emphasises the high standing and appreciation for the Rosenthal brand name."
+        },
+        {
+          "source": "cr_dates",
+          "locator": "строка «ca. 1912-1914»",
+          "supports": [
+            "years"
+          ],
+          "quote": "ca. 1912-1914 Ph. Rosenthal & Co. Marke d. Kunstabteilung Selb Green Underglaze"
+        },
+        {
+          "source": "cr_dates",
+          "locator": "строка «1915-1918»",
+          "supports": [
+            "years",
+            "description",
+            "dating"
+          ],
+          "quote": "1915-1918 Philipp Rosenthal & Co Marke d. Kunstabteilung mit Jahreszahlen unten im Schild"
+        },
+        {
+          "source": "cr_dates",
+          "locator": "строка «1934-1956»",
+          "supports": [
+            "years"
+          ],
+          "quote": "1934-1956 Ph. Rosenthal & Co Marke d. Kunstabteilung Selb Green Underglaze"
+        },
+        {
+          "source": "oldstuff_2",
+          "locator": "галерея марок, подпись «1916 mark»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Philipp Rosenthal & Co. Art Department 1916 mark"
+        },
+        {
+          "source": "oldstuff_2",
+          "locator": "галерея марок, подпись «Rosenthal Kunstabteilung mark»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Rosenthal Germany Kunstabteilung Selb 1938 mark."
+        },
+        {
+          "source": "oldstuff_2",
+          "locator": "галерея марок, подпись «Rosenthal art department mark» (1957)",
+          "supports": [
+            "years"
+          ],
+          "quote": "Rosenthal art department 1957 mark."
+        },
+        {
+          "source": "pmm_selb",
+          "locator": "раздел «Marks», изображение 0102-042-01-10",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Used between 1917 and 1921. It was then replaced by the Rosenthal \"Kunstabteilung Selb\" mark."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "раздел «Rosenthal porcelain age determination», вступление",
+          "supports": [
+            "placement"
+          ],
+          "quote": "The factory marks in particular – the porcelain marks on the underside – have changed several times over the course of Rosenthal's 140-year company history and allow for rough dating."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: collectrosenthal.com (около 1912 — 1956) и theoldstuff.com (1916 — 1957) — оба вторичные, границы у них разные; год основания отдела (1910) — NDB и сайт Rosenthal.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "korona-i-dve-rozy-rosenthal-bavaria-1919-1935",
+      "name_ru": "Корона над двумя перекрещёнными розами, «Rosenthal Bavaria»",
+      "inscription_text": "Rosenthal / Bavaria",
+      "inscription_translation_ru": "Розенталь / Бавария",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "green",
+        "blue"
+      ],
+      "motifs": [
+        "crown",
+        "flower"
+      ],
+      "year_from": 1919,
+      "year_to": 1935,
+      "is_approximate": true,
+      "period_text": "около 1919 — 1935",
+      "confidence": "low",
+      "placement_ru": "На дне изделия; под маркой бывает название формы или декора.",
+      "description_ru": "Особый вид марки, не похожий на главный знак фирмы: наверху корона, под ней две розы на перекрещённых стеблях, ниже — слово «Rosenthal», написанное рукописным шрифтом целиком, без разрыва посередине, а под ним «Bavaria». Перекрещённых линий, разрезающих имя, здесь нет — их место занимают стебли роз. Справочник collectrosenthal.com помещает такие марки в 1919–1935 годы и связывает одну из них с заводом у вокзала Зельба (Bahnhof Selb); в Музее Виктории и Альберта корона, две розы и «Rosenthal Bavaria», нанесённые синим, стоят на фаянсовой тарелке около 1931 года. Позднее у вокзального завода встречается вариант с надписью «Bahnhof Selb» и «Germany».",
+      "dating_ru": "Корона с розами и словом «Bavaria» указывает примерно на 1919–1935 годы. Вариант с «Bahnhof Selb» и «Germany» вместо «Bavaria» — более поздний: в справочниках коллекционеров он отнесён к 1940-м годам и к 1950 году.",
+      "fakes_ru": null,
+      "confusions_ru": "С марками линии Classic Rose 1970–1980-х годов: там тоже корона над розами, но рядом надпись «Classic Rose» и «Rosenthal Group», а слова «Bavaria» нет.",
+      "notes_ru": "Годы только у collectrosenthal.com (1919–1935, три варианта, один с подписью о заводе Bahnhof Selb; вариант «Bahnhof Selb Germany» — 1943–1948) и theoldstuff.com (вариант «Bahnhof Selb … Germany» — 1950). Музейная опора — одна тарелка V&A около 1931 года. Историю завода у вокзала источники не описывают — достоверность низкая.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "cr_dates",
+          "locator": "строки 1919–1935, подпись ко второму варианту",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1919-1935 Ph. Rosenthal & Co Facility Railway station Selb Green Underglaze"
+        },
+        {
+          "source": "cr_dates",
+          "locator": "строка «1943 - 1948» (вариант «Bahnhof Selb Germany»)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1943 - 1948"
+        },
+        {
+          "source": "vam_o170896",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "'Rosenthal Bavaria'"
+        },
+        {
+          "source": "vam_o170896",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "Two roses"
+        },
+        {
+          "source": "vam_o170896",
+          "locator": "brief description",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Plate, earthenware with in-glaze painted decoration, manufactured by Rosenthal, Germany, ca. 1931."
+        },
+        {
+          "source": "oldstuff_1",
+          "locator": "галерея марок, подпись «Rosenthal Bahnhof Selb mark»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Rosenthal Bahnhof Selb factory 1950 mark with dots on both sides of a Germany word."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "раздел «Rosenthal porcelain age determination», вступление",
+          "supports": [
+            "placement"
+          ],
+          "quote": "The factory marks in particular – the porcelain marks on the underside – have changed several times over the course of Rosenthal's 140-year company history and allow for rough dating."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: collectrosenthal.com (1919–1935, рисунки — корона над двумя розами, «Rosenthal Bavaria») и V&A (тарелка около 1931 года с короной, двумя розами и «Rosenthal Bavaria») — согласуются; theoldstuff.com даёт лишь поздний вариант «Bahnhof Selb Germany» (1950).",
+      "outside_active_years": null
+    },
+    {
+      "slug": "rosenthal-selb-germany-1934-1956",
+      "name_ru": "«Rosenthal» с короной и «Selb-Germany»",
+      "inscription_text": "Rosenthal / Selb-Germany",
+      "inscription_translation_ru": "Розенталь / Зельб, Германия",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "crown"
+      ],
+      "year_from": 1934,
+      "year_to": 1956,
+      "is_approximate": true,
+      "period_text": "середина 1930-х — середина 1950-х",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия; ниже часто стоит название формы или декора.",
+      "description_ru": "Рисунок знака прежний — «Rosenthal» курсивом, разорванное короной над перекрещёнными линиями, с длинным росчерком снизу, — но вместо «Bavaria» под ним теперь чаще стоит «Germany», обычно в паре с городом: «Selb-Germany». Сама фирма объясняет появление «Germany» требованиями экспорта. Ниже нередко указано название формы или декора — «Maria», «Pompadour» и другие. В Музее Виктории и Альберта есть кувшин и чайник около 1935 года с короной, словом «Rosenthal» и «Selb-Germany», написанными серо-зелёной краской. На части тарелок 1930-х — первой половины 1940-х годов рядом с маркой стоит и знак нацистского ведомства «Schönheit der Arbeit» («Красота труда»): надпись «Modell des Amtes Schönheit der Arbeit» и свастика в круге.",
+      "dating_ru": "Марка с «Selb-Germany» вместо «Selb-Bavaria» указывает примерно на 1934–1956 годы. Фирма предупреждает, что в 1950-е годы довоенные формы и декоры продолжали выпускать, иногда под той же маркой, поэтому одной марки для точной даты мало. Коллекционные таблицы и здесь читают год по мелким точкам: например, точка над короной на марке с «Pompadour» отнесена к 1941 году. Знак «Schönheit der Arbeit» сужает датировку до 1930-х — 1945 года.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы 1934–1956 дают только сайт Rosenthal; датированные примеры — V&A (около 1935), theoldstuff.com (1930-е, 1941), collectrosenthal.com (по годам с 1934 по 1956). Знак «Schönheit der Arbeit»: музей Вердау — 1933–1945, theoldstuff.com — 1934–1945. Граница с предыдущей маркой нечёткая: «Selb-Germany» встречается уже в начале 1930-х (theoldstuff.com, «1930s»).",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "ros_tips",
+          "locator": "раздел «1934–1956: Continuity and change in times of crisis»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Between 1934 and 1956, the Rosenthal trademark remained true to its characteristic lettering with a crown."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "там же",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "In the 1930s and 1940s, stamps often appeared with the addition of “Germany” or “Selb” to comply with export regulations, but the crown lettering remained recognizable."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "там же",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Collectors should note that many pre-war designs continued to be produced in the 1950s, some with the stamp unchanged."
+        },
+        {
+          "source": "vam_o172259",
+          "locator": "Marks and inscriptions (painted in grey-green); brief description",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "A crown / 'Rosenthal' / 'Selb-Germany Winifred Heal's London'"
+        },
+        {
+          "source": "oldstuff_1",
+          "locator": "галерея марок, подпись «Rosenthal Pompadour mark»",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Rosenthal Selb Germany Pompadour pattern 1941 mark with dot over a crown."
+        },
+        {
+          "source": "oldstuff_1",
+          "locator": "галерея марок, подпись «1930s»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Rosenthal Selb Germany"
+        },
+        {
+          "source": "md_werdau",
+          "locator": "описание предмета",
+          "supports": [
+            "description"
+          ],
+          "quote": "Ein weißer Porzellanteller der Marke Rosenthal-Porzellan, Selb-Germany \"Modell des Amtes Schönheit der Arbeit\", mit Hakenkreuz im Kreis."
+        },
+        {
+          "source": "md_werdau",
+          "locator": "описание предмета",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Der Porzellanteller wurde zwischen den Jahren 1933 und 1945 hergestellt."
+        },
+        {
+          "source": "oldstuff_1",
+          "locator": "галерея марок, подпись «Rosenthal DAF mark»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1934 - 1945 mark with a seal of approval by DAF or German Labor Front (Deutsche Arbeitsfront) MODELL DES AMTES SCHÖNHEIT DER ARBEIT (Approved Model of the Office of Beauty of Labor)."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "раздел «Rosenthal porcelain age determination», вступление",
+          "supports": [
+            "placement"
+          ],
+          "quote": "The factory marks in particular – the porcelain marks on the underside – have changed several times over the course of Rosenthal's 140-year company history and allow for rough dating."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: сайт Rosenthal (1934–1956) — единственный источник с границами; V&A (около 1935) и theoldstuff.com (1930-е, 1941) подтверждают употребление «Selb-Germany» внутри периода.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "rosenthal-selb-germany-us-zone-1945-1949",
+      "name_ru": "«Rosenthal Selb-Germany» с надписью «U.S. Zone»",
+      "inscription_text": "Rosenthal / Selb-Germany / U.S. Zone",
+      "inscription_translation_ru": "Розенталь / Зельб, Германия / американская зона",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "crown"
+      ],
+      "year_from": 1945,
+      "year_to": 1949,
+      "is_approximate": true,
+      "period_text": "послевоенная американская оккупационная зона",
+      "confidence": "low",
+      "placement_ru": "На дне изделия, под основной маркой; между ними может стоять название формы.",
+      "description_ru": "Обычная марка «Rosenthal» с короной над перекрещёнными линиями и «Selb-Germany», к которой добавлена отдельная строка «U.S. Zone» — «американская зона». После Второй мировой войны Германию разделили на четыре оккупационные зоны, и Бавария, где стоят заводы Rosenthal, вошла в американскую. Между основной маркой и строкой о зоне нередко стоит название формы — например, «Maria». В 1949 году американская, британская и французская зоны объединились в Федеративную Республику Германия, поэтому строка «U.S. Zone» точно указывает на короткий послевоенный период и удобна для датировки.",
+      "dating_ru": "Надпись «U.S. Zone» относит предмет к нескольким послевоенным годам до образования ФРГ: по collectrosenthal.com — к 1946–1949 годам, по theoldstuff.com — к 1945–1949.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Источники вторичные и расходятся в начальном годе: collectrosenthal.com — 1946–1949, theoldstuff.com — 1945–1949.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "cr_uszone",
+          "locator": "страница «Rosenthal Marks including 'U.S. Zone'»",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "All Rosenthal marked 'U.S. Zone' was manufactured in the period 1946 to 1949."
+        },
+        {
+          "source": "cr_uszone",
+          "locator": "там же",
+          "supports": [
+            "description"
+          ],
+          "quote": "The American Zone primarily covered Southern Germany which included Bavaria and Hesse."
+        },
+        {
+          "source": "cr_uszone",
+          "locator": "там же",
+          "supports": [
+            "dating"
+          ],
+          "quote": "In 1949 the American, British and French Zones merged to form Federal Republic of Germany and the Soviet Zone became German Democratic Republic."
+        },
+        {
+          "source": "oldstuff_2",
+          "locator": "галерея марок, подпись «Rosenthal U.S Zone mark»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Rosenthal Selb Germany U.S. Zone 1945 - 1949 mark."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "раздел «Rosenthal porcelain age determination», вступление",
+          "supports": [
+            "placement"
+          ],
+          "quote": "The factory marks in particular – the porcelain marks on the underside – have changed several times over the course of Rosenthal's 140-year company history and allow for rough dating."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: collectrosenthal.com (1946–1949) и theoldstuff.com (1945–1949) — расходятся в начальном годе; оба вторичные.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "rosenthal-germany-1957-1999",
+      "name_ru": "Обновлённая марка «Rosenthal» с «Germany»",
+      "inscription_text": "Rosenthal / Germany",
+      "inscription_translation_ru": "Розенталь / Германия",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "crown"
+      ],
+      "year_from": 1957,
+      "year_to": 1999,
+      "is_approximate": false,
+      "period_text": "1957–1999",
+      "confidence": "high",
+      "placement_ru": "На дне изделия.",
+      "description_ru": "С 1957 года знак аккуратно перерисован: курсивное «Rosenthal» с короной над перекрещёнными линиями сохраняется, но графика проще, а под словом обычно стоит одно «Germany» или «Selb-Germany». Около слова «Germany» часто видны дополнительные значки — крестики, черточки, точки. Так, на тарелке формы TAC Вальтера Гропиуса в собрании Музея Виктории и Альберта (около 1966 года) марка напечатана зелёным в виде «+ GERMANY +» с двумя маленькими кружками ниже. По таблицам коллекционеров такие значки обозначают год, а иногда и завод: три точки под «Germany» на марке 1958 года указывают на завод в Кронахе. Этой маркой отмечали традиционные серии; у дизайнерской линии studio-linie, появившейся в 1961 году, свой знак.",
+      "dating_ru": "Обновлённая марка с «Germany» относится к 1957–1999 годам. Внутри периода год уточняют по значкам у слова «Germany», но на сайте фирмы ключ к ним не приводится — приходится полагаться на справочники коллекционеров.",
+      "fakes_ru": null,
+      "confusions_ru": "С маркой 1934–1956 годов, где тоже бывает «Selb-Germany»: у поздней марки графика короны и креста упрощена. Фирма отмечает, что отличия между ними невелики.",
+      "notes_ru": "Годы: сайт Rosenthal — 1957–1999; theoldstuff.com — примеры 1957 и 1958 годов; collectrosenthal.com — примеры по годам с 1957 по 1967; V&A — предметы около 1958–1966 годов с «Rosenthal / GERMANY».",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "ros_tips",
+          "locator": "раздел «1957–1999: Slight modification of the Rosenthal factory mark»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "From 1957, the classic Rosenthal logo underwent a careful modernization."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "там же",
+          "supports": [
+            "description",
+            "inscription"
+          ],
+          "quote": "Porcelain from the 1960s to the 1990s often bears additional designations such as “Selb-Germany” or simply “Germany” under the logo, identifying it as West German production after World War II."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "там же",
+          "supports": [
+            "years"
+          ],
+          "quote": "it remained in use until 1999."
+        },
+        {
+          "source": "oldstuff_2",
+          "locator": "галерея марок, подпись «Rosenthal Germany mark» (1957)",
+          "supports": [
+            "years"
+          ],
+          "quote": "1957 Rosenthal Germany mark."
+        },
+        {
+          "source": "oldstuff_1",
+          "locator": "галерея марок, подпись «Rosenthal Germany mark» (1958)",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Rosenthal 1958 mark with dashes left and right the word Germany. Three dots below the word Germany point to Kronach factory."
+        },
+        {
+          "source": "vam_o171099",
+          "locator": "Marks and inscriptions (printed in green)",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "'Rosenthal [with a cross and crown in the middle]  / + GERMANY + / two small circles'"
+        },
+        {
+          "source": "ros_tips",
+          "locator": "раздел «Rosenthal porcelain age determination», вступление",
+          "supports": [
+            "placement"
+          ],
+          "quote": "The factory marks in particular – the porcelain marks on the underside – have changed several times over the course of Rosenthal's 140-year company history and allow for rough dating."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: сайт Rosenthal (1957–1999) и theoldstuff.com (марки 1957 и 1958 годов) — согласуются; V&A — пример около 1966 года.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "rosenthal-studio-linie-1961-1999",
+      "name_ru": "«Rosenthal studio-linie»",
+      "inscription_text": "Rosenthal / studio-linie / Germany",
+      "inscription_translation_ru": "Розенталь / студийная линия / Германия",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "crown"
+      ],
+      "year_from": 1961,
+      "year_to": 1999,
+      "is_approximate": false,
+      "period_text": "1961–1999",
+      "confidence": "high",
+      "placement_ru": "На дне изделия; бывает и рельефный вариант, отформованный в массе, в круге.",
+      "description_ru": "Знак дизайнерской линии, которую Rosenthal завёл в 1961 году: под обычным курсивным «Rosenthal» с короной стоит слово «studio-linie» — по-немецки, с окончанием «-linie», — а ниже «Germany». На многих вещах марку дополняют название формы и имя автора, например «Cupola» и «Design: Mario Bellini». Встречаются и рельефные марки, отформованные прямо в массе, в круге. Как и у основной марки, у слова «Germany» бывают мелкие датирующие знаки: в Музее Виктории и Альберта на вазе 1974 года буква M подчёркнута, а слово взято в уголки «>GERMANY<», а в справочнике theoldstuff.com точка под M отнесена к 1985 году.",
+      "dating_ru": "Марка «studio-linie» означает, что вещь выпущена не раньше 1961 года и, по хронологии фирмы, не позже 1999-го, когда знак линии обновили и написание сменилось на английское «studio-line». Год внутри периода уточняют по значкам у слова «Germany» — по таблицам коллекционеров.",
+      "fakes_ru": null,
+      "confusions_ru": "С маркой «studio-line» (с 1999 года): отличается только написанием — «-linie» по-немецки или «-line» по-английски.",
+      "notes_ru": "Сайт Rosenthal пишет название линии как «studio-line» и для 1961–1999 годов, но на самих марках этого времени — «studio-linie» (V&A: вазы и посуда 1974 и 1996 годов; collectrosenthal.com: марки 1972–1988 годов; theoldstuff.com: 1985). В V&A супница «Romanze» Бьёрна Винблада с маркой «Rosenthal studio-linie GERMANY» датирована 1959 годом — вероятно, это год создания модели, а не экземпляра: линия появилась в 1961 году.",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "ros_tips",
+          "locator": "раздел «Rosenthal Studio-Line (from 1961)»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The Rosenthal studio-line was launched in 1961 and has its own trademark."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "там же",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "In 1999, the studio-line logo was slightly revised, but the basic structure – the Rosenthal lettering with the addition – remained unchanged."
+        },
+        {
+          "source": "ros_history",
+          "locator": "«1961 - Creation of the Rosenthal studio-line»",
+          "supports": [
+            "years"
+          ],
+          "quote": "In 1961, Philip Rosenthal set the course for product development with the development of the “Rosenthal studio-line” brand."
+        },
+        {
+          "source": "vam_o175500",
+          "locator": "Marks and inscriptions (printed in green)",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "'Rosenthal / studio-linie / GERMANY / 'Cupola' / DESIGN: MARIO BELLINI / M Bellini'"
+        },
+        {
+          "source": "vam_o173455",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "'Rosenthal / studio-linie / >GERMANY<' ['M' is underlined]"
+        },
+        {
+          "source": "vam_o170684",
+          "locator": "Marks and inscriptions; brief description",
+          "supports": [
+            "description"
+          ],
+          "quote": "'Rosenthal studio-linie GERMANY'"
+        },
+        {
+          "source": "oldstuff_1",
+          "locator": "галерея марок, подпись «Rosenthal Studio-linie 1985 mark»",
+          "supports": [
+            "placement",
+            "dating"
+          ],
+          "quote": "A dot below letter M in the word Germany shows it is 1985 mark."
+        },
+        {
+          "source": "cr_dates",
+          "locator": "строки 1972–1988",
+          "supports": [
+            "years"
+          ],
+          "quote": "1972 Rosenthal studio-linie"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: сайт Rosenthal (линия с 1961, знак обновлён в 1999) и collectrosenthal.com (марки «studio-linie» 1972–1988) — согласуются; V&A — марки «studio-linie» на вещах 1974 и 1996 годов.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "classic-rose-collection-1974-1982",
+      "name_ru": "Круглая марка «Classic Rose Collection»",
+      "inscription_text": "Classic Rose Collection / Rosenthal Group",
+      "inscription_translation_ru": "Коллекция «Классическая роза» / группа Rosenthal",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "crown",
+        "flower"
+      ],
+      "year_from": 1974,
+      "year_to": 1982,
+      "is_approximate": false,
+      "period_text": "1974–1982",
+      "confidence": "high",
+      "placement_ru": "На дне изделия.",
+      "description_ru": "Круглая марка линии Classic Rose Collection: по кругу идёт надпись «Classic Rose Collection», в центре — корона и две розы на перекрещённых стеблях; на изображении марки у collectrosenthal.com под кругом стоит ещё «Rosenthal Group». Линией Classic Rose фирма в 1970-е годы переиздавала популярные классические формы и декоры — среди них сервиз «Maria» и «Sanssouci». От обычного знака фирмы эта марка отличается полностью: курсивного «Rosenthal», разорванного крестом, в ней нет.",
+      "dating_ru": "Марка указывает на 1974–1982 годы. Главное для датировки: вещь с маркой Classic Rose — переиздание второй половины XX века, даже если форма и декор выглядят старинными, а не довоенный оригинал.",
+      "fakes_ru": null,
+      "confusions_ru": "С довоенной маркой «Rosenthal Bavaria» с короной над двумя розами (около 1919–1935): там нет надписи «Classic Rose», а под розами стоит «Rosenthal» и «Bavaria».",
+      "notes_ru": "Годы 1974–1982 дают сайт Rosenthal (подпись к изображению марки) и collectrosenthal.com (подпись «1974-1982» к рисунку круглой марки «Classic Rose Collection»). Название сервиза на сайте Rosenthal написано «Sansoussi».",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "ros_tips",
+          "locator": "раздел «Rosenthal tradition: Classic Rose Collection / Rosenthal Classic (1974–2002)», подпись «1974 - 1982»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "In the 1970s, Rosenthal introduced the Classic Rose Collection – a line reissuing popular classic designs and shapes."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "там же",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "Earlier pieces, for example, feature the words “Classic Rose Collection” in a circle with a crown and two roses, later simplified to “Classic Rose” with a crown and crossed rose stems."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "там же",
+          "supports": [
+            "description"
+          ],
+          "quote": "As part of the Rosenthal “Classic Rose” line (1974–1982), iconic classics such as the Rosenthal Maria collection, the famous Sansoussi tableware, and other shapes and designs were reissued."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "там же",
+          "supports": [
+            "dating"
+          ],
+          "quote": "A Classic Rose or Classic stamp means that the piece dates from the second half of the 20th century, even if the design itself appears historical."
+        },
+        {
+          "source": "cr_dates",
+          "locator": "строка «1974-1982», рисунок круглой марки",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "1974-1982"
+        },
+        {
+          "source": "ros_tips",
+          "locator": "раздел «Rosenthal porcelain age determination», вступление",
+          "supports": [
+            "placement"
+          ],
+          "quote": "The factory marks in particular – the porcelain marks on the underside – have changed several times over the course of Rosenthal's 140-year company history and allow for rough dating."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: сайт Rosenthal (1974–1982) и collectrosenthal.com (подпись «1974-1982» к рисунку круглой марки «Classic Rose Collection … Rosenthal Group») — совпадают.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "classic-rose-1983-1991",
+      "name_ru": "«Classic Rose» с короной и перекрещёнными розами",
+      "inscription_text": "Classic Rose / Rosenthal Group Germany",
+      "inscription_translation_ru": "«Классическая роза» / группа Rosenthal, Германия",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "crown",
+        "flower"
+      ],
+      "year_from": 1983,
+      "year_to": 1991,
+      "is_approximate": false,
+      "period_text": "1983–1991",
+      "confidence": "high",
+      "placement_ru": "На дне изделия.",
+      "description_ru": "Упрощённый вариант марки той же линии переизданий: круга с надписью больше нет, вверху корона, под ней две розы на перекрещённых стеблях, ниже крупно — «Classic Rose», а под ними мелкая строка «Rosenthal Group Germany» (так на изображении марки у collectrosenthal.com). Как и у предыдущей марки линии, курсивного «Rosenthal» с короной и крестом здесь нет. Предметы с этой маркой — поздние переиздания классических форм и декоров фирмы, сделанные во второй половине XX века, а не довоенные вещи.",
+      "dating_ru": "Марка указывает на 1983–1991 годы; в 1991 году линию переименовали в Rosenthal Classic и знак сменился. Как и у всей линии Classic Rose, это переиздание, даже если форма или декор старые.",
+      "fakes_ru": null,
+      "confusions_ru": "С довоенной маркой «Rosenthal Bavaria» с короной над двумя розами (около 1919–1935): там нет надписи «Classic Rose».",
+      "notes_ru": "Годы 1983–1991 дают сайт Rosenthal (подпись к изображению марки) и collectrosenthal.com (подпись «1983-1991» к рисунку «Classic Rose»).",
+      "sort_order": 110,
+      "sources": [
+        {
+          "source": "ros_tips",
+          "locator": "раздел «Rosenthal tradition: Classic Rose Collection / Rosenthal Classic (1974–2002)», подпись «1983 - 1991»",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Earlier pieces, for example, feature the words “Classic Rose Collection” in a circle with a crown and two roses, later simplified to “Classic Rose” with a crown and crossed rose stems."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "там же",
+          "supports": [
+            "dating"
+          ],
+          "quote": "A Classic Rose or Classic stamp means that the piece dates from the second half of the 20th century, even if the design itself appears historical."
+        },
+        {
+          "source": "cr_dates",
+          "locator": "строка «1983-1991», рисунок марки «Classic Rose»",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "1983-1991"
+        },
+        {
+          "source": "ros_tips",
+          "locator": "раздел «Rosenthal porcelain age determination», вступление",
+          "supports": [
+            "placement"
+          ],
+          "quote": "The factory marks in particular – the porcelain marks on the underside – have changed several times over the course of Rosenthal's 140-year company history and allow for rough dating."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: сайт Rosenthal (1983–1991) и collectrosenthal.com (подпись «1983-1991» к рисунку марки «Classic Rose … Rosenthal Group Germany») — совпадают.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "rosenthal-classic-1991-2002",
+      "name_ru": "«Rosenthal» с короной и словом «classic»",
+      "inscription_text": "Rosenthal / classic",
+      "inscription_translation_ru": "Розенталь / классика",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "crown"
+      ],
+      "year_from": 1991,
+      "year_to": 2002,
+      "is_approximate": false,
+      "period_text": "1991–2002",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия.",
+      "description_ru": "В 1991 году линию переизданий Classic Rose переименовали в Rosenthal Classic, и розы из марки исчезли: теперь это обычное курсивное «Rosenthal», разорванное короной над перекрещёнными линиями, с длинным росчерком, а под ним — слово «classic» строчными буквами. От основной марки фирмы этот знак отличается только добавочным словом «classic», поэтому при осмотре важно не пропустить его. Как и вся линия, предметы с ним — повторения традиционных форм и декоров, выпущенные в конце XX века, а не старые оригиналы.",
+      "dating_ru": "Марка «Rosenthal classic» указывает на 1991–2002 годы. Старый на вид декор с такой маркой — переиздание конца XX века.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Конец периода (2002) даёт только сайт Rosenthal; collectrosenthal.com подписывает рисунок марки «1991 onwards» без конечной даты.",
+      "sort_order": 120,
+      "sources": [
+        {
+          "source": "ros_tips",
+          "locator": "раздел «Rosenthal tradition: Classic Rose Collection / Rosenthal Classic (1974–2002)», подпись «1991 - 2002»",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "In 1991, the line was renamed Rosenthal Classic, recognizable by the normal Rosenthal lettering with the addition of “classic” underneath."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "там же",
+          "supports": [
+            "years"
+          ],
+          "quote": "These Rosenthal factory marks were in use until 2002."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "там же",
+          "supports": [
+            "dating"
+          ],
+          "quote": "A Classic Rose or Classic stamp means that the piece dates from the second half of the 20th century, even if the design itself appears historical."
+        },
+        {
+          "source": "cr_dates",
+          "locator": "строка «1991 onwards», рисунок марки «Rosenthal classic»",
+          "supports": [
+            "years"
+          ],
+          "quote": "1991 onwards"
+        },
+        {
+          "source": "ros_tips",
+          "locator": "раздел «Rosenthal porcelain age determination», вступление",
+          "supports": [
+            "placement"
+          ],
+          "quote": "The factory marks in particular – the porcelain marks on the underside – have changed several times over the course of Rosenthal's 140-year company history and allow for rough dating."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: сайт Rosenthal (1991–2002) и collectrosenthal.com («1991 onwards»): начало совпадает, конец — только у фирмы.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "rosenthal-studio-line-s-1999",
+      "name_ru": "«Rosenthal studio-line»",
+      "inscription_text": "Rosenthal / studio-line / Germany",
+      "inscription_translation_ru": "Розенталь / студийная линия / Германия",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "crown"
+      ],
+      "year_from": 1999,
+      "year_to": null,
+      "is_approximate": false,
+      "period_text": "с 1999 года",
+      "confidence": "high",
+      "placement_ru": "На дне изделия, напечатана зелёным.",
+      "description_ru": "В 1999 году знак дизайнерской линии слегка обновили: под «Rosenthal» с короной теперь стоит английское «studio-line», ниже — «Germany»; часто добавлены название коллекции и факсимильные подписи дизайнеров. В записях Музея Виктории и Альберта о посуде 1999–2006 годов (коллекции «Spirit», «Free Spirit», «Tectonics», «A la Carte») под одной из букв слова GERMANY напечатан маленький перевёрнутый уголок, и музей прямо называет его заводским знаком даты. Буква с уголком на разных вещах разная — N, Y, A, M, — то есть дату здесь кодирует положение значка.",
+      "dating_ru": "Написание «studio-line» вместо прежнего «studio-linie» указывает, что вещь сделана не раньше 1999 года. Год внутри периода можно уточнить по букве GERMANY, отмеченной уголком, но ключа к этим отметкам ни музей, ни сайт фирмы не публикуют.",
+      "fakes_ru": null,
+      "confusions_ru": "С маркой «studio-linie» 1961–1999 годов: различие только в написании слова.",
+      "notes_ru": "Годы: сайт Rosenthal — знак обновлён в 1999 году и действует поныне; V&A — марки «studio-line» на вещах 1999, 2004, 2005 и 2006 годов, а на вещи 1996 года ещё «studio-linie».",
+      "sort_order": 130,
+      "sources": [
+        {
+          "source": "ros_tips",
+          "locator": "раздел «Rosenthal Studio-Line (from 1961)», подпись «1999 - today»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "In 1999, the studio-line logo was slightly revised, but the basic structure – the Rosenthal lettering with the addition – remained unchanged."
+        },
+        {
+          "source": "vam_o1190907",
+          "locator": "Marks and inscriptions; brief description (1999)",
+          "supports": [
+            "years",
+            "inscription",
+            "placement",
+            "dating"
+          ],
+          "quote": "Printed in green on base with the N of GERMANY marked below with an upturned V (this is a factory date mark)"
+        },
+        {
+          "source": "vam_o1176375",
+          "locator": "Marks and inscriptions; brief description (2004)",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Printed in green on base with the N of GERMANY marked below with an upturned V (this is a factory date mark)"
+        },
+        {
+          "source": "vam_o1137388",
+          "locator": "Marks and inscriptions; brief description (2005)",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Printed in green on base with the A of GERMANY marked below with an upturned V (this is a factory date mark)"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: сайт Rosenthal (обновление знака в 1999) и V&A (марки «studio-line» на вещах 1999–2005 годов; на вещи 1996 года — ещё «studio-linie») — согласуются.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "rosenthal-s-2000",
+      "name_ru": "Современная марка «Rosenthal» (с 2000 года)",
+      "inscription_text": "Rosenthal",
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "crown"
+      ],
+      "year_from": 2000,
+      "year_to": null,
+      "is_approximate": false,
+      "period_text": "с 2000 года",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия.",
+      "description_ru": "С 2000 года у фирмы единый обновлённый знак для всех фарфоровых линий: по-прежнему курсивное «Rosenthal» с короной, но в современной графике. По словам самой фирмы, на рубеже тысячелетий ассортимент разделили на дизайнерские линии и классические коллекции, а центральный логотип оставили общим для всех. Помимо основной марки существуют совместные знаки — например, линии «Rosenthal meets Versace», где имя Rosenthal соединено с логотипом Versace — головой Медузы; этот знак введён в 1992 году и обновлён в 2007-м. Их не стоит путать с основным знаком фирмы.",
+      "dating_ru": "Современная марка указывает на вещь, выпущенную не раньше 2000 года. Для совместной линии с Versace вариант знака помогает отличить вещи 1992–2007 годов от более поздних.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы даёт только сайт Rosenthal (с 2000 года; знак Versace — 1992–2007 и обновлённый с 2007). collectrosenthal.com подписывает рисунки марок Versace «1992 - 2007» и «2007 onwards».",
+      "sort_order": 140,
+      "sources": [
+        {
+          "source": "ros_tips",
+          "locator": "раздел «Since 2000: Current Rosenthal factory mark and brand division»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Since 2000, Rosenthal has been using its traditional trademark in an updated form."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "там же",
+          "supports": [
+            "description"
+          ],
+          "quote": "As part of the reorientation at the turn of the millennium, the brand structures were streamlined: Rosenthal divided its range into modern design lines and classic collections, but retained the central logo."
+        },
+        {
+          "source": "ros_tips",
+          "locator": "раздел «Rosenthal meets Versace – 1992 to today»",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "From 1992 to 2007, a Versace trademark with Rosenthal's name was used, which was slightly updated in 2007."
+        },
+        {
+          "source": "cr_dates",
+          "locator": "строки «1992 - 2007» и «2007 onwards» (марки Versace)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1992 - 2007"
+        },
+        {
+          "source": "ros_tips",
+          "locator": "раздел «Rosenthal porcelain age determination», вступление",
+          "supports": [
+            "placement"
+          ],
+          "quote": "The factory marks in particular – the porcelain marks on the underside – have changed several times over the course of Rosenthal's 140-year company history and allow for rough dating."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: только сайт Rosenthal (с 2000 года); для знака Versace — сайт Rosenthal и collectrosenthal.com (1992–2007, с 2007) совпадают.",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}
