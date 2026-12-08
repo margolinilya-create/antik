@@ -161,6 +161,54 @@
       "supports": [
         "history"
       ],
+      "quote": "In 1910 the main office of the Unterweißbach factory was moved to Volkstedt and the name was changed to"
+    },
+    {
+      "source": "adressbuch1906",
+      "locator": "с. 1, статья о фабрике",
+      "supports": [
+        "history"
+      ],
+      "quote": "Fabrikat: Feinste Luxus-Porzellane als: Figuren, Jardinieren, Vasen, Uhren, Leuchter, Aufsätze"
+    },
+    {
+      "source": "adressbuch1906",
+      "locator": "с. 1, статья о фабрике",
+      "supports": [
+        "history"
+      ],
+      "quote": "ca. 200 Arbeiter"
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 226, глава «Volkstedt»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Das Hartporzellan hat, besonders in der Frühzeit, einen kalten grauen Ton und eine unreine Glasurhaut"
+    },
+    {
+      "source": "tlmh_15346",
+      "locator": "описание объекта",
+      "supports": [
+        "history"
+      ],
+      "quote": "Zusammen mit Arthur Storch (1870-1947) erhielt Hugo Meisel 1921 für die Mitarbeit bei der Ausgestaltung des Messehauses \"Porzellan-Palais\" Leipzig große Anerkennung."
+    },
+    {
+      "source": "owner",
+      "locator": "текст «Über uns»",
+      "supports": [
+        "history"
+      ],
+      "quote": "sowie die Kunstabteilung Schwarzburger Werkstätten für Porzellankunst unter dem Dach \"die porzellanmanufakturen\" zusammengeführt."
+    },
+    {
+      "source": "pmm",
+      "locator": "там же",
+      "supports": [
+        "history"
+      ],
       "quote": "As a consequence of the World Financial Crisis (from 1929 until around 1933) the company had to file for bankruptcy and the 'Porzellanfabrik Unterweißbach' was split out of the assets"
     },
     {
@@ -366,6 +414,16 @@
       "reliability": "secondary"
     },
     {
+      "key": "antiquers",
+      "title": "Another odd Volkstedt mark, does it look legit? (форум Antiques Board, ответ Chris Marshall, 5 января 2023)",
+      "author": "Chris Marshall",
+      "year": 2023,
+      "publisher": "antiquers.com",
+      "url": "https://www.antiquers.com/threads/another-odd-volkstedt-mark-does-it-look-legit-also-does-this-figural-look-like-its-from-a-clock.75718",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
       "key": "pmm",
       "title": "Unterweißbach — PM&M (Porcelain Marks & More)",
       "author": null,
@@ -463,6 +521,22 @@
             "description"
           ],
           "quote": "1 — 17: Graul u. Kurzwelly. 18: Eisenach, Thüringer Museum."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 522, Volkstedt",
+          "supports": [
+            "description"
+          ],
+          "quote": "This mark, a hayfork, is part of the arms of Schwartzburg (a hayfork and curry-comb)"
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 215, таблица «Deutsches Porzellan 19.—20. Jahrhundert», клетка «Volkstedt» с подписью «Eckert & Co.»",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Eckert & Co."
         },
         {
           "source": "tlmh_15351",
@@ -859,7 +933,7 @@
       "period_text": "1915–1936 по theoldstuff.com; по PM&M вензель AeV введён уже в 1899 году",
       "confidence": "low",
       "placement_ru": null,
-      "description_ru": "Сплетённые буквы A, e и V под короной — сокращение названия «Aelteste Volkstedter», которым фабрика отделяла себя от остальных фарфоровых заводов Фолькштедта. На снимке в справочнике theoldstuff.com марка синяя, буквы слиты в один знак, корона невысокая, с дужками. Это марка акционерного общества времени союза с Унтервайсбахом — тех лет, когда в Фолькштедте формовали скульптуру Хуго Мейзеля и Артура Шторха. От неё произошла марка унтервайсбахского отделения — буквы «AVP» в щитке в форме U. Надписи с годом «1762» в этой марке нет: она появляется в коронованном вензеле, который ставили после 1945 года.",
+      "description_ru": "Сплетённые буквы A, e и V под короной — сокращение названия «Aelteste Volkstedter», которым фабрика отделяла себя от остальных фарфоровых заводов Фолькштедта. На снимке в справочнике theoldstuff.com марка синяя, буквы слиты в один знак. Это марка акционерного общества времени союза с Унтервайсбахом — тех лет, когда в Фолькштедте формовали скульптуру Хуго Мейзеля и Артура Шторха. От неё произошла марка унтервайсбахского отделения — буквы «AVP» в щитке в форме U. Надписи с годом «1762» в этой марке нет: она появляется в коронованном вензеле, который ставили после 1945 года.",
       "dating_ru": "По theoldstuff.com — 1915–1936 годы. PM&M относит появление вензеля «AeV» к 1899 году, сразу после преобразования в акционерное общество, однако в Адресной книге 1906 года действующей маркой фабрики показана ещё лучистая звезда на черте. Надёжнее всего считать марку знаком межвоенного времени и проверять датировку по модели и автору фигуры.",
       "sort_order": 60,
       "sources": [
@@ -957,6 +1031,31 @@
             "description"
           ],
           "quote": "Green Volkstedt 1762 Made in GDR 1958 - 1976 mark"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, подпись к снимку «Red Volkstedt GDR mark»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Red Volkstedt 1762 Made in GDR 1958 - 1976 mark"
+        },
+        {
+          "source": "antiquers",
+          "locator": "ответ Chris Marshall от 5 января 2023",
+          "supports": [
+            "dating"
+          ],
+          "quote": "the later iterations of the factory often re-used older marks, especially during the period in which the German Democratic Republic (GDR alias \"East Germany\") existed."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, подпись к снимку «Aelteste Volkstedt crown mark»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Aelteste Volkstedter Porzellanfabrik 1915 -1934 mark"
         },
         {
           "source": "theoldstuff",
