@@ -312,6 +312,23 @@
    "url": "https://theoldstuff.com/en/porcelain-marks/123-porcelain-and-pottery-marks/2-villeroy-boch-marks?start=20",
    "kind": "web",
    "reliability": "secondary"
+  },
+  {
+   "key": "ammelounx",
+   "title": "Foreword to «Mettlacher Steinzeug 1885–1905» (каталог Х. Й. Аммелункса, 1975) — перепечатка в Beer Stein Library, American Museum of Ceramic Art",
+   "year": 1975,
+   "publisher": "Hans J. Ammelounx, Wheeling, IL (перепечатка: American Museum of Ceramic Art)",
+   "url": "https://www.beerstein.net/articles/vbm.htm",
+   "kind": "article",
+   "reliability": "secondary"
+  },
+  {
+   "key": "lippstadt",
+   "title": "Teller Villeroy & Boch, gemarkt — Stadtmuseum Lippstadt (museum-digital:westfalen)",
+   "publisher": "Stadtmuseum Lippstadt",
+   "url": "https://westfalen.museum-digital.de/object/27708",
+   "kind": "museum",
+   "reliability": "authoritative"
   }
  ],
  "marks": [
@@ -334,11 +351,11 @@
    ],
    "year_from": 1852,
    "year_to": 1872,
-   "confidence": "medium",
+   "confidence": "low",
    "placement_ru": "На дне изделия из каменной массы: накладная рельефная плакетка, отформованная вместе с номером формы.",
    "description_ru": "Ранняя марка метлахской каменной массы — не оттиск и не печать, а маленькая рельефная плакетка, прилепленная к дну до обжига. Она имеет вид восьмиугольного картуша в рамке с завитками: в середине крупные цифры номера формы (на опубликованных примерах — 24, 216, 468), а внизу, на ленте, слитные буквы V и B. Ни названия города, ни слов «Villeroy & Boch» на ней нет. Так помечены ранние кружки и кувшины из серой каменной массы, сделанные до того, как фирма ввела марку с башней аббатства и марку Меркурия.",
    "dating_ru": "Рельефный картуш с номером и буквами VB без башни аббатства и без Меркурия указывает на 1850-е — начало 1870-х годов. Годовых клейм (двух цифр года, оттиснутых в массе) у таких вещей ещё нет: они появляются на метлахских изделиях позже, вместе с оттиском аббатства.",
-   "notes_ru": "Справочник steinmarks.co.uk и галерея The Old Stuff дают 1852–1872 годы; PM&M показывает раннюю марку с подписью «Used between 1852 and 1873» — на год позже (изображение PM&M с этой записью не сверено). Все три источника вторичные и, вероятно, зависят от одной и той же литературы коллекционеров кружек, поэтому достоверность — средняя, а не высокая. Номер в картуше — номер формы, а не год.",
+   "notes_ru": "Справочник steinmarks.co.uk и галерея The Old Stuff дают 1852–1872 годы; PM&M показывает раннюю марку с подписью «Used between 1852 and 1873» — на год позже (изображение PM&M с этой записью не сверено). Все три источника вторичные и, вероятно, зависят от одной и той же литературы коллекционеров кружек, поэтому достоверность — средняя, а не высокая. Номер в картуше — номер формы, а не год. Предисловие к каталогу «Mettlacher Steinzeug 1885–1905» (1975) датирует «малый рельефный медальон с номером» иначе — примерно 1870–1885 годами; тот же ли это знак, по тексту без изображения установить нельзя, поэтому достоверность понижена до низкой.",
    "sort_order": 10,
    "sources": [
     {
@@ -357,9 +374,17 @@
       "years"
      ],
      "quote": "1852 - 1872 Villeroy & Boch mark"
+    },
+    {
+     "source": "ammelounx",
+     "locator": "абзац о марках (после списка техник)",
+     "supports": [
+      "years"
+     ],
+     "quote": "or a small raised medallion with a number (used circa 1870-1885)"
     }
    ],
-   "verification": "Годы 1852–1872 совпадают у steinmarks.co.uk и theoldstuff.com; PM&M даёт 1852–1873 для ранней марки (изображение не сверено). Описание — по фотографиям steinmarks (№ 216, № 468) и The Old Stuff (№ 24)."
+   "verification": "Независимая проверка годов (2026-12-08): 1852–1872/73; источники проверяющего: porcelainmarksandmore.com, steinmarks.co.uk, beerstein.net (предисловие к каталогу Аммелункса, 1975). Расхождения: PM&M — 1852–1873, steinmarks — 1852–1872, а предисловие к каталогу относит малый рельефный медальон с номером примерно к 1870–1885 годам. Достоверность понижена со средней до низкой."
   },
   {
    "inscription_translation_ru": null,
@@ -382,11 +407,11 @@
    "motifs": [],
    "year_from": 1874,
    "year_to": 1909,
-   "confidence": "high",
+   "confidence": "medium",
    "placement_ru": "На дне изделия, штемпелем (краской); чаще всего на фаянсовой посуде и на кружках с печатным декором. Рядом бывают отдельные штампы «Made in Germany», «Geschützt», номер декора.",
    "description_ru": "Главная печатная марка Villeroy & Boch последней четверти XIX века. Сверху — голова Меркурия в крылатом шлеме, по сторонам от неё два кадуцея (жезлы, обвитые змеями). Под головой — горизонтальная лента с фигурно вырезанными концами и надписью «VILLEROY & BOCH», а под лентой — полукруглая лента с зубчатым краем, в которую вписано название завода: здесь «METTLACH». Меркурий — античный бог торговли. Знак общий для всей фирмы: тот же рисунок с другим названием города ставили Дрезден, Валлерфанген и Сетфонтен. Чаще всего марка зелёная, реже синяя или чёрная.",
    "dating_ru": "Марка без приписки о стране под лентой относится к 1874–1909 годам. Уточнить дату помогают дополнительные штампы: отдельная надпись «Made in Germany» появляется на экспортных вещах после британского закона о товарных знаках 1887 года. Если под полукруглой лентой стоит «Made in Saar-Basin» или «Made in France-Saar Economic Union», это более поздние варианты (см. отдельные записи). На изделиях из каменной массы рядом часто оттиснуты две цифры года.",
-   "notes_ru": "Годы 1874–1909 одинаково дают PM&M, steinmarks.co.uk и The Old Stuff. При этом PM&M показывает пример этой же марки с датой патента «June 3rd 1913», то есть штемпель изредка встречается и после 1909 года. Штемпельная краска со временем стирается: от марки нередко остаются одни следы.",
+   "notes_ru": "Годы 1874–1909 одинаково дают PM&M, steinmarks.co.uk и The Old Stuff. При этом PM&M показывает пример этой же марки с датой патента «June 3rd 1913», то есть штемпель изредка встречается и после 1909 года. Штемпельная краска со временем стирается: от марки нередко остаются одни следы. Начало (1874) подтверждают запись Городского музея Липпштадта (со ссылкой на Т. Тома и А. Фе-Алле) и предисловие к каталогу Аммелункса: штемпель в 1874 году ввели на всех заводах фирмы. Верхнюю границу (1909) дают только сайты коллекционеров.",
    "sort_order": 20,
    "sources": [
     {
@@ -453,9 +478,25 @@
       "description"
      ],
      "quote": "since it is stamped in ink this mark frequently deteriorates over the years"
+    },
+    {
+     "source": "ammelounx",
+     "locator": "абзац о марках (после списка техник)",
+     "supports": [
+      "years"
+     ],
+     "quote": "This stamp was officially introduced to all branches of the company in 1874."
+    },
+    {
+     "source": "lippstadt",
+     "locator": "описание объекта",
+     "supports": [
+      "years"
+     ],
+     "quote": "Boden mit der von der Firma Villeroy & Boch seit 1874 verwendeten grünen Merkurstempel"
     }
    ],
-   "verification": "Годы 1874–1909 сверены по трём сайтам (PM&M, steinmarks.co.uk, theoldstuff.com) — совпадают. Рисунок сверен с описанием Stein Collectors International и фотографиями steinmarks."
+   "verification": "Независимая проверка годов (2026-12-08): 1874–1909; источники проверяющего: beerstein.net (предисловие к каталогу Аммелункса, 1975), westfalen.museum-digital.de (Stadtmuseum Lippstadt), porcelainmarksandmore.com, steinmarks.co.uk. Начало (1874) совпало и подтверждено музейной записью. Конец (1909) называют только сайты коллекционеров, а PM&M показывает экземпляр с датой патента 1913 года, поэтому достоверность понижена с высокой до средней."
   },
   {
    "inscription_translation_ru": "Метлах; вензель Villeroy & Boch",
@@ -572,9 +613,17 @@
       "dating"
      ],
      "quote": "Villeroy & Boch Seit 1748 Mettlach Made in Germany mark used on replicas"
+    },
+    {
+     "source": "ammelounx",
+     "locator": "абзац о марках (после списка техник)",
+     "supports": [
+      "years"
+     ],
+     "quote": "This mark with Mettlach Tower was used starting circa 1882."
     }
    ],
-   "verification": "Годы 1882–1931 совпадают у steinmarks.co.uk и theoldstuff.com; PM&M даёт «до ок. 1900» — расхождение, опровергаемое датированными оттисками 1911–1936 годов на steinmarks. Описание — по Stein Collectors International и фотографиям."
+   "verification": "Независимая проверка годов (2026-12-08): 1882–1931; источники проверяющего: beerstein.net (предисловие к каталогу Аммелункса, 1975), steinmarks.co.uk, theoldstuff.com, porcelainmarksandmore.com. Начало (около 1882) совпало. Расхождения в конце: 1931 (steinmarks, theoldstuff) против «до около 1900» (PM&M). Достоверность средняя."
   },
   {
    "inscription_translation_ru": null,
@@ -596,7 +645,7 @@
    "motifs": [],
    "year_from": 1874,
    "year_to": 1909,
-   "confidence": "high",
+   "confidence": "medium",
    "placement_ru": "На дне фаянсовой посуды и изделий из каменной массы дрезденского завода, штемпелем; под маркой бывает приписка «Saxony».",
    "description_ru": "Марка дрезденского завода Villeroy & Boch, работавшего с 1856 по 1945 год. Рисунок тот же, что у общей фирменной марки: голова Меркурия в крылатом шлеме между двумя кадуцеями, под ней лента с надписью «VILLEROY & BOCH» и полукруглая зубчатая лента с названием завода — «DRESDEN». На опубликованных примерах штемпель синий или коричневый; у экспортных вещей под маркой добавлено «SAXONY». Слово «Dresden» здесь означает только место производства фаянса и каменной массы: к дрезденским мастерским росписи фарфора и к мейсенскому фарфору эта марка отношения не имеет.",
    "dating_ru": "Штемпель Меркурия с «DRESDEN» датируют 1874–1909 годами. Сам завод работал до 1945 года, так что вещи с другими дрезденскими марками Villeroy & Boch (например, с вензелем в картуше) могут быть позднее — steinmarks показывает такую марку на тарелке к юбилею 1917 года.",
@@ -644,9 +693,17 @@
       "dating"
      ],
      "quote": "This mark is on a religious themed wall plate, dated with a centennial marking, 1517 - 31st October 1917."
+    },
+    {
+     "source": "ammelounx",
+     "locator": "абзац о марках (после списка техник)",
+     "supports": [
+      "years"
+     ],
+     "quote": "This stamp was officially introduced to all branches of the company in 1874."
     }
    ],
-   "verification": "Годы 1874–1909 совпадают у steinmarks.co.uk и theoldstuff.com. Цвета и приписка «Saxony» — по фотографиям обоих сайтов."
+   "verification": "Независимая проверка годов (2026-12-08): 1874–1909; источники проверяющего: steinmarks.co.uk, theoldstuff.com, beerstein.net (предисловие к каталогу Аммелункса, 1975). Совпало; начало подтверждает общее для фирмы введение штемпеля в 1874 году. Для дрезденского завода годы дают только сайты коллекционеров (вторичные), надёжного источника нет — достоверность понижена с высокой до средней."
   },
   {
    "inscription_translation_ru": null,
@@ -731,9 +788,17 @@
       "dating"
      ],
      "quote": "als spätere Steingutfabrik Wallerfangen noch bis 1931 in Betrieb"
+    },
+    {
+     "source": "ammelounx",
+     "locator": "абзац о марках (после списка техник)",
+     "supports": [
+      "years"
+     ],
+     "quote": "This stamp was officially introduced to all branches of the company in 1874."
     }
    ],
-   "verification": "Нижняя граница 1874 совпадает у steinmarks.co.uk и theoldstuff.com; верхняя расходится: 1909 (steinmarks) против 1918 (The Old Stuff)."
+   "verification": "Независимая проверка годов (2026-12-08): 1874–1909; источники проверяющего: steinmarks.co.uk, theoldstuff.com, beerstein.net (предисловие к каталогу Аммелункса, 1975). Начало совпало. Расхождения в конце: 1909 (steinmarks) против 1918 (theoldstuff). Достоверность низкая."
   },
   {
    "inscription_translation_ru": null,
@@ -785,9 +850,17 @@
       "description"
      ],
      "quote": "Moulded \"V&B Luxemburg\" on stein #24. Also note circular \"Boch Luxembourg\" mark, (French spelling)."
+    },
+    {
+     "source": "ammelounx",
+     "locator": "абзац о марках (после списка техник)",
+     "supports": [
+      "years"
+     ],
+     "quote": "This stamp was officially introduced to all branches of the company in 1874."
     }
    ],
-   "verification": "Годы 1874–1909 — только steinmarks.co.uk; второй независимый источник для этого завода не найден."
+   "verification": "Независимая проверка годов (2026-12-08): 1874–1909; источники проверяющего: steinmarks.co.uk, beerstein.net (предисловие к каталогу Аммелункса, 1975). Начало совпало (штемпель введён на всех заводах в 1874 году); конец (1909) — только steinmarks. Достоверность низкая."
   },
   {
    "inscription_translation_ru": "…сделано в Саарском бассейне",
@@ -867,7 +940,7 @@
      "quote": "\"Abbey\" impressed mark c/w Saar-Basin which existed between 1920 - 1935. This version dated 1929."
     }
    ],
-   "verification": "1921–1933 — steinmarks.co.uk и theoldstuff.com (совпадают); PM&M даёт 1918–1935. Расхождение описано в примечаниях."
+   "verification": "Независимая проверка годов (2026-12-08): 1920–1935 (время Саарской территории); источники проверяющего: porcelainmarksandmore.com, steinmarks.co.uk, theoldstuff.com. Расхождения: steinmarks и theoldstuff — 1921–1933 (принято в файле), PM&M — 1918–1935. Достоверность средняя."
   },
   {
    "inscription_translation_ru": "…сделано в Саарском бассейне",
@@ -939,7 +1012,7 @@
      "quote": "Known dates: Factory founded in 1789 and closed in 1931."
     }
    ],
-   "verification": "1920–1935 — steinmarks.co.uk и theoldstuff.com (совпадают); верхняя граница ограничена закрытием завода в 1931 году (Krebs, steinmarks, PM&M)."
+   "verification": "Независимая проверка годов (2026-12-08): 1920–1931; источники проверяющего: steinmarks.co.uk, theoldstuff.com. Совпало: сайты дают 1920–1935, верхняя граница ограничена закрытием завода в 1931 году. Достоверность средняя."
   },
   {
    "inscription_translation_ru": "Villeroy & Boch, Метлах; сделано в Германии",
@@ -994,7 +1067,7 @@
      "quote": "\"Mercury\" Ink stamp. 1921- 1933. Saar-Basin, c/w an unusual V&B/M inside circle."
     }
    ],
-   "verification": "Годы 1913–1947 — только PM&M; второго источника с годами нет. Существование знака подтверждает фото steinmarks.co.uk."
+   "verification": "Независимая проверка годов (2026-12-08): 1913–1947; источники проверяющего: porcelainmarksandmore.com. Совпало, но источник один и вторичный. Достоверность низкая."
   },
   {
    "inscription_translation_ru": "…сделано во Франко-Саарском экономическом союзе",
@@ -1073,7 +1146,7 @@
      "quote": "an economic (and political) union which existed from 1947 to 1956"
     }
    ],
-   "verification": "1947–1956 — PM&M и steinmarks.co.uk (совпадают); theoldstuff.com даёт 1945–1955/56. Рисунок сверен по фото steinmarks и The Old Stuff."
+   "verification": "Независимая проверка годов (2026-12-08): 1947–1956; источники проверяющего: porcelainmarksandmore.com, steinmarks.co.uk, theoldstuff.com. Совпало у двух сайтов; theoldstuff даёт 1945–1955/56. Достоверность средняя."
   },
   {
    "inscription_translation_ru": "…сделано в Германии, Саар",
@@ -1154,7 +1227,7 @@
      "quote": "Used in the 1970's, here a version used on the \"Paon\" series (note the 'W.-Germany' used until 1990)."
     }
    ],
-   "verification": "«После 1955» — только theoldstuff.com; PM&M дат не даёт. Рисунок описан по фото The Old Stuff (декор Asta)."
+   "verification": "Независимая проверка годов (2026-12-08): после 1955–1957, верхняя граница не установлена; источники проверяющего: theoldstuff.com, porcelainmarksandmore.com. Совпало по смыслу: «после 1955» — только theoldstuff, PM&M дат не даёт; Саар вернулся в ФРГ в 1957 году. Достоверность низкая."
   },
   {
    "inscription_translation_ru": "…сделано в Люксембурге",
@@ -1211,7 +1284,7 @@
      "quote": "Ink stamp believed to be a post WWII mark from the Mettlach factory, used by the Forces Françaises en Allemagne."
     }
    ],
-   "verification": "Годов марки в источниках нет; есть только датировка примера 1960-ми годами (theoldstuff.com). Рисунок сверен по фото The Old Stuff и steinmarks."
+   "verification": "Независимая проверка годов (2026-12-08): годы не установлены; источники проверяющего: theoldstuff.com. Совпало: датировки марки проверяющий не нашёл, есть только пример 1960-х годов. Достоверность низкая."
   },
   {
    "inscription_translation_ru": "Старинная императорская и королевская мануфактура, основанная в 1767 году / Villeroy & Boch / Сетфонтен / сделано в Люксембурге",
@@ -1282,7 +1355,7 @@
      "quote": "da Luxemburg zu diesem Zeitpunkt österreichisch war"
     }
    ],
-   "verification": "Годов самой марки в источниках нет; датированный пример — декор Jamaica, 1984–1991 (theoldstuff.com). Надпись сверена по фото The Old Stuff и steinmarks."
+   "verification": "Независимая проверка годов (2026-12-08): годы не установлены; источники проверяющего: theoldstuff.com. Совпало: границ применения марки проверяющий не нашёл, есть только годы декора Jamaica (1984–1991) и пример 1970-х. Достоверность низкая."
   },
   {
    "inscription_translation_ru": "…сделано в Германии",
@@ -1339,7 +1412,7 @@
      "quote": "Used in the 1970's, here a version used on the \"Paon\" series (note the 'W.-Germany' used until 1990)."
     }
    ],
-   "verification": "«После 1990» — theoldstuff.com (для этой марки) и PM&M (общее правило о приписке «Made in Germany»). Надпись сверена по фото The Old Stuff."
+   "verification": "Независимая проверка годов (2026-12-08): не установлено; источники проверяющего: porcelainmarksandmore.com, theoldstuff.com. Собственного источника годов для этой марки проверяющий не нашёл; «после 1990» в файле опирается на общее правило о приписке «Made in Germany». Достоверность низкая."
   }
  ],
  "commons_candidates": []

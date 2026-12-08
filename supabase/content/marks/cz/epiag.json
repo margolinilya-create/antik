@@ -1,0 +1,1382 @@
+{
+ "maker": {
+  "slug": "epiag",
+  "name_ru": "EPIAG — объединение фарфоровых фабрик Карлсбада (Erste Porzellan-Industrie AG)",
+  "name_original": "EPIAG — Erste (böhmische) Porzellan-Industrie AG; до 1920 — ÖPIAG, Österreichische Porzellan-Industrie AG",
+  "kind": "factory",
+  "country_code": "CZ",
+  "city": "Карловы Вары",
+  "active_from": 1918,
+  "active_to": 1945
+ },
+ "history_ru": "## Что такое EPIAG\nEPIAG — не завод, а акционерное общество, которое объединило несколько фарфоровых фабрик в окрестностях Карлсбада (Карловых Вар) на западе Чехии. Единой марки у него не было: каждая фабрика сохраняла собственный знак и добавляла к нему общее слово. Поэтому по марке EPIAG почти всегда видно, на каком заводе сделана вещь: буквы D.F. указывают на Даловице, рука с мечом — на Локет, скрещённые молотки — на Бржезову (Пиркенхаммер), слово Aich — на Доуби, слово Royal — на Стара-Роле.\n\n## ÖPIAG, 1918–1920\nОбъединение создали в 1918 году при участии австрийского правительства и венского банка Internationale Handelsbank под названием Österreichische Porzellan-Industrie AG, сокращённо ÖPIAG. В марках писали OEPIAG; это то же самое написание, а не более поздний вариант. Первыми участниками справочник марок называет фабрики Прёшольда в Дальвице (Даловице), Springer & Co. в Эльбогене (Локет), братьев Гутерц в Альтролау (Стара-Роле) и Fischer & Mieg в Пиркенхаммере (Бржезова). Чешские источники описывают начало немного иначе: в 1918 году соединились Даловице и Локет, а Бржезова и Стара-Роле присоединились следом; для Бржезовой и Даловице встречается и 1919 год.\n\n## EPIAG, 1920–1945\nВ 1920 году общество переименовали в Erste (böhmische) Porzellan-Industrie AG — «Первая (богемская) фарфоровая промышленность»: новое имя подчёркивало, что это первое объединение такого рода в Богемии. В чешских архивных документах оно называется EPIAG – první český průmysl porcelánu, akc. spol., с генеральной дирекцией в Карловых Варах.\n\nСостав менялся. В 1919 году добавилась шамотная фабрика в Ликвице, в 1920-м — фабрика Юлиуса Дресслера в Беле, затем завод в Айхе (Доуби; 1922 или 1923 год — источники расходятся), в 1927 году — конкурирующее объединение Porzellan-Union из Клёстерле (Клаштерец), в 1932-м — братья Бенедикт в Майерхёфене, в 1939-м — фабрика в Любау. Завод в Айхе закрылся в 1933 году. На заводе в Дальвице в 1930 году работало около 400 человек. В годы немецкой оккупации в марках EPIAG вместо Czechoslovakia писали Germany или Deutschland.\n\n## После 1945 года\nПосле войны общество национализировали. По данным Государственного областного архива в Пльзени, довоенные фарфоровые фирмы региона, включая EPIAG, в 1946–1948 годах вошли в новые национальные предприятия; национальное предприятие Starorolský porcelán учреждено в 1949 году, а с 1 апреля 1958 года на его основе действовал Karlovarský porcelán.\n\nИмя Epiag при этом не исчезло. Заводы-наследники сохраняли и продлевали товарные знаки Epiag Royal (Стара-Роле), Epiag Loket, Epiag Pirkenhammer и Epiag DF (Даловице). С 1 октября 1990 года завод в Даловице стал отдельным государственным предприятием EPIAG – Porcelán Dalovice. Производство там остановилось в 1997 году, в 2002 году его возобновила фирма EPIAG Lofida Porcelán CZ, а в 2013 году, по чешским данным, она оказалась несостоятельной. Завод в Локете прекратил выпуск фарфора в 2006 году.",
+ "history_sources": [
+  {
+   "source": "pmm_epiag",
+   "locator": "раздел [1] ÖPIAG (1918 until 1920)",
+   "supports": [
+    "history"
+   ],
+   "quote": "hence the first association of this kind was founded by the Austrian government (backed by the Internationale Handelsbank Wien, the International Trades Bank in Vienna)"
+  },
+  {
+   "source": "pmm_epiag",
+   "locator": "раздел [1], абзац о написании",
+   "supports": [
+    "history"
+   ],
+   "quote": "both \"ÖPIAG\" and \"OEPIAG\" represent the same and are freely interchangable."
+  },
+  {
+   "source": "pmm_epiag",
+   "locator": "раздел [1], последний абзац",
+   "supports": [
+    "history"
+   ],
+   "quote": "The board decided to make a point by renaming the business according to the fact that it had been the first of its kind (in Bohemia)."
+  },
+  {
+   "source": "pmm_epiag",
+   "locator": "заголовок раздела [2]",
+   "supports": [
+    "history"
+   ],
+   "quote": "[2] EPIAG - Erste (böhmische) Porzellan-Industrie AG (1920 until 1945)"
+  },
+  {
+   "source": "pmm_epiag",
+   "locator": "раздел [2], первый абзац",
+   "supports": [
+    "history"
+   ],
+   "quote": "each of them continued to use its own marks, mostly extended by some form of OEPIAG (later EPIAG) addition."
+  },
+  {
+   "source": "pmm_epiag",
+   "locator": "раздел [2], таблица «Original Members (1918+)»: Pröschold & Co. — Dallwitz, Springer & Co. — Elbogen, Oscar & Edgar Gutherz — Altrohlau, Fischer & Mieg — Pirkenhammer",
+   "supports": [
+    "history"
+   ],
+   "quote": "Original Members (1918+)"
+  },
+  {
+   "source": "pmm_epiag",
+   "locator": "раздел [2], таблица «Additional Members (1919+)»: Lickwitz 1919, Julius Dressler 1920, Menzel & Co. (Aich) 1923, Porzellan-Union 1927, Gebrüder Benedikt 1932, Lubau 1939",
+   "supports": [
+    "history"
+   ],
+   "quote": "Additional Members (1919+)"
+  },
+  {
+   "source": "ap_epiag",
+   "locator": "первый абзац",
+   "supports": [
+    "history"
+   ],
+   "quote": "Firma vznikla roku 1918 spojením porcelánek v Dalovicích a Lokti, k nimž následně přibyla také Březová a Stará Role."
+  },
+  {
+   "source": "ap_epiag",
+   "locator": "второй абзац",
+   "supports": [
+    "history"
+   ],
+   "quote": "O rok později byla touto akciovkou získána také továrna v Likvici a v roce 1922 také porcelánka v Doubí."
+  },
+  {
+   "source": "ap_pirk",
+   "locator": "четвёртый абзац",
+   "supports": [
+    "history"
+   ],
+   "quote": "Roku 1919 se porcelánka stává součástí akciové společnosti EPIAG."
+  },
+  {
+   "source": "hiu",
+   "locator": "конец биографической статьи",
+   "supports": [
+    "history"
+   ],
+   "quote": "1918 se loketská porcelánka spojila s dalšími podniky do koncernu Epiag. 2006 byla výroba porcelánu v Lokti definitivně ukončena."
+  },
+  {
+   "source": "soa",
+   "locator": "Úvod, s. 13 (перечень довоенных фирм)",
+   "supports": [
+    "history"
+   ],
+   "quote": "EPIAG - první český průmysl porcelánu, akc. spol., Karlovy Vary"
+  },
+  {
+   "source": "soa",
+   "locator": "Úvod, s. 16 (выделенные фонды)",
+   "supports": [
+    "history"
+   ],
+   "quote": "EL NAD 10534, EPIAG – první český průmysl porcelánu, akc. spol., generální ředitelství Karlovy Vary"
+  },
+  {
+   "source": "pmm_biela",
+   "locator": "конец исторической справки",
+   "supports": [
+    "history"
+   ],
+   "quote": "the factory became part of the EPIAG group in 1920 and was abandoned in 1944."
+  },
+  {
+   "source": "pmm_union",
+   "locator": "вступление",
+   "supports": [
+    "history"
+   ],
+   "quote": "already in 1927 merged into its former main competitor, the"
+  },
+  {
+   "source": "pmm_lubau",
+   "locator": "историческая справка, 1939 год",
+   "supports": [
+    "history"
+   ],
+   "quote": "the company merged into the EPIAG group in 1939"
+  },
+  {
+   "source": "ushmm",
+   "locator": "раздел «Physical Description», примечание о марке",
+   "supports": [
+    "history"
+   ],
+   "quote": "Aich, Menzl, & Co. was originally an Austrian porcelain manufacturer. It joined Epiag in 1922 and closed in 1933."
+  },
+  {
+   "source": "pmm_dallwitz",
+   "locator": "раздел [11] EPIAG, Betriebsstätte Dallwitz (1920 until 1945)",
+   "supports": [
+    "history"
+   ],
+   "quote": "Business boomed and in 1930 the factory employed around 400 workers"
+  },
+  {
+   "source": "pmm_dallwitz",
+   "locator": "раздел «Marks», Image 0201-003-11-06",
+   "supports": [
+    "history"
+   ],
+   "quote": "Used around 1940, an example used during German occupation. Note that it actually states \"Deutschland\" instead of \"Germany\"."
+  },
+  {
+   "source": "soa",
+   "locator": "Úvod, s. 13",
+   "supports": [
+    "history"
+   ],
+   "quote": "Tyto podniky byly po druhé světové válce, v letech 1946–1948, začleněny do nově vzniklých národních podniků."
+  },
+  {
+   "source": "soa",
+   "locator": "Úvod, s. 5, pozn. 5",
+   "supports": [
+    "history"
+   ],
+   "quote": "Starorolský porcelán, n. p., Stará Role byl zřízen listinou Ministerstva průmyslu ČSR ze dne 9. 7. 1949"
+  },
+  {
+   "source": "soa",
+   "locator": "Úvod, s. 5",
+   "supports": [
+    "history"
+   ],
+   "quote": "VHJ Karlovarský porcelán vznikla ke dni 1. dubna 1958 jako národní podnik Karlovarský porcelán"
+  },
+  {
+   "source": "soa",
+   "locator": "Inventář, s. 42–44, inv. č. 127, 139, 148, 152",
+   "supports": [
+    "history"
+   ],
+   "quote": "Obnova známky Epiag Loket"
+  },
+  {
+   "source": "soa",
+   "locator": "Úvod, s. 8",
+   "supports": [
+    "history"
+   ],
+   "quote": "S platností od 1. 10. byl navíc ze závodu Dalovice vytvořen další samostatný státní podnik, EPIAG – Porcelán Dalovice"
+  },
+  {
+   "source": "pmm_epiag",
+   "locator": "раздел [2], последний абзац",
+   "supports": [
+    "history"
+   ],
+   "quote": "The only factory which today still uses the historic EPIAG trademark is the former factory in Dallwitz which closed in 1997 but was re-activated in 2002 under the name"
+  },
+  {
+   "source": "ap_epiag",
+   "locator": "третий абзац",
+   "supports": [
+    "history"
+   ],
+   "quote": "nakonec však EPIAG LOFIDA zastřešující obě porcelánky končí v insolvenci roku 2013"
+  }
+ ],
+ "sources": [
+  {
+   "key": "soa",
+   "title": "Karlovarský porcelán, Stará Role (1937) 1958–1993 (1997). Inventář, EL NAD č. 11040, AP č. 742",
+   "author": "Marie Berkovcová, Jiří Sankot",
+   "year": 2018,
+   "publisher": "Státní oblastní archiv v Plzni",
+   "url": "https://www.inventare.cz/pdf/soap-pn/soap-pn_ap0742_11040_karlovarsky-porcelan-stara-role.pdf",
+   "kind": "archive",
+   "reliability": "authoritative"
+  },
+  {
+   "key": "hiu",
+   "title": "HAIDINGER Eugen 1790–1861 (Biografický slovník českých zemí)",
+   "author": "Marie Makariusová",
+   "year": null,
+   "publisher": "Historický ústav AV ČR",
+   "url": "https://biography.hiu.cas.cz/wiki/HAIDINGER_Eugen_1790%E2%80%931861",
+   "kind": "article",
+   "reliability": "authoritative"
+  },
+  {
+   "key": "ushmm",
+   "title": "Collections Search: ceramic tableware, accession number 2013.355.1 a-k (Epiag / Aich)",
+   "author": null,
+   "year": null,
+   "publisher": "United States Holocaust Memorial Museum",
+   "url": "https://collections.ushmm.org/search/catalog/irn77840",
+   "kind": "museum",
+   "reliability": "authoritative"
+  },
+  {
+   "key": "imm",
+   "title": "Teacup and saucer, Accession Nr. 86.166.1-2.1-2 (Epiag, Aich)",
+   "author": null,
+   "year": null,
+   "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+   "url": "https://collections.imm.hu/gyujtemeny/teacup-and-saucer/64587",
+   "kind": "museum",
+   "reliability": "authoritative"
+  },
+  {
+   "key": "pmm_epiag",
+   "title": "PM&M: Related / Bohemia / Altrohlau (Stará Role) — ÖPIAG / EPIAG",
+   "author": "C. S. Marshall",
+   "year": null,
+   "publisher": "PorcelainMarksAndMore.com",
+   "url": "https://www.porcelainmarksandmore.com/related/bohemia/altrohlau-00/",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "pmm_dallwitz",
+   "title": "PM&M: Related / Bohemia / Dallwitz (Dalovice)",
+   "author": "C. S. Marshall",
+   "year": null,
+   "publisher": "PorcelainMarksAndMore.com",
+   "url": "https://www.porcelainmarksandmore.com/related/bohemia/dallwitz-01/",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "pmm_mv",
+   "title": "PM&M: Mark view M110403, 'Czechoslovakia' section",
+   "author": "C. S. Marshall",
+   "year": null,
+   "publisher": "PorcelainMarksAndMore.com",
+   "url": "https://www.porcelainmarksandmore.com/multiverse/mv-czechos/m110403/",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "pmm_union",
+   "title": "PM&M: Related / Bohemia / Klösterle — Vereinigte Porzellanfabriken \"Porzellan-Union\" AG",
+   "author": "C. S. Marshall",
+   "year": null,
+   "publisher": "PorcelainMarksAndMore.com",
+   "url": "https://www.porcelainmarksandmore.com/related/bohemia/kloesterle-00/",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "pmm_biela",
+   "title": "PM&M: Related / Bohemia / Biela — Julius Dressler",
+   "author": "C. S. Marshall",
+   "year": null,
+   "publisher": "PorcelainMarksAndMore.com",
+   "url": "https://www.porcelainmarksandmore.com/related/bohemia/biela-01/",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "pmm_lubau",
+   "title": "PM&M: Related / Bohemia / Lubau",
+   "author": "C. S. Marshall",
+   "year": null,
+   "publisher": "PorcelainMarksAndMore.com",
+   "url": "https://www.porcelainmarksandmore.com/related/bohemia/lubau-01/",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "tos_pirk",
+   "title": "Porcelain and pottery marks — Pirkenhammer Brezova marks",
+   "author": null,
+   "year": null,
+   "publisher": "TheOldStuff.com",
+   "url": "https://www.theoldstuff.com/en/porcelain-marks/category/179-pirkenhammer-brezova-marks",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "tos_aich",
+   "title": "Porcelain and pottery marks — Aich marks",
+   "author": null,
+   "year": null,
+   "publisher": "TheOldStuff.com",
+   "url": "https://theoldstuff.com/en/porcelain-marks/category/386-aich-marks",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "tos_victoria",
+   "title": "Porcelain and pottery marks — Victoria marks",
+   "author": null,
+   "year": null,
+   "publisher": "TheOldStuff.com",
+   "url": "https://www.theoldstuff.com/en/porcelain-marks/category/330-victoria-marks",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "ap_register",
+   "title": "Značení českého porcelánu a keramiky — rejstřík značek",
+   "author": null,
+   "year": null,
+   "publisher": "Antik Praha",
+   "url": "https://www.antikpraha.cz/znaceni-porcelanu",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "ap_epiag",
+   "title": "EPIAG — porcelán",
+   "author": null,
+   "year": null,
+   "publisher": "Antik Praha",
+   "url": "https://www.antikpraha.cz/epiag-porcelan",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "ap_loket",
+   "title": "Loket (Elbogen) — porcelánka",
+   "author": null,
+   "year": null,
+   "publisher": "Antik Praha",
+   "url": "https://www.antikpraha.cz/porcelanka-loket",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "ap_pirk",
+   "title": "Březová (Pirkenhammer) — porcelán",
+   "author": null,
+   "year": null,
+   "publisher": "Antik Praha",
+   "url": "https://www.antikpraha.cz/pirkenhammer",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "ap_dal",
+   "title": "Dalovice (Dallwitz) — porcelán",
+   "author": null,
+   "year": null,
+   "publisher": "Antik Praha",
+   "url": "https://www.antikpraha.cz/porcelanka-dalovice",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "ap_doubi",
+   "title": "Doubí u Karlových Varů (Aich) — porcelán",
+   "author": null,
+   "year": null,
+   "publisher": "Antik Praha",
+   "url": "https://www.antikpraha.cz/porcelanka-doubi",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "ap_gutherz",
+   "title": "Oscar & Edgar Gutherz — porcelán",
+   "author": null,
+   "year": null,
+   "publisher": "Antik Praha",
+   "url": "https://www.antikpraha.cz/oscar-edgar-gutherz",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "kovels_blog",
+   "title": "Kovels Komments: EPIAG Mark (March 4, 2009)",
+   "author": null,
+   "year": 2009,
+   "publisher": "Kovels",
+   "url": "http://kovels.blogspot.com/2009/03/epiag-mark.html",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "kovels_forum",
+   "title": "Kovels forum: Royal EPIAG (answer by C. S. Marshall, 2015-07-13)",
+   "author": "C. S. Marshall",
+   "year": 2015,
+   "publisher": "Kovels",
+   "url": "https://kovels.com/questions/antique-collectibles-forums/pottery-and-porcelain/royal-epiag",
+   "kind": "web",
+   "reliability": "secondary"
+  }
+ ],
+ "marks": [
+  {
+   "slug": "oepiag-df-v-kruge",
+   "name_ru": "«OEPIAG» и «D.F.» в двойном круге (Даловице)",
+   "inscription_text": "OEPIAG / D.F. / Čecho-Slov.",
+   "inscription_translation_ru": "OEPIAG — Österreichische Porzellan-Industrie AG, «Австрийская фарфоровая промышленность, акционерное общество»; D.F. — старая марка завода в Дальвице; Čecho-Slov. — «Чехословакия»",
+   "inscription_translit": null,
+   "mark_type": null,
+   "colors": [
+    "green"
+   ],
+   "motifs": [
+    "text_only"
+   ],
+   "year_from": 1918,
+   "year_to": 1920,
+   "is_approximate": false,
+   "period_text": "время ÖPIAG, до переименования в EPIAG",
+   "confidence": "medium",
+   "placement_ru": null,
+   "description_ru": "Самая ранняя марка объединения: слово «OEPIAG» идёт дугой в верхней части двойного круга, в центре — крупные буквы «D.F.», а под кругом дугой подписана страна в раннем написании «Čecho-Slov.». Буквы D.F. — прежний знак завода в Дальвице (Даловице), оставшийся от владельцев Давида и Фридриха Ридль фон Ридельштейн; объединение не заменило заводской знак, а добавило к нему своё имя. OEPIAG — это ÖPIAG, записанное без умляута: так общество называлось первые два года, пока не стало EPIAG. На опубликованном образце марка серо-зелёная. От следующей марки её отличает только первая буква «O» в названии.",
+   "dating_ru": "Слово OEPIAG (или ÖPIAG) относит предмет к 1918–1920 годам: в 1920 году общество переименовали, и буква «O» из марок ушла. Написание страны «Čecho-Slov.» тоже раннее. Буквы D.F. говорят, что вещь сделана в Даловице.",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "notes_ru": "Годы 1918–1920 даёт справочник PM&M (подпись к марке и история объединения); переименование в 1920 году независимо подтверждает Kovels. Оба источника вторичные. PM&M отдельно оговаривает, что написание OEPIAG — не поздний вариант, а то же ÖPIAG. Цвет — по фотографии марки на PM&M; способ нанесения источники не называют.",
+   "sort_order": 10,
+   "sources": [
+    {
+     "source": "pmm_dallwitz",
+     "locator": "раздел «Marks», Image 0201-003-10-01",
+     "supports": [
+      "years",
+      "inscription",
+      "description"
+     ],
+     "quote": "Used between 1918 and 1920, stating \"OEPIAG\". Also note the early 'Čecho-Slov.' country of origin designation."
+    },
+    {
+     "source": "pmm_epiag",
+     "locator": "заголовок раздела [1]",
+     "supports": [
+      "years"
+     ],
+     "quote": "[1] ÖPIAG - Österreichische Porzellan-Industrie AG (1918 until 1920)"
+    },
+    {
+     "source": "pmm_epiag",
+     "locator": "раздел [1], абзац о написании",
+     "supports": [
+      "inscription"
+     ],
+     "quote": "The OEPIAG form is not (as often incorrectly claimed) a later introduced adaption used shortly before the company was renamed to EPIAG."
+    },
+    {
+     "source": "kovels_blog",
+     "locator": "ответ редакции",
+     "supports": [
+      "years"
+     ],
+     "quote": "It became Springer & Co. in 1885 and joined OEPIAG, an association of potteries, in 1918. In 1920 the name of the association was changed to EPIAG (First Bohemian Porcelain Industry)."
+    },
+    {
+     "source": "pmm_dallwitz",
+     "locator": "раздел [9] Pröscholdt & Co. (1891 until 1918)",
+     "supports": [
+      "description"
+     ],
+     "quote": "re-activating the well-known basic 'DF' mark originally used by David and Friedrich Riedl von Riedelstein"
+    }
+   ],
+   "clues": [],
+   "verification": "Сборщик: годы 1918–1920 — PM&M (подпись к марке, заголовок раздела ÖPIAG) и Kovels Komments (вступление в OEPIAG в 1918, переименование в 1920) — совпали; оба источника вторичные.",
+   "outside_active_years": null
+  },
+  {
+   "slug": "epiag-df-v-kruge-cecho-slov",
+   "name_ru": "«EPIAG» с ранним написанием страны «Čecho-Slov.» (Даловице)",
+   "inscription_text": "EPIAG / D.F. / Čecho-Slov.",
+   "inscription_translation_ru": "EPIAG — Erste (böhmische) Porzellan-Industrie AG, «Первая (богемская) фарфоровая промышленность, акционерное общество»; Čecho-Slov. — «Чехословакия»",
+   "inscription_translit": null,
+   "mark_type": null,
+   "colors": [],
+   "motifs": [
+    "text_only"
+   ],
+   "year_from": 1920,
+   "year_to": null,
+   "is_approximate": true,
+   "period_text": "с 1920 года; первые годы EPIAG",
+   "confidence": "low",
+   "placement_ru": null,
+   "description_ru": "Первая марка с новым названием общества повторяет рисунок предыдущей: двойной круг, в его верхней части дугой слово «EPIAG», в центре буквы «D.F.» завода в Даловице, под кругом — страна в раннем написании «Čecho-Slov.». Изменилась одна деталь: исчезла начальная буква «O», потому что в 1920 году Österreichische Porzellan-Industrie стала Erste (böhmische) Porzellan-Industrie. К этому же раннему времени относится простая марка без знака завода — слово «EPIAG» над надписью «ČECHO-SLOVAKIA»; какой из заводов объединения её ставил, справочник установить не смог. От более поздних марок Даловице эта отличается печатными буквами EPIAG в круге: позже слово писали наклонным рукописным шрифтом.",
+   "dating_ru": "Марка появилась в 1920 году, после переименования общества. Сколько лет её ставили, источник не говорит. Раннее написание страны («Čecho-Slov.», «Čecho-Slovakia») указывает на первые годы республики: слитное «Czechoslovakia», по замечанию автора справочника PM&M, в марках EPIAG появляется не раньше 1921 года.",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "notes_ru": "Единственный источник даты — PM&M («Used from 1920 onwards»); конец употребления не указан, поэтому year_to пуст, а достоверность низкая. Вариант «EPIAG над ČECHO-SLOVAKIA» (PM&M, M110403) справочник не датирует и заводу не приписывает. Довод о «Czechoslovakia» не раньше 1921 года автор PM&M высказал о другой марке EPIAG (ответ на форуме Kovels), здесь он применён по аналогии.",
+   "sort_order": 20,
+   "sources": [
+    {
+     "source": "pmm_dallwitz",
+     "locator": "раздел «Marks», Image 0201-003-11-01",
+     "supports": [
+      "years",
+      "inscription",
+      "description"
+     ],
+     "quote": "Used from 1920 onwards, stating \"EPIAG\" (here also with the early 'Čecho-Slov.')."
+    },
+    {
+     "source": "pmm_mv",
+     "locator": "раздел «Marks», M110403a",
+     "supports": [
+      "inscription",
+      "description"
+     ],
+     "quote": "Plain \"EPIAG\" placed above \"ČECHO-SLOVAKIA\"."
+    },
+    {
+     "source": "pmm_mv",
+     "locator": "текст над маркой",
+     "supports": [
+      "description"
+     ],
+     "quote": "However, I cannot say who was responsible for the one shown here."
+    },
+    {
+     "source": "kovels_forum",
+     "locator": "ответ C. S. Marshall от 2015-07-13",
+     "supports": [
+      "dating"
+     ],
+     "quote": "As the addition reads “Czechoslovakia” (without a hyphen or C-Hatschek character) it was not used earlier than 1921; it remained in use until 1938"
+    }
+   ],
+   "clues": [],
+   "verification": "Сборщик: начало (1920) — только PM&M; конец употребления не найден ни в одном источнике. Переименование общества в 1920 году подтверждает и Kovels Komments, но о самой марке он не пишет.",
+   "outside_active_years": null
+  },
+  {
+   "slug": "epiag-df-czechoslovakia",
+   "name_ru": "Рукописное «Epiag» над «D.F.» и «Czechoslovakia» (Даловице)",
+   "inscription_text": "Epiag / D.F. / Czechoslovakia",
+   "inscription_translation_ru": "Epiag — сокращённое название общества; D.F. — знак завода в Даловице; Czechoslovakia — «Чехословакия»",
+   "inscription_translit": null,
+   "mark_type": null,
+   "colors": [
+    "green"
+   ],
+   "motifs": [
+    "text_only"
+   ],
+   "year_from": 1921,
+   "year_to": 1938,
+   "is_approximate": true,
+   "period_text": "1920-е — 1930-е годы, до немецкой оккупации",
+   "confidence": "low",
+   "placement_ru": null,
+   "description_ru": "Основная межвоенная марка завода в Даловице. Слово «Epiag» написано наклонным рукописным шрифтом, росчерк первой буквы обводит его овалом; ниже стоят крупные печатные буквы «D.F.» и название страны «Czechoslovakia». Круга, как на ранних марках, уже нет. Этот же рукописный росчерк «Epiag» повторяют марки других заводов объединения — Пиркенхаммера, Айха, Локета, — а место букв D.F. там занимают их собственные знаки, поэтому завод определяют именно по нижней части марки. Встречаются варианты без названия страны и с печатным словом «EPIAG» над «D.F.». Рядом в те же годы существовала марка Даловице вовсе без слова EPIAG — «D.F.» над «Made in Czechoslovakia». На опубликованных образцах печать зелёная.",
+   "dating_ru": "Точных лет справочники не дают: марка относится ко времени EPIAG между переименованием общества (1920) и немецкой оккупацией. Слитное «Czechoslovakia» в марках EPIAG, по замечанию автора PM&M, ставили с 1921 по 1938 год; с оккупацией его сменило «Germany» или «Deutschland». Вариант без названия страны так точно не датируется.",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "notes_ru": "PM&M показывает марку в разделе EPIAG (1920–1945) без дат. Границы 1921–1938 выведены из замечания автора PM&M о написании «Czechoslovakia» на другой марке EPIAG (форум Kovels) — это аналогия, а не прямое указание источника, поэтому достоверность низкая. Antik Praha подтверждает только принадлежность: марка Даловице времени концерна Epiag. Цвет — по фотографиям на PM&M.",
+   "sort_order": 30,
+   "sources": [
+    {
+     "source": "pmm_dallwitz",
+     "locator": "раздел «Marks», Image 0201-003-11-02",
+     "supports": [
+      "inscription",
+      "description"
+     ],
+     "quote": "Script \"EPIAG\" above \"D.F.\" and \"Czechoslovakia\". Note that this mark type is also found without country of origin."
+    },
+    {
+     "source": "pmm_dallwitz",
+     "locator": "раздел «Marks», Image 0201-003-11-05",
+     "supports": [
+      "description"
+     ],
+     "quote": "Plain \"EPIAG\" above \"D.F.\" without country of origin."
+    },
+    {
+     "source": "pmm_dallwitz",
+     "locator": "раздел «Marks», Image 0201-003-11-03",
+     "supports": [
+      "description"
+     ],
+     "quote": "Used between 1918 and 1945, clearly *without* \"EPIAG\". Simple \"D.F.\" above 'Made in Czechoslovakia\" ..."
+    },
+    {
+     "source": "pmm_dallwitz",
+     "locator": "заголовок раздела [11]",
+     "supports": [
+      "years"
+     ],
+     "quote": "[11] EPIAG - Erste (böhmische) Porzellan-Industrie-AG, Betriebsstätte Dallwitz (1920 until 1945)"
+    },
+    {
+     "source": "kovels_forum",
+     "locator": "ответ C. S. Marshall от 2015-07-13",
+     "supports": [
+      "years",
+      "dating"
+     ],
+     "quote": "As the addition reads “Czechoslovakia” (without a hyphen or C-Hatschek character) it was not used earlier than 1921; it remained in use until 1938"
+    },
+    {
+     "source": "ap_register",
+     "locator": "буква E, строка «Epiag D. F. Czechoslovakia»",
+     "supports": [
+      "inscription",
+      "description"
+     ],
+     "quote": "Epiag D. F. Czechoslovakia. Značka dalovické porcelánky v době, kdy spadala pod koncertn Epiag."
+    }
+   ],
+   "clues": [],
+   "verification": "Сборщик: прямой датировки нет ни в одном источнике; период EPIAG в Даловице (1920–1945) — PM&M, границы написания «Czechoslovakia» (1921–1938) — тот же автор на форуме Kovels. Независимого второго источника годов нет.",
+   "outside_active_years": null
+  },
+  {
+   "slug": "epiag-ruka-s-mechom-loket",
+   "name_ru": "«Epiag» с рукой, держащей меч (Локет / Эльбоген)",
+   "inscription_text": "Epiag / Made in Czechoslovakia",
+   "inscription_translation_ru": "Epiag — сокращённое название общества; Made in Czechoslovakia — «Сделано в Чехословакии»",
+   "inscription_translit": null,
+   "mark_type": null,
+   "colors": [],
+   "motifs": [],
+   "year_from": 1920,
+   "year_to": 1938,
+   "is_approximate": true,
+   "period_text": "межвоенные годы; чешский справочник датирует 1918–1938",
+   "confidence": "low",
+   "placement_ru": null,
+   "description_ru": "Марка завода в Локете (нем. Эльбоген). Под рукописным словом «Epiag» изображена согнутая в локте рука, сжимающая короткий меч, ниже — «Made in Czechoslovakia». Рука с мечом — старый знак локетской фабрики: его вдавливали в массу ещё при братьях Хайдингер, а около 1900 года печатали при фирме Springer & Co. Войдя в объединение, завод сохранил эмблему и поставил над ней общее имя. Есть вариант, где слово «EPIAG» и рука с мечом вписаны в гербовый щит с фигурным верхом. От марок Даловице, Пиркенхаммера и Айха эта отличается именно эмблемой: у тех на её месте буквы D.F., скрещённые молотки или слово Aich.",
+   "dating_ru": "Рука с мечом под словом «Epiag» и «Made in Czechoslovakia» — межвоенное время, до оккупации 1938 года. Если под рукой стоит «Germany», вещь сделана в 1938–1945 годах (см. марку с «Germany»). Вариант в щите чешский справочник датирует шире — 1918–1945.",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "notes_ru": "Antik Praha датирует марку 1918–1938 годами, но название EPIAG общество получило только в 1920 году (PM&M, Kovels), до этого в марках стояло OEPIAG; поэтому нижняя граница здесь — 1920. Kovels подтверждает, что рука с мечом («arm and stiletto») — знак Springer & Co. из Эльбогена в составе EPIAG. Датировка опирается на один вторичный источник, достоверность низкая. Цвет и способ нанесения источники не называют (на Antik Praha марка дана рисунком).",
+   "sort_order": 40,
+   "sources": [
+    {
+     "source": "ap_loket",
+     "locator": "подписи к маркам внизу страницы",
+     "supports": [
+      "years",
+      "inscription"
+     ],
+     "quote": "Značka Epiag - Made in Czechoslovakia z let 1918-1938 náležící porcelánce Loket (Elbogen)"
+    },
+    {
+     "source": "ap_loket",
+     "locator": "подписи к маркам внизу страницы",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Loket (Elbogen), značka Epiag z let 1918 -1945"
+    },
+    {
+     "source": "ap_loket",
+     "locator": "подписи к маркам внизу страницы",
+     "supports": [
+      "description"
+     ],
+     "quote": "Loket (Elbogen) R. & E. Haidinger, vtlačená značka ruky s mečem z let 1833-1860"
+    },
+    {
+     "source": "ap_loket",
+     "locator": "подписи к маркам внизу страницы",
+     "supports": [
+      "description"
+     ],
+     "quote": "Loket (Elbogen), značka ruky s mečíkem z odbobí firmy Springer & Co., kolem roku 1900"
+    },
+    {
+     "source": "ap_register",
+     "locator": "буква E, строка «Epiag (nápis) a ruka s mečem»",
+     "supports": [
+      "description"
+     ],
+     "quote": "Značka s rukou svírající meč symbolizovala porcelánku v Lokti."
+    },
+    {
+     "source": "kovels_blog",
+     "locator": "ответ редакции",
+     "supports": [
+      "description"
+     ],
+     "quote": "This arm and stiletto mark was used by Springer & Co. of Elbogen, Bohemia (now Loket, Czech Republic), one of the potteries that was part of EPIAG."
+    },
+    {
+     "source": "kovels_blog",
+     "locator": "ответ редакции",
+     "supports": [
+      "years"
+     ],
+     "quote": "In 1920 the name of the association was changed to EPIAG (First Bohemian Porcelain Industry)."
+    },
+    {
+     "source": "hiu",
+     "locator": "конец биографической статьи",
+     "supports": [
+      "dating"
+     ],
+     "quote": "1918 se loketská porcelánka spojila s dalšími podniky do koncernu Epiag."
+    }
+   ],
+   "clues": [],
+   "verification": "Сборщик: годы марки — только Antik Praha (1918–1938); нижняя граница поправлена на 1920 по дате переименования общества (PM&M, Kovels). Вхождение Локета в концерн в 1918 году подтверждает Биографический словарь чешских земель (HIÚ AV ČR).",
+   "outside_active_years": null
+  },
+  {
+   "slug": "epiag-pirkenhammer-molotki-pod-koronoy",
+   "name_ru": "«Epiag», скрещённые молотки под короной и «Pirken Hammer» (Бржезова)",
+   "inscription_text": "Epiag / PIRKEN HAMMER / Made in Czechoslovakia",
+   "inscription_translation_ru": "Epiag — сокращённое название общества; Pirkenhammer — немецкое название Бржезовой; Made in Czechoslovakia — «Сделано в Чехословакии»",
+   "inscription_translit": null,
+   "mark_type": null,
+   "colors": [
+    "green"
+   ],
+   "motifs": [
+    "crown"
+   ],
+   "year_from": 1920,
+   "year_to": 1938,
+   "is_approximate": false,
+   "period_text": "межвоенные годы",
+   "confidence": "medium",
+   "placement_ru": null,
+   "description_ru": "Марка завода в Бржезовой (нем. Пиркенхаммер), бывшей фабрики Fischer & Mieg. Под рукописным «Epiag» в овальном росчерке — два скрещённых горных молотка, над их перекрестием небольшая корона; слово «PIRKEN HAMMER» разделено эмблемой надвое, ниже в две строки «Made in Czechoslovakia». Скрещённые молотки — давний знак Пиркенхаммера, который завод ставил и до объединения; в EPIAG к нему добавили общее имя. Существует сокращённый вариант без названия завода: «Epiag», корона с молотками и «Czechoslovakia» дугой внизу. На опубликованных образцах печать зелёная. От марок других заводов EPIAG эту отличают молотки, от собственных марок Пиркенхаммера тех же лет — слово «Epiag».",
+   "dating_ru": "Марку с «Epiag», молотками и «Made in Czechoslovakia» относят к 1920–1938 годам. Те же молотки без слова «Epiag» завод ставил в 1918–1938 годах и на самостоятельных марках, поэтому решает наличие общего имени. После 1945 года знак «Epiag Pirkenhammer» продолжали регистрировать национализированные предприятия, так что слово «Epiag» само по себе довоенного происхождения не доказывает — смотреть нужно на написание страны.",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "notes_ru": "TheOldStuff: 1920–1938 (оба варианта); Antik Praha: «Epiag 1918–1938». Конец периода совпадает; начало расходится на два года, но название EPIAG появилось только в 1920 году (PM&M, Kovels), поэтому взято 1920. О дате вхождения завода в объединение источники тоже расходятся: 1918 (PM&M, TheOldStuff) или 1919 (Antik Praha). Архив в Пльзени хранит дела о продлении знаков «Epiag Pirkenhammer, Epiag Pirken-Hammer» за 1958–1987 годы. Цвет — по фотографиям на TheOldStuff.",
+   "sort_order": 50,
+   "sources": [
+    {
+     "source": "tos_pirk",
+     "locator": "галерея марок, подпись к «Epiag Pirkenhammer mark»",
+     "supports": [
+      "years",
+      "inscription"
+     ],
+     "quote": "Epiag Pirkenhammer Made in Czechoslovakia. 1920 - 1938 mark."
+    },
+    {
+     "source": "tos_pirk",
+     "locator": "галерея марок, подпись к «Epiag Czechoslovakia mark»",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Epiag Czechoslovakia 1920 - 1938 mark."
+    },
+    {
+     "source": "tos_pirk",
+     "locator": "галерея марок",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Czechoslovakia hammers 1918 - 1938 mark."
+    },
+    {
+     "source": "tos_pirk",
+     "locator": "галерея марок",
+     "supports": [
+      "description"
+     ],
+     "quote": "Pirkenhammer brezova crossed hammers 1893 - 1918 mark."
+    },
+    {
+     "source": "ap_pirk",
+     "locator": "подписи к маркам внизу страницы",
+     "supports": [
+      "years"
+     ],
+     "quote": "BŘEZOVÁ (Pirkenhammer) Epiag 1918-1938"
+    },
+    {
+     "source": "ap_register",
+     "locator": "буква E, строка «Epiag Made in Czechoslovakia»",
+     "supports": [
+      "description"
+     ],
+     "quote": "Epiag Made in Czechoslovakia s korunou a zkříženými hornickými kladivy. Koncern Epiag, porcelánka Březová."
+    },
+    {
+     "source": "ap_register",
+     "locator": "буква E, строка «Epiag PIRKEN HAMMER Made in Czechoslovakia»",
+     "supports": [
+      "inscription"
+     ],
+     "quote": "Epiag PIRKEN HAMMER Made in Czechoslovakia. Koncern Epiag, porcelánka Březová."
+    },
+    {
+     "source": "soa",
+     "locator": "Inventář, s. 44, inv. č. 148 (Březová), 1958–1987",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Obnova ochranných známek Epiag Pirkenhammer,"
+    }
+   ],
+   "clues": [],
+   "verification": "Сборщик: TheOldStuff (1920–1938) и Antik Praha (1918–1938) — конец совпал, начало расходится; принято 1920 по дате появления названия EPIAG. Источники вторичные, но независимые.",
+   "outside_active_years": null
+  },
+  {
+   "slug": "epiag-aich-made-in-czechoslovakia",
+   "name_ru": "«Epiag / Aich / Made in Czechoslovakia» (Доуби)",
+   "inscription_text": "Epiag / Aich / Made in Czechoslovakia",
+   "inscription_translation_ru": "Epiag — сокращённое название общества; Aich — немецкое название Доуби под Карловыми Варами; Made in Czechoslovakia — «Сделано в Чехословакии»",
+   "inscription_translit": null,
+   "mark_type": "underglaze",
+   "colors": [
+    "green",
+    "black"
+   ],
+   "motifs": [
+    "text_only"
+   ],
+   "year_from": 1922,
+   "year_to": 1933,
+   "is_approximate": false,
+   "period_text": "от вступления завода в EPIAG до его закрытия",
+   "confidence": "medium",
+   "placement_ru": "На дне предметов: музейные описания называют марку штемпелем на нижней стороне чашек, блюдец и тарелок.",
+   "description_ru": "Марка завода в Айхе (чеш. Доуби, сейчас часть Карловых Вар), основанного в 1849 году. Она состоит только из надписей: рукописное «Epiag» в овальном росчерке, под ним таким же курсивом «Aich», ниже печатными буквами «Made in» и «Czechoslovakia». Никакой эмблемы нет — завод обозначен названием места, и этим марка отличается от знаков Даловице, Локета и Пиркенхаммера. В собрании будапештского Музея прикладного искусства описан зелёный подглазурный штемпель, в вашингтонском Мемориальном музее Холокоста — чёрный штемпель в круге; там же есть вариант без слов «Made in». Айх не следует путать с Дуби под Теплице (нем. Eichwald) — это другой завод.",
+   "dating_ru": "Марка датирует предмет временем, когда завод входил в объединение: с 1922 (по другим данным — с 1923) года до закрытия в 1933 году. Музейные вещи это подтверждают: чайную пару в Будапеште музей относит примерно к 1922 году, а посуду из вашингтонского собрания владелица, по данным музея, получила 25 марта 1928 года.",
+   "fakes_ru": null,
+   "confusions_ru": "Айх (Доуби под Карловыми Варами) часто путают с Дуби под Теплице, которое по-немецки называлось Eichwald; марка «Epiag / Aich» относится только к первому.",
+   "notes_ru": "Год вступления завода в EPIAG источники называют по-разному: 1922 (Мемориальный музей Холокоста, Antik Praha) или 1923 (PM&M, TheOldStuff; TheOldStuff датирует марку 1923–1933). Будапештский музей датирует свою пару с этой маркой «около 1922» — это довод в пользу 1922 года. Закрытие в 1933 году называют музей в Вашингтоне и TheOldStuff. Из-за расхождения в начальной дате достоверность средняя, а не высокая. Под глазурью марка описана только у будапештского экземпляра.",
+   "sort_order": 60,
+   "sources": [
+    {
+     "source": "ushmm",
+     "locator": "раздел «Physical Description», примечание о марке",
+     "supports": [
+      "years",
+      "dating"
+     ],
+     "quote": "About the Epiag / Aich maker's mark: Epiag refers to a porcelain manufacturer's trade association. Aich, Menzl, & Co. was originally an Austrian porcelain manufacturer. It joined Epiag in 1922 and closed in 1933."
+    },
+    {
+     "source": "ushmm",
+     "locator": "раздел «Markings», a",
+     "supports": [
+      "inscription",
+      "placement",
+      "description"
+     ],
+     "quote": "a. underside, maker's mark within circle, stamped, black ink : Epiag / Aich / Made in / Czechoslovakia"
+    },
+    {
+     "source": "ushmm",
+     "locator": "раздел «Markings», f",
+     "supports": [
+      "description"
+     ],
+     "quote": "f. underside, maker's mark within circle, stamped, black ink : Epiag / Aich / Czechoslovakia"
+    },
+    {
+     "source": "imm",
+     "locator": "поле «Inscription»",
+     "supports": [
+      "inscription",
+      "placement",
+      "description"
+     ],
+     "quote": "aljukon máz alatt zölddel bélyegzett gyári jegy: Epiag (kurzív) / Aich (kurzív) / MADE IN / CZECHOSLOVAKIA felirat"
+    },
+    {
+     "source": "imm",
+     "locator": "описание предмета",
+     "supports": [
+      "dating",
+      "description"
+     ],
+     "quote": "The predecessor to the Epiag factory had been founded in Aich in 1849. The design for this teacup and saucer produced at this factory came from the 1910s, and our Art Deco-style example was made around 1922."
+    },
+    {
+     "source": "ushmm",
+     "locator": "поле «Date»",
+     "supports": [
+      "dating"
+     ],
+     "quote": "received: 1928 March 25"
+    },
+    {
+     "source": "tos_aich",
+     "locator": "галерея марок, подпись к «Epiag mark»",
+     "supports": [
+      "years"
+     ],
+     "quote": "Epiag Aich Made in Czechoslovakia 1923 - 1933 mark"
+    },
+    {
+     "source": "tos_aich",
+     "locator": "историческая справка",
+     "supports": [
+      "years"
+     ],
+     "quote": "In 1923 the factory became a part of EPIAG group. In 1933 it was closed."
+    },
+    {
+     "source": "ap_doubi",
+     "locator": "второй абзац",
+     "supports": [
+      "years"
+     ],
+     "quote": "Roku 1922 se Doubí stalo součástí koncernu EPIAG, který fungoval až do znárodnění roku 1945."
+    },
+    {
+     "source": "ap_doubi",
+     "locator": "первый абзац",
+     "supports": [
+      "description"
+     ],
+     "quote": "Továrna v Doubí (německy Aich) na Karlovarsku bývá mylně zaměňována s Dubím u Teplic (německy Eichwald)."
+    }
+   ],
+   "clues": [],
+   "verification": "Сборщик: начало — 1922 (USHMM, Antik Praha; экземпляр IMM «около 1922») против 1923 (PM&M, TheOldStuff); конец — 1933 (USHMM, TheOldStuff) совпал. Два музейных источника с разных сайтов.",
+   "outside_active_years": null
+  },
+  {
+   "slug": "epiag-royal-v-venke-altrohlau",
+   "name_ru": "«Epiag Royal» в венке (Стара-Роле / Альтролау)",
+   "inscription_text": "Epiag / ROYAL / Made in Czechoslovakia",
+   "inscription_translation_ru": "Epiag — сокращённое название общества; Royal — «королевский», торговое имя завода; Made in Czechoslovakia — «Сделано в Чехословакии»",
+   "inscription_translit": null,
+   "mark_type": null,
+   "colors": [
+    "green"
+   ],
+   "motifs": [
+    "wreath"
+   ],
+   "year_from": 1920,
+   "year_to": 1938,
+   "is_approximate": true,
+   "period_text": "межвоенные годы; знак «Epiag Royal» продлевали и после 1945 года",
+   "confidence": "low",
+   "placement_ru": null,
+   "description_ru": "Марка завода в Стара-Роле (нем. Альтролау), бывшей фабрики братьев Оскара и Эдгара Гутерц. Под рукописным «Epiag» в овальном росчерке — венок из двух перевязанных внизу ветвей, внутри него слово «ROYAL»; ниже «Made in Czechoslovakia». Второй вариант устроен иначе: в венке друг под другом стоят «ROYAL», печатное «EPIAG» и «Czechoslovakia». Слова Altrohlau или фамилии Гутерц в марке нет — завод узнают по венку и слову «Royal», которых нет у других участников объединения. На опубликованных образцах печать зелёная. Конкуренты из объединения Porzellan-Union в 1920-е годы иногда закрывали эту марку поверх собственной чёрно-зелёной маркой «Union».",
+   "dating_ru": "Надпись «Czechoslovakia» без дефиса, по замечанию автора справочника PM&M, ставили с 1921 по 1938 год; каталог TheOldStuff даёт для варианта с «Made in Czechoslovakia» 1920–1939 годы. Вариант «Royal Epiag Czechoslovakia» в венке TheOldStuff относит уже к 1945–1958 годам, а автор PM&M — к довоенным; уверенно разделить их по одной надписи нельзя. С «Germany» вместо страны марка относится к 1938–1945 годам.",
+   "fakes_ru": null,
+   "confusions_ru": "Под чёрно-зелёной маркой объединения Porzellan-Union (около 1921–1927) иногда скрыта марка EPIAG завода Гутерц: Union не только выпускал свои вещи, но и заново декорировал чужие. TheOldStuff помещает марки «Epiag Royal» в раздел соседней фабрики Victoria, что расходится с архивом и PM&M.",
+   "notes_ru": "Принадлежность: автор PM&M (форум Kovels) относит «Royal EPIAG» к заводу Оскара и Эдгара Гутерц в Альтролау; опись архива в Пльзени называет «Epiag Royal» знаком предшественника завода Стара-Роле (дело 1946 года, продление 1958–1972). TheOldStuff показывает обе марки в разделе Victoria (Schmidt & Co.), Antik Praha — вариант с «Germany» в разделе Бржезовой; эти атрибуции здесь не приняты. Годы: TheOldStuff — 1920–1939 и 1945–1958 для двух вариантов; автор PM&M — 1921–1938 для «Royal EPIAG, Czechoslovakia». Расхождение не снято, достоверность низкая. Цвет — по фотографиям на TheOldStuff.",
+   "sort_order": 70,
+   "sources": [
+    {
+     "source": "tos_victoria",
+     "locator": "галерея марок, подпись к «Epiag Royal mark»",
+     "supports": [
+      "years",
+      "inscription"
+     ],
+     "quote": "Epiag Royal Made in Czechoslovakia 1920 - 1939 mark"
+    },
+    {
+     "source": "tos_victoria",
+     "locator": "галерея марок, подпись к «Royal Epiag mark»",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Royal Epiag Czechoslovakia 1945 - 1958 mark"
+    },
+    {
+     "source": "kovels_forum",
+     "locator": "ответ C. S. Marshall от 2015-07-13",
+     "supports": [
+      "description"
+     ],
+     "quote": "In your case, the mark shows that the item was made at the factory of the brothers [i]Oscar & Edgar Gutherz[/i] in the town of [i]Altrohlau[/i]."
+    },
+    {
+     "source": "kovels_forum",
+     "locator": "ответ C. S. Marshall от 2015-07-13",
+     "supports": [
+      "years",
+      "dating"
+     ],
+     "quote": "As the addition reads “Czechoslovakia” (without a hyphen or C-Hatschek character) it was not used earlier than 1921; it remained in use until 1938"
+    },
+    {
+     "source": "soa",
+     "locator": "Inventář, s. 42, inv. č. 127 (Stará Role), ([1946]) 1958",
+     "supports": [
+      "description",
+      "dating"
+     ],
+     "quote": "Ochranné známky předchůdců závodu: Epiag Royal;"
+    },
+    {
+     "source": "soa",
+     "locator": "Inventář, s. 42, inv. č. 128 (Stará Role), 1958–1972",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Obnova známky Moritz Zdekauer a Epiag Royal"
+    },
+    {
+     "source": "pmm_union",
+     "locator": "раздел «Marks», Image 0201-010-01-05",
+     "supports": [
+      "description"
+     ],
+     "quote": "Used around 1921 until 1927, cover-up hiding the EPIAG mark from the O.&E. Gutherz factory in Altrohlau."
+    },
+    {
+     "source": "pmm_union",
+     "locator": "раздел «Comment(s)»",
+     "supports": [
+      "description"
+     ],
+     "quote": "Sometimes the black-on-green cover-up mark barely hides the original manufacturer mark used by the direct competitor."
+    },
+    {
+     "source": "ap_gutherz",
+     "locator": "первый абзац",
+     "supports": [
+      "description"
+     ],
+     "quote": "Firma Oscar & Edgar Gutherz, soustředící se na výrobu porcelánu sídlila, ve Staré Roli od roku 1899, než se po vyhlášení samostatného Československa stala součástí koncernu Epiag."
+    }
+   ],
+   "clues": [],
+   "verification": "Сборщик: TheOldStuff (1920–1939 и 1945–1958) против автора PM&M на форуме Kovels (1921–1938) — расходятся и по годам второго варианта, и по атрибуции (Victoria против Гутерц). Архив в Пльзени подтверждает принадлежность знака заводу Стара-Роле и его продление после войны.",
+   "outside_active_years": null
+  },
+  {
+   "slug": "epiag-germany-deutschland",
+   "name_ru": "Марки «Epiag» с надписью «Germany» или «Deutschland» (годы оккупации)",
+   "inscription_text": "EPIAG / D.F. / Germany",
+   "inscription_translation_ru": "Germany, Deutschland — «Германия»: страна происхождения в годы, когда Судетская область входила в состав Германии",
+   "inscription_translit": null,
+   "mark_type": null,
+   "colors": [],
+   "motifs": [],
+   "year_from": 1938,
+   "year_to": 1945,
+   "is_approximate": true,
+   "period_text": "годы немецкой оккупации; для отдельных заводов называют 1940–1945 и 1941–1945",
+   "confidence": "low",
+   "placement_ru": null,
+   "description_ru": "В годы немецкой оккупации заводы EPIAG не меняли рисунок своих марок — заменяли только страну. У Даловице это печатное «EPIAG» с подчёркнутыми буквами над «D.F.» и словом «Germany» или «Deutschland»; встречается вариант с добавлением «Freihand-Malerei» и именем мюнхенской мастерской росписи. У Локета — «EPIAG», рука с мечом и «Germany». У завода в Стара-Роле — «Royal EPIAG» в венке и «Germany». Таким образом, по эмблеме по-прежнему определяют завод, а по слову «Germany» — время. От межвоенных марок эти отличаются только названием страны: на месте «Czechoslovakia» стоит «Germany» или «Deutschland».",
+   "dating_ru": "Слово «Germany» или «Deutschland» под маркой EPIAG означает, что предмет сделан между 1938 и 1945 годами. Справочники называют разные рамки для разных заводов: Локет и «Royal Epiag» — 1938–1945, Даловице — 1940–1945 («около 1940»), а Kovels для локетской марки с рукой — 1941–1945.",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "notes_ru": "Начало периода источники называют по-разному: Antik Praha — 1938 (Локет, «Royal EPIAG Germany») и 1940 (Даловице), PM&M — «around 1940» (Даловице), Kovels — 1941–1945 (Локет). Конец — 1945 — у всех одинаков. Здесь взят самый широкий интервал, достоверность низкая. Antik Praha показывает «Royal EPIAG Germany» в разделе Бржезовой, хотя знак «Epiag Royal» по описи архива принадлежал заводу Стара-Роле. Цвет и способ нанесения источники не называют.",
+   "sort_order": 80,
+   "sources": [
+    {
+     "source": "pmm_dallwitz",
+     "locator": "раздел «Marks», Image 0201-003-11-08",
+     "supports": [
+      "years",
+      "inscription"
+     ],
+     "quote": "Used around 1940, during German occupation. Here a version which actually states \"Germany\"."
+    },
+    {
+     "source": "pmm_dallwitz",
+     "locator": "раздел «Marks», Image 0201-003-11-06",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Used around 1940, an example used during German occupation. Note that it actually states \"Deutschland\" instead of \"Germany\"."
+    },
+    {
+     "source": "pmm_dallwitz",
+     "locator": "раздел «Marks», Image 0201-003-11-07",
+     "supports": [
+      "description"
+     ],
+     "quote": "Used around 1940, during German occupation. This time with \"Freihand-Malerei\" and decorator mark \"Malerei Hazi München\"."
+    },
+    {
+     "source": "ap_dal",
+     "locator": "подписи к маркам внизу страницы",
+     "supports": [
+      "years",
+      "inscription"
+     ],
+     "quote": "DALOVICE (Dallwitz) 1940-1945, okupační tištěná značka EPIAG D.F. GERMANY"
+    },
+    {
+     "source": "ap_loket",
+     "locator": "подписи к маркам внизу страницы",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Loket (Elbogen), porcelánová značka z období koncernu Epiag, Germany, 1938-1945"
+    },
+    {
+     "source": "ap_pirk",
+     "locator": "подписи к маркам внизу страницы",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Březová (Pirkenhammer), značka porcelánu Royal EPIAG Germany z let 1938-1945"
+    },
+    {
+     "source": "kovels_blog",
+     "locator": "ответ редакции",
+     "supports": [
+      "years"
+     ],
+     "quote": "This mark was used from 1941 to 1945."
+    }
+   ],
+   "clues": [],
+   "verification": "Сборщик: конец (1945) совпал у PM&M, Antik Praha и Kovels; начало расходится — 1938, около 1940 или 1941 в зависимости от завода и источника.",
+   "outside_active_years": null
+  },
+  {
+   "slug": "epiag-df-czecho-slovakia-poslevoennaya",
+   "name_ru": "«EPIAG / D.F. / Czecho-Slovakia» — первые послевоенные годы (Даловице)",
+   "inscription_text": "EPIAG / D.F. / Czecho-Slovakia",
+   "inscription_translation_ru": "EPIAG — прежнее название объединения, оставшееся товарным знаком; D.F. — знак завода в Даловице; Czecho-Slovakia — «Чехословакия»",
+   "inscription_translit": null,
+   "mark_type": null,
+   "colors": [],
+   "motifs": [
+    "text_only"
+   ],
+   "year_from": 1945,
+   "year_to": 1958,
+   "is_approximate": true,
+   "period_text": "около 1946 года; время предприятия Starorolský porcelán",
+   "confidence": "low",
+   "placement_ru": null,
+   "description_ru": "После войны завод в Даловице вернул в марку название страны, но рисунок оставил тот же, что при оккупации: печатное слово «EPIAG» с чертой под буквами, под ним «D.F.», ниже в две строки «CZECHO-» и «SLOVAKIA» — снова через дефис, как в самые первые годы республики. На опубликованном образце рядом с маркой стоит номер. От ранней марки 1920-х годов её отличает отсутствие круга и другое начертание букв EPIAG; от марки военных лет — только название страны. Общества EPIAG к этому времени уже не существовало: слово осталось товарным знаком завода, и именно как знак «Epiag DF» оно проходит в архивных делах национализированных предприятий.",
+   "dating_ru": "Справочник PM&M относит марку ко времени около 1946 года и помещает её в период 1945–1958 годов, когда завод работал в составе Starorolský porcelán. Сочетание «EPIAG D.F.» с написанием «Czecho-Slovakia» без круга — признак первых послевоенных лет, а не 1920-х годов.",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "notes_ru": "Единственный источник даты — PM&M («Used around 1946»), границы 1945–1958 взяты из заголовка соответствующего раздела истории завода; достоверность низкая. Опись архива в Пльзени подтверждает само существование знака после войны: документация к знаку «Epiag DF» за 1946–1957 годы и его продление в 1958–1987 годах. Цвет и способ нанесения источники не называют.",
+   "sort_order": 90,
+   "sources": [
+    {
+     "source": "pmm_dallwitz",
+     "locator": "раздел «Marks», Image 0201-003-12-02",
+     "supports": [
+      "years",
+      "inscription",
+      "description"
+     ],
+     "quote": "Used around 1946, \"EPIAG\" above \"D.F.\" and \"Czecho-Slovakia\"."
+    },
+    {
+     "source": "pmm_dallwitz",
+     "locator": "заголовок раздела [12]",
+     "supports": [
+      "years"
+     ],
+     "quote": "[12] Starorolský Porcelán, EPIAG Dalovice (1945 until 1958)"
+    },
+    {
+     "source": "pmm_dallwitz",
+     "locator": "раздел [12]",
+     "supports": [
+      "dating"
+     ],
+     "quote": "the name 'EPIAG' itself remained part of the factory name even after the creation of the Karlovarský Porcelán o.p. branch directorate in 1958."
+    },
+    {
+     "source": "soa",
+     "locator": "Inventář, s. 44, inv. č. 151 (Dalovice: «…závodu Dalovice (Epiag DF)…», [1946]–[1957])",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Dokumentace k ochranným známkám předchůdců závodu"
+    }
+   ],
+   "clues": [],
+   "verification": "Сборщик: дата «около 1946» — только PM&M; архив в Пльзени подтверждает знак «Epiag DF» в делах 1946–1957 годов, но не описывает рисунок марки.",
+   "outside_active_years": "Объединение EPIAG существовало в 1918–1945 годах и после войны было национализировано; имя Epiag как товарный знак продолжали использовать заводы-наследники (архивные дела о знаках Epiag DF, Epiag Loket, Epiag Pirkenhammer, Epiag Royal за 1946–1987 годы, предприятие EPIAG – Porcelán Dalovice с 1990 года, EPIAG Lofida с 2002 года). Эта марка — поздняя марка завода в Даловице."
+  },
+  {
+   "slug": "epiag-df-porcelaine-fine-de-boheme-carlsbad",
+   "name_ru": "«Epiag D.F.» с надписями «Porcelaine fine de Bohême», «Czechoslovakia», «Carlsbad» (Даловице)",
+   "inscription_text": "PORCELAINE FINE DE BOHÊME / EPIAG / D.F. / CZECHOSLOVAKIA / CARLSBAD",
+   "inscription_translation_ru": "Porcelaine fine de Bohême — «тонкий богемский фарфор» (фр.); Carlsbad — Карлсбад, Карловы Вары",
+   "inscription_translit": null,
+   "mark_type": null,
+   "colors": [
+    "red",
+    "green"
+   ],
+   "motifs": [
+    "text_only"
+   ],
+   "year_from": 1958,
+   "year_to": 1992,
+   "is_approximate": true,
+   "period_text": "время предприятия Karlovarský porcelán; точные годы неизвестны, вариант с «1804» — около 1990 года",
+   "confidence": "low",
+   "placement_ru": null,
+   "description_ru": "Поздняя экспортная марка завода в Даловице. В центре печатное «EPIAG» и буквы «D.F.», над ними полукругом идёт французская надпись «PORCELAINE FINE DE BOHÊME», внизу между горизонтальными чёрточками — «CZECHOSLOVAKIA» и «CARLSBAD». Марку печатали красным; зелёный вариант с добавлением «Cobalt» ставили на изделия с кобальтом. Есть и более простая форма — «EPIAG», «D.F.» и французская надпись без страны. Около 1990 года марка изменилась: рукописное «Epiag» в овальном росчерке, как в 1920-е годы, под ним «D.F.», «CZECHOSLOVAKIA», год основания завода «1804» и «CARLSBAD». От довоенных марок все эти варианты отличают французская надпись и слово «Carlsbad», которых до войны на марках Даловице не было.",
+   "dating_ru": "Точных лет справочник не называет («No exact dates known») и помещает марку в период 1958–1992 годов, когда завод входил в Karlovarský porcelán. Вариант с годом «1804» датирован временем около 1990 года. Слово «Czechoslovakia» ограничивает все варианты сверху концом 1992 года.",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "notes_ru": "Единственный источник — PM&M; для основного варианта дат нет, границы взяты из заголовка раздела истории завода (1958–1992), поэтому достоверность низкая. Вариант без страны («EPIAG / D.F. / Porcelaine Fine de Boheme») PM&M показывает в разделе 1945–1958 годов. Опись архива в Пльзени подтверждает продление знака «Epiag DF» в 1958–1987 годах и выделение завода в предприятие EPIAG – Porcelán Dalovice в 1990 году. Цвета — по описанию и фотографиям PM&M.",
+   "sort_order": 100,
+   "sources": [
+    {
+     "source": "pmm_dallwitz",
+     "locator": "раздел «Marks», Image 0201-003-13-01",
+     "supports": [
+      "years",
+      "inscription",
+      "description"
+     ],
+     "quote": "No exact dates known, \"Porcelaine Fine de Boheme\" around \"EPIAG\" and \"D.F.\", all above \"Czechoslovakia\" and \"Carlsbad\"."
+    },
+    {
+     "source": "pmm_dallwitz",
+     "locator": "раздел «Marks», Image 0201-003-13-02",
+     "supports": [
+      "description"
+     ],
+     "quote": "No exact dates known, same as before but this time in green and with \"Cobalt\" addition."
+    },
+    {
+     "source": "pmm_dallwitz",
+     "locator": "раздел «Marks», Image 0201-003-13-04",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Used around 1990, script \"EPIAG\" above \"D.F.\" and \"Czechoslovakia\" above '1804' and \"Carlsbad\"."
+    },
+    {
+     "source": "pmm_dallwitz",
+     "locator": "раздел «Marks», Image 0201-003-12-03",
+     "supports": [
+      "description"
+     ],
+     "quote": "\"EPIAG\" above \"D.F.\" and \"Porcelaine Fine de Boheme\", without country of origin."
+    },
+    {
+     "source": "pmm_dallwitz",
+     "locator": "заголовок раздела [13]",
+     "supports": [
+      "years"
+     ],
+     "quote": "[13] Karlovarský Porcelán, EPIAG Dalovice (1958 until 1992)"
+    },
+    {
+     "source": "soa",
+     "locator": "Inventář, s. 44, inv. č. 152 (Dalovice), ([1955]) 1958–1987",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Obnova známky Epiag DF; Jindřich Reinl, Lubenec,"
+    },
+    {
+     "source": "soa",
+     "locator": "Úvod, s. 8",
+     "supports": [
+      "dating"
+     ],
+     "quote": "S platností od 1. 10. byl navíc ze závodu Dalovice vytvořen další samostatný státní podnik, EPIAG – Porcelán Dalovice"
+    }
+   ],
+   "clues": [],
+   "verification": "Сборщик: прямых дат нет («No exact dates known», PM&M); рамка 1958–1992 — период Karlovarský porcelán по PM&M, вариант с «1804» — около 1990. Второго источника с рисунком марки не найдено.",
+   "outside_active_years": "Объединение EPIAG существовало в 1918–1945 годах и после войны было национализировано; имя Epiag как товарный знак продолжали использовать заводы-наследники (архивные дела о знаках Epiag DF, Epiag Loket, Epiag Pirkenhammer, Epiag Royal за 1946–1987 годы, предприятие EPIAG – Porcelán Dalovice с 1990 года, EPIAG Lofida с 2002 года). Эта марка — поздняя марка завода в Даловице."
+  },
+  {
+   "slug": "epiag-lofida",
+   "name_ru": "Логотип «Epiag Lofida» (Даловице)",
+   "inscription_text": "Epiag / L / 1804 / PORCELAINE FINE DE BOHÊME / MADE IN CZECH REPUBLIC",
+   "inscription_translation_ru": "L — Lofida; 1804 — год основания завода в Даловице; Porcelaine fine de Bohême — «тонкий богемский фарфор»; Made in Czech Republic — «Сделано в Чешской Республике»",
+   "inscription_translit": null,
+   "mark_type": null,
+   "colors": [
+    "blue"
+   ],
+   "motifs": [
+    "crown",
+    "monogram"
+   ],
+   "year_from": 2002,
+   "year_to": 2013,
+   "is_approximate": false,
+   "period_text": "фирма EPIAG Lofida Porcelán CZ",
+   "confidence": "low",
+   "placement_ru": null,
+   "description_ru": "Современная марка завода в Даловице, возобновившего работу под именем EPIAG Lofida Porcelán CZ. Сверху рукописное «Epiag» в овальном росчерке — тот же рисунок, что на марках 1920-х годов, но со значком зарегистрированного знака ®. Вместо букв «D.F.» под ним небольшая корона и прописная буква «L» (Lofida), ниже год «1804». Снизу полукругом идут две строки: «PORCELAINE FINE DE BOHÊME» и «MADE IN CZECH REPUBLIC». Логотип синий, корона золотистая. Это последняя марка, в которой используется историческое слово EPIAG: фирма выкупила завод вместе с правами на название и товарные знаки. От марок времён Чехословакии её сразу отличают буква «L» и слова «Czech Republic».",
+   "dating_ru": "Буква «L» под короной и надпись «Made in Czech Republic» означают, что предмет сделан не раньше 2002 года, когда производство в Даловице возобновила фирма Lofida. По чешским данным, в 2013 году EPIAG Lofida оказалась несостоятельной. К довоенному объединению EPIAG эти вещи отношения не имеют.",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "notes_ru": "Начало (2002) — PM&M; конец (2013) — Antik Praha, который сообщает о несостоятельности фирмы, но не о марке; ставилась ли марка до самого конца, источники не говорят. Каждая граница опирается на один вторичный источник, достоверность низкая. Цвет — по изображению логотипа на PM&M.",
+   "sort_order": 110,
+   "sources": [
+    {
+     "source": "pmm_dallwitz",
+     "locator": "раздел «Marks», Image 0201-003-15-01",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Used from 2002 onwards, the \"EPIAG Lofida\" logo."
+    },
+    {
+     "source": "pmm_dallwitz",
+     "locator": "раздел [15] EPIAG Lofida Porcelán CZ sro (2002 until ????)",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "After a few years the former factory and all name and trademark rights were purchased by the Lofida Porcelán CZ sro and business was reactivated under the famous EPIAG abbreviation."
+    },
+    {
+     "source": "ap_epiag",
+     "locator": "третий абзац",
+     "supports": [
+      "years"
+     ],
+     "quote": "nakonec však EPIAG LOFIDA zastřešující obě porcelánky končí v insolvenci roku 2013"
+    }
+   ],
+   "clues": [],
+   "verification": "Сборщик: 2002 — PM&M; 2013 — Antik Praha (несостоятельность фирмы). Источники вторичные, каждый подтверждает одну границу.",
+   "outside_active_years": "Объединение EPIAG существовало в 1918–1945 годах и после войны было национализировано; имя Epiag как товарный знак продолжали использовать заводы-наследники (архивные дела о знаках Epiag DF, Epiag Loket, Epiag Pirkenhammer, Epiag Royal за 1946–1987 годы, предприятие EPIAG – Porcelán Dalovice с 1990 года, EPIAG Lofida с 2002 года). Эта марка — поздняя марка завода в Даловице."
+  }
+ ],
+ "commons_candidates": []
+}
