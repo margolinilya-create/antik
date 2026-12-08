@@ -1,0 +1,1033 @@
+{
+  "maker": {
+    "slug": "fuerstenberg",
+    "name_ru": "Фарфоровая мануфактура Фюрстенберг",
+    "name_original": "Porzellanmanufaktur FÜRSTENBERG",
+    "kind": "factory",
+    "country_code": "DE",
+    "city": "Фюрстенберг (на Везере)",
+    "active_from": 1747,
+    "active_to": null
+  },
+  "history_ru": "## Основание в замке над Везером\nМануфактуру основал герцог Брауншвейг-Вольфенбюттельский Карл I. Сайт мануфактуры называет датой основания 11 января 1747 года, когда герцог распорядился устроить фарфоровое производство. По Кристиану Шереру, автору монографии 1909 года, переговоры о фарфоре велись с 1744 года, а в начале 1747 года по предложению обер-егермейстера фон Лангена под фабрику отдали старый замок Фюрстенберг над Везером, на краю лесистого Золлинга.\n\n## Первый фарфор и синяя F\nСекрет настоящего фарфора долго не давался. Дело сдвинулось, когда 6 мая 1753 года в Фюрстенберг приехал опытный мастер Иоганн Бенкграф с модельером Зешингером и живописцем Фейльнером; через несколько недель Бенкграф умер, успев передать рецептуру. В конце 1753 года герцог распорядился ставить на изделия знак F — синюю букву под глазурью. С тех пор она и остаётся маркой мануфактуры, хотя её начертание всё время менялось.\n\n## Расцвет\nШерер делит историю фабрики на раннее время (1753 — около 1770 года) и расцвет (около 1770 — около 1790 года). В эти годы Фюрстенберг выпускал посуду с рельефными бордюрами и тонкой росписью, фигуры и особенно бисквитные бюсты и медальоны, которые с 1771 по 1794 год метили оттиском брауншвейгского коня. Сайт мануфактуры подчёркивает, что, кроме Берлинской королевской мануфактуры, лишь Фюрстенбергу разрешили держать собственную лавку в Берлине.\n\n## XIX век\nС 1795 по 1814 год фабрикой руководил француз Луи-Виктор Жерверо, при нём марку стали наносить не особые живописцы, а глазуровщики — отсюда большой разнобой форм F. При преемниках Жерверо, до середины века, производство вёл инспектор, затем директор Штюнкель. В 1859 году герцогская мануфактура была сдана в аренду частным лицам, а в 1888 году преобразована в акционерное общество.\n\n## XX век и сегодня\nСпрос на «фюрстенбергское искусство» был так велик, что в 1906 году в Дрездене открыли отдельную живописную мастерскую. В 1930-е годы, по словам самой мануфактуры, она была одной из немногих, кто последовательно перешёл к строгим функциональным формам — с этим временем связано имя дизайнера Вильгельма Вагенфельда. В 2022 году мануфактура отметила 275 лет и называет себя второй по возрасту фарфоровой мануфактурой Германии; её знак — синяя F под короной.",
+  "history_sources": [
+    {
+      "source": "fu_history",
+      "locator": "Historie, 1747",
+      "supports": [
+        "history"
+      ],
+      "quote": "Am 11. Januar 1747 ordnete Herzog Carl I. die Gründung der Porzellanmanufaktur in Fürstenberg an."
+    },
+    {
+      "source": "scherer",
+      "locator": "с. 1, основание фабрики",
+      "supports": [
+        "history"
+      ],
+      "quote": "Im Anfang des Jahres 1747 überwies alsdann der Herzog auf von Langens Vorschlag, aber entgegen den Wünschen Glasers, der die Fabrik lieber in Holzminden angelegt wissen wollte, das über der Weser am Rande des Sollings gelegene alte Schloß Fürstenberg zur Einrichtung derselben."
+    },
+    {
+      "source": "scherer",
+      "locator": "с. 7, приезд Бенкграфа",
+      "supports": [
+        "history"
+      ],
+      "quote": "am 6. Mai 1753 in Fürstenberg seinen Einzug hielt"
+    },
+    {
+      "source": "fu_history",
+      "locator": "Historie, 1753",
+      "supports": [
+        "history"
+      ],
+      "quote": "1753 verfügte der Herzog, alle Porzellanstücke zukünftig mit dem blauen “F” zu versehen, das bis heute Markenzeichen der Manufaktur ist."
+    },
+    {
+      "source": "scherer",
+      "locator": "оглавление, главы I–III",
+      "supports": [
+        "history"
+      ],
+      "quote": "I. Die Fabrik in ihrer Frühzeit von 1753 bis gegen 1770."
+    },
+    {
+      "source": "scherer",
+      "locator": "оглавление, главы I–III",
+      "supports": [
+        "history"
+      ],
+      "quote": "II. Die Blütezeit der Fabrik. (Von etwa 1770 bis gegen 1790)"
+    },
+    {
+      "source": "scherer",
+      "locator": "оглавление, главы I–III",
+      "supports": [
+        "history"
+      ],
+      "quote": "III. Die Fabrik unter Gerverots Leitung. (1795—1814)"
+    },
+    {
+      "source": "fu_history",
+      "locator": "Historie, продажа в Берлине",
+      "supports": [
+        "history"
+      ],
+      "quote": "Als einzige Manufaktur neben KPM durfte FÜRSTENBERG eine Verkaufsniederlassung in Berlin betreiben."
+    },
+    {
+      "source": "scherer",
+      "locator": "с. 216, о Штюнкеле",
+      "supports": [
+        "history"
+      ],
+      "quote": "seit 1837 aber als Direktor das Werk bis zu seinem Tode (1856) … geleitet hat"
+    },
+    {
+      "source": "fu_history",
+      "locator": "Historie, 1859 и 1888",
+      "supports": [
+        "history"
+      ],
+      "quote": "1859 wurde die Herzögliche Manufaktur an Privatleute verpachtet, um schließlich 1888 in eine Aktiengesellschaft umgewandelt zu werden."
+    },
+    {
+      "source": "fu_history",
+      "locator": "Historie, 1906",
+      "supports": [
+        "history"
+      ],
+      "quote": "Die Nachfrage nach “FÜRSTENBERGER Kunst” stieg, die Gründung einer externen Malerei in Dresden im Jahr 1906 war die Folge."
+    },
+    {
+      "source": "fu_history",
+      "locator": "Historie, 1930-е",
+      "supports": [
+        "history"
+      ],
+      "quote": "Die Porzellanmanufaktur gehörte in den dreißiger Jahren des letzten Jahrhunderts zu den wenigen Manufakturen, die einen radikalen Umbruch in der Formgestaltung hin zur sachlichen Funktionalität konsequent umsetzten."
+    },
+    {
+      "source": "fu_history",
+      "locator": "Historie, раздел 2022",
+      "supports": [
+        "history"
+      ],
+      "quote": "Heute ist FÜRSTENBERG Deutschlands zweitälteste Porzellanmanufaktur und steht mit ihrem Markenzeichen, dem gekrönten blauen „F“ international für anspruchsvolle Porzellankunst „Made in Germany“."
+    }
+  ],
+  "sources": [
+    {
+      "key": "scherer",
+      "title": "Das Fürstenberger Porzellan",
+      "author": "Christian Scherer",
+      "year": 1909,
+      "publisher": "Georg Reimer, Berlin (скан — Internet Archive)",
+      "url": "https://archive.org/details/dasfurstenberger00sche",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "fu_history",
+      "title": "Manufaktur | Historie",
+      "author": null,
+      "year": null,
+      "publisher": "Porzellanmanufaktur FÜRSTENBERG",
+      "url": "https://www.fuerstenberg-porzellan.com/manufaktur/historie/",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "fu_brand",
+      "title": "Marke FÜRSTENBERG",
+      "author": null,
+      "year": null,
+      "publisher": "Porzellanmanufaktur FÜRSTENBERG",
+      "url": "https://www.fuerstenberg-porzellan.com/manufaktur/marke-fuerstenberg/",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "chaffers",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain",
+      "author": "W. Chaffers, F. Litchfield (ред.)",
+      "year": 1912,
+      "publisher": "Reeves & Turner, London (скан — Internet Archive)",
+      "url": "https://archive.org/details/marksmonogra00chaf",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "burton",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "W. Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan, London (скан — Internet Archive)",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "graesse",
+      "title": "Führer für Sammler von Porzellan und Fayence, Steinzeug, Steingut usw.",
+      "author": "J. G. Th. Graesse, F. Jaennicke",
+      "year": 1919,
+      "publisher": "R. C. Schmidt & Co., Berlin (скан — Internet Archive)",
+      "url": "https://archive.org/details/fhrerfrsammlervo00grss",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o280160",
+      "title": "Plate, Fürstenberg Porcelain, dated 1758",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O280160/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o307191",
+      "title": "Coffee pot and cover, Fürstenberg Porcelain, 1755–1758",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O307191/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o278568",
+      "title": "Plate, Fürstenberg Porcelain, ca. 1775–1785",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O278568/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o278566",
+      "title": "Plate, Fürstenberg Porcelain, ca. 1800",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O278566/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o333934",
+      "title": "Bust of Perseus, Fürstenberg Porcelain, late 18th century",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O333934/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o333936",
+      "title": "Portrait medallion in biscuit porcelain, Fürstenberg Porcelain",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O333936/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o307867",
+      "title": "Figure group of two soldiers playing chess, Fürstenberg, 20th century",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O307867/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "msf_2120",
+      "title": "Die Kaffeegesellschaft (spätere Ausformung), Inv. 487",
+      "author": null,
+      "year": null,
+      "publisher": "Museum Schloss FÜRSTENBERG (museum-digital)",
+      "url": "https://owl.museum-digital.de/object/2120",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "theoldstuff",
+      "title": "Porcelain and pottery marks – Furstenberg marks",
+      "author": null,
+      "year": null,
+      "publisher": "theoldstuff.com",
+      "url": "https://theoldstuff.com/en/porcelain-marks/category/57-furstenberg-marks",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "f-kobaltom-rannyaya-1753-1770",
+      "name_ru": "Крупная синяя F раннего периода",
+      "inscription_text": "F",
+      "inscription_translation_ru": "первая буква названия мануфактуры — Fürstenberg",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1753,
+      "year_to": 1770,
+      "is_approximate": true,
+      "period_text": "ранний период: конец 1753 — около 1770",
+      "confidence": "medium",
+      "placement_ru": "Под глазурью, на дне посуды; у фигур и бюстов — на подставке или постаменте.",
+      "description_ru": "Одна заглавная латинская F, написанная кистью кобальтом под глазурью. Этот знак герцог Карл I Брауншвейгский велел ставить на весь фюрстенбергский фарфор в декабре 1753 года, когда мануфактура впервые получила настоящий фарфор. В ранние годы буква обычно крупная и отчётливая, выведена размашистым, порой тяжеловатым мазком; единого образца не было, поэтому F бывает с завитком внизу, с длинной верхней чертой, с точкой или штрихом рядом. Ни короны, ни коня, ни названия мануфактуры в это время нет — только буква. Возле марки на посуде с синей росписью встречаются инициалы живописцев, а на тарелке 1758 года из Музея Виктории и Альберта под F написан ещё и год.",
+      "dating_ru": "Крупная размашистая синяя F без короны и без надписей указывает на ранний период мануфактуры — с конца 1753 года примерно до 1770 года. Форма буквы менялась от мастера к мастеру, поэтому одна марка даёт лишь ориентир: дату уточняют по модели предмета, росписи и сопутствующим знакам (год, инициалы живописца).",
+      "fakes_ru": null,
+      "confusions_ru": "Чаффер предупреждает, что одна из форм F, которую приводил Броньяр, возможно, вовсе не фюрстенбергская: редактор считал её инициалом мастера по фамилии Франкенхайм, делавшего группы и сервизы в середине XIX века.",
+      "notes_ru": "Начало периода (распоряжение 1753 года) подтверждают Шерер и сайт мануфактуры. Конец периода источники дают по-разному: у Шерера ранний период («Frühzeit») продолжается «до 1770 года», в справочнике theoldstuff.com снимок крупной F подписан «1753–1760». Граница поэтому приблизительная.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "scherer",
+          "locator": "с. 8, распоряжение от 3 декабря 1753 года (в OCR-тексте Internet Archive буква F распознана как «3»)",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "daß „ein F zum Zeichen auf die verfertigende Porcellain-Waaren gesetzet werde“. Dieses F, fast stets in Blau unter der Glasur, aber wechselnd in Form und Gestaltung, ist dann bekanntlich bis zum heutigen Tage die Marke der Fabrik geblieben"
+        },
+        {
+          "source": "scherer",
+          "locator": "с. 8, прим. 1 — о формах марки",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "In der Frühzeit ist das F gewöhnlich groß und klar, oft auch etwas plump in kräftiger Pinselführung aufgemalt; in der Blütezeit wird es kleiner und zierlicher, im Laufe des 19. Jahrhunderts aber oft flüchtig und undeutlich geschrieben, so daß es bisweilen wie zusammengedrückt aussieht."
+        },
+        {
+          "source": "scherer",
+          "locator": "оглавление, глава I",
+          "supports": [
+            "years"
+          ],
+          "quote": "I. Die Fabrik in ihrer Frühzeit von 1753 bis gegen 1770."
+        },
+        {
+          "source": "scherer",
+          "locator": "с. 8, прим. 1 — буквы рядом с маркой",
+          "supports": [
+            "description"
+          ],
+          "quote": "Dagegen beziehen sich die Buchstaben, die neben der F-Marke an Porzellanen mit Kobaltmalereien begegnen, wie z. B. K, G usw., stets auf den Namen des betreffenden Blaumalers"
+        },
+        {
+          "source": "fu_history",
+          "locator": "Historie, раздел 1747",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "1753 verfügte der Herzog, alle Porzellanstücke zukünftig mit dem blauen “F” zu versehen, das bis heute Markenzeichen der Manufaktur ist."
+        },
+        {
+          "source": "vam_o280160",
+          "locator": "Marks and inscriptions; Brief description",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Plate of hard-paste porcelain painted in puce camaïeu and enamels and gilded, modelled by S. Feilner and painted by J.G. Nerge, Fürstenberg Porcelain, Fürstenberg, dated 1758."
+        },
+        {
+          "source": "vam_o307191",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "'F'"
+        },
+        {
+          "source": "graesse",
+          "locator": "с. 206, таблица «Fürstenberg», рис. 1–7 (рис. 5 — F над датой 1758)",
+          "supports": [
+            "description"
+          ],
+          "quote": "Fürstenberg"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "подпись к фото «1753 - 1760 Furstenberg mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "1753 - 1760 Furstenberg mark"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 515, Furstenberg",
+          "supports": [
+            "description"
+          ],
+          "quote": "The mark is an F, of various forms, pencilled in blue."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 515, о форме F по Броньяру",
+          "supports": [
+            "description"
+          ],
+          "quote": "The Editor has reason to believe that it was the initial letter of a maker named Frankenheim, who made some passable groups and services about fifty years ago."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по Шереру (1909: распоряжение 3 декабря 1753 года, ранний период до около 1770) и сайту мануфактуры (1753); theoldstuff.com ограничивает ранний вариант 1760 годом — расхождение по верхней границе.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "f-kobaltom-rascvet-1770-1795",
+      "name_ru": "Небольшая аккуратная синяя F времени расцвета",
+      "inscription_text": "F",
+      "inscription_translation_ru": "первая буква названия мануфактуры — Fürstenberg",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1770,
+      "year_to": 1795,
+      "is_approximate": true,
+      "period_text": "«время расцвета»: около 1770 — середина 1790-х",
+      "confidence": "medium",
+      "placement_ru": "Под глазурью, на дне посуды; у бюстов — на глазурованном постаменте.",
+      "description_ru": "Та же синяя подглазурная буква F, но в годы расцвета мануфактуры её пишут мельче и изящнее, чем в первые годы: тонкий росчерк, аккуратная петля, буква не расползается по дну. Марку по-прежнему наносил особый живописец, поэтому начертание ровнее, чем в XIX веке. Рядом нередко стоят дополнительные знаки: на посуде с кобальтовой росписью — буква живописца, у ваз — буквы модели, на дне — процарапанные номера размера. В собраниях Музея Виктории и Альберта такой F помечены, например, тарелка около 1775–1785 годов и кофейная чашка около 1770–1775 годов.",
+      "dating_ru": "Небольшая чёткая синяя F без короны относится ко времени расцвета — примерно с 1770 года до прихода Жерверо в 1795 году. Отличить её от ранней F помогает размер и аккуратность буквы, но правила здесь нет: Шерер прямо пишет, что форма марки слишком изменчива, поэтому решают модель и роспись.",
+      "fakes_ru": "Подделки под Фюрстенберг известны уже в конце XVIII века: Шерер пишет, что в Касселе продавали рудольштадтский (фолькштедтский) фарфор с маркой F, и описывает тюрингский кофейный сервиз 1793 года с F железно-красной краской поверх глазури. Настоящая фюрстенбергская F этого времени — синяя и под глазурью.",
+      "confusions_ru": null,
+      "notes_ru": "Шерер называет временем расцвета годы «примерно с 1770 до около 1790», а следующую главу начинает 1795 годом — приходом Жерверо, при котором марку стали писать глазуровщики. Верхняя граница поэтому взята по 1795 году и приблизительна.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "scherer",
+          "locator": "с. 8, прим. 1 — о формах марки",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "In der Frühzeit ist das F gewöhnlich groß und klar, oft auch etwas plump in kräftiger Pinselführung aufgemalt; in der Blütezeit wird es kleiner und zierlicher, im Laufe des 19. Jahrhunderts aber oft flüchtig und undeutlich geschrieben, so daß es bisweilen wie zusammengedrückt aussieht."
+        },
+        {
+          "source": "scherer",
+          "locator": "с. 8, прим. 1",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Doch ist die Form sehr wechselnd, so daß sich eine bestimmte Regel nicht aufstellen läßt."
+        },
+        {
+          "source": "scherer",
+          "locator": "оглавление, глава II",
+          "supports": [
+            "years"
+          ],
+          "quote": "II. Die Blütezeit der Fabrik. (Von etwa 1770 bis gegen 1790)"
+        },
+        {
+          "source": "scherer",
+          "locator": "оглавление, глава III",
+          "supports": [
+            "years"
+          ],
+          "quote": "III. Die Fabrik unter Gerverots Leitung. (1795—1814)"
+        },
+        {
+          "source": "scherer",
+          "locator": "с. 8, прим. 1 — буквы рядом с маркой",
+          "supports": [
+            "description"
+          ],
+          "quote": "Dagegen beziehen sich die Buchstaben, die neben der F-Marke an Porzellanen mit Kobaltmalereien begegnen, wie z. B. K, G usw., stets auf den Namen des betreffenden Blaumalers"
+        },
+        {
+          "source": "scherer",
+          "locator": "с. 210, прим. 1 — подделки",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Daß mitunter auch schon damals fremdes Porzellan unter der Fürstenberger Marke segelte, beweist die Tatsache, daß Hampe in Kassel auch Rudolstädter bzw. Volkstedter Porzellan mit der F-Marke entdeckte."
+        },
+        {
+          "source": "scherer",
+          "locator": "с. 211, продолжение прим. 1",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Dieses 1793 datierte Geschirr ist mit Figuren (Putten in Eisenrot in ovalen, von Purpurdraperien umgebenen Feldern usw.) bemalt und mit einer eisenroten F-Marke über Glasur versehen."
+        },
+        {
+          "source": "vam_o278568",
+          "locator": "Marks and inscriptions; дата ca. 1775–85",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "'F', in blue"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы — по периодизации Шерера (1909): расцвет около 1770 — около 1790, Жерверо с 1795; музейная тарелка V&A около 1775–1785 с синей F укладывается в период. Второго независимого источника с точными границами нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "kon-ottiskom-na-biskvite-1771-1794",
+      "name_ru": "Скачущий конь оттиском на бисквите",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [],
+      "year_from": 1771,
+      "year_to": 1794,
+      "is_approximate": true,
+      "period_text": "бюсты и медальоны 1770-х — 1790-х",
+      "confidence": "medium",
+      "placement_ru": "На бисквитных бюстах — на срезе или обороте бюста; на портретных медальонах — на обороте. Синяя F при этом стоит на глазурованном постаменте.",
+      "description_ru": "Маленький скачущий конь — геральдический конь Брауншвейга, — вдавленный в сырую массу овальным штампом до обжига. Это не краска, а рельефный оттиск, поэтому его легко не заметить. Знак ставили прежде всего на бисквитные (неглазурованные) бюсты и портретные медальоны: рядом обычно стоит номер размера от 1 до 6 и процарапанная буква формовщика (W, J, G). Сама синяя F на таких вещах есть только на отдельном глазурованном постаменте. Шерер знал лишь одну глазурованную фигурку, где конь оттиснут вместе с написанной F.",
+      "dating_ru": "Конь оттиском указывает на бисквитные бюсты и медальоны последней трети XVIII века: формы бюстов Шерер датирует 1771–1794 годами, Музей Виктории и Альберта — концом XVIII века. Поздние повторы старых моделей помечали иначе (см. марку «A. a. M.»).",
+      "fakes_ru": null,
+      "confusions_ru": "По словам Чаффера, в одном из прежних изданий его справочника эту марку коня ошибочно приписали Гессен-Касселю.",
+      "notes_ru": "Годы взяты по Шереру: «Büsten-Formen» в описях мануфактуры 1771–1794 годов, и почти все такие бюсты несут оттиск коня. Chaffers (1912), Burton & Hobson (1909) и V&A подтверждают сам знак, но точных лет не называют (V&A — «late 18th century»).",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "scherer",
+          "locator": "с. 128, о бюстах",
+          "supports": [
+            "years"
+          ],
+          "quote": "die „Büsten-Formen nach Gips-Originalen, große à 7 Zoll, kleine à 2 Zoll“ („wie auch nach der Ähnlichkeit poussiret“, Verz. 1771) aus dem Zeitraum von 1771 bis 1794 umfaßt."
+        },
+        {
+          "source": "scherer",
+          "locator": "с. 128, прим. 1",
+          "supports": [
+            "description",
+            "placement",
+            "years"
+          ],
+          "quote": "so tragen fast alle als Fabrikmarke ein eingestempeltes springendes Pferd und daneben in der Regel auch noch irgendeine Größennummer aus der Zahlenfolge 1 bis 6."
+        },
+        {
+          "source": "scherer",
+          "locator": "с. 8, прим. 1",
+          "supports": [
+            "description"
+          ],
+          "quote": "Ganz vereinzelt ist das aufgeschriebene F in Verbindung mit einem springenden Pferdchen, das, ähnlich wie bei den Biskuitbüsten, mit Hilfe eines ovalen Trockenstempels vor dem Glasieren in die Masse eingedrückt ist."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 516, бюст герцогини Августы (собрание Франкса)",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "on the truncated part of the bust there is a very minute running horse, impressed with the letter W."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 516",
+          "supports": [
+            "description"
+          ],
+          "quote": "In the previous edition of Chaffers this mark was attributed to Hesse-Cassel."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 36, таблица German Porcelain — Höchst, Fürstenberg",
+          "supports": [
+            "description"
+          ],
+          "quote": "Horse of Brunswick imp."
+        },
+        {
+          "source": "graesse",
+          "locator": "с. 206, таблица «Fürstenberg», рис. 8 (конь и W)",
+          "supports": [
+            "description"
+          ],
+          "quote": "Fürstenberg"
+        },
+        {
+          "source": "vam_o333934",
+          "locator": "Marks and inscriptions; дата late 18th century",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "'Persius No. II' with a galloping horse"
+        },
+        {
+          "source": "vam_o333936",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "A galloping horse and 'W'"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы 1771–1794 — только у Шерера (период форм бюстов); V&A датирует бюсты с конём концом XVIII века, Chaffers и Burton & Hobson описывают знак без лет — противоречий нет, но независимой точной датировки нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "f-glazurovshchikov-1795-1900",
+      "name_ru": "Беглая «сжатая» синяя F (с 1795 года и XIX век)",
+      "inscription_text": "F",
+      "inscription_translation_ru": "первая буква названия мануфактуры — Fürstenberg",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1795,
+      "year_to": 1900,
+      "is_approximate": true,
+      "period_text": "с прихода Жерверо (1795) — XIX век",
+      "confidence": "low",
+      "placement_ru": "Под глазурью, на дне посуды, особенно чашек.",
+      "description_ru": "При директоре Луи-Викторе Жерверо (с 1795 года) марку стал писать не особый живописец, а глазуровщики, и буква F заметно испортилась: в XIX веке её чертят наспех, нечётко, она будто сплющена — верхняя черта сливается с петлёй, иногда рядом ставят точку. По сравнению с ровной F XVIII века это скорее быстрый росчерк. На дне чашек этого времени рядом с синей F бывает ещё буква с цифрой другой краской (коричневой, золотом) — номер «дессена», узора живописца. Короны и надписей у этой марки нет.",
+      "dating_ru": "Неровная, словно сжатая синяя F без короны чаще всего означает фарфор 1795 года и XIX века. Справочник theoldstuff.com приводит такие марки с подписями «1820–1860» и «1860–1900». Буква «дессена» другим цветом рядом с F указывает на годы после 1795-го.",
+      "fakes_ru": "В 1851 году мануфактура жаловалась, что тюрингские фабрики (в том числе в Готе) и фабрика в Моабите выпускают более дешёвый фарфор в фюрстенбергских формах и с фюрстенбергской маркой. В начале XX века, по Шереру, марку F ставили даже на фигуры в духе Мейсена и Людвигсбурга.",
+      "confusions_ru": null,
+      "notes_ru": "Начало — по Шереру: распоряжение Жерверо, директора с 1795 года, о том, что марку пишут глазуровщики. Верхняя граница 1900 — приблизительная, по подписи theoldstuff.com «1860–1900» (вторичный источник); Грессе (1919) помещает сжатую F с точкой в таблицу марок XIX–XX веков. Источников с точной границей нет.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "scherer",
+          "locator": "с. 179, прим. 1 — распоряжение Жерверо",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "daß künftig die Fabrikmarke nicht mehr, wie bisher, von einem besondern Maler, sondern durch die Glasierer aufgemalt werde. Vielleicht erklärt sich hieraus die so sehr verschiedene und mitunter so wenig deutliche Form des F, die man von jetzt ab häufiger findet."
+        },
+        {
+          "source": "scherer",
+          "locator": "оглавление, глава III",
+          "supports": [
+            "years"
+          ],
+          "quote": "III. Die Fabrik unter Gerverots Leitung. (1795—1814)"
+        },
+        {
+          "source": "scherer",
+          "locator": "с. 8, прим. 1 — о формах марки",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "In der Frühzeit ist das F gewöhnlich groß und klar, oft auch etwas plump in kräftiger Pinselführung aufgemalt; in der Blütezeit wird es kleiner und zierlicher, im Laufe des 19. Jahrhunderts aber oft flüchtig und undeutlich geschrieben, so daß es bisweilen wie zusammengedrückt aussieht."
+        },
+        {
+          "source": "scherer",
+          "locator": "с. 197, прим. — «дессены» живописцев",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "findet man nämlich am Boden der Geschirre, vor allem der Tassen, zuweilen neben der Fabrikmarke F noch irgendeinen, stets in einer anderen Farbe, wie z. B. in Braun, Gold usw. aufgemalten Buchstaben in Verbindung mit einer beliebigen Ziffer."
+        },
+        {
+          "source": "scherer",
+          "locator": "с. 217, прим. 3 — 1851 год",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Die Waren derselben seien zum Teil in den Formen Fürstenbergs und mit der Fürstenberger Marke hergestellt und überall in den Handelskreis der Fürstenberger Fabrik eingedrungen, weil sie billiger wären."
+        },
+        {
+          "source": "scherer",
+          "locator": "с. 217, прим. 3",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "wie das bereits am Ende des 18. Jahrh. geschehen war (siehe oben S. 210) und bekanntlich auch heute wieder, und zwar sogar bei Meißner und Ludwigsburger Porzellanen, besonders bei Figuren geschieht."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "подпись к фото «Furstenberg 19th century mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Furstenberg porcelain 1820 - 1860 mark."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "подпись к фото «1860 - 1900 Furstenberg mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "1860 - 1900 Furstenberg porcelain mark."
+        },
+        {
+          "source": "graesse",
+          "locator": "с. 215, таблица «Deutsches Porzellan, 19.—20. Jahrhundert», Fürstenberg, рис. 1",
+          "supports": [
+            "description"
+          ],
+          "quote": "19.—20. Jahrhundert"
+        },
+        {
+          "source": "vam_o278566",
+          "locator": "Marks and inscriptions; дата ca. 1800",
+          "supports": [
+            "description"
+          ],
+          "quote": "'F'"
+        }
+      ],
+      "clues": [],
+      "verification": "Начало (1795) — Шерер (Жерверо, глазуровщики); конец — только вторичный theoldstuff.com (1860–1900) и таблица Грессе XIX–XX веков; совпадают в общих чертах, точной границы нет — уверенность низкая.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "dva-c-pod-koronoy-proba-1829",
+      "name_ru": "Два переплетённых C под короной (проба 1829 года)",
+      "inscription_text": "CC",
+      "inscription_translation_ru": "монограмма герцога Карла II Брауншвейгского (Carl)",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1829,
+      "year_to": 1829,
+      "is_approximate": true,
+      "period_text": "пробные марки около 1829 года",
+      "confidence": "low",
+      "placement_ru": "На дне изделия.",
+      "description_ru": "Две зеркально переплетённые буквы C под короной — монограмма герцога Карла II Брауншвейгского. В 1829 году он распорядился заменить ею привычную F. Мануфактура и герцогская палата несколько раз обсуждали новую марку, делали пробы, но, по данным Шерера, в обиход она так и не вошла, и F осталась. Поэтому такая марка на фюрстенбергском фарфоре крайне редка: музей мануфактуры (Museum Schloss Fürstenberg) отмечает её на более позднем отливе «Кофейного общества» Дезоша и называет «äußerst selten».",
+      "dating_ru": "Монограмма двух C на фюрстенбергском изделии указывает на пробы около 1829 года. Если модель старше (как «Кофейное общество» 1771 года), то это поздний отлив, а не вещь времени создания модели.",
+      "fakes_ru": null,
+      "confusions_ru": "Шерер подчёркивает, что эта монограмма в точности совпадала с маркой Людвигсбурга (два C под короной). Поэтому вещь с такой маркой почти всегда окажется людвигсбургской; фюрстенбергской её можно считать только при подтверждённой модели мануфактуры.",
+      "notes_ru": "Год 1829 — по Шереру (распоряжение Карла II). Связь пробы 1829 года с маркой на группе из музея мануфактуры — вывод составителя: музей пишет только, что марка соответствует монограмме Карла II, а сама группа помечена как «спätere Ausformung» (поздний отлив).",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "scherer",
+          "locator": "с. 216, прим. 2 — распоряжение 1829 года",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "wonach die bisherige F-Marke der Fabrik durch zwei miteinander verschlungene C mit einer Krone darüber ersetzt werden sollte."
+        },
+        {
+          "source": "scherer",
+          "locator": "с. 216, прим. 2",
+          "supports": [
+            "description"
+          ],
+          "quote": "scheint man sich dieser neuen Marke, die ja der Ludwigsburger genau entsprach, doch nicht weiter bedient zu haben."
+        },
+        {
+          "source": "msf_2120",
+          "locator": "описание предмета, Inv. 487",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Die Bodenmarke der Figurengruppe, ein spiegelbildlich ineinander verschlungenes C, ist äußerst selten. Sie entspricht dem Monogramm des Herzogs Karl II, des Urenkels des Manufakturgründers."
+        }
+      ],
+      "clues": [],
+      "verification": "Год 1829 — только Шерер (1909); музей Schloss Fürstenberg подтверждает существование редкой донной марки «переплетённые C» (монограмма Карла II), но без года.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "f-pod-koronoy-xix-1909",
+      "name_ru": "F под короной (XIX — начало XX века)",
+      "inscription_text": "F",
+      "inscription_translation_ru": "первая буква названия мануфактуры — Fürstenberg",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": null,
+      "year_to": 1909,
+      "is_approximate": true,
+      "period_text": "XIX век — около 1909 года",
+      "confidence": "low",
+      "placement_ru": null,
+      "description_ru": "Курсивная F с маленькой короной над ней. Шерер в 1909 году пишет, что такую марку мануфактура «какое-то время» ставила, пользовалась ею почти до момента выхода его книги, но к тому времени отменила; когда её ввели, он по архиву выяснить не смог, и дирекция тоже не знала. В таблице Грессе 1919 года корона над F нарисована среди фюрстенбергских марок XIX–XX веков рядом с беглой F и F с точкой. Позже корона над F вернулась и стала официальным знаком мануфактуры (см. марки XX–XXI веков).",
+      "dating_ru": "F под короной без названия мануфактуры, по Шереру, относится к XIX — началу XX века и к 1909 году уже не применялась. Начало периода не установлено, поэтому по одной этой марке предмет можно отнести лишь к XIX — началу XX века.",
+      "fakes_ru": null,
+      "confusions_ru": "Похожая корона над F стоит и на марках XX–XXI веков, но у них, как правило, есть название FÜRSTENBERG или другое начертание.",
+      "notes_ru": "Год начала неизвестен (Шерер: «nichts Näheres aus den Akten»). Верхняя граница — время написания книги Шерера (1909). Цвет и способ нанесения источники не называют.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "scherer",
+          "locator": "с. 216, прим. 2",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Auch über die eine Zeitlang benutzte F-Marke mit einer Krone darüber, die noch bis in die neueste Zeit verwendet, nunmehr aber abgeschafft wurde (siehe Adreßbuch der keramisch. Industrie p. 50), habe ich nichts Näheres aus den Akten ermitteln können."
+        },
+        {
+          "source": "graesse",
+          "locator": "с. 215, таблица «Deutsches Porzellan, 19.—20. Jahrhundert», Fürstenberg, рис. 3",
+          "supports": [
+            "description"
+          ],
+          "quote": "19.—20. Jahrhundert"
+        }
+      ],
+      "clues": [],
+      "verification": "Шерер (1909) — марка отменена к моменту написания книги, начало неизвестно; Грессе (1919) показывает её в таблице XIX–XX веков. Других датировок не найдено.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "aam-iz-staryh-modeley-xx-vek",
+      "name_ru": "Оттиск «A. a. M.» — «из старых моделей»",
+      "inscription_text": "A. a. M.",
+      "inscription_translation_ru": "Aus alten Modellen — «из старых моделей»",
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": null,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "начало XX века (в 1909 году — действующая марка)",
+      "confidence": "medium",
+      "placement_ru": "Вдавлен в массу на нижней стороне фигуры, рядом с синей F и номерами.",
+      "description_ru": "Буквы A. a. M. (Aus alten Modellen — «из старых моделей»), вдавленные сухим штампом в массу. Ими мануфактура в начале XX века отмечала фигуры, заново отформованные в сохранившихся формах XVIII века. Шерер одобрял эту меру: опытного знатока повтор не обманет, а любителю отдельный знак рядом с F помогает не принять новый отлив за старинную вещь. В собрании Музея Виктории и Альберта оттиск A a M стоит над номером модели на белой группе XX века с синими цифрами.",
+      "dating_ru": "Оттиск A. a. M. означает, что фигура — поздний отлив по модели XVIII века, сделанный в XX веке, а не во время создания модели. Дату модели по такому предмету определять нельзя.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Год введения не найден: Шерер (1909) называет марку действующей («gegenwärtig») и ссылается на адресную книгу керамической промышленности 1906 года; V&A датирует свою группу XX веком.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "scherer",
+          "locator": "с. 8, прим. 1",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Gegenwärtig benutzt die Fabrik zur Bezeichnung von Figuren, die mit Hilfe der alten Modelle neu ausgeformt werden, die Marke A. a. M. (d. i. Aus alten Modellen), die mit einem Trockenstempel in die Masse eingedrückt wird."
+        },
+        {
+          "source": "scherer",
+          "locator": "с. 217, прим. 4",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Dabei ist dankend anzuerkennen, daß die Leitung der Fabrik für diese neuen Ausformungen neben der F-Marke noch eine besondere Erkennungsmarke eingeführt hat"
+        },
+        {
+          "source": "vam_o307867",
+          "locator": "Marks and inscriptions; дата 20th century",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Marked '7 31 in blue' and ' A a M' (for Ausaltem Modell) above '215' impressed."
+        }
+      ],
+      "clues": [],
+      "verification": "Шерер (1909) и V&A согласны: оттиск A. a. M. — марка XX века на повторах старых моделей; точного года введения нет ни у кого.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "f-pod-koronoy-s-nadpisyu-fuerstenberg-1918-1966",
+      "name_ru": "F под короной с подписью «Fürstenberg» (1918–1966)",
+      "inscription_text": "Fürstenberg",
+      "inscription_translation_ru": null,
+      "inscription_translit": "Фюрстенберг",
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1918,
+      "year_to": 1966,
+      "is_approximate": true,
+      "period_text": "1918 — 1966",
+      "confidence": "low",
+      "placement_ru": "На дне изделия.",
+      "description_ru": "Марка из трёх частей: маленькая корона, под ней курсивная F, а ниже дугой — название Fürstenberg рукописным шрифтом. Справочник theoldstuff.com приводит её снимок с подписью «1918–1966»; на этом снимке марка напечатана зеленоватой краской. От F под короной XIX века она отличается прежде всего названием мануфактуры под буквой, от марок после 1966 года — рукописным, а не печатным начертанием слова. Для столовой посуды 1930–1940-х годов тот же справочник показывает и другой знак: зелёную F с точкой без короны.",
+      "dating_ru": "По этой марке предмет относят к 1918–1966 годам; уточнять дату стоит по форме и декору, потому что источник единственный и вторичный.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы — только по подписи к фото на theoldstuff.com (вторичный источник). Подтверждения в музейных или заводских источниках не найдено. Цвет на снимке зеленоватый, обязательный ли это цвет марки — неизвестно.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "theoldstuff",
+          "locator": "подпись к фото «Furstenberg 1918 - 1966 mark»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Furstenberg 1918 - 1966 porcelain mark."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "подпись к фото «1930s tableware Furstenberg mark»",
+          "supports": [
+            "description"
+          ],
+          "quote": "1930s and 1940 tableware porcelain Furstenberg mark"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы 1918–1966 есть только у theoldstuff.com; второго источника не найдено.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "sinyaya-f-pod-koronoy-1966-2006",
+      "name_ru": "Синяя F под короной без названия (1966–2006)",
+      "inscription_text": "F",
+      "inscription_translation_ru": "первая буква названия мануфактуры — Fürstenberg",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1966,
+      "year_to": 2006,
+      "is_approximate": true,
+      "period_text": "1966 — 2006",
+      "confidence": "low",
+      "placement_ru": "На дне изделия.",
+      "description_ru": "Синяя курсивная F с длинной верхней чертой и пятизубой короной над ней, без названия мануфактуры. Справочник theoldstuff.com показывает её с подписью «1966–2006». В тот же период на посуде встречается и вариант с надписями: корона над F с чертой под буквой, ниже MANUFAKTUR FÜRSTENBERG и название формы (на снимке — «Form Schloss Corvey»), подписанный 1969 годом. Корону над синей F мануфактура сегодня называет своим товарным знаком.",
+      "dating_ru": "Одна синяя F под короной без надписи, по данным theoldstuff.com, указывает на 1966–2006 годы; F под короной с названием формы — на конец 1960-х.",
+      "fakes_ru": null,
+      "confusions_ru": "Похожая F под короной без названия ставилась и в XIX веке (по Шереру, отменена к 1909 году); различить их помогают форма и декор предмета.",
+      "notes_ru": "Годы — только theoldstuff.com (вторичный источник); сайт мануфактуры подтверждает лишь, что синяя F под короной — её нынешний знак, без лет.",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "theoldstuff",
+          "locator": "подпись к фото «Furstenberg 1966 - 2006 mark»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Furstenberg china 1966 - 2006 mark."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "подпись к фото «Furstenberg 1969»",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "1969 Furstenberg mark with line under the F letter."
+        },
+        {
+          "source": "fu_brand",
+          "locator": "раздел «FÜRSTENBERG: die Marke für zeitgemäße Porzellankunst»",
+          "supports": [
+            "description"
+          ],
+          "quote": "Das gekrönte blaue „F“ – das Markenzeichen der Porzellanmanufaktur FÜRSTENBERG –"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы 1966–2006 — только theoldstuff.com; сайт мануфактуры подтверждает корону над синей F как знак, но не годы.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "sinyaya-f-pod-koronoy-fuerstenberg-germany-s-2007",
+      "name_ru": "Синяя F под короной с надписью FÜRSTENBERG GERMANY (с 2007)",
+      "inscription_text": "FÜRSTENBERG GERMANY",
+      "inscription_translation_ru": "Фюрстенберг, Германия",
+      "inscription_translit": "Фюрстенберг Джёрмани",
+      "mark_type": null,
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 2007,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "с 2007 года — по настоящее время",
+      "confidence": "low",
+      "placement_ru": "На дне изделия.",
+      "description_ru": "Современная марка: синяя курсивная F под маленькой короной, а под ней прописными буквами две строки — FÜRSTENBERG и GERMANY. Справочник theoldstuff.com помещает её снимок с подписью «используется с 2007 года». Сама мануфактура называет «увенчанную короной синюю F» своим товарным знаком и к 275-летию в 2022 году подчёркивала, что под этим знаком выпускает фарфор «Made in Germany». От марки 1966–2006 годов эта отличается названием мануфактуры и страны под буквой.",
+      "dating_ru": "Синяя F под короной с подписью FÜRSTENBERG GERMANY означает современный фарфор мануфактуры — по данным theoldstuff.com, с 2007 года.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Год начала 2007 — только theoldstuff.com (вторичный источник). Сайт мануфактуры подтверждает, что нынешний знак — синяя F под короной, но не называет года введения надписи.",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "theoldstuff",
+          "locator": "подпись к фото «Contemporary Furstenberg china mark»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Contemporary Furstenberg china mark used from 2007."
+        },
+        {
+          "source": "fu_history",
+          "locator": "Historie, раздел 2022",
+          "supports": [
+            "description"
+          ],
+          "quote": "Heute ist FÜRSTENBERG Deutschlands zweitälteste Porzellanmanufaktur und steht mit ihrem Markenzeichen, dem gekrönten blauen „F“ international für anspruchsvolle Porzellankunst „Made in Germany“."
+        },
+        {
+          "source": "fu_brand",
+          "locator": "раздел «FÜRSTENBERG: die Marke für zeitgemäße Porzellankunst»",
+          "supports": [
+            "description"
+          ],
+          "quote": "Das gekrönte blaue „F“ – das Markenzeichen der Porzellanmanufaktur FÜRSTENBERG –"
+        }
+      ],
+      "clues": [],
+      "verification": "Год 2007 — только theoldstuff.com; официальный сайт подтверждает знак (корона над синей F) без года.",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}
