@@ -1,0 +1,1274 @@
+{
+ "maker": {
+  "slug": "villeroy-boch",
+  "name_ru": "Villeroy & Boch (Виллерой и Бох), Метлах",
+  "name_original": "Villeroy & Boch",
+  "kind": "factory",
+  "country_code": "DE",
+  "city": "Метлах",
+  "active_from": 1836,
+  "active_to": null
+ },
+ "history_ru": "## Две семьи до объединения\nУ фирмы два корня. Первый — гончарная мастерская литейщика Франсуа Боха в лотарингской деревне Оден-ле-Тиш, работавшая с 1748 года; эту дату Villeroy & Boch до сих пор ставит на марках («seit 1748»). В 1760-х годах Бохи основали фаянсовую мануфактуру в Сетфонтене под Люксембургом: статья Саарского университета называет 1766 год, старые справочники и сама марка завода — 1767-й. В 1809 году Жан-Франсуа Бох купил пустовавшее здание бывшего бенедиктинского аббатства в Метлахе на Сааре и устроил в нём фабрику фаянса (Steingut); башня аббатства позже стала фабричной маркой.\n\nВторой корень — фаянсовая мануфактура лотарингца Николá Виллеруа в Валлерфангене (по-французски Водреванж), ниже по Саару. Год её основания источники дают по-разному: 1785, 1789 или 1791.\n\n## Фирма Villeroy & Boch\nВ 1836 году конкуренты объединили свои заводы в одну фирму — отсюда год основания Villeroy & Boch. Союз закрепил брак Эжена Боха и Октавии Виллеруа. Во второй половине XIX века к посуде добавились напольные плитки («метлахские плиты», от которых в русском языке осталось слово «метлахская плитка»), а в начале XX века — санитарная керамика. Фирма росла за счёт новых заводов: в 1856 году начал работать завод в Дрездене, в 1883–1912 годах ей принадлежала фабрика фаянса и майолики в Шрамберге. С 1870-х годов все заводы ставили на посуду одну и ту же печатную марку с головой Меркурия, меняя в ней только название города.\n\nПродукция Villeroy & Boch — прежде всего фаянс, каменная масса (знаменитые метлахские пивные кружки с рельефом и инкрустацией цветными массами) и плотный «фарфоровидный» фаянс, который на заводе Бохов делали с 1829 года. Называть старые метлахские вещи фарфором неверно.\n\n## XX век\nВ августе 1921 года пожар на метлахской фабрике уничтожил формы и документацию, и выпуск художественных кружек прервался на полвека. После Первой мировой войны Саар был отделён от Германии, поэтому на метлахских и валлерфангенских вещах 1920–1935 годов стоит «Made in Saar-Basin». Завод в Валлерфангене в 1931 году закрыли. После 1945 года фирма потеряла дрезденский завод, а саарские предприятия оказались во французской экономической зоне — отсюда надпись «Made in France-Saar Economic Union» на марках 1947–1956 годов.\n\nС 1959 года в Сетфонтене выпускали «витро-фарфор» (Vitro-Porzellan, Vitro-Porcelaine) — особо твёрдую плотную массу, из которой сделана большая часть послевоенной столовой посуды фирмы. Настоящий фарфор появился в ассортименте после покупки фабрики Heinrich в Зельбе в 1976 году. В 1987 году фирма стала акционерным обществом. Выпуск посуды в Люксембурге, по данным справочника марок The Old Stuff, прекращён в 2011 году. Правление фирмы по-прежнему находится в здании аббатства в Метлахе, а в соседнем замке Цигельберг с 1979 года работает музей керамики Villeroy & Boch.",
+ "history_sources": [
+  {
+   "source": "krebs",
+   "locator": "раздел «Firmensitz Mettlach»",
+   "supports": [
+    "history"
+   ],
+   "quote": "Dieser erste Betrieb bestand zwischen 1748 und 1870."
+  },
+  {
+   "source": "krebs",
+   "locator": "раздел «Firmensitz Mettlach»",
+   "supports": [
+    "history"
+   ],
+   "quote": "Boch gründete 1766 eine Fayencerie im luxemburgischen Septfontaines"
+  },
+  {
+   "source": "chaffers",
+   "locator": "p. 280, раздел «Fayence — Tournay — Luxembourg»",
+   "supports": [
+    "history"
+   ],
+   "quote": "Luxembourg. Established at Sept Fontaines in 1767 by the Brothers Boch"
+  },
+  {
+   "source": "krebs",
+   "locator": "раздел «Firmensitz Mettlach»",
+   "supports": [
+    "history"
+   ],
+   "quote": "bis 1809 leer, als Jean François Boch es aufkaufte, um dort eine Steingutfabrik zu errichten"
+  },
+  {
+   "source": "krebs",
+   "locator": "раздел «Steingutfabrik Wallerfangen»",
+   "supports": [
+    "history"
+   ],
+   "quote": "Mit der Manufaktur der Fayencerie Wallerfangen, gegründet 1785 von dem Lothringer Nicolas Villeroy und als spätere Steingutfabrik Wallerfangen noch bis 1931 in Betrieb"
+  },
+  {
+   "source": "sm_waller",
+   "locator": "шапка страницы",
+   "supports": [
+    "history"
+   ],
+   "quote": "Known dates: Factory founded in 1789 and closed in 1931."
+  },
+  {
+   "source": "krebs",
+   "locator": "список литературы (заглавие книги Беатрикс Адлер)",
+   "supports": [
+    "history"
+   ],
+   "quote": "Geschichte und Erzeugnisse der Manufaktur Villeroy Vaudrevange (1791–1836) bzw. der Steingutfabrik Villeroy & Boch Wallerfangen (1836–1931)"
+  },
+  {
+   "source": "krebs",
+   "locator": "раздел «Steingutfabrik Wallerfangen»",
+   "supports": [
+    "history"
+   ],
+   "quote": "durch die Fusion der beiden Firmen im Jahr 1836"
+  },
+  {
+   "source": "krebs",
+   "locator": "раздел «Firmensitz Mettlach»",
+   "supports": [
+    "history"
+   ],
+   "quote": "ab 1869 kamen Fliesen hinzu, die bekannten Mettlacher Platten, und ab 1905 auch Sanitärkeramik"
+  },
+  {
+   "source": "sm_dresden",
+   "locator": "шапка страницы",
+   "supports": [
+    "history"
+   ],
+   "quote": "Known dates 1856 - 1945"
+  },
+  {
+   "source": "pmm",
+   "locator": "раздел [2] Villeroy & Boch (1836 until ...)",
+   "supports": [
+    "history"
+   ],
+   "quote": "which operated from 1883 to 1912"
+  },
+  {
+   "source": "pmm",
+   "locator": "раздел [1] Jean-François Boch et Frères (1809 until 1836)",
+   "supports": [
+    "history"
+   ],
+   "quote": "This new material was bright white and extremely stable, closely resembling porcelain, hence the name \"porcelain stoneware\"."
+  },
+  {
+   "source": "sm_mettlach",
+   "locator": "шапка страницы",
+   "supports": [
+    "history"
+   ],
+   "quote": "Then in the night of 11 to 12. August 1921 a disastrous fire destroyed all the moulds, manufacturing secrets and documentation of the Mettlach factory."
+  },
+  {
+   "source": "pmm",
+   "locator": "раздел [2]",
+   "supports": [
+    "history"
+   ],
+   "quote": "After the war, the Deutsch-Lissa works near Breslau, as well as the factories in Dresden and Torgau, were expropriated, and the Saar Basin works were integrated into the French economic area."
+  },
+  {
+   "source": "pmm",
+   "locator": "раздел «Comment(s)»",
+   "supports": [
+    "history"
+   ],
+   "quote": "an economic (and political) union which existed from 1947 to 1956"
+  },
+  {
+   "source": "pmm",
+   "locator": "раздел [2]",
+   "supports": [
+    "history"
+   ],
+   "quote": "Production of the new, particularly hard vitreous porcelain slowly picked up speed at the Septfontaines factory in 1959."
+  },
+  {
+   "source": "pmm",
+   "locator": "раздел [2]",
+   "supports": [
+    "history"
+   ],
+   "quote": "porcelain factory in Selb for this purpose."
+  },
+  {
+   "source": "pmm",
+   "locator": "раздел [2]",
+   "supports": [
+    "history"
+   ],
+   "quote": "was converted into a public limited company."
+  },
+  {
+   "source": "tos1",
+   "locator": "подпись к марке «1979 - 2011» (декор Design Naif)",
+   "supports": [
+    "history"
+   ],
+   "quote": "Production in Luxembourg was stopped in 2011."
+  },
+  {
+   "source": "krebs",
+   "locator": "раздел «Stadtbild Mettlach»",
+   "supports": [
+    "history"
+   ],
+   "quote": "beherbergt seit seiner Restaurierung 1979 das Keramikmuseum von Villeroy & Boch"
+  }
+ ],
+ "sources": [
+  {
+   "key": "krebs",
+   "title": "Villeroy & Boch — в сборнике «Stätten grenzüberschreitender Erinnerung. Spuren der Vernetzung des Saar-Lor-Lux-Raumes im 19. und 20. Jahrhundert» (hg. von Rainer Hudemann)",
+   "author": "Gerhild Krebs",
+   "year": 2009,
+   "publisher": "Universität des Saarlandes, Saarbrücken (3. Auflage; 1-е изд. 2002)",
+   "url": "https://www.memotransfront.uni-saarland.de/pdf/villeroy_boch.pdf",
+   "kind": "article",
+   "reliability": "authoritative"
+  },
+  {
+   "key": "chaffers",
+   "title": "Marks and Monograms on European and Oriental Pottery and Porcelain (13th ed.)",
+   "author": "William Chaffers",
+   "year": 1912,
+   "publisher": "Reeves and Turner, London (скан Internet Archive)",
+   "url": "https://archive.org/details/marksmonogra00chaf",
+   "kind": "book",
+   "reliability": "authoritative"
+  },
+  {
+   "key": "pmm",
+   "title": "Mettlach: Villeroy & Boch — история и таблица марок",
+   "author": "C. S. Marshall",
+   "year": null,
+   "publisher": "PM&M — PorcelainMarksAndMore.com",
+   "url": "https://www.porcelainmarksandmore.com/germany/saar/mettlach-01/",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "sm_mettlach",
+   "title": "Villeroy & Boch — Mettlach (марки на пивных кружках и посуде)",
+   "author": "Paul van Eck",
+   "year": null,
+   "publisher": "steinmarks.co.uk",
+   "url": "https://steinmarks.co.uk/page?id=270",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "sm_dresden",
+   "title": "Villeroy & Boch — Dresden",
+   "author": "Paul van Eck",
+   "year": null,
+   "publisher": "steinmarks.co.uk",
+   "url": "https://www.steinmarks.co.uk/page?id=399",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "sm_waller",
+   "title": "Villeroy & Boch — Wallerfangen",
+   "author": "Paul van Eck",
+   "year": null,
+   "publisher": "steinmarks.co.uk",
+   "url": "https://steinmarks.co.uk/page?id=271",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "sm_sept",
+   "title": "Villeroy & Boch — Septfontaines",
+   "author": "Paul van Eck",
+   "year": null,
+   "publisher": "steinmarks.co.uk",
+   "url": "https://www.steinmarks.co.uk/page?id=269",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "sci",
+   "title": "The Essential Mettlach Marks. Compiled from Multiple Sources",
+   "author": null,
+   "year": null,
+   "publisher": "Stein Collectors International",
+   "url": "https://stein-collectors.org/wp-content/uploads/2025/11/Mettlach-Marks-Updated.html",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "tos1",
+   "title": "Porcelain and pottery marks — Villeroy & Boch marks (страница 1 галереи)",
+   "author": null,
+   "year": null,
+   "publisher": "The Old Stuff (theoldstuff.com)",
+   "url": "https://theoldstuff.com/en/porcelain-marks/category/2-villeroy-boch-marks",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "tos2",
+   "title": "Porcelain and pottery marks — Villeroy & Boch marks (страница 2 галереи)",
+   "author": null,
+   "year": null,
+   "publisher": "The Old Stuff (theoldstuff.com)",
+   "url": "https://theoldstuff.com/en/porcelain-marks/123-porcelain-and-pottery-marks/2-villeroy-boch-marks?start=20",
+   "kind": "web",
+   "reliability": "secondary"
+  }
+ ],
+ "marks": [
+  {
+   "inscription_translation_ru": "вензель Villeroy & Boch",
+   "inscription_translit": null,
+   "is_approximate": true,
+   "period_text": "1850-е — начало 1870-х",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "clues": [],
+   "outside_active_years": null,
+   "slug": "relefnyy-kartush-s-nomerom-formy-i-vb",
+   "name_ru": "Рельефный картуш с номером формы и вензелем VB (ранняя каменная масса)",
+   "inscription_text": "VB",
+   "mark_type": "impressed",
+   "colors": [],
+   "motifs": [
+    "monogram"
+   ],
+   "year_from": 1852,
+   "year_to": 1872,
+   "confidence": "medium",
+   "placement_ru": "На дне изделия из каменной массы: накладная рельефная плакетка, отформованная вместе с номером формы.",
+   "description_ru": "Ранняя марка метлахской каменной массы — не оттиск и не печать, а маленькая рельефная плакетка, прилепленная к дну до обжига. Она имеет вид восьмиугольного картуша в рамке с завитками: в середине крупные цифры номера формы (на опубликованных примерах — 24, 216, 468), а внизу, на ленте, слитные буквы V и B. Ни названия города, ни слов «Villeroy & Boch» на ней нет. Так помечены ранние кружки и кувшины из серой каменной массы, сделанные до того, как фирма ввела марку с башней аббатства и марку Меркурия.",
+   "dating_ru": "Рельефный картуш с номером и буквами VB без башни аббатства и без Меркурия указывает на 1850-е — начало 1870-х годов. Годовых клейм (двух цифр года, оттиснутых в массе) у таких вещей ещё нет: они появляются на метлахских изделиях позже, вместе с оттиском аббатства.",
+   "notes_ru": "Справочник steinmarks.co.uk и галерея The Old Stuff дают 1852–1872 годы; PM&M показывает раннюю марку с подписью «Used between 1852 and 1873» — на год позже (изображение PM&M с этой записью не сверено). Все три источника вторичные и, вероятно, зависят от одной и той же литературы коллекционеров кружек, поэтому достоверность — средняя, а не высокая. Номер в картуше — номер формы, а не год.",
+   "sort_order": 10,
+   "sources": [
+    {
+     "source": "sm_mettlach",
+     "locator": "подписи к фото марок на кружке № 216 и к следующему фото (картуш «468»)",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Applied mark 1852 - 1872."
+    },
+    {
+     "source": "tos2",
+     "locator": "подпись к марке «24 mark»",
+     "supports": [
+      "years"
+     ],
+     "quote": "1852 - 1872 Villeroy & Boch mark"
+    }
+   ],
+   "verification": "Годы 1852–1872 совпадают у steinmarks.co.uk и theoldstuff.com; PM&M даёт 1852–1873 для ранней марки (изображение не сверено). Описание — по фотографиям steinmarks (№ 216, № 468) и The Old Stuff (№ 24)."
+  },
+  {
+   "inscription_translation_ru": null,
+   "inscription_translit": null,
+   "is_approximate": false,
+   "period_text": null,
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "clues": [],
+   "outside_active_years": null,
+   "slug": "merkuriy-villeroy-boch-mettlach",
+   "name_ru": "Голова Меркурия над лентой «Villeroy & Boch», Mettlach",
+   "inscription_text": "VILLEROY & BOCH / METTLACH",
+   "mark_type": "stamp",
+   "colors": [
+    "green",
+    "blue",
+    "black"
+   ],
+   "motifs": [],
+   "year_from": 1874,
+   "year_to": 1909,
+   "confidence": "high",
+   "placement_ru": "На дне изделия, штемпелем (краской); чаще всего на фаянсовой посуде и на кружках с печатным декором. Рядом бывают отдельные штампы «Made in Germany», «Geschützt», номер декора.",
+   "description_ru": "Главная печатная марка Villeroy & Boch последней четверти XIX века. Сверху — голова Меркурия в крылатом шлеме, по сторонам от неё два кадуцея (жезлы, обвитые змеями). Под головой — горизонтальная лента с фигурно вырезанными концами и надписью «VILLEROY & BOCH», а под лентой — полукруглая лента с зубчатым краем, в которую вписано название завода: здесь «METTLACH». Меркурий — бог торговли, и знак говорит о торговой фирме, а не о конкретном заводе: тот же рисунок с другим названием города ставили Дрезден, Валлерфанген и Сетфонтен. Чаще всего марка зелёная, реже синяя или чёрная.",
+   "dating_ru": "Марка без приписки о стране под лентой относится к 1874–1909 годам. Уточнить дату помогают дополнительные штампы: отдельная надпись «Made in Germany» появляется на экспортных вещах после британского закона о товарных знаках 1887 года. Если под полукруглой лентой стоит «Made in Saar-Basin» или «Made in France-Saar Economic Union», это более поздние варианты (см. отдельные записи). На изделиях из каменной массы рядом часто оттиснуты две цифры года.",
+   "notes_ru": "Годы 1874–1909 одинаково дают PM&M, steinmarks.co.uk и The Old Stuff. При этом PM&M показывает пример этой же марки с датой патента «June 3rd 1913», то есть штемпель изредка встречается и после 1909 года. Штемпельная краска со временем стирается: от марки нередко остаются одни следы.",
+   "sort_order": 20,
+   "sources": [
+    {
+     "source": "sci",
+     "locator": "абзац о марке Меркурия",
+     "supports": [
+      "description",
+      "inscription"
+     ],
+     "quote": "The Mercury mark, usually stamped in green but also known in blue and black, shows (from the top) the head of Mercury with a winged cap, two caducei or snake-entwined staffs, a banner or placard with the name \"VILLEROY & BOCH\", and a fancy semicircular banner bearing the factory name."
+    },
+    {
+     "source": "pmm",
+     "locator": "таблица марок, Image 0108-001-02-17",
+     "supports": [
+      "years"
+     ],
+     "quote": "Used between 1874 and 1909, basic version."
+    },
+    {
+     "source": "sm_mettlach",
+     "locator": "подписи к фото штемпеля Меркурия",
+     "supports": [
+      "years"
+     ],
+     "quote": "\"Mercury\" Ink stamp. 1874- 1909"
+    },
+    {
+     "source": "tos2",
+     "locator": "подпись к марке «Mettlach mark»",
+     "supports": [
+      "years"
+     ],
+     "quote": "Villeroy & Boch Mettlach 1874 - 1909 mark"
+    },
+    {
+     "source": "sci",
+     "locator": "абзац о марке Меркурия",
+     "supports": [
+      "placement"
+     ],
+     "quote": "It was commonly used for marking PUG items."
+    },
+    {
+     "source": "sm_mettlach",
+     "locator": "подпись к фото штемпеля на кружке 1908 года",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Marked \"Made in Germany\" due to the British Parliamentary \"Merchandise Marks Act\" of 23rd of August 1887."
+    },
+    {
+     "source": "pmm",
+     "locator": "таблица марок, Image 0108-001-02-21",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Normally only used between 1874 and 1909 but here with \"geschützt\", \"Made in Germany\" and \"Patended June 3rd 1913\"."
+    },
+    {
+     "source": "sci",
+     "locator": "абзац о сохранности штемпеля",
+     "supports": [
+      "description"
+     ],
+     "quote": "since it is stamped in ink this mark frequently deteriorates over the years"
+    }
+   ],
+   "verification": "Годы 1874–1909 сверены по трём сайтам (PM&M, steinmarks.co.uk, theoldstuff.com) — совпадают. Рисунок сверен с описанием Stein Collectors International и фотографиями steinmarks."
+  },
+  {
+   "inscription_translation_ru": "Метлах; вензель Villeroy & Boch",
+   "inscription_translit": null,
+   "is_approximate": true,
+   "period_text": "1880-е — начало 1930-х",
+   "fakes_ru": null,
+   "confusions_ru": "С 1970-х годов Villeroy & Boch снова выпускает кружки и настенные тарелки с оттиском башни. Новая марка отличается круговой надписью «Villeroy & Boch seit 1748», словами «Made in Germany» и полным годом по сторонам башни (на опубликованных примерах — 1976 и 1979); галерея The Old Stuff прямо пишет, что такая марка стоит на репликах.",
+   "clues": [],
+   "outside_active_years": null,
+   "slug": "bashnya-abbatstva-mettlach-vb",
+   "name_ru": "Башня аббатства над лентой «Mettlach» и вензелем VB",
+   "inscription_text": "METTLACH / VB",
+   "mark_type": "impressed",
+   "colors": [],
+   "motifs": [
+    "castle",
+    "monogram"
+   ],
+   "year_from": 1882,
+   "year_to": 1931,
+   "confidence": "medium",
+   "placement_ru": "На дне изделия, оттиском в сырой массе; встречается и штемпельный (красочный) вариант того же рисунка. Рядом — номер формы, римская цифра ёмкости и две цифры года.",
+   "description_ru": "Марка метлахской каменной массы: изображение старой башни Метлахского аббатства — того самого здания, где с 1809 года помещается фабрика, — над узкой горизонтальной лентой со словом «METTLACH». Под лентой, в полукруге, слитные буквы V и B. Башню и ленту оттискивали двумя отдельными штампами, поэтому на многих вещах они стоят не строго одна над другой. Башню часто называют «замком», но это церковное здание. Марка стоит на лучших метлахских вещах — кружках, кувшинах и настенных блюдах с рельефом и с инкрустацией цветными массами; на посуде с печатным рисунком обычно ставили Меркурия. Под лентой бывают приписки «GES. GESCH.», «GEGEN NACHBILDUNG GESCHÜTZT» и «REG. U.S. PAT. OFF.».",
+   "dating_ru": "Саму марку датируют 1882–1931 годами, но точный год обычно читается прямо на дне: рядом с маркой оттиснуты две цифры — последние цифры года (например, «99» — 1899, «05» — 1905); у вещей 1883–1887 годов они заключены в прямоугольник. Приписка «Reg. U.S. Pat. Off.» появилась к Чикагской выставке 1893 года. Надпись «Saar-Basin» под маркой означает 1920–1935 годы. Если вокруг башни идёт круговая надпись «Villeroy & Boch seit 1748 … Made in Germany», это новая марка 1970-х годов (см. примечания).",
+   "notes_ru": "steinmarks.co.uk и The Old Stuff дают 1882–1931 годы; PM&M — только «до примерно 1900 года» для оттиска. Данные PM&M слишком узки: steinmarks показывает оттиски башни с годовыми клеймами 1911, 1929 и даже 1936 года (последний — позже верхней границы 1931). Из-за расхождения достоверность — средняя, границы условные.",
+   "sort_order": 30,
+   "sources": [
+    {
+     "source": "sci",
+     "locator": "абзац о марке аббатства",
+     "supports": [
+      "description",
+      "inscription"
+     ],
+     "quote": "The mark consists of the abbey above a banner, or placard, which includes the word \"METTLACH\" and the joined letters V and B (for Villeroy and Boch)."
+    },
+    {
+     "source": "sci",
+     "locator": "абзац о марке аббатства",
+     "supports": [
+      "placement"
+     ],
+     "quote": "The incised abbey mark was normally used on relief, etched and cameo wares, and on some later print-under-glaze or PUG items."
+    },
+    {
+     "source": "sm_mettlach",
+     "locator": "подписи к фото оттиска башни",
+     "supports": [
+      "years"
+     ],
+     "quote": "Impressed \"Abbey\" Mark. 1882 - 1931."
+    },
+    {
+     "source": "tos2",
+     "locator": "подпись к марке «Abbey mark»",
+     "supports": [
+      "years"
+     ],
+     "quote": "Mettlach VB 1882 - 1931 abbey mark"
+    },
+    {
+     "source": "pmm",
+     "locator": "таблица марок, Image 0108-001-02-11",
+     "supports": [
+      "years"
+     ],
+     "quote": "Used until around 1900, impressed version with raised \"Mettlach VB\"."
+    },
+    {
+     "source": "sm_mettlach",
+     "locator": "подпись к фото оттиска с «Reg. U.S. Pat. Off.»",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Reg. U.S. Patent Office, created for the Chicago Exhibition of 1893."
+    },
+    {
+     "source": "sm_mettlach",
+     "locator": "подпись к фото оттиска 1887 года",
+     "supports": [
+      "dating"
+     ],
+     "quote": "N.B. date figures for 1883 - 1887 are shown inside a rectangle, this particular example is 1887."
+    },
+    {
+     "source": "sm_mettlach",
+     "locator": "подпись к фото оттиска 1936 года",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Impressed \"Abbey\" Mark. Reg. U.S. Patent Office. This version dated 1936."
+    },
+    {
+     "source": "sm_mettlach",
+     "locator": "подпись к фото марки с «Saar-Basin»",
+     "supports": [
+      "dating"
+     ],
+     "quote": "\"Abbey\" impressed mark c/w Saar-Basin which existed between 1920 - 1935. This version dated 1929."
+    },
+    {
+     "source": "sm_mettlach",
+     "locator": "подпись к фото новой марки",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Modern Villeroy & Boch - Mettlach impressed mark, dated 1979."
+    },
+    {
+     "source": "tos2",
+     "locator": "подпись к марке «1748 mark»",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Villeroy & Boch Seit 1748 Mettlach Made in Germany mark used on replicas"
+    }
+   ],
+   "verification": "Годы 1882–1931 совпадают у steinmarks.co.uk и theoldstuff.com; PM&M даёт «до ок. 1900» — расхождение, опровергаемое датированными оттисками 1911–1936 годов на steinmarks. Описание — по Stein Collectors International и фотографиям."
+  },
+  {
+   "inscription_translation_ru": null,
+   "inscription_translit": null,
+   "is_approximate": false,
+   "period_text": null,
+   "fakes_ru": null,
+   "confusions_ru": "Не путать с марками дрезденских живописных мастерских по фарфору, где тоже стоит слово «Dresden»: у Villeroy & Boch это фаянс и каменная масса с фирменной лентой и Меркурием.",
+   "clues": [],
+   "outside_active_years": null,
+   "slug": "merkuriy-villeroy-boch-dresden",
+   "name_ru": "Голова Меркурия над лентой «Villeroy & Boch», Dresden",
+   "inscription_text": "VILLEROY & BOCH / DRESDEN",
+   "mark_type": "stamp",
+   "colors": [
+    "blue",
+    "brown"
+   ],
+   "motifs": [],
+   "year_from": 1874,
+   "year_to": 1909,
+   "confidence": "high",
+   "placement_ru": "На дне фаянсовой посуды и изделий из каменной массы дрезденского завода, штемпелем; под маркой бывает приписка «Saxony».",
+   "description_ru": "Марка дрезденского завода Villeroy & Boch, работавшего с 1856 по 1945 год. Рисунок тот же, что у общей фирменной марки: голова Меркурия в крылатом шлеме между двумя кадуцеями, под ней лента с надписью «VILLEROY & BOCH» и полукруглая зубчатая лента с названием завода — «DRESDEN». На опубликованных примерах штемпель синий или коричневый; у экспортных вещей под маркой добавлено «SAXONY». Слово «Dresden» здесь означает только место производства фаянса и каменной массы: к дрезденским мастерским росписи фарфора и к мейсенскому фарфору эта марка отношения не имеет.",
+   "dating_ru": "Штемпель Меркурия с «DRESDEN» датируют 1874–1909 годами. Сам завод работал до 1945 года, так что вещи с другими дрезденскими марками Villeroy & Boch (например, с вензелем в картуше) могут быть позднее — steinmarks показывает такую марку на тарелке к юбилею 1917 года.",
+   "notes_ru": "Годы 1874–1909 дают steinmarks.co.uk (несколько фото) и The Old Stuff (синий штемпель). Годы работы завода (1856–1945) — по steinmarks.",
+   "sort_order": 40,
+   "sources": [
+    {
+     "source": "sci",
+     "locator": "абзац о марке Меркурия",
+     "supports": [
+      "description",
+      "inscription"
+     ],
+     "quote": "The Mercury mark, usually stamped in green but also known in blue and black, shows (from the top) the head of Mercury with a winged cap, two caducei or snake-entwined staffs, a banner or placard with the name \"VILLEROY & BOCH\", and a fancy semicircular banner bearing the factory name."
+    },
+    {
+     "source": "sm_dresden",
+     "locator": "подписи к фото штемпелей",
+     "supports": [
+      "years"
+     ],
+     "quote": "\"Mercury\" Ink stamp. 1874- 1909"
+    },
+    {
+     "source": "tos1",
+     "locator": "подпись к марке «Villeroy & Boch Dresden blue stamp»",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "The blue Villeroy & Boch Dresden ink \"Mercury\" stamp was used in the 1874 - 1909 period."
+    },
+    {
+     "source": "sm_dresden",
+     "locator": "шапка страницы",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Known dates 1856 - 1945"
+    },
+    {
+     "source": "sm_dresden",
+     "locator": "подпись к первому фото",
+     "supports": [
+      "dating"
+     ],
+     "quote": "This mark is on a religious themed wall plate, dated with a centennial marking, 1517 - 31st October 1917."
+    }
+   ],
+   "verification": "Годы 1874–1909 совпадают у steinmarks.co.uk и theoldstuff.com. Цвета и приписка «Saxony» — по фотографиям обоих сайтов."
+  },
+  {
+   "inscription_translation_ru": null,
+   "inscription_translit": null,
+   "is_approximate": true,
+   "period_text": "последняя четверть XIX — начало XX века",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "clues": [],
+   "outside_active_years": null,
+   "slug": "merkuriy-villeroy-boch-wallerfangen",
+   "name_ru": "Голова Меркурия над лентой «Villeroy & Boch», Wallerfangen",
+   "inscription_text": "VILLEROY & BOCH / WALLERFANGEN",
+   "mark_type": "stamp",
+   "colors": [
+    "black",
+    "blue"
+   ],
+   "motifs": [],
+   "year_from": 1874,
+   "year_to": 1909,
+   "confidence": "low",
+   "placement_ru": "На дне фаянсовой посуды валлерфангенского завода, штемпелем.",
+   "description_ru": "Марка завода в Валлерфангене (Водреванже) — старейшего предприятия семьи Виллеруа, вошедшего в фирму в 1836 году и закрытого в 1931-м. Рисунок общий для всех заводов фирмы: голова Меркурия в крылатом шлеме, два кадуцея, лента «VILLEROY & BOCH» и под ней полукруглая зубчатая лента с названием завода — «WALLERFANGEN». На опубликованных примерах штемпель чёрный или тёмно-синий. Завод делал главным образом столовый фаянс с печатным декором; пивные кружки для него нехарактерны. До введения Меркурия здесь ставили другие знаки, в том числе круглую марку «V&B Wallerfangen» и более раннее «Vaudrevange».",
+   "dating_ru": "Штемпель без приписки о стране относят к последней четверти XIX — началу XX века; верхнюю границу источники дают по-разному (1909 или 1918). Приписка «Made in Saar-Basin» под лентой — уже 1920-е годы (см. отдельную запись).",
+   "notes_ru": "steinmarks.co.uk датирует штемпель 1874–1909 годами, как и на других заводах фирмы; The Old Stuff — 1874–1918. В запись внесена более узкая граница, расхождение оставлено открытым. Источники только вторичные — достоверность низкая.",
+   "sort_order": 50,
+   "sources": [
+    {
+     "source": "sci",
+     "locator": "абзац о марке Меркурия",
+     "supports": [
+      "description",
+      "inscription"
+     ],
+     "quote": "The Mercury mark, usually stamped in green but also known in blue and black, shows (from the top) the head of Mercury with a winged cap, two caducei or snake-entwined staffs, a banner or placard with the name \"VILLEROY & BOCH\", and a fancy semicircular banner bearing the factory name."
+    },
+    {
+     "source": "sm_waller",
+     "locator": "подписи к фото штемпелей",
+     "supports": [
+      "years"
+     ],
+     "quote": "\"Mercury\" Ink stamp. 1874- 1909"
+    },
+    {
+     "source": "tos2",
+     "locator": "подпись к марке «Wallerfangen mark»",
+     "supports": [
+      "years"
+     ],
+     "quote": "Villeroy & Boch Wallerfangen 1874 - 1918 mark"
+    },
+    {
+     "source": "sm_waller",
+     "locator": "подпись к фото кружки",
+     "supports": [
+      "description"
+     ],
+     "quote": "Believed to be the only design of drinking stein produced at the Wallerfangen factory."
+    },
+    {
+     "source": "krebs",
+     "locator": "раздел «Steingutfabrik Wallerfangen»",
+     "supports": [
+      "dating"
+     ],
+     "quote": "als spätere Steingutfabrik Wallerfangen noch bis 1931 in Betrieb"
+    }
+   ],
+   "verification": "Нижняя граница 1874 совпадает у steinmarks.co.uk и theoldstuff.com; верхняя расходится: 1909 (steinmarks) против 1918 (The Old Stuff)."
+  },
+  {
+   "inscription_translation_ru": null,
+   "inscription_translit": null,
+   "is_approximate": true,
+   "period_text": "последняя четверть XIX — начало XX века",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "clues": [],
+   "outside_active_years": null,
+   "slug": "merkuriy-villeroy-boch-septfontaines",
+   "name_ru": "Голова Меркурия над лентой «Villeroy & Boch», Septfontaines",
+   "inscription_text": "VILLEROY & BOCH / SEPTFONTAINES",
+   "mark_type": "stamp",
+   "colors": [
+    "blue"
+   ],
+   "motifs": [],
+   "year_from": 1874,
+   "year_to": 1909,
+   "confidence": "low",
+   "placement_ru": "На дне изделий люксембургского завода в Сетфонтене, штемпелем.",
+   "description_ru": "Марка люксембургского завода Бохов в Сетфонтене — самого старого из действовавших предприятий фирмы (основан в 1760-х годах). Рисунок тот же, что в Метлахе: голова Меркурия в крылатом шлеме, два кадуцея, лента «VILLEROY & BOCH», а в полукруглой зубчатой ленте внизу — «SEPTFONTAINES». На опубликованном примере штемпель синий. На более ранних люксембургских вещах из каменной массы встречается другая, рельефная марка — овальная плакетка «LUXEMBURG» с буквами «V&B». Во второй половине XX века тот же Меркурий с «Septfontaines» вернулся на марки витро-фарфора, но уже внутри круговой французской надписи (см. отдельную запись).",
+   "dating_ru": "Одиночный штемпель Меркурия с «SEPTFONTAINES» без круговой надписи steinmarks.co.uk относит к 1874–1909 годам. Если вокруг идёт надпись «Ancienne Manufacture Impériale et Royale fondée en 1767 · Made in Luxembourg», это марка второй половины XX века.",
+   "notes_ru": "Годы даёт один вторичный источник (steinmarks.co.uk), который датирует штемпель Меркурия одинаково для всех заводов фирмы; отдельного подтверждения для люксембургского завода не найдено. Достоверность низкая.",
+   "sort_order": 60,
+   "sources": [
+    {
+     "source": "sci",
+     "locator": "абзац о марке Меркурия",
+     "supports": [
+      "description",
+      "inscription"
+     ],
+     "quote": "The Mercury mark, usually stamped in green but also known in blue and black, shows (from the top) the head of Mercury with a winged cap, two caducei or snake-entwined staffs, a banner or placard with the name \"VILLEROY & BOCH\", and a fancy semicircular banner bearing the factory name."
+    },
+    {
+     "source": "sm_sept",
+     "locator": "подпись к фото штемпеля",
+     "supports": [
+      "years"
+     ],
+     "quote": "\"Mercury\" Ink stamp. 1874- 1909"
+    },
+    {
+     "source": "sm_sept",
+     "locator": "подпись к фото рельефной марки",
+     "supports": [
+      "description"
+     ],
+     "quote": "Moulded \"V&B Luxemburg\" on stein #24. Also note circular \"Boch Luxembourg\" mark, (French spelling)."
+    }
+   ],
+   "verification": "Годы 1874–1909 — только steinmarks.co.uk; второй независимый источник для этого завода не найден."
+  },
+  {
+   "inscription_translation_ru": "…сделано в Саарском бассейне",
+   "inscription_translit": null,
+   "is_approximate": true,
+   "period_text": "1920-е — первая половина 1930-х",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "clues": [],
+   "outside_active_years": null,
+   "slug": "merkuriy-mettlach-made-in-saar-basin",
+   "name_ru": "Меркурий «Villeroy & Boch Mettlach» с припиской «Made in Saar-Basin»",
+   "inscription_text": "VILLEROY & BOCH / METTLACH / Made in Saar-Basin",
+   "mark_type": "stamp",
+   "colors": [
+    "green"
+   ],
+   "motifs": [],
+   "year_from": 1921,
+   "year_to": 1933,
+   "confidence": "medium",
+   "placement_ru": "На дне метлахской посуды и кружек, штемпелем; приписка идёт дугой под зубчатой лентой.",
+   "description_ru": "Вариант метлахской марки Меркурия времён, когда Саар был отделён от Германии и управлялся по мандату Лиги Наций. Основа прежняя — голова Меркурия в крылатом шлеме, кадуцеи, лента «VILLEROY & BOCH» и полукруглая зубчатая лента «METTLACH», — но вместо «Made in Germany» под маркой дугой написано «Made in Saar-Basin». Штемпель, как правило, зелёный. На части вещей рядом стоит второй знак — буквы «V&B» над «M» в круге. Та же приписка «Saar-Basin» в эти годы встречается и под метлахской маркой с башней аббатства.",
+   "dating_ru": "Надпись «Saar-Basin» сама по себе ограничивает дату 1920–1935 годами — временем существования Саарской территории. Для штемпеля Меркурия с этой припиской коллекционерские справочники называют 1921–1933 годы; на кружках рядом обычно есть оттиск двух цифр года.",
+   "notes_ru": "steinmarks.co.uk и The Old Stuff дают 1921–1933 годы; PM&M — 1918–1935. Саарская территория существовала в 1920–1935 годах (steinmarks), так что начало «1918» у PM&M, по-видимому, условно. В запись внесены 1921–1933 как совпадающие у двух сайтов; границы приблизительные.",
+   "sort_order": 70,
+   "sources": [
+    {
+     "source": "sci",
+     "locator": "абзац о марке Меркурия",
+     "supports": [
+      "description",
+      "inscription"
+     ],
+     "quote": "The Mercury mark, usually stamped in green but also known in blue and black, shows (from the top) the head of Mercury with a winged cap, two caducei or snake-entwined staffs, a banner or placard with the name \"VILLEROY & BOCH\", and a fancy semicircular banner bearing the factory name."
+    },
+    {
+     "source": "sm_mettlach",
+     "locator": "подписи к фото штемпеля с «Saar-Basin»",
+     "supports": [
+      "years",
+      "inscription"
+     ],
+     "quote": "\"Mercury\" Ink stamp. 1921- 1933. Saar-Basin."
+    },
+    {
+     "source": "tos2",
+     "locator": "подпись к марке «Green mark»",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Villeroy & Boch Mettlach Made in Saar-Basin 1921 - 1933 mark"
+    },
+    {
+     "source": "pmm",
+     "locator": "таблица марок, Image 0108-001-02-25",
+     "supports": [
+      "years"
+     ],
+     "quote": "Used between 1918 and 1935, with \"Made in Saar-Basin\"."
+    },
+    {
+     "source": "sm_mettlach",
+     "locator": "подпись к фото штемпеля с кругом",
+     "supports": [
+      "description"
+     ],
+     "quote": "\"Mercury\" Ink stamp. 1921- 1933. Saar-Basin, c/w an unusual V&B/M inside circle."
+    },
+    {
+     "source": "sm_mettlach",
+     "locator": "подпись к фото марки аббатства с «Saar-Basin»",
+     "supports": [
+      "dating"
+     ],
+     "quote": "\"Abbey\" impressed mark c/w Saar-Basin which existed between 1920 - 1935. This version dated 1929."
+    }
+   ],
+   "verification": "1921–1933 — steinmarks.co.uk и theoldstuff.com (совпадают); PM&M даёт 1918–1935. Расхождение описано в примечаниях."
+  },
+  {
+   "inscription_translation_ru": "…сделано в Саарском бассейне",
+   "inscription_translit": null,
+   "is_approximate": true,
+   "period_text": "1920-е годы (до закрытия завода в 1931 году)",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "clues": [],
+   "outside_active_years": null,
+   "slug": "merkuriy-wallerfangen-made-in-saar-basin",
+   "name_ru": "Меркурий «Villeroy & Boch Wallerfangen» с припиской «Made in Saar-Basin»",
+   "inscription_text": "VILLEROY & BOCH / WALLERFANGEN / Made in Saar-Basin",
+   "mark_type": "stamp",
+   "colors": [
+    "black"
+   ],
+   "motifs": [],
+   "year_from": 1920,
+   "year_to": 1931,
+   "confidence": "medium",
+   "placement_ru": "На дне фаянсовой посуды, штемпелем; над маркой отдельным штампом бывает название декора и слово «Handpainted».",
+   "description_ru": "Последняя марка валлерфангенского завода. Рисунок — обычный для фирмы Меркурий в крылатом шлеме с двумя кадуцеями над лентой «VILLEROY & BOCH» и зубчатой полукруглой лентой «WALLERFANGEN»; отличие от довоенного штемпеля — дуга «Made in Saar-Basin» под маркой. На опубликованных примерах штемпель чёрный или серо-чёрный, а выше стоят название декора (например, «Weekend») и пометка о ручной росписи: в 1920-е годы завод выпускал недорогой расписной фаянс в духе ар-деко. Отделить такую вещь от метлахской того же времени легко — по названию завода в нижней ленте.",
+   "dating_ru": "Приписка «Made in Saar-Basin» возможна только в 1920–1935 годах, а завод в Валлерфангене закрылся в 1931 году — поэтому вещь с такой маркой сделана в 1920-е годы или в самом начале 1930-х.",
+   "notes_ru": "steinmarks.co.uk и The Old Stuff датируют марку 1920–1935 годами — по времени существования Саарской территории. Верхняя граница в записи сдвинута на 1931 год: по статье Саарского университета завод работал только до 1931 года (то же у PM&M и steinmarks).",
+   "sort_order": 80,
+   "sources": [
+    {
+     "source": "sci",
+     "locator": "абзац о марке Меркурия",
+     "supports": [
+      "description",
+      "inscription"
+     ],
+     "quote": "The Mercury mark, usually stamped in green but also known in blue and black, shows (from the top) the head of Mercury with a winged cap, two caducei or snake-entwined staffs, a banner or placard with the name \"VILLEROY & BOCH\", and a fancy semicircular banner bearing the factory name."
+    },
+    {
+     "source": "sm_waller",
+     "locator": "подпись к фото марки на тарелке «Weekend»",
+     "supports": [
+      "years",
+      "inscription"
+     ],
+     "quote": "V&B Wallerfangen \"Made in Saar Basin\" which was in existence between 1920 and 1935, on the base of the featured plate, above."
+    },
+    {
+     "source": "tos2",
+     "locator": "подпись к марке «Saar-Basin mark»",
+     "supports": [
+      "years"
+     ],
+     "quote": "Villeroy & Boch Wallerfangen Made in Saar-Basin 1920 - 1935 mark"
+    },
+    {
+     "source": "krebs",
+     "locator": "раздел «Steingutfabrik Wallerfangen»",
+     "supports": [
+      "years",
+      "dating"
+     ],
+     "quote": "als spätere Steingutfabrik Wallerfangen noch bis 1931 in Betrieb"
+    },
+    {
+     "source": "sm_waller",
+     "locator": "шапка страницы",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Known dates: Factory founded in 1789 and closed in 1931."
+    }
+   ],
+   "verification": "1920–1935 — steinmarks.co.uk и theoldstuff.com (совпадают); верхняя граница ограничена закрытием завода в 1931 году (Krebs, steinmarks, PM&M)."
+  },
+  {
+   "inscription_translation_ru": "Villeroy & Boch, Метлах; сделано в Германии",
+   "inscription_translit": null,
+   "is_approximate": true,
+   "period_text": "1910-е — 1940-е",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "clues": [],
+   "outside_active_years": null,
+   "slug": "vb-nad-m-v-kruge-made-in-germany",
+   "name_ru": "«V&B» над «M» в круге, «Made in Germany» (Метлах)",
+   "inscription_text": "V&B / M / Made in Germany",
+   "mark_type": "stamp",
+   "colors": [],
+   "motifs": [
+    "monogram"
+   ],
+   "year_from": 1913,
+   "year_to": 1947,
+   "confidence": "low",
+   "placement_ru": "На дне метлахской посуды, штемпелем; иногда рядом с маркой Меркурия или с названием декора.",
+   "description_ru": "Упрощённая метлахская марка первой половины XX века: в круге (или овале) буквы «V&B», под ними одна буква «M» — Mettlach, ниже надпись «Made in Germany». Ни Меркурия, ни башни аббатства, ни полного названия фирмы в ней нет, поэтому её легко принять за знак неизвестной фабрики. Встречаются варианты с добавлением слова «Saar» и названия декора. В саарские годы этот кружок ставили и как второй знак рядом с Меркурием и надписью «Made in Saar-Basin»; после 1947 года тот же знак сопровождала надпись «Made in France-Saar Economic Union».",
+   "dating_ru": "По таблице PM&M знак «V&B / M» в круге с «Made in Germany» употреблялся с 1913 до 1947 года. Уточняют дату приписки: «Saar-Basin» — 1920–1935 годы, «France-Saar Economic Union» — 1947–1956 годы.",
+   "notes_ru": "Годы 1913–1947 даёт только PM&M (вторичный источник); steinmarks.co.uk показывает тот же кружок рядом с Меркурием «Saar-Basin» и называет его необычным, без отдельной даты. Цвет штемпеля источники не описывают. Достоверность низкая.",
+   "sort_order": 90,
+   "sources": [
+    {
+     "source": "pmm",
+     "locator": "таблица марок, Image 0108-001-02-31",
+     "supports": [
+      "years",
+      "inscription",
+      "description"
+     ],
+     "quote": "Used from 1913 until 1947, encircled \"V&B\" above \"M\" above \"Made in Germany\"."
+    },
+    {
+     "source": "pmm",
+     "locator": "таблица марок, Image 0108-001-02-33",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Same basic mark as before, but now above \"Made In France-Saar Economic Union\" and thus used between 1947 and 1956."
+    },
+    {
+     "source": "sm_mettlach",
+     "locator": "подпись к фото штемпеля с кругом",
+     "supports": [
+      "description"
+     ],
+     "quote": "\"Mercury\" Ink stamp. 1921- 1933. Saar-Basin, c/w an unusual V&B/M inside circle."
+    }
+   ],
+   "verification": "Годы 1913–1947 — только PM&M; второго источника с годами нет. Существование знака подтверждает фото steinmarks.co.uk."
+  },
+  {
+   "inscription_translation_ru": "…сделано во Франко-Саарском экономическом союзе",
+   "inscription_translit": null,
+   "is_approximate": false,
+   "period_text": null,
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "clues": [],
+   "outside_active_years": null,
+   "slug": "merkuriy-mettlach-made-in-france-saar-economic-union",
+   "name_ru": "Меркурий «Villeroy & Boch Mettlach» с припиской «Made in France-Saar Economic Union»",
+   "inscription_text": "VILLEROY & BOCH / METTLACH / Made in France-Saar Economic Union",
+   "mark_type": "stamp",
+   "colors": [
+    "green"
+   ],
+   "motifs": [],
+   "year_from": 1947,
+   "year_to": 1956,
+   "confidence": "medium",
+   "placement_ru": "На дне метлахской посуды, штемпелем; приписка в две строки дугой под зубчатой лентой.",
+   "description_ru": "Послевоенный вариант метлахской марки. Над лентой «VILLEROY & BOCH» — голова Меркурия в крылатом шлеме и два кадуцея, в полукруглой зубчатой ленте — «METTLACH», а под ней в две дугообразные строки: «Made in France-Saar Economic Union». Надпись отражает положение Саара после Второй мировой войны, когда область была выведена из германской экономики и включена во французское таможенное и валютное пространство. Штемпель зелёный или серо-зелёный; рисунок Меркурия суше и схематичнее, чем на марках до 1909 года. С той же припиской встречается и малый знак «V&B / M» в круге.",
+   "dating_ru": "Одна из самых точно датируемых марок фирмы: Франко-Саарский экономический союз существовал с 1947 по 1956 год, и вещь с такой надписью сделана именно в это десятилетие. После возвращения Саара в состав ФРГ на метлахской посуде пишут «Made in Germany» и «Saar».",
+   "notes_ru": "PM&M и steinmarks.co.uk дают 1947–1956 годы; The Old Stuff — «1945 – 1955/56». В запись внесены 1947–1956: они совпадают у двух сайтов и с годами самого экономического союза по PM&M. Из-за третьего, расходящегося источника достоверность оставлена средней.",
+   "sort_order": 100,
+   "sources": [
+    {
+     "source": "sci",
+     "locator": "абзац о марке Меркурия",
+     "supports": [
+      "description",
+      "inscription"
+     ],
+     "quote": "The Mercury mark, usually stamped in green but also known in blue and black, shows (from the top) the head of Mercury with a winged cap, two caducei or snake-entwined staffs, a banner or placard with the name \"VILLEROY & BOCH\", and a fancy semicircular banner bearing the factory name."
+    },
+    {
+     "source": "pmm",
+     "locator": "таблица марок, Image 0108-001-02-39",
+     "supports": [
+      "years",
+      "inscription"
+     ],
+     "quote": "Used between 1947 and 1956, with addition \"Made In France-Saar Economic Union\"."
+    },
+    {
+     "source": "sm_mettlach",
+     "locator": "подпись к фото марки на тарелке",
+     "supports": [
+      "years"
+     ],
+     "quote": "Mercury mark on plate, dated between 1947 and 1956."
+    },
+    {
+     "source": "tos1",
+     "locator": "подпись к марке «Villeroy & Boch Made in France-Saar Economic Union»",
+     "supports": [
+      "years"
+     ],
+     "quote": "1945 – 1955/56"
+    },
+    {
+     "source": "pmm",
+     "locator": "раздел «Comment(s)»",
+     "supports": [
+      "dating"
+     ],
+     "quote": "an economic (and political) union which existed from 1947 to 1956"
+    }
+   ],
+   "verification": "1947–1956 — PM&M и steinmarks.co.uk (совпадают); theoldstuff.com даёт 1945–1955/56. Рисунок сверен по фото steinmarks и The Old Stuff."
+  },
+  {
+   "inscription_translation_ru": "…сделано в Германии, Саар",
+   "inscription_translit": null,
+   "is_approximate": true,
+   "period_text": "с середины 1950-х; 1950-е — 1960-е годы",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "clues": [],
+   "outside_active_years": null,
+   "slug": "merkuriy-v-kruge-mettlach-made-in-germany-saar",
+   "name_ru": "Меркурий в круге, «Villeroy & Boch Mettlach», «Made in Germany», «Saar»",
+   "inscription_text": "VILLEROY & BOCH / METTLACH / MADE IN GERMANY / SAAR",
+   "mark_type": "stamp",
+   "colors": [
+    "green",
+    "gray"
+   ],
+   "motifs": [],
+   "year_from": 1955,
+   "year_to": null,
+   "confidence": "low",
+   "placement_ru": "На дне столовой посуды метлахского завода, штемпелем; ниже — название декора («Asta», «Monika», «Alt Strasburg» и др.), иногда с указанием техники.",
+   "description_ru": "Марка метлахской посуды после возвращения Саара в Германию. Рисунок Меркурия предельно упрощён и вписан в тонкую окружность: схематичная голова в крылатом шлеме, два условных кадуцея, прямая лента «VILLEROY & BOCH» и под ней дугой «METTLACH». Под кругом в несколько строк: «MADE IN GERMANY», «SAAR» и название декора. На части вещей добавлены технические пометки — «handgemalt» (ручная роспись), «Mettlacher Steindruck», «Mettlacher Kupferdruck», «Unterglasur». Этой маркой помечена массовая послевоенная посуда фирмы из фаянса и плотной «витро»-массы; фарфором эти вещи не являются.",
+   "dating_ru": "Сочетание «Made in Germany» и «Saar» указывает на время после середины 1950-х годов; декоры «Asta» и «Monika» с этой маркой справочник The Old Stuff относит к 1950-м — 1960-м годам. Когда марку перестали ставить, источники не сообщают. Позднее слово «Saar» исчезает: в 1970–1980-е годы пишут «W.-Germany» или «Made in Germany» с круговыми надписями о технике.",
+   "notes_ru": "Дату «после 1955» даёт только The Old Stuff; PM&M показывает ту же марку с пометкой «No date known». Формально Саар вошёл в ФРГ 1 января 1957 года (у PM&M: союз с Францией существовал до 1956 года), поэтому нижняя граница условна. Достоверность низкая, верхняя граница не установлена.",
+   "sort_order": 110,
+   "sources": [
+    {
+     "source": "tos1",
+     "locator": "подпись к марке «Villeroy & Boch Asta»",
+     "supports": [
+      "years",
+      "inscription"
+     ],
+     "quote": "The mark used after 1955."
+    },
+    {
+     "source": "tos1",
+     "locator": "подпись к марке «Villeroy & Boch Monika»",
+     "supports": [
+      "years",
+      "dating"
+     ],
+     "quote": "1950s - 1960s"
+    },
+    {
+     "source": "pmm",
+     "locator": "таблица марок, Image 0108-001-02-34",
+     "supports": [
+      "description",
+      "inscription"
+     ],
+     "quote": "No date known, basic mark with \"Made in Germany\" and \"Saar\" additions."
+    },
+    {
+     "source": "pmm",
+     "locator": "таблица марок, Image 0108-001-02-36",
+     "supports": [
+      "description"
+     ],
+     "quote": "No date known, design \"Alt StraßBurg\" with \"Mettlacher Steindruck Unterglasur\" addition."
+    },
+    {
+     "source": "pmm",
+     "locator": "таблица марок, Image 0108-001-02-44",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Used in the 1970's, here a version used on the \"Paon\" series (note the 'W.-Germany' used until 1990)."
+    }
+   ],
+   "verification": "«После 1955» — только theoldstuff.com; PM&M дат не даёт. Рисунок описан по фото The Old Stuff (декор Asta)."
+  },
+  {
+   "inscription_translation_ru": "…сделано в Люксембурге",
+   "inscription_translit": null,
+   "is_approximate": true,
+   "period_text": "1960-е годы (по датированному примеру)",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "clues": [],
+   "outside_active_years": null,
+   "slug": "vb-v-kruge-s-yazykami-plameni-made-in-luxembourg",
+   "name_ru": "«V» и «B» в круге с языками пламени, «Villeroy & Boch Made in Luxembourg»",
+   "inscription_text": "V / B / VILLEROY & BOCH / MADE IN LUXEMBOURG",
+   "mark_type": "stamp",
+   "colors": [
+    "black",
+    "blue"
+   ],
+   "motifs": [
+    "monogram"
+   ],
+   "year_from": null,
+   "year_to": null,
+   "confidence": "low",
+   "placement_ru": "На дне столовой посуды люксембургского завода, печатью под глазурью или штемпелем.",
+   "description_ru": "Марка люксембургского завода середины XX века, совсем не похожая на старого Меркурия. Это круг, перечёркнутый посередине двойной волнистой полосой; в верхней половине буква «V», в нижней — «B», а над кругом поднимаются три волнистых языка — пламя или пар. Под знаком в две строки: «VILLEROY & BOCH» и «MADE IN LUXEMBOURG». Опубликованы чёрный и ярко-синий варианты; под надписью бывает контрольная цифра. Похожий круг с буквами V и B и «султаном» наверху steinmarks показывает и на послевоенной метлахской кружке, сделанной для французских войск в Германии, — то есть знак употребляли не только в Люксембурге.",
+   "dating_ru": "Точных границ источники не дают. The Old Stuff показывает эту марку на тарелке 1960-х годов, steinmarks называет её просто маркой современной посуды. Слова «Made in Luxembourg» относят вещь к заводу в Сетфонтене.",
+   "notes_ru": "Годы не установлены: единственная опора — датировка тарелки 1960-ми годами у The Old Stuff. Что именно изображает знак (печь, пламя), источники не объясняют — в описании это оставлено без толкования.",
+   "sort_order": 120,
+   "sources": [
+    {
+     "source": "tos1",
+     "locator": "подпись к марке «Villeroy & Boch 1960s mark»",
+     "supports": [
+      "dating",
+      "inscription"
+     ],
+     "quote": "The mark from 1960s plate."
+    },
+    {
+     "source": "sm_sept",
+     "locator": "подпись к последнему фото",
+     "supports": [
+      "description"
+     ],
+     "quote": "Printed mark on the base of modern tableware"
+    },
+    {
+     "source": "sm_mettlach",
+     "locator": "подпись к последнему фото",
+     "supports": [
+      "description"
+     ],
+     "quote": "Ink stamp believed to be a post WWII mark from the Mettlach factory, used by the Forces Françaises en Allemagne."
+    }
+   ],
+   "verification": "Годов марки в источниках нет; есть только датировка примера 1960-ми годами (theoldstuff.com). Рисунок сверен по фото The Old Stuff и steinmarks."
+  },
+  {
+   "inscription_translation_ru": "Старинная императорская и королевская мануфактура, основанная в 1767 году / Villeroy & Boch / Сетфонтен / сделано в Люксембурге",
+   "inscription_translit": null,
+   "is_approximate": true,
+   "period_text": "1980-е годы (по датированному декору Jamaica, 1984–1991)",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "clues": [],
+   "outside_active_years": null,
+   "slug": "septfontaines-ancienne-manufacture-made-in-luxembourg",
+   "name_ru": "Меркурий «Septfontaines» в круговой надписи «Ancienne Manufacture Impériale et Royale fondée en 1767 · Made in Luxembourg»",
+   "inscription_text": "ANCIENNE MANUFACTURE IMPERIALE ET ROYALE FONDEE EN 1767 / VILLEROY & BOCH / SEPTFONTAINES / MADE IN LUXEMBOURG",
+   "mark_type": "stamp",
+   "colors": [
+    "blue",
+    "black"
+   ],
+   "motifs": [],
+   "year_from": null,
+   "year_to": null,
+   "confidence": "low",
+   "placement_ru": "На дне столовой посуды из витро-фарфора, печатью; в центре круга — название декора.",
+   "description_ru": "Марка столовой посуды люксембургского завода последней трети XX века. По кругу идёт французская надпись «ANCIENNE MANUFACTURE IMPERIALE ET ROYALE FONDEE EN 1767», замкнутая внизу словами «MADE IN LUXEMBOURG». Внутри круга наверху — маленький традиционный знак фирмы: голова Меркурия с кадуцеями над лентой «VILLEROY & BOCH» и зубчатой дугой «SEPTFONTAINES». Ниже — обозначение материала «Vitro-Porcelaine», название декора в кавычках-ёлочках (например, «Jamaica», «Acapulco») и пометки о мытье в посудомоечной машине на французском и немецком языках. «Императорской и королевской» мануфактура названа в память о привилегии времён австрийского правления в Люксембурге.",
+   "dating_ru": "Марку датируют по названию декора в центре: например, декор Jamaica с этой маркой выпускался в 1984–1991 годах. Слово «Vitro-Porcelaine» означает плотную массу, которую в Сетфонтене делали с 1959 года, так что раньше этого времени марка появиться не могла. По данным The Old Stuff, производство в Люксембурге прекращено в 2011 году.",
+   "notes_ru": "Общих границ употребления марки источники не дают — только годы отдельных декоров (Jamaica, 1984–1991, The Old Stuff). steinmarks.co.uk показывает ту же марку с декором «Acapulco» под подписью «Modern mark». Объяснение слов «Impériale et Royale» австрийской привилегией — общеизвестный контекст (Люксембург в 1767 году принадлежал Габсбургам; у Krebs: «Luxemburg zu diesem Zeitpunkt österreichisch war»), в источниках о марке его нет.",
+   "sort_order": 130,
+   "sources": [
+    {
+     "source": "tos1",
+     "locator": "подпись к марке «Villeroy & Boch Jamaica mark»",
+     "supports": [
+      "dating",
+      "inscription"
+     ],
+     "quote": "1984 - 1991 Jamaica pattern mark"
+    },
+    {
+     "source": "sm_sept",
+     "locator": "подпись к фото марки с декором «Acapulco»",
+     "supports": [
+      "description"
+     ],
+     "quote": "Modern mark"
+    },
+    {
+     "source": "pmm",
+     "locator": "раздел [2] Villeroy & Boch (1836 until ...)",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Production of the new, particularly hard vitreous porcelain slowly picked up speed at the Septfontaines factory in 1959."
+    },
+    {
+     "source": "tos1",
+     "locator": "подпись к марке «1979 - 2011» (декор Design Naif)",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Production in Luxembourg was stopped in 2011."
+    },
+    {
+     "source": "krebs",
+     "locator": "раздел «Firmensitz Mettlach»",
+     "supports": [
+      "description"
+     ],
+     "quote": "da Luxemburg zu diesem Zeitpunkt österreichisch war"
+    }
+   ],
+   "verification": "Годов самой марки в источниках нет; датированный пример — декор Jamaica, 1984–1991 (theoldstuff.com). Надпись сверена по фото The Old Stuff и steinmarks."
+  },
+  {
+   "inscription_translation_ru": "…сделано в Германии",
+   "inscription_translit": null,
+   "is_approximate": true,
+   "period_text": "после 1990 года",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "clues": [],
+   "outside_active_years": null,
+   "slug": "nadpis-villeroy-boch-made-in-germany-s-nazvaniem-dekora",
+   "name_ru": "Надпись «Villeroy & Boch» с названием декора и «Made in Germany»",
+   "inscription_text": "Villeroy & Boch / Made in Germany",
+   "mark_type": "stamp",
+   "colors": [
+    "brown"
+   ],
+   "motifs": [
+    "text_only"
+   ],
+   "year_from": 1990,
+   "year_to": null,
+   "confidence": "low",
+   "placement_ru": "На дне столовой посуды, печатью; между названием фирмы и страной — название декора, отделённое тонкими линиями.",
+   "description_ru": "Марка без изображений — одна надпись. Наверху название фирмы «Villeroy & Boch» строчными буквами с засечками, под ним между двумя тонкими горизонтальными линиями название декора (на опубликованном примере — «Alt Strassburg»), внизу мелко «Made in Germany». Ни Меркурия, ни башни аббатства, ни названия завода здесь уже нет: к концу XX века фирма перешла от заводских марок к единому словесному знаку. На опубликованном примере надпись коричневая, в тон декору. Такая марка стоит на посуде из витро-фарфора и фарфора массового выпуска.",
+   "dating_ru": "Опорный признак — слова «Made in Germany» вместо «W.-Germany»: на посуде Villeroy & Boch 1970–1980-х годов писали «W.-Germany», а после объединения страны в 1990 году вернулись к «Made in Germany». Поэтому текстовая марка с «Made in Germany» — это время после 1990 года.",
+   "notes_ru": "Дату «после 1990» The Old Stuff даёт для марки декора Alt Strassburg; PM&M подтверждает общее правило (приписка «Made in Germany» после 1990 года, «W.-Germany» — до 1990-го) на примере другого декора. Когда эту марку сменили нынешние знаки фирмы, источники не сообщают. Современные марки (в том числе с «1748» и с наклейками «Made in China») в файл не включены: в источниках у них нет ни описания, ни дат.",
+   "sort_order": 140,
+   "sources": [
+    {
+     "source": "tos1",
+     "locator": "подпись к марке «Villeroy & Boch Alt Strassburg 1990 mark»",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "This mark with \"Made in Germany\" addition was in use after 1990."
+    },
+    {
+     "source": "pmm",
+     "locator": "таблица марок, Image 0108-001-02-45",
+     "supports": [
+      "years",
+      "dating"
+     ],
+     "quote": "Note the \"Made in Germany\" addition used after 1990."
+    },
+    {
+     "source": "pmm",
+     "locator": "таблица марок, Image 0108-001-02-44",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Used in the 1970's, here a version used on the \"Paon\" series (note the 'W.-Germany' used until 1990)."
+    }
+   ],
+   "verification": "«После 1990» — theoldstuff.com (для этой марки) и PM&M (общее правило о приписке «Made in Germany»). Надпись сверена по фото The Old Stuff."
+  }
+ ],
+ "commons_candidates": []
+}

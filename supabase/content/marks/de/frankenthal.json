@@ -1,0 +1,1312 @@
+{
+  "maker": {
+    "slug": "frankenthal",
+    "name_ru": "Франкентальская фарфоровая мануфактура",
+    "name_original": "Porzellanmanufaktur Frankenthal",
+    "kind": "factory",
+    "country_code": "DE",
+    "city": "Франкенталь",
+    "active_from": 1755,
+    "active_to": 1800
+  },
+  "history_ru": "## Ханнонги и основание\nФарфор во Франкентале начался со страсбургского фаянсового фабриканта Пауля Ханнонга. Он научился делать твёрдый фарфор ещё в Страсбурге, но в 1754 году королевская мануфактура (Венсенн, затем Севр) получила во Франции монополию, и производство пришлось прекратить. Ханнонг обратился к пфальцскому курфюрсту Карлу Теодору и в мае 1755 года получил концессию в его землях. Фабрику во Франкентале устроил старший сын Пауля, Карл Ханнонг: привёз из Страсбурга фарфоровую массу, формы и обученных рабочих и вёл дело от имени отца. Самые ранние вещи в каталоге Баварского национального музея датированы 1756 годом. После смерти Карла в 1757 году его место занял младший брат Йозеф Адам Ханнонг, а в 1759 году он принял мануфактуру на собственный счёт.\n\n## Курфюршеская мануфактура\nДолги фабрики росли, и курфюрсту пришлось её выкупить: по Шнорру фон Карольсфельду, с 1 февраля 1762 года она работала как курфюршеская фарфоровая мануфактура. Чафферс в английском справочнике называет годом покупки 1761-й — расхождение в один год идёт из старой литературы. Директором стал Адам Бергдоль, прежде формовщик и счетовод в Хёхсте; при нём мануфактура пережила художественный расцвет, хотя денежные дела не поправились. В 1770 году из Фюрстенберга пригласили модельмейстера Симона Файльнера, который фактически и возглавил производство.\n\nКак и на других южнонемецких мануфактурах, главным во Франкентале была фигурная пластика. Модели первых лет связаны с именем Иоганна Вильгельма Ланца, после перехода фабрики к курфюрсту к работе привлекли мангеймского придворного скульптора Конрада Линка, а 15 ноября 1779 года на фабрику поступил Иоганн Петер Мельхиор, до того работавший в Хёхсте. Старые модели подолгу оставались в ходу и отливались заново, поэтому марка говорит о времени изготовления вещи, но не о времени создания модели.\n\n## Французская оккупация и закрытие\nВ 1795 году Франкенталь заняли французские войска. Мануфактуру объявили французским национальным имуществом и сдали в аренду Петеру ван Рекуму, который выкупил инвентарь. После ухода французов фабрика вернулась к курфюршеским чиновникам, но при втором вторжении в 1797 году её снова передали ван Рекумам — теперь Иоганну Непомуку. На следующий год работу ненадолго возобновили и вскоре прекратили совсем. Преемник Карла Теодора, курфюрст Макс IV Иосиф, распорядился упразднить мануфактуру; по Чафферсу, запасы и оборудование были проданы в 1800 году. Ван Рекум перебрался в Грюнштадт и завёл там фаянсовую фабрику, а лучшие мастера перешли в Нимфенбург — Адам Клер работал там с 1799 года.\n\n## Марки\nМарки Франкенталя повторяют историю владельцев. При Пауле Ханнонге на изделиях оттискивали буквы PH, а синей краской под глазурью рисовали пфальцского льва или ромбовый щит. При Йозефе Адаме Ханнонге ко льву добавился вензель JAH. С 1762 года главным знаком стал вензель курфюрста CT под курфюршеской шапкой: в 1760-е годы под ним ставили монограмму директора Бергдоля, с 1770 года — две последние цифры года. От времени ван Рекумов осталась редкая синяя марка VR с буквой F. Уже в начале XX века справочники предупреждали о двух ловушках: льва подделывала парижская фирма Самсона, а вензель CT баварская казна разрешила ставить арендатору Нимфенбургской мануфактуры на новых изделиях.",
+  "history_sources": [
+    {
+      "source": "chaffers1912",
+      "locator": "с. 507, Frankenthal",
+      "supports": [
+        "history"
+      ],
+      "quote": "he was compelled to carry his secret to Frankenthal, and leave his fayence manufactory at Strasbourg in charge of his sons."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 172, глава «Die Manufaktur zu Frankenthal seit 1755»",
+      "supports": [
+        "history"
+      ],
+      "quote": "wurde ihr 1754 ein Monopol erteilt, und so sah sich Paul Hannong genötigt, die Fabrikation von echtem Porzellan in Straßburg einzustellen."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 172, глава «Die Manufaktur zu Frankenthal seit 1755»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Er wandte sich an den Kurfürsten Karl Theodor von der Pfalz, der ihm im Mai 1755 die Konzession in seinem Land erteilte"
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 172, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "Paul Hannongs älterer Sohn Karl richtete die Fabrik in Frankenthal ein, holte von Straßburg Porzellanerde, Formen und eine Anzahl geschulter Arbeiter und leitete die Fabrik im Namen seines Vaters."
+    },
+    {
+      "source": "hofmann1908",
+      "locator": "с. 127, заголовок раздела и № 654",
+      "supports": [
+        "history"
+      ],
+      "quote": "1. Fabrikation unter Paul und Joseph Adam Hannong. 1756—1762."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 172, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "Karl Hannong starb 1757 und an seine Stelle trat sein jüngerer Bruder Josef Adam Hannong, der die Manufaktur 1759 auf eigene Rechnung übernahm"
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 172, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "bis schließlich die Schulden der Fabrik eine derartige Höhe erreichten, daß der Kurfürst sich 1762 zum Ankauf des Unternehmens entschließen mußte."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 172, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "Seit dem 1. Februar 1762 wurde die Frankenthaler Fabrik als kurfürstliche Porzellanmanufaktur weiterbetrieben."
+    },
+    {
+      "source": "chaffers1912",
+      "locator": "с. 507, Frankenthal",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1761 it was purchased by the Elector Palatine Carl Theodor"
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 172, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "Die Direktion erhielt Adam Bergdoll, bisher Former und Buchhalter in Höchst."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 172–173, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "Unter ihm erlebte die Manufaktur ihre höchste künstlerische Blüte."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 173, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "in Wirklichkeit aber schon seit seinem Eintritt die eigentliche Leitung innehatte."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 174, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "Wie bei allen süddeutschen Manufakturen steht auch in Frankenthal die figürliche Plastik im Vordergrund."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 173, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "führten 1770 zur Berufung des Fürstenberger Modellmeisters Simon Feilner"
+    },
+    {
+      "source": "vam_o333964",
+      "locator": "Brief description",
+      "supports": [
+        "history"
+      ],
+      "quote": "Figure of a gardener grafting a tree, hard paste porcelain painted in enamels and gilt, from a model by J. W. Lanz, Frankenthal Porcelain Factory, Germany (Frankenthal), 1756-59."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 182, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "Die Wahl fiel auf Konrad Linck, den in Mannheim tätigen Hofbildhauer"
+    },
+    {
+      "source": "hofmann1908",
+      "locator": "с. 146, примечание к группе (раздел Frankenthal, фигуры)",
+      "supports": [
+        "history"
+      ],
+      "quote": "Melchior, der erst am 15. November 1779 in die Frankenthaler Fabrik eintrat"
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 180, та же глава",
+      "supports": [
+        "history",
+        "dating"
+      ],
+      "quote": "Die Marke ist daher niemals ein sicheres Kennzeichen für die Entstehungszeit des Modells."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 173, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "1795 besetzten die Franzosen bei ihrem Einfall in den Rheingau Frankenthal, erklärten die Manufaktur zum französischen Nationaleigentum und verpachteten sie an Peter van Recum, der das gesamte Inventar kaufte."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 173, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "doch mußte sie beim zweiten Einfall der Franzosen 1797 dem Rechtsnachfolger des Peter van Recum, Johann Nepomuk van Recum, wieder ausgeliefert werden."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 173, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "Der Betrieb wurde zwar im folgenden Jahr nochmals aufgenommen, nach kurzer Zeit aber gänzlich eingestellt."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 173, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "Der Nachfolger Karl Theodors, Kurfürst Max IV. Joseph, verfügte die Einziehung der Frankenthaler Manufaktur."
+    },
+    {
+      "source": "chaffers1912",
+      "locator": "с. 510, Neudech — Nymphenburg",
+      "supports": [
+        "history"
+      ],
+      "quote": "the Frankenthal manufactory was abandoned, and also transferred to Nymphenburg, together with some of the best modellers and painters."
+    },
+    {
+      "source": "chaffers1912",
+      "locator": "с. 510, Neudech — Nymphenburg",
+      "supports": [
+        "history"
+      ],
+      "quote": "many of the best may be attributed to Melchior, whose work at Hochst and Frankenthal has already been referred to."
+    },
+    {
+      "source": "chaffers1912",
+      "locator": "с. 507, Frankenthal",
+      "supports": [
+        "history"
+      ],
+      "quote": "all the stock and utensils were sold in 1800, and removed to Greinstadt."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 173, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "Van Recum zog nach Grünstadt und legte dort eine Fayencefabrik an."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 189, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "Seit 1799 finden wir Adam Clair in Nymphenburg."
+    },
+    {
+      "source": "chaffers1912",
+      "locator": "с. 507, Frankenthal",
+      "supports": [
+        "history",
+        "fakes"
+      ],
+      "quote": "Collectors should beware of imitations bearing this rare mark, made by Samson of Paris"
+    },
+    {
+      "source": "chaffers1912",
+      "locator": "с. 508, Frankenthal",
+      "supports": [
+        "history",
+        "fakes"
+      ],
+      "quote": "have granted the right to use the mark to the present lessee of their Nymphenburg factory, and it therefore appears upon quite modern productions, generally white glazed groups and figures."
+    }
+  ],
+  "sources": [
+    {
+      "key": "schnorr1912",
+      "title": "Porzellan der europäischen Fabriken des 18. Jahrhunderts",
+      "author": "Ludwig Schnorr von Carolsfeld",
+      "year": 1912,
+      "publisher": "Richard Carl Schmidt & Co., Berlin",
+      "url": "https://archive.org/details/porzellandereuro00schn",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hofmann1908",
+      "title": "Das europäische Porzellan des Bayerischen Nationalmuseums (Kataloge des Bayerischen Nationalmuseums, Bd. X)",
+      "author": "Friedrich H. Hofmann",
+      "year": 1908,
+      "publisher": "Verlag des Bayerischen Nationalmuseums, München",
+      "url": "https://archive.org/details/gri_33125015242643",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "graesse1919",
+      "title": "Führer für Sammler von Porzellan und Fayence, Steinzeug, Steingut usw.",
+      "author": "J. G. Th. Graesse, F. Jaennicke, E. Zimmermann",
+      "year": 1919,
+      "publisher": "R. C. Schmidt, Berlin",
+      "url": "https://archive.org/details/fhrerfrsammlervo00grss",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "chaffers1912",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain",
+      "author": "William Chaffers (ред. F. Litchfield, R. L. Hobson, J. Brinckmann)",
+      "year": 1912,
+      "publisher": "Reeves and Turner, London",
+      "url": "https://archive.org/details/marksmonogra00chaf",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "burton1909",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "William Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan and Co., London",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o278571",
+      "title": "Plate, Frankenthal Porcelain Factory, 1756-1759 (C.524-1914)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O278571/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o280161",
+      "title": "Plate, Frankenthal Porcelain Factory, 1756-59 (C.576-1919)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O280161/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o333964",
+      "title": "Figure of a gardener grafting a tree, model by J. W. Lanz, Frankenthal, 1756-59 (C.944-1919)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O333964/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o333972",
+      "title": "Figure of a bull-dog, Frankenthal Porcelain Factory, 1755-61 (138-1872)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O333972/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o334384",
+      "title": "Coffee cup and saucer, Frankenthal Porcelain Factory, ca. 1756-1759 (C.1557&A-1919)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334384/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o307208",
+      "title": "Tea cup, Frankenthal Porcelain Factory, 1759-1762 (C.1559-1919)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O307208/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o334400",
+      "title": "Vase and cover, probably painted by J. Osterspey, Frankenthal, ca. 1762 (1261&A-1856)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334400/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o334396",
+      "title": "Saucer, Frankenthal Porcelain Factory, ca. 1759 (C.115-1917)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334396/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o307124",
+      "title": "Statuette, Frankenthal Porcelain Factory, 1755-1799 (55-1872)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O307124/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o307760",
+      "title": "Coffee pot and cover, painted by J. Osterspey, Frankenthal, 1762-1770 (C.139&A-1977)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O307760/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o334385",
+      "title": "Coffee cup and saucer, Frankenthal Porcelain Factory, ca. 1765-1770 (C.1555&A-1919)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334385/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o334397",
+      "title": "Milk jug, Frankenthal Porcelain Factory, dated 1770 (C.61-1916)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334397/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o334386",
+      "title": "Coffee cup and saucer, Frankenthal Porcelain Factory, 1784 (C.1553&A-1919)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334386/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "erkenbert_14478",
+      "title": "Teekanne mit Puttenmalerei (Erkenbert-Museum Frankenthal)",
+      "author": null,
+      "year": null,
+      "publisher": "Erkenbert-Museum Frankenthal / museum-digital",
+      "url": "https://rlp.museum-digital.de/object/14478",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "theoldstuff_fr",
+      "title": "Frankenthal marks",
+      "author": null,
+      "year": null,
+      "publisher": "theoldstuff.com",
+      "url": "https://theoldstuff.com/en/porcelain-marks/category/490-frankenthal-marks",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "ottisk-ph-paul-hannong",
+      "name_ru": "Оттиск PH — Пауль Ханнонг",
+      "inscription_text": "PH",
+      "inscription_translation_ru": "инициалы Пауля Ханнонга (Paul Hannong); вариант PHF",
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1755,
+      "year_to": 1759,
+      "is_approximate": true,
+      "period_text": "время Пауля Ханнонга, 1755–1759",
+      "confidence": "high",
+      "placement_ru": "На дне посуды и на основании фигур; буквы вдавлены в сырую массу штампом без краски. Рядом часто нарисован синим под глазурью лев, изредка — ромбовый щит; у фигур к буквам бывает добавлена цифра.",
+      "description_ru": "Две прописные буквы PH, вдавленные в массу слепым штампом, — инициалы Пауля Ханнонга, на чьё имя была выдана концессия. Краски в оттиске нет — это бесцветный рельефный знак. Встречается и вариант из трёх букв PHF; в собрании Музея Виктории и Альберта он стоит на тарелке и на чашке с блюдцем 1756–1759 годов. Сам по себе оттиск — знак первых лет фабрики, до перехода дела к Йозефу Адаму Ханнонгу. Чаще он сопровождает нарисованную кобальтом марку: льва, реже ромбовый щит. От более поздних оттисков и процарапанных знаков Франкенталя — помет формовщиков и токарей из букв и цифр — его отличает именно сочетание P и H.",
+      "dating_ru": "Оттиск PH относит изделие ко времени Пауля Ханнонга: таблица Грессе даёт 1755–1759 годы, музейные каталоги датируют такие вещи 1756–1759 годами, потому что первые изделия появились в 1756 году. Если рядом со львом нарисован вензель JAH, вещь сделана уже при Йозефе Адаме Ханнонге, в 1759–1762 годах. По оттиску датируют изготовление, а не модель: старые формы использовали и позже, уже с другими марками.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Грессе (1919) и theoldstuff.com: 1755–1759. Каталог Гофмана (1908) и V&A начинают с 1756 года (раздел «1756—1762»; предметы «1756-1759»): концессия выдана в мае 1755 года, а первые изделия датируются 1756-м. Чафферс (1912) описывает марку Пауля Ханнонга как процарапанную под глазурью или нарисованную, а не оттиснутую.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "schnorr1912",
+          "locator": "с. 173, глава «Die Manufaktur zu Frankenthal seit 1755»",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Die frühen Frankenthaler Porzellane tragen als Marke die mit dem Blindstempel eingedrückten Buchstaben PH (Paul Hannong), sehr selten in Verbindung mit dem halben Rautenschild, der auch allein vorkommt und meist in Unterglasurblau gemalt ist."
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 201, таблица марок Frankenthal, заголовок группы № 1–7",
+          "supports": [
+            "years"
+          ],
+          "quote": "Paul Hannong (1755—1759)"
+        },
+        {
+          "source": "theoldstuff_fr",
+          "locator": "подпись к изображению марки",
+          "supports": [
+            "years"
+          ],
+          "quote": "PH Paul Hannong 1755 - 1759 mark"
+        },
+        {
+          "source": "vam_o278571",
+          "locator": "Brief description; Marks and inscriptions: «A crowned lion rampant», «'PH'»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Plate of hard-paste porcelain painted in colours, gilded and moulded in relief, Frankenthal Porcelain Factory, Frankenthal, 1756-1759"
+        },
+        {
+          "source": "vam_o280161",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "'PHF' impressed, and a crowned lion rampant, in blue"
+        },
+        {
+          "source": "vam_o333964",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "'P.H. 2' impressed"
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 127, заголовок раздела перед № 654",
+          "supports": [
+            "years"
+          ],
+          "quote": "1. Fabrikation unter Paul und Joseph Adam Hannong. 1756—1762."
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 139, примечание к № 715",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Es ist klar, dass nach älteren Modellen, besonders wenn es sich um gangbare Objekte handelt, auch in späterer Zeit immer wieder gearbeitet wurde."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 508, Frankenthal",
+          "supports": [
+            "description"
+          ],
+          "quote": "The mark of Paul Hannong, frequently scratched under the glaze or pencilled."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по Грессе (1919, с. 201: 1755–1759) и theoldstuff.com (1755–1759) — совпали; V&A (C.524-1914, C.576-1919) и Гофман (1908) дают 1756–1759 / с 1756 — нижняя граница расходится на год.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "rombovyy-shchit-kobaltom",
+      "name_ru": "Ромбовый щит",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "shield"
+      ],
+      "year_from": 1755,
+      "year_to": 1759,
+      "is_approximate": true,
+      "period_text": "первые годы фабрики, около 1756–1759",
+      "confidence": "medium",
+      "placement_ru": "На дне посуды, синей краской под глазурью; на одном раннем кувшинчике второй такой же щит написан синим поверх глазури. Изредка стоит рядом с оттиском PH.",
+      "description_ru": "Небольшой щит, расчерченный косой сеткой на ромбы, — половина «баварских ромбов», геральдического знака Виттельсбахов, к которым принадлежал и пфальцский курфюрст. Щит нарисован от руки кобальтом под глазурью; на раннем кувшинчике из Вюрцбургского дворца, который описывает Шнорр, синий цвет расплылся. Это одна из самых ранних и редких марок Франкенталя: она бывает на изделии одна или, совсем редко, вместе с оттиском PH Пауля Ханнонга. В таблице Грессе два варианта щита помещены в группу марок Пауля Ханнонга. Лев, в отличие от щита, пережил смену владельца и остался главной маркой при Йозефе Адаме Ханнонге.",
+      "dating_ru": "Щит указывает на самое начало производства. В каталоге Баварского национального музея два предмета с этой маркой датированы 1756 годом; таблица Грессе относит её ко времени Пауля Ханнонга, 1755–1759 годы. Точных границ употребления источники не дают, поэтому годы условные.",
+      "fakes_ru": null,
+      "confusions_ru": "Марку долго считали нимфенбургской: главный знак Нимфенбурга — тоже ромбовый щит. Отличие в способе нанесения: нимфенбургский щит, как правило, оттиснут в массе, франкентальский нарисован синим. Гофман в 1908 году отмечал, что в старых справочниках (у Хирта и других) синий щит ещё числится за Нимфенбургом; Чафферс перенёс его к маркам Франкенталя, ссылаясь на мюнхенского музейного эксперта.",
+      "notes_ru": "Годы — по одной линии источников (Гофман 1908, Грессе 1919, оба опираются на работу Крауса 1899 года о марках Франкенталя). Шнорр фон Карольсфельд (1912) дат не даёт, называя марку ранней и очень редкой рядом с PH.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "schnorr1912",
+          "locator": "с. 173, глава «Die Manufaktur zu Frankenthal seit 1755»",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Die frühen Frankenthaler Porzellane tragen als Marke die mit dem Blindstempel eingedrückten Buchstaben PH (Paul Hannong), sehr selten in Verbindung mit dem halben Rautenschild, der auch allein vorkommt und meist in Unterglasurblau gemalt ist."
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 174, та же глава",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Es trägt neben den eingedrückten Initialen PH einen Rautenschild in verschwommenem Unterglasurblau und einen zweiten in Überglasurblau."
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 201, таблица марок Frankenthal, № 5–6 в группе Пауля Ханнонга",
+          "supports": [
+            "years"
+          ],
+          "quote": "Paul Hannong (1755—1759)"
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 127, № 654 (суповая миска с блюдом, датирована 1756)",
+          "supports": [
+            "dating",
+            "description"
+          ],
+          "quote": "Über die Rautenschildmarke, die noch bei Hirth und anderwärts als Nymphenburg aufgeführt wird, vgl. Kraus, S. 12 ff."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 508, Frankenthal",
+          "supports": [
+            "description"
+          ],
+          "quote": "This mark, formerly attributed to Nymphenburg, is, on the authority of the Museum expert of Munich, now included in the Frankenthal marks."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 508, Frankenthal (о щите Нимфенбурга)",
+          "supports": [
+            "description"
+          ],
+          "quote": "The arms of Bavaria, impressed on the ware, and sometimes in blue colour (painted)."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по Грессе (1919, с. 201: группа Пауля Ханнонга, 1755–1759) и Гофману (1908, № 654–655, датированы 1756) — согласуются, но оба на archive.org и восходят к Краусу; независимого музейного подтверждения нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "lev-kobaltom-hannong",
+      "name_ru": "Пфальцский лев",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "lion",
+        "crown"
+      ],
+      "year_from": 1755,
+      "year_to": 1762,
+      "is_approximate": true,
+      "period_text": "время Ханнонгов, 1755–1762",
+      "confidence": "high",
+      "placement_ru": "На дне посуды и на основании фигур, синей краской под глазурью. Рядом обычно оттиснуты буквы PH или PHF, позднее нарисован вензель JAH; встречаются также точки и оттиснутые цифры.",
+      "description_ru": "Вставший на задние лапы лев в короне, нарисованный от руки кобальтом под глазурью, — геральдический лев Пфальца. Рисунок беглый и от предмета к предмету меняется: в таблице Грессе приведено несколько начертаний. Лев — главная марка обоих Ханнонгов. При Пауле Ханнонге он стоит рядом с оттиском PH, при Йозефе Адаме — вместе с синим вензелем JAH, поэтому сам по себе лев говорит только о том, что вещь сделана до перехода фабрики к курфюрсту. С 1762 года его сменил вензель CT под курфюршеской шапкой. В собрании Музея Виктории и Альберта лев стоит на тарелках, чашках и фигурах, датированных 1756–1762 годами.",
+      "dating_ru": "Лев без других знаков датирует вещь временем Ханнонгов в целом: 1755–1762 годы по Грессе, с 1756 года — по музейным каталогам. Уточняют дату соседние знаки: оттиск PH или PHF — годы Пауля Ханнонга (до 1759), вензель JAH — 1759–1762. Чафферс описывает вазу из Музея Виктории и Альберта, на которой марка Ханнонга стоит вместе с вензелем CT, — вещь переходного времени.",
+      "fakes_ru": "Чафферс (1912) предупреждал коллекционеров, что эту редкую марку ставила на свои имитации парижская фирма Самсона.",
+      "confusions_ru": null,
+      "notes_ru": "Верхняя граница: Чафферс (1912) пишет «с 1755 по 1761» — у него курфюрст купил фабрику в 1761 году; V&A датирует бульдога с этой маркой 1755–61. Шнорр фон Карольсфельд (1912) называет точную дату перехода — 1 февраля 1762 года; Грессе (1919) и theoldstuff.com дают 1755–1762, V&A датирует чашку со львом 1759–1762. Нижняя граница у Гофмана (1908) и на большинстве предметов V&A — 1756.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "schnorr1912",
+          "locator": "с. 173–174, глава «Die Manufaktur zu Frankenthal seit 1755»",
+          "supports": [
+            "description",
+            "placement",
+            "dating"
+          ],
+          "quote": "Häufiger findet sich neben den eingepreßten Buchstaben PH der in Unterglasurblau gemalte steigende Löwe, der auch unter J. A. Hannong, zusammen mit dem verschlungenen Monogramm JAH, die Hauptmarke bildet."
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 201, таблица марок Frankenthal, № 3 и 8–12: лев в группах обоих Ханнонгов",
+          "supports": [
+            "years"
+          ],
+          "quote": "Joseph Anton Hannong (1759—1762)"
+        },
+        {
+          "source": "theoldstuff_fr",
+          "locator": "подпись к изображению марки",
+          "supports": [
+            "years"
+          ],
+          "quote": "A rising lion 1755 - 1762 Frankenthal mark"
+        },
+        {
+          "source": "vam_o307208",
+          "locator": "Brief description; Marks and inscriptions: «A crowned lion rampant»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Tea cup of hard-paste porcelain painted with enamels and gilded, Frankenthal Porcelain Factory, Frankenthal, 1759-1762."
+        },
+        {
+          "source": "vam_o334384",
+          "locator": "Brief description; Marks and inscriptions: «A crowned lion rampant»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Coffee cup and saucer of hard-paste porcelain painted with enamels and gilded, Frankenthal Porcelain Factory, Frankenthal, ca. 1756-1759."
+        },
+        {
+          "source": "vam_o333972",
+          "locator": "Brief description; Marks and inscriptions: «A lion rampant crowned in blue»",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Figure of a bull-dog, white porcelain, Frankenthal Porcelain Factory, Germany (Frankenthal), 1755-61"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 507, Frankenthal",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The early mark under Hannong was a lion rampant, the crest of the Palatinate, from 1755 to 1761 ; marked in blue."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 507, Frankenthal",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Collectors should beware of imitations bearing this rare mark, made by Samson of Paris"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 508, Frankenthal",
+          "supports": [
+            "dating"
+          ],
+          "quote": "A vase and cover with a mythological subject, in the Victoria and Albert Museum, has both this and the preceding mark of Hannong."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по Грессе (1919, с. 201), theoldstuff.com (1755–1762) и V&A (C.1559-1919: 1759–1762; C.1557&A-1919: ок. 1756–1759) — согласны; Чафферс и V&A 138-1872 дают верхнюю границу 1761.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "lev-s-venzelem-jah",
+      "name_ru": "Лев с вензелем JAH — Йозеф Адам Ханнонг",
+      "inscription_text": "JAH",
+      "inscription_translation_ru": "вензель Йозефа Адама Ханнонга (Joseph Adam Hannong)",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "lion",
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1759,
+      "year_to": 1762,
+      "is_approximate": false,
+      "period_text": "время Йозефа Адама Ханнонга, 1759–1762",
+      "confidence": "high",
+      "placement_ru": "На дне посуды и на основании фигур, синей краской под глазурью: лев и рядом или под ним вензель. Дополнительно встречаются оттиснутые буквы и цифры мастеров.",
+      "description_ru": "Двойная марка: коронованный пфальцский лев на задних лапах и рядом сплетённые в одну фигуру буквы J, A и H — вензель Йозефа Адама Ханнонга, младшего сына основателя. Оба знака нарисованы от руки кобальтом под глазурью. Вензель написан слитно, с петлями; в таблице Грессе показано пять его начертаний рядом со львом. Лев остался от времени Пауля Ханнонга, а вензель появился, когда сын в 1759 году принял фабрику на собственный счёт; по Шнорру, вместе они и составляли главную марку этих лет. В 1762 году обе части марки исчезли: их сменил вензель курфюрста CT.",
+      "dating_ru": "Одна из самых узких датировок Франкенталя: вензель JAH рядом со львом означает 1759–1762 годы — от перехода фабрики к Йозефу Адаму Ханнонгу до её продажи курфюрсту. Музей Виктории и Альберта датирует блюдце с такой маркой около 1759 года, вазу с крышкой — около 1762 года. На вазе, по Чафферсу, стоит ещё и вензель CT: это вещь переходного времени.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с вдавленным в массу знаком из букв J и H, который часто стоит на вещах тех же лет: его долго тоже считали знаком Йозефа Адама Ханнонга, но Гофман (1908) относит его к формовщику Игнацию Хинелю.",
+      "notes_ru": "Грессе (1919) называет владельца «Joseph Anton Hannong», Шнорр — «Josef Adam», Чафферс и V&A — «Joseph Adam» (J.A.H.). Годы 1759–1762 у Грессе, theoldstuff.com и V&A совпадают; Чафферс и Бёртон с Хобсоном отдельных лет для вензеля не дают (у Чафферса фабрика продана в 1761 году).",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "schnorr1912",
+          "locator": "с. 173–174, глава «Die Manufaktur zu Frankenthal seit 1755»",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Häufiger findet sich neben den eingepreßten Buchstaben PH der in Unterglasurblau gemalte steigende Löwe, der auch unter J. A. Hannong, zusammen mit dem verschlungenen Monogramm JAH, die Hauptmarke bildet."
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 172, та же глава",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Karl Hannong starb 1757 und an seine Stelle trat sein jüngerer Bruder Josef Adam Hannong, der die Manufaktur 1759 auf eigene Rechnung übernahm"
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 201, таблица марок Frankenthal, заголовок группы № 8–12",
+          "supports": [
+            "years"
+          ],
+          "quote": "Joseph Anton Hannong (1759—1762)"
+        },
+        {
+          "source": "theoldstuff_fr",
+          "locator": "подпись к изображению марки",
+          "supports": [
+            "years"
+          ],
+          "quote": "Joseph Adam Hannong period 1759 - 1762 Frankenthal lion mark"
+        },
+        {
+          "source": "vam_o334400",
+          "locator": "Brief description; Marks and inscriptions: «Lion rampant crowned and 'J.A.H.' [In monogram]»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Vase and cover of hard-paste porcelain painted with colours, moulded, perforated and gilded, probably painted by J. Osterspey, Frankenthal Porcelain Factory, Frankenthal, ca. 1762."
+        },
+        {
+          "source": "vam_o334396",
+          "locator": "Brief description; Marks and inscriptions: «A crowned lion rampant», «'JAH' [in monogram]»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Saucer of hard-paste porcelain painted with enamels and gilded, Frankenthal Porcelain Factory, Frankenthal, ca. 1759"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 508, Frankenthal",
+          "supports": [
+            "description"
+          ],
+          "quote": "The mark of Joseph Adam Hannong, and often found with the lion."
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 36, таблица German Porcelain, Frankenthal",
+          "supports": [
+            "description"
+          ],
+          "quote": "Lion of the Palatinate and monogram of J. A. Hannong"
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 128, примечание к № 659",
+          "supports": [
+            "description"
+          ],
+          "quote": "Man hat sie meist als Marke des Joseph Adam Hannong aufgefasst."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по Грессе (1919, с. 201: 1759–1762), theoldstuff.com (1759–1762) и V&A (1261&A-1856: ок. 1762; C.115-1917: ок. 1759) — совпали; Шнорр подтверждает 1759 и февраль 1762 как границы владения.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "venzel-ct-pod-kurfyursheskoy-shapkoy",
+      "name_ru": "Вензель CT под курфюршеской шапкой",
+      "inscription_text": "CT",
+      "inscription_translation_ru": "вензель курфюрста Карла Теодора (Carl Theodor)",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1762,
+      "year_to": 1795,
+      "is_approximate": true,
+      "period_text": "курфюршеская мануфактура, 1762 — около 1795",
+      "confidence": "medium",
+      "placement_ru": "На дне посуды и на основании фигур, синей краской под глазурью. Под вензелем или рядом бывают буквы, цифры года и точки; отдельно — процарапанные и оттиснутые знаки формовщиков, на росписи — пометы живописцев.",
+      "description_ru": "Сплетённые буквы C и T под курфюршеской шапкой (её часто называют короной) — вензель пфальцского курфюрста Карла Теодора, владельца мануфактуры с 1762 года. Марку рисовали от руки кобальтом под глазурью; в таблице Грессе приведено четыре начертания, шапка в них увенчана крестом. Это основной знак Франкенталя на три десятилетия. В чистом виде, без добавлений, вензель мало говорит о годе; уточняют дату знаки под ним — монограмма директора Бергдоля в 1760-е годы и цифры года с 1770-го (обе разновидности описаны отдельно). Встречается вензель с одной синей точкой: такие вещи есть в Музее Виктории и Альберта и в музее Эркенберта во Франкентале.",
+      "dating_ru": "Вензель CT без дополнительных знаков даёт только широкие рамки: не раньше 1762 года и до французской оккупации 1795 года. Внутри этого срока дату ищут по добавлениям: AB или B — 1762–1770 годы, двузначное число — год изготовления, начиная с 1770-го. Поздние вещи после прекращения годовых цифр датируют по стилю: чашку с вензелем и точкой Гофман по росписи отнёс ко времени около 1795 года, а музей Эркенберта датирует чайник с вензелем и точкой около 1775–1780 годов — сама точка года не определяет.",
+      "fakes_ru": "Вензель CT — не гарантия XVIII века. По Чафферсу (1912), баварская казна разрешила арендатору Нимфенбургской мануфактуры ставить старую франкентальскую марку, и она появилась на новых изделиях, большей частью белых глазурованных группах и фигурах; на таких вещах рядом с синим вензелем есть бесцветный оттиск нимфенбургского щита.",
+      "confusions_ru": null,
+      "notes_ru": "Начало — 1762 год — у Шнорра, Грессе и theoldstuff.com совпадает. Конец расходится: Грессе (1919) — «курфюршеское управление 1762–1795», theoldstuff.com — 1762–1794, каталог Гофмана (1908) ведёт второй период фабрики до 1799 года, V&A датирует статуэтку с вензелем и точкой широко — 1755–1799. В пояснениях к таблице Грессе вариант вензеля с ромбом внизу (№ 14) отнесён к Петеру ван Рекуму, 1795 год. Чафферс и Бёртон с Хобсоном лет для вензеля не дают.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "schnorr1912",
+          "locator": "с. 174, глава «Die Manufaktur zu Frankenthal seit 1755»",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Seit 1762 führte die Manufaktur das Monogramm des Kurfürsten Karl Theodor, CT mit dem Kurhut in Unterglasurblau."
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 174, та же глава",
+          "supports": [
+            "placement"
+          ],
+          "quote": "Zu den Hauptmarken gesellen sich zahlreiche eingeritzte oder eingedrückte Bossiererzeichen und aufgemalte Malermarken."
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 201, таблица марок Frankenthal, заголовок группы № 13–16",
+          "supports": [
+            "years"
+          ],
+          "quote": "Kurfürstl. Verwaltung (1762—1795) (Administration électorale)"
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 328, пояснения к таблице с. 201",
+          "supports": [
+            "dating"
+          ],
+          "quote": "14: Hofmann, Frankenthaler Porzellan: Peter von Recum, 1795."
+        },
+        {
+          "source": "theoldstuff_fr",
+          "locator": "подпись к изображению марки",
+          "supports": [
+            "years"
+          ],
+          "quote": "Frankenthal CT 1762 - 1794 mark"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 508, Frankenthal",
+          "supports": [
+            "description"
+          ],
+          "quote": "Second period, when it became a Government establishment. The initials of Carl Theodor under the Electoral crown."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 508, Frankenthal",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "have granted the right to use the mark to the present lessee of their Nymphenburg factory, and it therefore appears upon quite modern productions, generally white glazed groups and figures."
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 36, таблица German Porcelain, Frankenthal",
+          "supports": [
+            "description"
+          ],
+          "quote": "Cypher of Carl Theodor, Elector Palatine."
+        },
+        {
+          "source": "vam_o307124",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "'C T' in monogram (Carl Theodor) under an electoral crown, and a dot in blue"
+        },
+        {
+          "source": "erkenbert_14478",
+          "locator": "описание предмета (чайник с путти, ок. 1775–1780)",
+          "supports": [
+            "description",
+            "placement",
+            "dating"
+          ],
+          "quote": "Auf der Bodenunterseite ist in Unterglasurblau die CT-Marke mit Kurhut und Punkt aufgebracht."
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 136, № 707 (блюдце с вензелем и точкой)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Die emailartig aufgetragenen Blumen, sowie die Wahl derselben (Vergissmeinnicht) weisen auf die späteste Zeit, kurz vor 1795."
+        }
+      ],
+      "clues": [],
+      "verification": "Нижняя граница 1762 сверена по Шнорру (1912, с. 174), Грессе (1919, с. 201) и theoldstuff.com — совпала; верхняя расходится: Грессе — 1795, theoldstuff.com — 1794, Гофман (1908) ведёт период до 1799.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "venzel-ct-s-monogrammoy-ab-bergdoll",
+      "name_ru": "Вензель CT с монограммой AB — директор Бергдоль",
+      "inscription_text": "CT AB",
+      "inscription_translation_ru": "вензель курфюрста Карла Теодора и монограмма директора Адама Бергдоля (Adam Bergdoll)",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1762,
+      "year_to": 1770,
+      "is_approximate": true,
+      "period_text": "директорство Адама Бергдоля, 1762–1770",
+      "confidence": "high",
+      "placement_ru": "На дне посуды и на основании фигур, синей краской под глазурью: монограмма AB (или одна буква B) стоит под вензелем CT, иногда с цифрой 6.",
+      "description_ru": "Вензель курфюрста CT под курфюршеской шапкой, под которым тем же кобальтом приписаны слитные буквы A и B или одна буква B, иногда ещё цифра 6. Шнорр фон Карольсфельд и Гофман читают монограмму как инициалы Адама Бергдоля, директора мануфактуры при курфюрсте. Шнорр фон Карольсфельд заметил, что эта приписка стоит на лучших вещах 1760-х годов, и допускал, что она отмечала изделия из лучшей массы и с лучшей росписью. Гофман подчёркивал, что AB всегда сопровождает вензель CT и ни разу не встречена ни с маркой Ханнонга, ни с цифрами года. От марок 1770–1780-х годов эта разновидность отличается именно буквами вместо двузначного числа под вензелем.",
+      "dating_ru": "Монограмма AB или буква B под вензелем CT указывает на 1762–1770 годы — от перехода фабрики к курфюрсту до приезда Симона Файльнера, после которого Бергдоль оставался директором только по имени. Музей Виктории и Альберта датирует кофейник с такой маркой 1762–1770 годами, чашку с буквой B — около 1765–1770 годов. Роспись может быть моложе самой вещи: в сервизе, расписанном около 1771 года, Гофман нашёл предметы с маркой Бергдоля, сделанные раньше.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Шнорр (1912), Гофман (1908: «вероятно, 1762–1770») и V&A согласны. Справочник theoldstuff.com подписывает марку «ca. 1762 - 1763» — без объяснения; с музейными датировками это не согласуется. Гофман оспаривает утверждение Крауса (1899), будто AB встречалась уже при Ханнонге. Употреблялась ли одна буква B раньше, чем AB, Гофман оставляет открытым.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "schnorr1912",
+          "locator": "с. 174, глава «Die Manufaktur zu Frankenthal seit 1755»",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Ganz auffällig ist, daß die besten Stücke der Zeit zwischen 1762 und 1770 unter dem CT noch die Buchstaben AB (ligiert) oder B, bisweilen noch eine 6 in Unterglasurblau zeigen."
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 174, та же глава",
+          "supports": [
+            "description"
+          ],
+          "quote": "Es unterliegt wohl kaum einem Zweifel, daß es sich um das Monogramm des Direktors Adam Bergdoll handelt."
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 130, примечание к № 666",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Geführt wurde die AB-Marke wahrscheinlich 1762 — 1770."
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 130, примечание к № 666",
+          "supports": [
+            "dating",
+            "description"
+          ],
+          "quote": "Auch kommt tatsächlich niemals die AB-Marke mit den von 1770—1789 geführten Jahresmarken vor."
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 130, примечание к № 666",
+          "supports": [
+            "description"
+          ],
+          "quote": "Auch sonst ist es uns nicht gelungen, die Hannong-Marke zugleich mit dem Monogramm AB nachzuweisen."
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 130, примечание к № 666",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Bergdoll blieb zwar noch bis 1775, war jedoch nur noch dem Namen nach Direktor"
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 132, примечание к сервизу № 676 и след.",
+          "supports": [
+            "dating"
+          ],
+          "quote": "einzelne Stücke, die noch die Bergdoll-Marke tragen, sind früher gefertigt und erst mit der ganzen Serie bemalt."
+        },
+        {
+          "source": "vam_o307760",
+          "locator": "Brief description; Marks and inscriptions: «'CT' [In monogram] beneath a crown», «'AB' [In monogram]»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Coffee pot and cover of hard-paste porcelain painted with enamels, moulded and gilded, painted by J. Osterspey, Frankenthal Porcelain Factory, Frankenthal, 1762-1770."
+        },
+        {
+          "source": "vam_o334385",
+          "locator": "Brief description; Marks and inscriptions: «'C T' [In monogram] and 'B' under a crown»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Coffee cup and saucer of hard paste porcelain painted with enamels, Frankenthal Porcelain Factory, Frankenthal, ca. 1765-1770."
+        },
+        {
+          "source": "theoldstuff_fr",
+          "locator": "подпись к изображению марки",
+          "supports": [
+            "description"
+          ],
+          "quote": "CT crown AB Adam Bergoll ca. 1762 - 1763 Frankenthal mark"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по Шнорру (1912, с. 174: 1762–1770), Гофману (1908, с. 130: вероятно 1762–1770) и V&A (C.139&A-1977: 1762–1770) — совпали; theoldstuff.com даёт «ca. 1762–1763» — расходится.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "venzel-ct-s-tsiframi-goda",
+      "name_ru": "Вензель CT с цифрами года",
+      "inscription_text": "CT",
+      "inscription_translation_ru": "вензель курфюрста Карла Теодора; под ним две последние цифры года",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1770,
+      "year_to": 1789,
+      "is_approximate": true,
+      "period_text": "1770 — 1788 или 1789",
+      "confidence": "medium",
+      "placement_ru": "На дне посуды и на основании фигур, синей краской под глазурью: число стоит под вензелем CT. Рядом бывают точки и процарапанные или оттиснутые знаки формовщиков.",
+      "description_ru": "Вензель курфюрста CT под курфюршеской шапкой, под которым кобальтом приписаны цифры — сокращённый год изготовления. Запись простая: 71 означает 1771 год, 84 — 1784-й, а 1770 год обозначали и одной семёркой, и числом 70. Эти годовые марки ввели в 1770 году — в год прихода на фабрику Симона Файльнера, — и они сменили монограмму директора Бергдоля: вместе AB и цифры года, по наблюдению Гофмана, не встречаются. Для фарфора XVIII века это редкий случай, когда марка сама называет год. К вензелю иногда прибавлены точки: справочник theoldstuff.com показывает марку с тремя точками. В Музее Виктории и Альберта есть вещи с числами 70, 71, 72, 74, 76, 81 и 84.",
+      "dating_ru": "Число под вензелем читают как год: к двум цифрам прибавляют 1700, одиночная 7 означает 1770. Так датируется изготовление самой вещи, но не модели — фигуры по старым формам отливали годами (группа, смоделированная в 1756–1757 годах, известна с годовой маркой 1780), — и не всегда росписи. Годовые цифры ставили до конца 1780-х: Шнорр называет последним 1788 год, Гофман — 1789-й. Позже вензель снова писали без года.",
+      "fakes_ru": null,
+      "confusions_ru": "Цифру 6 под вензелем с монограммой AB за год принимать не следует: она относится к марке Бергдоля 1760-х годов. Не является годом и римская цифра VIII под вензелем: справочник theoldstuff.com относит такую марку к 1766–1768 годам.",
+      "notes_ru": "Начало — 1770 год — у Шнорра (1912) и Гофмана (1908) совпадает и подтверждается молочником V&A с числом 70, датированным 1770 годом. Конец расходится на год: Шнорр — «1770—88», Гофман — «1770—1789»; theoldstuff.com подписывает марку с тремя точками «1770 - 1789». В V&A чашка с блюдцем C.1552&A-1919 с числом 70 датирована «ca. 1765» — запись музея противоречит марке. Чафферс (1912) объясняет принцип на примере 86 = 1786, не называя границ.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "schnorr1912",
+          "locator": "с. 174, глава «Die Manufaktur zu Frankenthal seit 1755»",
+          "supports": [
+            "years",
+            "description",
+            "dating"
+          ],
+          "quote": "Seit 1770—88 erscheinen unter den kurfürstlichen Initialen in der Regel Jahreszahlen in abgekürzter Form: 7 für 1770, 71 für 1771 usw."
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 130, примечание к № 666",
+          "supports": [
+            "years"
+          ],
+          "quote": "Auch kommt tatsächlich niemals die AB-Marke mit den von 1770—1789 geführten Jahresmarken vor."
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 139, примечание к № 715",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Es ist klar, dass nach älteren Modellen, besonders wenn es sich um gangbare Objekte handelt, auch in späterer Zeit immer wieder gearbeitet wurde."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 508, Frankenthal",
+          "supports": [
+            "dating",
+            "description"
+          ],
+          "quote": "The numerals not infrequently found under the monogram C.T. denote the date : thus, 86 should be 1786, and so on."
+        },
+        {
+          "source": "vam_o334397",
+          "locator": "Brief description; Marks and inscriptions: «'C I' [in monogram] under a crown», «'70'»",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Milk jug of hard-paste porcelain painted in purple and gilded, Frankenthal Porcelain Factory, Frankenthal, dated 1770"
+        },
+        {
+          "source": "vam_o334386",
+          "locator": "Brief description; Marks and inscriptions: «'C T' [In monogram] under a crown», «'84'»",
+          "supports": [
+            "dating",
+            "description"
+          ],
+          "quote": "Coffee cup and saucer of hard-paste porcelain painted with enamels, Frankenthal Porcelain Factory, Frankenthal, 1784."
+        },
+        {
+          "source": "theoldstuff_fr",
+          "locator": "подпись к изображению марки",
+          "supports": [
+            "description"
+          ],
+          "quote": "Frankenthal CT crown 1787 mark"
+        },
+        {
+          "source": "theoldstuff_fr",
+          "locator": "подпись к изображению марки с тремя точками",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "CT crown with three dots Frankenthal 1770 - 1789 mark"
+        },
+        {
+          "source": "theoldstuff_fr",
+          "locator": "подпись к изображению марки с римской цифрой",
+          "supports": [
+            "description"
+          ],
+          "quote": "CT crown with a Roman numerals VIII, 1766 - 1768 Frankenthal mark"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по Шнорру (1912, с. 174: 1770–88) и Гофману (1908, с. 130: 1770–1789) — начало совпало, конец расходится на год (theoldstuff.com: 1770–1789 для варианта с тремя точками); V&A подтверждает принцип (C.61-1916: «70», dated 1770; C.1553&A-1919: «84», 1784).",
+      "outside_active_years": null
+    },
+    {
+      "slug": "vr-s-bukvoy-f-van-recum",
+      "name_ru": "VR с буквой F — ван Рекум",
+      "inscription_text": "VR F",
+      "inscription_translation_ru": "van Recum, Frankenthal; вариант PVR — Пьер (Петер) ван Рекум",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1795,
+      "year_to": 1799,
+      "is_approximate": true,
+      "period_text": "аренда ван Рекумов, 1795–1799",
+      "confidence": "low",
+      "placement_ru": "На дне изделия, синей краской под глазурью: буква F стоит под монограммой.",
+      "description_ru": "Слитно написанные буквы V и R, под которыми стоит буква F, — редкая синяя подглазурная марка последних лет фабрики. Она появилась, когда французские власти объявили мануфактуру национальным имуществом и сдали её в аренду: сначала Петеру ван Рекуму, с 1797 года — Иоганну Непомуку ван Рекуму. Буквы VR обозначают фамилию арендатора, F — Франкенталь; вариант с добавленной P (PVR) Шнорр фон Карольсфельд читает как «Пьер ван Рекум». В таблице Грессе приведены четыре начертания — от простого VR до пышного вензеля с росчерками. В таблице Грессе эти марки нарисованы без вензеля курфюрста и без шапки — в этом их внешнее отличие от марок 1762–1795 годов.",
+      "dating_ru": "Марка относится к короткому времени ван Рекумов: аренда началась в 1795 году, в 1797 году фабрику передали Иоганну Непомуку ван Рекуму, а около 1798–1799 годов работа прекратилась. Точных лет для каждого начертания надёжные источники не дают; вариант PVR связан с Петером ван Рекумом, то есть с началом этого срока.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Прямых дат марки в авторитетных источниках нет: Шнорр (1912) относит её ко «времени ван Рекума», годы 1795 и 1797 взяты из его же очерка истории. В таблице Грессе (1919) группа подписана «van Recum 1755-1799» — очевидная опечатка вместо 1795. Бёртон и Хобсон (1909) дают марку со знаком вопроса: «? Von Recum c. 1800». Справочник theoldstuff.com относит начертание vRF к Иоганну Непомуку ван Рекуму и 1797–1799 годам. В пояснениях Грессе вензель CT с ромбом (№ 14) отнесён к Петеру ван Рекуму, 1795 год, — то есть при аренде ставили и старую марку. Чафферс (1912) марки VR не приводит и пишет, что ван Рекум купил запасы и оборудование в 1800 году.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "schnorr1912",
+          "locator": "с. 174, глава «Die Manufaktur zu Frankenthal seit 1755»",
+          "supports": [
+            "description",
+            "inscription",
+            "dating"
+          ],
+          "quote": "Die seltene Blaumarke VR, in Verbindung mit einem F (Frankenthal), gehört der Zeit unter van Recum an. Die Marke PVR deutet auf Pierre van Recum."
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 173, та же глава",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "1795 besetzten die Franzosen bei ihrem Einfall in den Rheingau Frankenthal, erklärten die Manufaktur zum französischen Nationaleigentum und verpachteten sie an Peter van Recum, der das gesamte Inventar kaufte."
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 173, та же глава",
+          "supports": [
+            "dating"
+          ],
+          "quote": "doch mußte sie beim zweiten Einfall der Franzosen 1797 dem Rechtsnachfolger des Peter van Recum, Johann Nepomuk van Recum, wieder ausgeliefert werden."
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 173, та же глава",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Der Betrieb wurde zwar im folgenden Jahr nochmals aufgenommen, nach kurzer Zeit aber gänzlich eingestellt."
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 201, таблица марок Frankenthal, заголовок группы № 17–20 (так в книге)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "van Recum 1755-1799"
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 36, таблица German Porcelain, Frankenthal",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "? Von Recum c. 1800"
+        },
+        {
+          "source": "theoldstuff_fr",
+          "locator": "подпись к изображению марки",
+          "supports": [
+            "years"
+          ],
+          "quote": "Johann Nepomuk van Recum vRF 1797 - 1799 mark"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 509, Greinstadt",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The stock and utensils of the Frankenthal manufactory were purchased in 1800 by M. Von Recum, of Greinstadt."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы 1795–1799 выведены из истории аренды у Шнорра (1912, с. 173–174) и подписи таблицы Грессе (1919, с. 201, с опечаткой «1755-1799»); theoldstuff.com даёт 1797–1799 для vRF, Бёртон и Хобсон — «c. 1800» со знаком вопроса: источники расходятся.",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}
