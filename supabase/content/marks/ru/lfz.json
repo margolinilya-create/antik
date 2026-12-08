@@ -1,0 +1,1639 @@
+{
+  "maker": {
+    "slug": "lfz",
+    "name_ru": "Императорский фарфоровый завод",
+    "name_original": "Невская порцелиновая мануфактура",
+    "kind": "factory",
+    "country_code": "RU",
+    "city": "Санкт-Петербург",
+    "active_from": 1744,
+    "active_to": null
+  },
+  "history_ru": "## Основание\nФарфоровое производство в России начато в 1744 году: русский посланник Николай Корф заключил договор с Христофором Конрадом Гунгером о создании мануфактуры в Петербурге. Мануфактура, основанная императрицей Елизаветой Петровной, называлась Невской порцелиновой мануфактурой. Изобретателем русского фарфора сайт завода называет Дмитрия Ивановича Виноградова, родившегося в 1720 году в Суздале. Знаком фарфора елизаветинского времени, по данным Эрмитажа, стал двуглавый орёл — герб империи (см. марку «Двуглавый орёл (елизаветинское время)»).\n\n## Императорский завод\nС 1765 года мануфактура стала называться Императорским фарфоровым заводом. С царствования Екатерины II изделия маркировали вензелем правящего монарха; в музейных собраниях такие вензели прослеживаются вплоть до Николая II, и смена вензеля вместе с царём — главный ориентир при датировке дореволюционного фарфора завода. В 1844 году, к столетию завода, по распоряжению Николая I был основан заводской музей.\n\n## Советский период\nПосле революции завод перешёл в ведение государства: Музеи Московского Кремля указывают для 1917–1925 годов название «Государственный фарфоровый завод», а сайт самого завода датирует национализацию 1918 годом. В 1925–1936 годах предприятие называлось Государственным фарфоровым заводом имени Ломоносова, в 1936–1992 годах — Ленинградским фарфоровым заводом имени Ломоносова (ЛФЗ). В начале 1920-х годов художники расписывали новыми, в том числе агитационными, сюжетами белые изделия, оставшиеся от императорского времени: на обороте таких предметов рядом с советской маркой видна подглазурная марка царствования, иногда закрашенная.\n\n## После 1991 года\nВ 2005 году по решению акционеров заводу вернули историческое название — Императорский фарфоровый завод. Нынешняя марка завода воспроизводит двуглавого орла елизаветинского времени. Историческое собрание заводского музея с февраля 2001 года находится в управлении Государственного Эрмитажа.",
+  "history_sources": [
+    {
+      "source": "ipm_history",
+      "locator": "разделы «1744 - 1762», «1762-1801», «1920-1940»",
+      "supports": [
+        "history"
+      ],
+      "quote": "В 1744 году русский министр Николай Корф заключил договор с Христафом-Конрадом Гунгером … Именно ему принадлежит заслуга изобретения русского фарфора … с 1765 года стала называться Императорским фарфоровым заводом. … В 1918 году предприятие национализировали."
+    },
+    {
+      "source": "kreml",
+      "locator": "историческая справка",
+      "supports": [
+        "history"
+      ],
+      "quote": "С 1917 по 1925 год именовался Государственным фарфоровым заводом. В 1925–1936 годах – Государственный фарфоровый завод им. Ломоносова. С 1936 по 1992 год – Ленинградский фарфоровый завод им. Ломоносова. … В 2005 году по решению акционеров был вновь переименован в «Императорский фарфоровый завод»."
+    },
+    {
+      "source": "hermitage_vinogradov",
+      "locator": "текст выставки",
+      "supports": [
+        "history"
+      ],
+      "quote": "The Neva Porcelain Manufactory (from 1765 the Imperial Porcelain Factory) … that Empress Elizabeth established in Saint Petersburg in that same year of 1744 … Dmitry Ivanovich Vinogradov was born in Suzdal in 1720. … present-day factory, which reproduces Elizabeth's double-headed eagle"
+    },
+    {
+      "source": "ipm_museum",
+      "locator": "страница музея",
+      "supports": [
+        "history"
+      ],
+      "quote": "Заводской музей был основан в 1844 году по распоряжению Николая I к 100-летию Императорского фарфорового завода. … В феврале 2001 г. Государственный Эрмитаж принял под свое управление уникальное историческое собрание музея"
+    },
+    {
+      "source": "vam_O278751",
+      "locator": "Brief description",
+      "supports": [
+        "history"
+      ],
+      "quote": "decorated at the State Porcelain Factory, using a blank made by the Imperial Porcelain Factory. Designed 1920; decorated 1921 using a blank made 1911."
+    },
+    {
+      "source": "hw_25_405",
+      "locator": "Signature marks",
+      "supports": [
+        "history"
+      ],
+      "quote": "1891 [This was the date that the whiteware was fired]; 1925 [date that the plate was painted]"
+    }
+  ],
+  "sources": [
+    {
+      "key": "ipm_history",
+      "title": "История завода",
+      "author": null,
+      "year": null,
+      "publisher": "Императорский фарфоровый завод",
+      "url": "https://www.ipm.ru/o_zavode/istoriya_zavoda",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "ipm_museum",
+      "title": "Музей завода",
+      "author": null,
+      "year": null,
+      "publisher": "Императорский фарфоровый завод",
+      "url": "https://www.ipm.ru/o_zavode/muzey",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "ipm_marks_article",
+      "title": "Клейма русского фарфора: от императорской мануфактуры до Гжели",
+      "author": null,
+      "year": null,
+      "publisher": "Императорский фарфоровый завод (раздел «Статьи о фарфоре»)",
+      "url": "https://www.ipm.ru/stati-o-farfore/klejma-russkogo-farfora-i-sssr/",
+      "kind": "article",
+      "reliability": "secondary"
+    },
+    {
+      "key": "kreml",
+      "title": "Императорский фарфоровый завод — историческая справка в коллекции онлайн",
+      "author": null,
+      "year": null,
+      "publisher": "Музеи Московского Кремля",
+      "url": "https://collectiononline.kreml.ru/entity/AVTOR/645",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hermitage_vinogradov",
+      "title": "Dmitry Vinogradov: The Man who Invented Russian Porcelain (выставка 5.12.2020–4.04.2021)",
+      "author": null,
+      "year": 2020,
+      "publisher": "Государственный Эрмитаж (Google Arts & Culture)",
+      "url": "https://artsandculture.google.com/event/g11n0wkm2j6",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm_24152",
+      "title": "Cup — Part of Alexandra Pavlovna's table set, inv. 24152, 1796–1800",
+      "author": null,
+      "year": null,
+      "publisher": "Музей прикладного искусства (Iparművészeti Múzeum), Будапешт",
+      "url": "https://collections.imm.hu/pdfexport/12671-cup",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "rmg_zba0810",
+      "title": "Plate from the Russian Imperial yacht 'Standart', ZBA0810",
+      "author": null,
+      "year": null,
+      "publisher": "Royal Museums Greenwich (National Maritime Museum)",
+      "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-204656",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "rmg_zba0809",
+      "title": "Plate from the Russian Imperial yacht 'Standart', ZBA0809",
+      "author": null,
+      "year": null,
+      "publisher": "Royal Museums Greenwich (National Maritime Museum)",
+      "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-204655",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "graffantik",
+      "title": "Фарфор ЛФЗ (ИФЗ, ГФЗ) с 1744: История. Клейма. Продукция.",
+      "author": null,
+      "year": null,
+      "publisher": "Graff Antik (антикварная галерея)",
+      "url": "https://graffantik.ru/spravochnik/lfz-istoriya-kleyma-produktsiya/",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "theoldstuff_lfz",
+      "title": "Red LFZ made in USSR (Lomonosov marks)",
+      "author": null,
+      "year": null,
+      "publisher": "theoldstuff.com",
+      "url": "https://theoldstuff.com/en/porcelain-marks/123-porcelain-and-pottery-marks/4-lomonosov-marks/4-red-lfz-made-in-ussr",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "hw_25_222",
+      "title": "Hillwood Estate, Museum & Gardens: Oval platter from Her Majesty's Own Service (25.222), 1741-1761",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.222",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_224",
+      "title": "Hillwood Estate, Museum & Gardens: Soup plate from Her Majesty's Own Service (25.224), ca. 1759",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.224",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_229",
+      "title": "Hillwood Estate, Museum & Gardens: Dessert plate with chinoiserie (25.229), 1760-1762",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.229",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_230_1",
+      "title": "Hillwood Estate, Museum & Gardens: Cup (25.230.1), ca. 1750-1760",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.230.1",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_231_1",
+      "title": "Hillwood Estate, Museum & Gardens: Plate from the Orlov Service (25.231.1), 1762-1765",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.231.1",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_252",
+      "title": "Hillwood Estate, Museum & Gardens: Bread and salt dish (25.252), 1787",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.252",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_243",
+      "title": "Hillwood Estate, Museum & Gardens: Oval dish from the Dowry Service for Grand Duchess Maria Pavlovna (25.243), c. 1796",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.243",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_273",
+      "title": "Hillwood Estate, Museum & Gardens: Monteith from the Cabinet Service (25.273), 1796-99",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.273",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_259",
+      "title": "Hillwood Estate, Museum & Gardens: Saucer (25.259), 1796-1801",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.259",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_270_1",
+      "title": "Hillwood Estate, Museum & Gardens: Platter from the Dowry Service for Grand Duchess Maria Pavlovna (25.270.1), 1799-1804",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.270.1",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_278",
+      "title": "Hillwood Estate, Museum & Gardens: Monteith from the Dowry Service for Grand Duchess Maria Pavlovna (25.278), c. 1801",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.278",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_283_1",
+      "title": "Hillwood Estate, Museum & Gardens: Tray from a tea and coffee service (25.283.1), 1801-1815",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.283.1",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_279_1",
+      "title": "Hillwood Estate, Museum & Gardens: Cup (25.279.1), 1801-1825",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.279.1",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_337",
+      "title": "Hillwood Estate, Museum & Gardens: Seated huntsman (25.337), 1825-1855",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.337",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_313",
+      "title": "Hillwood Estate, Museum & Gardens: Plate from the Kremlin Service (25.313), 1837-1855",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.313",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_327",
+      "title": "Hillwood Estate, Museum & Gardens: Military plate (25.327), 1834",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.327",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_322_1",
+      "title": "Hillwood Estate, Museum & Gardens: Vase with pigeons (25.322.1), c. 1835",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.322.1",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_323_1",
+      "title": "Hillwood Estate, Museum & Gardens: Urn shaped vase (25.323.1), 1825-1855",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.323.1",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_342",
+      "title": "Hillwood Estate, Museum & Gardens: Plate from the Derzhava Service (25.342), 1871-1873",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.342",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_357_1",
+      "title": "Hillwood Estate, Museum & Gardens: Soup plate (25.357.1), 1855-1881",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.357.1",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_376_1",
+      "title": "Hillwood Estate, Museum & Gardens: Soup plate (25.376.1), mid 19th c.",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.376.1",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_298",
+      "title": "Hillwood Estate, Museum & Gardens: Plate from the Grand Duke Alexander Nikolaevich banquet and dessert service (25.298), 1889",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.298",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_377_1",
+      "title": "Hillwood Estate, Museum & Gardens: Plate (25.377.1), 1889",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.377.1",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_347_1",
+      "title": "Hillwood Estate, Museum & Gardens: Oyster dish from the Farm Palace Service (25.347.1), 1892",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.347.1",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_378_1",
+      "title": "Hillwood Estate, Museum & Gardens: Dinner plate from the Raphael Service (25.378.1), 1891",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.378.1",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_379_1",
+      "title": "Hillwood Estate, Museum & Gardens: Cup from the Raphael Service (25.379.1), 1894",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.379.1",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_293_1",
+      "title": "Hillwood Estate, Museum & Gardens: Soup plate from the service for the Imperial yacht Alexandria (25.293.1), 1898",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.293.1",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_292_1",
+      "title": "Hillwood Estate, Museum & Gardens: Plate from the service for the Imperial yacht Alexandria (25.292.1), 1907",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.292.1",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_399",
+      "title": "Hillwood Estate, Museum & Gardens: Yakut (Sakha) woman (25.399), 1911",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.399",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_400",
+      "title": "Hillwood Estate, Museum & Gardens: Yakut woman (25.400), 1907-1917",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.400",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_405",
+      "title": "Hillwood Estate, Museum & Gardens: Plate with The Accordion Player (25.405), 1891-1925",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.405",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_408",
+      "title": "Hillwood Estate, Museum & Gardens: Vase (25.408), 1957-1965",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.408",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_414_1",
+      "title": "Hillwood Estate, Museum & Gardens: Cup (25.414.1), 1968-1971",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.414.1",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hw_25_409",
+      "title": "Hillwood Estate, Museum & Gardens: Portrait of Mikhail Lomonosov (25.409), 1969",
+      "author": null,
+      "year": null,
+      "publisher": "Hillwood Estate, Museum & Gardens (Washington, D.C.)",
+      "url": "https://hillwoodmuseum.org/collection/item/25.409",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O278491",
+      "title": "Victoria and Albert Museum: Plate, C.394-1926, ca. 1770",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum (London)",
+      "url": "https://collections.vam.ac.uk/item/O278491/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O334112",
+      "title": "Victoria and Albert Museum: Teapot and cover, 1780-1790",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum (London)",
+      "url": "https://collections.vam.ac.uk/item/O334112/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O278490",
+      "title": "Victoria and Albert Museum: Plate, C.1623-1919, 1816-1820",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum (London)",
+      "url": "https://collections.vam.ac.uk/item/O278490/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O308288",
+      "title": "Victoria and Albert Museum: Cup, cover and saucer, C.51 to B-1933, 1801-1825",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum (London)",
+      "url": "https://collections.vam.ac.uk/item/O308288/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O251534",
+      "title": "Victoria and Albert Museum: Dinner plate, Kremlin service, C.9-2009, 1837-1847",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum (London)",
+      "url": "https://collections.vam.ac.uk/item/O251534/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O334109",
+      "title": "Victoria and Albert Museum: Cup and saucer, 3536&A-1853, 1825-1855",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum (London)",
+      "url": "https://collections.vam.ac.uk/item/O334109/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O341239",
+      "title": "Victoria and Albert Museum: Figure of a Russian woman, C.598-1920, 1894-1914",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum (London)",
+      "url": "https://collections.vam.ac.uk/item/O341239/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O278751",
+      "title": "Victoria and Albert Museum: Plate 'The Bellringer', C.250-1991, 1920-1921",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum (London)",
+      "url": "https://collections.vam.ac.uk/item/O278751/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O143463",
+      "title": "Victoria and Albert Museum: Plate, C.96-1987, ca. 1921",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum (London)",
+      "url": "https://collections.vam.ac.uk/item/O143463/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O143703",
+      "title": "Victoria and Albert Museum: Plate, C.97-1987, ca. 1920",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum (London)",
+      "url": "https://collections.vam.ac.uk/item/O143703/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O142745",
+      "title": "Victoria and Albert Museum: Plate 'The City of Moscow', C.58-1978, ca. 1917",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum (London)",
+      "url": "https://collections.vam.ac.uk/item/O142745/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O333389",
+      "title": "Victoria and Albert Museum: Figure 'Yakut girl with a fish', C.303-1993, 1950-60",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum (London)",
+      "url": "https://collections.vam.ac.uk/item/O333389/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O333387",
+      "title": "Victoria and Albert Museum: Figure 'Yakut girl with a flower', C.304-1993, 1950-60",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum (London)",
+      "url": "https://collections.vam.ac.uk/item/O333387/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O60681",
+      "title": "Victoria and Albert Museum: Teapot and cover, C.28:1, 2-2001, 2001",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum (London)",
+      "url": "https://collections.vam.ac.uk/item/O60681/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "dvuglavyy-orel-1750-1765",
+      "name_ru": "Двуглавый орёл (елизаветинское время)",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "handwritten",
+      "colors": [
+        "black",
+        "gold"
+      ],
+      "motifs": [
+        "double_eagle"
+      ],
+      "year_from": 1750,
+      "year_to": 1765,
+      "is_approximate": true,
+      "period_text": "царствование Елизаветы Петровны и первые годы Екатерины II",
+      "confidence": "medium",
+      "placement_ru": "На дне или обороте предмета. В описаниях Хилвуда — орёл чёрной надглазурной краской, иногда с золотом, золотом надглазурно или оттиском в массе; рядом бывают номера и оттиснутый знак «кружок со стрелкой».",
+      "description_ru": "Изображение двуглавого орла — государственного герба — без букв и вензеля. Эрмитаж называет его знаком, выбранным для фарфора елизаветинского времени. На предметах из собрания Хилвуда орёл встречается в нескольких исполнениях: написан чёрной краской поверх глазури (Собственный Её Величества сервиз), чёрным с золотом (Орловский сервиз), золотом поверх глазури (тарелка с шинуазри 1760–1762) или вдавлен в массу (чашка около 1750–1760). Главное отличие от последующих марок завода — отсутствие монограммы и короны над буквой: вензель правящего монарха появился позже. На дореволюционных предметах из дворцовых собраний рядом с маркой встречаются красные инвентарные пометки — это не заводской знак.",
+      "dating_ru": "Орёл без вензеля указывает на ранний период завода. Самые поздние примеры в найденных музейных описаниях — предметы Орловского сервиза, датированные Хилвудом 1762–1765 годами, то есть орёл ещё ставился в первые годы Екатерины II. Точнее этой марки предмет не датировать: нужны форма, живопись и история предмета.",
+      "fakes_ru": null,
+      "confusions_ru": "По данным Эрмитажа, нынешняя марка Императорского фарфорового завода воспроизводит елизаветинского двуглавого орла (см. марку «Двуглавый орёл ИФЗ»). Сам по себе орёл не доказывает XVIII век — сверяйте исполнение, сопровождающие надписи и предмет.",
+      "notes_ru": "Границы 1750–1765 взяты по датировкам предметов в описаниях Хилвуда (самый ранний — около 1750–1760, самый поздний — 1762–1765); Эрмитаж связывает марку с фарфором Елизаветы без точных лет. Сайт завода (статья «Клейма русского фарфора») приписывает елизаветинскому времени вензель «ЕП» и буквы «С.П.Б.» синим или красным под глазурью; музейного подтверждения этому не найдено. При перепроверке: сайт завода связывает орла с Екатериной II, а для Елизаветы называет вензель «ЕП»; предметы Хилвуда около 1750–1765 годов при этом несут орла.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "hermitage_vinogradov",
+          "locator": "текст выставки",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "The mark selected for Elizabeth's porcelain was the double-headed eagle, emblem of the Russian Empire"
+        },
+        {
+          "source": "hw_25_222",
+          "locator": "Signature marks; Date made 1741-1761",
+          "supports": [
+            "description",
+            "years",
+            "placement"
+          ],
+          "quote": "MARK   black double headed eagle and, in red: 2.4. 23ii. standing for Gofmarshalskaya Chasti, pre-Revolutionary Hermitage marks."
+        },
+        {
+          "source": "hw_25_224",
+          "locator": "Signature marks; Date made ca. 1759",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "On the bottom with the double-headed eagle and the number 10 both in black overglaze.  Also with the circle and arrow impressed."
+        },
+        {
+          "source": "hw_25_229",
+          "locator": "Signature marks; Date made 1760-1762",
+          "supports": [
+            "description"
+          ],
+          "quote": "Underneath with the double-headed imperial Russian eagle in gold overglaze.  Circle and arrow impressed."
+        },
+        {
+          "source": "hw_25_230_1",
+          "locator": "Signature marks; Date made ca. 1750-1760",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "marked with the impressed double-headed Russian imperial eagle as used under Elizabeth Iand  the number \"1:\" in gold."
+        },
+        {
+          "source": "hw_25_231_1",
+          "locator": "Signature marks; Date made 1762-1765",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "marked with the double-headed eagle in black and gold."
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1750–1765; источники проверяющего: hillwoodmuseum.org. Датировка только по музейным предметам Hillwood, сводной таблицы с годами орла не нашёл. Чёрно-золотой орёл стоит на предметах 1760 и 1762–1765 годов, то есть его ставили и в первые годы Екатерины II. ipm.ru («Клейма русского фарфора») пишет иначе: при Елизавете клеймили вензелем «ЕП», а орла относит к Екатерине II. ГраффАнтик говорит о личных знаках Виноградова. Нижняя граница (1750) — приблизительная, «ок. 1750–1760»."
+    },
+    {
+      "slug": "venzel-ekateriny-ii-1762-1796",
+      "name_ru": "Вензель Екатерины II «Е II»",
+      "inscription_text": "Е II",
+      "inscription_translation_ru": null,
+      "inscription_translit": "E II",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1762,
+      "year_to": 1796,
+      "is_approximate": false,
+      "period_text": "царствование Екатерины II",
+      "confidence": "medium",
+      "placement_ru": "На дне или обороте предмета, синим под глазурью. Рядом могут быть оттиснутые в массе цифры и буквы, золотая звезда, точка или красные надглазурные пометки.",
+      "description_ru": "Кириллическая буква «Е» с римской цифрой II — вензель Екатерины II, нанесённый синим кобальтом под глазурь. V&A и Хилвуд описывают его на предметах 1770–1790-х годов: на тарелке повседневного императорского сервиза, на блюде для хлеба-соли с гербом Тулы (1787, с точкой), на чайнике с золотой звездой. По V&A, золотая звезда рядом с вензелем встречается на престижных заказах. В описаниях обоих музеев над вензелем Екатерины корона не упоминается, тогда как у вензеля Павла I корона указывается постоянно — это удобное отличие двух соседних марок. Цветные надглазурные буквы рядом с вензелем к заводской марке не относятся.",
+      "dating_ru": "Вензель «Е II» указывает на изготовление в царствование Екатерины II (1762–1796). Сервизы, которые делались на стыке царствований, могут нести разные вензели: в Хилвуде одно блюдо приданого сервиза великой княжны Марии Павловны (около 1796) помечено вензелем Екатерины, другие предметы того же сервиза — вензелями Павла I и Александра I.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Статья на сайте завода («Клейма русского фарфора») добавляет к марке этого времени двуглавого орла и надпись «Императорский фарфоровый завод», а антикварный справочник graffantik.ru — корону над вензелем и золотой надглазурный вариант; музейные описания V&A и Хилвуда этого не подтверждают. По Хилвуду, предметы Орловского сервиза 1762–1765 годов ещё помечены орлом, так что в первые годы царствования марки пересекаются. При перепроверке: сайт завода относит начало маркировки вензелем к 1765 году, а предметы Хилвуда 1762–1765 годов несут ещё орла — вероятнее, вензель ставили с 1765 года.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "vam_O278491",
+          "locator": "Marks and inscriptions; dated ca. 1770 (1765–1774)",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "In underglaze blue. E II is for Catherine the Great of Russia (1762-96)."
+        },
+        {
+          "source": "vam_O334112",
+          "locator": "Marks and inscriptions; Marks and inscriptions, примечание к марке",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "'E II' [in underglaze blue] and a star [in gold] … Period of Catherine the Great of Russia (1762-96). The star is found on prestige orders."
+        },
+        {
+          "source": "hw_25_252",
+          "locator": "Signature marks; Date made 1787",
+          "supports": [
+            "description",
+            "placement",
+            "years"
+          ],
+          "quote": "back: E II for Catherine II with a dot in underglaze blue (for the Imperial Porcelain Factory); impressed 4 and I near foot"
+        },
+        {
+          "source": "hw_25_243",
+          "locator": "Signature marks; Date made c. 1796",
+          "supports": [
+            "dating"
+          ],
+          "quote": "MARK:  Cipher of Catherine II  [Underside]"
+        },
+        {
+          "source": "ipm_history",
+          "locator": "раздел «1762-1801»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "С этого момента все изделия завода маркировались вензелем правящего монарха."
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1765–1796; источники проверяющего: collections.vam.ac.uk, hillwoodmuseum.org, ipm.ru. Царствование — 1762–1796, но завод (ipm.ru) относит начало маркировки вензелем к 1765 году. Музейные предметы Hillwood 1762–1765 годов несут ещё орла, а не «Е II». Поэтому нижняя граница 1765, а не 1762. Верхняя граница — смерть Екатерины II (1796)."
+    },
+    {
+      "slug": "venzel-pavla-i-1796-1801",
+      "name_ru": "Вензель Павла I «П» под короной",
+      "inscription_text": "П",
+      "inscription_translation_ru": null,
+      "inscription_translit": "P",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1796,
+      "year_to": 1801,
+      "is_approximate": false,
+      "period_text": "царствование Павла I",
+      "confidence": "high",
+      "placement_ru": "В центре дна или оборота, синим под глазурью; рядом встречаются цифры и подписи видов (на кабинетных и приданых сервизах — названия пейзажей по-французски чёрной краской).",
+      "description_ru": "Кириллическая буква «П» под императорской короной, написанная синим под глазурью. Будапештский музей прикладного искусства описывает её как коронованную марку петербургского завода, образующую инициал Павла I; Хилвуд — как вензель Павла I под императорской короной на предметах Кабинетного сервиза и сервиза приданого великой княжны Марии Павловны. От вензеля Екатерины II марку отличает другая буква и корона над ней, от вензеля Александра I — буква «А». Хилвуд встречает её и на сервизах, выполнявшихся на стыке царствований.",
+      "dating_ru": "Вензель «П» под короной относит изготовление к 1796–1801 годам. Хилвуд датирует часть сервизов с этой маркой шире (например, 1799–1804 для приданого сервиза): заказ мог выполняться и после смены царствования, но вензель указывает время изготовления белья или росписи при Павле.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Хилвуд описывает тарелку Яхтенного сервиза 1794–1801 с вензелем Павла как возможную замену, сделанную при Павле I.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "imm_24152",
+          "locator": "описание предмета, инв. 24152; Date of production 1796-1800",
+          "supports": [
+            "description",
+            "years",
+            "placement"
+          ],
+          "quote": "Marked on the bottom, in blue under the glaze, with the crowned marking of the Petersburg factory, forming the initials of Czar Paul I."
+        },
+        {
+          "source": "hw_25_273",
+          "locator": "Signature marks; Date made 1796-99",
+          "supports": [
+            "description",
+            "placement",
+            "years"
+          ],
+          "quote": "[cipher of Paul I]   Painted on center of underside in blue underglaze."
+        },
+        {
+          "source": "hw_25_259",
+          "locator": "Signature marks; Date made 1796-1801",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "Monogram of Paul I surmounted by the Imperial crown  [Underneath]"
+        },
+        {
+          "source": "hw_25_270_1",
+          "locator": "Signature marks; Date made 1799-1804",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Crowned cipher of Paul I  [Underside]"
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1796–1801; источники проверяющего: graffantik.ru, hillwoodmuseum.org. Годы — по царствованию. В музейной записи цвет марки не указан, а подглазурную синюю марку «П» под короной описывают только аукционы (Christie's) — их я не открывал."
+    },
+    {
+      "slug": "venzel-aleksandra-i-1801-1825",
+      "name_ru": "Вензель Александра I «А» под короной",
+      "inscription_text": "А",
+      "inscription_translation_ru": null,
+      "inscription_translit": "A",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1801,
+      "year_to": 1825,
+      "is_approximate": false,
+      "period_text": "царствование Александра I",
+      "confidence": "high",
+      "placement_ru": "На дне или обороте, синим под глазурью; рядом бывают оттиснутые в массе цифры и буквы и надписи видов чёрной краской.",
+      "description_ru": "Кириллическая буква «А» под императорской короной, синим под глазурью. В описаниях V&A встречаются оба варианта — одна буква «А» под короной (тарелка 1816–1820 из сервиза, подаренного Александром I сестре Екатерине, королеве Вюртембергской) и «А» с римской I под короной (чашка с крышкой 1801–1825); Хилвуд описывает «A I» синим под глазурью на подносе 1801–1815 и «А» под короной на чашке. В отличие от вензелей Александра II и Александра III, которые в музейных описаниях зелёные и с цифрой II или III, вензель Александра I синий.",
+      "dating_ru": "Синяя подглазурная «А» под короной — 1801–1825 годы. Если рядом с буквой нет цифры, сверяйте цвет: синий указывает на Александра I, зелёный — на более поздние царствования.",
+      "fakes_ru": null,
+      "confusions_ru": "Буква «А» под короной есть и в вензелях Александра II и Александра III; по музейным описаниям их отличают цифра (II, III) и зелёный цвет.",
+      "notes_ru": null,
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "vam_O278490",
+          "locator": "Marks and inscriptions: «'A' under a crown», примечание; dated 1816-1820",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "In underglaze blue, for Emperor Alexander I of Russia"
+        },
+        {
+          "source": "vam_O308288",
+          "locator": "Marks and inscriptions: «'A / I' surmounted by a crown», примечание; dated 1801-1825",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "Mark for Alexander I (1801-25)"
+        },
+        {
+          "source": "hw_25_283_1",
+          "locator": "Signature marks; Date made 1801-1815",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "A I in underglaze blue, 1, Co, and x impressed"
+        },
+        {
+          "source": "hw_25_279_1",
+          "locator": "Signature marks; Date made 1801-1825",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "under: A surmounted by Imperial crown"
+        },
+        {
+          "source": "hw_25_278",
+          "locator": "Signature marks; Date made c. 1801",
+          "supports": [
+            "dating"
+          ],
+          "quote": "MARK   cipher of Alexander I"
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1801–1825; источники проверяющего: collections.vam.ac.uk, hillwoodmuseum.org. Расхождений нет. ГраффАнтик даёт те же 1801–1825."
+    },
+    {
+      "slug": "venzel-nikolaya-i-1825-1855",
+      "name_ru": "Вензель Николая I «Н I» под короной",
+      "inscription_text": "Н I",
+      "inscription_translation_ru": null,
+      "inscription_translit": "N I",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1825,
+      "year_to": 1855,
+      "is_approximate": false,
+      "period_text": "царствование Николая I",
+      "confidence": "high",
+      "placement_ru": "На дне или обороте; у ваз — внутри, у края горла. По Хилвуду, на фигуре марка высотой около 1,5 см.",
+      "description_ru": "Кириллическая «Н» с римской I под императорской короной, синим под глазурью. V&A уточняет, что на тарелках Кремлёвского сервиза (1837–1847) марка напечатана под глазурью; в английских описаниях её передают как «HI» или «N». Хилвуд описывает ту же марку на фигурах, тарелках военных и орденских сервизов и вазах, у ваз — внутри, под краем. На одной вазе около 1835 года Хилвуд отмечает необычный тёмно-серый подглазурный цвет. От вензеля Николая II марку отличают цифра I и синий цвет (у Николая II — зелёный и, как правило, год под вензелем).",
+      "dating_ru": "Вензель «Н I» под короной — 1825–1855 годы. Он датирует изготовление предмета, а не год заказа сервиза: дополнительно смотрите подписи живописцев и даты в росписи (на военных тарелках встречаются годы в надписях).",
+      "fakes_ru": null,
+      "confusions_ru": "Кириллическую «Н» в иностранных описаниях пишут как латинскую H или N; «HI», «N I» и «NI» — один и тот же вензель Николая I. Не путайте с вензелем Николая II («Н II»), который зелёный.",
+      "notes_ru": null,
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "vam_O251534",
+          "locator": "Marks and inscriptions: «HI under a crown» (перевод: Cyrilic NI for Tsar Nicholas I), примечание; dated 1837-1847",
+          "supports": [
+            "description",
+            "years",
+            "inscription"
+          ],
+          "quote": "printed in underglaze blue"
+        },
+        {
+          "source": "vam_O334109",
+          "locator": "Marks and inscriptions: «'N' [under a crown]», примечание; dated 1825-1855",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "In blue in the Russian character, for Nicholas I"
+        },
+        {
+          "source": "hw_25_337",
+          "locator": "Signature marks",
+          "supports": [
+            "description",
+            "years",
+            "placement"
+          ],
+          "quote": "NI [Cyrillic, under a crown]   In blue underglaze on underside of figure.   Mark of Nicholas I (1825-1855).  Mark is 1.5cm H."
+        },
+        {
+          "source": "hw_25_313",
+          "locator": "Signature marks; Kremlin Service",
+          "supports": [
+            "description"
+          ],
+          "quote": "N I in underglaze blue  [Underside]"
+        },
+        {
+          "source": "hw_25_327",
+          "locator": "Signature marks; Military plate, Date made 1834",
+          "supports": [
+            "dating"
+          ],
+          "quote": "back: cipher of Nicholas I; Imperial crown; Soldat du Rt. de la Garde des Hussards de Grodno; 1834; N. Iakovlev; X 1"
+        },
+        {
+          "source": "hw_25_322_1",
+          "locator": "Signature marks; Date made c. 1835",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Cipher of Nicholas I; Imperial crown [in underglaze dark gray, inside below rim]"
+        },
+        {
+          "source": "hw_25_323_1",
+          "locator": "Signature marks",
+          "supports": [
+            "placement"
+          ],
+          "quote": "inside: blue cipher of Nicholas I; Imperial crown"
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1825–1855; источники проверяющего: collections.vam.ac.uk, graffantik.ru, hillwoodmuseum.org. Расхождений нет. Годы — по царствованию."
+    },
+    {
+      "slug": "venzel-aleksandra-ii-1855-1881",
+      "name_ru": "Вензель Александра II «А II» под короной",
+      "inscription_text": "А II",
+      "inscription_translation_ru": null,
+      "inscription_translit": "A II",
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1855,
+      "year_to": 1881,
+      "is_approximate": false,
+      "period_text": "царствование Александра II",
+      "confidence": "medium",
+      "placement_ru": "На дне или обороте, зелёным под глазурью; под вензелем иногда три или четыре зелёные точки, рядом — красные или синие надглазурные пометки.",
+      "description_ru": "Кириллическая «А» с римской II под императорской короной, зелёным под глазурью. Хилвуд описывает её на тарелках Державного сервиза (1871–1873), суповых тарелках и чашках 1855–1881 годов; на части предметов под вензелем стоят три или четыре зелёные точки, рядом бывают надглазурные буквы другим цветом. В музейных описаниях вензеля предшественников — синие, поэтому зелёный цвет вместе с цифрой II отличает эту марку от вензеля Александра I, а цифра — от вензеля Александра III, тоже зелёного.",
+      "dating_ru": "Зелёный подглазурный вензель «А II» под короной — 1855–1881 годы. Если цифру под буквой не разобрать, учитывайте, что у вензеля Александра III в описаниях Хилвуда рядом стоят две цифры года (89, 90, 92).",
+      "fakes_ru": null,
+      "confusions_ru": "Вензель или монограмма Александра II на лицевой стороне (например, в росписи борта) — знак принадлежности сервиза, а не заводская марка. На тарелке яхты «Штандарт» из Национального морского музея (Гринвич) на борту золотая монограмма Александра II, а на дне — марка Николая II с годом 1911: дату изготовления даёт марка на дне.",
+      "notes_ru": "Подтверждено одним музейным собранием (Хилвуд, несколько предметов); второго независимого музейного описания цвета марки не найдено. Синий вариант вензеля Александра II в найденных источниках не встречен.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "hw_25_342",
+          "locator": "Signature marks; Date made 1871-1873",
+          "supports": [
+            "description",
+            "years",
+            "inscription"
+          ],
+          "quote": "Crowned cypher of Alexander II [A II]   [underside, in underglaze-green]"
+        },
+        {
+          "source": "hw_25_357_1",
+          "locator": "Signature marks; Date made 1855-1881",
+          "supports": [
+            "description",
+            "years",
+            "placement"
+          ],
+          "quote": "cipher of Alexander II under the Imperial crown in underglaze green; some have 4 dots arrange . . . under the cipher, in green"
+        },
+        {
+          "source": "hw_25_376_1",
+          "locator": "Signature marks",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "cipher of Alexander II; Imperial crown in underglaze green, three dots underglaze green, \"K..\" overglaze blue"
+        },
+        {
+          "source": "rmg_zba0809",
+          "locator": "описание предмета; Date made 1911",
+          "supports": [
+            "dating"
+          ],
+          "quote": "a gold monogram 'A II' below a painted, coloured crown - the royal monogram of Alexander II (1818-1881) Emperor of Russia. On the base, the crowned initial and date 'N II 1911' referring to Nicholas II (1868-1918)."
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1855–1881; источники проверяющего: graffantik.ru, hillwoodmuseum.org. Зелёный подглазурный цвет подтверждён музейной записью Hillwood. Годы — по царствованию."
+    },
+    {
+      "slug": "venzel-aleksandra-iii-1881-1894",
+      "name_ru": "Вензель Александра III «А III» под короной",
+      "inscription_text": "А III",
+      "inscription_translation_ru": null,
+      "inscription_translit": "A III",
+      "mark_type": "underglaze",
+      "colors": [
+        "green",
+        "gold"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1881,
+      "year_to": 1894,
+      "is_approximate": false,
+      "period_text": "царствование Александра III",
+      "confidence": "medium",
+      "placement_ru": "На дне или обороте: зелёным под глазурью, с двумя цифрами года рядом; на парадных сервизах — золотом, с полным годом.",
+      "description_ru": "Кириллическая «А» с римской III под императорской короной. В описаниях Хилвуда основной вариант — зелёный, под глазурью, с последними двумя цифрами года изготовления (89, 90, 92); рядом бывают зелёная точка и красная надглазурная пометка. На Рафаэлевском сервизе Хилвуд описывает другой вариант — крупный вензель золотом с полным годом (1891, 1894). Год рядом с вензелем — главное отличие от вензеля Александра II, где цифр года в найденных описаниях нет; от вензеля Николая II марку отличают буква и цифра III.",
+      "dating_ru": "Вензель Александра III относит изготовление к 1881–1894 годам, а цифры рядом с ним дают год: «89» — 1889, «92» — 1892. Это год изготовления белья; расписать его могли позже (см. марку «Двойная марка: императорское бельё с советской росписью»).",
+      "fakes_ru": null,
+      "confusions_ru": "На тарелке Фермерского сервиза (1892) в Хилвуде в центре — монограмма под короной, а на дне — заводская марка Александра III с «92»: декоративная монограмма на лицевой стороне не заменяет марку на дне.",
+      "notes_ru": "Подтверждено одним музейным собранием (Хилвуд, несколько датированных предметов). Статья на сайте завода (вторичный источник) называет для конца XIX века золотую, зелёную и чёрную маркировку.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "hw_25_298",
+          "locator": "Signature marks; Date made 1889",
+          "supports": [
+            "description",
+            "years",
+            "dating"
+          ],
+          "quote": "Marked in green with the cipher of Alexander III, the Imperial Crown, and 89  [Underneath]"
+        },
+        {
+          "source": "hw_25_377_1",
+          "locator": "Signature marks; Date made 1889",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "bottom: cipher Alexander III, Imperial crown with 89 underglaze green, dot underglaze green, additional mark overglaze red"
+        },
+        {
+          "source": "hw_25_347_1",
+          "locator": "Signature marks; Date made 1892",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Green monogram of Alexander III surmounted by Imperial crown and 92  [Underneath] MONOGRAM  AII under crown"
+        },
+        {
+          "source": "hw_25_378_1",
+          "locator": "Signature marks; Raphael Service, 1891",
+          "supports": [
+            "description"
+          ],
+          "quote": "in gold with large cipher of Alexander III, dated 1891"
+        },
+        {
+          "source": "hw_25_379_1",
+          "locator": "Signature marks; Raphael Service, 1894",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "Cipher of Alexander III surmounted by the Imperial crown and 1894, in gold [under]"
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1881–1894; источники проверяющего: graffantik.ru, hillwoodmuseum.org. В записи Hillwood цвет марки не указан. Дилерское описание (proantic, сам не открывал) называет вариант «А III» с годом 81 разновидностью 1881–1883 годов."
+    },
+    {
+      "slug": "venzel-nikolaya-ii-1894-1917",
+      "name_ru": "Вензель Николая II «Н II» под короной с годом",
+      "inscription_text": "Н II",
+      "inscription_translation_ru": null,
+      "inscription_translit": "N II",
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1894,
+      "year_to": 1917,
+      "is_approximate": false,
+      "period_text": "царствование Николая II",
+      "confidence": "high",
+      "placement_ru": "На дне или обороте, зелёным под глазурью; полный год — под вензелем. На фигурах рядом бывают процарапанное название модели и инициалы модельера.",
+      "description_ru": "Кириллическая «Н» с римской II под императорской короной, обычно зелёным под глазурью, с полным годом под вензелем (1898, 1907, 1908, 1910, 1911 в описаниях Хилвуда). Национальный морской музей в Гринвиче описывает на тарелках яхты «Штандарт» коронованный инициал с датой («N 1908», «N II 1911»). Встречаются и отклонения: Хилвуд описывает фигуру с вензелем без даты, V&A — фигуру 1894–1914 годов с маркой под короной чёрного цвета. От вензеля Николая I марку отличают цифра II, зелёный цвет и полный год; от вензеля Александра III — буква «Н».",
+      "dating_ru": "Год под вензелем — год изготовления белого изделия. Предметы, расписанные после 1917 года на старом белье, несут эту марку рядом с советской (см. «Двойная марка»): по V&A, тарелку «Звонарь» расписали в 1921 году на белье с маркой 1911 года.",
+      "fakes_ru": null,
+      "confusions_ru": "Монограмма на лицевой стороне (в росписи) — знак владельца сервиза: на тарелках яхты «Штандарт» в Гринвиче на борту монограмма Александра II, а марка на дне — Николая II с годом. Кириллическую «Н» в иностранных описаниях передают как H или N.",
+      "notes_ru": "V&A описывает одну фигуру (C.598-1920) с маркой чёрного цвета; остальные найденные музейные описания говорят о зелёной марке.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "hw_25_293_1",
+          "locator": "Signature marks; Date made 1898",
+          "supports": [
+            "description",
+            "years",
+            "placement"
+          ],
+          "quote": "[Cipher of Nicholas II beneath the imperial crown]  1898   Stamped in green underglaze on underside near foot."
+        },
+        {
+          "source": "hw_25_292_1",
+          "locator": "Signature marks; Date made 1907",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "[Cipher of Nicholas II beneath Imperial crown]  1907   Stamped in underglaze green on underside of plate."
+        },
+        {
+          "source": "hw_25_399",
+          "locator": "Signature marks; Date made 1911",
+          "supports": [
+            "inscription",
+            "description",
+            "placement"
+          ],
+          "quote": "MARK:  H II   [on underside, in green underglaze]"
+        },
+        {
+          "source": "hw_25_400",
+          "locator": "Signature marks; Date made 1907-1917",
+          "supports": [
+            "description"
+          ],
+          "quote": "green Imperial crown; cipher of Nicholas II, no date  [underside]"
+        },
+        {
+          "source": "rmg_zba0810",
+          "locator": "описание предмета; Date made 1911",
+          "supports": [
+            "description",
+            "dating",
+            "years"
+          ],
+          "quote": "On the base is the crowned date and initial 'N 1908' refering to Nicholas II (1868-1918)."
+        },
+        {
+          "source": "rmg_zba0809",
+          "locator": "описание предмета; Date made 1911",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "On the base, the crowned initial and date 'N II 1911' referring to Nicholas II (1868-1918)."
+        },
+        {
+          "source": "vam_O341239",
+          "locator": "Marks and inscriptions (примечание: In black); dated 1894-1914",
+          "supports": [
+            "description"
+          ],
+          "quote": "'N(in mirror image) 2' under a crown"
+        },
+        {
+          "source": "vam_O278751",
+          "locator": "Marks and inscriptions: «Imperial Porcelain Factory mark with '1911'», примечание",
+          "supports": [
+            "dating"
+          ],
+          "quote": "In underglaze green"
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1894–1917; источники проверяющего: graffantik.ru, hillwoodmuseum.org. В V&A (O341239) предмет с маркой «Н 2» под короной датирован 1894–1914. Верхняя граница 1917 — по концу империи. После 1917 года бельё с этим вензелем расписывали уже на ГФЗ (см. двойную марку)."
+    },
+    {
+      "slug": "serp-i-molot-gfz-1920-1925",
+      "name_ru": "Серп и молот в шестерне с датой (Государственный фарфоровый завод)",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "handwritten",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "hammer_sickle"
+      ],
+      "year_from": 1920,
+      "year_to": 1925,
+      "is_approximate": true,
+      "period_text": "Государственный фарфоровый завод, первая половина 1920-х",
+      "confidence": "medium",
+      "placement_ru": "На обороте, синей краской поверх глазури; на старом императорском белье — рядом с зелёной подглазурной маркой царствования или поверх её закраски.",
+      "description_ru": "Серп и молот на фоне шестерни (зубчатого колеса) с годом росписи, написанные от руки синей надглазурной краской. V&A описывает такую марку с датами 1920 и 1921 на агитационных тарелках, расписанных на Государственном фарфоровом заводе, Хилвуд — серп и молот синим поверх глазури с датой 1925 на тарелке «Гармонист». Год в марке — год росписи. В отличие от императорских марок, марка не подглазурная: её ставили при росписи, поэтому она лежит поверх глазури и не связана с годом изготовления белого изделия.",
+      "dating_ru": "Год в марке — год росписи (в найденных музейных примерах 1920, 1921, 1925). Если рядом видна подглазурная императорская марка, бельё сделано раньше — см. «Двойная марка».",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Границы по датам на музейных предметах (V&A — 1920, 1921; Хилвуд — 1925). Статья на сайте завода (вторичный источник) относит марку с серпом и молотом и надписью «Гос.фарфор.завод» к 1918–1925 годам; национализация, по сайту завода, — 1918 год. Употребление марки после 1925 года не проверялось. При перепроверке: по выставке Музея керамики в Кускове марка ставилась с 1918 года, а антикварный справочник встречает её и после 1925 года, до монограммы ЛФЗ; конечный год источники не называют.",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "vam_O143463",
+          "locator": "Marks and inscriptions; dated 1921",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "Hammer, sickle, cog and the date 1921 in blue enamel"
+        },
+        {
+          "source": "vam_O143703",
+          "locator": "Marks and inscriptions; dated ca. 1920",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "A hammer, sickle, cog and the date 1920"
+        },
+        {
+          "source": "vam_O142745",
+          "locator": "Marks and inscriptions: «a hammer, sickle and 1920», примечание",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "painted in blue overglaze and an oval of green enamel probably cancelling the original pre- revolution manufacturers mark."
+        },
+        {
+          "source": "hw_25_405",
+          "locator": "Signature marks; Date made 1891-1925",
+          "supports": [
+            "description",
+            "years",
+            "dating"
+          ],
+          "quote": "hammer and sickle [painted overglaze in blue, mark of the Lomonosov State Porcelain Factory; 1891 [This was the date that the whiteware was fired]; 1925 [date that the plate was painted]"
+        },
+        {
+          "source": "ipm_marks_article",
+          "locator": "раздел о советском фарфоре (ЛФЗ)",
+          "supports": [
+            "years"
+          ],
+          "quote": "В период 1918-1925 гг. использовались буквосочетания «ГФЗ», надписи «Гос.фарфор.завод», которые дополнялись"
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1918–н. в.; источники проверяющего: collections.vam.ac.uk, mos.ru. Начало — 1918 (mos.ru, выставка Музея керамики в Кускове). Год окончания ни один открытый источник не называет, поэтому year_to = null. ГраффАнтик ставит раздел «ГФЗ» в 1918–1925 годы и пишет, что серп и молот встречаются и после 1925-го — до монограммы ЛФЗ 1936 года. В поиске попадались предметы Cooper Hewitt с марками 1919 и 1924 годов, но сайт недоступен, я их не открыл."
+    },
+    {
+      "slug": "dvoynaya-marka-gfz-1920-1925",
+      "name_ru": "Двойная марка: императорское бельё с советской росписью",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "handwritten",
+      "colors": [
+        "green",
+        "blue"
+      ],
+      "motifs": [
+        "monogram",
+        "crown",
+        "hammer_sickle"
+      ],
+      "year_from": 1920,
+      "year_to": 1925,
+      "is_approximate": true,
+      "period_text": "роспись начала 1920-х на белье императорского времени",
+      "confidence": "medium",
+      "placement_ru": "На обороте: зелёная подглазурная марка царствования с годом и синяя надглазурная советская марка рядом; императорская марка иногда закрыта овалом зелёной эмали.",
+      "description_ru": "Сочетание двух марок на одном предмете. Под глазурью — зелёный вензель Николая II или Александра III с годом изготовления белья, поверх глазури — синие серп и молот с годом росписи. V&A описывает тарелку «Звонарь»: марка императорского завода с годом 1911 зелёным под глазурью и марка Государственного фарфорового завода с годом 1921 синим. Хилвуд — тарелку «Гармонист» с вензелем Александра III на белье 1891 года и серпом и молотом 1925 года. Иногда императорскую марку закрывали: на двух тарелках V&A она замазана овалом зелёной эмали, так что под ним виден лишь контур.",
+      "dating_ru": "Подглазурная марка с годом даёт год изготовления белого изделия, надглазурная советская — год росписи; между ними может пройти больше тридцати лет (1891 и 1925 у Хилвуда). Предмет датируют по росписи, а императорская марка говорит только о белье.",
+      "fakes_ru": null,
+      "confusions_ru": "Императорская марка на таком предмете не означает, что роспись дореволюционная; зелёный овал на обороте — закраска старой марки, а не отдельный заводской знак.",
+      "notes_ru": "Границы — по датам росписи в музейных примерах (1920–1925); сколько продолжалась роспись старого белья, по найденным источникам не установлено. При перепроверке: по выставке Музея керамики в Кускове такие марки появляются с 1918 года; конечный год источники не называют.",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "vam_O278751",
+          "locator": "Brief description; Marks and inscriptions: «Imperial Porcelain Factory mark with '1911'» (In underglaze green), «State Porcelain Factory mark and '1921'» (Painted in blue)",
+          "supports": [
+            "description",
+            "years",
+            "dating"
+          ],
+          "quote": "decorated at the State Porcelain Factory, using a blank made by the Imperial Porcelain Factory. Designed 1920; decorated 1921 using a blank made 1911."
+        },
+        {
+          "source": "vam_O143703",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Imperial porcelain mark obliterated with green enamel"
+        },
+        {
+          "source": "vam_O142745",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "painted in blue overglaze and an oval of green enamel probably cancelling the original pre- revolution manufacturers mark."
+        },
+        {
+          "source": "hw_25_405",
+          "locator": "Signature marks; Date made 1891-1925",
+          "supports": [
+            "description",
+            "years",
+            "dating"
+          ],
+          "quote": "cipher of Alexander III, Imperial crown and 74; hammer and sickle [painted overglaze in blue, mark of the Lomonosov State Porcelain Factory; 1891 [This was the date that the whiteware was fired]; 1925 [date that the plate was painted]"
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1918–н. в.; источники проверяющего: apollo-magazine.com, collections.vam.ac.uk, mos.ru. Это не отдельная марка, а сочетание: императорский вензель на белье и марка ГФЗ с датой росписи. Возможно с 1918 года (с появления марки ГФЗ), датированные примеры — 1920–1921. Когда кончились запасы императорского белья, источники не говорят, поэтому year_to = null."
+    },
+    {
+      "slug": "monogramma-lfz-1936-2005",
+      "name_ru": "Монограмма «ЛФЗ»",
+      "inscription_text": "ЛФЗ",
+      "inscription_translation_ru": null,
+      "inscription_translit": "LFZ",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "red",
+        "blue"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1936,
+      "year_to": 2005,
+      "is_approximate": true,
+      "period_text": "Ленинградский (с 1993 — Ломоносовский) фарфоровый завод",
+      "confidence": "medium",
+      "placement_ru": "На дне, печатью поверх глазури (в музейных описаниях — красной, синей, оранжевой); на бисквитных пластах — рельефом. Рядом — «MADE IN USSR» или «MADE IN RUSSIA», отметки сорта, номера.",
+      "description_ru": "Стилизованная монограмма из кириллических букв «Л», «Ф», «З». Хилвуд описывает её оранжевой на вазе 1957–1965, красной надглазурной на чашках 1968–1971 и рельефной на бисквитном пласте 1969 года; V&A — напечатанной синей или красной на фигурах 1950–1960-х с надписью «MADE IN USSR» красным и отметкой сорта (в описании V&A — «B/CORP», высший сорт). По theoldstuff.com, логотип в виде стилизованных букв ЛФЗ использовался в 1936–1992 годах, автор — А. А. Яцкевич, а красный цвет означает первый сорт. Отличие от предшествующей марки — буквы вместо серпа и молота, от нынешней — отсутствие орла.",
+      "dating_ru": "Сопроводительная надпись сужает время: «MADE IN USSR» — до распада СССР, «MADE IN RUSSIA» — после; V&A описывает чайники 2001 года с монограммой и «MADE IN RUSSIA». Цвет марки, по вторичным источникам, связан с сортом, а не с годом.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Год начала (1936) — по вторичным источникам (theoldstuff.com, graffantik.ru); он совпадает с годом, когда завод, по данным Музеев Кремля, стал Ленинградским. theoldstuff.com указывает конец в 1992 году, но V&A описывает монограмму с «MADE IN RUSSIA» на предметах 2001 года; конец периода условно взят по переименованию 2005 года. graffantik.ru и статья на сайте завода пишут о варианте с изображением ордена Ленина с 1944 года — музейного подтверждения не найдено. Хилвуд расшифровывает буквы как «Ломоносовский фарфоровый завод».",
+      "sort_order": 110,
+      "sources": [
+        {
+          "source": "hw_25_408",
+          "locator": "Signature marks; Date made 1957-1965",
+          "supports": [
+            "description",
+            "inscription",
+            "years"
+          ],
+          "quote": "[Cyrillic LFZ]   in orange on base   Mark is based on the initials of the Lomonosov Porcelain Factory (Lomonosovskii farforovyi zavod)"
+        },
+        {
+          "source": "hw_25_414_1",
+          "locator": "Signature marks; Date made 1968-1971",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "each piece: red overglaze Cyrillic LFZ for Lomonosov Porcelain Factory"
+        },
+        {
+          "source": "hw_25_409",
+          "locator": "Signature marks; Date made 1969",
+          "supports": [
+            "description"
+          ],
+          "quote": "back in relief: mark of Lomonosov Porcelain Factory Cyrillic initials LFZ"
+        },
+        {
+          "source": "vam_O333389",
+          "locator": "Marks and inscriptions: «Lomonosov factory mark»; «\"MADE IN USSR\"», примечание: printed in red; dated 1950-60",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "\"MADE IN USSR\""
+        },
+        {
+          "source": "vam_O333387",
+          "locator": "Marks and inscriptions: «\"B/CORP\" (best quality)», printed in red; примечание к марке завода; dated 1950-60",
+          "supports": [
+            "description"
+          ],
+          "quote": "Lomonosov factory mark printed in blue"
+        },
+        {
+          "source": "vam_O60681",
+          "locator": "Marks and inscriptions; dated 2001",
+          "supports": [
+            "dating",
+            "years"
+          ],
+          "quote": "A monogram incorporating 'L', 'MADE IN RUSSIA' and '53'(?)"
+        },
+        {
+          "source": "theoldstuff_lfz",
+          "locator": "описание марки",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The factory used stylized Russian LFZ letters as ist logo in the 1936-1992 period. … Author of this logotype was A.A. Yazkevitch. … Red colour means first quality."
+        },
+        {
+          "source": "graffantik",
+          "locator": "раздел о ЛФЗ",
+          "supports": [
+            "years"
+          ],
+          "quote": "В 1925 году заводу дают имя Ломоносова, но привычная монограмма «ЛФЗ» появится только в 1936-м."
+        },
+        {
+          "source": "kreml",
+          "locator": "историческая справка",
+          "supports": [
+            "years"
+          ],
+          "quote": "С 1936 по 1992 год – Ленинградский фарфоровый завод им. Ломоносова."
+        }
+      ],
+      "clues": [
+        "made-in-ussr"
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1936–2005; источники проверяющего: collections.vam.ac.uk, graffantik.ru, theoldstuff.com. Начало (1936) совпадает у всех. Конец расходится. theoldstuff: 1992. Предмет V&A 2001 года ещё с монограммой. ГраффАнтик: латинская LFZ держится до 2006 года, марка «hand decorated ЛФЗ 1744» — 2002–2006. Историческое имя ИФЗ вернули в 2005 году. Ставлю 2005 как границу переименования; по ГраффАнтик монограмму могли ставить и до 2006."
+    },
+    {
+      "slug": "dvuglavyy-orel-ifz-2006",
+      "name_ru": "Двуглавый орёл ИФЗ (современная марка)",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "double_eagle"
+      ],
+      "year_from": 2006,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "Императорский фарфоровый завод после возвращения названия",
+      "confidence": "low",
+      "placement_ru": null,
+      "description_ru": "Современная марка Императорского фарфорового завода. По данным Эрмитажа, она воспроизводит двуглавого орла елизаветинского времени: так она описана на скульптуре «Дмитрий Виноградов», расписанной к 300-летию Виноградова (2020) в рамках совместного проекта Эрмитажа и завода. Антикварный справочник graffantik.ru описывает марку как орла с надписью «Imperial Porcelain 1744 St. Petersburg». Название завода возвращено в 2005 году по решению акционеров (Музеи Кремля); ещё в 2001 году, по V&A, завод ставил монограмму с «MADE IN RUSSIA», а не орла.",
+      "dating_ru": "Орёл с латинской надписью и годом 1744 указывает на продукцию завода после возвращения исторического названия (середина 2000-х и позже). Год 1744 в надписи — год основания завода, а не изготовления предмета.",
+      "fakes_ru": null,
+      "confusions_ru": "Орёл повторяет мотив елизаветинской марки середины XVIII века (см. «Двуглавый орёл (елизаветинское время)»); год 1744 в надписи не означает, что предмет старинный.",
+      "notes_ru": "Год начала — только по вторичному источнику: graffantik.ru называет 2006 год («С 2006 года — Imperial Porcelain 1744 St. Petersburg и орёл»), хотя в том же тексте возвращение имени отнесено к 2005 году. Способ нанесения и цвет в найденных надёжных источниках не описаны. Нужна проверка по официальным материалам завода.",
+      "sort_order": 120,
+      "sources": [
+        {
+          "source": "hermitage_vinogradov",
+          "locator": "текст выставки, о скульптуре «Дмитрий Виноградов»",
+          "supports": [
+            "description"
+          ],
+          "quote": "Next to the mark of the present-day factory, which reproduces Elizabeth's double-headed eagle,"
+        },
+        {
+          "source": "graffantik",
+          "locator": "раздел о 1990–2000-х",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "С 2006 года — Imperial Porcelain 1744 St. Petersburg и орёл"
+        },
+        {
+          "source": "kreml",
+          "locator": "историческая справка",
+          "supports": [
+            "dating"
+          ],
+          "quote": "В 2005 году по решению акционеров был вновь переименован в «Императорский фарфоровый завод»."
+        },
+        {
+          "source": "vam_O60681",
+          "locator": "Marks and inscriptions; dated 2001",
+          "supports": [
+            "dating"
+          ],
+          "quote": "A monogram incorporating 'L', 'MADE IN RUSSIA' and '53'(?)"
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 2006–н. в.; источники проверяющего: antique-marks.com, graffantik.ru, theoldstuff.com. Марка используется до сих пор. antique-marks даёт начало 2005, theoldstuff и ГраффАнтик — 2006. Сайт завода (ipm.ru) год смены марки не называет."
+    }
+  ],
+  "commons_candidates": [
+    {
+      "mark_slug": "monogramma-lfz-1936-2005",
+      "file_page_url": "https://commons.wikimedia.org/wiki/File:Imperial_Porcelain_Factory_brand_SU_01.jpg",
+      "author": "Bärbel Miemietz",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "mark_slug": "monogramma-lfz-1936-2005",
+      "file_page_url": "https://commons.wikimedia.org/wiki/File:Imperial_Porcelain_Factorory_brand_SU_02.JPG",
+      "author": "Bärbel Miemietz",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+    },
+    {
+      "mark_slug": "monogramma-lfz-1936-2005",
+      "file_page_url": "https://commons.wikimedia.org/wiki/File:Imperial_Porcelain_Factory_brand_SU_03.JPG",
+      "author": "Bärbel Miemietz",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+    },
+    {
+      "mark_slug": "monogramma-lfz-1936-2005",
+      "file_page_url": "https://commons.wikimedia.org/wiki/File:Imperial_Porcelain_Factory_brand_RU_01.JPG",
+      "author": "Bärbel Miemietz",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ]
+}

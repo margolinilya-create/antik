@@ -1,0 +1,1955 @@
+{
+  "maker": {
+    "slug": "kpm",
+    "name_ru": "Королевская фарфоровая мануфактура Берлина (KPM)",
+    "name_original": "Königliche Porzellan-Manufaktur Berlin",
+    "kind": "factory",
+    "country_code": "DE",
+    "city": "Берлин",
+    "active_from": 1763,
+    "active_to": null
+  },
+  "history_ru": "## Предшественники: Вегели и Гоцковский\nПервую попытку наладить производство фарфора в Берлине предпринял торговец шерстью Вильгельм Каспар Вегели: в 1751 году Фридрих II дал ему привилегию на мануфактуру, освобождение от пошлин на ввоз сырья и защиту от конкурентов. С 1753 года у Вегели работал модельер Эрнст Генрих Райхард. Технические трудности и Семилетняя война заставили Вегели свернуть дело, и в 1757 году он продал запасы, инструменты и материалы берлинскому купцу Иоганну Эрнсту Гоцковскому.\n\nВ 1761 году Гоцковский по желанию короля начал строить мануфактуру на Лейпцигер-штрассе, 4. Он купил у Райхарда секрет фарфоровой массы (арканум) и запасы, пригласил из Мейсена модельмейстера Фридриха Элиаса Мейера и руководителя живописной мастерской Карла Вильгельма Бёме. За несколько месяцев предприятие заработало в полную силу, но Гоцковский попал в финансовые трудности и в 1763 году прекратил производство.\n\n## Королевская мануфактура (1763–1918)\n19 сентября 1763 года владельцем мануфактуры стал Фридрих II. По сведениям английской Википедии, он заплатил 225 000 талеров и принял 146 работников. Король дал предприятию название «Королевская фарфоровая мануфактура Берлин» и знак — скипетр из герба курфюршества Бранденбург. Сам Фридрих II стал крупнейшим заказчиком: для своих дворцов он заказал 21 столовый сервиз; первым, в 1765 году, был сервиз формы «Рельефцират» для Нового дворца в Потсдаме.\n\nПосле смерти Фридриха II в 1786 году мануфактуру унаследовал Фридрих Вильгельм II. На предприятии появилась первая в Берлине паровая машина, а в оформлении изделий участвовали Шинкель, Шадов и Раух. В начале 1870-х годов участок у Потсдамской площади понадобился для здания прусского ландтага, и мануфактура переехала на новую площадку у Тиргартена, на берегу Шпрее (официальный сайт называет 1873 год, немецкая Википедия — полный пуск нового завода в 1872 году). В 1878 году при мануфактуре открылся химико-технический исследовательский институт; его руководитель Герман Зегер разработал более мягкую фарфоровую массу, обжигаемую при меньшей температуре, и новые цветные глазури. К 150-летию мануфактуры в 1913 году вышел сервиз CERES Теодора Шмуц-Баудиса.\n\n## Государственная мануфактура (1918–1988)\nПосле отречения Гогенцоллернов в 1918 году предприятие стало Государственной фарфоровой мануфактурой Берлин; знак скипетра и буквы KPM при этом сохранили. В 1920–1930-е годы под руководством Гюнтера фон Пехмана мануфактура перешла к формам «новой вещественности»; в 1931 году появился сервиз URBINO Труде Петри.\n\nВ ноябре 1943 года бомбардировка разрушила большую часть заводских построек, и производство эвакуировали в баварский город Зельб. Возвращение в Берлин источники датируют по-разному: официальный сайт и статья аукционного дома Lempertz называют 1955 год, немецкая и английская Википедия — 1957 год.\n\n## После 1988 года\nВ 1988 году мануфактуру преобразовали в общество с ограниченной ответственностью, принадлежащее земле Берлин, и вернули ей историческое название «Королевская фарфоровая мануфактура Берлин». После нескольких попыток приватизации в 2006 году единственным владельцем стал берлинский банкир Йорг Вольтман.",
+  "history_sources": [
+    {
+      "source": "dewiki",
+      "locator": "раздел «Geschichte», начало",
+      "supports": [
+        "history"
+      ],
+      "quote": "1751 erhielt er von Friedrich dem Großen das königliche Privileg, in Berlin eine Porzellanmanufaktur zu errichten."
+    },
+    {
+      "source": "dewiki",
+      "locator": "раздел «Geschichte», начало",
+      "supports": [
+        "history"
+      ],
+      "quote": "Außerdem gewährte der König Kaufmann Wegely Zollfreiheit für die Einfuhr der notwendigen Rohstoffe und sicherte ihm den Ausschluss jeglicher Konkurrenz zu."
+    },
+    {
+      "source": "dewiki",
+      "locator": "раздел «Geschichte», о Вегели",
+      "supports": [
+        "history"
+      ],
+      "quote": "Künstlerische Akzente setzte der Modelleur Ernst Heinrich Reichard , den Wegely 1753 für seine Manufaktur gewinnen konnte."
+    },
+    {
+      "source": "dewiki",
+      "locator": "раздел «Geschichte», о Вегели",
+      "supports": [
+        "history"
+      ],
+      "quote": "Technische Schwierigkeiten und der Siebenjährige Krieg zwangen Wegely jedoch schon nach wenigen Jahren zur Aufgabe."
+    },
+    {
+      "source": "dewiki",
+      "locator": "раздел «Geschichte», о Гоцковском",
+      "supports": [
+        "history"
+      ],
+      "quote": "Für 4000 Reichstaler verkaufte Reichard ihm das Arkanum und für weitere 3000 den Porzellanvorrat und sonstige Materialien."
+    },
+    {
+      "source": "dewiki",
+      "locator": "раздел «Geschichte», о Гоцковском",
+      "supports": [
+        "history"
+      ],
+      "quote": "sah sich Gotzkowsky 1763 schließlich gezwungen, die Produktion einzustellen."
+    },
+    {
+      "source": "dewiki",
+      "locator": "раздел «Geschichte», о Гоцковском",
+      "supports": [
+        "history"
+      ],
+      "quote": "Mit diesen Fachkräften entstand in der Leipziger Straße 4 in Berlin in nur wenigen Monaten eine leistungsfähige Porzellanmanufaktur."
+    },
+    {
+      "source": "kpm_history",
+      "locator": "хронология, 1763",
+      "supports": [
+        "history"
+      ],
+      "quote": "were forced to cease production due to financial difficulties."
+    },
+    {
+      "source": "kpm_stamp",
+      "locator": "статья, раздел о скипетре",
+      "supports": [
+        "history"
+      ],
+      "quote": "the scepter emblem from the coat of arms of the Electorate of Brandenburg has appeared on nearly all KPM products"
+    },
+    {
+      "source": "kpm_history",
+      "locator": "хронология, 1790–1830",
+      "supports": [
+        "history"
+      ],
+      "quote": "In terms of design, Karl Friedrich Schinkel, Johann Gottfried Schadow , and Christian Daniel Rauch left their mark on KPM porcelain."
+    },
+    {
+      "source": "kpm_history",
+      "locator": "хронология, 1931",
+      "supports": [
+        "history"
+      ],
+      "quote": "Under its director, Günther von Pechmann—chairman of the German Werkbund—the ideas of New Objectivity influenced the work of KPM Berlin."
+    },
+    {
+      "source": "lempertz",
+      "locator": "статья, абзац о 1943 годе",
+      "supports": [
+        "history"
+      ],
+      "quote": "The extensive destruction of the manufactory grounds and the production facilities in Berlin’s Tiergarten by Allied bombing in November 1943"
+    },
+    {
+      "source": "kpm_history",
+      "locator": "хронология, 1943–1955",
+      "supports": [
+        "history"
+      ],
+      "quote": "After the buildings were rebuilt, operations were able to resume at the"
+    },
+    {
+      "source": "enwiki",
+      "locator": "раздел History, после Второй мировой войны",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1957, manufacturing returned to the historic premises in Berlin's Tiergarten district after they had been rebuilt."
+    },
+    {
+      "source": "dewiki",
+      "locator": "раздел «Geschichte», о Вегели",
+      "supports": [
+        "history"
+      ],
+      "quote": "1757 veräußerte er die Bestände, Werkzeuge und Materialien an den Berliner Kaufmann Johann Ernst Gotzkowsky ."
+    },
+    {
+      "source": "dewiki",
+      "locator": "раздел «Geschichte», о Гоцковском",
+      "supports": [
+        "history"
+      ],
+      "quote": "1761 erwarb Gotzkowsky auf Wunsch Friedrichs des Großen das Grundstück Leipziger Straße 4 zur Errichtung einer Porzellanmanufaktur."
+    },
+    {
+      "source": "enwiki",
+      "locator": "раздел History, о Гоцковском",
+      "supports": [
+        "history"
+      ],
+      "quote": "At the start, Gotzkowsky appointed Friedrich Elias Meyer, a pupil of Johann Joachim Kändler at the Meissen porcelain factory, Germany's leading porcelain maker, to the post of chief modeller,"
+    },
+    {
+      "source": "enwiki",
+      "locator": "раздел History, 1763",
+      "supports": [
+        "history"
+      ],
+      "quote": "On 19 September 1763, Frederick II officially became the manufactory's new owner."
+    },
+    {
+      "source": "enwiki",
+      "locator": "раздел History, 1763",
+      "supports": [
+        "history"
+      ],
+      "quote": "He purchased the manufactory for the considerable sum of 225,000 thaler and took over the staff of 146 workers."
+    },
+    {
+      "source": "kpm_history",
+      "locator": "хронология, 1763",
+      "supports": [
+        "history"
+      ],
+      "quote": "He gave the manufactory its name and his emblem, the royal scepter."
+    },
+    {
+      "source": "kpm_history",
+      "locator": "хронология, 1763–1780",
+      "supports": [
+        "history"
+      ],
+      "quote": "For his palaces, Friedrich the Great commissions 21 tableware sets comprising up to 500 individual pieces and ornate table centerpieces."
+    },
+    {
+      "source": "dewiki",
+      "locator": "раздел о сервизах Фридриха II",
+      "supports": [
+        "history"
+      ],
+      "quote": "Das erste Tafelservice, welches Friedrich im Jahr 1765 für das Neue Palais in Potsdam bestellte, war das Service Reliefzierat ."
+    },
+    {
+      "source": "kpm_history",
+      "locator": "хронология, 1790–1830",
+      "supports": [
+        "history"
+      ],
+      "quote": "Wilhelm II took over the Königliche Porzellan-Manufaktur Berlin and turned it into a technologically leading company—featuring Berlin’s first steam engine and horse-powered glazing mills."
+    },
+    {
+      "source": "kpm_history",
+      "locator": "хронология, 1873",
+      "supports": [
+        "history"
+      ],
+      "quote": "must make way for the construction of the Prussian State Parliament and leave its location near Potsdamer Platz. It is moving to the edge of the Tiergarten"
+    },
+    {
+      "source": "dewiki",
+      "locator": "раздел о директоре Мёллере",
+      "supports": [
+        "history"
+      ],
+      "quote": "am neuen Standort, der 1872 vollständig in Betrieb genommen wurde, in der Wegelystraße am Großen Tiergarten"
+    },
+    {
+      "source": "kpm_history",
+      "locator": "хронология, 1878",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1878, the Chemical-Technical Research Institute was founded as a department of KPM. Its director, Hermann Seger, developed a softer porcelain body that could therefore be fired at a much lower temperature, as well as a wide variety of new glazes"
+    },
+    {
+      "source": "kpm_history",
+      "locator": "хронология, 1913",
+      "supports": [
+        "history"
+      ],
+      "quote": "It was introduced in 1913 to mark the manufactory’s 150th anniversary."
+    },
+    {
+      "source": "kpm_history",
+      "locator": "хронология, 1931",
+      "supports": [
+        "history"
+      ],
+      "quote": "With the abdication of the Hohenzollerns in 1918, the Royal Porcelain Manufactory became the State Porcelain Manufactory of Berlin."
+    },
+    {
+      "source": "dewiki",
+      "locator": "раздел «Geschichte», 1918",
+      "supports": [
+        "history"
+      ],
+      "quote": "Das Signet KPM und die Zeptermarke blieben allerdings erhalten."
+    },
+    {
+      "source": "kpm_history",
+      "locator": "хронология, 1931",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1931, Trude Petri’s dinner service “ URBINO ” was created"
+    },
+    {
+      "source": "kpm_history",
+      "locator": "хронология, 1943–1955",
+      "supports": [
+        "history"
+      ],
+      "quote": "The Berlin State Porcelain Factory moved into exile in Selb, Bavaria."
+    },
+    {
+      "source": "lempertz",
+      "locator": "статья, абзац о 1950–1960-х",
+      "supports": [
+        "history"
+      ],
+      "quote": "Production resumed in the lavishly modernised workshops in Berlin from 1955"
+    },
+    {
+      "source": "dewiki",
+      "locator": "раздел «Geschichte», после 1945",
+      "supports": [
+        "history"
+      ],
+      "quote": "1957 zog die Produktion wieder zurück auf das historische Gelände der KPM in Berlin-Tiergarten, nachdem die Gebäude dort wieder aufgebaut worden waren."
+    },
+    {
+      "source": "kpm_history",
+      "locator": "хронология, 1988",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1988, the manufacturer was reorganized into a limited liability company (GmbH) under private law owned by the State of Berlin. To mark this occasion, the company reverted to the name “Königliche Porzellan-Manufaktur Berlin.”"
+    },
+    {
+      "source": "kpm_history",
+      "locator": "хронология, 2006",
+      "supports": [
+        "history"
+      ],
+      "quote": "After several attempts at privatization, Berlin banker Jörg Woltmann took over"
+    }
+  ],
+  "sources": [
+    {
+      "key": "kpm_stamp",
+      "title": "The KPM stamp and its history",
+      "author": null,
+      "year": null,
+      "publisher": "KPM Königliche Porzellan-Manufaktur Berlin",
+      "url": "https://www.kpm-berlin.com/en/blogs/news/the-kpm-stamp-and-its-history",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "kpm_history",
+      "title": "History of the manufactory",
+      "author": null,
+      "year": null,
+      "publisher": "KPM Königliche Porzellan-Manufaktur Berlin",
+      "url": "https://www.kpm-berlin.com/en/pages/historie",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "dewiki",
+      "title": "Königliche Porzellan-Manufaktur Berlin",
+      "author": null,
+      "year": null,
+      "publisher": "Wikipedia (de)",
+      "url": "https://de.wikipedia.org/wiki/K%C3%B6nigliche_Porzellan-Manufaktur_Berlin",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "enwiki",
+      "title": "Royal Porcelain Factory, Berlin",
+      "author": null,
+      "year": null,
+      "publisher": "Wikipedia (en)",
+      "url": "https://en.wikipedia.org/wiki/KPM_Berlin",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "antique_marks",
+      "title": "Berlin Porcelain Marks",
+      "author": null,
+      "year": null,
+      "publisher": "Antique Marks (antique-marks.com)",
+      "url": "https://antique-marks.com/berlin-porcelain-marks.html",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "theoldstuff",
+      "title": "Porcelain and pottery marks — KPM Berlin marks",
+      "author": null,
+      "year": null,
+      "publisher": "The Old Stuff (theoldstuff.com)",
+      "url": "https://theoldstuff.com/en/porcelain-marks/category/314-kpm-berlin-marks",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "lempertz",
+      "title": "50 years of innovation under the sign of the scepter. Porcelain of KPM Berlin 1918–1968",
+      "author": null,
+      "year": null,
+      "publisher": "Lempertz (Academy)",
+      "url": "https://www.lempertz.com/en/academy/50-years-of-innovation-under-the-sign-of-the-scepter.html",
+      "kind": "article",
+      "reliability": "secondary"
+    },
+    {
+      "key": "pmm_krister",
+      "title": "Waldenburg (Wałbrzych): Krister Porzellan-Manufaktur",
+      "author": "C. S. Marshall",
+      "year": null,
+      "publisher": "Porcelain Marks & More",
+      "url": "https://www.porcelainmarksandmore.com/related/silesia/waldenburg-01/",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "pmm_kranichfeld",
+      "title": "Kranichfeld: Kranichfelder Porzellan-Manufaktur (1903 until 1910)",
+      "author": "C. S. Marshall",
+      "year": null,
+      "publisher": "Porcelain Marks & More",
+      "url": "https://www.porcelainmarksandmore.com/germany/saxony/kranichfeld-01/index.php",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "pmm_eisenberg",
+      "title": "Eisenberg: Porzellanmanufaktur J. Schmeisser",
+      "author": "C. S. Marshall",
+      "year": null,
+      "publisher": "Porcelain Marks & More",
+      "url": "https://porcelainmarksandmore.com/germany/thuringia/eisenberg-06/index.php",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "pmm_m090639",
+      "title": "Mark view M090639 (eagle with orb and sceptre)",
+      "author": "C. S. Marshall",
+      "year": null,
+      "publisher": "Porcelain Marks & More",
+      "url": "https://www.porcelainmarksandmore.com/multiverse/mv-germany/m090639/",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "vam_o333138",
+      "title": "Figure of Cupid, Wegely's porcelain factory, ca. 1755–57 (O333138)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O333138/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o300415",
+      "title": "Teapot, Wegely's factory, ca. 1755–57 (O300415)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O300415/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "rlp_41791",
+      "title": "Tasse und Untertasse; 1914, Dekor „Eisernes Kreuz 1914“ (Inv. 1998/0002/211/1-2)",
+      "author": null,
+      "year": null,
+      "publisher": "museum-digital Rheinland-Pfalz",
+      "url": "https://rlp.museum-digital.de/object/41791",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o347077",
+      "title": "Coffee pot and cover, Gotzkowsky's porcelain factory, 1761–1763 (O347077)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O347077/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o347057",
+      "title": "Tea cup, Gotzkowsky's porcelain factory, 1761–1763 (O347057)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O347057/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o347076",
+      "title": "Vase and cover, Königliche Porzellan Manufaktur Berlin, ca. 1768 (O347076)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O347076/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o345782",
+      "title": "Cup and saucer, Königliche Porzellan Manufaktur Berlin, 1837–1844 (O345782)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O345782/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o277534",
+      "title": "Plate, Königliche Porzellan Manufaktur Berlin, ca. 1840 (O277534)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O277534/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o228449",
+      "title": "Plate, Berlin, ca. 1853 (O228449)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O228449/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o9193",
+      "title": "The Bride as Europa, designed by Adolph Amberg, made 1913–1914 (O9193)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O9193/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o344433",
+      "title": "Cup and saucer, Königliche Porzellan Manufaktur Berlin, first half of 19th century (O344433)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O344433/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "kgm_434966",
+      "title": "Mädchen mit Vogelbauer („Babet“), Wegely, um 1754 (Inv. Lg 698)",
+      "author": null,
+      "year": null,
+      "publisher": "Kunstgewerbemuseum, Staatliche Museen zu Berlin (museum-digital)",
+      "url": "https://global.museum-digital.org/object/434966",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "kgm_1647419",
+      "title": "Schäferin als Wasser (Inv. S 1538)",
+      "author": null,
+      "year": null,
+      "publisher": "Kunstgewerbemuseum, Staatliche Museen zu Berlin (museum-digital)",
+      "url": "https://global.museum-digital.org/object/1647419",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "demmin_3933347",
+      "title": "Große ovale Servierplatte aus dem „Kartlower Tafelservice“, 1768 (Inv. KD2917)",
+      "author": null,
+      "year": null,
+      "publisher": "Demminer Museum (museum-digital)",
+      "url": "https://global.museum-digital.org/object/3933347",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "demmin_3955474",
+      "title": "Kaffeekanne mit Strohblumendekor, 1785–1795 (Inv. KD3181)",
+      "author": null,
+      "year": null,
+      "publisher": "Demminer Museum (museum-digital)",
+      "url": "https://global.museum-digital.org/object/3955474",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "demmin_3922536",
+      "title": "Ansichtengedeck mit Darstellung von Schloss Putbus, 1836 (Inv. 2025-HV-003)",
+      "author": null,
+      "year": null,
+      "publisher": "Demminer Museum (museum-digital)",
+      "url": "https://global.museum-digital.org/object/3922536",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "demmin_3933355",
+      "title": "Teller mit ländlicher Idylle, 1837–1844 (Inv. KD2934a)",
+      "author": null,
+      "year": null,
+      "publisher": "Demminer Museum (museum-digital)",
+      "url": "https://global.museum-digital.org/object/3933355",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "demmin_3961536",
+      "title": "Gedeck (zweiteilig), Dekor „Streublumen“, 1832–1840 (Inv. 2025-HV-004)",
+      "author": null,
+      "year": null,
+      "publisher": "Demminer Museum (museum-digital)",
+      "url": "https://global.museum-digital.org/object/3961536",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "demmin_4378106",
+      "title": "Prunkvase im maurischen Stil, 1849–1870 (Inv. 2025-TR-027)",
+      "author": null,
+      "year": null,
+      "publisher": "Demminer Museum (museum-digital)",
+      "url": "https://global.museum-digital.org/object/4378106",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "wernigerode_160534",
+      "title": "Kaffeekanne (Form Kurland) (Inv. Kg 000350)",
+      "author": null,
+      "year": null,
+      "publisher": "Schloß Wernigerode GmbH (museum-digital)",
+      "url": "https://global.museum-digital.org/object/160534",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "wolmirstedt_104061",
+      "title": "Porzellanteller, Motiv Walderdbeeren und Haselnüsse, 1914–1918 (Inv. KG_6984)",
+      "author": null,
+      "year": null,
+      "publisher": "Museum Wolmirstedt (museum-digital Sachsen-Anhalt)",
+      "url": "https://st.museum-digital.de/object/104061",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "dsm_2947202",
+      "title": "Kuchenteller der Dampfyacht HOHENZOLLERN, 1914",
+      "author": null,
+      "year": null,
+      "publisher": "Deutsches Schifffahrtsmuseum (museum-digital)",
+      "url": "https://global.museum-digital.org/object/2947202",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "dortmund_1436069",
+      "title": "Wandteller Nachtreiher (Inv. C 7302)",
+      "author": null,
+      "year": null,
+      "publisher": "Museum für Kunst und Kulturgeschichte Dortmund (museum-digital)",
+      "url": "https://global.museum-digital.org/object/1436069",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "dortmund_1436048",
+      "title": "Vase mit Margeritendekor und Schmetterlingen, 1903",
+      "author": null,
+      "year": null,
+      "publisher": "Museum für Kunst und Kulturgeschichte Dortmund (museum-digital)",
+      "url": "https://global.museum-digital.org/object/1436048",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mitte_1810383",
+      "title": "Kaffee- und Teeservice „Koralle“, F. A. Schumann (Inv. K-Schum 1)",
+      "author": null,
+      "year": null,
+      "publisher": "Mitte Museum Berlin (museum-digital)",
+      "url": "https://global.museum-digital.org/object/1810383",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "sothebys_2014_477",
+      "title": "A KPM lettuce tureen and cover circa 1844-47 (lot 477, sale N09247)",
+      "author": null,
+      "year": 2014,
+      "publisher": "Sotheby's",
+      "url": "https://www.sothebys.com/en/auctions/ecatalogue/2014/interiors-mellon-n09247/lot.477.html",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "sothebys_2007_54",
+      "title": "A pair of Berlin chargers circa 1847-49 (lot 54, sale W07650)",
+      "author": null,
+      "year": 2007,
+      "publisher": "Sotheby's",
+      "url": "https://sothebys.com/en/auctions/ecatalogue/2007/european-ceramics-glass-silver-and-vertu-w07650/lot.54.html",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "bukva-w-vegeli-1751-1757",
+      "name_ru": "Буква W мануфактуры Вегели",
+      "inscription_text": "W",
+      "inscription_translation_ru": "инициал фамилии владельца — Вильгельм Каспар Вегели (Wegely)",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1751,
+      "year_to": 1757,
+      "is_approximate": true,
+      "period_text": "мануфактура Вегели, до основания Королевской мануфактуры",
+      "confidence": "high",
+      "placement_ru": "На фигурах — на тыльной стороне постамента; на изделиях бывают и оттиснутые в массе цифры.",
+      "description_ru": "Одиночная заглавная латинская буква W, нанесённая синей краской под глазурью. Это знак первой берлинской фарфоровой мануфактуры Вильгельма Каспара Вегели, работавшей до появления Королевской мануфактуры; источники по маркам KPM ставят её первой в ряду берлинских марок. В отличие от всех последующих марок, здесь нет ни скипетра, ни державы, ни букв KPM — только инициал. Знак встречается и на посуде, и на фигурах: в собрании Музея Виктории и Альберта он есть на чайнике, а у фигур W стоит на тыльной стороне постамента. Рядом в массе могут быть оттиснуты номерные знаки формовщиков. Изделия Вегели редки и ценятся коллекционерами.",
+      "dating_ru": "Буква W без скипетра указывает на годы мануфактуры Вегели — 1751–1757, то есть раньше 1763 года, когда Фридрих II взял производство в казну. Музейные предметы с этой маркой датированы около 1754–1757 годов.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы 1751–1757 дают antique-marks.com и theoldstuff.com; они совпадают с годами мануфактуры (привилегия 1751 года, продажа запасов Гоцковскому в 1757 году — немецкая Википедия). Датированные музейные предметы с W — около 1754 (Кунстгевербемузеум) и около 1755–1757 (V&A). Производство, вероятно, началось позже получения привилегии, поэтому начало периода отмечено как приблизительное.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "antique_marks",
+          "locator": "список марок, первый пункт",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "1751 to 1757 -- while Wegely owned Berlin porcelain products were marked with the initial 'W' in blue under glaze."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, стр. 2 (?start=20), подпись «Wegely mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "1751 - 1757 Wegely W mark"
+        },
+        {
+          "source": "vam_o300415",
+          "locator": "Summary; Marks and inscriptions: 'W'",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Teapot with cover and stand of hard-paste porcelain painted in dark blue, Wegely's factory, Berlin, ca. 1755-57"
+        },
+        {
+          "source": "vam_o333138",
+          "locator": "Marks and inscriptions; Summary",
+          "supports": [
+            "inscription",
+            "placement",
+            "description",
+            "dating"
+          ],
+          "quote": "'W' in underglaze blue at back of pedestal"
+        },
+        {
+          "source": "kgm_434966",
+          "locator": "описание предмета, Inv. Lg 698",
+          "supports": [
+            "placement",
+            "description",
+            "dating"
+          ],
+          "quote": "Bezeichnet ist die Figur an der Rückseite des Sockels mit einem unterglasurblauen \"W\" für Wegely und an der Unterseite eingepressten Ziffern: 23, 99, 3."
+        },
+        {
+          "source": "kgm_434966",
+          "locator": "описание предмета, датировка",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Bei den Wegely-Figuren handelt es sich jedoch um die frühesten Nachschöpfungen der französischen Vorbilder, sie entstanden bereits um 1754."
+        },
+        {
+          "source": "enwiki",
+          "locator": "раздел History",
+          "supports": [
+            "description"
+          ],
+          "quote": "Today, the porcelain pieces from the early days marked with a W for Wegely and a G for Gotzkowsky are rare and collector's items."
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1751–1757; источники проверяющего: antique-marks.com, collections.vam.ac.uk, theoldstuff.com.",
+      "outside_active_years": "Марка предшественника — берлинской мануфактуры Вегели (привилегия 1751 года, запасы проданы Гоцковскому в 1757 году). Королевской мануфактурой производство стало в 1763 году."
+    },
+    {
+      "slug": "bukva-g-gotskovskogo-1761-1763",
+      "name_ru": "Буква G мануфактуры Гоцковского",
+      "inscription_text": "G",
+      "inscription_translation_ru": "инициал фамилии владельца — Иоганн Эрнст Гоцковский (Gotzkowsky)",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1761,
+      "year_to": 1763,
+      "is_approximate": false,
+      "period_text": "мануфактура Гоцковского",
+      "confidence": "high",
+      "placement_ru": null,
+      "description_ru": "Заглавная латинская буква G — знак мануфактуры берлинского купца Иоганна Эрнста Гоцковского, второй попытки наладить производство фарфора в Берлине. По справочнику antique-marks.com, букву наносили синей краской под глазурью, как и W у Вегели. В собрании Музея Виктории и Альберта буква G есть на кофейнике и на чайной чашке, датированных 1761–1763 годами. Знак отличается от W мануфактуры Вегели только буквой, а от королевских марок — отсутствием скипетра. Модели времён Гоцковского продолжали формовать и после 1763 года: инвентарная запись Кунстгевербемузеума описывает такую фигуру с синим скипетром и буквой G одновременно.",
+      "dating_ru": "Одна буква G без скипетра указывает на 1761–1763 годы. Если рядом стоит скипетр, предмет сделан уже на Королевской мануфактуре (после 1763 года) по модели времён Гоцковского.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Способ нанесения расходится: antique-marks.com пишет о синей подглазурной букве, а инвентарная запись Кунстгевербемузеума (Inv. S 1538) называет G «штемпельной маркой» рядом с синим скипетром. V&A приводит только саму букву 'G' без указания способа.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "antique_marks",
+          "locator": "список марок, второй пункт",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "1761 to 1763 -- while Gotzkowsky was in command, Berlin porcelain was marked with the initial 'G' in blue under glaze."
+        },
+        {
+          "source": "vam_o347077",
+          "locator": "Marks and inscriptions; Summary",
+          "supports": [
+            "inscription",
+            "years"
+          ],
+          "quote": "Coffee pot and cover of hard-paste porcelain painted in colours and gilded, Gotzkowsky's porcelain factory, Berlin, 1761-1763."
+        },
+        {
+          "source": "vam_o347057",
+          "locator": "Marks and inscriptions; Summary",
+          "supports": [
+            "inscription",
+            "years"
+          ],
+          "quote": "Tea cup of hard-paste porcelain painted with enamels and gilded, Gotzkowsky's porcelain factory, Berlin, 1761-1763."
+        },
+        {
+          "source": "kgm_1647419",
+          "locator": "инвентарная запись, Inv. S 1538",
+          "supports": [
+            "dating",
+            "description"
+          ],
+          "quote": "Berlin nach 1763 Blaumarke: gezeichnetes Zepter Stempelmarke gezeichnetes G und eine Kerbe Modell der Gotzkowski-Zeit"
+        },
+        {
+          "source": "enwiki",
+          "locator": "раздел History",
+          "supports": [
+            "description"
+          ],
+          "quote": "Today, the porcelain pieces from the early days marked with a W for Wegely and a G for Gotzkowsky are rare and collector's items."
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1761–1763; источники проверяющего: antique-marks.com, collections.vam.ac.uk. У V&A есть и кофейник Гоцковского 1761–1763 с «G» золотом (O347077): буква встречается не только кобальтом под глазурью.",
+      "outside_active_years": "Марка предшественника — мануфактуры Гоцковского. В 1763 году её взял в казну Фридрих II; с этого года считается история KPM."
+    },
+    {
+      "slug": "skipetr-kobaltom-1763-1837",
+      "name_ru": "Скипетр кобальтом под глазурью (без букв)",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "scepter"
+      ],
+      "year_from": 1763,
+      "year_to": 1837,
+      "is_approximate": false,
+      "period_text": "ранний королевский период",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия; у фигур — на основании. Рядом часто есть оттиснутые в массе знаки формовщиков и цифры.",
+      "description_ru": "Вертикальный скипетр — знак из герба курфюршества Бранденбург, который Фридрих II дал мануфактуре в 1763 году. Скипетр рисовали кобальтом по обожжённому черепку до глазурования, поэтому марка лежит под глазурью и не стирается. Ранние марки заметно различаются по рисунку: их наносили кистью ученики, и рука у всех была разная. По antique-marks.com, у скипетра этого периода поперечина горизонтальная. Букв KPM под скипетром ещё нет. На расписных предметах с 1803 года рядом появляется отдельная живописная марка. По немецкой Википедии, фарфор второго сорта отмечают шлифовальным штрихом по скипетру; на блюде 1768 года из Демминского музея рядом со скипетром виден след сошлифованной марки.",
+      "dating_ru": "Синий скипетр без букв под ним относит предмет к 1763–1837 годам: в 1837 году к скипетру добавили буквы KPM. Если на расписном предмете нет живописной марки, Демминский музей датирует его временем до 1803 года. Красная держава с K.P.M. рядом указывает на роспись не ранее 1832 года.",
+      "fakes_ru": null,
+      "confusions_ru": "Фабрика Кристера в Вальденбурге (Силезия) с 1830-х годов подражала берлинской марке, ставя вместо скипетра простую вертикальную черту. Похожие на скипетр KPM марки использовали также фабрики Шумана в берлинском Моабите и Шмайссера в Айзенберге.",
+      "notes_ru": "Antique-marks.com и theoldstuff.com делят период на подпериоды с разным рисунком скипетра (1763–1780, 1780–1790, 1790–1800 и т. д.), но описания этих рисунков в открытых источниках нет — по ним не датируем. Английская Википедия пишет, что поначалу на расписном фарфоре марку ставили коричневой краской; другим источником это не подтверждено. Демминский музей в одной записи (Inv. 2025-HV-004) датирует скипетр с KPM уже 1832–1840 годами — расходится с общепринятой границей 1837 года. Конец периода, 1837 год, при перепроверке подтвердился только одним открытым справочником; музейного источника с этой границей не нашлось.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "kpm_stamp",
+          "locator": "статья, раздел о скипетре",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "When Friedrich the Great purchased the manufactory from the Berlin merchant Johann Ernst Gotzkowsky more than 255 years ago, he literally left his mark on the porcelain."
+        },
+        {
+          "source": "kpm_stamp",
+          "locator": "статья, раздел о скипетре",
+          "supports": [
+            "description"
+          ],
+          "quote": "If the porcelain piece passes the test after the bisque firing, the scepter is applied to the porcelain with blue underglaze paint. Only then is it glazed and fired a second time"
+        },
+        {
+          "source": "kpm_stamp",
+          "locator": "статья, раздел об изменениях марки",
+          "supports": [
+            "description"
+          ],
+          "quote": "The slight variations in the early days were mainly due to the apprentices, who applied the logo with a brush"
+        },
+        {
+          "source": "antique_marks",
+          "locator": "список марок, третий пункт",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1763 to 1837 -- Berlin porcelain was marked with the sceptre mark in blue under glaze. The Berlin sceptre mark was introduced when Frederick the Great bought the factory. In this period the sceptre was shown with a horizontal bar."
+        },
+        {
+          "source": "enwiki",
+          "locator": "раздел Sceptre",
+          "supports": [
+            "years"
+          ],
+          "quote": "In 1837, the letters KPM were added to protect the brand from counterfeits."
+        },
+        {
+          "source": "vam_o347076",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "A sceptre, in underglaze blue"
+        },
+        {
+          "source": "demmin_3933347",
+          "locator": "описание предмета, Inv. KD2917 (1768)",
+          "supports": [
+            "placement",
+            "description"
+          ],
+          "quote": "Auf der Unterseite unterglasurblaue Zeptermarke, links daneben Schleifspur einer ausgeschliffenen Marke (mutmaßlich ebenfalls eine Zeptermarke)"
+        },
+        {
+          "source": "demmin_3955474",
+          "locator": "описание предмета, Inv. KD3181",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Markiert ist das Stück auf der Unterseite mit unterglasurblauer Zeptermarke (ohne Malereimarke, daher vor 1803)"
+        },
+        {
+          "source": "demmin_3922536",
+          "locator": "описание предмета, Inv. 2025-HV-003 (1836)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Auf der Unterseite die unterglasurblaue Zeptermarke (verwendet ca. 1830–1840)"
+        },
+        {
+          "source": "dewiki",
+          "locator": "раздел «Zeptermarke»",
+          "supports": [
+            "description"
+          ],
+          "quote": "Porzellane der zweiten Sortierung werden mit einem Schleifstrich auf dem Zepter markiert und grundsätzlich nicht bemalt."
+        },
+        {
+          "source": "kpm_stamp",
+          "locator": "статья, раздел «The painting marks»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Since 1803, decorated porcelain has also been marked with a painting mark."
+        },
+        {
+          "source": "pmm_krister",
+          "locator": "история фабрики Кристера",
+          "supports": [
+            "description"
+          ],
+          "quote": "Straight from the start Krister tried to catch customers by imitating the item style and base mark of the Königliche Porzellan-Manufaktur (KPM) in Berlin. Being very cautious, he decided to use a simple vertical bar instead of a sceptre."
+        },
+        {
+          "source": "pmm_eisenberg",
+          "locator": "история фабрики Шмайссера",
+          "supports": [
+            "description"
+          ],
+          "quote": "they later also used a mark similar to the K.P.M. Berlin scepter mark. The version used by Schmeisser however is also very similar to the one used by the Schumann factory from Berlin-Moabit."
+        },
+        {
+          "source": "demmin_3961536",
+          "locator": "описание предмета, Inv. 2025-HV-004",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Die Kombination der unterglasurblauen Zeptermarke mit der Buchstabenfolge “KPM” und dem ab 1832 eingeführten roten Reichsapfel belegt die vollständige Ausformung und Dekoration in der Berliner Manufaktur zwischen 1832 und ca. 1840."
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1763–1837; источники проверяющего: antique-marks.com, theoldstuff.com. Начало 1763 (покупка мануфактуры Фридрихом II) бесспорно, подтверждается и сайтом KPM. Конец 1837 — только по antique-marks (появление букв KPM под скипетром); theoldstuff даёт подварианты по десятилетиям. Музейного источника с границей 1837 не найдено."
+    },
+    {
+      "slug": "krasnaya-derzhava-kpm-s-1832",
+      "name_ru": "Живописная марка: держава над K.P.M.",
+      "inscription_text": "K.P.M.",
+      "inscription_translation_ru": "Königliche Porzellan-Manufaktur — Королевская фарфоровая мануфактура",
+      "inscription_translit": null,
+      "mark_type": "stamp",
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "cross",
+        "monogram"
+      ],
+      "year_from": 1832,
+      "year_to": null,
+      "is_approximate": false,
+      "period_text": "живописная марка (Malereimarke)",
+      "confidence": "medium",
+      "placement_ru": "Надглазурный штамп на дне рядом со скипетром или под ним; иногда — в ободке ножки.",
+      "description_ru": "Держава — шар с крестом наверху — над буквами K.P.M., оттиснутая красной (железной красной) краской поверх глазури. Это не знак фабрики, а живописная марка: её ставят на предмет, расписанный на самой мануфактуре, обычно рядом с синим подглазурным скипетром. По официальному сайту KPM, цвет державы говорит о виде декора: красная — цветочная роспись, а также раскрашенные фигуры и пейзажи; зелёная — декор без цветов (золотой или платиновый край, монограммы); синяя — краски большого огня; чёрная — печатный декор. Живописными марками мануфактура отмечает расписной фарфор с 1803 года, но форма державы с K.P.M. в источниках появляется с 1832 года.",
+      "dating_ru": "Красная держава с K.P.M. рядом со скипетром без букв или со скипетром над KPM указывает на роспись не ранее 1832 года. Сама по себе держава эпоху не определяет: её ставят и сегодня, поэтому датируют по подглазурной марке рядом. Theoldstuff.com выделяет вариант 1832–1892 годов и отдельный более поздний рисунок.",
+      "fakes_ru": "По немецкой Википедии, живописная марка подтверждает подлинность росписи: расписанный предмет без державы, за немногими исключениями, расписан не на мануфактуре. Исключения перечисляет официальный сайт: например, ручки столовых приборов и декоративные тарелки с неглазурованным дном получают только скипетр.",
+      "confusions_ru": null,
+      "notes_ru": "Начало периода — 1832 год — дают Демминский музей и theoldstuff.com; antique-marks.com подписывает изображение этой марки «Berlin KPM Mark 1832». Официальный сайт пишет о живописных марках с 1803 года, не уточняя их вида в ранний период. Конечной даты нет: держава используется и сейчас, но её рисунок менялся (theoldstuff.com: вариант 1832–1892, красная марка до 1992 года, современная — с 1993 года); эти подпериоды подтверждены только одним вторичным источником.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "demmin_3961536",
+          "locator": "описание предмета, Inv. 2025-HV-004",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "darunter aufglasurrot gestempelter Reichsapfel über “K.P.M.” (Malereimarke für Blumendekor)"
+        },
+        {
+          "source": "demmin_3961536",
+          "locator": "описание предмета, Inv. 2025-HV-004",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Die Kombination der unterglasurblauen Zeptermarke mit der Buchstabenfolge “KPM” und dem ab 1832 eingeführten roten Reichsapfel belegt die vollständige Ausformung und Dekoration in der Berliner Manufaktur zwischen 1832 und ca. 1840."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, стр. 1, подпись «KPM red mark»",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "KPM 1832 - 1892 red decoration mark"
+        },
+        {
+          "source": "antique_marks",
+          "locator": "изображение berlin-1832-on.jpg, подпись (alt)",
+          "supports": [
+            "years"
+          ],
+          "quote": "Berlin KPM Mark 1832"
+        },
+        {
+          "source": "kpm_stamp",
+          "locator": "статья, раздел «The painting marks»",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Since 1803, decorated porcelain has also been marked with a painting mark. Today, this stamp, in the form of an imperial orb, is usually placed next to the scepter."
+        },
+        {
+          "source": "kpm_stamp",
+          "locator": "статья, раздел «The painting marks», Red",
+          "supports": [
+            "description"
+          ],
+          "quote": "Red: A red imperial orb marks the porcelains decorated with floral paintings. However, colored figures and landscape paintings also receive the red stamp."
+        },
+        {
+          "source": "kpm_stamp",
+          "locator": "статья, раздел «The painting marks», Green",
+          "supports": [
+            "description"
+          ],
+          "quote": "If porcelain pieces are decorated without floral painting, for example with a gold or platinum border, color decorations or monograms, the imperial orb is stamped in green."
+        },
+        {
+          "source": "kpm_stamp",
+          "locator": "статья, раздел «Exceptions»",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Cutlery handles and decorative plates whose underside is not glazed are also only marked with the sceptre."
+        },
+        {
+          "source": "dewiki",
+          "locator": "раздел «Malereimarken»",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Befindet sich kein Reichsapfel auf dem Porzellan, wurde das Stück mit wenigen Ausnahmen [ 21 ] nicht in der Manufaktur bemalt."
+        },
+        {
+          "source": "vam_o344433",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "A sceptre in blue and 'KPM' (Königliche Porzellan Manufaktur) in blue, and benearth an orb and 'KPM' in red"
+        },
+        {
+          "source": "demmin_3933355",
+          "locator": "описание предмета, Inv. KD2934a",
+          "supports": [
+            "placement"
+          ],
+          "quote": "darunter die aufglasurrote Malermarke mit dem Reichsapfel über “K.P.M.”"
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1832–н. в.; источники проверяющего: antique-marks.com, kpm-berlin.com, theoldstuff.com. 1832 дают только theoldstuff и подпись к картинке antique-marks (саму картинку открыть не удалось, соответствие «1832 = красная держава над K.P.M.» глазами не проверено). Сайт KPM говорит о живописных марках с 1803, без описания формы. Christie's lot 4000544 (сервиз ок. 1844–1870) упоминает «PRINTED IRON-RED ORB AND KPM MARKS» — марка точно в ходу в середине XIX в. Ранний рисунок theoldstuff ограничивает 1892 годом; красная держава с KPM в целом используется до сих пор."
+    },
+    {
+      "slug": "skipetr-nad-kpm-1837-1844",
+      "name_ru": "Скипетр над буквами KPM",
+      "inscription_text": "KPM",
+      "inscription_translation_ru": "Königliche Porzellan-Manufaktur — Королевская фарфоровая мануфактура",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "scepter",
+        "monogram"
+      ],
+      "year_from": 1837,
+      "year_to": 1844,
+      "is_approximate": false,
+      "period_text": null,
+      "confidence": "medium",
+      "placement_ru": "На дне: синий скипетр, под ним синие буквы KPM; ниже или рядом часто стоит красная держава с K.P.M.",
+      "description_ru": "Синий подглазурный скипетр, под которым теми же синими чернилами напечатаны буквы KPM — сокращение названия Королевской фарфоровой мануфактуры. Буквы добавили к скипетру, чтобы защитить знак от подделок. На расписных предметах этого времени под маркой обычно стоит красная надглазурная держава с K.P.M., а рядом — мелкие знаки живописца и оттиснутые цифры формовщика. Важно не путать синие подглазурные буквы KPM под скипетром с красными K.P.M. под державой — это разные марки.",
+      "dating_ru": "Скипетр с синими буквами KPM под ним датирует изготовление 1837–1844 годами. В конце 1844 года вместо скипетра в марку ввели орла, так что предмет с этой маркой не позже 1844 года.",
+      "fakes_ru": null,
+      "confusions_ru": "Фабрика Кристера в Вальденбурге тоже ставила буквы KPM (Krister Porzellan Manufaktur) — под вертикальной чертой вместо скипетра — и отстояла их в суде против берлинской мануфактуры. Черта без навершия и поперечин отличает вальденбургскую марку.",
+      "notes_ru": "Годы 1837–1844 дают Демминский музей («Markenperiode 1837–1844»), V&A (чашка с такой маркой датирована 1837–1844), antique-marks.com и theoldstuff.com; английская Википедия называет 1837 год. Расхождение: в записи Демминского музея Inv. 2025-HV-004 скипетр с KPM и красная держава датированы 1832 — около 1840 года. Аукционный дом Stahl показывает эту марку на блюдце, датированном около 1844–1847 годов, — марка могла встречаться и после 1844 года.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "demmin_3933355",
+          "locator": "описание предмета, Inv. KD2934a",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "unterglasurblaue Manufakturmarke mit dem Zepter über dem Schriftzug “KPM” (Markenperiode 1837–1844)"
+        },
+        {
+          "source": "antique_marks",
+          "locator": "список марок",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "1837 to 1844 -- the initials 'KPM' were added to the Berlin sceptre mark (KPM stands for Königliche Porzellan Manufaktur')."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, стр. 1",
+          "supports": [
+            "years"
+          ],
+          "quote": "1837 - 1844 KPM scepter mark"
+        },
+        {
+          "source": "enwiki",
+          "locator": "раздел Sceptre",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "In 1837, the letters KPM were added to protect the brand from counterfeits."
+        },
+        {
+          "source": "vam_o345782",
+          "locator": "Marks and inscriptions; дата 1837-1844",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "'KPM' under a royal orb"
+        },
+        {
+          "source": "vam_o277534",
+          "locator": "Marks and inscriptions (ca. 1840)",
+          "supports": [
+            "description",
+            "inscription"
+          ],
+          "quote": "A sceptre above 'KPM', printed in blue"
+        },
+        {
+          "source": "pmm_krister",
+          "locator": "история фабрики Кристера",
+          "supports": [
+            "description"
+          ],
+          "quote": "When KPM Berlin shortly afterwards added the initials \"KPM\" to their mark, Krister also added these letters (for Krister Porzellan Manufaktur ) and successfully defended them even after the KPM Berlin tried to stop him via court decision."
+        },
+        {
+          "source": "pmm_krister",
+          "locator": "история фабрики Кристера",
+          "supports": [
+            "dating"
+          ],
+          "quote": "From the end of 1844 onwards, the KPM Berlin changed the strategy and introduced the imperial eagle with sceptre and orb over the initials 'KPM'."
+        },
+        {
+          "source": "demmin_3961536",
+          "locator": "описание предмета, Inv. 2025-HV-004",
+          "supports": [
+            "years"
+          ],
+          "quote": "Die Kombination der unterglasurblauen Zeptermarke mit der Buchstabenfolge “KPM” und dem ab 1832 eingeführten roten Reichsapfel belegt die vollständige Ausformung und Dekoration in der Berliner Manufaktur zwischen 1832 und ca. 1840."
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1837–1844; источники проверяющего: antique-marks.com, auktionshaus-stahl.de, theoldstuff.com. Два справочника сходятся на 1837–1844. Аукцион Stahl показывает скипетр над KPM на блюдце ок. 1844–1847 (в паре с чашкой с орлом): марка могла встречаться и после 1844. theoldstuff также даёт «KPM scepter 1830 - 1840 mark»; Kovels (по выдаче поиска, страница не открылась) — «initials used in mark, 1823-1847», не проверено."
+    },
+    {
+      "slug": "orel-nad-kpm-1844-1847",
+      "name_ru": "Орёл со скипетром и державой над KPM",
+      "inscription_text": "KPM",
+      "inscription_translation_ru": "Königliche Porzellan-Manufaktur — Королевская фарфоровая мануфактура",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "eagle",
+        "scepter",
+        "monogram"
+      ],
+      "year_from": 1844,
+      "year_to": 1847,
+      "is_approximate": false,
+      "period_text": null,
+      "confidence": "low",
+      "placement_ru": null,
+      "description_ru": "Синяя подглазурная марка, в которой место скипетра занимает прусский орёл, держащий скипетр и державу; под орлом — буквы KPM. Официальный сайт мануфактуры объясняет появление орла волной подражаний в XIX веке: королевский герб должен был подчеркнуть, что фарфор королевский. От круглой печати 1847–1870 годов эта марка отличается отсутствием кольца с надписью: орёл стоит прямо над буквами.",
+      "dating_ru": "Орёл над буквами KPM без кольцевой надписи указывает на 1844–1847 годы. Sotheby's датирует супницу с такой маркой около 1844–1847 годов.",
+      "fakes_ru": "Antique-marks.com предупреждает: эту марку недавно использовала неустановленная фабрика на плохо отформованном и небрежно расписанном фарфоре. Качество формы и росписи здесь важнее самой марки.",
+      "confusions_ru": "Орла над KPM ставили и другие фабрики: Кристер в Вальденбурге — орла без скипетра и державы (марки 1845–1870 годов часто нарочно размыты), фабрика в Кёнигсцельте — орла со скипетром и державой и тоже с буквами KPM. Отдельно встречается орёл с державой и скипетром над MADE IN GERMANY, в том числе оттиснутый на расписных пластинах; его производитель не установлен, и к берлинской мануфактуре он не относится.",
+      "notes_ru": "Все источники с годами вторичные, но независимо друг от друга сходятся: antique-marks.com — 1844–1847, Porcelain Marks & More — «с конца 1844 года», Sotheby's — предмет около 1844–1847. Официальный сайт KPM и английская Википедия упоминают орла в марке без точных лет. Музейного предмета с этой маркой не нашли.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "antique_marks",
+          "locator": "список марок",
+          "supports": [
+            "years",
+            "description",
+            "fakes"
+          ],
+          "quote": "1844 to 1847 -- the sceptre in the above mark was replaced by an eagle holding a sceptre and a globe. Be aware of objects offered with this type of mark as it was recently used by an unknown factory producing porcelain which is poorly modelled and badly decorated."
+        },
+        {
+          "source": "pmm_krister",
+          "locator": "история фабрики Кристера",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "From the end of 1844 onwards, the KPM Berlin changed the strategy and introduced the imperial eagle with sceptre and orb over the initials 'KPM'. Krister followed up with an own version of the mark, omitting the scepter and orb."
+        },
+        {
+          "source": "pmm_krister",
+          "locator": "марка 0207-009-01-05",
+          "supports": [
+            "description"
+          ],
+          "quote": "Used between 1845 and 1870. This type is often very blurred, presumably on purpose, making it hard to hold apart KPM Berlin and Krister marks."
+        },
+        {
+          "source": "sothebys_2014_477",
+          "locator": "описание лота 477",
+          "supports": [
+            "dating",
+            "description"
+          ],
+          "quote": "KPM eagle mark in underglaze-blue."
+        },
+        {
+          "source": "sothebys_2014_477",
+          "locator": "заголовок лота 477",
+          "supports": [
+            "dating"
+          ],
+          "quote": "A KPM lettuce tureen and cover circa 1844-47"
+        },
+        {
+          "source": "kpm_stamp",
+          "locator": "статья, раздел об изменениях марки",
+          "supports": [
+            "description"
+          ],
+          "quote": "the Prussian eagle was used to evoke royal authority."
+        },
+        {
+          "source": "enwiki",
+          "locator": "раздел Sceptre",
+          "supports": [
+            "description"
+          ],
+          "quote": "A few years later, the royal Prussian eagle became part of the trademark."
+        },
+        {
+          "source": "pmm_m090639",
+          "locator": "комментарий к марке M090639",
+          "supports": [
+            "description"
+          ],
+          "quote": "An eagle with orb and sceptre is of course often claimed to be either KPM Berlin or Porzellanfabrik Königszelt ; those however both came with the letters \"KPM\"."
+        },
+        {
+          "source": "pmm_m090639",
+          "locator": "комментарий к марке M090639",
+          "supports": [
+            "description"
+          ],
+          "quote": "The version shown here is (as far as I know) never was positively identified and can also be found as impressed version, especially often on decorated porcelain plaques which come with the same nonsensical claims of manufacture."
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1844–1847; источники проверяющего: antique-marks.com, auktionshaus-stahl.de. antique-marks предупреждает о современных подделках с этой маркой. Датировка аукциона Stahl, вероятно, сама выведена из марки, поэтому независимость второго источника ограничена."
+    },
+    {
+      "slug": "pechat-s-orlom-1847-1870",
+      "name_ru": "Круглая печать с прусским орлом (Pfennigmarke)",
+      "inscription_text": "KOENIGLICHE PORZELLAN MANUFAKTUR",
+      "inscription_translation_ru": "Королевская фарфоровая мануфактура",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "eagle",
+        "scepter"
+      ],
+      "year_from": 1847,
+      "year_to": 1870,
+      "is_approximate": false,
+      "period_text": "«пфенниговая» марка",
+      "confidence": "medium",
+      "placement_ru": "На дне; с 1849 года — под синим скипетром. На расписных предметах рядом стоит красная держава с KPM.",
+      "description_ru": "Круглая синяя подглазурная печать, похожая на монету: в центре прусский орёл, по кругу — надпись с названием Королевской фарфоровой мануфактуры. В немецкой литературе её называют «пфенниговой маркой» (Pfennigmarke). Сначала печать ставили одну, затем под синим скипетром: скипетр сверху, круглая печать под ним. На расписных предметах рядом бывает красная надглазурная держава с буквами KPM. Написание надписи в источниках разное: V&A приводит «KOENIGLICHE PORZELLAN MANUFAKTUR», antique-marks.com — сокращённое «KOENIGL. PORZELLAN MANUFAKTUR». От орла над KPM 1844–1847 годов печать отличается кольцом с надписью вокруг орла.",
+      "dating_ru": "Печать с орлом указывает на 1847–1870 годы. Печать под скипетром, по Демминскому музею, вводят с 1849 года, и в 1870 году её сменяет держава — так что сочетание «скипетр над печатью» датирует предмет 1849–1870 годами. Печать без скипетра theoldstuff.com относит к 1847–1849 годам.",
+      "fakes_ru": null,
+      "confusions_ru": "Берлинская фабрика Ф. А. Шумана в Моабите тоже ставила синюю подглазурную марку с орлом — с буквами SPM или FAS — и «пфенниговую» марку синего или хромово-зелёного цвета (по собранию Музея Митте, 1864–1880 годы). Буквы SPM или FAS под орлом и хромово-зелёный цвет указывают на Шумана; синюю «пфенниговую» марку Шумана сверяйте с изображениями в справочнике.",
+      "notes_ru": "Конечный год расходится: theoldstuff.com датирует печать с орлом 1847–1849 годами, antique-marks.com — 1847–1870 (подписи изображений: «Seal Mark» 1847–1849 и «Seal Mark with Sceptre» 1849–1870), Демминский музей — печать под скипетром с 1849 по 1870 год. Тарелка V&A с такой печатью датирована около 1853 года, лот Sotheby's с «Pfennigmarke» — около 1847–1849. Начальный год 1847 подтверждают только вторичные источники.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "demmin_4378106",
+          "locator": "описание предмета, Inv. 2025-TR-027",
+          "supports": [
+            "years",
+            "dating",
+            "placement"
+          ],
+          "quote": "Auf der Unterseite des Standbodens befindet sich die unterglasurblaue Herstellermarke der KPM Berlin (Zepter), darunter die ebenfalls unterglasurblaue sogenannte Pfennigmarke (preußischer Adler)."
+        },
+        {
+          "source": "demmin_4378106",
+          "locator": "описание предмета, Inv. 2025-TR-027",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "wobei sich die Entstehungszeit durch die Verwendung der ab 1849 eingeführten und 1870 durch den Reichsapfel abgelösten Pfennigmarke exakt eingrenzen lässt."
+        },
+        {
+          "source": "vam_o228449",
+          "locator": "Marks and inscriptions (ca. 1853)",
+          "supports": [
+            "inscription",
+            "description",
+            "dating"
+          ],
+          "quote": "Marked with a Prussian eagle within a band inscribed 'KOENIGLICHE PORZELLAN MANUFAKTUR'"
+        },
+        {
+          "source": "antique_marks",
+          "locator": "список марок",
+          "supports": [
+            "years",
+            "description",
+            "inscription"
+          ],
+          "quote": "1847 to 1870 -- a circular seal was used for marking purposes. It depicted the eagle as already described and surrounded by 'KOENIGL. PORZELLAN MANUFAKTUR'"
+        },
+        {
+          "source": "antique_marks",
+          "locator": "изображение berlin-1849-70.jpg, подпись (alt)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Berlin Seal Mark with Sceptre 1849"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, стр. 1",
+          "supports": [
+            "years"
+          ],
+          "quote": "Koenigliche Porzellan Manufaktur eagle 1847 - 1849 mark"
+        },
+        {
+          "source": "sothebys_2007_54",
+          "locator": "описание лота 54",
+          "supports": [
+            "dating",
+            "description"
+          ],
+          "quote": "eagle mark (Pfennigmarke) in underglaze-blue, orb and \"KPM\" stencilled in iron-red"
+        },
+        {
+          "source": "sothebys_2007_54",
+          "locator": "заголовок лота 54",
+          "supports": [
+            "dating"
+          ],
+          "quote": "A pair of Berlin chargers circa 1847-49"
+        },
+        {
+          "source": "mitte_1810383",
+          "locator": "описание собрания, Inv. K-Schum 1",
+          "supports": [
+            "description"
+          ],
+          "quote": "Kanne und Stövchen haben auf der Unterseite eine blaue Unterglasurmarke: Adlermotiv, darunter die Großbuchstaben \"SPM\" (Markentafel Nr. 3 nach Ponert 1993)"
+        },
+        {
+          "source": "mitte_1810383",
+          "locator": "описание собрания, Inv. K-Schum 1",
+          "supports": [
+            "description"
+          ],
+          "quote": "Alle Objekte haben dieselbe Unterglasurmarke: Pfennigmarke in Blau oder Chromgrün (Markentafel Nr. 6 nach Ponert 1993) und können von 1864 bis 1880 datiert werden."
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1847–1870; источники проверяющего: antique-marks.com, theoldstuff.com. Расхождение по концу: antique-marks — круглая печать 1847–1870, но в его же таблице она делится на печать 1847–1849 и печать со скипетром 1849–1870; theoldstuff даёт для печати с орлом только 1847–1849. Christie's lot 4000544 (сервиз «CIRCA 1844-1870 ... PRINTED PRUSSIAN EAGLE AND KPM MARKS») границ не уточняет. Название «Pfennigmarke» ни в одном открытом источнике не встретилось."
+    },
+    {
+      "slug": "skipetr-kobaltom-1870-1945",
+      "name_ru": "Скипетр кобальтом (королевский и государственный период)",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "scepter"
+      ],
+      "year_from": 1870,
+      "year_to": 1945,
+      "is_approximate": true,
+      "period_text": "до эвакуации в Зельб",
+      "confidence": "medium",
+      "placement_ru": "На дне; рядом на расписных предметах — живописная держава с KPM, знаки живописца, оттиснутые номера модели.",
+      "description_ru": "После отказа от печати с орлом мануфактура вернулась к одному синему подглазурному скипетру. По antique-marks.com, у скипетра этого периода поперечина диагональная, а не горизонтальная, как до 1837 года. Музейные описания предметов 1903–1914 годов называют синий скипетр и рядом — отдельную живописную державу с буквами KPM; на предметах второго сорта под скипетром процарапан или прошлифован штрих. В музейных описаниях встречаются также номер модели и буквенный знак года (Jahresbuchstabe). После 1918 года, когда мануфактура стала государственной, знак не изменили: скипетр и буквы KPM сохранили.",
+      "dating_ru": "Синий скипетр без кольцевой печати под ним и рядом держава с KPM — признаки изделия после 1870 года. Отличить королевский период от государственного (после 1918 года) по скипетру нельзя: смотрите на модель, декор, дополнительные знаки. Знак второго сорта — штрих под скипетром или по нему.",
+      "fakes_ru": null,
+      "confusions_ru": "Кранихфельдская фарфоровая мануфактура Рейнхарда Роте в 1903–1910 годах оттискивала KPM под стилизованным скипетром; суд по иску берлинской мануфактуры признал марку обманной, и фабрика закрылась в 1910 году.",
+      "notes_ru": "Начало периода — 1870 год — дают antique-marks.com и theoldstuff.com; Демминский музей подтверждает, что в 1870 году сменили «пфенниговую» печать. Конец периода связан с эвакуацией в Зельб (с 1944 года — марка со «S») и не указан ни одним источником точно; antique-marks.com подписывает изображение 1870–1945. Расхождение: Музей замка Йевер описывает на блюдце около 1900 года «скипетр над KPM» синим под глазурью — возможно, буквы под скипетром в этот период тоже встречаются.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "antique_marks",
+          "locator": "список марок",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "From 1870 -- the Berlin Sceptre mark was re-introduced, but with a diagonal bar instead of the earlier horizontal one."
+        },
+        {
+          "source": "antique_marks",
+          "locator": "изображение berlin-1870-45.jpg, подпись (alt)",
+          "supports": [
+            "years"
+          ],
+          "quote": "Berlin Sceptre Mark 1870"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, стр. 1",
+          "supports": [
+            "years"
+          ],
+          "quote": "KPM Berlin scepter mark used from 1870 onwards"
+        },
+        {
+          "source": "demmin_4378106",
+          "locator": "описание предмета, Inv. 2025-TR-027",
+          "supports": [
+            "years"
+          ],
+          "quote": "wobei sich die Entstehungszeit durch die Verwendung der ab 1849 eingeführten und 1870 durch den Reichsapfel abgelösten Pfennigmarke exakt eingrenzen lässt."
+        },
+        {
+          "source": "dsm_2947202",
+          "locator": "описание предмета (1914)",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Auf der Unterseite befinden sich die Zeptermarke in Blau, der Reichsapfel mit Aufschrift \"KPM\", \"1914\", \"XII\", \"a\" und \"16\"."
+        },
+        {
+          "source": "dortmund_1436069",
+          "locator": "описание предмета, Inv. C 7302",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Am Boden: blaue Zeptermarke, Porzellan-Manufaktur Berlin, Modellnummer 7949, Jahresbuchstabe M (1912)"
+        },
+        {
+          "source": "dortmund_1436048",
+          "locator": "описание предмета (1903)",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Am Boden: blaue Zeptermarke, darunter geritzter Strich (2. Wahl)"
+        },
+        {
+          "source": "dewiki",
+          "locator": "раздел «Geschichte», 1918",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Mit dem Ende der Monarchie im Jahr 1918 wurde die KPM zur Staatlichen Porzellan-Manufaktur Berlin. Das Signet KPM und die Zeptermarke blieben allerdings erhalten."
+        },
+        {
+          "source": "lempertz",
+          "locator": "статья, первый абзац",
+          "supports": [
+            "dating"
+          ],
+          "quote": "the old electoral Brandenburg scepter was retained as the company’s signet"
+        },
+        {
+          "source": "pmm_kranichfeld",
+          "locator": "история фабрики",
+          "supports": [
+            "description"
+          ],
+          "quote": "A court case initiated by the KPM Berlin came to the conclusion that the only factory mark used by Rothe was created with intent to deceive and therefore illegal, leading to a huge fine which forced the factory to close in 1910."
+        },
+        {
+          "source": "pmm_kranichfeld",
+          "locator": "марка 0109-008-01-01",
+          "supports": [
+            "description"
+          ],
+          "quote": "Used between 1903 and 1910, impressed \"KPM\" underneath a stylized scepter."
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1870–1945; источники проверяющего: antique-marks.com, theoldstuff.com. Конец 1945 — только по таблице antique-marks (следующая позиция «1945-1962»); theoldstuff верхней границы не даёт. Внутри периода есть варианты: S.gr.P (Seger-Porzellan, 1882–1918 по antique-marks), военные марки 1914–1918, буква S (Зельб) с 1944."
+    },
+    {
+      "slug": "zelenaya-derzhava-kpm-1913-1992",
+      "name_ru": "Зелёная держава с KPM",
+      "inscription_text": "KPM",
+      "inscription_translation_ru": "Königliche Porzellan-Manufaktur — Королевская фарфоровая мануфактура",
+      "inscription_translit": null,
+      "mark_type": "stamp",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "cross",
+        "monogram"
+      ],
+      "year_from": 1913,
+      "year_to": 1992,
+      "is_approximate": false,
+      "period_text": "живописная марка",
+      "confidence": "medium",
+      "placement_ru": "Надглазурный штамп на дне рядом с синим подглазурным скипетром.",
+      "description_ru": "Держава с крестом над буквами KPM, оттиснутая зелёной краской поверх глазури, рядом с синим подглазурным скипетром. Это живописная марка: по официальному сайту мануфактуры, зелёную державу ставят на предметы с декором без цветочной росписи — золотым или платиновым краем, цветными плоскими декорами или монограммами. Так она отличается от красной державы, которой отмечают цветочную роспись, фигуры и пейзажи. На кофейнике формы «Курланд» в собрании замка Вернигероде — синий скипетр под глазурью и зелёная марка KPM на глазури.",
+      "dating_ru": "Зелёная держава с KPM указывает на предмет, расписанный (обычно золотом или простым декором) на мануфактуре в 1913–1992 годах. Внутри этого периода точнее датируют по подглазурной марке: скипетр, скипетр со «S» (Зельб) или поздние варианты.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы 1913–1992 дают Музей замка Вернигероде и theoldstuff.com; theoldstuff.com также подписывает отдельный рисунок «зелёной марки до 1992 года». Откуда взят начальный год 1913, источники не объясняют. Зелёную державу ставят и сегодня (официальный сайт); theoldstuff.com ограничивает рисунок с KPM 1992 годом.",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "wernigerode_160534",
+          "locator": "описание предмета, Inv. Kg 000350",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "gemarkt: Unterglasur blaues Zepter sowie auf Glasur grüne KPM Marke (nach 1913 bis 1992)"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, стр. 1",
+          "supports": [
+            "years"
+          ],
+          "quote": "Green KPM decoration mark used in the 1913 - 1992 period"
+        },
+        {
+          "source": "kpm_stamp",
+          "locator": "статья, раздел «The painting marks», Green",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "If porcelain pieces are decorated without floral painting, for example with a gold or platinum border, color decorations or monograms, the imperial orb is stamped in green."
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1913–1992; источники проверяющего: kpm-berlin.com, theoldstuff.com. Годы 1913–1992 даёт только theoldstuff (вторичный справочник, без ссылок). Сайт KPM и antique-marks объясняют значение зелёной державы (декор без цветочной росписи), но лет не дают. Независимого второго источника с годами не найдено."
+    },
+    {
+      "slug": "zheleznyy-krest-1914-1918",
+      "name_ru": "Железный крест рядом со скипетром",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "stamp",
+      "colors": [
+        "black",
+        "blue"
+      ],
+      "motifs": [
+        "cross",
+        "scepter"
+      ],
+      "year_from": 1914,
+      "year_to": 1918,
+      "is_approximate": true,
+      "period_text": "Первая мировая война",
+      "confidence": "medium",
+      "placement_ru": "На дне, рядом с синим подглазурным скипетром и красной державой с KPM.",
+      "description_ru": "Небольшой Железный крест — прусская военная награда — на дне рядом с обычными знаками мануфактуры: синим подглазурным скипетром и красной державой с буквами KPM. В описании тарелки с лесной земляникой и орехами из Музея Вольмирштедта (1914–1918) крест чёрный и стоит рядом со скипетром; theoldstuff.com знает также синий вариант креста. В собрании V&A крест («German cross») отмечен среди марок фигуры из свадебной процессии Адольфа Амберга вместе со скипетром, буквами KPM и державой.",
+      "dating_ru": "Железный крест на дне рядом со скипетром относит изготовление ко времени Первой мировой войны. Theoldstuff.com датирует чёрный крест 1914–1919, синий — 1915–1918 годами.",
+      "fakes_ru": null,
+      "confusions_ru": "Железный крест в росписи предмета — не марка: патриотическую посуду с таким декором в 1914–1916 годах выпускали и другие фабрики, например Rosenthal в Зельбе. Марка — только крест на дне рядом со скипетром.",
+      "notes_ru": "Расхождение: V&A датирует фигуру Адольфа Амберга с «German cross» среди марок 1913–1914 годами, то есть отчасти до войны; theoldstuff.com — чёрный крест 1914–1919, синий 1915–1918; Музей Вольмирштедта датирует тарелку с чёрным крестом 1914–1918. Способ нанесения креста (под или на глазури) источники не указывают.",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "wolmirstedt_104061",
+          "locator": "описание предмета, Inv. KG_6984 (1914–1918)",
+          "supports": [
+            "description",
+            "placement",
+            "years"
+          ],
+          "quote": "Auf der Rückseite ein roter Stempel: Reichskugel mit einem Kreuz, darunter stehen die Buchstaben: KPM. Daneben ein aufrechtstehendes kobaltblaues Zepter. Neben dem Zepter ein schwarzes Eisernes Kreuz."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, стр. 1",
+          "supports": [
+            "years"
+          ],
+          "quote": "Black cross KPM Berlin 1914 - 1919 mark"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, стр. 2 (?start=20)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Blue wartime KPM Berlin 1915 - 1918 mark"
+        },
+        {
+          "source": "vam_o9193",
+          "locator": "Marks and inscriptions; дата изготовления 1913-1914",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "German cross"
+        },
+        {
+          "source": "vam_o9193",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "Sceptre / KMP / orb"
+        },
+        {
+          "source": "rlp_41791",
+          "locator": "описание предмета",
+          "supports": [
+            "description"
+          ],
+          "quote": "Dekor: \"Eisernes Kreuz 1914\"; Prägestempel auf Boden der Tasse und der Untertasse: \"Rosenthal Selb Bavaria\""
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1914–1918; источники проверяющего: proantic.com, theoldstuff.com. Источники только вторичные и дилерские (theoldstuff, Proantic); музейного подтверждения не найдено. Расхождения: чёрный крест 1914–1919 (theoldstuff) против 1914–1918 (Proantic); синяя военная марка у theoldstuff — 1915–1918. Форум Collectors Weekly (не открывался) упоминает 1914–1917."
+    },
+    {
+      "slug": "skipetr-s-bukvoy-s-1944-1957",
+      "name_ru": "Скипетр с буквой S (производство в Зельбе)",
+      "inscription_text": "S",
+      "inscription_translation_ru": "Selb — баварский город, куда эвакуировали производство",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "scepter"
+      ],
+      "year_from": 1944,
+      "year_to": 1957,
+      "is_approximate": true,
+      "period_text": "эвакуация в Зельб",
+      "confidence": "low",
+      "placement_ru": "На дне, буква S — под скипетром.",
+      "description_ru": "Синий подглазурный скипетр с буквой S под ним. После разрушения берлинского завода бомбардировкой в ноябре 1943 года мануфактура работала в баварском Зельбе, и изделия этого производства отмечали буквой S при скипетре. Марка помогает отличить фарфор из Зельба от берлинского: theoldstuff.com приводит для берлинского производства 1945–1962 годов отдельный скипетр без буквы. На расписных предметах рядом стоит обычная живописная держава. Пишут о букве S все найденные справочники, но изображения марки в музейных описаниях не нашли.",
+      "dating_ru": "Буква S под скипетром указывает на производство в Зельбе в годы эвакуации — по немецкой и английской Википедии и theoldstuff.com, 1944–1957. Граница возвращения в Берлин спорная (см. заметки).",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы 1944–1957 дают немецкая и английская Википедия и theoldstuff.com; antique-marks.com описывает марку без лет. Официальный сайт KPM и статья Lempertz называют возобновление работы в Берлине 1955 годом (Lempertz: модель «Kruke» выпускали в Зельбе с ноября 1951, в Берлине — с ноября 1955), Википедия — 1957 годом. Был ли период одновременной работы двух площадок, источники не говорят.",
+      "sort_order": 110,
+      "sources": [
+        {
+          "source": "dewiki",
+          "locator": "раздел «Zeptermarke»",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "In den Jahren der Auslagerung der Produktion nach Selb von 1944 bis 1957 wurde dem Zepter ein S hinzugefügt."
+        },
+        {
+          "source": "enwiki",
+          "locator": "раздел Sceptre",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "In those years (1944–1957), the porcelain was marked with the letter “S” underneath the sceptre."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, стр. 2 (?start=20)",
+          "supports": [
+            "years"
+          ],
+          "quote": "KPM scepter S 1944 - 1957 mark used on porcelain manufactured in the Selb factory"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, стр. 1",
+          "supports": [
+            "description"
+          ],
+          "quote": "KPM Berlin 1945 - 1962 mark on items produced in Berlin"
+        },
+        {
+          "source": "antique_marks",
+          "locator": "список марок",
+          "supports": [
+            "description"
+          ],
+          "quote": "Berlin porcelain produced during this period is marked with the sceptre mark and the initial 'S'."
+        },
+        {
+          "source": "kpm_history",
+          "locator": "хронология, 1943–1955",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The Berlin State Porcelain Factory moved into exile in Selb, Bavaria."
+        },
+        {
+          "source": "lempertz",
+          "locator": "статья, подпись к вазе «Kruke»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "from November 1951 was produced in the outsourced plant in Serb, and from November 1955 in the extensively renovated main facility of the Berlin manufactory."
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1944–1957; источники проверяющего: Lempertz.com, chairish.com, theoldstuff.com. 1944–1957 дают theoldstuff и дилер Chairish (возможно, не независимо). Lempertz: после бомбёжки в ноябре 1943 производство эвакуировали в Зельб, в Берлине оно возобновилось с ноября 1955; 1stDibs (по выдаче поиска) — возвращение в 1957. Конец периода — 1955 или 1957."
+    },
+    {
+      "slug": "skipetr-nad-kpm-2000-2006",
+      "name_ru": "Скипетр над KPM (возвращённые буквы)",
+      "inscription_text": "KPM",
+      "inscription_translation_ru": "Königliche Porzellan-Manufaktur — Королевская фарфоровая мануфактура",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "scepter",
+        "monogram"
+      ],
+      "year_from": 2000,
+      "year_to": 2006,
+      "is_approximate": false,
+      "period_text": null,
+      "confidence": "low",
+      "placement_ru": "На дне.",
+      "description_ru": "Синий подглазурный скипетр с буквами KPM под ним. В 2000 году буквы KPM вернули в фабричную марку, и до 2007 года мануфактура ставила этот вариант; затем его сменила марка с удлинённым скипетром и более мелкими буквами. Внешне марка напоминает скипетр над KPM 1837–1844 годов, поэтому важны и другие признаки: современная живописная держава, модель и декор.",
+      "dating_ru": "Скипетр с KPM обычной длины на предмете с современной живописной маркой — 2000–2006 годы; если скипетр заметно длиннее, а буквы мельче — с 2007 года.",
+      "fakes_ru": null,
+      "confusions_ru": "Похожа на марку 1837–1844 годов «скипетр над KPM»; различайте по живописной марке, модели и декору.",
+      "notes_ru": "Годы дают только вторичные источники: немецкая Википедия («с 2000 года», новая марка «с 2007 года»), английская Википедия (буквы KPM вернули в 2000 году) и theoldstuff.com (2000–2006).",
+      "sort_order": 120,
+      "sources": [
+        {
+          "source": "dewiki",
+          "locator": "раздел «Zeptermarke»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Seit 2000 zeigt die Unterglasur-Marke ein blaues Zepter und darunter die Buchstaben KPM , die aktuelle Marke wird seit 2007 verwendet"
+        },
+        {
+          "source": "enwiki",
+          "locator": "раздел Sceptre",
+          "supports": [
+            "years"
+          ],
+          "quote": "In 2000, the letters KPM were reintroduced as part of the logo."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, стр. 1",
+          "supports": [
+            "years"
+          ],
+          "quote": "KPM scepter 2000 - 2006 mark"
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 2000–2006; источники проверяющего: theoldstuff.com. Единственный найденный источник — theoldstuff (подпись к изображению). Официального подтверждения на сайте KPM нет; 2006 совпадает с приватизацией (Йорг Вольтман — единственный владелец, по Invaluable), но это лишь косвенно."
+    },
+    {
+      "slug": "udlinennyy-skipetr-kpm-s-2007",
+      "name_ru": "Удлинённый скипетр над мелкими буквами KPM (современная марка)",
+      "inscription_text": "KPM",
+      "inscription_translation_ru": "Königliche Porzellan-Manufaktur — Королевская фарфоровая мануфактура",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "scepter",
+        "monogram"
+      ],
+      "year_from": 2007,
+      "year_to": null,
+      "is_approximate": false,
+      "period_text": "современная марка",
+      "confidence": "low",
+      "placement_ru": "На дне; рядом на расписных предметах — держава, цвет которой зависит от вида декора, и знак живописца на ножке.",
+      "description_ru": "Нынешняя фабричная марка: синий подглазурный скипетр, вытянутый по сравнению с вариантом 2000–2006 годов, а под ним уменьшенные буквы KPM. По официальному сайту, современный знак сознательно повторяет исходную форму скипетра. Скипетр наносят кобальтом после первого обжига, затем предмет глазуруют и обжигают снова. На расписных изделиях рядом стоит живописная держава (красная, зелёная, синяя или чёрная — по виду декора), на ножке — личный знак живописца и номер декора; особые декоры несут номер 99.",
+      "dating_ru": "Удлинённый скипетр над мелкими KPM — изделие 2007 года или позже.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Год 2007 дают немецкая Википедия и theoldstuff.com (оба вторичные); официальный сайт описывает современную марку без года введения.",
+      "sort_order": 130,
+      "sources": [
+        {
+          "source": "dewiki",
+          "locator": "раздел «Zeptermarke»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "die aktuelle Marke wird seit 2007 verwendet und ist eine davon abgewandelte Version mit verlängertem Zepter und verkleinertem KPM-Schriftzug darunter."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, стр. 1",
+          "supports": [
+            "years"
+          ],
+          "quote": "KPM scepter mark used from 2007 onwards"
+        },
+        {
+          "source": "kpm_stamp",
+          "locator": "статья, раздел об изменениях марки",
+          "supports": [
+            "description"
+          ],
+          "quote": "By drawing on its original form, however, the current KPM stamp embodies its tradition-rich heritage"
+        },
+        {
+          "source": "kpm_stamp",
+          "locator": "статья, раздел «Painter's mark»",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "At the end, the painter puts his signature on the foot ring of the porcelain part he has decorated."
+        },
+        {
+          "source": "kpm_stamp",
+          "locator": "статья, раздел «Painter's mark»",
+          "supports": [
+            "description"
+          ],
+          "quote": "In addition, numbers identify the different painting decors. Special decors bear the number 99."
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 2007–н. в.; источники проверяющего: theoldstuff.com. Единственный найденный источник — theoldstuff. Описание формы («удлинённый скипетр, мелкие буквы») ни в одном открытом источнике не подтверждено."
+    }
+  ],
+  "commons_candidates": [
+    {
+      "mark_slug": "pechat-s-orlom-1847-1870",
+      "file_page_url": "https://commons.wikimedia.org/wiki/File:KPM_Porcelain_Mark.jpg",
+      "author": "Rauantiques",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "mark_slug": "krasnaya-derzhava-kpm-s-1832",
+      "file_page_url": "https://commons.wikimedia.org/wiki/File:KPM_sign_from_1841.jpg",
+      "author": "MatthiasKabel (assumed, based on copyright claims)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ]
+}

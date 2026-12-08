@@ -1,0 +1,1216 @@
+{
+  "maker": {
+    "slug": "meissen",
+    "name_ru": "Мейсенская фарфоровая мануфактура",
+    "name_original": "Staatliche Porzellan-Manufaktur Meissen GmbH",
+    "kind": "factory",
+    "country_code": "DE",
+    "city": "Мейсен",
+    "active_from": 1710,
+    "active_to": null
+  },
+  "history_ru": "## Основание\nВ 1702 году Август Сильный, курфюрст Саксонии и король Польши, привёз в Дрезден молодого алхимика Иоганна Фридриха Бёттгера. Вместе с Эренфридом Вальтером фон Чирнхаусом Бёттгер в 1707 году получил красную тонкую каменную массу — «бёттгеровскую керамику», а 15 января 1708 года удался первый обжиг европейского твёрдого фарфора. 23 января 1710 года Август основал Королевско-Польскую и Курфюршеско-Саксонскую фарфоровую мануфактуру; производство началось 6 июня 1710 года в замке Альбрехтсбург в Мейсене и оставалось там почти 150 лет.\n\n## XVIII век\nСостав массы держали в секрете, но работник мануфактуры Самуэль Штёльцель бежал в Вену, где в 1718 году возникла вторая фарфоровая мануфактура Европы. В 1720 году из Вены в Мейсен приехал живописец Иоганн Грегориус Хёрольдт; при нём мануфактура получила подглазурные и надглазурные краски, выдерживающие высокий обжиг. В 1722 году инспектор мануфактуры Иоганн Мельхиор Штейнбрюк предложил метить фарфор скрещёнными мечами из герба курфюршества Саксония. В 1733 году Август Сильный умер, и в том же году Иоганн Иоахим Кендлер стал модельмейстером мануфактуры. Семилетняя война (1756–1763) завершила первый период расцвета. С 1774 года мануфактурой руководил граф Камилло Марколини; его именем называют период до 1814 года, когда пестроту барокко сменили формы и орнаменты, восходящие к античности.\n\n## XIX век\nС 1814 года директором был Карл Вильгельм фон Оппель. В 1861–1864 годах в долине Трибиш построили новое производство, и работу в Альбрехтсбурге прекратили; DPMA датирует переезд 1865 годом. После вступления в силу имперского закона о защите товарных знаков мануфактура 20 мая 1875 года зарегистрировала свои марки.\n\n## XX век\nПосле падения монархии в 1918 году мануфактуру национализировали и переименовали в Государственную фарфоровую мануфактуру Мейсен (Staatliche Porzellan-Manufaktur Meissen); в том же году директором стал Макс Адольф Пфайффер. В 1945 году производство остановилось, с июня по сентябрь Советская военная администрация демонтировала часть оборудования; работу возобновили при директоре Герберте Нойхаузе. 1 августа 1946 года мануфактуру передали советскому акционерному обществу «Цемент» в счёт репараций, 1 июля 1950 года — ГДР, после чего она стала народным предприятием (VEB) «Государственная фарфоровая мануфактура Мейсен». С 1948 года на изделиях появился знак года выпуска.\n\n## После 1991 года\n26 июня 1991 года народное предприятие преобразовали в Staatliche Porzellan-Manufaktur Meissen GmbH; единственный владелец — Свободное государство Саксония. Производство по-прежнему находится в долине Трибиш, а мечи наносят на каждый предмет вручную кобальтом под глазурь.",
+  "history_sources": [
+    {
+      "source": "meissen_history",
+      "locator": "раздел о 1702–1710 гг.",
+      "supports": [
+        "history"
+      ],
+      "quote": "On January 23, 1710, Augustus the Strong founded the Royal-Polish and Electoral-Saxon Porcelain Manufactory, with production beginning on June 6, 1710, at Albrechtsburg Castle in Meissen. For nearly 150 years, the Albrechtsburg served as the production"
+    },
+    {
+      "source": "meissen_history",
+      "locator": "раздел о 1702–1708 гг.",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1702, he brings the young alchemist Johann Friedrich Böttger to Dresden"
+    },
+    {
+      "source": "meissen_history",
+      "locator": "раздел о 1708 г.",
+      "supports": [
+        "history"
+      ],
+      "quote": "On January 15, 1708, the first firing of European hard porcelain is successfully completed."
+    },
+    {
+      "source": "meissen_history",
+      "locator": "раздел «1720 Chinoiseries & Blue Onion»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Johann Gregorius Höroldt, who arrives in Meissen from Vienna in 1720. Under his leadership, the manufactory advances its development of both underglaze and overglaze paints resistant to high firing temperatures"
+    },
+    {
+      "source": "meissen_history",
+      "locator": "раздел о 1733 г.",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1733, Augustus the Strong dies. Johann Gottlieb Kirchner leaves the manufactory, and in the same year Johann Joachim Kaendler is appointed model master of the MEISSEN porcelain manufactory."
+    },
+    {
+      "source": "meissen_history",
+      "locator": "раздел «1764 In search of style»",
+      "supports": [
+        "history"
+      ],
+      "quote": "The Seven Years’ War (1756–1763) marks the end of Meissen’s first golden age."
+    },
+    {
+      "source": "meissen_history",
+      "locator": "раздел о периоде Марколини",
+      "supports": [
+        "history"
+      ],
+      "quote": "the Marcolini period of the manufactory, named after Count Marcolini, who becomes director in 1774. During this era, a strict adherence to architectural and ornamental forms derived from antiquity gradually replaces the colorful exuberance of the Baroque"
+    },
+    {
+      "source": "meissen_history",
+      "locator": "раздел о переезде в долину Трибиш",
+      "supports": [
+        "history"
+      ],
+      "quote": "Between 1861 and 1864, a new production facility is built in the Triebisch Valley, which remains the current site of the MEISSEN porcelain manufactory to this day."
+    },
+    {
+      "source": "meissen_history",
+      "locator": "раздел о 1918 г.",
+      "supports": [
+        "history"
+      ],
+      "quote": "the fall of the German monarchy in 1918 during the November Revolution, the Meissen porcelain manufactory was nationalized and renamed the State Porcelain Manufactory Meissen. In the same year, Max Adolf Pfeiffer was appointed director."
+    },
+    {
+      "source": "meissen_history",
+      "locator": "раздел о 1945–1946 гг.",
+      "supports": [
+        "history"
+      ],
+      "quote": "between June and September 1945, several production facilities were dismantled by the Soviet Military Administration. Under director Herbert Neuhaus, production resumed with approximately 200 employees"
+    },
+    {
+      "source": "meissen_history",
+      "locator": "раздел о 1946–1950 гг.",
+      "supports": [
+        "history"
+      ],
+      "quote": "On August 1, 1946, the manufactory was transferred to the Soviet joint-stock company “Zement” in accordance with German reparations obligations."
+    },
+    {
+      "source": "meissen_history",
+      "locator": "раздел о 1950 г.",
+      "supports": [
+        "history"
+      ],
+      "quote": "The transfer from Soviet ownership to the German Democratic Republic took place on July 1, 1950. Subsequently, the manufactory became a state-owned enterprise under the name “VEB State Porcelain Manufactory Meissen,”"
+    },
+    {
+      "source": "meissen_history",
+      "locator": "раздел «1990–2008 Meissen after reunification»",
+      "supports": [
+        "history"
+      ],
+      "quote": "On June 26, 1991, the former state-owned enterprise (VEB) was transformed into “Staatliche Porzellan-Manufaktur Meissen GmbH.” To this day, the Free State of Saxony remains the sole shareholder of the manufactory."
+    },
+    {
+      "source": "dpma",
+      "locator": "раздел «Die Erfindung des \"Meissener Porzellans\"»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Zusammen mit dem kursächsischen Rat und Naturwissenschaftler Ehrenfried Walther von Tschirnhaus gelang es ihm 1707 ein rotes Feinsteinzeug herzustellen - das \"Böttgersteinzeug\""
+    },
+    {
+      "source": "dpma",
+      "locator": "раздел «Die Entstehung der \"gekreuzten Schwerter\"»",
+      "supports": [
+        "history"
+      ],
+      "quote": "gelang es dem Arkanisten Samuel Stöltzel, die Rezeptur zu entschlüsseln und mit dieser nach Wien zu fliehen. Dort entstand 1718 die zweite Porzellanmanufaktur Europas."
+    },
+    {
+      "source": "dpma",
+      "locator": "раздел «Porzellan Manufaktur Meissen»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Im Jahr 1865 zog die Porzellanmanufaktur in das nahe gelegene Triebischtal um, wo die \"Staatliche Porzellan Manufaktur Meissen\" noch heute ihren Sitz hat."
+    },
+    {
+      "source": "dpma",
+      "locator": "раздел «Die älteste deutsche Marke», последний абзац",
+      "supports": [
+        "history"
+      ],
+      "quote": "Nach Inkrafttreten des Reichgesetzes zum Markenschutz ließ die Porzellan-Manufaktur Meissen ihre Marken am 20. Mai 1875 registrieren. Ab 1948 prägte man als zusätzliche Markierung in den Boden eines jeden Stückes \"Meissener Porzellan\" ein Jahreszeichen."
+    },
+    {
+      "source": "meissen_300",
+      "locator": "первый раздел (о Штейнбрюке)",
+      "supports": [
+        "history"
+      ],
+      "quote": "The manufactory inspector at the time, Johann Melchior Steinbrück, did not want to let this go and in 1722 suggested that the crossed swords of the coat of arms of the Electorate of Saxony be used to mark the original Meissen porcelains."
+    },
+    {
+      "source": "meissen_300",
+      "locator": "первый раздел",
+      "supports": [
+        "history"
+      ],
+      "quote": "To this day, the swords are hand-applied to each individual porcelain in cobalt blue underglaze painting by specially"
+    },
+    {
+      "source": "meissen_300",
+      "locator": "раздел о XIX веке",
+      "supports": [
+        "history"
+      ],
+      "quote": "With the new director Carl Wilhelm von Oppel from 1814, the swords change again and are henceforth characterised by broad, irregular brushstrokes."
+    },
+    {
+      "source": "vam_marcolini",
+      "locator": "Summary description",
+      "supports": [
+        "history"
+      ],
+      "quote": "This plate was made towards the end of the period (1774-1814) when the Italian born Camillo Marcolini was director of the Meissen factory"
+    }
+  ],
+  "sources": [
+    {
+      "key": "meissen_history",
+      "title": "History of the MEISSEN porcelain manufactory (Geschichte)",
+      "author": null,
+      "year": null,
+      "publisher": "Staatliche Porzellan-Manufaktur Meissen GmbH",
+      "url": "https://www.meissen.com/de/geschichte",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "meissen_300",
+      "title": "300 Years Swords Anniversary",
+      "author": null,
+      "year": null,
+      "publisher": "Staatliche Porzellan-Manufaktur Meissen GmbH",
+      "url": "https://www.meissen.com/en/momentodetail/300-years-swords",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "meissen_brochure",
+      "title": "Porzellan-Manufaktur Meissen. Image-Broschüre (разворот «Die Schwerter im Wandel der Zeit»)",
+      "author": null,
+      "year": null,
+      "publisher": "Staatliche Porzellan-Manufaktur Meissen GmbH (Erlebniswelt Haus Meissen)",
+      "url": "https://www.erlebniswelt-meissen.com/media/wysiwyg/PDF/Image_Broschuere.pdf",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "meissen_originals",
+      "title": "MEISSEN: Recognize originals",
+      "author": null,
+      "year": null,
+      "publisher": "Staatliche Porzellan-Manufaktur Meissen GmbH",
+      "url": "https://www.meissen.com/en/meissen-originals",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "dpma",
+      "title": "Die gekreuzten Schwerter (Reihe «30 Jahre Deutsche Einheit – Traditionsmarken Ost»)",
+      "author": null,
+      "year": 2025,
+      "publisher": "Deutsches Patent- und Markenamt",
+      "url": "https://www.dpma.de/das-dpma/wir-ueber-uns/geschichte/30-jahre-deutsche-einheit/traditionsmarken-ost/die-gekreuzten-schwerter",
+      "kind": "web",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_ar",
+      "title": "Vase and cover, Meissen porcelain factory, ca. 1734 (C.574&A-1922)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O332838",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_wolfsohn",
+      "title": "Vase and cover, Wolfsohn of Dresden, 19th century (429&A-1903)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O307858",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_mpm",
+      "title": "Teapot, Meissen porcelain factory, 1722 (C.120&A-1940)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O333564",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_marcolini",
+      "title": "Soup plate, Meissen porcelain factory, ca. 1800–1810 (1978-1855)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O121775",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_dot",
+      "title": "Teapot and cover, Meissen porcelain factory, 18th century (CIRC.694&A1956)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O308695",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "grassi_ar",
+      "title": "Augustus-Rex-Vase, um 1730",
+      "author": null,
+      "year": null,
+      "publisher": "GRASSI Museum für Angewandte Kunst Leipzig (museum-digital:sachsen)",
+      "url": "https://sachsen.museum-digital.de/object/4462",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "grassi_kpm",
+      "title": "Zuckerdose mit Chinoiserie, 1723–1724",
+      "author": null,
+      "year": null,
+      "publisher": "GRASSI Museum für Angewandte Kunst Leipzig (museum-digital:sachsen)",
+      "url": "https://sachsen.museum-digital.de/object/29579",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "walters_kpm",
+      "title": "Teapot, 1724–1725",
+      "author": null,
+      "year": null,
+      "publisher": "The Walters Art Museum (Google Arts & Culture)",
+      "url": "https://artsandculture.google.com/asset/teapot/SgFC_UidZiprpQ",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "wernigerode",
+      "title": "Porzellanteller mit Watteaumalerei, um 1850",
+      "author": null,
+      "year": null,
+      "publisher": "Schloß Wernigerode GmbH (museum-digital:sachsen-anhalt)",
+      "url": "https://st.museum-digital.de/object/14045",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "meidabank",
+      "title": "Markings and numbering of Meissen porcelain",
+      "author": null,
+      "year": null,
+      "publisher": "Meissen Modellnummern Datenbank (meidabank.de)",
+      "url": "https://meidabank.de/en/model-numbers",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "antique_marks",
+      "title": "Meissen marks",
+      "author": null,
+      "year": null,
+      "publisher": "antique-marks.com",
+      "url": "https://antique-marks.com/meissen-marks.html",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "christies_dot",
+      "title": "Eleven Meissen Punktzeit cups and saucers (лот аукциона)",
+      "author": null,
+      "year": null,
+      "publisher": "Christie's",
+      "url": "https://www.christies.com.cn/lot/lot-1813965",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "monogramma-ar-1723-1740",
+      "name_ru": "Монограмма AR (Augustus Rex)",
+      "inscription_text": "AR",
+      "inscription_translation_ru": "«Август Король» (лат. Augustus Rex), лигатура букв A и R",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1723,
+      "year_to": 1740,
+      "is_approximate": true,
+      "period_text": "придворные заказы Августа II и Августа III",
+      "confidence": "medium",
+      "placement_ru": "На дне предмета, синим (V&A, GRASSI); по antique-marks.com — от руки, под глазурью.",
+      "description_ru": "Переплетённые латинские буквы A и R — монограмма «Augustus Rex». Её ставили вместо скрещённых мечей на фарфор, который предназначался самому королю — Августу II Сильному, а затем его сыну Августу III, — для убранства резиденций или в качестве подарков. Марку писали синим на дне; в музейных собраниях она встречается прежде всего на крупных парадных вазах и гарнитурах с росписью в восточноазиатском вкусе. В отличие от остальных марок фабрики в ней нет мечей: это знак адресата заказа, а не мануфактуры. По antique-marks.com, подлинные предметы с этой маркой редки и почти все находятся в королевских и музейных собраниях.",
+      "dating_ru": "Монограмма указывает на придворный заказ примерно 1723–1740 годов — так обозначает время её употребления музей GRASSI. Смерть Августа II в 1733 году не означает конца марки: V&A допускает, что монограмма на вазе около 1734 года относится уже к Августу III. Точнее марка предмет не датирует — нужны стиль росписи и форма.",
+      "fakes_ru": "Монограмму AR широко подделывали. В V&A хранятся вазы дрезденской мастерской Вольфсон второй половины XIX века с синей монограммой AR, сделанные в подражание мейсенскому фарфору периода Марколини. Справочник antique-marks.com считает, что предметы с AR, которые появляются на аукционах и рынках, почти все подражания, в основном второй половины XIX века, обычно пёстрые и далёкие по стилю от раннего XVIII века; самым убедительным имитатором он называет мастерскую Хелены Вольфсон в Дрездене (основана в 1843 году, марка — около 1880-х).",
+      "confusions_ru": null,
+      "notes_ru": "Начало употребления расходится: в брошюре мануфактуры монограмма стоит у даты 1720, музей GRASSI называет 1723–1740. Конечный год 1740 даёт только GRASSI; V&A подтверждает употребление марки после 1733 года (около 1734).",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "grassi_ar",
+          "locator": "Beschreibung (описание вазы, инв. 1921.106 a/b по перекрёстным ссылкам)",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Am Boden ist die Vase mit einem ligierten „AR“ bezeichnet, eine Abkürzung , die als „Augustus Rex“ aufzulösen ist. Dieses Kürzel wurde in der Zeit zwischen 1723 und 1740 anstelle der gekreuzten Schwerter auf jenen Porzellanen verwendet"
+        },
+        {
+          "source": "vam_ar",
+          "locator": "Summary description; Marks and inscriptions: «'AR' [in monogram]», In blue",
+          "supports": [
+            "description",
+            "dating",
+            "placement"
+          ],
+          "quote": "The 'AR' mark on its base stands for Augustus Rex and indicates that it was originally intended for display in a royal residence or for use by the Elector as a personal or diplomatic gift."
+        },
+        {
+          "source": "vam_ar",
+          "locator": "Summary description",
+          "supports": [
+            "dating"
+          ],
+          "quote": "As Augustus II died in 1733, it is possible the mark relates to his son Augustus III, as many such items were delivered at the time of his coronation in 1734."
+        },
+        {
+          "source": "meissen_brochure",
+          "locator": "с. 3, «Die Schwerter im Wandel der Zeit», позиция с датой «1720» (дата сопоставлена по вёрстке)",
+          "supports": [
+            "inscription",
+            "years"
+          ],
+          "quote": "Monogramm des Kurfürsten von Sachsen, König von Polen – Augustus Rex –, August der Starke."
+        },
+        {
+          "source": "meidabank",
+          "locator": "раздел «Monogram brands»",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "Ligatur aus A und R = Augustus Rex"
+        },
+        {
+          "source": "vam_wolfsohn",
+          "locator": "Brief description",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Mark, A R in monogram, in blue. Made by Wolfsohn of Dresden, in imitation of MEissen porcelain of the Marcolini period. German; second half of 19th century."
+        },
+        {
+          "source": "antique_marks",
+          "locator": "раздел «The Meissen Augustus Rex Mark»",
+          "supports": [
+            "fakes",
+            "description"
+          ],
+          "quote": "buyers should be aware that they are probably all imitations, most having been produced in the second half of the 19th century. Most imitations will be colourful and completely different in style from the original early 18th century meissen pieces."
+        },
+        {
+          "source": "antique_marks",
+          "locator": "раздел об имитаторах марки AR, «Helena Wolfsohn - Dresden»",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Helena Wolfsohn - Dresden (Germany - Saxony) Founded in 1843 by Helena Wolfsohn Used: c1880s"
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1723–1740; источники проверяющего: antique-marks.com, collections.vam.ac.uk, sachsen.museum-digital.de. Начало 1723 подтверждено музеем (GRASSI, Лейпциг, через museum-digital). Конечная граница расплывчата: 1740 даёт только GRASSI; V&A показывает использование при Августе III (предмет ок. 1734, этикетка галереи — около 1754), т. е. марка могла ставиться и после 1740. Справочника с точной верхней границей не найдено."
+    },
+    {
+      "slug": "kpm-nad-mechami-1723-1725",
+      "name_ru": "Буквенная марка K.P.M. над мечами",
+      "inscription_text": "K.P.M.",
+      "inscription_translation_ru": "Королевская фарфоровая мануфактура (Königliche Porzellan-Manufaktur)",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "crossed_swords"
+      ],
+      "year_from": 1723,
+      "year_to": 1725,
+      "is_approximate": true,
+      "period_text": "середина 1720-х годов",
+      "confidence": "medium",
+      "placement_ru": "На дне, подглазурным синим: буквы K.P.M., под ними скрещённые мечи (GRASSI; antique-marks.com).",
+      "description_ru": "Инициалы K.P.M. — Königliche Porzellan-Manufaktur, «Королевская фарфоровая мануфактура», — написанные подглазурным синим на дне; под буквами стоят скрещённые мечи (так описана сахарница в музее GRASSI в Лейпциге). Это одна из нескольких буквенных марок первых лет: DPMA перечисляет также M.P.M. и K.P.F. и пишет, что такие сочетания букв были в ходу рядом с мечами до 1730 года. В музейных собраниях K.P.M. встречается на чайниках и сахарницах с шинуазри и тонкой золотой орнаментикой. По Музею Уолтерса, марка служила для того, чтобы отличать фарфор, расписанный на самой мануфактуре, от росписи независимых мастеров-хаусмалеров.",
+      "dating_ru": "Марка K.P.M. датирует предмет серединой 1720-х годов: Музей Уолтерса пишет, что её применяли в 1724–1725 годах, а сахарница музея GRASSI с K.P.M. над мечами датирована 1723–1724 годами. DPMA говорит обобщённо, что буквенные марки бытовали до 1730 года.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Сроки разнятся: Уолтерс — 1724–1725, GRASSI датирует предмет 1723–1724, antique-marks.com — 1723–1725; DPMA — буквенные марки до 1730 года без разбивки. Родственная марка M.P.M. (Meissener Porzellan-Manufaktur), по V&A, применялась только в 1722 году, до введения мечей; второго независимого подтверждения её годов и способа нанесения не нашлось, поэтому отдельной записью она не вынесена. Марку K.P.F. (Königliche Porzellan-Fabrik) упоминают DPMA и meidabank.de без дат.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "grassi_kpm",
+          "locator": "Beschreibung; Hergestellt: 1723-1724",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Am Boden \"K.P.M.\" über Schwertermarke in Unterglasurblau"
+        },
+        {
+          "source": "walters_kpm",
+          "locator": "описание предмета, первый абзац",
+          "supports": [
+            "years",
+            "dating",
+            "description"
+          ],
+          "quote": "It bears the underglaze blue mark KPM (Königliche Porzellan Manufaktur), which was used in 1724-25 to distinguish the Meissen porcelains decorated at the royal factory from those decorated by \"hausmalerei,\" or independent workers."
+        },
+        {
+          "source": "dpma",
+          "locator": "раздел «Die älteste deutsche Marke»",
+          "supports": [
+            "inscription",
+            "dating"
+          ],
+          "quote": "Neben dem gekreuzten Schwerterpaar waren bis 1730 auch Buchstabenfolgen üblich, beispielsweise"
+        },
+        {
+          "source": "dpma",
+          "locator": "раздел «Die älteste deutsche Marke», список буквенных марок",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "K.P.M. = Königliche Porzellan Manufaktur"
+        },
+        {
+          "source": "antique_marks",
+          "locator": "список «The Meissen Blue Crossed Swords and Augustus Rex marks»",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "1723-1725 -- Original kpm mark with blue crossed swords beneath."
+        },
+        {
+          "source": "vam_mpm",
+          "locator": "Summary description; Marks and inscriptions: «'M. P. M.'»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "the teapot bears the rare mark ‘M.P.M’ (Meissener Porzellan Manufaktur’ or Meissen Porcelain Factory) used only in 1722, before the factory introduced its famous crossed swords mark."
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1723–1725; источники проверяющего: antique-marks.com, christies.com.cn, si.edu. Ядро 1723–1725 сходится у трёх источников. Отдельные предметы датируют позже: Christie's lot 6355013 — «CIRCA 1728, UNDERGLAZE BLUE K.P.M. MARK, BLUE ENAMEL CROSSED SWORDS MARK»; Bonhams — «circa 1723-30» (по выдаче поиска); DPMA: буквенные марки (K.P.M. и др.) встречались «until 1730». У чайника Смитсоновского института в описании марки мечи не упомянуты — только K.P.M."
+    },
+    {
+      "slug": "rannie-mechi-1722-1763",
+      "name_ru": "Ранние скрещённые мечи",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "crossed_swords"
+      ],
+      "year_from": 1722,
+      "year_to": 1763,
+      "is_approximate": true,
+      "period_text": "от введения мечей до «точечного периода»",
+      "confidence": "medium",
+      "placement_ru": "Как правило, на дне, подглазурным синим. По meidabank.de, на ранних моделях с неглазурованным дном знак бледный или отсутствует, а в 1745–1750 годах мечи иногда ставили на тыльную сторону или нижний край постамента, очень мелко.",
+      "description_ru": "Два скрещённых меча из герба курфюршества Саксония, нарисованные от руки кобальтом под глазурью. Знак предложил в 1722 году инспектор мануфактуры Иоганн Мельхиор Штейнбрюк, чтобы отличать мейсенский фарфор от подражаний. По DPMA, поначалу мечи писали неединообразно и неравномерно, в 1720-е рядом с ними бытовали буквенные марки, а к 1731 году мечи утвердились как основной знак. В отличие от более поздних вариантов у этой марки нет ни точки между рукоятями, ни звезды. Справочник antique-marks.com описывает у мечей 1725–1732 годов изогнутые гарды и рукояти.",
+      "dating_ru": "Мечи без точки и без звезды на предмете XVIII века указывают на период примерно от 1722 года до начала 1760-х, но только вместе с формой, массой и росписью: мечи без добавочных знаков ставили и в XIX веке. Отсутствие или едва заметная марка на раннем предмете с неглазурованным дном, по meidabank.de, обычное дело и сама по себе не опровергает раннюю датировку.",
+      "fakes_ru": null,
+      "confusions_ru": "Небольшие небрежно написанные мечи 1824–1850 годов, по meidabank.de, бывает трудно отличить от марок XVIII века, и их иногда путают с мечами около 1730–1740 годов. Кроме того, знак мечей в XVIII веке воспроизводили другие фабрики: antique-marks.com среди имитаторов называет, в частности, берлинскую мануфактуру Вегели (1751–1757), Челси (1755–1758), Бристоль и Коглей (1772–1799).",
+      "notes_ru": "Начальный год: мануфактура и DPMA называют 1722 год (предложение Штейнбрюка); DPMA добавляет, что мечи утвердились к 1731 году. Конечный год условный — начало «точечного периода» (1763 у meidabank.de, 1765 у мануфактуры).",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "meissen_300",
+          "locator": "первый раздел",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "in 1722 suggested that the crossed swords of the coat of arms of the Electorate of Saxony be used to mark the original Meissen porcelains."
+        },
+        {
+          "source": "meissen_brochure",
+          "locator": "с. 3, «Die Schwerter im Wandel der Zeit», позиция с датой «ab 1722» (дата сопоставлена по вёрстке)",
+          "supports": [
+            "years"
+          ],
+          "quote": "Vorschlag des Manufakurinspektors Steinbrück, die sächsischen Kurschwerter als Markierung für Porzellan aus der „Königlichen Manufactur zu Meißen“ zu verwenden."
+        },
+        {
+          "source": "dpma",
+          "locator": "раздел «Die älteste deutsche Marke»",
+          "supports": [
+            "description"
+          ],
+          "quote": "Von Beginn an führte man das per Handmalerei, jedoch zunächst weitgehend uneinheitlich und unregelmäßig aus."
+        },
+        {
+          "source": "dpma",
+          "locator": "раздел «Die älteste deutsche Marke», последний абзац",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Ab 1731 hatten sich die \"gekreuzten Schwerter\" durchgesetzt."
+        },
+        {
+          "source": "meidabank",
+          "locator": "раздел «The \"crossed swords\"», подраздел «1722-1762»",
+          "supports": [
+            "placement",
+            "dating"
+          ],
+          "quote": "early models often have no or only an indistinctly visible brand. Therefore the brand of swords was applied to the rear or to the lower edge of the base underneath the glaze from 1745 until 1750, usually in a tiny small format and therefore strongly blended."
+        },
+        {
+          "source": "meidabank",
+          "locator": "раздел «The \"crossed swords\"», подраздел «1824-1923»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "These mostly relatively small swords from the first half of the 19th century are often difficult to distinguish from those of the 18th century and are occasionally confused with the stamps of the period around 1730-1740."
+        },
+        {
+          "source": "antique_marks",
+          "locator": "список «The Meissen Blue Crossed Swords and Augustus Rex marks»",
+          "supports": [
+            "description"
+          ],
+          "quote": "1725-1732 -- Original blue crossed swords mark with curved crosspieces and handles."
+        },
+        {
+          "source": "antique_marks",
+          "locator": "раздел «The Meissen blue crossed sword mark imitators»",
+          "supports": [
+            "description"
+          ],
+          "quote": "Berlin (Germany - Prussia) Founded in 1751 - By: Wilhelm Caspar Wegely Used From: 1751-1757"
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1722–1763; источники проверяющего: dpma.de, meidabank.de, meissen.com. Начало 1722 (предложение инспектора Штайнбрюка) — у мануфактуры и meidabank; Смитсоновский институт (кофейник nmah_1415406, по выдаче поиска) пишет о введении мечей в 1723. antique-marks дробит период иначе: 1723–1725 (K.P.M. с мечами), 1725–1732 (ранние мечи) и начинает «точку» уже с 1732. Верхняя граница зависит от начала точечного периода: 1762/1763 (meidabank, Christie's) или 1765 (сайт мануфактуры)."
+    },
+    {
+      "slug": "mechi-s-tochkoy-1763-1774",
+      "name_ru": "Мечи с точкой («точечный период»)",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "crossed_swords"
+      ],
+      "year_from": 1763,
+      "year_to": 1774,
+      "is_approximate": true,
+      "period_text": "«точечный период» (Punktzeit)",
+      "confidence": "medium",
+      "placement_ru": "На дне, подглазурным синим; точка — между рукоятями мечей, ниже перекрестья клинков.",
+      "description_ru": "Скрещённые мечи, между рукоятями которых, ниже места пересечения клинков, поставлена точка. Брошюра мануфактуры называет этот знак «Punktschwertermarke» и отмечает, что значение точки не выяснено; то же сказано на странице мануфактуры к 300-летию мечей. В описаниях V&A он выглядит как «скрещённые мечи, точка между рукоятями». От марки времени Пфайффера (1924–1934) отличается положением точки: там она вверху, между клинками. От марки Марколини — тем, что вместо звезды стоит точка. По meidabank.de, точку в эти годы ставили часто, но не на каждый предмет.",
+      "dating_ru": "Точка между рукоятями относит предмет к годам между Семилетней войной и приходом графа Марколини: по мануфактуре — 1765–1774, по meidabank.de и аукционному дому Christie's — с 1763 года. Отсутствие точки этих лет не исключает: её ставили не всегда.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Начало периода расходится: мануфактура (брошюра и страница к 300-летию) — 1765; meidabank.de — точка «в 1763–1773»; Christie's — около 1763–1774. antique-marks.com даёт для «точечного периода» 1732–1773, что противоречит остальным источникам, и не учтён. Год начала поставлен 1763 с пометкой «приблизительно».",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "meissen_brochure",
+          "locator": "с. 3, «Die Schwerter im Wandel der Zeit», позиция с датой «1765 – 1774» (дата сопоставлена по вёрстке)",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Sogenannte „Punktschwertermarke“ mit Punkt zwischen den Schwertern unterhalb der Klingenkreuzung (Bedeutung nicht geklärt)."
+        },
+        {
+          "source": "meissen_300",
+          "locator": "второй раздел",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "the porcelains were marked as originals from 1765 to 1774 with the so-called \"Dot Sword Mark\", although the exact meaning of the dot remains a mystery to this day."
+        },
+        {
+          "source": "vam_dot",
+          "locator": "Physical description",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Marks: crossed swords, a dot between the hilts, in underglaze blue"
+        },
+        {
+          "source": "meidabank",
+          "locator": "раздел «The \"crossed swords\"», подраздел «1763-1823»",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Often (but not regularly!) One point was added to the swords between 1763-1773."
+        },
+        {
+          "source": "christies_dot",
+          "locator": "заголовок лота",
+          "supports": [
+            "years"
+          ],
+          "quote": "CIRCA 1763-1774, WITH UNDERGLAZE BLUE CROSSED SWORDS MARK ENCLOSING A DOT"
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1763–1774; источники проверяющего: christies.com.cn, meidabank.de, meissen.com. Расхождение по началу: 1763 (Christie's, meidabank; Brooklyn Museum по выдаче поиска — 1763–1774) против 1765 (официальный сайт и брошюра Meissen: «1765 – 1774»). Выбросы: antique-marks.com/meissen.html — 1756–1773, antique-marks.com/meissen-marks.html — 1732–1773; их не поддерживает ни один музейный или аукционный источник. meidabank подчёркивает, что точку ставили нерегулярно."
+    },
+    {
+      "slug": "mechi-so-zvezdoy-markolini-1774-1814",
+      "name_ru": "Мечи со звездой (период Марколини)",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "crossed_swords",
+        "star"
+      ],
+      "year_from": 1774,
+      "year_to": 1814,
+      "is_approximate": false,
+      "period_text": "период Марколини",
+      "confidence": "high",
+      "placement_ru": "На дне, подглазурным синим; звезда в нижней части знака — под мечами (мануфактура) или между рукоятями (meidabank.de).",
+      "description_ru": "Скрещённые мечи с добавленной звездой. Её ввели по распоряжению графа Камилло Марколини, директора мануфактуры с 1774 года, отсюда названия «звезда Марколини» и «марка Марколини». Положение звезды источники описывают по-разному: мануфактура — под мечами, meidabank.de — между рукоятями, antique-marks.com — под гардами или между ними. В собрании V&A марку «скрещённые мечи со звездой» несут, например, суповые тарелки в неоклассическом вкусе около 1790–1810 годов. Звезда отличает этот знак и от ранних мечей, и от «точечной» марки предыдущего периода.",
+      "dating_ru": "Звезда относит предмет к директорству Марколини — 1774–1814 годы (мануфактура, V&A). С 1814 года, при директоре фон Оппеле, мечи пишут уже без звезды, широкими неровными мазками.",
+      "fakes_ru": "В V&A хранятся вазы дрезденской мастерской Вольфсон второй половины XIX века, сделанные в подражание мейсенскому фарфору периода Марколини, — но с синей монограммой AR, а не с мечами и звездой.",
+      "confusions_ru": null,
+      "notes_ru": "Годы 1774–1814 совпадают у мануфактуры (брошюра, страница к 300-летию, история) и V&A; antique-marks.com начинает период с 1773 года.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "meissen_brochure",
+          "locator": "с. 3, «Die Schwerter im Wandel der Zeit», позиция с датой «1774 – 1814» (дата сопоставлена по вёрстке)",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Schwertermarke mit Stern unterhalb der Schwerter auf Anweisung des neuen Direktors Graf Camillo Marcolini, sogenannter „Marcolini-Stern“ bzw. „Marcolini-Marke“."
+        },
+        {
+          "source": "meissen_300",
+          "locator": "второй раздел",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "From 1774 onwards, a \"Marcolini star\" was added to the trademark below the swords."
+        },
+        {
+          "source": "vam_marcolini",
+          "locator": "Marks and inscriptions; Summary description",
+          "supports": [
+            "years",
+            "description",
+            "dating"
+          ],
+          "quote": "Factory mark, in blue - crossed swords with a star"
+        },
+        {
+          "source": "vam_marcolini",
+          "locator": "Summary description",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "This plate was made towards the end of the period (1774-1814) when the Italian born Camillo Marcolini was director of the Meissen factory"
+        },
+        {
+          "source": "meidabank",
+          "locator": "раздел «The \"crossed swords\"», подраздел «1763-1823»",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Under the direction of Count Marcolini, a star was added to the swords between the handles"
+        },
+        {
+          "source": "antique_marks",
+          "locator": "список «The Meissen Blue Crossed Swords and Augustus Rex marks»",
+          "supports": [
+            "description"
+          ],
+          "quote": "1773-1814 -- Marcolini period blue crossed swords mark with asterix below or between crosspieces."
+        },
+        {
+          "source": "meissen_300",
+          "locator": "второй раздел",
+          "supports": [
+            "dating"
+          ],
+          "quote": "With the new director Carl Wilhelm von Oppel from 1814, the swords change again and are henceforth characterised by broad, irregular brushstrokes."
+        },
+        {
+          "source": "vam_wolfsohn",
+          "locator": "Brief description",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Mark, A R in monogram, in blue. Made by Wolfsohn of Dresden, in imitation of MEissen porcelain of the Marcolini period. German; second half of 19th century."
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1774–1814; источники проверяющего: antique-marks.com, christies.com.cn, meissen.com. Сходится: 1774–1814 (брошюра Meissen тоже «1774 – 1814»). Мелкие расхождения: antique-marks/meissen-marks — 1773–1814; meidabank объединяет период под заголовком «1763-1823» без точной границы звезды. Положение звезды описывают по-разному: между рукоятями (meidabank, antique-marks) или под мечами (сайт Meissen, Christie's)."
+    },
+    {
+      "slug": "razmazannye-mechi-1814-1850",
+      "name_ru": "«Размазанные» мечи (Schmierschwerter)",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "crossed_swords"
+      ],
+      "year_from": 1814,
+      "year_to": 1850,
+      "is_approximate": true,
+      "period_text": "от директорства фон Оппеля до середины XIX века",
+      "confidence": "low",
+      "placement_ru": "На дне, подглазурным синим.",
+      "description_ru": "Мечи первой половины XIX века, написанные широкими неровными мазками кисти; брошюра мануфактуры называет их «Schmierschwerter». Мануфактура связывает перемену с приходом директора Карла Вильгельма фон Оппеля в 1814 году. Знак без звезды и без точки, нередко небольшой и небрежный. По meidabank.de, примерно с 1824 до 1850 года мечи писали особенно небрежно, поэтому эти годы называют «смазанным» периодом. Справочник antique-marks.com для 1814–1824 годов описывает мечи с прямыми рукоятями и вертикальной чертой под ними. От более поздних «кнауф-мечей» отличаются отсутствием наверший на рукоятях.",
+      "dating_ru": "Широкие неровные мазки без звезды и точки указывают на XIX век — примерно от 1814 года до середины столетия, когда появляются мечи с навершиями на рукоятях. Границы источники дают по-разному, поэтому марка датирует предмет лишь ориентировочно.",
+      "fakes_ru": null,
+      "confusions_ru": "Небольшие мечи первой половины XIX века, по meidabank.de, бывает трудно отличить от марок XVIII века, и их иногда путают с мечами около 1730–1740 годов.",
+      "notes_ru": "Мануфактура: с 1814 года (страница к 300-летию) или с 1815 года (брошюра, общая позиция «1815–1924» для «размазанных» и «кнауф-мечей»), конец отдельно не указан; meidabank.de: «смазанный» период 1824 — около 1850; antique-marks.com: 1814–1824 — мечи с вертикальной чертой, 1825–1924 — мечи с изогнутыми рукоятями. Годы 1814–1850 поставлены условно.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "meissen_300",
+          "locator": "второй раздел",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "With the new director Carl Wilhelm von Oppel from 1814, the swords change again and are henceforth characterised by broad, irregular brushstrokes."
+        },
+        {
+          "source": "meissen_brochure",
+          "locator": "с. 3, «Die Schwerter im Wandel der Zeit», позиция с датой «1815 – 1924» (дата сопоставлена по вёрстке)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Schwertermarke in verschiedenen Ausführungen, darunter die sogenannten „Schmierschwerter“ (breite, unregelmäßige Pinselstriche) sowie die „Knaufschwerter“ (breiter Knauf)."
+        },
+        {
+          "source": "meidabank",
+          "locator": "раздел «The \"crossed swords\"», подраздел «1824-1923»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Between 1824 and circa 1850, the stamps were painted quite negligently. This quarter of a century is therefore referred to as a so-called \"lubrication period\"."
+        },
+        {
+          "source": "meidabank",
+          "locator": "раздел «The \"crossed swords\"», подраздел «1824-1923»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "These mostly relatively small swords from the first half of the 19th century are often difficult to distinguish from those of the 18th century and are occasionally confused with the stamps of the period around 1730-1740."
+        },
+        {
+          "source": "antique_marks",
+          "locator": "список «The Meissen Blue Crossed Swords and Augustus Rex marks»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1814-1824 -- blue crossed swords mark with straight hilts and vertical bar below"
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1814–1850; источники проверяющего: meidabank.de, meissen.com, pressglas-korrespondenz.de. Границы расходятся: начало 1814 (сайт Meissen), 1815 (Pressglas-Korrespondenz, брошюра Meissen) или 1824 (meidabank; 1817–1824 у него — мечи с римскими I/II); конец ок. 1850 (meidabank) или 1840 (Pressglas-Korrespondenz со ссылкой на sammler.com). Официальная брошюра Meissen (Image_Broschuere.pdf) не разделяет «размазанные» и кнауф-мечи и даёт общий период «1815 – 1924»."
+    },
+    {
+      "slug": "knauf-mechi-1850-1924",
+      "name_ru": "Кнауф-мечи (мечи с навершиями)",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "crossed_swords"
+      ],
+      "year_from": 1850,
+      "year_to": 1924,
+      "is_approximate": true,
+      "period_text": "вторая половина XIX — начало XX века",
+      "confidence": "medium",
+      "placement_ru": "На дне, подглазурным синим. По meidabank.de, на посуде с «луковичным» декором с 1888 года мечи повторяются ещё и в самом рисунке.",
+      "description_ru": "Скрещённые мечи со слегка изогнутыми клинками и навершиями (по-немецки Knauf) на концах рукоятей. Брошюра мануфактуры называет их «Knaufschwerter» и выделяет по широкому навершию; meidabank.de описывает навершие как точку на конце каждой рукояти и сообщает, что такие мечи стали писать около 1850 года. В музее замка Вернигероде тарелка около 1850 года описана с маркой «Knaufschwerter ab 1850». Навершия отличают этот знак от мечей первой половины XIX века, а отсутствие точки между клинками — от марки времени Пфайффера.",
+      "dating_ru": "Навершия на рукоятях указывают на период примерно с 1850 года до 1924-го, когда при директоре Пфайффере между клинками появилась точка. Внутри этого периода марка почти не меняется, поэтому для более точной даты нужны номера формы, декор и другие признаки.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Начальный год (около 1850) — у meidabank.de и в описании музея Вернигероде; мануфактура включает «кнауф-мечи» в общую позицию 1815–1924 без отдельного начала. antique-marks.com для 1825–1924 описывает лишь «мечи с изогнутыми рукоятями». Конец периода определён началом марки Пфайффера (1924).",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "meissen_brochure",
+          "locator": "с. 3, «Die Schwerter im Wandel der Zeit», позиция с датой «1815 – 1924» (дата сопоставлена по вёрстке)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Schwertermarke in verschiedenen Ausführungen, darunter die sogenannten „Schmierschwerter“ (breite, unregelmäßige Pinselstriche) sowie die „Knaufschwerter“ (breiter Knauf)."
+        },
+        {
+          "source": "wernigerode",
+          "locator": "Beschreibung; Hergestellt: um 1850",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Marke: Meissen, Knaufschwerter ab 1850"
+        },
+        {
+          "source": "meidabank",
+          "locator": "раздел «The \"crossed swords\"», подраздел «1824-1923»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Around 1850, the swords were created with slightly curved blades and a point as a pommel at each end of the handle (referred to by the trade as \"Knauf-Schwerter\")."
+        },
+        {
+          "source": "meidabank",
+          "locator": "раздел «\"Onion Pattern\"»",
+          "supports": [
+            "placement"
+          ],
+          "quote": "the swords have been repeated in the decor since 1888."
+        },
+        {
+          "source": "meissen_300",
+          "locator": "раздел о XX веке",
+          "supports": [
+            "dating"
+          ],
+          "quote": "From 1924 to 1934, the Crossed Swords were given the \"Pfeiffer Dot\" between the blades."
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1850–1924; источники проверяющего: erlebniswelt-meissen.com, meidabank.de, st.museum-digital.de. Начало ок. 1850 — meidabank и музей замка Вернигероде (museum-digital, предмет «um 1850»); конец 1924 — переход к мечам с точкой Пфайффера (сайт и брошюра Meissen, meidabank). antique-marks даёт для мечей «with curved handles» 1825–1924, официальная брошюра — 1815–1924 без деления на подвиды."
+    },
+    {
+      "slug": "mechi-s-tochkoy-pfayffera-1924-1934",
+      "name_ru": "Мечи с точкой Пфайффера",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "crossed_swords"
+      ],
+      "year_from": 1924,
+      "year_to": 1934,
+      "is_approximate": false,
+      "period_text": "директорство Макса Адольфа Пфайффера",
+      "confidence": "high",
+      "placement_ru": "На дне, подглазурным синим; точка — вверху, между клинками.",
+      "description_ru": "Скрещённые мечи с точкой в верхней части знака — между клинками, у их остриёв. Точку ввели по распоряжению директора Макса Адольфа Пфайффера, и мануфактура называет её «точкой Пфайффера» (Pfeiffer-Punkt). Положение точки — главное отличие от марки «точечного периода» 1760–1770-х годов, где точка стоит внизу, между рукоятями. Звезды, дуги или наверший у этого знака нет. Мануфактура, meidabank.de и antique-marks.com независимо друг от друга дают для него одни и те же годы.",
+      "dating_ru": "Точка между верхними концами клинков датирует предмет 1924–1934 годами. Пфайффер стал директором в 1918 году, но точку, по данным мануфактуры и meidabank.de, ставили только с 1924-го.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы 1924–1934 у всех найденных источников одинаковы. Положение точки: мануфактура — «между клинками» / «вверху между клинками», meidabank.de — «между остриями», antique-marks.com — «между верхними концами клинков». Положение «между рукоятями», указанное в задании, источниками не подтверждено: между рукоятями стоит точка 1760–1770-х годов.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "meissen_brochure",
+          "locator": "с. 3, «Die Schwerter im Wandel der Zeit», позиция с датой «1924 – 1934» (дата сопоставлена по вёрстке)",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Schwertermarke mit Punkt oben zwischen den Klingen auf Anweisung des Manufakturdirektors Max Adolf Pfeiffer, sogenannter „Pfeiffer-Punkt“."
+        },
+        {
+          "source": "meissen_300",
+          "locator": "раздел о XX веке",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "From 1924 to 1934, the Crossed Swords were given the \"Pfeiffer Dot\" between the blades."
+        },
+        {
+          "source": "meidabank",
+          "locator": "раздел «The \"crossed swords\"», подраздел «From 1924»",
+          "supports": [
+            "years",
+            "description",
+            "dating"
+          ],
+          "quote": "Under the direction of Max Adolf Pfeiffer, 1924-1934, the swords carried a point between the tips."
+        },
+        {
+          "source": "antique_marks",
+          "locator": "список «The Meissen Blue Crossed Swords and Augustus Rex marks»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1924-1934 -- blue crossed swords mark with dot between top of blades."
+        },
+        {
+          "source": "meissen_history",
+          "locator": "раздел о 1918 г.",
+          "supports": [
+            "dating"
+          ],
+          "quote": "the Meissen porcelain manufactory was nationalized and renamed the State Porcelain Manufactory Meissen. In the same year, Max Adolf Pfeiffer was appointed director."
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1924–1934; источники проверяющего: antique-marks.com, meidabank.de, meissen.com."
+    },
+    {
+      "slug": "edinye-mechi-s-1934",
+      "name_ru": "Мечи единого рисунка (с 1934 года)",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "crossed_swords"
+      ],
+      "year_from": 1934,
+      "year_to": null,
+      "is_approximate": false,
+      "period_text": "с 1934 года: время ГДР (VEB) и современность",
+      "confidence": "medium",
+      "placement_ru": "На дне, подглазурным синим, от руки. По мануфактуре, черта шлифовки под маркой означает второй сорт, несколько черт — бой и брак, предмет без черты — первый сорт. С 1948 года в дно вдавлен знак года (DPMA).",
+      "description_ru": "Скрещённые мечи без точки, звезды и наверший, написанные по единому образцу. Мануфактура пишет, что после 1934 года знак менялся лишь незначительно; по meidabank.de, с 1947 года применяются одинаковые, слегка изогнутые внутрь мечи. Мечи по-прежнему наносят на каждый предмет вручную кобальтом под глазурь. В брошюре мануфактуры отдельно отмечено незначительное обновление рисунка с 2018 года в рамках нового фирменного стиля. Отдельной марки для времени ГДР, когда мануфактура была народным предприятием (VEB), найденные источники не выделяют.",
+      "dating_ru": "Сама марка после 1934 года почти не меняется, поэтому датируют по сопутствующим знакам. С 1948 года на предметах есть знак года (DPMA); по meidabank.de, он добавляется к номеру формовщика, сначала в виде геометрической фигуры, с 1980 года — буквы. На предметах с подглазурной синей росписью, по meidabank.de, у марки ставили дополнительный знак: 1951–1953 — точку под мечами, 1953–1957 — вертикальную черту под ними, 1957–1972 — горизонтальную черту под ними, 1972–1980 — вертикальную черту рядом, с 1980 года — горизонтальную черту рядом. Вариант 1945–1947 годов с дугой под мечами — отдельная запись.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Начало периода: мануфактура — 1934 (страница к 300-летию и брошюра); meidabank.de — 1947, после варианта 1945–1947 годов с дугой; antique-marks.com — 1947–1973 «мечи с прямыми гардами», с 1974 года — с надписью «Meissen» под мечами (другими источниками не подтверждено, в описание не включено).",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "meissen_300",
+          "locator": "раздел о XX веке",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "After 1934, the uniform sword mark was only very slightly altered."
+        },
+        {
+          "source": "meissen_brochure",
+          "locator": "с. 3, «Die Schwerter im Wandel der Zeit», позиции с датами «ab 1934» и «seit 2018» (даты сопоставлены по вёрстке)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Gleichförmige Schwertermarke, nur noch geringfügige Veränderungen im Zuge einer Erneuerung des Corporate Designs."
+        },
+        {
+          "source": "meissen_300",
+          "locator": "первый раздел",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "To this day, the swords are hand-applied to each individual porcelain in cobalt blue underglaze painting by specially"
+        },
+        {
+          "source": "meidabank",
+          "locator": "раздел «The \"crossed swords\"», подраздел «From 1924»",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "1945-1947, the two swords were connected by a bow below. From 1947 uniform and slightly inwardly curved swords are in use."
+        },
+        {
+          "source": "meidabank",
+          "locator": "раздел «Underglaze blue decoration at the edge of the underside starting from 1950»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1951-1953 a point below the swords mark 1953-1957 a vertical line below the swords mark 1957-1972 a horizontal line below the swords mark 1972-1980 a vertical line next to the swords mark From 1980 a horizontal line next to the swords mark"
+        },
+        {
+          "source": "meidabank",
+          "locator": "раздел «Year-marks»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "From 1948, a year sign is added to the Bossierer number. Initially in geometric form, from 1980 in alphabetical form"
+        },
+        {
+          "source": "dpma",
+          "locator": "раздел «Die älteste deutsche Marke», последний абзац",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Ab 1948 prägte man als zusätzliche Markierung in den Boden eines jeden Stückes \"Meissener Porzellan\" ein Jahreszeichen."
+        },
+        {
+          "source": "meissen_originals",
+          "locator": "раздел о шлифовочных метках",
+          "supports": [
+            "placement"
+          ],
+          "quote": "1st choice = a product without a grind mark; 2nd choice = a grind mark below the mark;"
+        },
+        {
+          "source": "antique_marks",
+          "locator": "список «The Meissen Blue Crossed Swords and Augustus Rex marks»",
+          "supports": [
+            "years"
+          ],
+          "quote": "1947-1973 -- blue crossed swords mark with straight crosspieces."
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1934–н. в.; источники проверяющего: erlebniswelt-meissen.com, meidabank.de, meissen.com. Мануфактура (сайт и брошюра) ведёт единый рисунок с 1934; meidabank и antique-marks (1947–1973, «straight crosspieces») — с 1947, после варианта с дугой 1945–1947. В брошюре Meissen есть отдельная ступень «seit 2018» — незначительная правка в рамках обновления фирменного стиля."
+    },
+    {
+      "slug": "mechi-s-dugoy-1945-1947",
+      "name_ru": "Мечи с дугой под ними",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "crossed_swords"
+      ],
+      "year_from": 1945,
+      "year_to": 1947,
+      "is_approximate": false,
+      "period_text": "первые послевоенные годы",
+      "confidence": "low",
+      "placement_ru": "На дне, синим (antique-marks.com относит знак к подглазурным маркам).",
+      "description_ru": "Послевоенный вариант марки: под скрещёнными мечами — дуга, соединяющая их внизу. meidabank.de описывает её как дугу, связывающую два меча снизу, antique-marks.com — как полумесяц под мечами. Это годы, когда после остановки производства в 1945 году и демонтажа части оборудования Советской военной администрацией мануфактура возобновила работу при директоре Герберте Нойхаузе. Описаний этой марки у музеев или самой мануфактуры найти не удалось, поэтому сведения о ней предварительные.",
+      "dating_ru": "Дуга под мечами относит предмет к 1945–1947 годам — так у обоих найденных справочников. С 1947 года, по meidabank.de, снова пишут одинаковые мечи без добавочных знаков.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Оба источника вторичные и описывают знак по-разному (дуга, соединяющая мечи, или полумесяц под ними); годы совпадают. Мануфактура в своей хронологии этот вариант отдельно не выделяет (у неё с 1934 года — «единая марка»). На Wikimedia Commons есть фото «марки 1946 года» (см. commons_candidates) — его стоит сверить с описанием.",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "meidabank",
+          "locator": "раздел «The \"crossed swords\"», подраздел «From 1924»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1945-1947, the two swords were connected by a bow below. From 1947 uniform and slightly inwardly curved swords are in use."
+        },
+        {
+          "source": "antique_marks",
+          "locator": "список «The Meissen Blue Crossed Swords and Augustus Rex marks»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1945-1947 -- blue crossed swords mark with crescent below."
+        },
+        {
+          "source": "meissen_history",
+          "locator": "раздел о 1945–1946 гг.",
+          "supports": [
+            "history"
+          ],
+          "quote": "between June and September 1945, several production facilities were dismantled by the Soviet Military Administration. Under director Herbert Neuhaus, production resumed with approximately 200 employees"
+        }
+      ],
+      "clues": [],
+      "verification": "Независимая проверка годов (2026-12-08): 1945–1947; источники проверяющего: antique-marks.com, meidabank.de. Оба источника — вторичные справочники; музейного или официального подтверждения не найдено (на сайте мануфактуры и в её брошюре этот вариант не упомянут). antique-marks называет элемент «crescent» (полумесяц), meidabank — «bow» (дуга)."
+    }
+  ],
+  "commons_candidates": [
+    {
+      "mark_slug": "mechi-s-tochkoy-pfayffera-1924-1934",
+      "file_page_url": "https://commons.wikimedia.org/wiki/File:Marke_Pfeifferzeit.jpg",
+      "author": "Kaolin",
+      "license": "Public domain",
+      "license_url": null
+    },
+    {
+      "mark_slug": "mechi-s-dugoy-1945-1947",
+      "file_page_url": "https://commons.wikimedia.org/wiki/File:Meissner_Porzellan_Marke_1946.jpg",
+      "author": "VirgoCH1+",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ]
+}

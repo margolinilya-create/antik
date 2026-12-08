@@ -1,0 +1,1026 @@
+{
+  "sources": [
+    {
+      "key": "maryland-ehp",
+      "title": "European Hard-Paste Porcelain (Diagnostic Artifacts in Maryland)",
+      "author": "Patricia Samford",
+      "year": null,
+      "publisher": "Maryland Archaeological Conservation Laboratory",
+      "url": "https://apps.jefpat.maryland.gov/diagnostic/Porcelain/EuropeanHardPastePorcelain.aspx",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "maryland-jp",
+      "title": "Japanese Hard-Paste Porcelain (Diagnostic Artifacts in Maryland)",
+      "author": "Patricia Samford",
+      "year": null,
+      "publisher": "Maryland Archaeological Conservation Laboratory",
+      "url": "https://apps.jefpat.maryland.gov/diagnostic/Porcelain/JapaneseHardPastePorcelain.aspx",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "maryland-bc",
+      "title": "Bone China (Diagnostic Artifacts in Maryland)",
+      "author": "Patricia Samford",
+      "year": null,
+      "publisher": "Maryland Archaeological Conservation Laboratory",
+      "url": "https://apps.jefpat.maryland.gov/diagnostic/Porcelain/BoneChina.aspx",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "kovels-vocab",
+      "title": "The Vocabulary of Marks",
+      "author": null,
+      "year": null,
+      "publisher": "Kovels",
+      "url": "https://www.kovels.com/marks-identification-guide/identification-help/the-vocabulary-of-marks.html",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "potteries-general",
+      "title": "Pottery marks: general dating features (ENGLAND, Ltd, Trade Marks, Made in England)",
+      "author": "Steve Birks",
+      "year": null,
+      "publisher": "thepotteries.org",
+      "url": "https://www.thepotteries.org/mark/general.htm",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "potteries-reg",
+      "title": "British Pottery Registration Diamonds & Numbers",
+      "author": "Steve Birks",
+      "year": null,
+      "publisher": "thepotteries.org",
+      "url": "https://thepotteries.org/mark/reg.htm",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "stelle-registry",
+      "title": "An Archaeological Guide to English Registry Marks and Numbers",
+      "author": "Lenville J. Stelle",
+      "year": null,
+      "publisher": "Center for Social Research, Parkland College",
+      "url": "https://virtual.parkland.edu/lstelle1/len/center_for_social_research/english_registry_marks/ARCH%20GUIDE_ENGLISH%20REGISTRY%20MARKS.html",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hungerford",
+      "title": "A guide to the identification of British Ceramics",
+      "author": null,
+      "year": null,
+      "publisher": "Hungerford Arcade Antiques and Collectables",
+      "url": "https://www.hungerfordarcade.com/a-guide-to-the-identification-of-british-ceramics/",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "ghi-made-in-germany",
+      "title": "“Made in Germany” was Made in Britain (1887)",
+      "author": "Howard Payn",
+      "year": 1888,
+      "publisher": "German History Intersections, German Historical Institute Washington",
+      "url": "https://germanhistory-intersections.org/en/germanness/ghis:document-230",
+      "kind": "archive",
+      "reliability": "primary"
+    },
+    {
+      "key": "pmm-history",
+      "title": "History notes: Made in Germany, McKinley Tariff Act, Czechoslovakia, West Germany / GDR",
+      "author": null,
+      "year": null,
+      "publisher": "Porcelain Marks & More",
+      "url": "https://www.porcelainmarksandmore.com/resources/history-notes.php",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "pmm-schwarzenhammer",
+      "title": "Schwarzenhammer (Bavaria): marks",
+      "author": "C. S. Marshall",
+      "year": null,
+      "publisher": "Porcelain Marks & More",
+      "url": "https://www.porcelainmarksandmore.com/germany/bavaria/schwarzenhammer-01/",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "pmm-dux",
+      "title": "Royal Dux (Bohemia): marks",
+      "author": "C. S. Marshall",
+      "year": null,
+      "publisher": "Porcelain Marks & More",
+      "url": "https://porcelainmarksandmore.com/related/bohemia/dux-01",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "ushmm-zeh-scherzer",
+      "title": "Plate from a Zeh, Scherzer & Co. dinner service, U.S. Zone, Germany (irn756750)",
+      "author": null,
+      "year": null,
+      "publisher": "United States Holocaust Memorial Museum",
+      "url": "https://collections.ushmm.org/search/catalog/irn756750",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "collectrosenthal-uszone",
+      "title": "Rosenthal China U S Zone Date Marks",
+      "author": null,
+      "year": null,
+      "publisher": "Collect Rosenthal",
+      "url": "https://www.collectrosenthal.com/markingsuszone.html",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "deseret-occupied-japan",
+      "title": "'Occupied Japan' a confusing mark",
+      "author": "Helaine Fendelman, Joe Rosson",
+      "year": 2006,
+      "publisher": "Deseret News (Scripps Howard News Service)",
+      "url": "https://www.deseret.com/2006/11/17/19986013/occupied-japan-a-confusing-mark",
+      "kind": "article",
+      "reliability": "secondary"
+    },
+    {
+      "key": "state-japan-occupation",
+      "title": "Occupation and Reconstruction of Japan, 1945–52",
+      "author": null,
+      "year": null,
+      "publisher": "Office of the Historian, U.S. Department of State",
+      "url": "https://history.state.gov/milestones/1945-1952/japan-reconstruction",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "state-chinese-revolution",
+      "title": "The Chinese Revolution of 1949",
+      "author": null,
+      "year": null,
+      "publisher": "Office of the Historian, U.S. Department of State",
+      "url": "https://history.state.gov/milestones/1945-1952/chinese-rev",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "bpb-brd",
+      "title": "Bundesrepublik Deutschland (DEU) — Politiklexikon",
+      "author": null,
+      "year": null,
+      "publisher": "Bundeszentrale für politische Bildung",
+      "url": "https://www.bpb.de/kurz-knapp/lexika/politiklexikon/17244/bundesrepublik-deutschland-deu/",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "bpb-ddr",
+      "title": "Die Geschichte der DDR",
+      "author": "Wilhelm Bleek",
+      "year": 2009,
+      "publisher": "Bundeszentrale für politische Bildung",
+      "url": "https://www.bpb.de/themen/deutsche-einheit/deutsche-teilung-deutsche-einheit/43650/die-geschichte-der-ddr/",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "msu-ussr-1922",
+      "title": "Formation of the USSR: Declaration of Union and Treaty of Union. December 30, 1922",
+      "author": null,
+      "year": null,
+      "publisher": "Seventeen Moments in Soviet History, Michigan State University",
+      "url": "https://soviethistory.msu.edu/1921/transcaucasia/transcaucasia-texts/formation-of-the-ussr/",
+      "kind": "archive",
+      "reliability": "primary"
+    },
+    {
+      "key": "msu-ussr-1991",
+      "title": "The End of the Soviet Union",
+      "author": "Lewis Siegelbaum",
+      "year": null,
+      "publisher": "Seventeen Moments in Soviet History, Michigan State University",
+      "url": "https://soviethistory.msu.edu/1991/end-of-the-soviet-union/",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "ieee-microwave",
+      "title": "A Brief History of the Microwave Oven",
+      "author": null,
+      "year": null,
+      "publisher": "IEEE Spectrum",
+      "url": "https://spectrum.ieee.org/a-brief-history-of-the-microwave-oven",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "gs1-history",
+      "title": "How we got here (GS1 history)",
+      "author": null,
+      "year": null,
+      "publisher": "GS1",
+      "url": "https://gs1.org/how-we-got-here",
+      "kind": "web",
+      "reliability": "primary"
+    }
+  ],
+  "clues": [
+    {
+      "slug": "bone-china",
+      "phrase": "Bone China / Fine Bone China",
+      "year_from": 1900,
+      "year_to": null,
+      "confidence": "medium",
+      "explanation_ru": "Костяной фарфор (bone china) — английский тип фарфора с добавкой костяной золы. Сам материал появился около 1800 года, но слова «Bone China» в фабричной марке — признак XX века. Мэрилендская лаборатория археологической консервации относит любую марку с этими словами к XX веку, а справочник Ковелов называет самые ранние марки, которые они видели, — примерно 1915 года. Поэтому осторожная нижняя граница — 1900 год, а до 1915 года такие марки редки. Это нижняя граница, а не дата изготовления: формула «Bone China Made in England» держалась десятилетиями, например у Минтона ещё в 1950 году (thepotteries.org). Отсутствие слов ничего не доказывает: много костяного фарфора не маркировано вовсе. Вариант «Fine Bone China» источники отдельно не датируют, для него есть только общее правило о словах «bone china».",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "maryland-bc",
+          "locator": "раздел Chronology",
+          "supports": [
+            "dating"
+          ],
+          "quote": "If a marked piece of bone china includes the wording “bone china”, the piece dates to the 20th century."
+        },
+        {
+          "source": "kovels-vocab",
+          "locator": "раздел Words Found in Marks, статья Bone china",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The words “bone china” do not appear as part of a mark until about 1915."
+        },
+        {
+          "source": "potteries-general",
+          "locator": "раздел MADE IN ENGLAND, пример марки Minton",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Minton BONE CHINA MADE IN ENGLAND 1950"
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1900–н. в.; источники проверяющего: apps.jefpat.maryland.gov, retrowaste.com, thepotteries.org. Сам материал — с ~1800 (Споуд), но слова «Bone China» в клейме — признак XX века. Расхождение: Мэрилендская лаборатория археологии — просто «XX век»; список-пересказ Kovels (retrowaste) — c. 1915; у Wedgwood — c. 1902. Страница Kovels не открылась (403), её «c. 1915» видел только в выдаче поиска. «Fine Bone China» отдельно не датирован — источника не нашёл. Нижнюю границу ставлю 1900 как самую осторожную; верхней нет."
+    },
+    {
+      "slug": "dishwasher-microwave-safe",
+      "phrase": "Dishwasher safe / Microwave safe",
+      "year_from": 1955,
+      "year_to": null,
+      "confidence": "low",
+      "explanation_ru": "Пометки о том, что посуду можно мыть в посудомоечной машине или ставить в микроволновую печь («Dishwasher proof», «Dishwasher safe», «Microwave safe», по-немецки «Mikrowellen»), — признак второй половины XX века. Справочник Ковелов, где собраны даты самых ранних замеченных марок, относит «Dishwasher proof» ко времени после 1955 года, а «Microwave safe» — после 1970 года. С историей техники это сходится: по IEEE Spectrum, настольные бытовые микроволновки Amana Radarange появились на кухнях в 1967 году. Значит, пометка о посудомойке — не раньше середины 1950-х, а о микроволновке — не раньше конца 1960-х — 1970-х. Других источников с датами по этим надписям на фарфоре мы не нашли, поэтому достоверность низкая.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "kovels-vocab",
+          "locator": "раздел Words Found in Marks, статьи Dishwasher proof и Microwave safe",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Dishwasher proof”after 1955: The dishes can safely be washed in a dishwasher. … Microwave safe“after 1970 The ceramic is suitable for a microwave oven."
+        },
+        {
+          "source": "ieee-microwave",
+          "locator": "абзац об Amana Radarange",
+          "supports": [
+            "dating",
+            "history"
+          ],
+          "quote": "Ten years later, Raytheon acquired Amana Refrigeration , and the first Amana Radaranges started showing up on household countertops in 1967 for a more affordable $495."
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1955–н. в.; источники проверяющего: retrowaste.com, spectrum.ieee.org, thehenryford.org. Две надписи с разными границами. «Dishwasher safe/proof» — после ~1955 (только коллекционерский список-пересказ Kovels; первичного источника о начале такой маркировки не нашёл). «Microwave safe» — не раньше ~1967–1970 (первая массовая бытовая печь Amana 1967 — музей Генри Форда и IEEE; «1970» — список Kovels/retrowaste); на практике чаще 1975+. Если в клейме есть слово microwave, нижняя граница — 1967/1970, а не 1955. Kovels напрямую не открылся (403)."
+    },
+    {
+      "slug": "east-germany-gdr",
+      "phrase": "East Germany / GDR / DDR",
+      "year_from": 1949,
+      "year_to": 1990,
+      "confidence": "high",
+      "explanation_ru": "Обозначения восточногерманского происхождения — «East Germany», «Eastern Germany», «German Democratic Republic», «GDR» (по-немецки государство называлось DDR) — ограничены годами существования ГДР: она образована 7 октября 1949 года и 3 октября 1990 года вошла в ФРГ (Bundeszentrale für politische Bildung). Ковелы и Porcelain Marks & More датируют такие слова в марках 1949–1990 годами. Подводные камни: многие восточногерманские фабрики до национализации 1972 года писали просто «Germany», а часть экспорта и позже метили «Made in Germany» по особому разрешению, так что отсутствие «GDR» ГДР не исключает. Формы менялись примерно так: Eastern Germany → East Germany → German Democratic Republic → GDR, но точнее датировать можно только по схеме конкретной фабрики.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "bpb-ddr",
+          "locator": "абзац об образовании ГДР и объединении",
+          "supports": [
+            "dating",
+            "history"
+          ],
+          "quote": "Am 7.10.1949 konstituierte sich nach der BRD der zweite deutsche Staat durch die Inkraftsetzung der \"Verfassung der Deutschen Demokratischen Republik\""
+        },
+        {
+          "source": "kovels-vocab",
+          "locator": "раздел Words Found in Marks, статья East Germany",
+          "supports": [
+            "dating"
+          ],
+          "quote": "East Germany”1949-1990: Germany was divided into four occupation zones after World War II, from 1945 to 1949. The Russian zone became the German Democratic Republic, or East Germany. In 1990, Germany was reunified."
+        },
+        {
+          "source": "pmm-history",
+          "locator": "раздел \"MADE IN WEST GERMANY\" or \"MADE IN GDR\"",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Many East German manufacturers continued to use (Made in) Germany until the final nationalisation period in 1972"
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1949–1990; источники проверяющего: bpb.de, porcelainmarksandmore.com. Границы — существование ГДР (7.10.1949 – 3.10.1990). По PM&M многие восточногерманские фабрики до национализации 1972 г. ставили просто «Germany», а после 1972 — по разрешению — «Made in Germany» на части экспорта; порядок вариантов: Eastern Germany → East Germany → German Democratic Republic → GDR. То есть «GDR/DDR» скорее после 1972, но это правило фабрик, не закон; точнее — только по схеме клейм конкретной фабрики."
+    },
+    {
+      "slug": "england",
+      "phrase": "England",
+      "year_from": 1891,
+      "year_to": null,
+      "confidence": "high",
+      "explanation_ru": "Слово «England» в марке британской фабрики обычно означает, что вещь сделана после 1891 года. Его стали добавлять из-за американского тарифа Мак-Кинли 1890 года: с 1891 года ввозимые в США товары должны были указывать страну происхождения на английском. Так датируют Мэрилендская лаборатория археологической консервации, сайт thepotteries.org и гид Hungerford Arcade. Исключения есть в обе стороны: отдельные фирмы, работавшие на Северную Америку, ставили «England» и раньше (Ковелы видели такие марки с 1880 года, thepotteries.org приводит Thomas Elsmore & Son, 1872–1887), а фабрики, не работавшие на экспорт, добавляли слово позже или не добавляли вовсе. Поэтому «England» — нижняя граница, которую стоит сверить с другими признаками марки.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "maryland-ehp",
+          "locator": "раздел Chronology, список надписей",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Use of word \"England\" (or Germany, France, etc.) in mark – post 1891"
+        },
+        {
+          "source": "potteries-general",
+          "locator": "раздел ENGLAND",
+          "supports": [
+            "dating"
+          ],
+          "quote": "ENGLAND was added to comply with the U.S. McKinley Tariff Act of 1890. With very few exceptions 'ENGLAND' was not used until 1891."
+        },
+        {
+          "source": "hungerford",
+          "locator": "раздел о марках",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The word ‘England’ added to the mark was used after 1891."
+        },
+        {
+          "source": "kovels-vocab",
+          "locator": "раздел Country Names, таблица ранних примеров",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Sometimes country names were used as part of the mark before 1891; here are the dates of the earliest marks we have seen using the country name as part of the mark: … England 1880"
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1891–н. в.; источники проверяющего: fraser.stlouisfed.org, royalcrownderby.co.uk, thepotteries.org. Причина — Тариф Мак-Кинли (разд. 6, вступил 1 марта 1891). Верхней границы нет: многие фабрики позже перешли на «Made in England», но часть продолжала ставить просто «England» (thepotteries.org). Единичные клейма с «England» до 1891 возможны (thepotteries: «with very few exceptions»)."
+    },
+    {
+      "slug": "france",
+      "phrase": "France / Made in France",
+      "year_from": 1891,
+      "year_to": null,
+      "confidence": "medium",
+      "explanation_ru": "Название страны «France» в марке (например, у лиможских фабрик) по общему правилу указывает на время после 1891 года, когда американский тариф Мак-Кинли потребовал обозначать страну происхождения ввозимых товаров. Мэрилендская лаборатория археологической консервации включает Францию в это правило наравне с Англией и Германией, а форму «Made in France» относит уже к XX веку. Справочник Ковелов предупреждает, что названия стран иногда входили в марку и раньше: самый ранний замеченный ими пример с «France» — 1867 год. Поэтому достоверность средняя: «France» — скорее всего после 1891 года, «Made in France» — скорее XX век, но ранние марки нужно сверять с хронологией конкретной фабрики.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "maryland-ehp",
+          "locator": "раздел Chronology, список надписей",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Use of word \"England\" (or Germany, France, etc.) in mark – post 1891"
+        },
+        {
+          "source": "kovels-vocab",
+          "locator": "раздел Country Names, таблица ранних примеров",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The McKinley Tariff Act of 1891 required that the name of the country where the ceramic was originally made must be printed on each piece. … France 1867"
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1891–н. в.; источники проверяющего: epe.lac-bac.gc.ca, fraser.stlouisfed.org. Причина та же — Тариф Мак-Кинли 1890 (с 1.03.1891). Отдельного источника, что именно «Made in France» — XX век, не открыл: в выдаче поиска это утверждение есть (Мэриленд, Kovels), но страницы не открылись. Внутрифранцузские изделия «France» могли не ставить и после 1891, поэтому отсутствие слова — слабый признак (Kovels, только в выдаче поиска). Второго независимого источника по маркам Франции, который я открыл бы, нет — только архивная выставка Library and Archives Canada с одним примером."
+    },
+    {
+      "slug": "germany",
+      "phrase": "Germany",
+      "year_from": 1891,
+      "year_to": null,
+      "confidence": "medium",
+      "explanation_ru": "Одно слово «Germany» без «Made in» обычно связывают с американским тарифом Мак-Кинли: закон принят 1 октября 1890 года, и с 1891 года ввозимые в США вещи должны были указывать страну происхождения. Мэрилендская лаборатория археологической консервации относит название страны в марке ко времени после 1891 года, Ковелы называют самый ранний замеченный ими пример с «Germany» — 1885 год. По Porcelain Marks & More, американский закон приставки «Made in» не требовал, поэтому короткое «Germany» на экспортном фарфоре встречается и в XX веке. Подводные камни: часть фабрик ФРГ и ГДР все 1949–1990 годы писала просто «Germany», а восточногерманские — массово до 1972 года, так что слово даёт только нижнюю границу.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "maryland-ehp",
+          "locator": "раздел Chronology, список надписей",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Use of word \"England\" (or Germany, France, etc.) in mark – post 1891"
+        },
+        {
+          "source": "pmm-history",
+          "locator": "разделы The Godfather и McKinley Tariff Act (1)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Incidentally, the \"Made in\" prefix was never a requirement of US import regulations or the McKinley Tariff Act itself."
+        },
+        {
+          "source": "kovels-vocab",
+          "locator": "раздел Country Names, таблица ранних примеров",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Sometimes country names were used as part of the mark before 1891; here are the dates of the earliest marks we have seen using the country name as part of the mark: … Germany 1885"
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1891–н. в.; источники проверяющего: fraser.stlouisfed.org, porcelainmarksandmore.com. «Germany» как страна происхождения — после 1891 (США), для британского рынка возможно с 1887. Верхней границы нет: в 1949–1990 часть фабрик и Запада, и Востока ставила просто «(Made in) Germany» (PM&M), после 3.10.1990 — снова все. Утверждение PM&M о «немедленной поправке» к закону Мак-Кинли (сначала «Foreign», потом страна) не подтверждается текстом закона: разд. 6 сразу требует «country of their origin»."
+    },
+    {
+      "slug": "japan",
+      "phrase": "Japan / Made in Japan",
+      "year_from": 1921,
+      "year_to": null,
+      "confidence": "high",
+      "explanation_ru": "«Japan» и «Made in Japan» на японском фарфоре — признак времени после 1921 года. До этого японские экспортёры обозначали страну словом «Nippon», а в 1921 году американские власти потребовали писать английское «Japan». Так датируют Мэрилендская лаборатория археологической консервации (со ссылкой на Litts, 1988), Porcelain Marks & More и справочник Ковелов. Сама лаборатория называет это общим правилом, а не законом без исключений. Верхней границы нет: «Japan» и «Made in Japan» пишут до сих пор, а в 1945–1952 годах наряду с ними ставили и «Occupied Japan». Значит, надпись говорит только «не раньше 1921 года»; дальше датируют по фабрике и стилю марки.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "maryland-jp",
+          "locator": "раздел Geisha Girl Porcelain",
+          "supports": [
+            "dating"
+          ],
+          "quote": "vessels marked \"Nippon\" dated between 1891 and 1921 and items marked \"Japan\" or \"Made in Japan\" post-date 1921 (Litts 1988:58)."
+        },
+        {
+          "source": "pmm-history",
+          "locator": "раздел McKinley Tariff Act (2)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "In the year 1921 the USA however decided that Nippon had to be changed into the more commonly known term of Japan , ending what many sellers commonly refer to as Nippon era ."
+        },
+        {
+          "source": "kovels-vocab",
+          "locator": "раздел Country Names, таблица ранних примеров",
+          "supports": [
+            "dating"
+          ],
+          "quote": "here are the dates of the earliest marks we have seen using the country name as part of the mark: … Japan 1921"
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1921–н. в.; источники проверяющего: apps.jefpat.maryland.gov, porcelainmarksandmore.com. Причина — решение таможни США 1921 г.: «Nippon» не английское название страны. Само решение (Treasury Decision 1921) я не нашёл — первичного текста нет. Мэрилендская лаборатория называет причиной «trade agreements», PM&M — решение США. В 1945–1952 наряду с «Japan» ставили «Occupied Japan» (таможня США допускала оба варианта — колонка Fendelman/Rosson). Возможны отдельные «Japan» до 1921 на товарах не для США — подтверждения не нашёл."
+    },
+    {
+      "slug": "limited-ltd",
+      "phrase": "Limited / Ltd",
+      "year_from": 1861,
+      "year_to": null,
+      "confidence": "high",
+      "explanation_ru": "«Limited», «Ltd.» или «Ld.» после названия британской фирмы означает, что она уже была компанией с ограниченной ответственностью, а значит, марка не старше 1861 года. Эту границу дают Мэрилендская лаборатория археологической консервации, сайт thepotteries.org, справочник Ковелов и гид Hungerford Arcade. Thepotteries.org уточняет: в 1860-х среди гончарных фирм Стаффордшира такая компания была одна (первая — в марте 1861 года), массовый переход начался в 1890-х, а к 1900 году форма стала обычной. Поэтому «Ltd» на английском фарфоре и фаянсе чаще указывает на конец XIX — XX век. Но фирмы переходили в разное время — Bridgwood & Son, например, стала Ltd только в 1932 году, — точнее датирует история конкретной фабрики.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "maryland-ehp",
+          "locator": "раздел Chronology, список надписей",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Use of word \"Limited\" or \"Ltd\" after manufacturer's name – after 1861"
+        },
+        {
+          "source": "potteries-general",
+          "locator": "раздел Limited Liability Company",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Ltd. always dates from after 1861 - in fact there was only one Limited company in the 1860's. It was not until the 1890s when there was a rapid growth in conversion to Ltd."
+        },
+        {
+          "source": "hungerford",
+          "locator": "раздел о марках",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Similarly, the word ‘Limited’ or ‘Ltd’ denotes a date after 1861."
+        },
+        {
+          "source": "kovels-vocab",
+          "locator": "раздел Words Found in Marks, статья Limited (Ltd.)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Limited (Ltd.)”after 1861: Part of English firm name that has a specific legal meaning concern-ing the formation of the company."
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1862–н. в.; источники проверяющего: hungerfordarcade.com, irishstatutebook.ie, thepotteries.org. Признак британских фирм: «Limited» в названии — по Companies Act 1862 (текст закона — Irish Statute Book, ирландская госпубликация того же акта). Для керамики: в 1860-х — единственная фирма с Ltd, массово — с 1890-х (thepotteries.org). Ограниченная ответственность в Британии законодательно существовала и раньше (акты 1855–1856) — этого я не проверял, но коллекционерские источники единодушно ставят нижнюю границу после 1861. Для небританских «Ltd» (Япония, Индия и т. п.) правило не годится."
+    },
+    {
+      "slug": "made-in-czechoslovakia",
+      "phrase": "Made in Czechoslovakia",
+      "year_from": 1918,
+      "year_to": 1995,
+      "confidence": "low",
+      "explanation_ru": "Чехословакия возникла в 1918 году после распада Австро-Венгрии, поэтому «Czechoslovakia» в марке богемских фабрик (Карлсбад, Дукс и другие) — не раньше 1918 года; ту же дату дают Ковелы. По Porcelain Marks & More, в первые годы написание было неустойчивым (с «Č», через дефис, с «v» или «w»), пока американские власти не закрепили форму «Czechoslovakia», — но и такие варианты нельзя механически датировать 1918–1921 годами. С октября 1938 по 1945 год в Судетах часть почти готовых изделий перемаркировали на «Germany». Страна разделилась 1 января 1993 года, но, по тому же источнику, старое название в марках встречалось до конца 1995 года. У Royal Dux до 1918 года стояло «Austria». Источники только вторичные, отсюда низкая достоверность.",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "kovels-vocab",
+          "locator": "раздел Country Names, таблица ранних примеров",
+          "supports": [
+            "dating"
+          ],
+          "quote": "here are the dates of the earliest marks we have seen using the country name as part of the mark: … Czechoslovakia 1918"
+        },
+        {
+          "source": "pmm-history",
+          "locator": "разделы McKinley Tariff Act (3), Bohemia, German or not? и No more Czechoslovakia",
+          "supports": [
+            "dating"
+          ],
+          "quote": "the former united state of Czechoslovakia on 1993-01-01 split up into the Czech Republic and Slovakia. … many sources indicate that the old state name was used until the end of December 1995."
+        },
+        {
+          "source": "pmm-dux",
+          "locator": "марки 0201-005-03-03 и 0201-005-04-01",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Used between 1904 and 1918, reads \"Royal Dux\" above \"Austria\""
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1918–1992; источники проверяющего: mzv.gov.cz, porcelainmarksandmore.com. Границы — существование Чехословакии (28.10.1918 – 31.12.1992). Уточнения PM&M: в 1918–1921 написание было разным (Czecho-Slovakia, Čechoslovakia и т. п.), единое «Czechoslovakia» — по требованию США около 1921; на изделиях судетских фабрик с октября 1938 по 1945 «Czechoslovakia» заменяли на «Germany»; название в отдельных марках держалось до конца 1995. Верхнюю границу ставлю 1992 (конец государства), хвост до 1995 — в комментарии."
+    },
+    {
+      "slug": "made-in-england",
+      "phrase": "Made in England",
+      "year_from": 1900,
+      "year_to": null,
+      "confidence": "low",
+      "explanation_ru": "«Made in England» — признак XX века, но точная нижняя граница в источниках расходится. Мэрилендская лаборатория археологической консервации пишет просто «XX век», гид Hungerford Arcade — «после 1900 года», thepotteries.org — «как правило, с 1914 года» (после ужесточения американских правил маркировки), Ковелы — что формула «Made in» в США обычно встречается после 1915 года. Ранние исключения есть: у Минтона она появляется в марках около 1902 года. Многие фирмы так и не перешли на «Made in» и писали просто «England». Поэтому «Made in England» надёжно отделяет вещь от XIX века, а дальше датировать надо по истории конкретной фабрики и её марок.",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "maryland-ehp",
+          "locator": "раздел Chronology, список надписей",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Use of terminology \"Made in England\" (Germany, France, etc.) – 20th century"
+        },
+        {
+          "source": "hungerford",
+          "locator": "раздел о марках",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The words ‘Made in England’ were used after 1900."
+        },
+        {
+          "source": "potteries-general",
+          "locator": "раздел MADE IN ENGLAND",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Generally introduced in 1914 … Some manufacturers adopted \"MADE IN ENGLAND\" earlier than 1914, for example some Minton's marks from around 1902"
+        },
+        {
+          "source": "kovels-vocab",
+          "locator": "раздел Words Found in Marks, статья Made in",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Made in“1887 and after: English law required imported wares to be marked with these words and the country name. It was usually used in the U.S. after 1915."
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1910–н. в.; источники проверяющего: royalcrownderby.co.uk, thepotteries.org. Расхождения: Wedgwood — с 1910, Minton — c. 1912 (thepotteries.org, пример переходов клейм), «в целом» — 1914 (thepotteries.org), Royal Crown Derby — c. 1921, Hungerford Arcade — «after 1900», список-пересказ Kovels (retrowaste) — «Made In: 1887, typically after 1915». Нижнюю границу ставлю 1910 (самая ранняя, подтверждённая по конкретной фабрике); отдельные клейма до 1910 не исключены. Закон, который бы прямо требовал «Made in», не найден: PM&M прямо пишет, что приставка «Made in» законом Мак-Кинли не требовалась."
+    },
+    {
+      "slug": "made-in-germany",
+      "phrase": "Made in Germany",
+      "year_from": 1887,
+      "year_to": null,
+      "confidence": "high",
+      "explanation_ru": "Надпись «Made in Germany» восходит к британскому закону о товарных обозначениях (Merchandise Marks Act), принятому 23 августа 1887 года: изделия иностранной работы с английскими названиями должны были ясно указывать страну изготовления. Комментарий 1888 года к закону, опубликованный Германским историческим институтом в Вашингтоне, приводит формулу вроде «manufactured in Germany». Отсюда нижняя граница — 1887 год; её же дают Porcelain Marks & More и Ковелы для приставки «Made in». Американский тариф Мак-Кинли этой приставки не требовал, поэтому многие вещи для США помечены просто «Germany», а «Made in» в американском импорте, по Ковелам, обычно встречается после 1915 года. Верхней границы нет: надпись используют и сегодня.",
+      "sort_order": 110,
+      "sources": [
+        {
+          "source": "ghi-made-in-germany",
+          "locator": "документ: Howard Payn, The Merchandise Marks Act of 1887 (1888), pp. 16–19",
+          "supports": [
+            "dating",
+            "history"
+          ],
+          "quote": "it will be necessary, in order to comply with the section, that a definite statement should be added, such as “manufactured in Germany,” to indicate the origin of the goods."
+        },
+        {
+          "source": "pmm-history",
+          "locator": "раздел The Godfather",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The first real (or enforced) country of origin marking was the term \"Made in Germany\", based on a decision by the British Parliament, which passed the Merchandise Act on 1887-08-23 to protect the British market from German imports."
+        },
+        {
+          "source": "kovels-vocab",
+          "locator": "раздел Words Found in Marks, статья Made in",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Made in“1887 and after: English law required imported wares to be marked with these words and the country name. It was usually used in the U.S. after 1915."
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1887–н. в.; источники проверяющего: germanhistory-intersections.org, porcelainmarksandmore.com, retrowaste.com. Причина — британский Merchandise Marks Act 1887 (комментарий 1888 г. Payn, опубликован Германским историческим институтом, GHI). Закон не предписывал дословно «Made in Germany», а требовал явного указания страны, если на товаре есть английские слова/адреса; PM&M упрощает до «required ... Made in Germany». На фарфоре формула «Made in Germany» в основном встречается в XX веке (по пересказу Kovels — обычно после 1915), но нижняя граница — 1887. В 1949–1990 часть фабрик ставила «West/East Germany», часть — по-прежнему «Made in Germany»."
+    },
+    {
+      "slug": "occupied-japan",
+      "phrase": "Made in Occupied Japan / Occupied Japan",
+      "year_from": 1945,
+      "year_to": 1952,
+      "confidence": "high",
+      "explanation_ru": "«Made in Occupied Japan» и «Occupied Japan» ставили на японский экспорт во время американской оккупации. По исторической службе Госдепартамента США, оккупация длилась с 1945 по 1952 год; Мэрилендская лаборатория археологической консервации и Ковелы датируют такие марки теми же годами. Колумнисты Фендельман и Россон добавляют детали: решение американской таможни о такой маркировке принято в конце 1940-х, первая послевоенная партия с этой надписью пришла в Нью-Йорк 10 августа 1948 года, оккупация закончилась в апреле 1952 года. Значит, нижняя граница по источникам — 1945 год, но самые ранние документированные партии — 1948 года. Не все японские вещи тех лет так помечены: та же таможня разрешала писать «Japan» и «Made in Japan».",
+      "sort_order": 120,
+      "sources": [
+        {
+          "source": "maryland-jp",
+          "locator": "раздел Chronology",
+          "supports": [
+            "dating"
+          ],
+          "quote": "From 1945 to 1952, the United States occupied Japan. Ceramics marked \"Made in Occupied Japan\" or \"Occupied Japan\" were manufactured during this period."
+        },
+        {
+          "source": "state-japan-occupation",
+          "locator": "вводный абзац",
+          "supports": [
+            "dating",
+            "history"
+          ],
+          "quote": "Between 1945 and 1952, the U.S. occupying forces, led by General Douglas A. MacArthur, enacted widespread military, political, economic, and social reforms."
+        },
+        {
+          "source": "kovels-vocab",
+          "locator": "раздел Words Found in Marks, статья Made in Occupied Japan",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Made in Occupied Japan“1945-1952 The Allies occupied Japan after World War 11 and these words were used on exported goods."
+        },
+        {
+          "source": "deseret-occupied-japan",
+          "locator": "ответ читателю S.L.",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The New York Times reported that the first shipment of post-war Japanese goods arrived in New York City on August 10, 1948, and all were marked \"Made in Occupied Japan.\""
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1945–1952; источники проверяющего: apps.jefpat.maryland.gov, deseret.com, history.state.gov. Границы — американская оккупация (сентябрь 1945 – 28.04.1952, вступление в силу Сан-Францисского договора). Фактически экспорт с такой маркой начался около 1947–1948 (первая партия в Нью-Йорке — 10.08.1948 по NYT в пересказе Fendelman/Rosson). Расхождения: колонка Fendelman/Rosson даёт конец оккупации 18 апреля 1952 — вероятно, опечатка (официально 28 апреля); доля обязательно маркированного экспорта (50% / 100%) в источниках разная, первичного документа SCAP о маркировке не нашёл (база SCAPIN Нагойского университета — SCAPIN-2042 1949 г. о маркировке вообще, не об этой надписи). Не все изделия этих лет помечены."
+    },
+    {
+      "slug": "made-in-prc",
+      "phrase": "Made in PRC / People's Republic of China",
+      "year_from": 1949,
+      "year_to": null,
+      "confidence": "medium",
+      "explanation_ru": "Надпись «People's Republic of China» или сокращение «PRC» в марке не может быть раньше 1 октября 1949 года, когда была провозглашена Китайская Народная Республика (историческая служба Госдепартамента США). Ковелы так и датируют «People's Republic of China» в марках — с 1949 года. Это только нижняя граница: источники не говорят, с какого времени сокращение «PRC» стало массовым на экспортном фарфоре. Для атрибуции это важная отсечка: вещь в старинном стиле с «PRC» на дне сделана не раньше середины XX века, какой бы эпохе ни подражала роспись. Просто «China» Ковелы видели в марках примерно с 1900 года, но верхней границы у этой надписи нет, и для датировки она почти ничего не даёт.",
+      "sort_order": 130,
+      "sources": [
+        {
+          "source": "state-chinese-revolution",
+          "locator": "первый абзац",
+          "supports": [
+            "dating",
+            "history"
+          ],
+          "quote": "On October 1, 1949, Chinese Communist leader Mao Zedong declared the creation of the People’s Republic of China (PRC)."
+        },
+        {
+          "source": "kovels-vocab",
+          "locator": "раздел Country Names, таблица ранних примеров",
+          "supports": [
+            "dating"
+          ],
+          "quote": "here are the dates of the earliest marks we have seen using the country name as part of the mark: … China ca.1900 … People’s Republic of China 1949-"
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1949–н. в.; источники проверяющего: history.state.gov. Жёсткая нижняя граница — образование КНР (1.10.1949). Для изделий, сделанных для американского рынка, реалистичнее 1970-е: эмбарго США с начала 1950-х ослаблено при Никсоне (1969–1972). Коллекционерского или музейного источника именно о надписи «Made in PRC / People's Republic of China» открыть не удалось (gotheborg.com отдаёт 503/ошибку сертификата; в выдаче поиска — «Made in China» обычно 1970-е и позже). Оба открытых источника — одного издателя (Office of the Historian, Госдеп США), то есть независимых два не набирается."
+    },
+    {
+      "slug": "made-in-ussr",
+      "phrase": "Made in USSR / Сделано в СССР",
+      "year_from": 1922,
+      "year_to": 1991,
+      "confidence": "low",
+      "explanation_ru": "«USSR», «Soviet Union», «Made in USSR» (и русское «Сделано в СССР») ограничены годами существования СССР: декларация и договор об образовании Союза утверждены 30 декабря 1922 года, а 25 декабря 1991 года Горбачёв признал роспуск СССР и ушёл в отставку (материалы проекта «Seventeen Moments in Soviet History» Мичиганского университета). Специальных данных об этих надписях на фарфоре мы нашли мало: Ковелы дают для «USSR» в одном месте 1922–1991 годы, в другом — «после 1924 — около 1991», а для «Soviet Union» — «около 1919 — около 1991», что раньше образования СССР. Из-за этих расхождений и отсутствия заводских и музейных данных достоверность низкая. Английская надпись указывает на экспортное изделие; русскую формулу источники отдельно не датируют.",
+      "sort_order": 140,
+      "sources": [
+        {
+          "source": "msu-ussr-1922",
+          "locator": "заголовок документа",
+          "supports": [
+            "dating",
+            "history"
+          ],
+          "quote": "Declaration of Union and Treaty of Union. December 30, 1922"
+        },
+        {
+          "source": "msu-ussr-1991",
+          "locator": "заключительный абзац",
+          "supports": [
+            "dating",
+            "history"
+          ],
+          "quote": "Finally, on December 25, Gorbachev announced his acceptance of the dissolution of the Soviet Union and his resignation as its president."
+        },
+        {
+          "source": "kovels-vocab",
+          "locator": "разделы Country Names и Words Found in Marks",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Soviet Union ca.1919-ca.1991 … USSR After 1924-ca.l991 … USSR“1922 -1991"
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1922–1991; источники проверяющего: prlib.ru, ru.wikisource.org, theoldstuff.com. Границы — существование СССР (30.12.1922 – 26.12.1991; Декларация № 142-Н, текст — Викитека, оригинал в «Ведомостях ВС СССР» 1991, № 52). Источника о том, когда именно советские заводы начали ставить «Made in USSR» / «Сделано в СССР», не нашёл; по коллекционерским сайтам ЛФЗ ставил экспортное «Made in Russia U.S.S.R» уже в 1920–30-х, красное «Made in USSR» — до 1991, с 1991 — «Made in Russia» (не проверено по каталогу Насоновой). Остатки старых штампов в 1992 г. теоретически возможны — не подтверждено."
+    },
+    {
+      "slug": "nippon",
+      "phrase": "Nippon",
+      "year_from": 1891,
+      "year_to": 1921,
+      "confidence": "high",
+      "explanation_ru": "«Nippon» — японское название Японии. Японские экспортёры стали ставить его, чтобы выполнить американский тариф Мак-Кинли, требовавший указывать страну происхождения; Porcelain Marks & More называет началом 1 сентября 1891 года. В 1921 году американские власти потребовали заменить его английским «Japan». Поэтому марка со словом «Nippon» как названием страны датируется примерно 1891–1921 годами — так считают Мэрилендская лаборатория археологической консервации, Porcelain Marks & More и Ковелы. Подводный камень: Ковелы отмечают, что «Nippon» встречается и как часть названия компании, а не страны, — такое употребление этим правилом не датируется. Важно смотреть, стоит ли слово отдельно как страна или внутри названия фирмы.",
+      "sort_order": 150,
+      "sources": [
+        {
+          "source": "maryland-jp",
+          "locator": "раздел Chronology",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The inclusion in a maker's mark of the word \"Nippon\" (Japan) dates the manufacture of a vessel between c. 1891 and 1921, when trade agreements mandated that the word \"Japan\" be used instead."
+        },
+        {
+          "source": "pmm-history",
+          "locator": "раздел McKinley Tariff Act (2)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Nippon marking (1891-09-01 until 1921)"
+        },
+        {
+          "source": "kovels-vocab",
+          "locator": "раздел Words Found in Marks, статья Nippon",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Nippon“1891-1921 as a country name, sometimes after 1891 as part of a company name it’s the Japanese name for Japan."
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1891–1921; источники проверяющего: apps.jefpat.maryland.gov, fraser.stlouisfed.org, porcelainmarksandmore.com. Начало — Тариф Мак-Кинли (вступил 1.03.1891; PM&M почему-то даёт 1.09.1891 — источника этой даты не нашёл). Конец — 1921, решение таможни США; первичный текст решения (Treasury Decision) не найден, в выдаче поиска встречаются также «1922» и «поздний 1921». Оговорка: «Nippon» в названии фирмы (Nippon Toki Kaisha / Noritake) и современные подделки «Nippon» — не признак 1891–1921."
+    },
+    {
+      "slug": "rd-diamond",
+      "phrase": "Rd (ромб регистрации)",
+      "year_from": 1842,
+      "year_to": 1883,
+      "confidence": "high",
+      "explanation_ru": "Ромбовидный знак с буквами «Rd» в центре — британская регистрация рисунка или формы изделия в Патентном ведомстве по закону 1842 года. Ромб выдавали с 1842 по 1883 год (Стелле, Паркленд-колледж; Ковелы; thepotteries.org). Буквы и цифры в углах кодируют класс материала, год, месяц и день регистрации; в 1868 году расположение кодов и годовые буквы сменились, поэтому сначала нужно понять, какой это тип ромба — 1842–1867 или 1868–1883. Thepotteries.org и Hungerford Arcade начинают ромбы на керамике с 1843 года. Главное: ромб даёт дату регистрации рисунка, а не изготовления — узор или форму могли выпускать годами. Стелле для археологических находок предлагает брать дату регистрации плюс около трёх лет.",
+      "sort_order": 160,
+      "sources": [
+        {
+          "source": "stelle-registry",
+          "locator": "раздел Diamond Marks: 1842 to 1883",
+          "supports": [
+            "dating"
+          ],
+          "quote": "During the period 1842 to 1883 the British Patent Office issued a diamond mark along with the registration number when a design was registered"
+        },
+        {
+          "source": "potteries-reg",
+          "locator": "вводный раздел",
+          "supports": [
+            "dating"
+          ],
+          "quote": "In 1884 these diamonds were replaced by a simple sequential number. For collectors and researchers, the registration number or diamond mark is particularly valuable because it provides a firm date for the first registration of the design"
+        },
+        {
+          "source": "kovels-vocab",
+          "locator": "раздел Words Found in Marks, статья Registry mark, diamond shaped",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Registry mark, diamond shaped“1842-1883: The English designation that indicates a design or process has been registered."
+        },
+        {
+          "source": "hungerford",
+          "locator": "раздел о марках",
+          "supports": [
+            "dating"
+          ],
+          "quote": "A diamond shaped registration mark only occurs after 1843."
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1842–1883; источники проверяющего: nationalarchives.gov.uk, thepotteries.org, virtual.parkland.edu. Национальный архив Великобритании (TNA): 1842–1883, ромб даёт дату регистрации рисунка (не изготовления). Расхождение: обзорная страница thepotteries.org в другом месте пишет «Diamond marks - 1843 to 1882» — с годовыми кодами TNA (1842 = X … 1883 = K) не согласуется, ориентируюсь на TNA. Изделие могли выпускать годами после регистрации."
+    },
+    {
+      "slug": "rd-no",
+      "phrase": "Rd No / Registered Number",
+      "year_from": 1884,
+      "year_to": null,
+      "confidence": "high",
+      "explanation_ru": "С 1884 года, после вступления в силу британского закона 1883 года об охране образцов, ромб заменили сквозным номером: в марке пишут «Rd», «Rd No», «Reg. No.» и число. Номер 1 выдан в 1884 году, дальше нумерация шла подряд по всем материалам, и по таблицам первых номеров каждого года можно найти год регистрации: например, 18 993 — начало 1885 года, около 349 тысяч — 1900, около 546 тысяч — 1910 (Стелле). Таблицы разных составителей расходятся на сотни и тысячи номеров, поэтому год у границы таблицы стоит перепроверить. Как и ромб, номер даёт дату регистрации образца, а не изготовления: по thepotteries.org, форму или узор могли выпускать много лет. В августе 1990 года нумерацию начали заново с 2 000 000.",
+      "sort_order": 170,
+      "sources": [
+        {
+          "source": "stelle-registry",
+          "locator": "раздел Registered Marks and Numbers, таблица 6",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Beginning in 1884, with the initiation of the Copyright of Designs Act of 1883, the diamond mark was replaced by the use of the registered design number"
+        },
+        {
+          "source": "potteries-reg",
+          "locator": "раздел Registration numbers",
+          "supports": [
+            "dating"
+          ],
+          "quote": "marks from 1884 onwards have the initials \"R d \" or \"R d No\" with a sequential number … In August 1990, the numbering sequence was completely reset to a new range starting at 2,000,000."
+        },
+        {
+          "source": "kovels-vocab",
+          "locator": "раздел Words Found in Marks, статья Reg., Rd, Registered",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Reg., Rd, Registered, with a number“1884-present: The English designation that indicates a design or process has been registered."
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1884–н. в.; источники проверяющего: nationalarchives.gov.uk, thepotteries.org, virtual.parkland.edu. Номер — с 1884 (Patents, Designs and Trade Marks Act 1883). Верхней границы нет (номера выдаются и сейчас; TNA хранит реестры до 1991). Номер даёт год регистрации рисунка — по таблицам (1884 — № 1, 1885 — 18 993 по Parkland; Hungerford Arcade даёт для 1885 «19756» — расхождение в таблицах)."
+    },
+    {
+      "slug": "trade-mark",
+      "phrase": "Trade Mark",
+      "year_from": 1862,
+      "year_to": null,
+      "confidence": "medium",
+      "explanation_ru": "Слова «Trade Mark» в британской марке — признак времени после закона о торговых знаках 1862 года, а чаще — после 1875 года. Мэрилендская лаборатория археологической консервации и Ковелы называют нижней границей 1862 год; гид Hungerford Arcade и те же Ковелы уточняют, что обычно это время после 1875 года, а thepotteries.org связывает перелом с законом о регистрации торговых знаков 1875 года, после которого фабрики смогли регистрировать и защищать свои знаки. Для американской керамики Ковелы называют время после 1875 года. Расхождение между 1862 и 1875 годами — причина средней достоверности: надпись надёжно отсекает время до 1862 года, а вероятнее указывает на последнюю четверть XIX века и позже.",
+      "sort_order": 180,
+      "sources": [
+        {
+          "source": "maryland-ehp",
+          "locator": "раздел Chronology, список надписей",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Use of the words \"Trade Mark\" or \"trademark\" – after 1862"
+        },
+        {
+          "source": "hungerford",
+          "locator": "раздел о марках",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The Trade Marks Act was introduced in 1862, so the incorporation of the words ‘Trade Mark’ in a mark must be later than this date, normally after 1875."
+        },
+        {
+          "source": "potteries-general",
+          "locator": "раздел Trade Marks",
+          "supports": [
+            "dating"
+          ],
+          "quote": "A major change came with the introduction of formal legal protection under the Trade Marks Registration Act 1875."
+        },
+        {
+          "source": "kovels-vocab",
+          "locator": "раздел Words Found in Marks, статья Trademark",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Trademark“after 1862, usually after 1875: This word was used on English pieces after the Trademark Act of 1862, used on United States wares after 1875."
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1862–н. в.; источники проверяющего: gov.uk, hungerfordarcade.com, thepotteries.org. Для британских клейм: нижняя граница — 1862 (Merchandise Marks Act 1862; Hungerford называет его «Trade Marks Act»), обычно — после Trade Marks Registration Act 1875, реестр открылся 1.01.1876 (IPO). Список-пересказ Kovels (retrowaste): «Trademark: 1862 (England), 1876 (United States)». Текст закона 1862 г. сам не открывал. Для немецких и других экспортных клейм на английском правило приблизительное."
+    },
+    {
+      "slug": "us-zone",
+      "phrase": "US Zone / U.S. Zone Germany",
+      "year_from": 1945,
+      "year_to": 1949,
+      "confidence": "medium",
+      "explanation_ru": "«US Zone», «U.S. Zone Germany» ставили фабрики американской оккупационной зоны Германии — она охватывала юг страны, Баварию и Гессен, где много фарфоровых заводов (Rosenthal, Schwarzenhammer, Zeh, Scherzer & Co. и другие). В 1949 году три западные зоны объединились в ФРГ, и надпись потеряла смысл. Ковелы датируют её 1945–1949 годами, а данные по конкретным фабрикам дают 1946–1949: так датирует марку Zeh, Scherzer & Co. Мемориальный музей Холокоста США, так же — все изделия Rosenthal с «U.S. Zone» (сайт коллекционеров Rosenthal) и марки Schwarzenhammer (Porcelain Marks & More). Поэтому верхняя граница 1949 год надёжна, а нижняя — 1945 или 1946 в зависимости от источника. Это одна из самых узких датировок по надписи.",
+      "sort_order": 190,
+      "sources": [
+        {
+          "source": "ushmm-zeh-scherzer",
+          "locator": "описание предмета",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Plate that is part of a porcelain dinner service consisting of plates and tureens marked Zeh, Scherzer & Co., U.S. Zone, Germany (mark in use 1946-1949)."
+        },
+        {
+          "source": "collectrosenthal-uszone",
+          "locator": "раздел Rosenthal Marks including 'U.S. Zone'",
+          "supports": [
+            "dating",
+            "history"
+          ],
+          "quote": "All Rosenthal marked 'U.S. Zone' was manufactured in the period 1946 to 1949. … The American Zone primarily covered Southern Germany which included Bavaria and Hesse. In 1949 the American, British and French Zones merged to form Federal Republic of Germany"
+        },
+        {
+          "source": "kovels-vocab",
+          "locator": "раздел Words Found in Marks, статья U.S. Zone",
+          "supports": [
+            "dating"
+          ],
+          "quote": "U.S. Zone, CI.S. Zone Germany“1945-1949: The name of the United States-occupied section of Germany after World War II."
+        },
+        {
+          "source": "pmm-schwarzenhammer",
+          "locator": "марка 0102-041-01-09",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Used between 1946 and 1949. \"Bavaria\", \"Germany\" and \"US Zone\" are stamped as black addition to the basic gold mark"
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1946–1949; источники проверяющего: collections.ushmm.org, creators.com, porcelainmarksandmore.com. Причина — раздел Германии на зоны оккупации (американская — Бавария, Гессен) до образования ФРГ в 1949. Все открытые источники — 1946–1949 (музей Холокоста США, PM&M, колонка Kovel о Rosenthal; collectrosenthal.com — «All Rosenthal marked 'U.S. Zone' was manufactured in the period 1946 to 1949»). Kovels в выдаче поиска даёт 1945–1949 (страница не открылась). Отдельный случай — части Саксонии и Тюрингии, занятые американцами в апреле–июле 1945, — там не «US Zone», а иная пометка."
+    },
+    {
+      "slug": "west-germany",
+      "phrase": "West Germany / Western Germany",
+      "year_from": 1949,
+      "year_to": 1990,
+      "confidence": "high",
+      "explanation_ru": "«West Germany», «Western Germany», «W. Germany» (реже «BRD» или «FRG») — обозначения Федеративной Республики Германия. Основной закон ФРГ провозглашён 23 мая 1949 года, а 3 октября 1990 года ГДР вошла в состав ФРГ (Bundeszentrale für politische Bildung), после чего фирмы вернулись к «Germany». Ковелы и Porcelain Marks & More датируют такие надписи 1949–1990 годами. Обычный порядок форм — Western Germany → West Germany → W. Germany, но сроки у каждой фабрики свои: например, Schwarzenhammer добавляла «Western Germany» примерно с 1960 года, а некоторые фабрики держали «West Germany» до 1976 года. Не все западногерманские фабрики вообще писали «West»: часть все эти годы ставила просто «Germany», так что отсутствие слова ФРГ не исключает.",
+      "sort_order": 200,
+      "sources": [
+        {
+          "source": "bpb-brd",
+          "locator": "статья Bundesrepublik Deutschland (DEU)",
+          "supports": [
+            "dating",
+            "history"
+          ],
+          "quote": "das Grundgesetz (GG) für die Bundesrepublik Deutschland (BRD) verabschiedet und am 23.5.1949 verkündet. … Der Beitritt der DDR zur BRD erfolgte schließlich am 3.10.1990 nach Art. 23 GG."
+        },
+        {
+          "source": "kovels-vocab",
+          "locator": "раздел Words Found in Marks, статья West Germany",
+          "supports": [
+            "dating"
+          ],
+          "quote": "West Germany“1949-1990: At the end of World War II, Germany was divided into occupation zones. … Then the three zones became the Federal Republic of Germany, or West Germany. In 1990, Germany was reunified."
+        },
+        {
+          "source": "pmm-history",
+          "locator": "раздел \"MADE IN WEST GERMANY\" or \"MADE IN GDR\"",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Bearing in mind the above exceptions, any product marked with any kind of East/West German identifier can actually be dated between 1949 and 1990"
+        },
+        {
+          "source": "pmm-schwarzenhammer",
+          "locator": "марка 0102-041-01-27",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Used from around 1960, colored version with added \"Made in Western Germany\"."
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1949–1990; источники проверяющего: bpb.de, bundesarchiv.de, porcelainmarksandmore.com. Границы — ФРГ до объединения (23.05.1949 – 3.10.1990). По PM&M: эволюция «Western Germany» → «West Germany» → «W.-Germany», то есть «Western Germany» — скорее ранний вариант (1949–1950-е), но сроки у каждой фабрики свои; часть западных фабрик всё это время ставила просто «Germany». Редко — «BRD»/«FRG»."
+    },
+    {
+      "slug": "barcode-upc-ean",
+      "phrase": "Штрихкод (UPC / EAN)",
+      "year_from": 1973,
+      "year_to": null,
+      "confidence": "medium",
+      "explanation_ru": "Штрихкод на этикетке, наклейке или напечатанный рядом с маркой — признак последней трети XX века и позже. По истории GS1 (организации, которая ведёт систему штрихкодов), код UPC создан в США 3 апреля 1973 года, первый товар отсканирован в магазине 26 июня 1974 года, а европейская система EAN, совместимая с UPC, появилась в 1977 году. Значит, предмет со штрихкодом подготовлен к продаже не раньше 1973 года, а с кодом системы EAN — не раньше 1977 года. Это граница по истории технологии: источника о фарфоре, который датировал бы появление штрихкодов именно на посуде, мы не нашли. Наклейку могли добавить и позже изготовления, поэтому она датирует продажу, а не обязательно сам предмет.",
+      "sort_order": 210,
+      "sources": [
+        {
+          "source": "gs1-history",
+          "locator": "раздел Explore our history, годы 1973, 1974, 1977",
+          "supports": [
+            "dating",
+            "history"
+          ],
+          "quote": "On 3 April 1973, industry leaders in the U.S. retail grocery sector created the barcode … 1977 The European Article Numbering Association (EAN ® ) is established as an international, not-for-profit standards organisation in Brussels, Belgium."
+        }
+      ],
+      "verification": "Независимая проверка годов (2026-12-08): 1974–н. в.; источники проверяющего: ibm.com, support.gs1.org. Штрихкод на изделии/наклейке/коробке — не раньше 1974 (первое сканирование UPC), EAN (европейский, 13 цифр) — не раньше 1977. Расхождение в дате принятия стандарта UPC: GS1 — 3 апреля 1973, IBM — 1 апреля 1973. Когда штрихкоды стали обычны именно на фарфоре и его упаковке (вероятно, 1980-е), источника не нашёл. Штрихкод почти всегда на наклейке или коробке, а не в клейме — легко переносится."
+    }
+  ]
+}
