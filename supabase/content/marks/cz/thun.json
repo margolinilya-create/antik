@@ -1,0 +1,1135 @@
+{
+ "maker": {
+  "slug": "thun",
+  "name_ru": "Фарфоровая фабрика графов Тун в Клаштерце (Thun)",
+  "name_original": "Gräflich Thun'sche Porzellanfabrik Klösterle; Thun 1794 a.s.",
+  "kind": "factory",
+  "country_code": "CZ",
+  "city": "Клаштерец-над-Огржи",
+  "active_from": 1794,
+  "active_to": null
+ },
+ "history_ru": "## Основание: опыты лесничего Вебера\nФарфор в Клаштерце-над-Огржи (по-немецки Клёстерле на Эгере) начал делать Иоганн Николаус Вебер — уроженец Эльзаса, старший лесничий и управляющий имением графов Тун; в чешских текстах его называют Я. М. Вебером. По архивным записям, которые разобрал Рудольф Лангхаммер, пробовать он начал вместе с графом Францем Йозефом Туном ещё в 1793 году, а первый обжиг прошёл 18 апреля 1794 года и не удался. 15 сентября 1794 года обожгли первую партию в новой печи; с этим обжигом связывают старейший сохранившийся предмет — чашку с надписью «Vivat Böhmen». Отсюда две даты основания: чешские источники и сама фирма считают от 1794 года, английские справочники начала XX века пишут «1793».\n\n## Аренда Нонне и переход к графам Тун\nВ феврале 1797 года фабрику на шесть лет арендовал Кристиан Нонне из Эрфурта. При нём, как пишет Лангхаммер, предприятие удержалось и даже выросло: посуду продавали в Саксонию, другие немецкие земли и в Голландию. Вебер умер в 1801 году, и фабрика перешла к графам Тун; 10 сентября 1803 года провели первый обжиг уже за графский счёт. Тогда же знак «K» с оленьими рогами сменили буквы «TK» — Thun, Klösterle. Вскоре фабрику снова сдали в аренду (фирма «Мельцер и К°»), и лишь в декабре 1819 года граф Йозеф Маттиас Тун решил вести её сам. Привилегию — официальное признание, что изделия достигли качества фарфора, — фабрика получила в 1822 году, а в 1830 году из дела вышел последний компаньон, Рафаэль Хабертитцль.\n\n## Середина XIX века: директор Венье\nВ 1843 году фабрика получила разрешение завести печатню, и рядом с ручной росписью появился печатный декор. С 1848 года предприятием самостоятельно руководил Карл Венье, в 1850 году назначенный директором; он оставил пост в конце 1872 года. При нём перестроили производство и подняли качество массы, форм и росписи. К этому времени городской сайт Клаштерца относит начало фигурной пластики (модели скульптора Арношта Поппа) и литофанные абажуры, а около 1870 года фабрика первой в Чехии стала выпускать «луковый» узор по мейсенским образцам.\n\n## XX век и сегодня\nФабрика оставалась собственностью Тунов до октября 1945 года, когда её национализировали. В 1958 году имя Тунов исчезло из названия: завод вошёл в национальное предприятие «Карловарский фарфор». В 2009 году имущество и товарные знаки бывшего акционерного общества Karlovarský porcelán выкупила компания Thun 1794 a.s. с заводами в Нове-Роле и Лесове. По сообщению Radio Prague, весной 2024 года компания закрыла производство в самом Клаштерце; марка Thun при этом сохраняется.\n\n## Марки\nЛангхаммер делит марки на периоды: до 1803 года — «K» с оленьими рогами (намёк на лесную службу Вебера), с 1803 примерно до 1830 года — рисованная лигатура «TK», примерно с 1830 до 1895 года — оттиск «TK» в массе, с 1895 года — зелёная подглазурная марка в щите под короной, после Первой мировой войны — корона, «TK» и имя «Thun». Свою таблицу марок он утратил в 1945 году, поэтому рисунки приходится смотреть в старых справочниках Чаффера, Грессе и Бёртона.",
+ "history_sources": [
+  {
+   "source": "langhammer1969",
+   "locator": "с. 136, раздел I",
+   "supports": [
+    "history"
+   ],
+   "quote": "Johann Nikolaus Weber war am 26. Januar 1734 zu Lützelstein im Elsaß geboren."
+  },
+  {
+   "source": "langhammer1969",
+   "locator": "с. 137",
+   "supports": [
+    "history"
+   ],
+   "quote": "Bereits 1793 versuchte der Graf Franz Josef zusammen mit Weber, Porzellan herzustellen."
+  },
+  {
+   "source": "langhammer1969",
+   "locator": "с. 137",
+   "supports": [
+    "history"
+   ],
+   "quote": "Inzwischen war der lange vorbereitete und mit Spannung erwartete erste Brand am 18. April 1794 durchgeführt worden."
+  },
+  {
+   "source": "langhammer1969",
+   "locator": "с. 141",
+   "supports": [
+    "history"
+   ],
+   "quote": "Der erste Brand im neuen Ofen war am 15. September 1794."
+  },
+  {
+   "source": "klasterec_mesto",
+   "locator": "раздел «18. století»",
+   "supports": [
+    "history"
+   ],
+   "quote": "Z tohoto výpalu nicméně pochází nejstarší dochovaný zkušební kus porcelánu, a to koflík s nápisem Vivat Böhmen, který je v současnosti umístěný v expozici kláštereckého zámku."
+  },
+  {
+   "source": "chaffers1912",
+   "locator": "с. 494, статья «Klosterle»",
+   "supports": [
+    "history"
+   ],
+   "quote": "Another small Bohemian factory founded in 1793, of which very little seems to be known."
+  },
+  {
+   "source": "burton1909",
+   "locator": "с. 39, строка «Thun-Klosterle»",
+   "supports": [
+    "history"
+   ],
+   "quote": "1793 onwards"
+  },
+  {
+   "source": "langhammer1969",
+   "locator": "с. 144",
+   "supports": [
+    "history"
+   ],
+   "quote": "Am 2. Feber 1797 meldete sich bereits ein neuer Pächter. „Nuhn hat die Fabrik auf 6 Jahre um 400 fl jährlich gepachtet"
+  },
+  {
+   "source": "langhammer1969",
+   "locator": "с. 144",
+   "supports": [
+    "history"
+   ],
+   "quote": "Christian Nonne, ein gebürtiger Erfurter, brachte zwei Buchhalter, mehrere Maler, Dreher und einen verheirateten Brenner mit nach Klösterle"
+  },
+  {
+   "source": "langhammer1969",
+   "locator": "с. 145",
+   "supports": [
+    "history"
+   ],
+   "quote": "denn Klösterler Porzellan wurde damals auch nach Sachsen, in andere deutsche Staaten und nach Holland verkauft."
+  },
+  {
+   "source": "langhammer1969",
+   "locator": "с. 145",
+   "supports": [
+    "history"
+   ],
+   "quote": "Während dieser Pachtzeit starb Weber und die Fabrik ging in den Besitz der Grafen Thun über."
+  },
+  {
+   "source": "klasterec_mesto",
+   "locator": "раздел «1. polovina 19. století»",
+   "supports": [
+    "history"
+   ],
+   "quote": "V roce 1803 Nonnemu vypršela nájemní smlouva a novým majitelem provozu se také mezitím stal Jan Josef Thun, protože J. M Weber v roce 1801 zemřel."
+  },
+  {
+   "source": "langhammer1969",
+   "locator": "с. 145, раздел II.1",
+   "supports": [
+    "history"
+   ],
+   "quote": "Am 10. September 1803 erfolgte der erste Brand, der ein so hübsches Geschirr wie früher unter Nonne lieferte."
+  },
+  {
+   "source": "langhammer1969",
+   "locator": "с. 146",
+   "supports": [
+    "history"
+   ],
+   "quote": "Im Dezember 1819 entschloß sich Josef Matthias Graf von Thun, seine Porzellanfabrik selbst zu führen"
+  },
+  {
+   "source": "langhammer1969",
+   "locator": "с. 173",
+   "supports": [
+    "history"
+   ],
+   "quote": "Das Privilegium wurde jedoch erst 1822 erreicht."
+  },
+  {
+   "source": "klasterec_mesto",
+   "locator": "раздел «1. polovina 19. století»",
+   "supports": [
+    "history"
+   ],
+   "quote": "získala porcelánka od zemského gubernia dekret – tolik potřebné potvrzení, že její výrobky dosahují kvalit porcelánu."
+  },
+  {
+   "source": "langhammer1969",
+   "locator": "с. 196",
+   "supports": [
+    "history"
+   ],
+   "quote": "1830 trat Raphael Habertitzl vollständig aus dem Unternehmen aus, seit 1820 war er Kompagnon der Grafen."
+  },
+  {
+   "source": "klasterec_mesto",
+   "locator": "раздел «1. polovina 19. století»",
+   "supports": [
+    "history"
+   ],
+   "quote": "V roce 1843 získala povolení pro zřízení tiskárny, díky čemuž mohl být porcelán zdoben i tištěným dekorem."
+  },
+  {
+   "source": "langhammer1969",
+   "locator": "с. 165",
+   "supports": [
+    "history"
+   ],
+   "quote": "Mit Schreiben vom 30. September 1850 an die Fabriksdirektion ernannte Josef Oswald Graf von Thun Karl Venier zum Direktor, weil er „seit zwei Jahren die Fabrik mit Sachkenntnis und Umsicht selbständig geleitet\" hatte."
+  },
+  {
+   "source": "langhammer1969",
+   "locator": "с. 162, раздел III",
+   "supports": [
+    "history"
+   ],
+   "quote": "Unter ihm wurde das Unternehmen in technischer Hinsicht modernisiert und die Qualität der Erzeugnisse nach Scherben, Form und Dekor auf eine anerkennenswerte Höhe gebracht."
+  },
+  {
+   "source": "klasterec_mesto",
+   "locator": "раздел «2. polovina 19. století»",
+   "supports": [
+    "history"
+   ],
+   "quote": "Klášterecká porcelánka také začala jako první porcelánka v Čechách s výrobou tzv. cibuláků podle míšeňských vzorů, cca kolem roku 1870."
+  },
+  {
+   "source": "klasterec_mesto",
+   "locator": "раздел «2. polovina 19. století»",
+   "supports": [
+    "history"
+   ],
+   "quote": "Přibližně od roku 1850 se datuje také klášterecká figurální tvorba. V této souvislosti připomeňme sochaře Arnošta Poppa."
+  },
+  {
+   "source": "langhammer1969",
+   "locator": "с. 162",
+   "supports": [
+    "history"
+   ],
+   "quote": "Gekränkt, daß seine Erfindung verkannt wurde, trat er Ende 1872 aus Thunschen Diensten aus"
+  },
+  {
+   "source": "klasterec_mesto",
+   "locator": "раздел «2. polovina 19. století»",
+   "supports": [
+    "history"
+   ],
+   "quote": "A v tomto období byla také zavedena výroba litofánových stínidel."
+  },
+  {
+   "source": "langhammer1969",
+   "locator": "с. 196",
+   "supports": [
+    "history"
+   ],
+   "quote": "Bis 1803 finden wir als Fabrikmarke das Hirschgeweih mit einem K, die auf Webers früheren Hauptberuf hinweist."
+  },
+  {
+   "source": "klasterec_mesto",
+   "locator": "раздел «20. století»",
+   "supports": [
+    "history"
+   ],
+   "quote": "V říjnu 1945 byla klášterecká porcelánka dekretem prezidenta republiky znárodněna"
+  },
+  {
+   "source": "klasterec_mesto",
+   "locator": "раздел «20. století»",
+   "supports": [
+    "history"
+   ],
+   "quote": "V roce 1958 mizí z názvu klášterecké porcelánky jméno knížecího rodu Thunů a závod se od tohoto roku jmenuje Karlovarský porcelán."
+  },
+  {
+   "source": "thun_about",
+   "locator": "раздел «On us»",
+   "supports": [
+    "history"
+   ],
+   "quote": "The company Thun 1794 a.s. came into existence in 2009, through buyout of the property and trademarks of former Karlovarský porcelán a.s."
+  },
+  {
+   "source": "thun_about",
+   "locator": "раздел «On us»",
+   "supports": [
+    "history"
+   ],
+   "quote": "Thun 1794 a.s. is divided into basic enterprises:"
+  },
+  {
+   "source": "radio_prague_2024",
+   "locator": "последний абзац",
+   "supports": [
+    "history"
+   ],
+   "quote": "This spring, the company closed all its operations in Klášterec nad Ohří, marking the end of the town’s historic connection to the renowned brand it had been proud of for centuries."
+  },
+  {
+   "source": "langhammer1969",
+   "locator": "с. 195, сноска 106",
+   "supports": [
+    "history"
+   ],
+   "quote": "Die Markentafel des Verfassers ist bei der Vertreibung verloren gegangen."
+  }
+ ],
+ "sources": [
+  {
+   "key": "langhammer1969",
+   "title": "Klösterler Porzellan",
+   "author": "Rudolf Langhammer",
+   "year": 1969,
+   "publisher": "Bohemia. Jahrbuch des Collegium Carolinum, Bd. 10, S. 136–255",
+   "url": "https://www.bohemia-online.de/index.php/bohemia/article/view/4539",
+   "kind": "article",
+   "reliability": "authoritative"
+  },
+  {
+   "key": "klasterec_mesto",
+   "title": "Výroba porcelánu — Historie",
+   "author": null,
+   "year": null,
+   "publisher": "Město Klášterec nad Ohří (oficiální stránky města)",
+   "url": "https://www.klasterec.cz/zakladni-informace/historie-mesta/vyroba-porcelanu/historie/",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "antikpraha",
+   "title": "Klášterec nad Ohří (Klösterle), Thun — porcelán",
+   "author": null,
+   "year": null,
+   "publisher": "Antik Praha",
+   "url": "https://www.antikpraha.cz/porcelanka-klasterec",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "antikpraha_rejstrik",
+   "title": "Značení českého porcelánu a keramiky — rejstřík značek",
+   "author": null,
+   "year": null,
+   "publisher": "Antik Praha",
+   "url": "https://www.antikpraha.cz/znaceni-porcelanu",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "radio_prague_2024",
+   "title": "1794: first porcelain produced in Klášterec nad Ohří",
+   "author": "Klára Stejskalová",
+   "year": 2024,
+   "publisher": "Radio Prague International (Český rozhlas)",
+   "url": "https://english.radio.cz/1794-first-porcelain-produced-klasterec-nad-ohri-8828541",
+   "kind": "article",
+   "reliability": "secondary"
+  },
+  {
+   "key": "chaffers1912",
+   "title": "Marks and Monograms on European and Oriental Pottery and Porcelain (13th ed.)",
+   "author": "William Chaffers",
+   "year": 1912,
+   "publisher": "Reeves and Turner, London",
+   "url": "https://archive.org/details/marksmonogra00chaf",
+   "kind": "book",
+   "reliability": "authoritative"
+  },
+  {
+   "key": "burton1909",
+   "title": "Handbook of Marks on Pottery & Porcelain",
+   "author": "William Burton, R. L. Hobson",
+   "year": 1909,
+   "publisher": "Macmillan, London",
+   "url": "https://archive.org/details/handbookofmarkso00burt",
+   "kind": "book",
+   "reliability": "authoritative"
+  },
+  {
+   "key": "graesse1919",
+   "title": "Führer für Sammler von Porzellan und Fayence, Steinzeug, Steingut usw.",
+   "author": "J. G. Th. Graesse, E. Jaennicke",
+   "year": 1919,
+   "publisher": "Richard Carl Schmidt & Co., Berlin",
+   "url": "https://archive.org/details/fhrerfrsammlervo00grss",
+   "kind": "book",
+   "reliability": "authoritative"
+  },
+  {
+   "key": "thun_about",
+   "title": "On us",
+   "author": null,
+   "year": null,
+   "publisher": "Thun 1794 a.s.",
+   "url": "https://thun.cz/en/section/1-about-us.html",
+   "kind": "web",
+   "reliability": "primary"
+  },
+  {
+   "key": "thun_trademarks",
+   "title": "Trade marks Thun 1794 a.s.",
+   "author": null,
+   "year": null,
+   "publisher": "Thun 1794 a.s.",
+   "url": "https://thun.cz/en/section/51-trade-marks.html",
+   "kind": "web",
+   "reliability": "primary"
+  }
+ ],
+ "marks": [
+  {
+   "slug": "k-s-olenimi-rogami",
+   "name_ru": "Буква «K» с оленьими рогами",
+   "inscription_text": "K",
+   "inscription_translation_ru": "K — Klösterle (Клаштерец)",
+   "inscription_translit": null,
+   "mark_type": "handwritten",
+   "colors": [
+    "blue",
+    "red",
+    "brown",
+    "black",
+    "gold"
+   ],
+   "motifs": [],
+   "year_from": 1794,
+   "year_to": 1803,
+   "is_approximate": true,
+   "period_text": "1794–1803, время Вебера и аренды Нонне",
+   "confidence": "high",
+   "placement_ru": "На дне изделия; рисовали от руки — синей краской под глазурью либо цветной краской или золотом поверх глазури.",
+   "description_ru": "Первая марка Клаштерца: пара оленьих рогов и под ними буква «K» — первая буква немецкого названия города, Klösterle. Рога, по объяснению Лангхаммера, напоминают о лесной службе основателя фабрики Вебера. Единого рисунка нет: марку писали кистью от руки, размер и форма меняются, на каждом роге от двух до четырёх отростков. Встречаются крупное печатное «K» с сильно ветвистыми рогами, «K» с поперечными чёрточками, до трёх точек рядом с рогами или буквой; рога, показанные сбоку, редки. Синяя марка лежит под глазурью, красная, коричневая, оранжевая, чёрная и золотая — поверх неё. Иногда рогов нет вовсе, и над буквой стоит одна точка.",
+   "dating_ru": "Марка с рогами указывает на самые ранние годы фабрики — до перехода к графам Тун в 1803 году. Самые первые пробные вещи 1794 года, по Лангхаммеру, марки ещё не имели. Точнее, чем «до 1803 года», вариант рисунка датировать не позволяет: Antik Praha делит варианты на 1794–1798 и 1796–1803 годы, но Лангхаммер такого деления не даёт. Смотрите и на сам фарфор: при Вебере масса из местного каолина выходила сероватой.",
+   "fakes_ru": "Лангхаммер описывает кубок из собрания Тунов с оленьими рогами, написанными коричневой краской поверх глазури: по черепку и глазури он подходит скорее ко времени директора Венье (середина XIX века), и автор считает его вероятной подделкой. Марка с рогами на вещи с поздней массой и глазурью — повод для сомнения.",
+   "confusions_ru": null,
+   "notes_ru": "Antik Praha подписывает два рисунка с рогами (в том числе с точкой над рогами) годами 1804–1830 — это расходится с Лангхаммером («до 1803») и с сайтом города (смена на TK в 1803 году). Чаффер (1912) перечисляет цвета без коричневого: синий под глазурью, красный, оранжевый, чёрный и золото поверх. Оранжевого цвета в словаре справочника нет, поэтому в поле цветов он не указан. Бёртон и Хобсон (1909) дают только «p. in blue».",
+   "sort_order": 10,
+   "sources": [
+    {
+     "source": "langhammer1969",
+     "locator": "с. 196, «1. Fabrikmarken, a.»",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Bis 1803 finden wir als Fabrikmarke das Hirschgeweih mit einem K, die auf Webers früheren Hauptberuf hinweist."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 196",
+     "supports": [
+      "description",
+      "placement"
+     ],
+     "quote": "Das Hirschgeweih Klösterles ist entweder blau unter Glasur oder rot, braun, orange, schwarz, Gold über Glasur."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 196",
+     "supports": [
+      "description"
+     ],
+     "quote": "Gestalt und Größe sind nicht einheitlich, beide Geweihstangen haben 2—4 Sprossen."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 196",
+     "supports": [
+      "description"
+     ],
+     "quote": "Das K findet sich auch mit Querstrichen. Rechts vom Geweih und über dem Geweih, aber auch neben dem K sind öfters bis drei Punkte vorhanden."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 195",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Das älteste Stück Klösterles zeigt noch keine Marke."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 196",
+     "supports": [
+      "description"
+     ],
+     "quote": "Öfters fehlt in Klösterle das Geweih, wohl zunächst aus Versehen, nach Webers Tod vielleicht mit Absicht. Es findet sich dann ein Punkt über dem Buchstaben"
+    },
+    {
+     "source": "klasterec_mesto",
+     "locator": "раздел «18. století»",
+     "supports": [
+      "dating"
+     ],
+     "quote": "kaolín z okolí Černic byl nekvalitní a způsoboval zašednutí porcelánu"
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 180",
+     "supports": [
+      "fakes"
+     ],
+     "quote": "In der Thunschen Sammlung ist allerdings ein Becher vorhanden, der ein Hirschgeweih als Fabriksmarke hat (braun auf Glasur)."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 180",
+     "supports": [
+      "fakes"
+     ],
+     "quote": "Wahrscheinlich haben wir es da mit einer Fälschung zu tun."
+    },
+    {
+     "source": "klasterec_mesto",
+     "locator": "раздел «1. polovina 19. století»",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Jan Josef Thun změnil původní název porcelánky – pojmenoval ji Knížecí Thunská továrna a změnila se také značka porcelánu, z původního písmene K s parohy se změnila na písmena TK."
+    },
+    {
+     "source": "antikpraha",
+     "locator": "подпись к рисунку марки № 2",
+     "supports": [
+      "years"
+     ],
+     "quote": "Klášterec (Klösterle), M. Weber 1794 - 1798, modrá"
+    },
+    {
+     "source": "antikpraha",
+     "locator": "подпись к рисунку марки № 4",
+     "supports": [
+      "years"
+     ],
+     "quote": "Klášterec (Klösterle) M. Weber 1796 - 1803, červená, černá"
+    },
+    {
+     "source": "chaffers1912",
+     "locator": "с. 494, статья «Klosterle»",
+     "supports": [
+      "description"
+     ],
+     "quote": "the other marks are in blue under glaze, and also in red, orange, black, and gold over glaze."
+    }
+   ],
+   "clues": [],
+   "verification": "Годы сверены по трём сайтам: Лангхаммер 1969 («Bis 1803»), сайт города Клаштерец (смена K с рогами на TK при переходе к Туну в 1803 году), Antik Praha (варианты 1794–1798 и 1796–1803) — совпадают. Расхождение: Antik Praha два варианта с рогами датирует 1804–1830. Рисунки марки проверены по Чафферу 1912 (с. 494), Грессе 1919 (с. 218, № 1) и Бёртону 1909 (с. 39).",
+   "outside_active_years": null
+  },
+  {
+   "slug": "tk-ligatura-risovannaya",
+   "name_ru": "Рисованная лигатура «TK»",
+   "inscription_text": "TK",
+   "inscription_translation_ru": "Thun, Klösterle — Тун, Клаштерец",
+   "inscription_translit": null,
+   "mark_type": "handwritten",
+   "colors": [
+    "blue",
+    "gold"
+   ],
+   "motifs": [
+    "monogram"
+   ],
+   "year_from": 1803,
+   "year_to": 1830,
+   "is_approximate": true,
+   "period_text": "1803 — около 1830",
+   "confidence": "high",
+   "placement_ru": "На дне изделия; писали от руки синей краской под глазурью, другими красками и золотом — поверх глазури.",
+   "description_ru": "Марка первых десятилетий графской фабрики: буквы T и K, слитые в один знак (лигатуру). Расшифровка — Thun, Klösterle. Её ввели, когда фабрика после смерти Вебера и ухода арендатора Нонне перешла к графам Тун, а договор аренды 1805 года требовал от арендатора Мельцера сохранять и уже введённый знак, и название «Графская Тунская фабрика в Клёстерле». Писали марку от руки, поэтому она бывает разного размера и разной аккуратности; иногда под ней стоит косой крестик, иногда буква K примыкает к нижнему концу стойки T под углом в 45 градусов. От предыдущей марки отличается отсутствием оленьих рогов, от следующей — тем, что нарисована краской, а не выдавлена в массе.",
+   "dating_ru": "Рисованная лигатура указывает на 1803 — около 1830 года. Внутри этого промежутка варианты рисунка надёжно не датируются. Если буквы не нарисованы, а вдавлены в массу, вещь сделана позже — примерно после 1830 года.",
+   "fakes_ru": null,
+   "confusions_ru": "По Пацауреку, которого пересказывают Лангхаммер и Чаффер, зеркальная по смыслу марка — K над T — встречается на старом кильском фаянсе, а почти такая же монограмма известна как знак модельщика на фарфоре Хёхста: Чаффер видел её на хёхстской фигуре с маркой-колесом. Одной монограммы для атрибуции мало — нужны масса, роспись и форма.",
+   "notes_ru": "Лангхаммер начинает период с 1803 года (первый обжиг за графский счёт 10 сентября 1803 года), Antik Praha подписывает рисунки «1804 - 1830». Сайт города связывает смену марки с переходом фабрики к Яну Йозефу Туну в 1803 году. Radio Prague тоже относит смену «K» на «TK» ко времени, когда фабрику после аренды Нонне получил граф Ян Йозеф Тун, без года.",
+   "sort_order": 20,
+   "sources": [
+    {
+     "source": "langhammer1969",
+     "locator": "с. 196, «b.»",
+     "supports": [
+      "years",
+      "description",
+      "placement"
+     ],
+     "quote": "Zwischen 1803 bis gegen 1830 ist T K [Thun, Klösterle] in Ligatur gezeichnet, blau unter Glasur, in anderen Farben auf Glasur."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 146",
+     "supports": [
+      "years"
+     ],
+     "quote": "Die Fabriksmarke T K blieb, wie sie um 1803 eingeführt worden war, ebenso der Name: Gräflich Thunsche Fabrik."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 197",
+     "supports": [
+      "description"
+     ],
+     "quote": "Das K schließt manchmal auch in einem Winkel von 45° an das untere Ende des senkrechten Striches des T an."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 197",
+     "supports": [
+      "description"
+     ],
+     "quote": "Pazaurek macht darauf aufmerksam, daß die reziproke Marke K über T auf alten Kieler Fayencen vorhanden ist"
+    },
+    {
+     "source": "antikpraha",
+     "locator": "подпись к рисунку марки № 9",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Klášterec (Klösterle) Gräfliche Thun'sche Porzellanfabrik, značka \"TK\" 1804 - 1830, modrá, zlatá"
+    },
+    {
+     "source": "klasterec_mesto",
+     "locator": "раздел «1. polovina 19. století»",
+     "supports": [
+      "years"
+     ],
+     "quote": "z původního písmene K s parohy se změnila na písmena TK"
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 196",
+     "supports": [
+      "description"
+     ],
+     "quote": "Soll H. Pächter Mölzer das bereits eingeführte von der gräflichen Obrigkeit und dem k. Kreisamt bestättigte Fabrikszeiche auf den erzeugten Steingutwaaren wie nicht minder folgende Benennung der Fabrik: Gräfl. Thunsche Fabrik in Klösterle unverändert beibehalten."
+    },
+    {
+     "source": "radio_prague_2024",
+     "locator": "абзац о переходе фабрики к графу Туну",
+     "supports": [
+      "description"
+     ],
+     "quote": "Under his ownership, the brand mark changed from \"K\" to \"TK\"."
+    },
+    {
+     "source": "chaffers1912",
+     "locator": "с. 494, статья «Klosterle»",
+     "supports": [
+      "description"
+     ],
+     "quote": "The monogram which is given by Dr. Gustav Pazaurek as one of the marks, is the same as appears on a Hochst figure (wheel mark) in the Franks Collection, Bethnal Green Museum"
+    }
+   ],
+   "clues": [],
+   "verification": "Годы сверены: Лангхаммер 1969 (1803 — «gegen 1830»), Antik Praha (1804–1830), сайт города (смена на TK в 1803 году). Начало расходится на один год (1803 / 1804), конец совпадает. Рисунки лигатуры — Чаффер 1912 (с. 494), Грессе 1919 (с. 218, № 2 и 4), Бёртон 1909 (с. 39).",
+   "outside_active_years": null
+  },
+  {
+   "slug": "tk-v-vide-hk",
+   "name_ru": "Лигатура «TK», читающаяся как «HK»",
+   "inscription_text": "TK",
+   "inscription_translation_ru": "Thun, Klösterle; выглядит как HK",
+   "inscription_translit": null,
+   "mark_type": "handwritten",
+   "colors": [],
+   "motifs": [
+    "monogram"
+   ],
+   "year_from": 1811,
+   "year_to": 1821,
+   "is_approximate": true,
+   "period_text": "после 1811 — не позже 1821",
+   "confidence": "medium",
+   "placement_ru": "На дне изделия, рисованная от руки.",
+   "description_ru": "Особый вариант рисованной лигатуры: буква T положена набок и приставлена к середине стойки K, так что знак читается как «HK». Лангхаммер называет его обманной маркой и связывает с Рафаэлем Хабертитцлем — мастером-фарфористом времён аренды Мельцера и компаньоном графа в 1820-е годы: предписанное «TK» можно было поставить так, чтобы получилось «HK», то есть Habertitzl — Klösterle. В старых таблицах Пацаурека и в справочнике Грессе этот знак ошибочно отдан фабрике Хёкке в Пиркенхаммере под Карлсбадом; в издании Грессе 1919 года он так и стоит первым номером в ячейке «Pirkhammer». Путаницу, по словам Лангхаммера, разобрал Ганс Мейер.",
+   "dating_ru": "По Лангхаммеру, марка встречается только после 1811 года и на хороших вещах, а в письме фабрики от 4 декабря 1821 года прямо сказано: «знак — TK», поэтому позже 1821 года обманный вариант появляться не должен. Итог — примерно 1811–1821 годы.",
+   "fakes_ru": null,
+   "confusions_ru": "Главная путаница — с Пиркенхаммером: в справочнике Грессе (1919, с. 218) знак «HK» показан как марка № 1 Пиркенхаммера. Довод Лангхаммера против: Фридрих Хёкке делал только посуду низкого качества и продал своё предприятие уже в 1811 году, а марка «HK» встречается позже и на хороших вещах.",
+   "notes_ru": "Годы даёт один источник — Лангхаммер. Antik Praha показывает похожие на «HK» рисунки среди марок «1804 - 1830» без отдельного объяснения, то есть шире. Цвет для этого варианта Лангхаммер отдельно не называет (о рисованных марках периода в целом: синяя под глазурью, другие цвета — поверх), поэтому поле цветов пустое.",
+   "sort_order": 30,
+   "sources": [
+    {
+     "source": "langhammer1969",
+     "locator": "с. 197",
+     "supports": [
+      "description"
+     ],
+     "quote": "Eine Sonderstellung stellt das T senkrecht auf der Mitte des senkrechten Strichs des K dar, so daß die Marke als HK erscheint."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 197",
+     "supports": [
+      "description"
+     ],
+     "quote": "In der Markentafel G. E. Pazaureks und im Führer Graeßes wurde diese Marke irrig als Hoecke-Karlsbad (Pirkenhammer) gedeutet; H. Meyer löste dieses Rätsel"
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 197",
+     "supports": [
+      "years",
+      "dating"
+     ],
+     "quote": "Die angebliche HK-Marke findet sich jedoch erst nach 1811 und dann durchwegs auf guten Stücken."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 197, сноска 114",
+     "supports": [
+      "years",
+      "dating"
+     ],
+     "quote": "Die Täuschungsmarke HK kann daher nur bis 1821 vorkommen."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 197",
+     "supports": [
+      "description"
+     ],
+     "quote": "Friedrich Hoecke in Pirkenhammer fertigte nur minderwertiges Geschirr; bereits 1811 verkaufte er sein Unternehmen."
+    },
+    {
+     "source": "graesse1919",
+     "locator": "с. 218, таблица «Österreichisches Porzellan», ячейка «Pirkhammer», № 1; легенда к с. 218",
+     "supports": [
+      "description"
+     ],
+     "quote": "1 — 4: Pazaurek."
+    },
+    {
+     "source": "antikpraha",
+     "locator": "подписи к рисункам марок № 11–12",
+     "supports": [
+      "description"
+     ],
+     "quote": "Klášterec (Klösterle) Gräfliche Thun'sche Porzellanfabrik, značka z let 1804 - 1830, modrá, zlatá"
+    }
+   ],
+   "clues": [],
+   "verification": "Годы — только по Лангхаммеру 1969 (после 1811, до 1821). Antik Praha отдельного периода не выделяет (общая подпись 1804–1830). Ошибочная атрибуция Пиркенхаммеру проверена по скану Грессе 1919, с. 218: в ячейке «Pirkhammer» № 1 нарисовано «HK».",
+   "outside_active_years": null
+  },
+  {
+   "slug": "k-risovannaya-s-tochkoy-ili-krestom",
+   "name_ru": "Рисованная буква «K» с точкой или крестиком",
+   "inscription_text": "K",
+   "inscription_translation_ru": "K — Klösterle (Клаштерец)",
+   "inscription_translit": null,
+   "mark_type": "underglaze",
+   "colors": [
+    "blue"
+   ],
+   "motifs": [],
+   "year_from": 1803,
+   "year_to": 1830,
+   "is_approximate": true,
+   "period_text": "1803 — около 1830",
+   "confidence": "medium",
+   "placement_ru": "На дне изделия, синей краской под глазурью.",
+   "description_ru": "В годы рисованной лигатуры «TK» фабрика ставила и одну букву «K» — уже без оленьих рогов. Узнаётся она по короткому косому росчерку у стойки буквы; над буквой иногда стоит точка, под ней — крестик. Из-за росчерка и точки знак в старых таблицах похож на рукописное «iK». По Мейеру, на которого ссылается Лангхаммер, такая марка бывает только синей под глазурью. Буква по-прежнему означает Клёстерле; в тексте арендного договора 1805 года, напечатанном у Лангхаммера в приложении, утверждённый фабричный знак для фаянсовых изделий записан именно как «(K)». От ранней марки Вебера эта буква отличается отсутствием рогов, от поздней вдавленной «K» — тем, что написана кистью.",
+   "dating_ru": "Рисованная синяя «K» с росчерком относится к тому же промежутку, что и рисованная лигатура, — 1803 — около 1830 года. Если над простой «K» нет рогов, но стоит одна точка, вещь может быть и чуть более ранней: Лангхаммер пишет, что рога иногда пропускали ещё при Вебере и, возможно, намеренно — после его смерти.",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "notes_ru": "Годы периода даёт Лангхаммер («in diesem Zeitraum» — о времени 1803 — около 1830). Antik Praha показывает похожие рисунки с подписью «1804 - 1830, modrá, zlatá» и отдельно — простую «K» с подписью «1830 - 1893» (судя по соседней подписи, это уже оттиск); у Лангхаммера вдавленная «K» для периода после 1830 года не упомянута.",
+   "sort_order": 40,
+   "sources": [
+    {
+     "source": "langhammer1969",
+     "locator": "с. 197",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "In diesem Zeitraum finden wir auch das K allein"
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 197",
+     "supports": [
+      "description"
+     ],
+     "quote": "einen kurzen schrägen Aufstrich, darüber ist manchmal ein Punkt oder darunter ein Kreuz."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 197",
+     "supports": [
+      "description",
+      "placement"
+     ],
+     "quote": "Diese Marke ist bei Pazaurek und H. Meyer verzeichnet, nach H. Meyer nur blau unter Glasur."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 196",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Es findet sich dann ein Punkt über dem Buchstaben"
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 229, приложение: договор аренды 1805 года, п. 13",
+     "supports": [
+      "description"
+     ],
+     "quote": "Soll H. Pächter Mölzer das bereits eingeführte von der gräflichen Obrigkeit und dem k. Kreisamt bestättigte Fabrikszeichen (K) auf den erzeugten Steingutwaren wie nicht minder folgende Benennung der Fabrik: Gräflich Thunsche Fabrik in Klösterle unverändert beibehalten"
+    },
+    {
+     "source": "antikpraha",
+     "locator": "подпись к рисунку марки № 13",
+     "supports": [
+      "description"
+     ],
+     "quote": "Klášterec (Klösterle) Gräfliche Thun'sche Porzellanfabrik 1804 - 1830, modrá, zlatá"
+    },
+    {
+     "source": "antikpraha",
+     "locator": "подпись к рисунку марки № 16",
+     "supports": [
+      "description"
+     ],
+     "quote": "Porcelánová značka \"K\" (Klášterec/Klösterle) Gräfliche Thun'sche Porzellanfabrik 1830 - 1893"
+    }
+   ],
+   "clues": [],
+   "verification": "Годы — по Лангхаммеру 1969 (тот же период, что у лигатуры: 1803 — около 1830). Рисунок «K с точкой» есть у Чаффера 1912 (с. 494), Грессе 1919 (с. 218, № 3) и Бёртона 1909 (с. 39) без дат. Antik Praha: общая подпись 1804–1830.",
+   "outside_active_years": null
+  },
+  {
+   "slug": "tk-ottisk-v-masse",
+   "name_ru": "Оттиск «TK» в массе",
+   "inscription_text": "TK",
+   "inscription_translation_ru": "Thun, Klösterle — Тун, Клаштерец",
+   "inscription_translit": null,
+   "mark_type": "impressed",
+   "colors": [],
+   "motifs": [
+    "monogram"
+   ],
+   "year_from": 1830,
+   "year_to": 1895,
+   "is_approximate": true,
+   "period_text": "около 1830 — 1895; на отдельных видах изделий до 1935",
+   "confidence": "high",
+   "placement_ru": "На дне изделия, вдавлена штемпелем в сырую массу; бесцветная. Так же метили и фаянс фабрики.",
+   "description_ru": "Самая долгая марка Клаштерца: две отдельные печатные буквы T и K, вдавленные штемпелем в массу до обжига. Она сменила рисованную лигатуру около 1830 года, когда фабрика окончательно стала предприятием одного графского дома, и оставалась единственной до 1895 года: рисованных фабричных марок в это время, по Лангхаммеру, нет. Буквы бывают разного размера; известно лишь, что начинали с мелкого шрифта. Изредка ученик путал штемпели, и получалось «KT» — так помечены части чайного сервиза около 1840 года из собрания Тунов. Рядом с буквами часто выдавлены номер формы и номер рабочего места токаря, а на хороших вещах краской написан номер рисунка.",
+   "dating_ru": "Сам оттиск даёт широкий промежуток — около 1830–1895 годов, а на некоторых видах изделий его ставили до 1935 года (например, на тарелках с гербом, поставленных в 1902 году). Точнее помогает другое: с 1830-х годов и до времени директора Венье рядом с «TK» часто (но не всегда) выдавливали три последние цифры года — «850» означает 1850 год. Размер букв для датировки не годится.",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "notes_ru": "Конец периода: Лангхаммер — 1895 год, сайт города — корона над маркой появилась в 1895 году, Antik Praha — «1830 - 1893». Начало (около 1830) у Лангхаммера и Antik Praha совпадает. Antik Praha показывает также вдавленную «K» с теми же годами — у Лангхаммера её нет.",
+   "sort_order": 50,
+   "sources": [
+    {
+     "source": "langhammer1969",
+     "locator": "с. 197, «c.»",
+     "supports": [
+      "years"
+     ],
+     "quote": "Die dritte Epoche beginnt um 1830 und reicht bis 1895."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 196",
+     "supports": [
+      "description"
+     ],
+     "quote": "Seit 1830 ist also die Fabrik ein Unternehmen des Thunschen Hauses."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 198",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Am 4. Feber 1902 wurden für den Oberst Grafen Zedtwitz Teller mit seinem Wappen geliefert und diese Teller tragen noch die gestempelte Marke T K ."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 197, «c.»",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "In dieser Zeit wird T K in verschiedenen Größen eingestempelt oder, wie Pazaurek sagt, gestochen."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 197",
+     "supports": [
+      "description"
+     ],
+     "quote": "Eine zeitliche Gliederung nach den verschiedenen Größen der Buchstaben läßt sich nicht herausfinden; man kann nur sagen, daß mit der kleinen Type begonnen wurde."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 197",
+     "supports": [
+      "description"
+     ],
+     "quote": "Gelegentlich kommt es auch vor, daß ein Lehrling die beiden Buchstaben verwechselte, daß wir also K T finden"
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 197",
+     "supports": [
+      "dating"
+     ],
+     "quote": "daß von den 30er Jahren an bis in die Zeit Veniers die letzten drei Zahlen der Jahreszahl (z. B. 850) öfters, aber durchaus nicht immer, eingestempelt sind."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 197",
+     "supports": [
+      "placement"
+     ],
+     "quote": "Auch auf dem in Klösterle erzeugten Steingut findet sich diese Marke."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 198, «d.»",
+     "supports": [
+      "years",
+      "dating"
+     ],
+     "quote": "doch wird die gestempelte oder gestochene Marke T K auf einzelnen Erzeugnisarten noch bis 1935 verwendet."
+    },
+    {
+     "source": "antikpraha",
+     "locator": "подпись к рисунку марки № 15",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Porcelánová značka TK - Klášterec, Gräfliche Thun'sche Porzellanfabrik 1830 - 1893, vtlačeno"
+    },
+    {
+     "source": "klasterec_mesto",
+     "locator": "раздел «1. polovina 19. století»",
+     "supports": [
+      "years"
+     ],
+     "quote": "Nad tuto značku pak ještě v roce 1895 přibyla korunka."
+    }
+   ],
+   "clues": [],
+   "verification": "Годы сверены: Лангхаммер 1969 (около 1830 — 1895, на отдельных изделиях до 1935), Antik Praha (1830–1893, вдавленная), сайт города (корона с 1895 года). Начало совпадает; конец — 1895 по двум источникам, 1893 по Antik Praha. Рисунок «TK» — Чаффер 1912 (с. 494), Грессе 1919 (с. 218, № 5), Бёртон 1909 (с. 39).",
+   "outside_active_years": null
+  },
+  {
+   "slug": "tk-v-shchite-pod-koronoy",
+   "name_ru": "«TK» в щите под короной",
+   "inscription_text": "TK",
+   "inscription_translation_ru": "Thun, Klösterle — Тун, Клаштерец",
+   "inscription_translit": null,
+   "mark_type": "underglaze",
+   "colors": [
+    "green"
+   ],
+   "motifs": [
+    "crown",
+    "shield",
+    "monogram"
+   ],
+   "year_from": 1895,
+   "year_to": 1918,
+   "is_approximate": true,
+   "period_text": "1895 — конец Первой мировой войны",
+   "confidence": "high",
+   "placement_ru": "На дне изделия, хромово-зелёной краской под глазурью.",
+   "description_ru": "С 1895 года главной маркой фабрики стал цветной знак под глазурью: буквы «TK» в картуше, похожем на щит, под графской короной с жемчужинами. Обычный цвет — хромово-зелёный. Это первая марка Клаштерца с короной: до неё шестьдесят с лишним лет фабрика обходилась бесцветным оттиском двух букв. Старый оттиск «TK» при этом не исчез и на некоторых видах изделий держался до 1935 года, так что на одном предмете могут встретиться оба знака. На заказных сервизах около 1900 года бывала и особая марка — «TK» под графской короной, отпечатанная сепией: Лангхаммер описывает её на тарелках с вензелем Франца Иосифа I для венского института дочерей офицеров.",
+   "dating_ru": "Зелёный щит с короной и буквами «TK» без слова «Thun» — это 1895 год и позже, до конца Первой мировой войны: после неё под буквами появилось имя «Thun». Рисунок этой марки уже напечатан у Чаффера в издании 1912 года.",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "notes_ru": "Начало: Лангхаммер и сайт города — 1895 год, Antik Praha — «od 1893, tisk» (то есть печатная, с 1893 года). Верхнюю границу источники прямо не называют: она принята по началу следующей марки («nach dem Ersten Weltkrieg» у Лангхаммера, «od roku 1918» у Antik Praha, «Po roce 1918» на сайте города).",
+   "sort_order": 60,
+   "sources": [
+    {
+     "source": "langhammer1969",
+     "locator": "с. 198, «d.»",
+     "supports": [
+      "years",
+      "description",
+      "placement"
+     ],
+     "quote": "Seit 1895 ist jedoch die herrschende Marke chromgrün unter Glasur in einer Art Schild mit Krone."
+    },
+    {
+     "source": "klasterec_mesto",
+     "locator": "раздел «1. polovina 19. století»",
+     "supports": [
+      "years"
+     ],
+     "quote": "Nad tuto značku pak ještě v roce 1895 přibyla korunka."
+    },
+    {
+     "source": "antikpraha",
+     "locator": "подпись к рисунку марки № 17",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Klášterec (Klösterle) Gräfliche Thun'sche Porzellanfabrik od 1893, tisk"
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 193",
+     "supports": [
+      "description"
+     ],
+     "quote": "Auf diesen Tellern ist auch eine eigene Fabriksmarke T K in Sepia, darüber die Grafenkrone. Das war 1900."
+    },
+    {
+     "source": "chaffers1912",
+     "locator": "с. 494, статья «Klosterle»: последний рисунок под текстом — «TK» в щите под короной",
+     "supports": [
+      "description"
+     ],
+     "quote": "Another small Bohemian factory founded in 1793, of which very little seems to be known."
+    }
+   ],
+   "clues": [],
+   "verification": "Годы сверены: Лангхаммер 1969 («Seit 1895») и сайт города (корона с 1895 года) совпадают; Antik Praha даёт 1893 год. Верхняя граница — по началу следующей марки (после 1918 года, три источника). Рисунок щита с короной проверен по скану Чаффера 1912, с. 494.",
+   "outside_active_years": null
+  },
+  {
+   "slug": "korona-tk-thun",
+   "name_ru": "Корона, «TK» и «Thun»",
+   "inscription_text": "TK Thun",
+   "inscription_translation_ru": "Тун, Клаштерец; Thun — имя графского рода",
+   "inscription_translit": null,
+   "mark_type": "underglaze",
+   "colors": [
+    "green",
+    "blue",
+    "red"
+   ],
+   "motifs": [
+    "crown",
+    "monogram"
+   ],
+   "year_from": 1918,
+   "year_to": null,
+   "is_approximate": true,
+   "period_text": "после Первой мировой войны (с 1918 года); верхняя граница в источниках не названа",
+   "confidence": "high",
+   "placement_ru": "На дне изделия, краской под глазурью: чаще хромово-зелёной, бывает синей, на «розовом» фарфоре (Rosen-Porzellan) — красной.",
+   "description_ru": "Марка межвоенного времени: корона, под ней буквы «TK», ниже — имя «Thun», обычно написанное почерком графа, как подпись. Ввели её при графе Йозефе Освальде Туне, вступившем во владение майоратом в 1913 году, уже после Первой мировой войны. От предыдущей марки она отличается тем, что щита-картуша больше нет, а к буквам добавлено слово. Вся марка цветная и лежит под глазурью: чаще всего хромово-зелёная, но бывает синей, а на «розовом» фарфоре (Rosen-Porzellan у Лангхаммера) — красной. Рядом часто стоит указание происхождения — Austria, Bohemia, Czechoslovakia, Klösterle или Germany; встречается и вариант без подписи, где слово «Czechoslovakia» идёт дугой под короной и буквами. Единообразия, по словам Лангхаммера, уже не было.",
+   "dating_ru": "Имя «Thun» под короной и буквами — признак вещи, сделанной после 1918 года. Рядом с маркой бывает приписка о происхождении (Austria, Bohemia, Czechoslovakia, Klösterle, Germany), но дат для этих приписок Лангхаммер не даёт. Верхнюю границу марки источники не называют, поэтому одной маркой отделить довоенную вещь от первых послевоенных нельзя.",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "notes_ru": "Лангхаммер пишет «после Первой мировой войны» без года; год 1918 дают сайт города («Po roce 1918») и Antik Praha («od roku 1918»). Лангхаммер включает в перечень приписок и «Austria» — как она сочетается с датой после войны, он не объясняет. Реестр марок Antik Praha знает варианты «TK Thun CZECHOSLOVAKIA», «TK CZECHOSLOVAKIA» и «TK Thuny», все с короной, без дат. Когда марку перестали ставить (национализация 1945 года, переименование 1958 года), найденные источники не сообщают — поле верхней границы оставлено пустым.",
+   "sort_order": 70,
+   "sources": [
+    {
+     "source": "langhammer1969",
+     "locator": "с. 198, «e.»",
+     "supports": [
+      "years",
+      "description",
+      "placement"
+     ],
+     "quote": "Unter ihm begann nach dem Ersten Weltkrieg die Marke T K , darüber eine Krone, unter dem T K meist im Schriftzug des Grafen der Name Thun, alles in Farbe unter Glasur, meist chromgrün, aber auch blau, bei Rosen-Porzellan rot."
+    },
+    {
+     "source": "langhammer1969",
+     "locator": "с. 198",
+     "supports": [
+      "description",
+      "dating"
+     ],
+     "quote": "Oft ist die Herkunftsbezeichnung dabei: Austria, Bohemia, Czechoslovakia, Klösterle, Germany. Eine Einheitlichkeit gab es aber nicht mehr."
+    },
+    {
+     "source": "klasterec_mesto",
+     "locator": "раздел «20. století»",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Po roce 1918 byla značka TK doplněna o nápisy „Thun“ a „Czechoslovakia“."
+    },
+    {
+     "source": "antikpraha",
+     "locator": "подпись к рисунку марки № 18",
+     "supports": [
+      "years"
+     ],
+     "quote": "Klášterec (Klösterle) Gräfliche Thun'sche Porzellanfabrik porcelánová značka od roku 1918"
+    },
+    {
+     "source": "antikpraha",
+     "locator": "подпись к рисунку марки № 19 (корона, «TK», «CZECHOSLOVAKIA» дугой)",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Klášterec (Klösterle) Gräfliche Thun'sche Porzellanfabrik, značka od roku 1918"
+    },
+    {
+     "source": "antikpraha_rejstrik",
+     "locator": "строки на букву T",
+     "supports": [
+      "description"
+     ],
+     "quote": "TK Thun CZECHOSLOVAKIA"
+    }
+   ],
+   "clues": [],
+   "verification": "Начало сверено по трём сайтам: Лангхаммер 1969 (после Первой мировой войны), сайт города (после 1918 года), Antik Praha (с 1918 года) — совпадают. Конец периода ни один источник не называет.",
+   "outside_active_years": null
+  },
+  {
+   "slug": "korona-1794-thun",
+   "name_ru": "Корона, «1794» и «Thun» (современный знак)",
+   "inscription_text": "1794 Thun",
+   "inscription_translation_ru": "1794 — год основания; Thun — имя графского рода",
+   "inscription_translit": null,
+   "mark_type": null,
+   "colors": [],
+   "motifs": [
+    "crown"
+   ],
+   "year_from": null,
+   "year_to": null,
+   "is_approximate": true,
+   "period_text": "после 1989 года (по вторичному источнику) — по настоящее время",
+   "confidence": "low",
+   "placement_ru": "На дне изделия.",
+   "description_ru": "Современный товарный знак: корона, под ней год «1794» и крупное курсивное слово «Thun» с длинным росчерком над буквами. Букв «TK» в нём уже нет — от графской марки остались корона и родовое имя, а год напоминает о первом обжиге в Клаштерце. Сейчас знак принадлежит компании Thun 1794 a.s., которая в 2009 году выкупила имущество и товарные знаки бывшего акционерного общества Karlovarský porcelán; компания показывает его на своём сайте первым среди своих знаков, рядом с «Thun Hotel & Restaurant» и «Bernadotte». Реестр марок Antik Praha знает этот знак с подписями «Karlovarský porcelán» и «Bohemian Porcelain Czech Republic» и относит первый вариант ко времени после «бархатной революции».",
+   "dating_ru": "Знак указывает на современное изделие. Подпись «Karlovarský porcelán» под ним, по реестру Antik Praha, относится ко времени после 1989 года; сама компания Thun 1794 a.s. существует с 2009 года. Важно помнить, что этим знаком метят фарфор заводов компании в Нове-Роле и Лесове, а не только клаштерецкий.",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "notes_ru": "Года введения знака ни сайт компании, ни другие найденные источники не называют, поэтому годы не заполнены, достоверность низкая. Сайт компании даёт только изображение знака и год создания компании (2009), причём знаки перешли к ней от прежнего владельца, то есть существовали раньше. Какими знаками метили фарфор между 1945 и 1989 годами, по открытым источникам установить не удалось.",
+   "sort_order": 80,
+   "sources": [
+    {
+     "source": "thun_trademarks",
+     "locator": "первый знак на странице, подпись «Thun»",
+     "supports": [
+      "description"
+     ],
+     "quote": "Trade marks Thun 1794 a.s."
+    },
+    {
+     "source": "thun_about",
+     "locator": "раздел «On us»",
+     "supports": [
+      "description",
+      "dating"
+     ],
+     "quote": "The company Thun 1794 a.s. came into existence in 2009, through buyout of the property and trademarks of former Karlovarský porcelán a.s."
+    },
+    {
+     "source": "antikpraha_rejstrik",
+     "locator": "строки в начале реестра (цифры)",
+     "supports": [
+      "description",
+      "dating"
+     ],
+     "quote": "Značka společnosti Thun - Karlovarský porcelán působící po sametové revoluci."
+    },
+    {
+     "source": "antikpraha_rejstrik",
+     "locator": "строки в начале реестра (цифры)",
+     "supports": [
+      "description"
+     ],
+     "quote": "1794 Thun BOHEMIAN PORCELAIN CZECH REPUBLIC"
+    }
+   ],
+   "clues": [],
+   "verification": "Годы не установлены: сайт Thun 1794 a.s. показывает знак без дат; Antik Praha — «после бархатной революции» без года. Изображение знака проверено по странице товарных знаков компании.",
+   "outside_active_years": null
+  }
+ ],
+ "commons_candidates": []
+}
