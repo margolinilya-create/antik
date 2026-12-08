@@ -1,0 +1,1342 @@
+{
+  "maker": {
+    "slug": "nymphenburg",
+    "name_ru": "Нимфенбургская фарфоровая мануфактура",
+    "name_original": "Porzellan Manufaktur Nymphenburg",
+    "kind": "factory",
+    "country_code": "DE",
+    "city": "Мюнхен",
+    "active_from": 1747,
+    "active_to": null
+  },
+  "history_ru": "## Основание в Нойдеке\nФарфоровую мануфактуру в Баварии основал курфюрст Максимилиан III Иосиф. Сайт мануфактуры называет датой основания 1 ноября 1747 года; по Шнорру фон Карольсфельду, в 1747 году при поддержке курфюрста гончарный мастер Иоганн Баптист Нидермайер устроил фабрику в мюнхенском предместье Нойдек в Ау, рядом с монастырём паулинов. Настоящий фарфор долго не давался: дело пошло лишь после приглашения венского арканиста Иозефа Ринглера в 1753 году и перехода предприятия в казну, а уверенно производить фарфор, по сведениям самой мануфактуры, удалось только в 1754 году. С того же года каждое изделие стали метить оттиском ромбового щита — герба Виттельсбахов.\n\n## Нимфенбург и расцвет\nВ 1761 году мастерские перевели в специально построенное здание в северном полукружии дворцового комплекса Нимфенбург, где мануфактура работает до сих пор. Главным модельмейстером в 1755–1764 годах был Франц Антон Бустелли (в старой литературе — Бастелли); его фигуры, в том числе персонажи итальянской комедии, стали самыми известными работами мануфактуры. К 1765 году на фабрике работало около трёхсот человек. После смерти Максимилиана III Иосифа в 1777 году курфюрстом стал Карл Теодор Пфальцский, который отдавал предпочтение своей Франкентальской мануфактуре.\n\n## XIX век\nВ 1800 году Франкентальскую мануфактуру присоединили к Нимфенбургу; в Нимфенбург перешли модельмейстер Иоганн Петер Мельхиор и мастера из Франкенталя, среди них Адам Клер. С 1806 года Бавария — королевство, а в 1815 году мануфактура получила статус государственного художественного учреждения. До 1862 года она оставалась государственной, затем перешла в частные руки.\n\n## Аренда Боймлей и Виттельсбахи\nПродать мануфактуру, стоящую на королевской земле, было нельзя, поэтому Виттельсбахи сдавали её в аренду. С 1888 по 1975 год арендатором была семья Боймль: Альберт Боймль увидел возможности мануфактуры, а после Второй мировой войны его потомки восстановили производство. В 1975 году Курт Боймль вернул мануфактуру Компенсационному фонду Виттельсбахов. С 1996 года она находится под покровительством герцога Франца Баварского, а в октябре 2011 года её принял принц Луитпольд Баварский.\n\n## Марки\nГлавный знак Нимфенбурга с середины XVIII века — бесцветный оттиск ромбового щита. Самая ранняя марка — нарисованная синим шестиконечная звезда со знаками. С 1895 года к оттиску добавилась цветная подглазурная марка — сначала синяя, с 1910 года зелёная. Чафферс в 1912 году предупреждал, что Нимфенбург имел право ставить старую франкентальскую марку — вензель Карла Теодора под короной — на собственных изделиях, и такие фигуры, расписанные на стороне, выдавали за старый Франкенталь.",
+  "history_sources": [
+    {
+      "source": "nym_history",
+      "locator": "страница «Haus Wittelsbach», основание",
+      "supports": [
+        "history"
+      ],
+      "quote": "On November 1, 1747, the Elector Max III. Joseph started the electoral porcelain manufactory"
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 205, глава «Die Manufaktur zu Nymphenburg»",
+      "supports": [
+        "history"
+      ],
+      "quote": "der 1747 mit Unterstützung des Kurfürsten Max III. Joseph in der Münchener Vorstadt Neudeck ob der Au neben dem Paulanerkloster eine Porzellanfabrik errichtete."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 205, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "Aber erst seit der Berufung des Wiener Arkanisten Joseph Ringler im Jahre 1753 und seit der Verstaatlichung des Unternehmens kam die Fabrik in Gang."
+    },
+    {
+      "source": "nym_history",
+      "locator": "страница «Haus Wittelsbach»",
+      "supports": [
+        "history"
+      ],
+      "quote": "It was not until 1754, when the production of porcelain was achieved for the first time in a controlled manner"
+    },
+    {
+      "source": "nym_1754",
+      "locator": "страница марки «From 1754»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Embossed shield mark from 1754 on all Nymphenburg objects."
+    },
+    {
+      "source": "nym_history",
+      "locator": "страница «Haus Wittelsbach»",
+      "supports": [
+        "history"
+      ],
+      "quote": "the manufactory moved in 1761 to the northern lane of the Nymphenburg Palace"
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 205, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "Im Anfang des Jahres 1761 erfolgte die Verlegung der Fabrik in ein besonders errichtetes Gebäude im Schloßrondell zu Nymphenburg"
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "глава о Людвигсбурге (о Пустелли и Бастелли)",
+      "supports": [
+        "history"
+      ],
+      "quote": "Nymphenburger Hauptmodelleur Franz Bastelli (1755—1764)"
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 205–206, глава «Die Manufaktur zu Nymphenburg»",
+      "supports": [
+        "history"
+      ],
+      "quote": "1765 war das Personal der Fabrik auf 300 Personen angewachsen."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 206, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "Mit dem Tode Max Josephs (1777) ging die bayrische Kurwürde auf Karl Theodor von der Pfalz über, und dieser bevorzugte begreiflicherweise seine Frankenthaler Fabrik."
+    },
+    {
+      "source": "nym_history",
+      "locator": "страница «Haus Wittelsbach»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Under the rule of Max IV. Joseph, the Frankenthal porcelain manufactory was incorporated into Nymphenburg in 1800."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 207, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "J. P. Melchior und eine Reihe tüchtiger Arbeiter der Frankenthaler Manufaktur siedelten damals nach Nymphenburg über."
+    },
+    {
+      "source": "nym_history",
+      "locator": "страница «Haus Wittelsbach»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Bavaria had been a kingdom since 1806, and in 1815 the manufactory was named a state art institution."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 207, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "Bis 1862 wurde die Nymphenburger Fabrik als staatliche Manufaktur weiter betrieben. Von da an ging sie in Privathände über."
+    },
+    {
+      "source": "nym_history",
+      "locator": "страница «Haus Wittelsbach»",
+      "supports": [
+        "history"
+      ],
+      "quote": "From 1888 to 1975 the Bäuml family took over the lease."
+    },
+    {
+      "source": "nym_history",
+      "locator": "страница «Haus Wittelsbach»",
+      "supports": [
+        "history"
+      ],
+      "quote": "The brothers Alfred, Fritz and Kurt Bäuml rebuilt the manufactory after the war."
+    },
+    {
+      "source": "nym_history",
+      "locator": "страница «Haus Wittelsbach»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Kurt Bäuml continued to run the factory until 1975 and then returned it to the Wittelsbach Compensation Fund"
+    },
+    {
+      "source": "nym_history",
+      "locator": "страница «Haus Wittelsbach»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Porzellan Manufaktur Nymphenburg has been under the patronage of HRH Duke Franz von Bayern since 1996."
+    },
+    {
+      "source": "nym_history",
+      "locator": "страница «Haus Wittelsbach»",
+      "supports": [
+        "history"
+      ],
+      "quote": "In October 2011, Prince Luitpold of Bavaria took over the Porzellan Manufaktur Nymphenburg"
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 207, та же глава",
+      "supports": [
+        "history"
+      ],
+      "quote": "Die Marke der frühsten Zeit war offenbar das in Unterglasurblau gemalte Hexagramm mit eigentümlichen alchimistischen Buchstaben und Zahlen, deren Sinn bisher nicht gedeutet worden ist."
+    },
+    {
+      "source": "chaffers1912",
+      "locator": "с. 1039, «Some of the imitations and misleading marks on china»",
+      "supports": [
+        "history",
+        "fakes"
+      ],
+      "quote": "White groups and figures have been purchased from this factory by decorators of china, and coloured to represent the old Frankenthal specimens, and as the mark is apparently genuine these are sold for the real Frankenthal."
+    }
+  ],
+  "sources": [
+    {
+      "key": "nym_marks",
+      "title": "Porcelain stamps",
+      "author": null,
+      "year": null,
+      "publisher": "Porzellan Manufaktur Nymphenburg",
+      "url": "https://www.nymphenburg.com/en/pages/porzellanmarken",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "nym_1754",
+      "title": "From 1754",
+      "author": null,
+      "year": null,
+      "publisher": "Porzellan Manufaktur Nymphenburg",
+      "url": "https://www.nymphenburg.com/en/pages/ab-1754",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "nym_1895",
+      "title": "From 1895",
+      "author": null,
+      "year": null,
+      "publisher": "Porzellan Manufaktur Nymphenburg",
+      "url": "https://www.nymphenburg.com/en/pages/ab-1895",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "nym_1910",
+      "title": "From 1910",
+      "author": null,
+      "year": null,
+      "publisher": "Porzellan Manufaktur Nymphenburg",
+      "url": "https://www.nymphenburg.com/en/pages/ab1910",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "nym_1975",
+      "title": "From 1975",
+      "author": null,
+      "year": null,
+      "publisher": "Porzellan Manufaktur Nymphenburg",
+      "url": "https://www.nymphenburg.com/en/pages/ab-1975",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "nym_1997",
+      "title": "From 1997",
+      "author": null,
+      "year": null,
+      "publisher": "Porzellan Manufaktur Nymphenburg",
+      "url": "https://www.nymphenburg.com/en/pages/ab-1997",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "nym_2007",
+      "title": "From 2007",
+      "author": null,
+      "year": null,
+      "publisher": "Porzellan Manufaktur Nymphenburg",
+      "url": "https://www.nymphenburg.com/en/pages/ab-2007",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "nym_2011",
+      "title": "From 2011",
+      "author": null,
+      "year": null,
+      "publisher": "Porzellan Manufaktur Nymphenburg",
+      "url": "https://www.nymphenburg.com/en/pages/ab-2011",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "nym_2021",
+      "title": "From 2021",
+      "author": null,
+      "year": null,
+      "publisher": "Porzellan Manufaktur Nymphenburg",
+      "url": "https://www.nymphenburg.com/en/pages/ab-2021",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "nym_history",
+      "title": "Haus Wittelsbach",
+      "author": null,
+      "year": null,
+      "publisher": "Porzellan Manufaktur Nymphenburg",
+      "url": "https://www.nymphenburg.com/en/pages/haus-wittelsbach",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "hofmann1908",
+      "title": "Das europäische Porzellan des Bayerischen Nationalmuseums (Kataloge des Bayerischen Nationalmuseums, Bd. X)",
+      "author": "Friedrich H. Hofmann",
+      "year": 1908,
+      "publisher": "Verlag des Bayerischen Nationalmuseums, München",
+      "url": "https://archive.org/details/gri_33125015242643",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "graesse1919",
+      "title": "Führer für Sammler von Porzellan und Fayence, Steinzeug, Steingut usw.",
+      "author": "J. G. Th. Graesse, F. Jaennicke, E. Zimmermann",
+      "year": 1919,
+      "publisher": "R. C. Schmidt, Berlin",
+      "url": "https://archive.org/details/fhrerfrsammlervo00grss",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "schnorr1912",
+      "title": "Porzellan der europäischen Fabriken des 18. Jahrhunderts",
+      "author": "Ludwig Schnorr von Carolsfeld",
+      "year": 1912,
+      "publisher": "Richard Carl Schmidt & Co., Berlin",
+      "url": "https://archive.org/details/porzellandereuro00schn",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "chaffers1912",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain",
+      "author": "William Chaffers (ред. F. Litchfield, R. L. Hobson, J. Brinckmann)",
+      "year": 1912,
+      "publisher": "Reeves and Turner, London",
+      "url": "https://archive.org/details/marksmonogra00chaf",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "burton1909",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "William Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan and Co., London",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o277544",
+      "title": "Plate, Nymphenburg porcelain factory, ca. 1763-1767 (32-1872)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O277544/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o231618",
+      "title": "Figure of Columbine, Franz Anton Bustelli, ca. 1765 (C.82-1954)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O231618/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o333327",
+      "title": "Figure of Diana, Nymphenburg porcelain factory, ca. 1767 (C.4-1958)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O333327/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o342154",
+      "title": "Coffee cup and saucer, Nymphenburg porcelain factory, ca. 1800 (C.84&A-1922)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O342154/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o72944",
+      "title": "Plate, Königlich-Bayerische Porzellan-Manufaktur, about 1904-5 (C.18B-1970)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O72944/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "theoldstuff",
+      "title": "Nymphenburg marks",
+      "author": null,
+      "year": null,
+      "publisher": "theoldstuff.com",
+      "url": "https://www.theoldstuff.com/en/porcelain-marks/category/237-nymphenburg-marks",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "geksagramma-kobaltom-1747-1760",
+      "name_ru": "Гексаграмма с алхимическими знаками",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "star"
+      ],
+      "year_from": 1747,
+      "year_to": 1760,
+      "is_approximate": true,
+      "period_text": "годы в Нойдеке, около 1747 — 1760; позже — изредка",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, синей краской под глазурью; рядом почти всегда оттиснут ромбовый щит. На мелких вещах (крышки, чубуки трубок) — только строка знаков без звезды.",
+      "description_ru": "Шестиконечная звезда из двух пересекающихся треугольников, нарисованная от руки кобальтом под глазурью. У её концов стоят мелкие буквы и цифры — в каталоге Баварского национального музея и у Грессе это, например, «G», «3», «2», «a», «m» и «1». Смысл этих знаков не разгадан: немецкие авторы начала XX века называли их алхимическими или химическими, английские считали масонскими. Звезда — самая ранняя марка мануфактуры, ещё до того, как единственным знаком стал оттиснутый ромбовый щит Баварии; на одном предмете с ней обычно есть и этот щит. Рисунок звезды и набор знаков от предмета к предмету меняется, а на мелких изделиях знаки выписывали в одну строку без самой звезды.",
+      "dating_ru": "Звезда указывает на ранний период мануфактуры: по Гофману, её ставили, пока фабрика стояла в Нойдеке в Ау, то есть примерно до конца 1760 года. Это ориентир, а не граница: в собрании V&A есть тарелка с такой звездой, датированная около 1763–1767 годов, а при Ауличеке (около 1775 года) старую синюю марку изредка повторяли намеренно. Решающий признак — форма оттиснутого рядом щита.",
+      "fakes_ru": null,
+      "confusions_ru": "В старой литературе звезду часто описывали как пентаграмму — Гофман прямо поправляет: это гексаграмма. Чафферс считал знак, вероятно, масонским.",
+      "notes_ru": "Гофман (1908): около 1747 — конца 1760 года, пока фабрика была в Нойдеке; Грессе (1919, со ссылкой на Баварский национальный музей): ок. 1747–1760; Шнорр фон Карольсфельд (1912): «марка самого раннего времени», изредка и позже. Расходится с этим тарелка V&A 32-1872 с гексаграммой синим и оттиснутым щитом, датированная ок. 1763–1767, а также наблюдение Гофмана о намеренном возврате к синей марке при Ауличеке (ок. 1775). По сайту мануфактуры, фарфор впервые удалось стабильно производить только в 1754 году — начало периода 1747 у Гофмана условное. Бёртон и Хобсон (1909) приводят звезду среди марок Нимфенбурга без отдельных лет.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "hofmann1908",
+          "locator": "с. 52, примечание к № 270–272 (формы нимфенбургских марок)",
+          "supports": [
+            "years",
+            "description",
+            "dating"
+          ],
+          "quote": "Es scheint jedoch, dass die blaue Unterglasurmarke mit dem Hexagramm (nicht Pentagramm, wie meist zu lesen) und den beigeschriebenen chemischen Zeichen gebraucht wurde, solange sich die Fabrik in Neudeck in der Au befand, also etwa von 1747 bis Ende des Jahres 1760."
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 52, то же примечание",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Gleichzeitig kommen auch die dem Hexagramm beigeschriebenen chemischen Zeichen, in eine Zeile gesetzt, ohne das Hexagramm selbst vor, ebenfalls in Unterglasurblau, jedoch nur bei kleinen Stücken"
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 52, то же примечание",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Mit der Hexagramm-Marke zugleich wurde bereits fast immer die Schildmarke eingedrückt."
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 116–117, № 604 (пастух с птичкой, около 1775)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Es scheint, dass man aus irgendwelchen antiquarischen Rücksichten um diese Zeit ab und zu absichtlich auf die alte Blaumarke zurückgriff."
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 328, пояснения к таблице марок с. 204 (Nymphenburg, № 1, 2)",
+          "supports": [
+            "years"
+          ],
+          "quote": "1, 2; ca. 1747 — 1760; 3, 4: ca. 1756; 5, 6: ca. 1756 — 1765; 7: 1766 — 1780; 8, 9: um 1800; 10: um 1800; 11: ca. 1810 — 1850; 12: um 1800; 13: um 1840;"
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 207, глава «Die Manufaktur zu Nymphenburg»",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Die Marke der frühsten Zeit war offenbar das in Unterglasurblau gemalte Hexagramm mit eigentümlichen alchimistischen Buchstaben und Zahlen, deren Sinn bisher nicht gedeutet worden ist."
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 207, та же глава",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Die Hexagrammarke bzw. die alchimistischen Zeichen wurden gelegentlich auch später noch gebraucht."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 512, Nymphenburg",
+          "supports": [
+            "description"
+          ],
+          "quote": "This mark, painted in blue, of two intersecting triangles, with mystic characters at each point of the angle, varies on different specimens ; probably Masonic."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 512, Nymphenburg (продолжение)",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "in addition to the impressed shield and the interlaced triangles the figure 5 or PD. incised."
+        },
+        {
+          "source": "vam_o277544",
+          "locator": "Brief description; Marks and inscriptions",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Plate of hard-paste porcelain painted and gilded, Nymphenburg porcelain factory, Nymphenburg, ca. 1763-1767"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по Гофману (1908, с. 52) и Грессе (1919, с. 328): обе — ок. 1747–1760, но Грессе опирается на собрание и каталог Гофмана, оба источника на archive.org; Шнорр (1912) — «ранняя», изредка позже; V&A (тарелка ок. 1763–1767 со звездой) расходится с верхней границей.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "malyy-rombovyy-shchit-1754-1756",
+      "name_ru": "Маленький ромбовый щит, ранний оттиск",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "shield"
+      ],
+      "year_from": 1754,
+      "year_to": 1756,
+      "is_approximate": true,
+      "period_text": "середина 1750-х, до введения большего штампа около 1756 года",
+      "confidence": "medium",
+      "placement_ru": "Оттиснут в сырой массе на дне посуды или на постаменте фигуры; бесцветный, хорошо виден только при косом свете.",
+      "description_ru": "Первая форма главной марки Нимфенбурга — герба Баварии: щит, заполненный ромбами (Rautenschild), вдавленный в массу без краски. По наблюдению Гофмана, ранний щит очень маленький и с чёткими, острыми контурами; штамп, вероятно, был металлический. Этим он отличается от следующего, чуть большего щита около 1756–1765 годов с более мягкими, «тупыми» деталями деревянного штампа. Сама мануфактура пишет, что с 1754 года каждое изделие получало на дне оттиск ромбового щита Виттельсбахов. На ранних вещах рядом нередко стоит синяя гексаграмма со знаками и оттиснутые или процарапанные метки мастеров.",
+      "dating_ru": "Очень маленький резкий щит указывает на самые первые годы удачного производства — с 1754 года примерно до 1756-го. Граница условна: Гофман сам оговаривает, что формы нимфенбургских марок нельзя датировать с полной уверенностью, поэтому датировку стоит подкреплять формой предмета и росписью.",
+      "fakes_ru": null,
+      "confusions_ru": "Щит, нарисованный синей краской (а не оттиснутый), по Чафферсу, относят к Франкентальской мануфактуре, хотя прежде его приписывали Нимфенбургу.",
+      "notes_ru": "Начало — 1754 год по сайту мануфактуры (оттиск щита на всех изделиях с 1754 года) и таблице Бёртона и Хобсона («1754 to present day»). Конец — около 1756 года по Гофману («позднее, может быть, с ок. 1756 г.» вводится больший щит); у Грессе маленькие щиты № 3, 4 — «ca. 1756». Гофман оговаривает, что формы марок датируются не вполне надёжно.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "nym_1754",
+          "locator": "страница марки «From 1754»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Embossed shield mark from 1754 on all Nymphenburg objects."
+        },
+        {
+          "source": "nym_1754",
+          "locator": "то же",
+          "supports": [
+            "placement"
+          ],
+          "quote": "he arranged for all porcelain produced to be marked with a signet on the underside"
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 52, примечание к № 270–272",
+          "supports": [
+            "description"
+          ],
+          "quote": "Die erste Form der eingedrückten Schildmarke war anscheinend ein ganz kleines Rautenschild mit scharfen Konturen; der Stempel hierzu war wohl aus Metall gefertigt."
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 52, то же примечание",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Später, vielleicht von ca. 1756 ab, wurde ein etwas grösseres Markenbild eingeführt"
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 328, пояснения к таблице с. 204 (Nymphenburg, № 3, 4)",
+          "supports": [
+            "years"
+          ],
+          "quote": "1, 2; ca. 1747 — 1760; 3, 4: ca. 1756; 5, 6: ca. 1756 — 1765; 7: 1766 — 1780; 8, 9: um 1800; 10: um 1800; 11: ca. 1810 — 1850; 12: um 1800; 13: um 1840;"
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 36, таблица Nymphenburg",
+          "supports": [
+            "years"
+          ],
+          "quote": "Nymphenburg 1754 to present day- Arms of Bavaria imp."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 508, Nymphenburg",
+          "supports": [
+            "description"
+          ],
+          "quote": "Nymphenburg. The arms of Bavaria, impressed on the ware, and sometimes in blue colour (painted). This mark, formerly attributed to Nymphenburg, is, on the authority of the Museum expert of Munich, now included in the Frankenthal marks."
+        }
+      ],
+      "clues": [],
+      "verification": "Начало 1754 — сайт мануфактуры и Бёртон–Хобсон; переход к большему щиту около 1756 — Гофман (1908) и Грессе (1919, № 3, 4: ca. 1756). Источники согласны, но точные границы формы щита дают только книги на archive.org.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "bolshoy-rombovyy-shchit-1756-1765",
+      "name_ru": "Ромбовый щит периода расцвета (Бустелли)",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "shield"
+      ],
+      "year_from": 1756,
+      "year_to": 1765,
+      "is_approximate": true,
+      "period_text": "около 1756 — 1765, расцвет мануфактуры",
+      "confidence": "medium",
+      "placement_ru": "Вдавлен в массу: у посуды — на дне, у фигур — на постаменте, нередко спереди или на завитке основания; иногда край оттиска обведён золотой линией.",
+      "description_ru": "Оттиснутый ромбовый щит Баварии чуть крупнее раннего, с более мягкими, сглаженными деталями: по Гофману, его ставили деревянным штампом, как в Вене. Именно этот знак стоит на фигурах Франца Антона Бустелли лучшего времени — около 1761–1765 годов, в том числе на персонажах итальянской комедии; в V&A оттиск на фигуре Коломбины расположен на верхней поверхности основания под краем юбки. Изредка встречается непомерно большой щит той же формы. Рядом бывают оттиснутые цифры — номера массы — и буквы мастеров. Синяя гексаграмма на первых порах ещё сопровождает этот щит, а примерно с 1761 года он используется один.",
+      "dating_ru": "Средний по размеру щит с мягким контуром — признак периода около 1756–1765 годов, а без синей звезды — скорее 1761–1765 годов, после переезда в Нимфенбург. В 1766 году его сменил меньший штамп эпохи Ауличека.",
+      "fakes_ru": null,
+      "confusions_ru": "Щит, нарисованный синей краской, а не вдавленный, Чафферс относит к Франкенталю.",
+      "notes_ru": "Гофман (1908): больший щит с ок. 1756, с 1761 — один, им отмечены фигуры Бустелли (у Гофмана «Bastelli») ок. 1761–1765; Грессе (1919): № 5, 6 — ca. 1756–1765. Музейные предметы с оттиснутым щитом: V&A, Коломбина Бустелли ок. 1765.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "hofmann1908",
+          "locator": "с. 52, примечание к № 270–272",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Später, vielleicht von ca. 1756 ab, wurde ein etwas grösseres Markenbild eingeführt"
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 53, продолжение примечания",
+          "supports": [
+            "description"
+          ],
+          "quote": "mit einem Holzstempel, wie er auch z. B. in der Wiener Fabrik benützt wurde, eingedrückt wurde."
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 53, продолжение примечания",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Von 1761 ab scheint dann dieser Stempel einige Zeit allein gebraucht worden zu sein."
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 53, продолжение примечания",
+          "supports": [
+            "description"
+          ],
+          "quote": "Dazwischen tritt ab und zu ein abnorm grosses Schild in der gleichen Form auf."
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 328, пояснения к таблице с. 204 (Nymphenburg, № 5, 6)",
+          "supports": [
+            "years"
+          ],
+          "quote": "1, 2; ca. 1747 — 1760; 3, 4: ca. 1756; 5, 6: ca. 1756 — 1765; 7: 1766 — 1780; 8, 9: um 1800; 10: um 1800; 11: ca. 1810 — 1850; 12: um 1800; 13: um 1840;"
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 207, глава «Die Manufaktur zu Nymphenburg»",
+          "supports": [
+            "description"
+          ],
+          "quote": "Die Hauptmarke der Nymphenburger Fabrik ist der mit dem Trockenstempel eingedrückte bayrische Rautenschild."
+        },
+        {
+          "source": "vam_o231618",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "placement",
+            "dating"
+          ],
+          "quote": "shield of Bavaria mark — impressed on the vertical upper surface of the scroll-edged base, under the raised right hem of her skirt"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы ок. 1756–1765 совпадают у Гофмана (1908, с. 52–53) и Грессе (1919, № 5, 6); музейный предмет V&A (Коломбина ок. 1765) подтверждает оттиснутый щит в этот период, но не форму штампа.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "menshiy-shchit-auliczek-1766-1780",
+      "name_ru": "Уменьшенный ромбовый щит эпохи Ауличека",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "shield"
+      ],
+      "year_from": 1766,
+      "year_to": 1780,
+      "is_approximate": true,
+      "period_text": "около 1766 — 1780, при модельмейстере Доминикусе Ауличеке",
+      "confidence": "medium",
+      "placement_ru": "Вдавлен в массу на дне посуды или на основании фигуры, нередко спереди постамента.",
+      "description_ru": "Оттиснутый ромбовый щит того же очертания, что в период расцвета, но заметно меньше. Гофман связывает новый штамп с эпохой модельмейстера Доминикуса Ауличека-старшего. Контур щита прежний — фигурный, с вогнутым верхом и выпуклыми боками, поле заполнено косыми ромбами, — меняется лишь размер. Рядом часто стоят оттиснутые и процарапанные номера массы и метки формовщиков. В те же годы мастера изредка намеренно повторяли старую синюю гексаграмму, поэтому звезда на вещи 1770-х годов не делает её ранней.",
+      "dating_ru": "Маленький щит прежней формы указывает примерно на 1766–1780 годы. Если рядом с ним стоит синяя гексаграмма, это не обязательно ранняя вещь: при Ауличеке старую марку иногда повторяли.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Гофман (1908): ок. 1766–1780, образец — № 338; Грессе (1919, со ссылкой на Баварский национальный музей): № 7 — 1766–1780. В V&A фигура Дианы ок. 1767 — с оттиснутым щитом на передней стороне основания.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "hofmann1908",
+          "locator": "с. 53, примечание о формах марок",
+          "supports": [
+            "years",
+            "description",
+            "dating"
+          ],
+          "quote": "In der Epoche unter Auliczek wurde wieder ein neuer Stempel eingeführt, der zwar ebenfalls den Rautenschild mit den gleichen Konturen, aber in etwas kleinerer Form zeigt. Benützt wurde dieser Stempel etwa von 1766 bis 1780."
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 116–117, № 604",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Es scheint, dass man aus irgendwelchen antiquarischen Rücksichten um diese Zeit ab und zu absichtlich auf die alte Blaumarke zurückgriff."
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 328, пояснения к таблице с. 204 (Nymphenburg, № 7)",
+          "supports": [
+            "years"
+          ],
+          "quote": "1, 2; ca. 1747 — 1760; 3, 4: ca. 1756; 5, 6: ca. 1756 — 1765; 7: 1766 — 1780; 8, 9: um 1800; 10: um 1800; 11: ca. 1810 — 1850; 12: um 1800; 13: um 1840;"
+        },
+        {
+          "source": "vam_o333327",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "placement"
+          ],
+          "quote": "The shield with diamonds, from the arms of Bavaria — Impressed on the front of the base"
+        }
+      ],
+      "clues": [],
+      "verification": "1766–1780 совпадает у Гофмана (1908) и Грессе (1919), но Грессе опирается на тот же каталог Баварского национального музея; оба источника на archive.org.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "shchit-tarch-okolo-1800",
+      "name_ru": "Щит-тарч рубежа XVIII–XIX веков",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "shield"
+      ],
+      "year_from": 1797,
+      "year_to": 1810,
+      "is_approximate": true,
+      "period_text": "около 1800, годы Мельхиора и Адама Клера",
+      "confidence": "medium",
+      "placement_ru": "Вдавлен в массу на дне или на основании; на бисквитных вазах и фигурах рядом бывают процарапанные монограммы мастеров.",
+      "description_ru": "С рубежа XVIII–XIX веков на Нимфенбурге ставили оттиск щита иной формы — Гофман сравнивает его с тарчем, средневековым щитом с выемкой. Ромбовое поле сохраняется, но контур уже не фигурный рокайльный, а более простой. Этот штамп примерно совпадает с годами, когда в Нимфенбурге работали модельмейстер Иоганн Петер Мельхиор и бывший франкентальский формовщик Адам Клер; монограмма Клера встречается процарапанной рядом. В те же годы, по Гофману, в обращении с маркой царил разнобой: попадаются вольные оттиски в виде андреевского креста или овала, заполненные ромбами, — они редки и самостоятельного значения не имеют.",
+      "dating_ru": "Щит-тарч указывает примерно на 1800 год — время Мельхиора (в Нимфенбурге с 1797 года) и Клера (с 1799 года). Около 1810 года его сменила пятая форма щита.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Гофман (1908): «с рубежа XVIII века», образец № 395 — ваза около 1800 года с монограммой Адама Клера; конечная дата не названа, следующая форма — с ок. 1810. Грессе (1919): № 8, 9, 10, 12 — «um 1800». Нижняя граница 1797 — год, с которого Мельхиор работал в Нимфенбурге (Шнорр фон Карольсфельд), поэтому период отмечен как приблизительный. В V&A чашка с блюдцем ок. 1800 — с оттиснутым щитом.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "hofmann1908",
+          "locator": "с. 53, примечание о формах марок",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Von der Wende des 18. Jahrhunderts ab diente ein weiterer Markenstempel, dessen Schild einer Art Tartsche ähnlich sieht."
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 53, то же",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Dieser Stempel bezeichnet ungefähr die Arbeitsperiode Melchiors und Adam Clairs."
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 54, продолжение примечания",
+          "supports": [
+            "description"
+          ],
+          "quote": "so eine Marke, ähnlich einem Andreaskreuz, das mit Rautenzeichnung ausgefüllt ist, oder eine ganz ovale Marke, ebenfalls mit Rauten."
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 328, пояснения к таблице с. 204 (Nymphenburg, № 8–10, 12)",
+          "supports": [
+            "years"
+          ],
+          "quote": "1, 2; ca. 1747 — 1760; 3, 4: ca. 1756; 5, 6: ca. 1756 — 1765; 7: 1766 — 1780; 8, 9: um 1800; 10: um 1800; 11: ca. 1810 — 1850; 12: um 1800; 13: um 1840;"
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 189, глава о Франкентале",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Seit 1799 finden wir Adam Clair in Nymphenburg."
+        },
+        {
+          "source": "vam_o342154",
+          "locator": "Brief description; Marks and inscriptions",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Coffee cup and saucer of hard-paste porcelain painted with purple enamel and gilded, Nymphenburg porcelain factory, Nymphenburg, ca. 1800."
+        }
+      ],
+      "clues": [],
+      "verification": "«Около 1800» дают Гофман (1908) и Грессе (1919, № 8–10, 12); точных границ нет ни у одного, верхняя граница 1810 — начало следующей формы по Гофману.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "pyataya-forma-shchita-1810-1850",
+      "name_ru": "Оттиснутый щит 1810–1850 годов",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "shield"
+      ],
+      "year_from": 1810,
+      "year_to": 1850,
+      "is_approximate": true,
+      "period_text": "около 1810 — 1850, время влияния Людвига I",
+      "confidence": "medium",
+      "placement_ru": "Вдавлен в массу на дне посуды; на чашках — на донце чашки и блюдца.",
+      "description_ru": "Пятая, по счёту Гофмана, форма оттиснутого щита. Она снова ближе к первоначальному очертанию — с вогнутым верхом и выпуклыми боками, — но ромбы на ней идут в обратную сторону по сравнению с прежними штампами. Это едва заметное отличие Гофман считал важным для датировки: им отмечена, например, чашка около 1810 года с бисквитным портретом короля Максимилиана I. В этот же период изредка встречаются щиты с двойной линией края и особенно крупный щит, который ставили только на большие парадные вазы. Знак по-прежнему бесцветный: краской мануфактура тогда не маркировала.",
+      "dating_ru": "Щит с ромбами «наоборот» относит вещь примерно к 1810–1850 годам — от позднего ампира до бидермайера. Ближе к середине века его сменил щит со звездой над ним.",
+      "fakes_ru": null,
+      "confusions_ru": "Чафферс предупреждает: нимфенбургский фарфор XIX века часто продавали белым и расписывали в других мастерских; бесцветный оттиск щита легко не заметить, а синюю марку другой фабрики добавляли сверху.",
+      "notes_ru": "Гофман (1908): ок. 1810–1850, образец № 403 (чашка около 1810 г.); Грессе (1919): № 11 — ca. 1810–1850. Направление ромбов у Гофмана описано как «в обратную сторону» по сравнению с прежними; сайт мануфактуры описывает щит 1754 года как ромбы с остриями слева снизу направо вверх — по одному словесному описанию направление не сверить, нужно сравнение с образцом. Справочник theoldstuff.com датирует похожий оттиснутый щит 1850–1890 годами (вторичный источник).",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "hofmann1908",
+          "locator": "с. 53–54, примечание о формах марок",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Eine fünfte Schildform, die sich wieder mehr der ursprünglichen Gestalt des Schildes näherte, war dann etwa von 1810—1850 in Gebrauch; bei dieser Marke laufen auch die Rauten im Gegensinne"
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 54, продолжение примечания",
+          "supports": [
+            "description"
+          ],
+          "quote": "Später kommt ab und zu auch ein Schild vor, bei dem der Rand doppelt gezogen ist."
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 328, пояснения к таблице с. 204 (Nymphenburg, № 11)",
+          "supports": [
+            "years"
+          ],
+          "quote": "1, 2; ca. 1747 — 1760; 3, 4: ca. 1756; 5, 6: ca. 1756 — 1765; 7: 1766 — 1780; 8, 9: um 1800; 10: um 1800; 11: ca. 1810 — 1850; 12: um 1800; 13: um 1840;"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 510, Nymphenburg",
+          "supports": [
+            "description"
+          ],
+          "quote": "It is therefore not uncommon to find pieces so finished bearing the Nymphenburg impressed shield, which being colourless, escapes notice, and the mark of another factory added in blue."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, подпись «Nymphenburg impressed shield»",
+          "supports": [
+            "description"
+          ],
+          "quote": "Nymphenburg impressed shield 1850 - 1890 mark."
+        }
+      ],
+      "clues": [],
+      "verification": "1810–1850 — Гофман (1908) и Грессе (1919, № 11), оба на archive.org; theoldstuff.com даёт для оттиснутого щита 1850–1890 — расхождение по второй половине века.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "shchit-so-zvezdoy-seredina-xix-veka",
+      "name_ru": "Оттиснутый щит со звездой",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "shield",
+        "star"
+      ],
+      "year_from": 1840,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "около середины XIX века (с 1840-х)",
+      "confidence": "medium",
+      "placement_ru": "Вдавлен в массу на обороте или на дне изделия, в том числе на бисквитных медальонах.",
+      "description_ru": "Ромбовый щит, над которым в том же оттиске помещена маленькая пятилучевая звезда. По Гофману, этот штамп появился ближе к середине XIX века и стал последней из форм оттиснутого щита, которые он различал. В каталоге Баварского национального музея такой знак стоит на бисквитном медальоне, отлитом по медали 1841 года, а в таблице Грессе он датирован около 1840 года. Звезду над щитом не стоит путать с гексаграммой раннего периода: та нарисована синей краской и окружена буквами и цифрами, а здесь звезда маленькая, пятилучевая и вдавлена вместе со щитом.",
+      "dating_ru": "Звезда над оттиснутым щитом указывает на время около середины XIX века, не раньше 1840-х годов. Когда штамп перестали ставить, источники не говорят, поэтому верхняя граница не задана.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с ранней синей гексаграммой (около 1747–1760): у неё шесть лучей, она нарисована кобальтом и окружена знаками.",
+      "notes_ru": "Гофман (1908): «к середине XIX века», образец № 653 — бисквитный медальон «после 1841 г.»; Грессе (1919): № 13 — um 1840. Конечная дата в источниках не названа.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "hofmann1908",
+          "locator": "с. 54, примечание о формах марок",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Gegen die Mitte des 19. Jahrhunderts zu bediente man sich endlich eines Stempels, bei dem über dem Schild noch ein fünfstrahliger Stern angebracht war."
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 126, № 653 (медальон)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Nach 1841."
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 328, пояснения к таблице с. 204 (Nymphenburg, № 13)",
+          "supports": [
+            "years"
+          ],
+          "quote": "1, 2; ca. 1747 — 1760; 3, 4: ca. 1756; 5, 6: ca. 1756 — 1765; 7: 1766 — 1780; 8, 9: um 1800; 10: um 1800; 11: ca. 1810 — 1850; 12: um 1800; 13: um 1840;"
+        }
+      ],
+      "clues": [],
+      "verification": "Около 1840 — середина XIX века: Гофман (1908) и Грессе (1919, № 13) согласны, оба на archive.org; конец периода не подтверждён.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "siniy-shchit-s-koronoy-1895-1910",
+      "name_ru": "Синий щит под короной с надписью Nymphenburg",
+      "inscription_text": "Nymphenburg",
+      "inscription_translation_ru": "название мануфактуры",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "shield",
+        "crown"
+      ],
+      "year_from": 1895,
+      "year_to": 1910,
+      "is_approximate": false,
+      "period_text": "1895 — 1910",
+      "confidence": "high",
+      "placement_ru": "На дне изделия, синей краской под глазурью; рядом обычно ещё оттиснутый в массе щит и номера модели.",
+      "description_ru": "С 1895 года мануфактура впервые стала ставить свою марку краской: ромбовый щит Баварии под королевской короной, а под ним дугой — слово «Nymphenburg», всё синим под глазурью. На части изделий над короной дугой идёт ещё слово «Königlich» — «Королевская». Прежний бесцветный оттиск щита при этом не отменили: в V&A на тарелках около 1904–1905 годов есть и синяя подглазурная марка, и оттиск в массе. Это время, когда арендатор Альберт Боймль возрождал художественное производство и мануфактура выпускала посуду в стиле модерн по рисункам Германа Градля и Луи Левалуа.",
+      "dating_ru": "Синий цвет марки — главный признак: синюю подглазурную марку мануфактура ставила с 1895 по 1910 год, после чего её сменила зелёная того же рисунка.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Сайт мануфактуры: синяя подглазурная марка-щит 1895–1910; theoldstuff.com: «1895 - 1910 blue Nymphenburg mark» и вариант «Königlich Nymphenburg» с 1895 года (корона и надпись видны на фото марки в его галерее). V&A: тарелки около 1904–1905 годов с синей подглазурной и оттиснутой маркой.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "nym_1895",
+          "locator": "страница марки «From 1895»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The shield mark was stamped in blue underglaze from 1895 to 1910."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, подпись «Blue Nymphenburg mark» и фото марки",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1895 - 1910 blue Nymphenburg mark."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, подпись «Königlich Nymphenburg mark» и фото марки",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "Königlich Nymphenburg mark used from 1895."
+        },
+        {
+          "source": "vam_o72944",
+          "locator": "Marks and inscriptions; Brief description",
+          "supports": [
+            "placement",
+            "dating"
+          ],
+          "quote": "Nymphenburg marks in blue on the underside, impressed and underglazed"
+        }
+      ],
+      "clues": [],
+      "verification": "1895–1910 совпадает на сайте мануфактуры и в справочнике theoldstuff.com; тарелки V&A около 1904–1905 с синей подглазурной маркой укладываются в этот период.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "zelenyy-shchit-s-koronoy-1910-1975",
+      "name_ru": "Зелёный щит под короной с надписью Nymphenburg",
+      "inscription_text": "Nymphenburg",
+      "inscription_translation_ru": "название мануфактуры",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "shield",
+        "crown"
+      ],
+      "year_from": 1910,
+      "year_to": 1975,
+      "is_approximate": false,
+      "period_text": "1910 — 1975, годы аренды семьи Боймль",
+      "confidence": "high",
+      "placement_ru": "На дне изделия, зелёной краской под глазурью; у фигур — на нижней стороне основания, часто вместе с оттиснутым щитом и номерами модели.",
+      "description_ru": "Тот же рисунок, что у синей марки: ромбовый щит под короной и дугой слово «Nymphenburg», но краска зелёная, под глазурью. С 1910 года зелёный стал фирменным цветом нимфенбургской марки и остаётся им до сих пор. Рисунок за эти десятилетия менялся в деталях — толщина линий, рисунок короны, шрифт надписи. На послевоенном экспортном фарфоре под маркой бывает надпись «Western Germany». Рядом, как и раньше, обычно оттиснут бесцветный щит, а на фигурах процарапаны номер модели и знак мастера.",
+      "dating_ru": "Зелёный щит под короной без дополнительной буквы под надписью относится к 1910–1975 годам. С 1975 года под словом «Nymphenburg» появляется буква A — по ней марку легко отличить от более поздней. Надпись «Western Germany» указывает на послевоенные годы.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Сайт мануфактуры: зелёная подглазурная марка-щит 1910–1975. theoldstuff.com: щит с короной и герб — 1910–1975; зелёная марка с «Western Germany» — около 1949–1975 (вторичный источник, на сайте мануфактуры этот вариант не упомянут).",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "nym_1910",
+          "locator": "страница марки «From 1910»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The shield mark was stamped in green underglaze from 1910 to 1975."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, подпись «Nymphenburg crown mark» и фото марки",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Nymphenburg shield and crown mark used 1910 - 1975."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, подпись «Western Germany mark»",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Nymphenburg green underglaze ca. 1949 - 1975 mark."
+        }
+      ],
+      "clues": [],
+      "verification": "1910–1975 совпадает на сайте мануфактуры и в справочнике theoldstuff.com.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "zelenyy-shchit-s-bukvoy-a-1975-1996",
+      "name_ru": "Зелёный щит с буквой A (герцог Альбрехт)",
+      "inscription_text": "Nymphenburg · A",
+      "inscription_translation_ru": "название мануфактуры; A — Альбрехт, герцог Баварский",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "shield",
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1975,
+      "year_to": 1996,
+      "is_approximate": false,
+      "period_text": "1975 — 1996",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия зелёной краской под глазурью; рядом оттиснутый щит и номера модели.",
+      "description_ru": "Зелёная подглазурная марка с ромбовым щитом под короной и надписью «Nymphenburg», к которой добавлена буква «A». По объяснению самой мануфактуры, буква означает Альбрехта, герцога Баварского: в 1975 году семья Боймль вернула мануфактуру Компенсационному фонду Виттельсбахов, и марка стала отражать покровительство дома Виттельсбахов. В справочнике theoldstuff буква стоит под надписью, между точками. Это первая из «именных» марок: в 1997 году её сменила марка с буквой F.",
+      "dating_ru": "Буква A под надписью «Nymphenburg» на зелёной марке указывает на 1975–1996 годы. Без буквы — более ранняя зелёная марка (1910–1975), с буквой F — 1997–2007 годы.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Сайт мануфактуры: 1975–1996; theoldstuff.com: 1976–1996 — расхождение в год начала. Решающий — сайт самой мануфактуры.",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "nym_1975",
+          "locator": "страница марки «From 1975»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The green underglaze shield mark was used from 1975 to 1996."
+        },
+        {
+          "source": "nym_1975",
+          "locator": "то же",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "The A stands for Albrecht Duke of Bavaria."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, подпись «1976 Nymphenburg mark» и фото марки",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Nymphenburg 1976 - 1996 mark."
+        },
+        {
+          "source": "nym_history",
+          "locator": "страница «Haus Wittelsbach»",
+          "supports": [
+            "description"
+          ],
+          "quote": "Kurt Bäuml continued to run the factory until 1975 and then returned it to the Wittelsbach Compensation Fund"
+        }
+      ],
+      "clues": [],
+      "verification": "Сайт мануфактуры — 1975–1996, theoldstuff.com — 1976–1996: конец совпадает, начало расходится на год.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "zelenyy-shchit-s-bukvoy-f-1997-2007",
+      "name_ru": "Зелёный щит с буквой F (герцог Франц)",
+      "inscription_text": "Porzellan Manufaktur · Nymphenburg · F",
+      "inscription_translation_ru": "«Фарфоровая мануфактура Нимфенбург»; F — Франц, герцог Баварский",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "shield",
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1997,
+      "year_to": 2007,
+      "is_approximate": false,
+      "period_text": "1997 — 2007",
+      "confidence": "high",
+      "placement_ru": "На дне изделия зелёной краской под глазурью; рядом оттиснутый вручную щит и номера модели.",
+      "description_ru": "Зелёная подглазурная марка с ромбовым щитом и буквой «F» — инициалом Франца, герцога Баварского, под покровительством которого мануфактура находится с 1996 года. На фото в справочнике theoldstuff щит под короной окружён круговой надписью «Porzellan Manufaktur Nymphenburg». Мануфактура подчёркивает, что при всех переменах рисунка щит остаётся узнаваемым: симметричный контур с вогнутыми взлётами вверху, выпуклыми боками и сходящимися книзу линиями, поле заполнено рельефными ромбами.",
+      "dating_ru": "Буква F на зелёной марке относит изделие к 1997–2007 годам. Буква A — к 1975–1996 годам; марка без буквы, но с годом «1747» — к выпуску с 2011 года.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Сайт мануфактуры и theoldstuff.com согласны: 1997–2007. Круговая надпись описана по фото марки в галерее theoldstuff.",
+      "sort_order": 110,
+      "sources": [
+        {
+          "source": "nym_1997",
+          "locator": "страница марки «From 1997»",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "From 1997 to 2007 green underglaze shield mark with F for Duke Franz of Bavaria."
+        },
+        {
+          "source": "nym_1997",
+          "locator": "то же",
+          "supports": [
+            "description"
+          ],
+          "quote": "The field is filled with a diamond relief."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, подпись «Monufaktur F mark» и фото марки",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "Porzellan Manufaktur Nymphenburg F 1997 - 2007 mark."
+        },
+        {
+          "source": "nym_history",
+          "locator": "страница «Haus Wittelsbach»",
+          "supports": [
+            "description"
+          ],
+          "quote": "Porzellan Manufaktur Nymphenburg has been under the patronage of HRH Duke Franz von Bayern since 1996."
+        }
+      ],
+      "clues": [],
+      "verification": "1997–2007 совпадает на сайте мануфактуры и в справочнике theoldstuff.com.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "zelenyy-shchit-nymphenburg-2007-2010",
+      "name_ru": "Зелёный щит с надписью Nymphenburg (2007–2010)",
+      "inscription_text": "Nymphenburg",
+      "inscription_translation_ru": "название мануфактуры",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "shield"
+      ],
+      "year_from": 2007,
+      "year_to": 2010,
+      "is_approximate": false,
+      "period_text": "2007 — 2010",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия зелёной краской под глазурью; оттиск щита в сырую массу по-прежнему ставят вручную.",
+      "description_ru": "С 2007 года мануфактура вернулась к зелёной марке без инициала герцога: ромбовый щит и под ним слово «Nymphenburg». Буква F исчезла, а дата основания под надписью ещё не появилась — её добавили только в 2011 году, поэтому такая марка выделяет короткий отрезок 2007–2010 годов. Как и прежде, кроме цветной марки изделие получает оттиск щита: его вручную вдавливают в мягкую массу маленьким штампом из бисквита, и делают это только самые опытные мастера, рядом ставя свои инициалы.",
+      "dating_ru": "Зелёная марка с надписью «Nymphenburg», но без буквы F и без года «1747» под надписью, указывает на 2007–2010 годы.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Сайт мануфактуры: зелёная подглазурная марка с 2007 года; страница марки 2011 года называет её основой нового рисунка и сообщает, что год основания добавлен в 2011-м. theoldstuff.com датирует марку «Nymphenburg 1747» с 2008 года — если это верно, отрезок без года короче. Второго независимого подтверждения границ нет.",
+      "sort_order": 120,
+      "sources": [
+        {
+          "source": "nym_2007",
+          "locator": "страница марки «From 2007»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Green underglaze shield mark from 2007 until today."
+        },
+        {
+          "source": "nym_2007",
+          "locator": "то же",
+          "supports": [
+            "placement"
+          ],
+          "quote": "Today, just as in the past, the signet is pressed by hand into the soft mass using a small stamp made of bisque porcelain."
+        },
+        {
+          "source": "nym_2011",
+          "locator": "страница марки «From 2011»",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "The stamp corresponds to the underglaze green design used since 2007. The founding date 1747 is added under the lettering \"Nymphenburg\"."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы — только по сайту мануфактуры (страницы 2007 и 2011); theoldstuff.com относит появление года «1747» к 2008-му — расхождение.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "nymphenburg-1747-s-2011",
+      "name_ru": "Зелёный щит с надписью Nymphenburg 1747",
+      "inscription_text": "Nymphenburg 1747",
+      "inscription_translation_ru": "название мануфактуры и год её основания",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "shield"
+      ],
+      "year_from": 2011,
+      "year_to": null,
+      "is_approximate": false,
+      "period_text": "с 2011 года; с 2021 года — шрифт без засечек",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия зелёной краской под глазурью, рядом — оттиснутый вручную щит, инициалы мастера и номера модели.",
+      "description_ru": "Современная марка мануфактуры: зелёный ромбовый щит, под ним слово «Nymphenburg», а ещё ниже — год основания «1747». Год добавили в 2011 году к рисунку 2007 года. В 2021 году щит и расположение надписи «Nymphenburg 1747» оставили прежними, но набрали их новым шрифтом без засечек; цвет остался зелёным под глазурью. Поэтому по шрифту надписи можно отличить изделие 2011–2020 годов (с засечками) от выпущенного начиная с 2021 года. Рядом, как и на всех изделиях мануфактуры, вручную оттиснут бесцветный щит.",
+      "dating_ru": "Год «1747» под надписью указывает на выпуск не раньше 2011 года. Надпись шрифтом без засечек — с 2021 года, с засечками — 2011–2020 годы.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Сайт мануфактуры: год основания добавлен с 2011 года, шрифт без засечек — с 2021 года. theoldstuff.com: «Nymphenburg 1747 mark used from 2008» — расходится с сайтом мануфактуры на три года; решающий — сайт мануфактуры.",
+      "sort_order": 130,
+      "sources": [
+        {
+          "source": "nym_2011",
+          "locator": "страница марки «From 2011»",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "The stamp corresponds to the underglaze green design used since 2007. The founding date 1747 is added under the lettering \"Nymphenburg\"."
+        },
+        {
+          "source": "nym_2021",
+          "locator": "страница марки «From 2021»",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "The rhombic shield and position of Nymphenburg 1747 remain unchanged."
+        },
+        {
+          "source": "nym_2021",
+          "locator": "то же",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "From this year, however, a different typeface without serifs will be used."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "галерея марок, подпись «Nymphenburg 1747 mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Nymphenburg 1747 mark used from 2008."
+        }
+      ],
+      "clues": [],
+      "verification": "Сайт мануфактуры — с 2011 года (шрифт без засечек с 2021), theoldstuff.com — с 2008 года: расхождение в годе появления.",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}

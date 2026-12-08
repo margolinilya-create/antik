@@ -1,0 +1,944 @@
+{
+  "maker": {
+    "slug": "hutschenreuther",
+    "name_ru": "Хутшенройтер (Хоэнберг и Зельб)",
+    "name_original": "Porzellanfabrik C. M. Hutschenreuther (Hohenberg a. d. Eger); Porzellanfabrik Lorenz Hutschenreuther (Selb); с 1969 — Hutschenreuther AG",
+    "kind": "factory",
+    "country_code": "DE",
+    "city": "Хоэнберг-на-Эгере; Зельб",
+    "active_from": 1814,
+    "active_to": null
+  },
+  "history_ru": "## Хоэнберг: от росписи к собственной фабрике\nКарл Магнус Хутшенройтер (1794–1845) родился в тюрингском Валлендорфе и выучился на живописца по фарфору на отцовском предприятии. В 1814 году он переехал в Хоэнберг-на-Эгере в Верхней Франконии и открыл там мастерскую росписи, работавшую на белом фарфоре, привезённом из Тюрингии. Этот год фирма до сих пор считает годом своего основания. Неподалёку от Хоэнберга он вместе с тестем нашёл залежи каолина и задумал делать собственную белую посуду, но баварские власти долго не давали разрешения: они опасались конкуренции для королевской мануфактуры Нимфенбург. Привилегию на «Porcellain-Fabrique» Хутшенройтер получил только в 1822 году — по словам самой фирмы, это была первая частная фарфоровая фабрика Баварии.\n\nСначала фабрика выпускала чубуки для трубок, головы для кукол, кофейные чашки и молочники, затем кофейные и чайные сервизы. Технические и денежные трудности удалось преодолеть лишь в 1830-х годах; большие партии кофейных чашек («турецких») уходили по Дунаю на Ближний Восток. После смерти основателя в 1845 году предприятием руководила вдова, а с 1860 года — сын Кристиан и зятья. В 1904 году фирма C. M. Hutschenreuther стала акционерным обществом и со временем присоединила соседние фабрики; с 1918 по 1969 год ей принадлежала и фабрика в Арцберге.\n\n## Зельб: фабрика Лоренца Хутшенройтера\nСын основателя Лоренц Хутшенройтер (1817–1886) несколько лет вёл хоэнбергское дело вместе с матерью и братом, а затем на свою долю наследства основал в 1857 году собственную мануфактуру в Зельбе, в одиннадцати километрах от Хоэнберга. Производство началось на следующий год с одной круглой печью и полусотней рабочих. В 1860 году фабрика впервые вышла на Лейпцигскую ярмарку, с 1864 года работала уже на нескольких печах. После смерти Лоренца её продолжили сыновья, в 1902 году она стала акционерным обществом, а в 1927 году купила фабрику в Тиршенройте.\n\n## Две фирмы и общий лев\nХоэнбергская и зельбская фирмы почти полтора века развивались параллельно как самостоятельные предприятия, поэтому их марки нужно различать: в Хоэнберге ставили корону над щитом с буквами CM и HR, в Зельбе — монограмму HR и надпись «Hutschenreuther Selb», а затем шагающего льва с буквами LHS. По словам фирмы, лев служит её знаком с 1919 года. После Второй мировой войны хоэнбергская фирма лишилась предприятий в Силезии, Богемии и Тюрингии. В 1969 году обе фирмы объединились; в 1970 году общее предприятие имело шесть производственных площадок и около 3300 работников. Марка объединённой фирмы — лев в овале над числом 1814. В 2000 году Hutschenreuther вошла в Rosenthal GmbH.",
+  "history_sources": [
+    {
+      "source": "ndb_cm",
+      "locator": "статья «Hutschenreuther, Carl Magnus», заголовок",
+      "supports": [
+        "history"
+      ],
+      "quote": "* 9.4.1794 Wallendorf, † 10.11.1845 Hohenberg/Eger"
+    },
+    {
+      "source": "ndb_cm",
+      "locator": "раздел «Biographie»",
+      "supports": [
+        "history"
+      ],
+      "quote": "1814 übersiedelt er nach Hohenberg/Eger und richtet dort eine Porzellanmalerei ein, für die er Weißware aus Thüringen bezieht."
+    },
+    {
+      "source": "ndb_cm",
+      "locator": "раздел «Biographie», о привилегии",
+      "supports": [
+        "history"
+      ],
+      "quote": "endlich 1822 das Privileg zur Errichtung einer „Porcellain-Fabrique“."
+    },
+    {
+      "source": "ndb_cm",
+      "locator": "раздел «Biographie», о продукции",
+      "supports": [
+        "history"
+      ],
+      "quote": "Zunächst stellt er Pfeifenköpfe, Puppenköpfe, Mokkaschalen und Milchtöpfe her, dann auch Kaffee- und Teegeschirr."
+    },
+    {
+      "source": "ndb_cm",
+      "locator": "раздел «Biographie»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Erst 1830-38 werden die hauptsächlichen technischen und finanziellen Schwierigkeiten überwunden."
+    },
+    {
+      "source": "ndb_cm",
+      "locator": "раздел «Biographie», об экспорте",
+      "supports": [
+        "history"
+      ],
+      "quote": "„Türkenbecher“ genannten Mokkaschalen von Regensburg aus donauabwärts bis in den Nahen Osten."
+    },
+    {
+      "source": "ndb_cm",
+      "locator": "раздел «Biographie», после 1845 года",
+      "supports": [
+        "history"
+      ],
+      "quote": "übergibt es 1860 an den Sohn Christian und die Schwiegersöhne."
+    },
+    {
+      "source": "ndb_cm",
+      "locator": "раздел «Biographie», 1904",
+      "supports": [
+        "history"
+      ],
+      "quote": "wird die Firma in eine AG umgewandelt, die im Lauf der folgenden Jahrzehnte eine Anzahl benachbarter Werke in sich aufnimmt."
+    },
+    {
+      "source": "hr_site",
+      "locator": "раздел «The beginning: Carl Magnus Hutschenreuther…»",
+      "supports": [
+        "history"
+      ],
+      "quote": "in 1822, he received approval for the first private porcelain manufactory in Bavaria."
+    },
+    {
+      "source": "pmm_arzberg",
+      "locator": "заголовок раздела [3]",
+      "supports": [
+        "history"
+      ],
+      "quote": "[3] Porzellanfabrik C.M. Hutschenreuther AG (1918 until 1969)"
+    },
+    {
+      "source": "ndb_lorenz",
+      "locator": "статья «Hutschenreuther, Lorenz», раздел «Biographie»",
+      "supports": [
+        "history"
+      ],
+      "quote": "führt nach dem Tode des Vaters einige Jahre lang gemeinsam mit der Mutter und dem Bruder Christian die Hohenberger Fabrik weiter"
+    },
+    {
+      "source": "ndb_lorenz",
+      "locator": "раздел «Biographie», основание в Зельбе",
+      "supports": [
+        "history"
+      ],
+      "quote": "In Selb, nur 11 km von Hohenberg, gründet er 1857 seine eigene Manufaktur vor den Toren der Stadt in der „Ludwigsmühle“"
+    },
+    {
+      "source": "ndb_lorenz",
+      "locator": "раздел «Biographie»",
+      "supports": [
+        "history"
+      ],
+      "quote": "beginnt im folgenden Jahr mit einem Rundofen und 50 Arbeitern die Produktion."
+    },
+    {
+      "source": "ndb_lorenz",
+      "locator": "раздел «Biographie»",
+      "supports": [
+        "history"
+      ],
+      "quote": "1860 beschickt er erstmals die Leipziger Messe, 1864 kann er zum Betrieb mit mehreren Öfen übergehen"
+    },
+    {
+      "source": "ndb_lorenz",
+      "locator": "раздел «Biographie», последние абзацы",
+      "supports": [
+        "history"
+      ],
+      "quote": "darunter die Porzellanfabrik Tirschenreuth (1927). 1969 schließen sich die Firmen C. M. und Lorenz Hutschenreuther zusammen."
+    },
+    {
+      "source": "ndb_lorenz",
+      "locator": "раздел «Biographie», последние абзацы",
+      "supports": [
+        "history"
+      ],
+      "quote": "Das vereinigte Unternehmen beschäftigt 1970 in 6 Produktionsstätten 3 300 Personen."
+    },
+    {
+      "source": "hr_site",
+      "locator": "раздел «The rise to global brand status…»",
+      "supports": [
+        "history"
+      ],
+      "quote": "The two companies, the original one in Hohenberg and Lorenz Hutschenreuther's porcelain factory founded in Selb, developed in parallel and grew into independent corporations."
+    },
+    {
+      "source": "hr_site",
+      "locator": "раздел «Reconstruction and merger…»",
+      "supports": [
+        "history"
+      ],
+      "quote": "as it lost all its businesses due to the new borders, including factories in Silesia, Bohemia and Thuringia."
+    },
+    {
+      "source": "hr_site",
+      "locator": "раздел «The lion's trademark…»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Since 1919, the lion has adorned every piece of Hutschenreuther porcelain as an unmistakable trademark."
+    },
+    {
+      "source": "hr_site",
+      "locator": "раздел «Merger with Rosenthal…»",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 2000, Hutschenreuther became part of the renowned Rosenthal GmbH"
+    },
+    {
+      "source": "vam_o1299679",
+      "locator": "Marks and inscriptions",
+      "supports": [
+        "history"
+      ],
+      "quote": "a lion within an oval over the number 1814), the Hutschenreuther Factory's mark after 1970"
+    }
+  ],
+  "sources": [
+    {
+      "key": "hr_site",
+      "title": "Hutschenreuther company history: tradition and innovation since 1814",
+      "author": null,
+      "year": null,
+      "publisher": "Rosenthal GmbH (сайт марки Hutschenreuther)",
+      "url": "https://www.hutschenreuther.com/en-gb/history.html",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "ndb_cm",
+      "title": "Hutschenreuther, Carl Magnus — Neue Deutsche Biographie 10",
+      "author": "Hans Jaeger",
+      "year": 1974,
+      "publisher": "Historische Kommission bei der Bayerischen Akademie der Wissenschaften (Deutsche Biographie)",
+      "url": "https://www.deutsche-biographie.de/sfz36164.html",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "ndb_lorenz",
+      "title": "Hutschenreuther, Lorenz — Neue Deutsche Biographie 10",
+      "author": "Hans Jaeger",
+      "year": 1974,
+      "publisher": "Historische Kommission bei der Bayerischen Akademie der Wissenschaften (Deutsche Biographie)",
+      "url": "https://www.deutsche-biographie.de/sfz36165.html",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "graesse",
+      "title": "Führer für Sammler von Porzellan und Fayence, Steinzeug, Steingut usw. (14. Aufl.)",
+      "author": "J. G. Th. Graesse, F. Jaennicke, E. Zimmermann",
+      "year": 1919,
+      "publisher": "R. C. Schmidt, Berlin (скан: Internet Archive)",
+      "url": "https://archive.org/details/fhrerfrsammlervo00grss/page/n230/mode/1up",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o1299679",
+      "title": "Enrico Caruso as Canio — figure, Hutschenreuther, 1982 (V&A, O1299679)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1299679/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "md_borsdorf",
+      "title": "Sahnekännchen, Gasthof «Kaffeebaum» Borsdorf (Heimatmuseum Borsdorf)",
+      "author": null,
+      "year": null,
+      "publisher": "Heimatmuseum Borsdorf / museum-digital",
+      "url": "https://global.museum-digital.org/object/2746061",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "md_pankow",
+      "title": "Teller «Thiele’s Gesellschaftshaus» (Museum Pankow)",
+      "author": null,
+      "year": null,
+      "publisher": "Museum Pankow / museum-digital",
+      "url": "https://global.museum-digital.org/object/16441",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "md_isenburg",
+      "title": "Milchkännchen, Forsthaus Gravenbruch (Stadtmuseum «Haus zum Löwen», Neu-Isenburg)",
+      "author": null,
+      "year": null,
+      "publisher": "Stadtmuseum Neu-Isenburg / museum-digital",
+      "url": "https://global.museum-digital.org/object/2230645",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "md_dsm_1929",
+      "title": "Teller, Norddeutscher Lloyd, Schnelldampfer BREMEN, 1929 (Deutsches Schifffahrtsmuseum)",
+      "author": null,
+      "year": null,
+      "publisher": "Deutsches Schifffahrtsmuseum / museum-digital",
+      "url": "https://global.museum-digital.org/object/2947125",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "md_dsm_1935",
+      "title": "Servierplatte, Norddeutscher Lloyd, 1935 (Deutsches Schifffahrtsmuseum)",
+      "author": null,
+      "year": null,
+      "publisher": "Deutsches Schifffahrtsmuseum / museum-digital",
+      "url": "https://global.museum-digital.org/object/2947094",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "md_dsm_1941",
+      "title": "Schale, Norddeutscher Lloyd, 1941 (Deutsches Schifffahrtsmuseum)",
+      "author": null,
+      "year": null,
+      "publisher": "Deutsches Schifffahrtsmuseum / museum-digital",
+      "url": "https://global.museum-digital.org/object/2947123",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "md_dsm_hapag",
+      "title": "Tasse HAPAG, Hutschenreuther «Novum» (Deutsches Schifffahrtsmuseum)",
+      "author": null,
+      "year": null,
+      "publisher": "Deutsches Schifffahrtsmuseum / museum-digital",
+      "url": "https://global.museum-digital.org/object/2947269",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "md_stuttgart",
+      "title": "Vierteiliges Speisegedeck «Hochzeitsgeschirr», Gebrüder Greiner (StadtPalais — Museum für Stuttgart)",
+      "author": null,
+      "year": null,
+      "publisher": "StadtPalais — Museum für Stuttgart / museum-digital",
+      "url": "https://global.museum-digital.org/object/3700602",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "md_warstein_uszone",
+      "title": "Kännchen «Prov. Heil-Anstalt Warstein» (Psychiatriemuseum Warstein)",
+      "author": null,
+      "year": null,
+      "publisher": "Psychiatriemuseum Warstein / museum-digital",
+      "url": "https://global.museum-digital.org/object/1774394",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "md_warstein_1955",
+      "title": "Schnabeltasse «Prov. Heilstätte Stillenberg» (Psychiatriemuseum Warstein)",
+      "author": null,
+      "year": null,
+      "publisher": "Psychiatriemuseum Warstein / museum-digital",
+      "url": "https://global.museum-digital.org/object/2227518",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "md_wernigerode",
+      "title": "Kelchförmige Vase mit Puttenreigen, Karl Tutter, um 1925 (Schloß Wernigerode)",
+      "author": null,
+      "year": null,
+      "publisher": "Schloß Wernigerode GmbH / museum-digital",
+      "url": "https://global.museum-digital.org/object/3476978",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "md_ramstein",
+      "title": "Tasse, Erinnerungstasse AFTV Kaiserslautern («dc-r» docu center ramstein)",
+      "author": null,
+      "year": null,
+      "publisher": "docu center ramstein / museum-digital",
+      "url": "https://global.museum-digital.org/object/22782",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "tos_hohenberg",
+      "title": "Porcelain and pottery marks — Hutschenreuther Hohenberg marks",
+      "author": null,
+      "year": null,
+      "publisher": "The Old Stuff (theoldstuff.com)",
+      "url": "https://theoldstuff.com/en/porcelain-marks/123-porcelain-and-pottery-marks/29-hutschenreuther-hohenberg-marks",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "tos_selb",
+      "title": "Porcelain and pottery marks — Hutschenreuther marks",
+      "author": null,
+      "year": null,
+      "publisher": "The Old Stuff (theoldstuff.com)",
+      "url": "https://theoldstuff.com/en/porcelain-marks/category/37-hutschenreuther-marks",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "pmm_arzberg",
+      "title": "Germany / Bavaria / Arzberg (01)",
+      "author": "C. S. Marshall",
+      "year": null,
+      "publisher": "PorcelainMarksAndMore.com",
+      "url": "https://www.porcelainmarksandmore.com/germany/bavaria/arzberg-01/",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "korona-shchit-cm-hr-hohenberg-1878-1933",
+      "name_ru": "Корона над щитом с буквами CM и HR (C. M. Hutschenreuther, Хоэнберг)",
+      "inscription_text": "C M / H R",
+      "inscription_translation_ru": "буквы названия фирмы C. M. Hutschenreuther (Карл Магнус Хутшенройтер)",
+      "inscription_translit": null,
+      "mark_type": "stamp",
+      "colors": [],
+      "motifs": [
+        "crown",
+        "shield",
+        "monogram"
+      ],
+      "year_from": 1878,
+      "year_to": 1933,
+      "is_approximate": true,
+      "period_text": "последняя четверть XIX — первая треть XX века",
+      "confidence": "low",
+      "placement_ru": "На дне изделия, штемпелем.",
+      "description_ru": "Основной знак хоэнбергской фирмы C. M. Hutschenreuther: небольшой геральдический щит, разделённый на поля, в которых стоят буквы C и M сверху и H и R снизу, а над щитом — корона. В справочнике Грессе 1919 года этот щит с короной без каких-либо надписей подписан именем C. M. Hutschenreuther и помещён под заголовком «Хоэнберг». На посуде знак встречается в разных обрамлениях: внутри кольцевой надписи «Hutschenreuther Hohenberg Bavaria» или с надписью «Hutschenreuther Hohenberg» рукописным шрифтом под щитом. В музейных описаниях его называют «CMHR с короной». От зельбских марок Лоренца Хутшенройтера он отличается сразу: в Зельбе не было ни короны, ни щита, а вместо букв CM стоят HR в круге или лев с буквами LHS.",
+      "dating_ru": "Корона над щитом CM/HR без юбилейных чисел по сторонам указывает на хоэнбергскую фабрику до объединения 1969 года; по сводке марок The Old Stuff, вариант в кольце с «Bavaria» относится к 1878–1900 годам, а вариант с рукописной надписью — к 1901–1933 годам. Если по сторонам щита стоят числа 1814 и 1914, это уже юбилейная марка (см. отдельную запись).",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы даёт только вторичный источник (theoldstuff.com): «1878 - 1900» для варианта в кольце «Hutschenreuther Hohenberg Bavaria» и «1901 - 1933» для варианта с рукописной надписью. Грессе (1919) подтверждает рисунок и принадлежность знака, но не годы. Музейные карточки (Heimatmuseum Borsdorf) датируют предметы с этим знаком широко — всё время работы фабрики, 1822–1969. На той же странице theoldstuff есть и другой знак, «Crown tower mark» (корона над четверочастным щитом с башней, «Germany», «used after 1894»), — это не щит CM/HR, в запись он не включён. Достоверность низкая.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "graesse",
+          "locator": "S. 215, таблица «Deutsches Porzellan 19.—20. Jahrhundert», раздел Hohenberg, подпись к рисунку (лист скана n230)",
+          "supports": [
+            "description",
+            "inscription"
+          ],
+          "quote": "C. M. Hutschenreuther"
+        },
+        {
+          "source": "md_borsdorf",
+          "locator": "описание предмета (датировка в карточке: 1822–1969)",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Auf dem Boden gestempelt das Zeichen CMHR mit einer Krone darüber, für Porzellanfabrik Hutschenreuther."
+        },
+        {
+          "source": "md_isenburg",
+          "locator": "описание предмета",
+          "supports": [
+            "description"
+          ],
+          "quote": "Auf der Unterseite befindet sich mittig der Stempel von Hutschenreuther Hohenberg Bavaria."
+        },
+        {
+          "source": "tos_hohenberg",
+          "locator": "галерея марок, подпись к «Hutschenreuther Hohenberg Bavaria mark» (вариант в кольце)",
+          "supports": [
+            "years"
+          ],
+          "quote": "1878 - 1900 Hutschenreuther Hohenberg Bavaria mark."
+        },
+        {
+          "source": "tos_hohenberg",
+          "locator": "галерея марок, подпись к «Hutschenreuther Hohenberg 1901 - 1933 mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Hutschenreuther Hohenberg 1901 - 1933 mark."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены только по theoldstuff.com (1878–1900 и 1901–1933 для двух обрамлений); Грессе 1919 и музейные карточки (Борсдорф, Ной-Изенбург) подтверждают вид и принадлежность знака, но не годы. Независимого второго источника по годам нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "yubileynaya-1814-1914-hohenberg",
+      "name_ru": "Юбилейная марка «1814 · 1914» с короной и щитом CM HR (Хоэнберг)",
+      "inscription_text": "1814 1914 Hutschenreuther Hohenberg Bavaria",
+      "inscription_translation_ru": "«1814 · 1914 Хутшенройтер, Хоэнберг, Бавария»",
+      "inscription_translit": null,
+      "mark_type": "stamp",
+      "colors": [],
+      "motifs": [
+        "crown",
+        "shield",
+        "monogram"
+      ],
+      "year_from": 1914,
+      "year_to": 1945,
+      "is_approximate": true,
+      "period_text": "с 1914 года до середины XX века",
+      "confidence": "low",
+      "placement_ru": "На дне изделия.",
+      "description_ru": "Тот же хоэнбергский щит с буквами CM и HR под короной, но по сторонам от него стоят числа 1814 и 1914, а ниже рукописным шрифтом — «Hutschenreuther Hohenberg» и название земли или страны: «Bavaria», «Bayern» или «Germany». Всё вместе заключено в овал. 1814 — год, с которого фирма C. M. Hutschenreuther ведёт свою историю: тогда основатель открыл в Хоэнберге мастерскую росписи. Поэтому пара чисел читается как столетие фирмы. Марку не меняли сразу после юбилея: по музейным и справочным описаниям она стояла на посуде и в 1920-е, и в 1930-е годы, так что число 1914 обозначает не год изготовления, а юбилей.",
+      "dating_ru": "Предмет с этой маркой сделан не раньше 1914 года. Число 1914 — год юбилея фирмы, а не год изготовления: Музей Панкова датирует тарелку с такой маркой 1914–1933 годами, сводка The Old Stuff называет вариант с «Germany» маркой 1939–1945 годов. Позже 1969 года хоэнбергская фирма своих марок уже не ставила.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Расхождения. Музей Панкова пишет, что числа 1814 и 1914 «указывают на столетие победы над Наполеоном»; но 1814 — год основания фирмы (сайт Hutschenreuther, NDB: в 1814 году Карл Магнус открыл мастерскую в Хоэнберге), поэтому толкование как юбилея фирмы выглядит надёжнее. theoldstuff.com датирует вариант с «Bavaria» 1901–1933 годами — начальный год невозможен для марки с числом 1914; вариант с «Germany» — 1939–1945. Там же показаны похожие марки со вторым числом 1939 (125 лет фирмы). Верхняя граница 1945 — условная.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "md_pankow",
+          "locator": "описание предмета; датировка в карточке: 1914–1933",
+          "supports": [
+            "description",
+            "years",
+            "dating"
+          ],
+          "quote": "Die Jahreszahlen „1814“ und „1914“ auf der Unterseite verweisen auf den 100. Jahrestag des Sieges über Napoleon."
+        },
+        {
+          "source": "md_pankow",
+          "locator": "описание предмета",
+          "supports": [
+            "description"
+          ],
+          "quote": "Die Bodenmarke weist den Porzellanhersteller Hutschenreuther/Hohenberg Bavaria aus"
+        },
+        {
+          "source": "md_isenburg",
+          "locator": "надпись на дне (Inschrift)",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "Unterseite: 1814 1914 Hutschenreuther Hohenberg Bavaria"
+        },
+        {
+          "source": "hr_site",
+          "locator": "вступление к истории фирмы",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Since its founding in 1814, Hutschenreuther has developed into one of the most renowned German porcelain brands."
+        },
+        {
+          "source": "ndb_cm",
+          "locator": "раздел «Biographie»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1814 übersiedelt er nach Hohenberg/Eger und richtet dort eine Porzellanmalerei ein"
+        },
+        {
+          "source": "tos_hohenberg",
+          "locator": "галерея марок, подпись к «Hutschenreuther Hohenberg 1814 - 1914 mark» (вариант «Germany»)",
+          "supports": [
+            "years"
+          ],
+          "quote": "Hutschenreuther Hohenberg mark used in the 1939 - 1945 period."
+        },
+        {
+          "source": "tos_hohenberg",
+          "locator": "галерея марок, подпись к «Hutschenreuther Hohenberg Bavaria mark» (вариант «Bavaria»)",
+          "supports": [
+            "years"
+          ],
+          "quote": "Hutschenreuther Hohenberg 1814 - 1914 Bavaria mark used in the 1901 - 1933 period."
+        }
+      ],
+      "clues": [],
+      "verification": "Нижняя граница 1914 — по числу на самой марке; употребление в 1914–1933 — по датировке Музея Панкова, в 1939–1945 — по theoldstuff.com (там же невозможная нижняя граница 1901). Толкование чисел расходится (музей: юбилей победы над Наполеоном; фирма и NDB: основание фирмы в 1814 году).",
+      "outside_active_years": null
+    },
+    {
+      "slug": "hr-v-kruge-hutschenreuther-selb-1857-1920",
+      "name_ru": "Монограмма HR в круге и надпись «Hutschenreuther Selb» (Lorenz Hutschenreuther, Зельб)",
+      "inscription_text": "HR Hutschenreuther Selb",
+      "inscription_translation_ru": "«Хутшенройтер, Зельб»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1857,
+      "year_to": 1920,
+      "is_approximate": true,
+      "period_text": "от основания зельбской фабрики до начала 1920-х годов",
+      "confidence": "low",
+      "placement_ru": null,
+      "description_ru": "Ранняя марка фабрики Лоренца Хутшенройтера в Зельбе: сплетённые буквы H и R в небольшом круге, а под ними наклонной рукописной надписью — «Hutschenreuther», ниже «Selb», причём росчерк первой буквы «S» охватывает слово петлёй. В справочнике Грессе 1919 года именно этот знак нарисован в разделе «Selb» и подписан «L. Hutschenreuther». Короны и щита здесь нет — это главное отличие от хоэнбергской марки C. M. Hutschenreuther, где буквы CM и HR вписаны в щит под короной. Льва в этой марке тоже ещё нет: он появляется на зельбских марках около 1920 года.",
+      "dating_ru": "Монограмма HR в круге с рукописным «Hutschenreuther Selb» и без льва указывает на зельбскую фабрику до начала 1920-х годов. По сводке The Old Stuff марку ставили в 1857–1920 годах; изделия фабрики появились не раньше 1858 года, когда началось производство, а у Грессе знак показан как действующий в 1919 году.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы 1857–1920 даёт только theoldstuff.com. 1857 — год основания фабрики, производство по NDB началось в следующем, 1858 году, поэтому нижняя граница условна. Грессе (1919) подтверждает вид и принадлежность знака и то, что он был в ходу к 1919 году. Способ нанесения и цвет в источниках с текстом не названы.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "graesse",
+          "locator": "S. 215, таблица «Deutsches Porzellan 19.—20. Jahrhundert», раздел Selb, подпись к рисунку (лист скана n230)",
+          "supports": [
+            "description",
+            "inscription",
+            "dating"
+          ],
+          "quote": "L. Hutschenreuther"
+        },
+        {
+          "source": "tos_selb",
+          "locator": "галерея марок, подпись к «Hutschenreuther Selb mark» (монограмма HR)",
+          "supports": [
+            "years"
+          ],
+          "quote": "1857 - 1920 Hutschenreuther Selb mark."
+        },
+        {
+          "source": "ndb_lorenz",
+          "locator": "раздел «Biographie»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "beginnt im folgenden Jahr mit einem Rundofen und 50 Arbeitern die Produktion."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы — только theoldstuff.com (1857–1920); Грессе 1919 подтверждает употребление к 1919 году, NDB — начало производства в 1858 году. Второго независимого источника по годам нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "lev-lhs-kunstabteilung-1919-1968",
+      "name_ru": "Лев LHS художественного отдела (Abteilung für Kunst, Kunstabteilung), Зельб",
+      "inscription_text": "Hutschenreuther Selb LHS Germany Kunstabteilung",
+      "inscription_translation_ru": "«Хутшенройтер, Зельб; Германия; художественный отдел»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "lion"
+      ],
+      "year_from": 1919,
+      "year_to": 1968,
+      "is_approximate": true,
+      "period_text": "около 1919 — конец 1960-х годов",
+      "confidence": "low",
+      "placement_ru": "На дне фигур и ваз, под основанием.",
+      "description_ru": "Марка художественного отдела зельбской фабрики Лоренца Хутшенройтера, который делал фигуры и декоративные вещи, в том числе по моделям скульптора Карла Туттера. В центре — шагающий лев в овальной рамке, под ним буквы L·H·S. Ранний вариант дополнен второй, пунктирной овальной рамкой с рукописной надписью «Lorenz Hutschenreuther A.G. Selb Abteilung für Kunst». В более позднем варианте над львом стоит «Hutschenreuther Selb», а под ним — «Germany» и «Kunstabteilung»: такая марка описана на вазе Туттера около 1925–1930 годов в собрании замка Вернигероде. От столовой марки со львом LHS она отличается только словами об отделе искусства.",
+      "dating_ru": "Слова «Abteilung für Kunst» или «Kunstabteilung» при льве LHS указывают на художественный отдел зельбской фабрики до объединения 1969 года. По сводке The Old Stuff вариант с «Abteilung für Kunst» ставили в 1919–1928 годах, вариант с «Kunstabteilung» — в 1955–1968 годах; ваза Туттера с «Kunstabteilung» датирована музеем около 1925–1930 годов.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Источники расходятся: theoldstuff.com даёт «Abteilung für Kunst» 1919–1928 и «Kunstabteilung» 1955–1968, а Вернигероде описывает «Kunstabteilung» на вазе около 1925–1930 годов — значит, слово «Kunstabteilung» появилось раньше 1955 года. На фигуре 1982 года (V&A, O1299679), уже после объединения, марка — лев над 1814, а о художественном отделе говорит лишь наклейка «Lorenz Hutschenreuther Kunstabeilung». Год основания отдела источники с текстом не называют.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "md_wernigerode",
+          "locator": "описание вазы; датировка в карточке: 1925–1930",
+          "supports": [
+            "description",
+            "inscription",
+            "placement",
+            "years"
+          ],
+          "quote": "Unter dem unteren Korpus findet sich die \"Hutschenreuther\"-Marke mit dem schreitenden Löwen und \"LHS\" sowie darüber die Bezeichnung \"Hutschenreuther Selb\" und darunter \"Germany/ Kunstabteilung\"."
+        },
+        {
+          "source": "tos_selb",
+          "locator": "галерея марок, подпись к «Hutschenreuther Selb mark» (Abteilung für Kunst)",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "Lorenz Hutschenreuther A.G. Selb Abteilung fur Kunst 1919 - 1928 mark."
+        },
+        {
+          "source": "tos_selb",
+          "locator": "галерея марок, подпись к «Hutschenreuther Kunstabteilung mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Hutschenreuther Selb LHS Germany Kunstabteilung (art division) 1955 - 1968 mark."
+        },
+        {
+          "source": "vam_o1299679",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "dating"
+          ],
+          "quote": "a label printed Lorenz Hutschenreuther Kunstabeilung"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по theoldstuff.com (1919–1928 и 1955–1968) и датировке вазы в замке Вернигероде (около 1925–1930); источники расходятся по времени появления слова «Kunstabteilung», поэтому достоверность низкая.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "lev-lhs-hutschenreuther-selb-1920-1969",
+      "name_ru": "Шагающий лев в овале с буквами LHS и надписью «Hutschenreuther Selb» (Зельб)",
+      "inscription_text": "Hutschenreuther Selb LHS Bavaria",
+      "inscription_translation_ru": "«Хутшенройтер, Зельб; Бавария» (поздний вариант — «Bavaria Germany»)",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "lion"
+      ],
+      "year_from": 1920,
+      "year_to": 1969,
+      "is_approximate": true,
+      "period_text": "около 1920 — 1969 год",
+      "confidence": "medium",
+      "placement_ru": "На дне посуды, зелёной краской; рядом часто стоят штампы заказчика и оттиснутые в массе номера.",
+      "description_ru": "Главная марка зельбской фабрики Лоренца Хутшенройтера в XX веке. В овальной рамке — лев, шагающий вправо, под ним буквы LHS; над рамкой рукописным наклонным шрифтом «Hutschenreuther Selb», под ней — «Bavaria», а в поздних вариантах «Bavaria Germany». Музейные описания называют цвет зелёным. Марка встречается и на посуде пароходства Norddeutscher Lloyd с датами заказчика 1929, 1935, 1938 и 1941 годов, и на больничной посуде 1950–1960-х годов. От хоэнбергских марок её отличает лев вместо короны и щита, от ранней зельбской — лев вместо монограммы HR в круге, а от марки объединённой фирмы после 1969 года — буквы LHS и надпись «Selb».",
+      "dating_ru": "Лев с LHS и «Hutschenreuther Selb» указывает на 1920–1969 годы. Вариант только с «Bavaria» встречается на датированной посуде 1929–1941 годов; добавленное «Germany» сводка The Old Stuff относит к 1939–1965 годам, а музейный предмет с «Bavaria Germany» датирован 1955–1969 годами. Если под марказ есть «US Zone», это 1946–1948 годы (отдельная запись).",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Начало: сайт фирмы — лев «с 1919 года», theoldstuff.com — вариант «LHS Selb Bavaria» 1920–1938 (в 1919 году, по theoldstuff, лев был на марке художественного отдела). Датированные заказчиком предметы Немецкого морского музея (1929, 1935, 1941) подтверждают употребление в эти годы. Конец: theoldstuff — «LHS Bavaria Germany» 1939–1965, Психиатрический музей Варштайна — предмет 1955–1969 годов; в 1969 году фирмы объединились, и марка сменилась. Способ нанесения (над или под глазурью) в источниках не назван.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "hr_site",
+          "locator": "раздел «The lion's trademark: a symbol of quality and craftsmanship»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Since 1919, the lion has adorned every piece of Hutschenreuther porcelain as an unmistakable trademark."
+        },
+        {
+          "source": "tos_selb",
+          "locator": "галерея марок, подпись к «Hutschenreuther Selb Bavaria Kunst mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Hutschenreuther LHS Selb Bavaria 1920 - 1938 mark."
+        },
+        {
+          "source": "tos_selb",
+          "locator": "галерея марок, подпись к «Hutschenreuther Selb mark» (LHS Bavaria Germany)",
+          "supports": [
+            "years"
+          ],
+          "quote": "1939 - 1965 Hutschenreuther Selb LHS Bavaria Germany mark."
+        },
+        {
+          "source": "md_stuttgart",
+          "locator": "описание S 6406/9a",
+          "supports": [
+            "description",
+            "inscription"
+          ],
+          "quote": "In einer ovalen Kartusche ein nach rechts schreitender Löwe, darunter die Buchstaben \"LHS\"; Über der Kartusche in lateinischer Ausgangsschrift \"Hutschenreuther/Selb\""
+        },
+        {
+          "source": "md_dsm_1929",
+          "locator": "описание тарелки, 1929",
+          "supports": [
+            "inscription",
+            "dating"
+          ],
+          "quote": "Marke \"Hutschenreuther Selb LHS Bavaria 24\"."
+        },
+        {
+          "source": "md_dsm_1935",
+          "locator": "описание блюда",
+          "supports": [
+            "dating",
+            "placement"
+          ],
+          "quote": "Hergestellt wurde die Platte im Jahr 1935 von der Porzellanfabrik Lorenz Hutschenreuther."
+        },
+        {
+          "source": "md_dsm_1941",
+          "locator": "описание чаши",
+          "supports": [
+            "dating"
+          ],
+          "quote": "\"Hutschenreuther Selb LHS Bavaria 1941 Reichsarbeitsdienst Norddeutscher Lloyd Bremen Fabrikdekorier.\""
+        },
+        {
+          "source": "md_warstein_1955",
+          "locator": "описание поильника; датировка в карточке: 1955–1969",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Auf dem Standboden befindet sich eine grüne Herstellermarke: \"Hutschenreuther Selb LHS Bavaria Germany\"."
+        }
+      ],
+      "clues": [],
+      "verification": "Начало около 1920 года: сайт фирмы (лев с 1919) и theoldstuff.com (1920–1938) почти совпадают; употребление в 1929–1941 подтверждают датированные предметы Немецкого морского музея; конец — theoldstuff.com (1965) и Варштайн (1955–1969) расходятся на несколько лет, поэтому достоверность средняя.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "lev-lhs-us-zone-1946-1948",
+      "name_ru": "Лев LHS с надписью «US Zone» (Зельб, американская зона оккупации)",
+      "inscription_text": "Hutschenreuther Selb LHS Bavaria Germany US Zone",
+      "inscription_translation_ru": "«Хутшенройтер, Зельб; Бавария, Германия, американская зона»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "lion"
+      ],
+      "year_from": 1946,
+      "year_to": 1948,
+      "is_approximate": true,
+      "period_text": "первые послевоенные годы",
+      "confidence": "high",
+      "placement_ru": "На дне посуды, зелёной краской.",
+      "description_ru": "Послевоенный вариант зельбской марки со львом. Сама марка прежняя: лев, шагающий вправо, в овальной рамке, под ним буквы LHS, над рамкой — рукописное «Hutschenreuther Selb». Меняется подпись под рамкой: вместо одного «Bavaria» стоят три строки — «Bavaria», «Germany» и «US Zone». Зельб находится в Баварии, которая после войны входила в американскую зону оккупации, отсюда и надпись. Музейные описания называют цвет зелёным или тёмно-зелёным. Марку можно встретить на ресторанной и больничной посуде тех лет — например, на свадебном сервизе штутгартских ресторанов братьев Грайнер и на посуде психиатрической лечебницы в Варштайне.",
+      "dating_ru": "Надпись «US Zone» под львом LHS датирует изделие первыми послевоенными годами: два музея и сводка The Old Stuff сходятся на 1946–1948 годах. Это одна из самых узко датируемых марок Хутшенройтера.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы 1946–1948 одинаково дают theoldstuff.com и датировки в карточках двух музеев (StadtPalais Штутгарт, Психиатрический музей Варштайна). В Штутгарте для части предметов сервиза указана и более широкая датировка 1939–1964 со ссылкой на porzellankompass.de — она относится к марке со львом вообще. Граница условна: сама зона существовала до 1949 года.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "md_stuttgart",
+          "locator": "описание S 6406/9a; датировка в карточке: 1946–1948",
+          "supports": [
+            "description",
+            "inscription",
+            "years"
+          ],
+          "quote": "Unter der Kartusche Text \"BAVARIA/GERMANY/US ZONE\"."
+        },
+        {
+          "source": "md_warstein_uszone",
+          "locator": "описание кувшинчика; датировка в карточке: 1946–1948",
+          "supports": [
+            "description",
+            "years",
+            "placement"
+          ],
+          "quote": "Auf der Unterseite des Kännchens findet sich in dunkelgrüner Farbe der Name „Hutschenreuther Selb“, ein Logo mit einem Löwen sowie darunter der Text „Bavaria Germany US Zone“."
+        },
+        {
+          "source": "tos_selb",
+          "locator": "галерея марок, подпись к «Hutschenreuther US Zone mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Hutschenreuther US Zone 1946 - 1948 mark."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы 1946–1948 совпадают у theoldstuff.com и в датировках двух музеев на museum-digital (Штутгарт, Варштайн).",
+      "outside_active_years": null
+    },
+    {
+      "slug": "lorenz-hutschenreuther-germany-1968-1970",
+      "name_ru": "«Lorenz Hutschenreuther» со львом и буквами HR, «Germany» (Зельб)",
+      "inscription_text": "LORENZ HUTSCHENREUTHER HR GERMANY",
+      "inscription_translation_ru": "«Лоренц Хутшенройтер; Германия»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "lion",
+        "monogram"
+      ],
+      "year_from": 1968,
+      "year_to": 1970,
+      "is_approximate": true,
+      "period_text": "время объединения двух фирм",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, цветным штемпелем.",
+      "description_ru": "Короткоживущая марка зельбской фирмы на рубеже объединения с хоэнбергской. В отличие от более ранних зельбских марок, имя набрано не рукописным, а прямым печатным шрифтом заглавными буквами: сверху «LORENZ», ниже «HUTSCHENREUTHER», под ними — лев, шагающий вправо, в овальной рамке, под рамкой буквы HR и внизу «GERMANY». Букв LHS и названия города Selb здесь уже нет. Музейный экземпляр — памятная кружка американской радио- и телеслужбы в Кайзерслаутерне — несёт рядом ещё и штемпель торговца из Кобленца. От марки объединённой фирмы после 1970 года она отличается именем Lorenz и буквами HR вместо числа 1814.",
+      "dating_ru": "Печатное «LORENZ HUTSCHENREUTHER» со львом и HR указывает на 1968–1970 годы — время перед и сразу после объединения фирм в 1969 году.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы 1968–1970 дают theoldstuff.com и карточка «dc-r» docu center ramstein; музейная датировка, вероятно, сама опирается на справочники марок, поэтому достоверность средняя. Описание вида марки (лев, HR) — по изображению на theoldstuff.com; музей приводит только текст штемпеля.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "tos_selb",
+          "locator": "галерея марок, подпись к «Lorenz Hutschenreuther mark»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1968 - 1970 Lorenz Hutschenreuther mark."
+        },
+        {
+          "source": "md_ramstein",
+          "locator": "описание кружки; датировка в карточке: 1968–1970",
+          "supports": [
+            "inscription",
+            "years",
+            "placement"
+          ],
+          "quote": "Farbstempel (Boden): LORENZ HUTSCHENREUTER GERMANY, HUGO Schmidt KOBLENZ"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы 1968–1970 совпадают у theoldstuff.com и в карточке docu center ramstein (museum-digital); независимость музейной датировки не доказана.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "lev-nad-1814-hutschenreuther-germany-s-1970",
+      "name_ru": "Лев в овале над числом 1814, «Hutschenreuther Germany» (объединённая фирма)",
+      "inscription_text": "1814 HUTSCHENREUTHER GERMANY",
+      "inscription_translation_ru": "«1814 — Хутшенройтер — Германия»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "green",
+        "black"
+      ],
+      "motifs": [
+        "lion"
+      ],
+      "year_from": 1970,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "после объединения фирм в 1969–1970 годах",
+      "confidence": "high",
+      "placement_ru": "На дне посуды и фигур; на фигурах рядом бывают факсимиле подписи автора модели, номер тиража и наклейка.",
+      "description_ru": "Марка объединённой фирмы Hutschenreuther AG. В овальной рамке — лев, шагающий вправо, под ним, во второй рамке, число 1814 — год, от которого фирма ведёт свою историю; ниже прямыми заглавными буквами «HUTSCHENREUTHER» и «GERMANY». Иногда добавлено название серии, например «Novum» на чашке пароходства HAPAG. Музей Виктории и Альберта описывает этот знак чёрным на фигуре 1982 года, Немецкий морской музей — зелёным. Названия городов Хоэнберг или Зельб и буквы LHS из марки исчезли: она обозначает уже не одну из двух фабрик, а общую фирму.",
+      "dating_ru": "Лев над числом 1814 без «Selb», «Hohenberg» и LHS указывает на изделие объединённой фирмы — не раньше 1969–1970 годов. Число 1814 — год основания фирмы, а не год изготовления.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Музей Виктории и Альберта называет знак маркой фирмы «после 1970 года», theoldstuff.com — «с 1969 года»; объединение NDB датирует 1969 годом, сайт фирмы — «1969/70». Разница в один год, начало отмечено как приблизительное.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "vam_o1299679",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "The base bears the marker's backstamp in black (a lion within an oval over the number 1814), the Hutschenreuther Factory's mark after 1970"
+        },
+        {
+          "source": "tos_selb",
+          "locator": "галерея марок, подпись к «1969 -»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Mark used from 1969"
+        },
+        {
+          "source": "md_dsm_hapag",
+          "locator": "описание чашки, раздел «Unterseite»",
+          "supports": [
+            "description",
+            "inscription"
+          ],
+          "quote": "In Grün: Marke der Firma Hutschenreuther: Löwe und \"1814\";"
+        },
+        {
+          "source": "ndb_lorenz",
+          "locator": "раздел «Biographie», последние абзацы",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1969 schließen sich die Firmen C. M. und Lorenz Hutschenreuther zusammen."
+        }
+      ],
+      "clues": [],
+      "verification": "Начало сверено по V&A (после 1970) и theoldstuff.com (с 1969) — расхождение в год, соответствующее объединению фирм в 1969–1970 годах (NDB, сайт фирмы).",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}
