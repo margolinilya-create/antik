@@ -1,0 +1,1175 @@
+{
+  "maker": {
+    "slug": "ginori",
+    "name_ru": "Фарфоровая мануфактура Дочча (Джинори, Richard-Ginori)",
+    "name_original": "Manifattura di Doccia (Ginori); Società Ceramica Richard-Ginori",
+    "kind": "factory",
+    "country_code": "IT",
+    "city": "Сесто-Фьорентино (Дочча)",
+    "active_from": 1737,
+    "active_to": null
+  },
+  "history_ru": "## Основание в Дочча\nМаркиз Карло Джинори (1702–1757), флорентийский государственный деятель, около 1735 года начал опыты с твёрдым фарфором и поиски каолина, а в 1737 году основал мануфактуру на своей вилле в Дочча, у деревни Сесто-Фьорентино под Флоренцией. Музей фабрики подчёркивает, что с тех пор она не прекращала работы. Для обучения мастеров Джинори пригласил из венской мануфактуры Дю Пакье Джорджо делле Торри (печи) и живописца Карла Венделина Анрейтера, а лепку поручил Гаспаро Бруски. Он собрал большую коллекцию скульптурных моделей для перевода в фарфор; с 1754 года её показывали на фабрике вместе с лучшими образцами — так начался будущий музей. Английские справочники начала XX века (Чафферс, Бёртон и Хобсон) и V&A называют годом основания 1735-й — это год начала опытов, а не открытия мануфактуры.\n\nВ отличие от большинства европейских мануфактур, Дочча не была королевской: её держала одна семья, а единственной поддержкой Тосканского государства была монополия на выпуск фарфора, отменённая в 1812 году.\n\n## Сыновья и внуки основателя\nПосле смерти основателя фабрикой с 1758 по 1791 год руководил его старший сын Лоренцо, который занимался прежде всего снижением издержек и снабжением каолином. Его наследник Карло Леопольдо Джинори Лиши получил фабрику трёхлетним ребёнком; до его совершеннолетия делами ведали мать и опекунский совет. Карло Леопольдо ввёл четырёхъярусную печь (1818), основал школы и кассу взаимопомощи для рабочих (1829), а для лучшего фарфора стал ввозить французский каолин.\n\n## Промышленный рост и Каподимонте\nЛоренцо Джинори Лиши, владелец в 1838–1878 годах, выбрал путь промышленного производства: число работников выросло с 250 в 1864 году до 1368 в 1893-м. Директором с 1854 по 1891 год был Паоло Лоренцини, брат автора «Пиноккио». В это время фабрика прославилась подражаниями майолике XVI века с металлическим люстром и рельефным фарфором в манере Каподимонте. По Чафферсу, старые формы неаполитанской мануфактуры попали в Дочча после её закрытия в 1821 году, и вещи по ним маркировали буквой N под короной — отсюда множество «Каподимонте» поздней работы на рынке.\n\n## Richard-Ginori\nВ 1896 году семья Джинори продала фабрику миланской компании Richard, крупнейшему керамическому производству Италии. Возникло общество Società Ceramica Richard-Ginori со штаб-квартирой в Милане. С этого времени в марках появляется имя «Richard-Ginori». В 1923–1933 годах художественным руководителем был архитектор Джо Понти; его вещи, расписанные в мастерской Pittoria di Doccia, имеют особые марки.\n\n## XX век и наши дни\nВ 1950 году у Сесто-Фьорентино построили новый завод, а историческую мануфактуру в Дочча около 1957 года закрыли. После банкротства Richard Ginori в 2013 году производство купила группа Kering; в 2017 году музей Джинори приобрело государство. В справочнике здесь — марки фарфора Дочча и Сесто; марки других заводов группы (Сан-Кристофоро в Милане, Мондови, Ламбрате, Ливорно) не включены.",
+  "history_sources": [
+    {
+      "source": "museo_history",
+      "locator": "вступление",
+      "supports": [
+        "history"
+      ],
+      "quote": "Its history has always been intertwined with that of the factory founded by Marquis Carlo Ginori in 1737 and with the territory of Sesto Fiorentino."
+    },
+    {
+      "source": "museo_history",
+      "locator": "раздел «Carlo Ginori (1702-1757) and the origins of the manufactory»",
+      "supports": [
+        "history"
+      ],
+      "quote": "around 1735, he began experiments to produce hard-paste porcelain and research to obtain kaolin, the mineral indispensable for its production. In 1737, he founded in Doccia, in the village of Sesto Fiorentino, a manufactory that has never ceased its activity since."
+    },
+    {
+      "source": "museo_history",
+      "locator": "раздел «1758-1791: Lorenzo Ginori»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Lorenzo was primarily concerned with cost rationalization and the problematic supply of kaolin."
+    },
+    {
+      "source": "museo_history",
+      "locator": "раздел «1791-1837: Carlo Leopoldo Ginori Lisci»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Born in 1788, Carlo Leopoldo inherited the manufactory at the age of three."
+    },
+    {
+      "source": "museo_history",
+      "locator": "раздел «The Manifattura after the unification of Italy»",
+      "supports": [
+        "history"
+      ],
+      "quote": "increasing from 250 employees in 1864 to 1,368 employees in 1893"
+    },
+    {
+      "source": "museo_history",
+      "locator": "раздел «From Ginori to Richard-Ginori»",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1896 the Ginori family sold the factory to Richard,"
+    },
+    {
+      "source": "museo_history",
+      "locator": "раздел «The post-war period»",
+      "supports": [
+        "history"
+      ],
+      "quote": "After the closure of the historic Manifattura di Doccia site (around 1957)"
+    },
+    {
+      "source": "museo_history",
+      "locator": "раздел «The manufacturing crisis and the closure of the museum»",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 2013, the bankruptcy of Richard Ginori led to the sale of the production activities to Kering group and to the closure of the museum."
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 432 (лист скана page/n463)",
+      "supports": [
+        "history"
+      ],
+      "quote": "the sole encouragement it obtained from the Tuscan Government was the prerogative of being the only fabrique of the kind in the state, which prerogative ceased in 1812."
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 431 (лист скана page/n462)",
+      "supports": [
+        "history"
+      ],
+      "quote": "This manufactory was founded in 1735 by the Marchese Carlo Ginori"
+    },
+    {
+      "source": "vam_plate_1870",
+      "locator": "Summary description",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1896 the pottery came under the ownership of Giulio Richard who already owned other factories."
+    }
+  ],
+  "sources": [
+    {
+      "key": "museo_marks",
+      "title": "The marks (Marchi): основные марки XIX–XX веков в собраниях Museo Ginori",
+      "author": null,
+      "year": null,
+      "publisher": "Fondazione Museo Archivio Richard Ginori della Manifattura di Doccia",
+      "url": "https://museoginori.org/en/history/brands",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "museo_history",
+      "title": "History (История музея и мануфактуры Дочча)",
+      "author": null,
+      "year": null,
+      "publisher": "Fondazione Museo Archivio Richard Ginori della Manifattura di Doccia",
+      "url": "https://museoginori.org/en/history",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "chaffers",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain (13th ed.)",
+      "author": "W. Chaffers; ed. F. Litchfield",
+      "year": 1912,
+      "publisher": "Reeves & Turner, London (скан: Internet Archive, marksmonogra00chaf)",
+      "url": "https://archive.org/details/marksmonogra00chaf",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "burton",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "W. Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan, London (скан: Internet Archive, handbookofmarkso00burt)",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "graesse",
+      "title": "Führer für Sammler von Porzellan und Fayence (15. Aufl.)",
+      "author": "J. G. Th. Graesse, E. Jaennicke",
+      "year": 1919,
+      "publisher": "R. C. Schmidt, Berlin (скан: Internet Archive, fhrerfrsammlervo00grss)",
+      "url": "https://archive.org/details/fhrerfrsammlervo00grss",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_cup_red",
+      "title": "Coffee cup and saucer, Doccia porcelain factory, 1812–1818 (O334281)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334281/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_cup_gold",
+      "title": "Coffee cup and saucer, Doccia porcelain factory, ca. 1820–1830 (O334282)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334282/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_cup_1862",
+      "title": "Cup and saucer, Doccia porcelain factory, ca. 1862 (O334273)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334273/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_cup_8star",
+      "title": "Cup, Doccia porcelain factory, 1808–15 (O334293)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334293/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_vase_1862",
+      "title": "Vase, Ginori, 1862 (O228493)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O228493/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_teapot_n",
+      "title": "Teapot and cover, Doccia porcelain factory, ca. 1880–1890 (O334285)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334285/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_plateau",
+      "title": "Plateau, Ginori, 1870–1877 (O282278)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O282278/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_plate_1870",
+      "title": "Plate, Ginori, ca. 1870 (O282277)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O282277/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_ponti",
+      "title": "Vase, Richard Ginori, design Gio Ponti, 1927 (O221063)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O221063/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "uffizi_tea",
+      "title": "Tea set, Dagoty Factory, Ginori Factory, Doccia (restocking), c. 1810",
+      "author": null,
+      "year": null,
+      "publisher": "Gallerie degli Uffizi, Palazzo Pitti, Museo delle Porcellane",
+      "url": "https://www.uffizi.it/en/artworks/tea-set-ginori-doccia",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "uffizi_dessert",
+      "title": "Dishes for dessert set, Dagoty Factory, Paris; Ginori Factory, Doccia (restocking), c. 1810–1825",
+      "author": null,
+      "year": null,
+      "publisher": "Gallerie degli Uffizi, Palazzo Pitti, Museo delle Porcellane",
+      "url": "https://www.uffizi.it/en/artworks/dishes-dessert-set-ginori",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "theoldstuff",
+      "title": "Porcelain and pottery marks — Ginori marks",
+      "author": null,
+      "year": null,
+      "publisher": "theoldstuff.com",
+      "url": "https://www.theoldstuff.com/en/porcelain-marks/category/466-ginori-marks",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "Звезду ставили и на фарфор Ле-Нове, иногда — на венецианский. Чафферс прямо пишет, что отличить Дочча от Ле-Нове по этому знаку невозможно, и что А. У. Фрэнкс относил часть таких вещей к Ле-Нове; Бёртон и Хобсон помещают звезду среди марок Ле-Нове с пометкой «иногда приписывается Дочча».",
+      "notes_ru": "Музей Джинори даёт 1800–1860. V&A датирует вещи с этим знаком и вне этих границ: чашка с восьмиконечной звездой — «late 18th century» (O334280), чашка с золотой шестиконечной звездой — «ca. 1862» (O334273). Поэтому границы условные, достоверность средняя. Сайт theoldstuff.com (вторичный) пишет «1737 - 1860» — ранняя граница не подтверждена музеем.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "zvezda-ginori",
+      "name_ru": "Звезда из герба Джинори, от руки (золотом, красным и др.)",
+      "mark_type": "handwritten",
+      "colors": [
+        "gold",
+        "red"
+      ],
+      "motifs": [
+        "star"
+      ],
+      "year_from": 1800,
+      "year_to": 1860,
+      "is_approximate": true,
+      "period_text": "около 1800 — 1860-х годов",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, поверх глазури; на чашках и блюдцах — обычно на каждом предмете пары.",
+      "description_ru": "Небольшая звезда, нарисованная кистью на дне, — первый постоянный знак Дочча. Звезда взята из герба семьи Джинори, где на перевязи изображены три серебряные звезды. Число лучей разное: чаще шесть, встречаются восьмиконечные и многолучевые звёзды, а также шестиконечная звезда из двух треугольников. Рисовали её золотом на лучших предметах и красной или другой краской на более простых. Знак ставили на фарфор с тонкой миниатюрной росписью, пейзажами и видами Италии, на чайные и кофейные пары первой половины XIX века. Отдельный вариант — золотая звезда со штриховкой внутри (см. соседнюю марку).",
+      "dating_ru": "Нарисованная звезда без названия фабрики указывает на первую половину — середину XIX века. Музей Джинори датирует такой знак примерно 1800–1860 годами; датированные музейные вещи с золотой или красной звездой относятся к 1808–1830 годам. Если рядом есть оттиск «GINORI» в массе, вещь, скорее всего, середины века; печатные овальные штампы с названием появляются только с середины 1860-х.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "museo_marks",
+          "locator": "список «The marks», строка: Star hand-painted in gold or other colors",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Star hand-painted in gold or other colors, 1800-1860, Doccia Factory"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 433, марка-звезда (лист скана page/n464)",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "This mark is a star, being part of the Ginori arms ; it is in gold on the richest specimens, but is more generally found in red"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 433, там же",
+          "supports": [
+            "description"
+          ],
+          "quote": "It is impossible to distinguish between Doccia and Le Nove"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 434, двойной треугольник (лист скана page/n465)",
+          "supports": [
+            "description"
+          ],
+          "quote": "Another mark, of a double triangle ; stamped in gold on the best pieces."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 24, таблица Le Nove (лист скана page/n41)",
+          "supports": [
+            "description"
+          ],
+          "quote": "The star mark sometimes ascribed to Doccia"
+        },
+        {
+          "source": "vam_cup_red",
+          "locator": "Marks and inscriptions; дата изготовления 1812-1818",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "A six-pointed star"
+        },
+        {
+          "source": "vam_cup_gold",
+          "locator": "Marks and inscriptions, примечание; дата ca. 1820-1830",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "In gold"
+        },
+        {
+          "source": "vam_cup_8star",
+          "locator": "Marks and inscriptions; дата 1808-15",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "An eight-pointed star"
+        },
+        {
+          "source": "uffizi_tea",
+          "locator": "поле Mark; дата 1810 c.",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Six-pointed star (in gold, on the cups), Ginori Factory, Doccia"
+        },
+        {
+          "source": "uffizi_dessert",
+          "locator": "поле Mark; дата circa 1810; circa 1810-1825",
+          "supports": [
+            "years"
+          ],
+          "quote": "Gold star (Ginori Factory)"
+        },
+        {
+          "source": "vam_cup_1862",
+          "locator": "Marks and inscriptions; дата ca. 1862",
+          "supports": [
+            "years"
+          ],
+          "quote": "A six-pointed star"
+        }
+      ],
+      "verification": "Годы — только у Музея Джинори (1800–1860); V&A и Уффици дают датированные вещи 1808–1830 внутри интервала, но V&A есть и вещи late 18th c. и ca. 1862 со звездой — границы условные, средняя."
+    },
+    {
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "Как и простая звезда, этот знак легко спутать со звездой фабрики Ле-Нове (Чафферс, с. 433).",
+      "notes_ru": "Год начала музей не называет («first half of the 19th century»); 1800 — условная граница, совпадающая с началом простой звезды в том же списке.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "zvezda-so-shtrikhovkoy",
+      "name_ru": "Золотая звезда со штриховкой",
+      "mark_type": "handwritten",
+      "colors": [
+        "gold"
+      ],
+      "motifs": [
+        "star"
+      ],
+      "year_from": 1800,
+      "year_to": 1850,
+      "is_approximate": true,
+      "period_text": "первая половина XIX века",
+      "confidence": "medium",
+      "placement_ru": "На дне, поверх глазури, кистью золотом.",
+      "description_ru": "Вариант герба-звезды Джинори, который музей фабрики выделяет отдельно: звезда нарисована золотом от руки, а её поле заполнено частой штриховкой, так что знак выглядит не контурным, а тёмным, «заштрихованным». Такой знак встречается на дорогом фарфоре первой половины XIX века с богатой позолотой. От простой нарисованной звезды он отличается именно штриховкой внутри; печатных надписей рядом нет. Чафферс в 1912 году описывает у Дочча и звезду «с большим числом лучей» красного цвета, а также звезду-«мюллет» синим или золотом на фарфоре лучшего качества — это близкие по смыслу варианты того же гербового знака.",
+      "dating_ru": "Золотая заштрихованная звезда указывает на первую половину XIX века. Точнее датировать по самой марке нельзя — смотрите на форму и роспись.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "museo_marks",
+          "locator": "список «The marks», строка: Star with cross-hatching painted by hand in gold",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Star with cross-hatching painted by hand in gold, first half of the 19th century, Doccia Factory"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 434, многолучевая звезда (лист скана page/n465)",
+          "supports": [
+            "description"
+          ],
+          "quote": "The same star, but with more points ; marked in red"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 434, «mullet and double triangle»",
+          "supports": [
+            "description"
+          ],
+          "quote": "These marks, a mullet and double triangle, or a modification of the preceding, are in blue or gold on superior quality of porcelain."
+        }
+      ],
+      "verification": "Годы — по одному источнику (Музей Джинори, «first half of the 19th century»); Чафферс описывает варианты звезды без годов."
+    },
+    {
+      "inscription_text": "GINORI",
+      "inscription_translation_ru": "Джинори (фамилия владельцев)",
+      "inscription_translit": "Джинори",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Музей Джинори датирует оттиск первой половиной XIX века, но ваза V&A с этим знаком выставлялась в Лондоне в 1862 году — поэтому верхняя граница взята по ней (1862), а достоверность низкая. Чафферс (1912) называет такие вещи «comparatively modern production», без годов.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "ginori-ottisk",
+      "name_ru": "«GINORI» оттиском в массе",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1800,
+      "year_to": 1862,
+      "is_approximate": true,
+      "period_text": "первая половина — середина XIX века",
+      "confidence": "low",
+      "placement_ru": "Вдавлено в сырую массу на дне до обжига; иногда рядом выдавлена цифра. Может сочетаться с нарисованной звездой.",
+      "description_ru": "Фамилия владельцев прописными латинскими буквами, выдавленная штампом в сырой массе до обжига. Краски у знака нет: он виден как углубление под глазурью, иногда рядом стоит выдавленная цифра. Чафферс отмечает, что имя иногда сокращали до «GIN.», и считал эти вещи сравнительно поздними. Это первый знак, где фабрика названа словом, а не гербовой звездой. Оттиск часто совмещали с нарисованной звездой: у вазы 1862 года из V&A на дне и выдавленное «Ginori», и золотая звезда.",
+      "dating_ru": "Оттиск «GINORI» без печатного штампа указывает на первую половину или середину XIX века. Если рядом золотая звезда — скорее около 1820–1860-х. Печатные красные овальные штампы появляются только около 1865 года.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "museo_marks",
+          "locator": "список «The marks», строка: 'GINORI' impressed in the paste",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'GINORI' impressed in the paste, sometimes with a number, first half of the 19th century, Doccia Factory"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 434, марка GINORI (лист скана page/n465)",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "The name of the Marchese Ginori is sometimes impressed, which is occasionally abbreviated, and only GIN. used. This is a comparatively modern production."
+        },
+        {
+          "source": "vam_vase_1862",
+          "locator": "Marks and inscriptions; ваза с выставки 1862 года",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'Ginori', impressed '*' painted in gold"
+        },
+        {
+          "source": "burton",
+          "locator": "с. 23, таблица Doccia (лист скана page/n40)",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "s.p. at first h.p. afterwards"
+        }
+      ],
+      "verification": "Музей: первая половина XIX в.; V&A: ваза 1862 г. с тем же оттиском — источники расходятся по верхней границе; низкая."
+    },
+    {
+      "inscription_text": "Manifattura / Ginori",
+      "inscription_translation_ru": "Мануфактура Джинори",
+      "inscription_translit": "Манифаттура / Джинори",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": null,
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "manifattura-ginori-krasnyy-oval",
+      "name_ru": "Красный овальный штамп «Manifattura / Ginori» со звездой",
+      "mark_type": "stamp",
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "star",
+        "text_only"
+      ],
+      "year_from": 1865,
+      "year_to": 1880,
+      "is_approximate": true,
+      "period_text": "около 1865–1880",
+      "confidence": "medium",
+      "placement_ru": "На дне, красной краской, печатным штампом.",
+      "description_ru": "Первая печатная фабричная марка Дочча: красный овал, внутри которого по дуге или в две строки стоят слова «Manifattura» и «Ginori», а в центре — звезда из герба Джинори. В отличие от звёзд первой половины века, нарисованных кистью, это штамп с одинаковым рисунком на всех предметах — признак того, что при маркизе Лоренцо Джинори Лиши фабрика перешла к промышленному выпуску. Звезда в центре связывает новую марку со старым гербовым знаком. Название города в этом штампе ещё не указано — оно появится в следующем, точечном овале.",
+      "dating_ru": "Красный овал «Manifattura Ginori» со звездой указывает на вторую половину 1860-х — 1870-е годы. Если в овале есть «a Doccia presso Firenze», вещь скорее 1870–1880-х.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "museo_marks",
+          "locator": "список «The marks», строка: Red stamp 'Manifattura/Ginori' within an oval with a star in",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Red stamp 'Manifattura/Ginori' within an oval with a star in the center, circa 1865-1880, Manifattura di Doccia"
+        }
+      ],
+      "verification": "Годы — только у Музея Джинори (около 1865–1880); второго источника с датами не найдено."
+    },
+    {
+      "inscription_text": "MANIF.RA GINORI / a DOCCIA / PRESSO FIRENZE",
+      "inscription_translation_ru": "Мануфактура Джинори в Дочча близ Флоренции",
+      "inscription_translit": "Манифаттура Джинори а Дочча прессо Фиренце",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": null,
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "manif-ra-ginori-a-doccia",
+      "name_ru": "Красный точечный овал «MANIF.RA GINORI / a DOCCIA / PRESSO FIRENZE»",
+      "mark_type": "stamp",
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1870,
+      "year_to": 1890,
+      "is_approximate": true,
+      "period_text": "около 1870–1890",
+      "confidence": "medium",
+      "placement_ru": "На дне, красным печатным штампом.",
+      "description_ru": "Красный штамп в овальной рамке из точек с надписью в три строки: сокращённое «MANIF.RA GINORI», ниже «a DOCCIA» и «PRESSO FIRENZE» — то есть «мануфактура Джинори в Дочча под Флоренцией». Это первая марка, где прямо названы и место, и город; звезды в центре, как у предыдущего овала «Manifattura / Ginori», уже нет. Штамп относится к годам, когда фабрика под руководством Паоло Лоренцини быстро росла и много вывозила за границу; указание на Флоренцию помогало покупателю за пределами Италии. Сокращение «MANIF.RA» — от «Manifattura».",
+      "dating_ru": "Точечный красный овал с «a Doccia presso Firenze» указывает примерно на 1870–1890 годы. После слияния с Richard в 1896 году таких марок нет: появляется имя «Richard-Ginori».",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "museo_marks",
+          "locator": "список «The marks», строка: Red stamp 'MANIF.RA GINORI/ a DOCCIA/ PRESSO FIRENZE' within",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Red stamp 'MANIF.RA GINORI/ a DOCCIA/ PRESSO FIRENZE' within a dotted oval, circa 1870-1890, Manifattura di Doccia"
+        },
+        {
+          "source": "museo_history",
+          "locator": "раздел «The Manifattura after the unification of Italy»",
+          "supports": [
+            "history"
+          ],
+          "quote": "Paolo Lorenzini"
+        }
+      ],
+      "verification": "Годы — только у Музея Джинори (около 1870–1890); второго источника с датами не найдено."
+    },
+    {
+      "inscription_text": "N",
+      "inscription_translation_ru": "«N» — Неаполь (марка неаполитанской королевской мануфактуры, которую повторяла Дочча)",
+      "inscription_translit": null,
+      "fakes_ru": "N под короной — одна из самых подделываемых марок. Чафферс (с. 1040) отдельно предупреждает о грубых подражаниях Каподимонте французских и немецких фабрик — кружках, вазах, чашах с той же маркой, чаще синей, иногда золотой; он называет их не имеющими ценности для собирателя. Ещё один приём: на берлинские вещи с цветным рельефом поверх фабричной марки (синего скипетра) клали золотой листок, чтобы выдать их за Каподимонте. У рельефа Джинори, по Чафферсу, телесный тон положен обычной кистью, а у старого Каподимонте — мелкими точками (видно в лупу).",
+      "confusions_ru": "Не путать с подлинными марками Неаполя XVIII века: Чафферс описывает N под короной красным или синим, иногда оттиском, для неаполитанской мануфактуры при Фердинанде IV. В V&A чайник Дочча 1880–1890-х с процарапанной N под короной описан с пометкой, что марка «вероятно, добавлена позднее».",
+      "notes_ru": "Годы расходятся. Музей Джинори: «circa 1867-1950». Сайт theoldstuff.com (вторичный): «1850 - 1903». Форум коллекционеров (не источник) называет около 1830–1890. Чафферс (1912) годов не даёт, но относит переход моделей Каподимонте в Дочча к 1821 году. V&A датирует чайник с процарапанной N 1880–1890-ми и считает марку, вероятно, поздним добавлением. Поэтому достоверность низкая.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "n-pod-koronoy",
+      "name_ru": "Буква N под короной (в манере Каподимонте)",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1867,
+      "year_to": 1950,
+      "is_approximate": true,
+      "period_text": "около 1867 — 1950",
+      "confidence": "low",
+      "placement_ru": "На дне, синим под глазурью; встречается и процарапанная в массе буква N под короной.",
+      "description_ru": "Прописная буква N, над которой нарисована корона, — синим кобальтом под глазурью. Это не собственный знак Дочча, а повторение марки неаполитанской королевской мануфактуры XVIII века: в Неаполе N под короной означала Неаполь. Дочча ставила его на изделия «в стиле Каподимонте» — чайные и кофейные сервизы, вазы и кружки с цветным рельефом из мифологических сцен и ручками в виде переплетённых побегов, иногда «под коралл». По Чафферсу, Джинори купили старые модели Каподимонте и делали по ним фарфор, отмечая его N под короной синим или процарапанной N; процарапанная буква обычно стоит на более ранней и лучше сделанной работе. Чтобы отличить подлинную вещь Дочча, смотрите, нет ли рядом имени Джинори или других марок фабрики.",
+      "dating_ru": "Синяя N под короной на рельефном фарфоре — не XVIII век, а продукция Дочча (и позже Richard-Ginori) примерно с конца 1860-х до середины XX века по каталогу музея. Подлинный старый Каподимонте, по Чафферсу, почти никогда не маркировался. Процарапанная N обычно старше синей.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "museo_marks",
+          "locator": "список «The marks», строка: N crowned",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "N crowned, painted in blue under glaze, circa 1867-1950, Manifattura di Doccia"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 1039, раздел «Imitations of Capo di Monte» (лист скана page/n1078)",
+          "supports": [
+            "description",
+            "fakes"
+          ],
+          "quote": "porcelain, which he marked with the letter N surmounted by a coronet. This latter porcelain was made from the old Capo di Monte models"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 1040 (лист скана page/n1079)",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "The scratched or incised “ N,” as a rule, marks better and older work than that which bears the blue mark."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 1040, там же",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "These are coarse, badly finished productions of French and German firms, generally tankards, vases, bowls of an ambitious and pretentious character"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 432, история Дочча (лист скана page/n463)",
+          "supports": [
+            "fakes",
+            "dating"
+          ],
+          "quote": "The early moulds of the Capo di Monte porcelain were transferred to Doccia when that manufactory was discontinued in 1821"
+        },
+        {
+          "source": "vam_teapot_n",
+          "locator": "Marks and inscriptions, примечание; дата ca. 1880-1890",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Incised under a crown as used by the 18th century Naples factory, probably a later addition."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "подпись к марке «N crown Ginori Doccia»",
+          "supports": [
+            "years"
+          ],
+          "quote": "N crown Ginori Doccia 1850 - 1903 mark"
+        }
+      ],
+      "verification": "Музей: около 1867–1950; theoldstuff: 1850–1903; V&A: вещь 1880–1890 (марка, возможно, поздняя); Чафферс без годов — расходятся, низкая."
+    },
+    {
+      "inscription_text": "G",
+      "inscription_translation_ru": "G — Джинори (Ginori)",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Даты музея — 1880–1900. Форум коллекционеров (не источник) называет 1850–1890; сайт theoldstuff.com даёт для «Ginori crown mark» только «after 1860» без разделения вариантов. Принята датировка музея.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "g-pod-koronoy",
+      "name_ru": "Буква G под короной, синим под глазурью",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1880,
+      "year_to": 1900,
+      "is_approximate": false,
+      "period_text": "1880–1900",
+      "confidence": "medium",
+      "placement_ru": "На дне, синим кобальтом под глазурью.",
+      "description_ru": "Прописная буква G под короной, написанная синим кобальтом под глазурью. По построению знак повторяет «неаполитанскую» N под короной, но вместо N стоит начальная буква фамилии Джинори, так что эта марка уже называет свою фабрику. Знак стоит на фарфоре последних двух десятилетий XIX века, когда фабрика Лоренцо Джинори Лиши и его наследников выпускала много декоративных вещей в исторических стилях. От синей N под короной она отличается только буквой — смотрите внимательно, особенно если буква написана небрежно.",
+      "dating_ru": "Синяя G под короной указывает на 1880–1890-е годы — по каталогу музея, ровно 1880–1900. После 1896 года у фабрики появляется имя «Richard-Ginori», и в XX веке корона стоит уже над словом.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "museo_marks",
+          "locator": "список «The marks», строка: G' surmounted by a crown",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "G' surmounted by a crown, painted in blue under glaze, 1880-1900, Manifattura di Doccia"
+        }
+      ],
+      "verification": "Годы — только у Музея Джинори (1880–1900); вторичные сайты дают иные, более ранние даты без источников."
+    },
+    {
+      "inscription_text": "G",
+      "inscription_translation_ru": "G — Джинори (Ginori)",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": null,
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "g-v-rombe",
+      "name_ru": "Буква G в ромбе, оттиском в массе",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1870,
+      "year_to": 1890,
+      "is_approximate": false,
+      "period_text": "1870–1890",
+      "confidence": "medium",
+      "placement_ru": "Выдавлено в сырой массе на дне, без краски.",
+      "description_ru": "Прописная буква G, заключённая в ромб и выдавленная штампом в массе до обжига. Краски нет: знак виден как рельефное углубление под глазурью, и его легко пропустить на загрязнённом дне — смотрите под косым светом. Оттиск ставили при формовке, поэтому он часто сочетается с печатным или нарисованным знаком росписи — например, с красным овальным штампом фабрики. Это одна из оттисковых марок промышленного периода Дочча; более ранний оттиск — полное слово «GINORI» без рамки.",
+      "dating_ru": "G в ромбе оттиском указывает на 1870–1880-е годы (по каталогу музея — 1870–1890). Слово «GINORI» оттиском без рамки — более ранний признак.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "museo_marks",
+          "locator": "список «The marks», строка: 'G' inside a diamond",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'G' inside a diamond, impressed in the paste, 1870-1890, Manifattura di Doccia"
+        }
+      ],
+      "verification": "Годы — только у Музея Джинори (1870–1890); второго источника не найдено."
+    },
+    {
+      "inscription_text": "Ginori",
+      "inscription_translation_ru": "Джинори",
+      "inscription_translit": "Джинори",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Музей Джинори: «circa 1875-1930». V&A датирует майоликовые вещи с короной и кодом 1870–1877 (O282278: «For the date period c.1870-80»), то есть начало чуть раньше. Нижняя граница взята по V&A, верхняя — по музею. Вещи V&A — фаянс (майолика), не фарфор.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "ginori-pod-koronoy",
+      "name_ru": "«Ginori» под короной, синим, с номером модели и декора",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "crown",
+        "text_only"
+      ],
+      "year_from": 1870,
+      "year_to": 1930,
+      "is_approximate": true,
+      "period_text": "около 1870-х — 1930",
+      "confidence": "medium",
+      "placement_ru": "На дне, синим; рядом — числовой код модели и декора (например, «12-311»).",
+      "description_ru": "Слово «Ginori», написанное синим, над ним корона; рядом обычно стоит код из двух чисел через дефис — номер модели и номер декора. Этот знак ставили и на фарфор, и на майолику: Чафферс упоминает, что подражания люстровой майолике Губбио, которые делала фабрика маркиза Джинори под Флоренцией, обычно отмечены словом GINORI под короной. В V&A есть блюда-подставки, купленные во Флоренции в 1877 году, с короной над таким кодом синим и надписью от руки чёрным о цене. Код модели и декора — признак заводского каталога и серийного производства конца XIX века. Корона без буквы над словом отличает этот знак от «неаполитанской» N и от G под короной.",
+      "dating_ru": "«Ginori» под синей короной с кодом указывает на последнюю четверть XIX — первую треть XX века (музей: около 1875–1930; у V&A такие коды — на вещах около 1870–1880). После 1896 года слово постепенно сменяется на «Richard-Ginori» под короной.",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "museo_marks",
+          "locator": "список «The marks», строка: 'Ginori' surmounted by a crown painted in blue",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'Ginori' surmounted by a crown painted in blue, often accompanied by an identifying model and decoration code, circa 1875-1930, Manifattura di Doccia"
+        },
+        {
+          "source": "vam_plateau",
+          "locator": "Marks and inscriptions; дата 1870 to 1877",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "A crown above '12-311' painted in blue on the centre reverse. For the date period c.1870-80."
+        },
+        {
+          "source": "vam_plate_1870",
+          "locator": "Marks and inscriptions; дата ca. 1870",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "A crown and ' 53-A' in blue and 'Ginori manufactory at Doccia'"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 401 (раздел Gubbio, майолика), упоминание реплик Джинори",
+          "supports": [
+            "description"
+          ],
+          "quote": "they are generally marked with the word GINORI, surmounted by a coronet."
+        },
+        {
+          "source": "graesse",
+          "locator": "с. 255, таблица «Doccia», рис. 8 (лист скана page/n270)",
+          "supports": [
+            "description"
+          ],
+          "quote": "GINORI"
+        }
+      ],
+      "verification": "Музей: около 1875–1930; V&A: вещи с короной и кодом 1870–1877 — согласуются с небольшим сдвигом начала; одна авторитетная датировка диапазона — средняя."
+    },
+    {
+      "inscription_text": "GINORI",
+      "inscription_translation_ru": "Джинори",
+      "inscription_translit": "Джинори",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": null,
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "ginori-zelenyy-ili-chernyy-shtamp",
+      "name_ru": "Штамп «GINORI» зелёным или чёрным",
+      "mark_type": "stamp",
+      "colors": [
+        "green",
+        "black"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1890,
+      "year_to": 1923,
+      "is_approximate": true,
+      "period_text": "около 1890–1923",
+      "confidence": "medium",
+      "placement_ru": "На дне, печатным штампом поверх глазури; иногда рядом прописная буква.",
+      "description_ru": "Слово «GINORI» прописными буквами, отпечатанное зелёной или чёрной краской; иногда рядом стоит отдельная прописная буква. Это простая печатная марка рубежа XIX–XX веков: ни звезды, ни короны, ни названия места. Она переживает слияние 1896 года — имя «Ginori» осталось торговой маркой новой компании Richard-Ginori — и уходит в начале 1920-х, когда фабрика вводит зелёный штамп «RICHARD-GINORI» с тремя звёздами. По цвету этот знак легко отличить от красных овалов 1865–1890 годов.",
+      "dating_ru": "Зелёное или чёрное «GINORI» без короны и без слова «Richard» указывает на 1890-е — начало 1920-х годов.",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "museo_marks",
+          "locator": "список «The marks», строка: Stamp in green or black 'GINORI' sometimes accompanied by a ",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Stamp in green or black 'GINORI' sometimes accompanied by a capital letter, circa 1890-1923, Manifattura di Doccia"
+        }
+      ],
+      "verification": "Годы — только у Музея Джинори (около 1890–1923)."
+    },
+    {
+      "inscription_text": "Richard-Ginori",
+      "inscription_translation_ru": "Рикар-Джинори (название компании)",
+      "inscription_translit": "Ричард-Джинори",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": null,
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "richard-ginori-pod-sinei-koronoy",
+      "name_ru": "«Richard-Ginori» под синей короной, с кодом модели и декора",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "crown",
+        "text_only"
+      ],
+      "year_from": 1900,
+      "year_to": 1950,
+      "is_approximate": true,
+      "period_text": "около 1900–1950",
+      "confidence": "medium",
+      "placement_ru": "На дне, синим; рядом — код модели и декора.",
+      "description_ru": "Название объединённой компании «Richard-Ginori», над ним синяя корона, рядом — числовой код модели и декора. Это прямое продолжение марки «Ginori» под короной: после того как в 1896 году семья Джинори продала фабрику миланской компании Richard и возникла Società Ceramica Richard-Ginori, к слову добавилась вторая фамилия, а схема с короной и заводским кодом сохранилась. Чафферс (1912) отмечает, что надпись «Richard Ginori» золотом ставили только на фарфор, расписанный на самой фабрике, — это отдельный, золотой вариант надписи.",
+      "dating_ru": "Синяя корона над «Richard-Ginori» указывает на первую половину XX века (музей: около 1900–1950). Корона над одним словом «Ginori» — раньше; зелёный штамп с тремя звёздами — 1920–1940-е.",
+      "sort_order": 110,
+      "sources": [
+        {
+          "source": "museo_marks",
+          "locator": "список «The marks», строка: 'Richard-Ginori' surmounted by a blue-painted crown",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'Richard-Ginori' surmounted by a blue-painted crown, often accompanied by an identification code for model and decoration, circa 1900-1950, Manifattura di Doccia"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 434 (лист скана page/n465)",
+          "supports": [
+            "description"
+          ],
+          "quote": "The mark “ Richard Ginori,” in gold, is only applied to the porcelain decorated at the works."
+        }
+      ],
+      "verification": "Годы — только у Музея Джинори (около 1900–1950); Чафферс (1912) подтверждает существование надписи «Richard Ginori», без годов."
+    },
+    {
+      "inscription_text": "SCRG",
+      "inscription_translation_ru": "Società Ceramica Richard-Ginori — «Керамическое общество Рикар-Джинори»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": null,
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "monogramma-scrg",
+      "name_ru": "Зелёный штамп с монограммой SCRG",
+      "mark_type": "stamp",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1902,
+      "year_to": 1902,
+      "is_approximate": true,
+      "period_text": "около 1902 года",
+      "confidence": "medium",
+      "placement_ru": "На дне, зелёным печатным штампом.",
+      "description_ru": "Монограмма из переплетённых букв S, C, R и G — начальных букв названия Società Ceramica Richard-Ginori, — отпечатанная зелёным. Знак относится к первым годам после слияния, к эпохе модерна: по словам музея, художественный руководитель Дочча Луиджи Тадзини тогда перестраивал ассортимент в новом стиле, ориентируясь на французские образцы. Переплетённые буквы в духе модерна отличают марку от всех текстовых штампов фабрики; это короткий, редкий вариант, и музей даёт для него одну дату — около 1902 года.",
+      "dating_ru": "Зелёная монограмма SCRG указывает на самое начало XX века, около 1902 года, — время первых изделий в стиле модерн после слияния с Richard.",
+      "sort_order": 120,
+      "sources": [
+        {
+          "source": "museo_marks",
+          "locator": "список «The marks», строка: Green stamp with intertwined letter monogram 'SCRG'",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Green stamp with intertwined letter monogram 'SCRG', circa 1902, Manifattura di Doccia"
+        },
+        {
+          "source": "museo_history",
+          "locator": "раздел «From Ginori to Richard-Ginori»",
+          "supports": [
+            "history",
+            "description"
+          ],
+          "quote": "From an artistic point of view, the merger with Richard meant the advent of"
+        }
+      ],
+      "verification": "Дата — только у Музея Джинори (около 1902)."
+    },
+    {
+      "inscription_text": "RICHARD-GINORI",
+      "inscription_translation_ru": "Рикар-Джинори",
+      "inscription_translit": "Ричард-Джинори",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": null,
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "richard-ginori-tri-zvezdy",
+      "name_ru": "Зелёный штамп «RICHARD-GINORI» с тремя звёздами",
+      "mark_type": "stamp",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "star",
+        "text_only"
+      ],
+      "year_from": 1924,
+      "year_to": 1950,
+      "is_approximate": true,
+      "period_text": "около 1924–1950",
+      "confidence": "medium",
+      "placement_ru": "На дне, зелёным печатным штампом; рядом часто числа — месяц и год изготовления белья.",
+      "description_ru": "Зелёный штамп со словом «RICHARD-GINORI» и тремя звёздами — те же три звезды, что в гербе Джинори. Рядом часто стоят два числа: месяц и год, когда было изготовлено белое, ещё не расписанное изделие. В годы, когда художественным руководителем был Джо Понти, этот штамп сопровождал вещи по его рисункам: тогда к нему добавлялись подпись «Gio Ponti» и золотой картуш «Richard-Ginori / Pittoria di Doccia» (см. следующую марку). Встречаются и варианты с условной фигурой сирены и с надписью «MINISTERO ESTERI - ROMA» на фарфоре для Министерства иностранных дел (около 1929–1935).",
+      "dating_ru": "Зелёное «RICHARD-GINORI» с тремя звёздами указывает на 1920–1940-е годы. Числа рядом — месяц и год изготовления белья, то есть самая точная дата на предмете (роспись могла быть позже).",
+      "sort_order": 130,
+      "sources": [
+        {
+          "source": "museo_marks",
+          "locator": "список «The marks», строка: Green stamp 'RICHARD-GINORI' with three stars",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Green stamp 'RICHARD-GINORI' with three stars, often accompanied by the identifying numbers of the month and year of manufacture of the whiteware, circa 1924-1950, Manifattura di Doccia"
+        },
+        {
+          "source": "museo_marks",
+          "locator": "список «The marks», строка о варианте с сиреной",
+          "supports": [
+            "description"
+          ],
+          "quote": "'RICHARD-GINORI' stamp with three stars, stylized mermaid, circa 1924-1935, Manifattura di Doccia"
+        },
+        {
+          "source": "museo_marks",
+          "locator": "список «The marks», строка о варианте для МИД",
+          "supports": [
+            "description"
+          ],
+          "quote": "Green stamp 'RICHARD-GINORI' with three stars and date numbers, 'MINISTERO ESTERI - ROMA'"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 433, герб Джинори (лист скана page/n464)",
+          "supports": [
+            "description"
+          ],
+          "quote": "quartered with the Ginori arms (three stars argent on a bend or)"
+        }
+      ],
+      "verification": "Годы — только у Музея Джинори (около 1924–1950)."
+    },
+    {
+      "inscription_text": "Richard-Ginori / Pittoria di Doccia; Gio Ponti",
+      "inscription_translation_ru": "Рикар-Джинори / Живописная мастерская Дочча; Джо Понти",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": null,
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "pittoria-di-doccia-gio-ponti",
+      "name_ru": "Золотой картуш «Richard-Ginori / Pittoria di Doccia» с подписью Gio Ponti",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "gold",
+        "green"
+      ],
+      "motifs": [
+        "star",
+        "text_only"
+      ],
+      "year_from": 1924,
+      "year_to": 1935,
+      "is_approximate": true,
+      "period_text": "около 1924–1935",
+      "confidence": "medium",
+      "placement_ru": "На дне: зелёный штамп с тремя звёздами, рядом золотой картуш мастерской и подпись «Gio Ponti»; часто год росписи.",
+      "description_ru": "Комбинация знаков на фарфоре, сделанном по рисункам архитектора Джо Понти, художественного руководителя Richard-Ginori в 1923–1933 годах, и расписанном в живописной мастерской фабрики в Дочча (Pittoria di Doccia). На дне — зелёный штамп «RICHARD-GINORI» с тремя звёздами, золотой картуш с надписью «Richard-Ginori / Pittoria di Doccia» и подпись «Gio Ponti»; часто стоит и год. На вазе 1927 года в V&A надписи читаются как «Richard Ginori / Pittoria / Doccia / 1927», «Ginori / 27» и «Gio Ponti / 1927». Это знак художественной, а не серийной продукции; период Понти музей называет одним из самых славных в истории фабрики.",
+      "dating_ru": "Картуш «Pittoria di Doccia» с подписью Понти указывает на 1924–1935 годы; год росписи обычно написан рядом и даёт точную дату.",
+      "sort_order": 140,
+      "sources": [
+        {
+          "source": "museo_marks",
+          "locator": "список «The marks», строка: Green stamp 'RICHARD-GINORI' with three stars",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Green stamp 'RICHARD-GINORI' with three stars, often accompanied by the identification numbers of the month and year of manufacture of the whiteware, signature 'Gio Ponti', gold cartouche 'Richard-Ginori/Pittoria di Doccia', circa 1924-1935, Manifattura di Doccia (used for porcelains designed by Gio"
+        },
+        {
+          "source": "vam_ponti",
+          "locator": "Marks and inscriptions; дата 1927",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "'Richard Ginori/ Pittoria/Doccia/1927+Ginori/27--+Gio Ponti/1927'"
+        },
+        {
+          "source": "museo_history",
+          "locator": "раздел «The first half of the twentieth century»",
+          "supports": [
+            "history",
+            "years"
+          ],
+          "quote": "Stylistically, the Ponti decade (1923-1933) is one of the most glorious periods for Richard-Ginori."
+        }
+      ],
+      "verification": "Диапазон — у Музея Джинори (около 1924–1935); ваза V&A 1927 г. с теми же надписями лежит внутри; одна датировка диапазона — средняя."
+    },
+    {
+      "inscription_text": "Richard-Ginori",
+      "inscription_translation_ru": "Рикар-Джинори",
+      "inscription_translit": "Ричард-Джинори",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": null,
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "richard-ginori-pod-koronoy-sesto",
+      "name_ru": "«Richard-Ginori» под короной зелёным или чёрным (фабрика в Сесто-Фьорентино)",
+      "mark_type": "stamp",
+      "colors": [
+        "green",
+        "black"
+      ],
+      "motifs": [
+        "crown",
+        "text_only"
+      ],
+      "year_from": 1950,
+      "year_to": 2000,
+      "is_approximate": true,
+      "period_text": "около 1950–2000",
+      "confidence": "medium",
+      "placement_ru": "На дне, печатным штампом; рядом буквенно-цифровой код года; у фарфора с деколью — золотая этикетка.",
+      "description_ru": "Печатный штамп «Richard-Ginori» под короной зелёной или чёрной краской с буквенно-цифровым кодом года выпуска рядом. Это марка второй половины XX века: в 1950 году компания построила новый механизированный завод на равнине у Сесто-Фьорентино, а старую мануфактуру в Дочча около 1957 года закрыли. Золотая этикетка рядом со штампом, по музею, отмечает тонкий фарфор, украшенный деколью (переводной картинкой), а не ручной росписью. От синей короны первой половины века эта марка отличается цветом и печатным, а не рисованным исполнением.",
+      "dating_ru": "Зелёный или чёрный штамп «Richard-Ginori» под короной с кодом года — вторая половина XX века (около 1950–2000). Код рядом расшифровывается в год выпуска.",
+      "sort_order": 150,
+      "sources": [
+        {
+          "source": "museo_marks",
+          "locator": "список «The marks», строка: Stamp in green or black 'Richard-Ginori' surmounted by a cro",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Stamp in green or black 'Richard-Ginori' surmounted by a crown, often accompanied by an alphanumeric code identifying the year of manufacture; the gold label indicates fine porcelain made with decalcomania, circa 1950–2000, Manifattura di Sesto Fiorentino"
+        },
+        {
+          "source": "museo_history",
+          "locator": "раздел «The post-war period»",
+          "supports": [
+            "history"
+          ],
+          "quote": "A new, ultra-modern plant was also established in 1950 in the Sesto Fiorentino plain"
+        }
+      ],
+      "verification": "Годы — только у Музея Джинори (около 1950–2000)."
+    }
+  ],
+  "commons_candidates": []
+}

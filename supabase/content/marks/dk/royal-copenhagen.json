@@ -1,0 +1,1152 @@
+{
+  "maker": {
+    "slug": "royal-copenhagen",
+    "name_ru": "Королевская фарфоровая фабрика Копенгагена (Royal Copenhagen)",
+    "name_original": "Den Kongelige Porcelainsfabrik",
+    "kind": "factory",
+    "country_code": "DK",
+    "city": "Копенгаген",
+    "active_from": 1775,
+    "active_to": null
+  },
+  "history_ru": "## Основание\nФабрику основали в Копенгагене в 1775 году под названием «Датская фарфоровая фабрика» (Den Danske Porcelains Fabrik). Её создатель — аптекарь и минералог Франц Генрих Мюллер; деньги дала вдовствующая королева Юлиана Мария, акционерами стали члены королевской семьи. Первые изделия из твёрдого фарфора Мюллер показал королю Кристиану VII ещё в 1773 году, но, по Хейдену, фарфор до 1775 года марки не имел. На первом собрании компании, 1 мая 1775 года, по предложению Юлианы Марии фабричным знаком выбрали три синие волнистые линии — три пролива Дании: Эресунн, Большой и Малый Бельт. Фабрика получила монополию на изготовление фарфора в Дании на 50 лет.\n\nЕщё раньше, в 1760-х годах, в Копенгагене делал мягкий фарфор француз Луи Фурнье; его изделия метили вензелем Фредерика V «F5». Это отдельное предприятие, к фабрике Мюллера оно не относится.\n\n## Королевская фабрика\nПервые годы прошли в борьбе с браком; когда фабрика наконец смогла продавать изделия, капитал был исчерпан, и её взял на себя король. Так она стала Королевской датской фарфоровой фабрикой (Den Kongelige Porcelainsfabrik). Основой производства был фарфор с синей подглазурной росписью — прежде всего «Мусселмалет» (Blue Fluted), который сама фабрика называет узором № 1. Формы и декор поначалу следовали Мейсену. С 1828 по 1857 год художественным руководителем был архитектор Г. Ф. Хеч, при нём пришли неоклассические модели и тесная связь с Академией художеств.\n\n## Частная фабрика и «Алюминия»\nВ 1860-х годах фабрика перешла в частные руки, а в начале 1880-х её купила фаянсовая фабрика «Алюминия». Филип Шоу, возглавивший обновлённое предприятие, построил для него новые корпуса с большими печами у парка Фредериксбергского дворца. В 1885 году художественным руководителем стал архитектор Арнольд Крог; его подглазурная живопись в приглушённых тонах принесла фабрике международную славу на выставках в Копенгагене (1888) и Париже (1889, 1900). В те же годы на дне появились зелёные печатные штампы с короной и названием фабрики (по таблице фабрики — с 1889 года).\n\n## XX век и сегодня\nС 1912 года на фабрике развивали каменную массу; в 1925 году скульптура Яйса Нильсена получила Гран-при в Париже. В мастерскую каменной массы пришли Яйс Нильсен, Карл Хальер, Аксель Сальто; посуду для фабрики проектировала Грете Майер. В 1985 году фабрика официально приняла имя Royal Copenhagen, с 2013 года она входит в финскую группу Fiskars. Три синие волны и сегодня ставят на каждый предмет вместе с зелёным штампом короны.\n\n## Расхождения источников\nЧафферс (1912) и Бёртон с Хобсоном (1909) начинают твёрдый фарфор Мюллера с 1772 года, Хейден и сама фабрика — с 1773 (первые изделия) и 1775 (компания). Переход к королю Хейден и фабрика относят к 1779 году, Lex связывает его с 1780 годом. Частному владельцу фабрика досталась, по Хейдену, в 1867 году, по Lex — в 1868-м; «Алюминии» — по Хейдену в 1883 году, по Lex — в 1882-м.",
+  "history_sources": [
+    {
+      "source": "rc_history",
+      "locator": "Our History, 1775",
+      "supports": [
+        "history"
+      ],
+      "quote": "The Danish Porcelain Manufactury is founded by apothecary Frantz Henrich Müller under patronage of Dowager Queen Juliane Marie"
+    },
+    {
+      "source": "rc_history",
+      "locator": "Our History, 1775 (вторая запись)",
+      "supports": [
+        "history"
+      ],
+      "quote": "From its very inception the porcelain factory focused on the blue-painted underglaze porcelain and Blue Fluted Plain became the factory flagship - Pattern No. 1"
+    },
+    {
+      "source": "rc_history",
+      "locator": "Our History, 1779",
+      "supports": [
+        "history"
+      ],
+      "quote": "The King takes over the financial responsibility and and the factory changes its name to The Royal Danish Porcelain Factory."
+    },
+    {
+      "source": "lex",
+      "locator": "раздел «Porcelænsfabrikkens historie»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Virksomheden blev grundlagt i 1775 under navnet Den Danske Porselains Fabrik af apoteker og mineralog Frantz Henrich Müller (1732-1820) med økonomisk støtte fra enkedronning Juliane Marie."
+    },
+    {
+      "source": "lex",
+      "locator": "раздел «Porcelænsfabrikkens historie»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Müller regnes for opfinderen af dansk porcelæn, og fabrikken fik monopol i 50 år på porcelænsfremstilling i Danmark."
+    },
+    {
+      "source": "lex",
+      "locator": "раздел «Porcelænsfabrikkens historie»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Da fabrikken i 1780 endelig kunne åbne for salg til kunder, var kapitalen brugt, og Christian 7. overtog virksomheden, der skiftede navn til Den Kongelige Danske Porcelainsfabrik."
+    },
+    {
+      "source": "lex",
+      "locator": "раздел «Kunstnerisk fornyelse i 1800-tallet»",
+      "supports": [
+        "history"
+      ],
+      "quote": "I 1821 blev han tilknyttet Den Kongelige Porcelainsfabrik og fra 1828 til 1857 var han fabrikkens kunstneriske leder."
+    },
+    {
+      "source": "lex",
+      "locator": "раздел «Det internationale gennembrud»",
+      "supports": [
+        "history"
+      ],
+      "quote": "I 1868 kom Den Kongelige Porcelainsfabrik på private hænder, og i 1882 blev den overtaget af fajancefabrikken Aluminia."
+    },
+    {
+      "source": "lex",
+      "locator": "раздел «Det internationale gennembrud»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Men det var ansættelsen af arkitekten Arnold Krog i 1885 som kunstnerisk leder, der indledte fabrikkens internationale gennembrud."
+    },
+    {
+      "source": "lex",
+      "locator": "раздел «Det internationale gennembrud»",
+      "supports": [
+        "history"
+      ],
+      "quote": "På Den Nordiske Industri-, Landsbrugs- og Kunstudstilling i 1888 i København og på Verdensudstillingerne i Paris i 1889 og 1900 viste fabrikken sig som førende og banebrydende på porcelænets område"
+    },
+    {
+      "source": "lex",
+      "locator": "раздел «Stentøj og nye kunstnere»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Fabrikkens stentøjskælder blev hurtig berømt og tiltrak nytænkende kunstnere som Jais Nielsen, Carl Halier, Axel Salto og mange flere."
+    },
+    {
+      "source": "lex",
+      "locator": "раздел «Stentøj og nye kunstnere»",
+      "supports": [
+        "history"
+      ],
+      "quote": "med ansættelsen af keramikeren Patrick Nordström i 1912 som ansvarlig for udvikling af stentøj"
+    },
+    {
+      "source": "lex",
+      "locator": "раздел «Stentøj og nye kunstnere»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Fabrikkens produktion af bordstel blev også fornyet ved ansættelse af fremragende formgivere, som Grethe Meyer"
+    },
+    {
+      "source": "hayden1918",
+      "locator": "глава «Philip Schou rebuilds the Factory»",
+      "supports": [
+        "history"
+      ],
+      "quote": "The hour demanded the man, and the man was Philip Schou, who came as the pioneer of modernity."
+    },
+    {
+      "source": "lex",
+      "locator": "раздел «Stentøj og nye kunstnere»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Ved Verdensudstillingen i Paris 1925 blev Jais Nielsen tildelt Grand Prix for stentøjsskulpturen Pottemageren,"
+    },
+    {
+      "source": "lex",
+      "locator": "вводная часть",
+      "supports": [
+        "history"
+      ],
+      "quote": "Fra 2013 har Royal Copenhagen været en del af den finske designkoncern Fiskars Group"
+    },
+    {
+      "source": "lex",
+      "locator": "подпись к иллюстрации",
+      "supports": [
+        "history"
+      ],
+      "quote": "De tre blå bølger i fabrikkens varemærke symboliserer Øresund, Lillebælt og Storebælt."
+    },
+    {
+      "source": "hayden1918",
+      "locator": "глава II, хронология, 1773",
+      "supports": [
+        "history"
+      ],
+      "quote": "Frantz Heinrich Müller presents his first pieces of hard-fired transparent porcelain to Christian VII."
+    },
+    {
+      "source": "hayden1918",
+      "locator": "глава II, раздел «The Origin of the Mark of the Three Blue Lines»",
+      "supports": [
+        "history"
+      ],
+      "quote": "The first meeting of the company was held on the 1st of May 1775."
+    },
+    {
+      "source": "hayden1918",
+      "locator": "глава о Thorvaldsen Period",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1867 the factory came under the control of A. Falck"
+    },
+    {
+      "source": "hayden1918",
+      "locator": "глава «Philip Schou rebuilds the Factory»",
+      "supports": [
+        "history"
+      ],
+      "quote": "But in 1883 the models, stores, and other effects of the factory were sold to the limited company \"Aluminia.\""
+    },
+    {
+      "source": "hayden1918",
+      "locator": "глава «Philip Schou rebuilds the Factory»",
+      "supports": [
+        "history"
+      ],
+      "quote": "In the outskirts of the capital, close to the park of the Castle of Frederiksberg, large buildings were erected"
+    },
+    {
+      "source": "chaffers1912",
+      "locator": "с. 549, Copenhagen (Fournier's soft paste)",
+      "supports": [
+        "history"
+      ],
+      "quote": "A soft paste factory was started here about 1760 by a Frenchman named Louis Fournier"
+    },
+    {
+      "source": "chaffers1912",
+      "locator": "с. 549, Copenhagen (Hard paste)",
+      "supports": [
+        "history"
+      ],
+      "quote": "The present hard paste manufactory was commenced by an apothecary of the name of Muller in 1772."
+    },
+    {
+      "source": "burton1909",
+      "locator": "с. 52, Copenhagen",
+      "supports": [
+        "history"
+      ],
+      "quote": "s.p. 1760-65 Cypher of Frederick V. in gold and blue."
+    }
+  ],
+  "sources": [
+    {
+      "key": "rc_backstamps",
+      "title": "Backstamps since 1775",
+      "author": null,
+      "year": null,
+      "publisher": "Royal Copenhagen",
+      "url": "https://www.royalcopenhagen.com/en-us/pages/backstamps",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "rc_history",
+      "title": "Our History",
+      "author": null,
+      "year": null,
+      "publisher": "Royal Copenhagen",
+      "url": "https://www.royalcopenhagen.com/en-us/pages/our-history",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "lex",
+      "title": "Den Kongelige Porcelainsfabrik",
+      "author": "Susanne Bruhn, Steen Nottelmann",
+      "year": null,
+      "publisher": "Lex (Den Store Danske)",
+      "url": "https://lex.dk/Den_Kongelige_Porcelainsfabrik",
+      "kind": "web",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hayden1918",
+      "title": "Chats on Royal Copenhagen Porcelain",
+      "author": "Arthur Hayden",
+      "year": 1918,
+      "publisher": "T. Fisher Unwin, London (Project Gutenberg #48391)",
+      "url": "https://www.gutenberg.org/ebooks/48391",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "chaffers1912",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain (13th ed.)",
+      "author": "William Chaffers",
+      "year": 1912,
+      "publisher": "Reeves & Turner, London",
+      "url": "https://archive.org/details/marksmonogra00chaf",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "burton1909",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "William Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan, London",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "graesse1919",
+      "title": "Führer für Sammler von Porzellan und Fayence (15. Aufl.)",
+      "author": "J. G. Th. Graesse, F. Jaennicke",
+      "year": 1919,
+      "publisher": "R. C. Schmidt & Co., Berlin",
+      "url": "https://archive.org/details/fhrerfrsammlervo00grss",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o307150",
+      "title": "Sauce boat and stand, Royal Copenhagen, ca. 1780 (O307150)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O307150",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o278507",
+      "title": "Plate, Royal Copenhagen, ca. 1820 (O278507)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O278507",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o167282",
+      "title": "Plate designed by Arnold Krog, Royal Copenhagen, ca. 1894–1895 (O167282)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O167282",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o167292",
+      "title": "Vase with crystalline glaze, Royal Copenhagen, 1898–1900 (O167292)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O167292",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o167395",
+      "title": "Plate designed by Arnold Krog, Royal Copenhagen, ca. 1902 (O167395)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O167395",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o167628",
+      "title": "Vase painted by Thyra Manicus-Hansen, Royal Copenhagen, ca. 1920 (O167628)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O167628",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o167641",
+      "title": "Figure 'Suzannah', Royal Copenhagen, 1924 (O167641)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O167641",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "dph",
+      "title": "Age determine of Royal Copenhagen",
+      "author": null,
+      "year": null,
+      "publisher": "DPH – Danish Porcelain House",
+      "url": "https://dphtrading.com/customer-service/quality/age-determine-of-royal-copenhagen",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "tri-volny-kobaltom-ot-ruki",
+      "name_ru": "Три волнистые линии кобальтом (ранний период)",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [],
+      "year_from": 1775,
+      "year_to": 1889,
+      "is_approximate": true,
+      "period_text": "с 1775 года до появления печатной короны (конец 1880-х)",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, синей краской под глазурью, кистью. Рядом часто стоят номер или инициалы живописца и оттиснутые в массе цифры формовщика.",
+      "description_ru": "Три параллельные волнистые линии, проведённые кистью кобальтом по необожжённому черепку под глазурью. Знак принят в 1775 году по предложению вдовствующей королевы Юлианы Марии и означает три пролива Дании — Эресунн, Большой и Малый Бельт. В этот период волны — единственная фабричная марка: короны, названия фабрики или страны ещё нет. Линии рисованы от руки, поэтому их длина, наклон и густота заметно меняются от предмета к предмету; возле волн бывают буквы, цифры, крестик или подпись живописца. Тот же знак ставили и на вещи с надглазурной росписью — синей краской под глазурью, отдельно от цветной росписи.",
+      "dating_ru": "Одни волны без печатного зелёного штампа указывают на время до конца 1880-х годов: с 1889 года к ним добавляется зелёная корона с надписью. Внутри периода марка почти не меняется, поэтому точнее датируют по форме, росписи и подписи живописца. Сами волны фабрика ставит и сегодня — без зелёного штампа они говорят о раннем предмете, только если на дне действительно ничего больше нет.",
+      "fakes_ru": null,
+      "confusions_ru": "По Хейдену, в 1773–1775 годах, до принятия знака, фарфор Мюллера марки не имел. Мягкий фарфор Фурнье (1760–1766) метили вензелем «F5» Фредерика V, а не волнами.",
+      "notes_ru": "Начало знака: Хейден (1918) — марка принята на первом собрании компании 1 мая 1775 года; Чафферс (1912) говорит о твёрдом фарфоре Мюллера с 1772 года, Бёртон и Хобсон (1909) — «1772 onwards». Год основания фабрики у самой фабрики и в Lex — 1775. Верхняя граница условная: волны ставятся до сих пор, но как единственный знак — до появления печатных зелёных корон (у фабрики: «Krone og ROYAL COPENHAGEN» с 1889). Таблица фабрики начинается с 1870 года и о ручной марке до 1870 года не говорит.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "hayden1918",
+          "locator": "глава II, раздел «The Origin of the Mark of the Three Blue Lines»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "It was decided that the trade-mark of the factory, according to the proposal of Queen Juliane Marie, should be three wavy lines, always marked in blue"
+        },
+        {
+          "source": "hayden1918",
+          "locator": "Table of marks, General",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "This mark has been used on all porcelain made at the Royal Copenhagen Factory, both with overglaze and underglaze painted decoration, since that date."
+        },
+        {
+          "source": "hayden1918",
+          "locator": "Table of marks, примечание",
+          "supports": [
+            "dating"
+          ],
+          "quote": "N.B.--From 1773-1775 the porcelain of the Copenhagen factory made by Müller bore no mark."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 549, Copenhagen (Hard paste)",
+          "supports": [
+            "description"
+          ],
+          "quote": "The mark is in blue, of three parallel wavy lines, signifying the Sound and the Great and Little Belts."
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 52, таблица Norway, Sweden, and Denmark, Copenhagen",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1772 onwards h.p. The mark represents the Three Belts."
+        },
+        {
+          "source": "vam_o307150",
+          "locator": "Marks and inscriptions; Brief description",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Three wavy lines, in underglaze blue"
+        },
+        {
+          "source": "vam_o278507",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "Three wavy lines and 'Z'"
+        },
+        {
+          "source": "dph",
+          "locator": "раздел «The trademarks development from 1775 to 1923»",
+          "supports": [
+            "years"
+          ],
+          "quote": "From 1775 the wavy lines were painted by hand, but in the 1870's Royal Copenhagen began to stamp and glaze the trademark."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: Хейден 1918 (Gutenberg) и Lex — знак с 1775 года; Чафферс 1912 и Бёртон 1909 (archive.org) — синие три волны, твёрдый фарфор с 1772; V&A O307150 (ок. 1780) и O278507 (ок. 1820) — волны под глазурью. Начало совпадает (1775, с оговоркой Чафферса/Бёртона о 1772), конец периода — вывод из таблицы фабрики о зелёных коронах с 1889 года.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "tri-volny-shtampom-pod-glazuryu",
+      "name_ru": "Три волны штампом под глазурью",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [],
+      "year_from": 1870,
+      "year_to": 1890,
+      "is_approximate": true,
+      "period_text": "около 1870 — 1890",
+      "confidence": "medium",
+      "placement_ru": "На дне, синей краской под глазурью; знак не нарисован кистью, а оттиснут штампом.",
+      "description_ru": "Те же три волнистые линии, что и в ранний период, но нанесённые штампом синей краской под глазурь. От ручной марки она отличается одинаковостью: линии ровные, одной длины и толщины, расстояния между ними постоянны, без дрожания кисти. Короны, надписи и зелёного цвета в этой марке нет — это переходный знак между рисованными волнами и печатными коронами с названием фабрики. На таблице самой фабрики он стоит первым и отнесён к 1870–1890 годам; торговцы датским фарфором повторяют то же: в 1870-х фабрика начала ставить знак штампом под глазурь.",
+      "dating_ru": "Ровные штампованные волны без зелёной короны и надписи указывают на 1870–1890 годы. Если рядом есть зелёный печатный знак с короной, предмет уже позже 1889 года. Отличить штамп от кисти удобнее всего в лупу: у штампа нет утолщений в начале и конце мазка.",
+      "fakes_ru": null,
+      "confusions_ru": "Легко спутать с аккуратно нарисованными от руки волнами раннего периода.",
+      "notes_ru": "Годы даёт только таблица фабрики («1870-1890 Stempel i blåt under glaseringen»); DPH повторяет её с оговоркой «Approximately» — это не независимое подтверждение.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "rc_backstamps",
+          "locator": "изображение «Royal Copenhagen Backstamps from 1870 - 1923», подпись к марке «1870-1890»",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "1870-1890 Stempel i blåt under glaseringen"
+        },
+        {
+          "source": "dph",
+          "locator": "раздел «The trademarks development from 1775 to 1923», пункт «Approximately 1870-1890»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Blue stamp, under glazing."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: таблица фабрики (royalcopenhagen.com) — 1870–1890; DPH — «Approximately 1870-1890», та же формулировка, вероятно по таблице фабрики. Музейного подтверждения не найдено.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "kpf-kjobenhavn-v-kruge",
+      "name_ru": "Круглый штамп «K.P.F. Kjøbenhavn»",
+      "inscription_text": "K.P.F. KJØBENHAVN",
+      "inscription_translation_ru": "K.P.F. — по-видимому, сокращение названия фабрики; Kjøbenhavn — Копенгаген в старом написании",
+      "inscription_translit": "K.P.F. Kjobenhavn",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "purple",
+        "red"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1887,
+      "year_to": 1892,
+      "is_approximate": false,
+      "period_text": "1887 — 1892",
+      "confidence": "medium",
+      "placement_ru": "На дне, поверх глазури, фиолетовой или красной краской, обычно вместе с синими волнами под глазурью.",
+      "description_ru": "Круглый печатный штамп: по окружности — буквы «K. P. F.» сверху и старое написание названия города «KJØBENHAVN» снизу, в центре — три волнистые линии. Буквы «K. P. F.» источники не расшифровывают; по смыслу это сокращение названия фабрики. Штамп ставили поверх глазури фиолетовой или красной краской, а не зелёной под глазурью, как более поздние короны. Это единственная марка фабрики с городом в старой орфографии и без короны; она занимает короткий промежуток между штампованными волнами и печатными коронами 1889–1894 годов.",
+      "dating_ru": "Фиолетовый или красный круглый штамп с «KJØBENHAVN» относит предмет к 1887–1892 годам по таблице фабрики. Надглазурная краска стирается, поэтому штамп может быть едва виден — ищите остатки круга вокруг синих волн.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы — только таблица фабрики («1887-1892 Stempel i violet eller rød over glaseringen»); DPH повторяет («Stamp in purple or red on top of glazing»). Расшифровка «K.P.F.» как сокращения названия фабрики в источниках не дана прямо — выведена из изображения марки.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "rc_backstamps",
+          "locator": "изображение «Royal Copenhagen Backstamps from 1870 - 1923», подпись к марке «1887-1892»",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "1887-1892 Stempel i violet eller rød over glaseringen"
+        },
+        {
+          "source": "dph",
+          "locator": "раздел «The trademarks development from 1775 to 1923», пункт «1887-1892»",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Stamp in purple or red on top of glazing."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: таблица фабрики — 1887–1892, фиолетовый или красный поверх глазури; DPH — то же. Музейного предмета с этой маркой не найдено.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "korona-denmark-v-kruge-eksport",
+      "name_ru": "Корона в круге с «DENMARK» (экспорт в США)",
+      "inscription_text": "DENMARK",
+      "inscription_translation_ru": "Дания",
+      "inscription_translit": null,
+      "mark_type": "overglaze_print",
+      "colors": [
+        "red",
+        "green"
+      ],
+      "motifs": [
+        "crown"
+      ],
+      "year_from": 1892,
+      "year_to": 1892,
+      "is_approximate": true,
+      "period_text": "около 1892 года",
+      "confidence": "medium",
+      "placement_ru": "На дне, поверх глазури, красной или зелёной краской; синие волны — под глазурью.",
+      "description_ru": "Круглый печатный штамп: в центре корона над тремя волнами, по нижней дуге — слово «DENMARK» по-английски. Его ставили поверх глазури красной или зелёной краской на вещи, предназначенные для вывоза, — по таблице фабрики, по просьбе из Соединённых Штатов. Английское «DENMARK» здесь появляется раньше, чем в обычных марках: в штампах 1894–1900 годов страна написана по-датски — «DANMARK». От круглого штампа «K.P.F. Kjøbenhavn» эту марку отличают корона и название страны вместо города.",
+      "dating_ru": "По таблице фабрики знак относится к 1892 году и связан с экспортом в США. Для датировки он указывает на начало 1890-х; английское «DENMARK» в круглой рамке поверх глазури не встречается в обычных марках 1894–1922 годов.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с маркой «корона и DENMARK» 1923 года — та печаталась зелёным под глазурью и без круглой рамки.",
+      "notes_ru": "Таблица фабрики: «1892 Stempel i rød eller grøn over glaseringen, anvendt efter anmodning fra USA for eksportvarer»; DPH повторяет. Долго ли применялся штамп после 1892 года, источники не говорят — период условный.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "rc_backstamps",
+          "locator": "изображение «Royal Copenhagen Backstamps from 1870 - 1923», подпись к марке «1892»",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "1892 Stempel i rød eller grøn over glaseringen, anvendt efter anmodning fra USA for eksportvarer"
+        },
+        {
+          "source": "dph",
+          "locator": "раздел «The trademarks development from 1775 to 1923», пункт «1892»",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Stamp in red or green on top of glazing. Used for export items by request from the US."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: таблица фабрики и DPH — 1892, экспорт по просьбе из США; независимого (музейного) подтверждения нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "korona-royal-copenhagen-zelenaya",
+      "name_ru": "Корона и «ROYAL COPENHAGEN» зелёным под глазурью",
+      "inscription_text": "ROYAL COPENHAGEN",
+      "inscription_translation_ru": "Королевский Копенгаген",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "green",
+        "blue"
+      ],
+      "motifs": [
+        "crown"
+      ],
+      "year_from": 1889,
+      "year_to": 1922,
+      "is_approximate": true,
+      "period_text": "1889 — около 1922",
+      "confidence": "high",
+      "placement_ru": "На дне: сверху — зелёный печатный штамп под глазурью, ниже — синие волны, часто с номером живописца и номером модели.",
+      "description_ru": "Печатный зелёный штамп под глазурью: корона, над ней дугой «ROYAL», под ней дугой «COPENHAGEN»; страны в надписи нет. Ниже штампа — обычные синие волны, нарисованные или оттиснутые отдельно. У Грессе (1919) этот знак нарисован первым в группе «с 1885 года по сей день». В собрании V&A он стоит на предметах, датированных около 1900, около 1902 и около 1920 года, и всякий раз описан как «printed in green». Это первая марка, где английское название фабрики стало частью знака; именно её позже дополнят словом «DENMARK».",
+      "dating_ru": "Корона с «ROYAL COPENHAGEN» без слова «DENMARK» указывает на 1889 — начало 1920-х годов. Начиная с 1923 года к надписи добавлено «DENMARK», а с 1935-го над буквами появляются датирующие точки; их отсутствие при наличии «DENMARK» — 1923–1934.",
+      "fakes_ru": null,
+      "confusions_ru": "В тот же период (1894–1900) параллельно ставили корону с «DANMARK» по-датски — это другая марка. Близка к марке 1923–1934 годов, но у той под короной добавлено «DENMARK».",
+      "notes_ru": "Таблица фабрики: «1889-1922 Krone og ROYAL COPENHAGEN stempel i grøn under glaseringen, blåt bølgemærke»; DPH: «From 1889 to approx. 1922». Грессе (1919, по Хейдену 1912) — в группе «1885 bis jetzt», без отдельных годов. V&A: O167384 (ок. 1900), O167395 (ок. 1902), O167628 (ок. 1920), O167327 (форма 1898, глазурь 1902–1904) — везде «'ROYAL COPENHAGEN' and a crown», зелёным.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "rc_backstamps",
+          "locator": "изображение «Royal Copenhagen Backstamps from 1870 - 1923», подпись к марке «1889-1922»",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "1889-1922 Krone og ROYAL COPENHAGEN stempel i grøn under glaseringen, blåt bølgemærke"
+        },
+        {
+          "source": "vam_o167395",
+          "locator": "Marks and inscriptions; Brief description",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Plate, porcelain with impressed and painted decoration in underglaze blue, designed by Arnold Krog, manufactured by Royal Copenhagen, Denmark, ca. 1902."
+        },
+        {
+          "source": "vam_o167395",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "'ROYAL COPENHAGEN' around a crown"
+        },
+        {
+          "source": "vam_o167628",
+          "locator": "Marks and inscriptions; Brief description",
+          "supports": [
+            "years"
+          ],
+          "quote": "Vase, porcelain with painted decoration in uderglaze colours, painted by Thyra Manicus-Hansen, made by Royal Copenhagen, Denmark, ca. 1920."
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 223, таблица «Dänisches Porzellan (Kopenhagen)», № 32 под заголовком «1885 bis jetzt»",
+          "supports": [
+            "description"
+          ],
+          "quote": "1885 bis jetzt"
+        },
+        {
+          "source": "dph",
+          "locator": "раздел «The trademarks development from 1775 to 1923», пункт «From 1889 to approx. 1922»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Crown and ROYAL COPENHAGEN stamp in green under the glazing together with a blue waves trademark."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: таблица фабрики (1889–1922) и предметы V&A с этой маркой, датированные ок. 1900, ок. 1902 и ок. 1920 — совпадают; Грессе 1919 рисует знак в группе с 1885 года. Начало 1889 подтверждает только фабрика (и DPH вслед за ней).",
+      "outside_active_years": null
+    },
+    {
+      "slug": "korona-danmark-zelenaya",
+      "name_ru": "Корона и «DANMARK» зелёным под глазурью",
+      "inscription_text": "DANMARK",
+      "inscription_translation_ru": "Дания",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "green",
+        "blue"
+      ],
+      "motifs": [
+        "crown"
+      ],
+      "year_from": 1894,
+      "year_to": 1900,
+      "is_approximate": false,
+      "period_text": "1894 — 1900",
+      "confidence": "high",
+      "placement_ru": "На дне: зелёный печатный штамп под глазурью, под ним — синие волны, нарисованные отдельно, часто с номером живописца.",
+      "description_ru": "Небольшая корона, под ней три волны, и вокруг нижней части дугой — слово «DANMARK» в датском написании. Весь штамп печатный, зелёный, под глазурью; рядом отдельно стоят синие волны фабрики. У Грессе (1919) этот знак изображён под № 33 в группе «с 1885 года». В V&A он описан на тарелке Арнольда Крога около 1894–1895 годов и на вазе с кристаллической глазурью 1898–1900 годов. От круглого экспортного штампа 1892 года отличается и цветом под глазурью, и датским «DANMARK» вместо английского «DENMARK».",
+      "dating_ru": "Корона с «DANMARK» по-датски указывает на 1894–1900 годы. В эти же годы шла и марка с «ROYAL COPENHAGEN», поэтому датская надпись сужает датировку точнее: такой предмет сделан в последние годы XIX века.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с маркой 1923 года, где под короной — «DENMARK» по-английски.",
+      "notes_ru": "Таблица фабрики: «1894-1900 Krone og DANMARK stempel i grøn under glaseringen, blåt bølgemærke»; DPH — то же. V&A O167282 (тарелка ок. 1894–1895): «'DANMARK' and a crown», «Printed in green»; V&A O167292 (ваза, форма 1896, изготовление 1898–1900): «A crown / 'DANMARK'», зелёным. Грессе (1919) — № 33 в группе «1885 bis jetzt».",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "rc_backstamps",
+          "locator": "изображение «Royal Copenhagen Backstamps from 1870 - 1923», подпись к марке «1894-1900»",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "1894-1900 Krone og DANMARK stempel i grøn under glaseringen, blåt bølgemærke"
+        },
+        {
+          "source": "vam_o167282",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "'DANMARK' and a crown"
+        },
+        {
+          "source": "vam_o167282",
+          "locator": "Brief description",
+          "supports": [
+            "years"
+          ],
+          "quote": "Plate, porcelain with moulded decoration painted in underglaze blue, designed by Arnold Krog, manufactured by Royal Copenhagen, Denmark, ca. 1894-1895."
+        },
+        {
+          "source": "vam_o167292",
+          "locator": "Brief description",
+          "supports": [
+            "years"
+          ],
+          "quote": "Vase, porcelain with yellow crystalline glaze, shaped designed by Arnold Krog, glaze by Valdemar Engelhardt, manufactured by Royal Copenhagen, Denmark, 1898-1900."
+        },
+        {
+          "source": "vam_o167292",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "A crown / 'DANMARK'"
+        },
+        {
+          "source": "dph",
+          "locator": "раздел «The trademarks development from 1775 to 1923», пункт «1894-1900»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Stamp in green under the glazing. Crown and DANMARK together with blue waves."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: таблица фабрики (1894–1900) и два предмета V&A, датированные ок. 1894–1895 и 1898–1900, — совпадают; DPH повторяет таблицу фабрики.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "korona-nad-volnami-yuliana-mariya",
+      "name_ru": "Корона над волнами от руки (фарфор «Юлиана Мария»)",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "crown"
+      ],
+      "year_from": 1905,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "с 1905 года",
+      "confidence": "medium",
+      "placement_ru": "На дне, синей краской под глазурью, кистью.",
+      "description_ru": "Корона, нарисованная кистью синим под глазурью, прямо над тремя волнами; надписи нет. По таблице фабрики эту марку ставили на фарфор «Юлиана Мария» — так фабрика называет повторения моделей XVIII века, то есть времени основания при вдовствующей королеве Юлиане Марии. У Грессе (1919) корона над волнами изображена под № 34 среди марок с 1885 года, отдельно от печатных зелёных штампов. Ручная синяя корона без зелёного штампа и без названия фабрики выделяет эти вещи среди обычной продукции того же времени.",
+      "dating_ru": "Марка не означает, что предмет XVIII века: это знак поздних повторений старых моделей, по таблице фабрики — с 1905 года. Время изготовления точнее определяют по сопутствующим знакам и номерам.",
+      "fakes_ru": null,
+      "confusions_ru": "Из-за короны и ручной росписи вещь легко принять за раннюю; ранний фарфор фабрики короны в марке не имеет.",
+      "notes_ru": "Таблица фабрики: «1905 Håndmalet mærke i blå under glaseringen, anvendt for Juliane Marie porcelæn (oprindeligt på gengivelser af det 18. århundredes modeller)». DPH пересказывает иначе — «re-productions of 1800's-models», то есть XIX века; на сайте фабрики — XVIII век. Грессе (1919) даёт корону над волнами (№ 34) в группе «1885 bis jetzt», без отдельной даты. Конечная дата не названа.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "rc_backstamps",
+          "locator": "изображение «Royal Copenhagen Backstamps from 1870 - 1923», подпись к марке «1905»",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "1905 Håndmalet mærke i blå under glaseringen, anvendt for Juliane Marie porcelæn (oprindeligt på gengivelser af det 18. århundredes modeller)"
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 223, таблица «Dänisches Porzellan (Kopenhagen)», № 34 под заголовком «1885 bis jetzt»",
+          "supports": [
+            "description"
+          ],
+          "quote": "1885 bis jetzt"
+        },
+        {
+          "source": "dph",
+          "locator": "раздел «The trademarks development from 1775 to 1923», пункт «From 1905»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Handpainted trademark in blue under the glazing. Used for Juliane Marie porcelain (original on re-productions of 1800's-models)."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: таблица фабрики — с 1905, повторения моделей XVIII века; DPH — тот же год, но «1800's-models» (расхождение в веке); Грессе 1919 — знак существовал до 1919 года.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "korona-denmark-zelenaya",
+      "name_ru": "Корона и «DENMARK» зелёным под глазурью",
+      "inscription_text": "DENMARK",
+      "inscription_translation_ru": "Дания",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "green",
+        "blue"
+      ],
+      "motifs": [
+        "crown"
+      ],
+      "year_from": 1923,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "с 1923 года",
+      "confidence": "medium",
+      "placement_ru": "На дне: зелёный печатный штамп под глазурью, под ним — синие волны.",
+      "description_ru": "Небольшая корона, под ней дугой — «DENMARK» по-английски; штамп печатный, зелёный, под глазурью, рядом — синие волны фабрики. Рисунок близок к марке 1894–1900 годов, но страна написана уже по-английски, а не по-датски. Таблица фабрики ставит этот знак отдельной строкой под 1923 годом, рядом с большим штампом «ROYAL COPENHAGEN DENMARK», который появился в тот же год. Название фабрики в эту марку не входит, только корона и страна; в остальном набор знаков на дне тот же — зелёный штамп сверху, синие волны и номер живописца ниже.",
+      "dating_ru": "Корона с «DENMARK» без названия фабрики появляется с 1923 года. Если надпись датская («DANMARK»), предмет относится к 1894–1900 годам.",
+      "fakes_ru": null,
+      "confusions_ru": "Главная ошибка — спутать «DENMARK» (с 1923) и «DANMARK» (1894–1900): различие в одной букве.",
+      "notes_ru": "Таблица фабрики: «1923 Krone og DENMARK stempel i grøn under glaseringen, blåt bølgemærke»; DPH — «1923 … Crown and DENMARK stamped in green under the glazing». Сколько лет применялся этот вариант, источники не говорят.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "rc_backstamps",
+          "locator": "изображение «Royal Copenhagen Backstamps from 1870 - 1923», подпись к марке «1923»",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "1923 Krone og DENMARK stempel i grøn under glaseringen, blåt bølgemærke"
+        },
+        {
+          "source": "dph",
+          "locator": "раздел «The trademarks development from 1775 to 1923», пункт «1923»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Blue waves trademark. Crown and DENMARK stamped in green under the glazing."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: таблица фабрики и DPH — 1923; конечная дата нигде не названа, музейного подтверждения не найдено.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "korona-royal-copenhagen-denmark",
+      "name_ru": "Корона и «ROYAL COPENHAGEN DENMARK» без датирующей точки",
+      "inscription_text": "ROYAL COPENHAGEN DENMARK",
+      "inscription_translation_ru": "Королевский Копенгаген, Дания",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "green",
+        "blue"
+      ],
+      "motifs": [
+        "crown"
+      ],
+      "year_from": 1923,
+      "year_to": 1934,
+      "is_approximate": false,
+      "period_text": "1923 — 1934",
+      "confidence": "high",
+      "placement_ru": "На дне: зелёный печатный штамп под глазурью, ниже — синие волны и номер или инициалы живописца.",
+      "description_ru": "Печатный зелёный штамп под глазурью: корона, «ROYAL» дугой над ней, «COPENHAGEN» дугой под ней и ниже — «DENMARK». К марке 1889–1922 годов здесь добавлено название страны. Над и под буквами нет ни точек, ни чёрточек: датирующие отметки в этой рамке появятся только в 1935 году. В собрании V&A марка «ROYAL COPENHAGEN DENMARK» вокруг короны, напечатанная зелёным, описана на фигуре «Сюзанна» 1924 года. Этот же штамп с годовыми отметками остаётся основной маркой фабрики до 1984 года, поэтому важна проверка, есть ли над буквами точка.",
+      "dating_ru": "Штамп с «DENMARK» без точки над или под буквами указывает на 1923–1934 годы. Точка над буквой «ROYAL» или «COPENHAGEN» — уже 1935–1949, под буквой — 1950–1984.",
+      "fakes_ru": null,
+      "confusions_ru": "Стёртую или плохо пропечатанную точку легко не заметить — тогда предмет 1935–1984 годов ошибочно отнесут к 1923–1934.",
+      "notes_ru": "Таблица фабрики: «1923-1934 Krone og ROYAL COPENHAGEN DENMARK»; V&A O167641 (фигура 1924): «‘ROYAL COPENHAGEN DENMARK’ around a crown», «Printed in green». DPH пишет о «small trademark» с 1923 года.",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "rc_backstamps",
+          "locator": "изображение «Royal Copenhagen Backstamps from 1923 - 1985», подпись к марке «1923-1934»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1923-1934 Krone og ROYAL COPENHAGEN DENMARK"
+        },
+        {
+          "source": "vam_o167641",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "‘ROYAL COPENHAGEN DENMARK’ around a crown"
+        },
+        {
+          "source": "vam_o167641",
+          "locator": "Brief description",
+          "supports": [
+            "years"
+          ],
+          "quote": "Figure 'Suzannah', porcelain, the original modelled by Arno Malinowski, manufactured by Royal Copenhagen, Denmark, 1924."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: таблица фабрики (1923–1934) и V&A O167641 (1924, тот же штамп зелёным) — совпадают.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "tochka-nad-bukvoy",
+      "name_ru": "Штамп с точкой над буквой (годовая отметка)",
+      "inscription_text": "ROYAL COPENHAGEN DENMARK",
+      "inscription_translation_ru": "Королевский Копенгаген, Дания",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "green",
+        "blue"
+      ],
+      "motifs": [
+        "crown"
+      ],
+      "year_from": 1935,
+      "year_to": 1949,
+      "is_approximate": false,
+      "period_text": "1935 — 1949",
+      "confidence": "medium",
+      "placement_ru": "На дне: зелёный печатный штамп под глазурью с маленькой отметкой над одной из букв; ниже — синие волны.",
+      "description_ru": "Тот же зелёный штамп с короной и надписью «ROYAL COPENHAGEN DENMARK», но над одной буквой стоит маленькая точка или чёрточка — год изготовления. По таблице фабрики отметка идёт по буквам слова «ROYAL»: над «R» — 1935, над «O» — 1936, над «Y» — 1937, над «A» — 1938, над «L» — 1939; затем по буквам «COPENHAGEN»: над «C» — 1940 и далее до «N» — 1949. Так каждая буква верхней части надписи означает один год. Отметка крошечная и печатается тем же зелёным, поэтому её легко принять за дефект штампа.",
+      "dating_ru": "Найдите букву, над которой стоит точка, и сверьте с таблицей фабрики: R–O–Y–A–L — 1935–1939, C–O–P–E–N–H–A–G–E–N — 1940–1949. Если точка под буквой, это уже следующий период (1950–1984).",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с отметкой под буквой (1950–1984): у одной и той же буквы «R» точка сверху — 1935, снизу — 1950.",
+      "notes_ru": "Таблица фабрики: «1935-1949 Prik over et udvalgt bogstav i ROYAL eller COPENHAGEN» с ключом букв. DPH описывает то же как «small line» — «Since 1935 Royal Copenhagen have added a small line in the trademark». Распространённое мнение, что годовые отметки шли уже с 1894 года, ни таблица фабрики, ни DPH не подтверждают: по обоим система начинается в 1935 году.",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "rc_backstamps",
+          "locator": "изображение «Royal Copenhagen Backstamps from 1923 - 1985», подпись к марке «1935-1949»",
+          "supports": [
+            "years",
+            "description",
+            "dating"
+          ],
+          "quote": "1935-1949 Prik over et udvalgt bogstav i ROYAL eller COPENHAGEN"
+        },
+        {
+          "source": "rc_backstamps",
+          "locator": "изображение «Royal Copenhagen Backstamps from 1923 - 1985», таблица букв и годов (ROYAL / COPENHAGEN)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "R 1935 O 1936 Y 1937 A 1938 L 1939"
+        },
+        {
+          "source": "dph",
+          "locator": "раздел «The development from 1935»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Since 1935 Royal Copenhagen have added a small line in the trademark on almost every single piece of porcelain."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: таблица фабрики — 1935–1949, точка над буквой; DPH — с 1935 года, «small line», к 1949 году отметка дошла до «N». Музейного подтверждения ключа не найдено.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "tochka-pod-bukvoy",
+      "name_ru": "Штамп с точкой под буквой (годовая отметка)",
+      "inscription_text": "ROYAL COPENHAGEN DENMARK",
+      "inscription_translation_ru": "Королевский Копенгаген, Дания",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "green",
+        "blue"
+      ],
+      "motifs": [
+        "crown"
+      ],
+      "year_from": 1950,
+      "year_to": 1984,
+      "is_approximate": false,
+      "period_text": "1950 — 1984",
+      "confidence": "medium",
+      "placement_ru": "На дне: зелёный печатный штамп под глазурью с маленькой отметкой под одной из букв; ниже — синие волны с номером живописца.",
+      "description_ru": "Зелёный штамп с короной и надписью «ROYAL COPENHAGEN DENMARK», у которого годовая отметка — точка или чёрточка — стоит под буквой. Ключ по таблице фабрики: под буквами «ROYAL» — 1950–1954, под буквами «DENMARK» — 1955–1961, под буквами «COPENHAGEN» — 1962–1983; с конца 1960-х одна буква означает уже несколько лет (под «G» — 1969–1973, под «E» — 1974–1978, под последним «N» — 1979–1983). В остальном рисунок штампа тот же, что и в 1923–1949 годах.",
+      "dating_ru": "Найдите букву с точкой снизу: R–O–Y–A–L — 1950–1954, D–E–N–M–A–R–K — 1955–1961, C–O–P–E–N–H–A — 1962–1968, затем G — 1969–1973, E — 1974–1978, N — 1979–1983. После 1984 года система снова меняется.",
+      "fakes_ru": null,
+      "confusions_ru": "У одной и той же буквы отметка сверху и снизу даёт разные годы (R сверху — 1935, снизу — 1950).",
+      "notes_ru": "Таблица фабрики: «1950-1984 Prik under et udvalgt bogstav i ROYAL, COPENHAGEN eller DENMARK» с ключом; последняя строка ключа — 1979–1983, а заголовок периода — до 1984. DPH: с 1950 года отметка ставится под буквами: под «N» в DENMARK — 1957, под «G» в COPENHAGEN — 1969–1974. У DPH период под «G» — 1969–1974, у фабрики — 1969–1973. Снимок с Commons (рождественская тарелка 1958 года) описан как штамп с подчёркнутой «M» — это совпадает с ключом фабрики (M в DENMARK — 1958).",
+      "sort_order": 110,
+      "sources": [
+        {
+          "source": "rc_backstamps",
+          "locator": "изображение «Royal Copenhagen Backstamps from 1923 - 1985», подпись к марке «1950-1984»",
+          "supports": [
+            "years",
+            "description",
+            "dating"
+          ],
+          "quote": "1950-1984 Prik under et udvalgt bogstav i ROYAL, COPENHAGEN eller DENMARK"
+        },
+        {
+          "source": "rc_backstamps",
+          "locator": "изображение «Royal Copenhagen Backstamps from 1923 - 1985», таблица букв и годов (DENMARK)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "D 1955 E 1956 N 1957 M 1958 A 1959 R 1960 K 1961"
+        },
+        {
+          "source": "dph",
+          "locator": "раздел «The additions from 1950»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "In 1949 the small line had moved all the way from R to N in ROYAL COPENHAGEN, thus the small line was placed below the letters from 1950"
+        },
+        {
+          "source": "dph",
+          "locator": "раздел «The additions from 1950», примеры",
+          "supports": [
+            "dating"
+          ],
+          "quote": "When the line is below the G in COPENHAGEN we have the period 1969-1974."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: таблица фабрики (1950–1984, ключ букв) и DPH (с 1950 под буквами) — совпадают, кроме границы под «G» (1969–1973 у фабрики, 1969–1974 у DPH).",
+      "outside_active_years": null
+    },
+    {
+      "slug": "otmetki-nad-dvumya-bukvami-s-1985",
+      "name_ru": "Штамп с отметками над двумя буквами (с 1985)",
+      "inscription_text": "ROYAL COPENHAGEN DENMARK",
+      "inscription_translation_ru": "Королевский Копенгаген, Дания",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "green",
+        "blue"
+      ],
+      "motifs": [
+        "crown"
+      ],
+      "year_from": 1985,
+      "year_to": null,
+      "is_approximate": false,
+      "period_text": "с 1985 года",
+      "confidence": "medium",
+      "placement_ru": "На дне: зелёный печатный штамп с короной, ниже — синие волны.",
+      "description_ru": "С 1985 года — в год, когда фабрика официально приняла датское имя Royal Copenhagen, — годовая отметка ставится уже над парой букв, а сами отметки обозначают пятилетние или семилетние периоды. По таблице фабрики: «RO» — 1985–1991, «RY» — 1992–1999, «RA» — 2000–2004, «RL» — 2005–2009, «RC» — 2010–2014, затем снова «RO» — 2015–2019, «RP» — 2020–2024, «RE» — 2025–2029. Рисунок штампа с короной и волнами остаётся прежним; меняется только число и положение крошечных отметок. Такие вещи относятся к современному производству.",
+      "dating_ru": "Две отметки над буквами указывают на производство после 1985 года; пару букв сверяют с таблицей фабрики. Пара «RO» встречается дважды (1985–1991 и 2015–2019), поэтому её различают по другим признакам — форме штампа, модели, номерам.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Таблица фабрики: «1985- Prik over et/to udvalgt(e) bogstaver i ROYAL eller under COPENHAGEN» и ключ пар букв; DPH: «From 1985 two small lines were employed to indicate the year of production». Lex: в 1985 году фабрика сменила датское название на Royal Copenhagen. Повтор «RO» у фабрики (1985–1991 и 2015–2019) — так в таблице.",
+      "sort_order": 120,
+      "sources": [
+        {
+          "source": "rc_backstamps",
+          "locator": "изображение «Royal Copenhagen Backstamps from 1923 - 1985», подпись к марке «1985–»",
+          "supports": [
+            "years",
+            "description",
+            "dating"
+          ],
+          "quote": "1985- Prik over et/to udvalgt(e) bogstaver i ROYAL eller under COPENHAGEN"
+        },
+        {
+          "source": "rc_backstamps",
+          "locator": "изображение «Royal Copenhagen Backstamps from 1923 - 1985», таблица букв и годов (с 1985)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "RO 1985-1991 RY 1992-1999 RA 2000-2004 RL 2005-2009 RC 2010-2014 RO 2015-2019 RP 2020-2024 RE 2025-2029"
+        },
+        {
+          "source": "dph",
+          "locator": "раздел «The trademark from 1985 until now»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "From 1985 two small lines were employed to indicate the year of production."
+        },
+        {
+          "source": "lex",
+          "locator": "вводная часть, фактабокс «Fra 1985»",
+          "supports": [
+            "years"
+          ],
+          "quote": "I 1985 ændrede fabrikken sit danske navn til Royal Copenhagen."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: таблица фабрики и DPH — с 1985 года две отметки; Lex — переименование в 1985 году.",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": [
+    {
+      "mark_slug": "tochka-pod-bukvoy",
+      "file_page_url": "https://commons.wikimedia.org/wiki/File:Royal_Copenhagen_Christmas_Plate_1958_Underside.jpg",
+      "author": "Michael Voss",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0"
+    }
+  ]
+}
