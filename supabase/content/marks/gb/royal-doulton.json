@@ -1,0 +1,1125 @@
+{
+  "maker": {
+    "slug": "royal-doulton",
+    "name_ru": "Doulton / Royal Doulton (Долтон, Ройал Долтон)",
+    "name_original": "Doulton & Co.; Royal Doulton",
+    "kind": "factory",
+    "country_code": "GB",
+    "city": "Лондон (Ламбет); Бёрслем",
+    "active_from": 1815,
+    "active_to": null
+  },
+  "history_ru": "## Ламбет: каменная масса\nНачало фирме положило партнёрство 1815 года в Ламбете, на южном берегу Темзы в Лондоне: в небольшую гончарню вошли Джон Долтон, Джон Уоттс и Марта Джонс. В 1820 году Марта Джонс вышла из дела, и фирма стала называться «Doulton & Watts». Первые десятилетия это было производство соляной каменной массы (stoneware) — бутылей, фляг, кувшинов, химической посуды, позже канализационных труб и санитарной керамики. Фарфора в Ламбете не делали: всё, что маркировано «Doulton & Watts» или «Doulton Lambeth», — каменная масса, терракота или фаянс.\n\n## Doulton & Co. и художественная керамика\nПосле ухода Уоттса (Музей науки называет 1854 год, справочник Стива Бёркса — 1853) дело перешло к семье Долтон и стало называться «Doulton & Co.». С конца 1860-х Генри Долтон начал выпускать художественную каменную массу с росписью и процарапанным рисунком: работали выпускники соседней Ламбетской школы искусств, у каждого — своя монограмма на дне, часто рядом с годом изготовления. Уильям Чаффер в справочнике 1912 года пишет, что в 1872 году фирма занялась более тонким изделием — «ламбетским фаянсом», расписанным по утильному черепку, а затем ввела ещё несколько линий со своими знаками: «импасто» (1879), «силикон» (1881), «марктери» (1887).\n\n## Бёрслем: фаянс и костяной фарфор\nВ 1877 году Генри Долтон вошёл в дело неудачливой фабрики Pinder, Bourne & Co. на Найл-стрит в Бёрслеме (Стаффордшир); с 1882 года она работает под именем Doulton & Co. По данным Музея Виктории и Альберта, через два года, в 1884-м, к фаянсу добавился фарфор — английский костяной фарфор. Поэтому столовая посуда и фигурки с маркой «Doulton Burslem» и позже «Royal Doulton» бывают и фаянсовыми, и фарфоровыми — материал определяют по черепку, а не по марке. В 1899 году фирма стала акционерным обществом (Музей науки называет 1898 год).\n\n## Royal Doulton\nВ 1901 году король Эдуард VII дал фирме королевский патент (Royal Warrant), и с этого времени на изделиях появляется название «Royal Doulton» и знак со львом на короне. С 1913 года фигурки Бёрслема получают номера серии HN — по инициалам Гарри Никсона, руководителя живописного отделения. Ламбетская мастерская художественной каменной массы закрылась в 1956 году; производство в Бёрслеме продолжалось до апреля 2005 года, когда фабрику на Найл-стрит закрыли, а выпуск марок Royal Doulton перенесли на заводы группы Waterford Wedgwood, большей частью за границей.\n\n## Что важно для датировки\nМарки Долтона меняются по ясным вехам: название партнёров «Doulton & Watts», затем «Doulton Lambeth» с годом в оттиске, бёрслемская розетка из четырёх букв D, корона над ней (с 1886 года по поздним справочникам), слово «England» (после 1891 года), «Royal Doulton» и лев на короне (с 1901–1902), а с 1928 года — маленькое число у марки, к которому прибавляют 1927. Слова «Made in England» и номера регистрации рисунка (Rd No) уточняют дату.",
+  "history_sources": [
+    {
+      "source": "smg",
+      "locator": "Biography, хронология",
+      "supports": [
+        "history"
+      ],
+      "quote": "1820- Martha Jones retires, partnership dissolved and firm renamed Doulton & Watts."
+    },
+    {
+      "source": "smg",
+      "locator": "Biography, хронология",
+      "supports": [
+        "history"
+      ],
+      "quote": "1854- John Watts retires and the Doulton family join assets to form Doulton & Co."
+    },
+    {
+      "source": "thepotteries",
+      "locator": "вводный раздел",
+      "supports": [
+        "history"
+      ],
+      "quote": "Doulton began as a partnership between John Doulton, Martha Jones, and John Watts, at a factory in Lambeth, London in 1815."
+    },
+    {
+      "source": "thepotteries",
+      "locator": "вводный раздел",
+      "supports": [
+        "history"
+      ],
+      "quote": "The company took on the Doulton name in 1853 when John, and his son Henry, established themselves as makers of fine English stoneware. Manufacturing continued here until 1956."
+    },
+    {
+      "source": "thepotteries",
+      "locator": "вводный раздел",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1877 Henry Doulton became a partner in a failing pottery company: Pinder, Bourne and Co at Nile Street in Burslem."
+    },
+    {
+      "source": "thepotteries",
+      "locator": "вводный раздел",
+      "supports": [
+        "history"
+      ],
+      "quote": "The name of Pinder, Bourne & Co. continued to be used until 1882 when it became Doulton & Co."
+    },
+    {
+      "source": "thepotteries",
+      "locator": "вводный раздел",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1899 the business was incorporated as Doulton & Co. Ltd."
+    },
+    {
+      "source": "thepotteries",
+      "locator": "вводный раздел, о закрытии Найл-стрит",
+      "supports": [
+        "history"
+      ],
+      "quote": "In April 2005 manufacturing at the Nile Street works ceased and production of the Royal Doulton, Minton and Royal Albert brands was transferred to factories of the Waterford Wedgwood group - most of which were overseas."
+    },
+    {
+      "source": "vam_ellen_terry",
+      "locator": "Summary",
+      "supports": [
+        "history"
+      ],
+      "quote": "They moved to Burslem in The Potteries in 1882, added porcelain to their production two years later and were granted a Royal Warrant in 1901."
+    },
+    {
+      "source": "vam_pickwick",
+      "locator": "Summary",
+      "supports": [
+        "history"
+      ],
+      "quote": "HN numbers were added to Royal Doulton wares from 1913. The initals stood for Harry Nixon, the artist and designer who was head of the firm's painting department."
+    },
+    {
+      "source": "vam_pickwick",
+      "locator": "Summary",
+      "supports": [
+        "history"
+      ],
+      "quote": "The Lambeth factory closed in 1956."
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 902 (кадр page/n939)",
+      "supports": [
+        "history"
+      ],
+      "quote": "In the year 1872 Messrs. Doulton turned their attention to a finer quality of ware, which in its “biscuit” state was submitted to the artist."
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 901 (кадр page/n938)",
+      "supports": [
+        "history"
+      ],
+      "quote": "About 1856 a school of art was instituted at Lambeth, which, under the superintendence of Mr. Sparkes, kept on steadily increasing in usefulness"
+    },
+    {
+      "source": "gorringes",
+      "locator": "Backstamps and trademarks, 1928 - c.1936",
+      "supports": [
+        "history"
+      ],
+      "quote": "From 1928 - circa 1936, the introduction of a number was included in Royal Doulton marks, with 1 relating to 1928, 2 to 1929 and so on sequentially until the number 30 in 1957."
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 901 (кадр page/n938)",
+      "supports": [
+        "history"
+      ],
+      "quote": "The results were some vases and jugs of ornamental form and character which were sent to the Paris Exhibition in 1867."
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 903 (кадр page/n940)",
+      "supports": [
+        "history"
+      ],
+      "quote": "another entirely distinct ware, termed “Doulton impasto” ware. This was introduced in 1879"
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 903 (кадр page/n940)",
+      "supports": [
+        "history"
+      ],
+      "quote": "Silicon Ware. Coloured vitreous stoneware in grey, buff, brown, and black, was introduced in 1881."
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 904 (кадр page/n941)",
+      "supports": [
+        "history"
+      ],
+      "quote": "Marqueterie Ware. Produced with sections of parti-coloured clays of semi-geometrical designs ingrained through the mass, in effect not unlike wood marqueterie. Introduced in 1887."
+    },
+    {
+      "source": "vam_ellen_terry",
+      "locator": "Summary",
+      "supports": [
+        "history"
+      ],
+      "quote": "Royal Doulton began in Lambeth, London, in 1815 when John Doulton manufactured ceramic items such as stoneware bottles and sewer pipes."
+    }
+  ],
+  "sources": [
+    {
+      "key": "chaffers",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain (14th ed.)",
+      "author": "William Chaffers",
+      "year": 1912,
+      "publisher": "Reeves & Turner, London; скан Internet Archive",
+      "url": "https://archive.org/details/marksmonogra00chaf",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "burton_hobson",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "William Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan, London; скан Internet Archive",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "smg",
+      "title": "Doulton & Co. Limited",
+      "author": null,
+      "year": null,
+      "publisher": "Science Museum Group Collection",
+      "url": "https://collection.sciencemuseumgroup.org.uk/people/cp31798",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "thepotteries",
+      "title": "Doulton & Co (Ltd) — Royal Doulton — Doulton Fine China Ltd",
+      "author": "Steve Birks",
+      "year": null,
+      "publisher": "thepotteries.org",
+      "url": "https://www.thepotteries.org/allpotters/356.htm",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "gorringes",
+      "title": "Guide to Royal Doulton",
+      "author": null,
+      "year": null,
+      "publisher": "Gorringe's (аукционный дом, Льюис)",
+      "url": "https://www.gorringes.co.uk/news/guide-royal-doulton",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "antique_marks",
+      "title": "Doulton Marks",
+      "author": null,
+      "year": null,
+      "publisher": "antique-marks.com",
+      "url": "https://antique-marks.com/doulton-marks.html",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "vam_ellen_terry",
+      "title": "Figurine of Ellen Terry as Queen Katherine (HN 379)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O118771/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_pickwick",
+      "title": "Figurine of Mr Pickwick (HN 556)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O116880/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_reform_flask",
+      "title": "Flask, Doulton & Watts, ca. 1832",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O150193/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_pistol_flask",
+      "title": "Pistol flask, Doulton & Watts, ca. 1845",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O150196/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_barlow_jug",
+      "title": "Jug, Arthur B. Barlow, Doulton & Co., Lambeth, 1872",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O151682/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_tinworth_jug",
+      "title": "Jug, George Tinworth, Doulton & Co., Lambeth, 1874",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O11440/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_oval_jug",
+      "title": "Jug, Doulton & Co., Lambeth, 1873–1876",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O151439/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_capes_vase",
+      "title": "Vase, Mary Capes, Doulton Lambeth Faience, 1879",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O11123/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_thatcher_vase",
+      "title": "Vase, Ann Euphemia Thatcher, Doulton Lambeth, 1878",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1459943/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_burslem_plate",
+      "title": "Plate on a Doulton Burslem blank, 1883",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1459945/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_jubilee_mug",
+      "title": "Mug, Queen Victoria Jubilee, Doulton Burslem, 1887",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O151457/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_irving",
+      "title": "Figurine of Henry Irving as Cardinal Wolsey, bone china, ca. 1900",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O121659/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_mug_1902",
+      "title": "Mug, Royal Doulton, 1902",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O172846/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_pope_vase",
+      "title": "Vase, Francis C. Pope, Lambeth, 1905",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O151750/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_persian",
+      "title": "Vase, 'Persian ware', Royal Doulton, Burslem, about 1920–22",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1459964/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_pomona",
+      "title": "Figure 'Pomona', John Broad, Doulton Lambeth, about 1912",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1459968/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_toby",
+      "title": "Toby jug, Harry Simeon, Doulton Lambeth, 1912–1930",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O151747/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_barleycorn",
+      "title": "Character jug 'John Barleycorn', Royal Doulton, 1934",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1260593/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_cup_7",
+      "title": "Cup and saucer, Royal Doulton, bone china, 1920s",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O171466/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_utility",
+      "title": "'Utility' dish, Doulton, Burslem, ca. 1945",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O172570/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "doulton-and-watts-lambeth-pottery",
+      "name_ru": "«Doulton & Watts / Lambeth Pottery» в массе",
+      "inscription_text": "DOULTON & WATTS LAMBETH POTTERY LONDON",
+      "inscription_translation_ru": "«Долтон и Уоттс, Ламбетская гончарня, Лондон»",
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1820,
+      "year_to": 1858,
+      "is_approximate": true,
+      "period_text": "1820-е — 1850-е годы",
+      "confidence": "low",
+      "placement_ru": "Оттиснута в сырой массе — на плечике или у дна фляги, бутыли, кувшина; иногда вписана в рельефную табличку.",
+      "description_ru": "Самый ранний тип клейма фирмы — не рисунок, а имена партнёров, вдавленные в сырую каменную массу штампом. Надпись идёт в одну или несколько строк: «DOULTON & WATTS», «LAMBETH POTTERY», «LONDON», иногда с адресом мастерской «15 High Street Lambeth», как на фляге «Reform Cordial» начала 1830-х годов из Музея Виктории и Альберта. Ставилась на утилитарную соляную каменную массу буро-жёлтого цвета: бутыли для спиртного, фигурные фляги, кувшины, химическую посуду. Эмблемы — розетки, короны, льва — ещё нет. Фарфора с этой маркой не бывает: в Ламбете тогда делали только каменную массу.",
+      "dating_ru": "Имя Уоттса в клейме указывает на время партнёрства — от 1820 года до середины 1850-х. Нижнюю границу ставит переименование фирмы в 1820 году, верхнюю справочники называют по-разному: Бёртон и Хобсон (1909) — 1858, Музей науки — 1854, когда Уоттс вышел из дела. Внутри периода точнее датирует содержание надписи (политические фляги, адрес) и форма предмета.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы расходятся. Бёртон и Хобсон (1909, с. 106): «Doulton & Watts … 1820-58 … stoneware». Справочник antique-marks.com даёт 1827–1858. Музей науки: в 1820 году фирма названа Doulton & Watts, в 1854-м Уоттс вышел из дела и образовано Doulton & Co.; thepotteries.org — имя Doulton принято в 1853 году. Чаффер (с. 900) пишет, что Джеймс Уоттс умер в 1858 году, — возможно, отсюда верхняя граница 1858. Взяты 1820–1858 как приблизительные.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "burton_hobson",
+          "locator": "с. 106, таблица «Lambeth» (кадр page/n123)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Lambeth 1820-58 stoneware"
+        },
+        {
+          "source": "smg",
+          "locator": "Biography, 1820 и 1854",
+          "supports": [
+            "years"
+          ],
+          "quote": "1820- Martha Jones retires, partnership dissolved and firm renamed Doulton & Watts."
+        },
+        {
+          "source": "antique_marks",
+          "locator": "Lambeth marks, первая строка",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "DOULTON & WATTS LAMBETH POTTERY LONDON DOULTON & WATTS 1827-1858 Early impressed moulded or incised marks on stone ware and terracotta products."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 900, рисунок марки на полях (кадр page/n937)",
+          "supports": [
+            "description"
+          ],
+          "quote": "the firm of Messrs. Doulton and Watts is known all over the world. Mr. James Watts died in 1858, having for upwards of forty-one years been connected with the firm."
+        },
+        {
+          "source": "vam_reform_flask",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "'Lambeth Pottery DOULTON & WATTS 15 HIGH STREET LAMBETH'"
+        },
+        {
+          "source": "vam_pistol_flask",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "'DOULTON & WATTS LAMBETH POTTERY LONDON'"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: Бёртон и Хобсон 1909 (archive.org) — 1820–1858; Музей науки — фирма Doulton & Watts с 1820, Уоттс вышел в 1854; antique-marks.com — 1827–1858; датированные предметы V&A (около 1832 и около 1845) лежат внутри периода. Нижняя граница расходится (1820/1827), верхняя (1854/1858) тоже.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "doulton-lambeth-oval",
+      "name_ru": "Овальный оттиск «Doulton Lambeth» с годом",
+      "inscription_text": "DOULTON LAMBETH",
+      "inscription_translation_ru": "«Долтон, Ламбет»",
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1869,
+      "year_to": 1877,
+      "is_approximate": true,
+      "period_text": "около 1869 — 1877",
+      "confidence": "low",
+      "placement_ru": "Вдавлена в массу на дне изделия; рядом — процарапанные монограммы художника и ассистентов и порядковые номера.",
+      "description_ru": "Марка первых лет художественной каменной массы Ламбета: слова «DOULTON» и «LAMBETH», оттиснутые в овале или овальном медальоне, а с 1872 года — с вдавленным годом изготовления в середине или под надписью («DOULTON LAMBETH 1872», «DOULTON LAMBETH 1874» на кувшинах Артура Барлоу и Джорджа Тинворта в Музее Виктории и Альберта). Это соляная каменная масса с процарапанным, лепным и расписанным декором, а не фарфор. Обычно рядом стоят знаки мастеров: монограммы Ханны и Артура Барлоу, «G T» Тинворта, буквы ассистенток. В отличие от позднейшей круглой розетки, в овале ещё нет четырёх переплетённых букв D.",
+      "dating_ru": "Если в оттиске стоит год — он и есть год изготовления. Без года овальная марка указывает на ранний период художественной каменной массы, конец 1860-х — середину 1870-х. Монограмма художника сужает дату по годам его работы на фабрике.",
+      "fakes_ru": null,
+      "confusions_ru": "Овальный оттиск путают с более поздними круглыми ламбетскими марками, где слова «DOULTON LAMBETH» обрамляют четыре переплетённые буквы D (предметы 1879–1890 годов в Музее Виктории и Альберта).",
+      "notes_ru": "Годы 1869–1877 и указание, что год в марке ставили с 1872 года, — только по вторичному справочнику antique-marks.com (пересказ таблиц Годдена). Датированные предметы V&A с овальной маркой — 1872, 1874, 1873–1876 — с этим согласуются, но границ периода музей не называет. Другой вторичный источник (Potteries Auctions) говорит обобщённо о «простых оттисках» до 1882 года.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "antique_marks",
+          "locator": "Lambeth marks",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1869 - 1877 Impressed mark on early Doulton Ware."
+        },
+        {
+          "source": "antique_marks",
+          "locator": "Lambeth marks",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The date of production was added to the centre after 1872."
+        },
+        {
+          "source": "vam_barlow_jug",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "'DOULTON LAMBETH 1872' within an oval"
+        },
+        {
+          "source": "vam_tinworth_jug",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "'DOULTON LAMBETH 1874'"
+        },
+        {
+          "source": "vam_oval_jug",
+          "locator": "Marks and inscriptions; датировка 1873-1876",
+          "supports": [
+            "description"
+          ],
+          "quote": "'DOULTON LAMBETH' within an oval medallion"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы — только antique-marks.com (вторичный). Сверено с датированными предметами V&A: 1872 и 1874 (год в оттиске), 1873–1876 (овальный медальон без года) — внутри периода; независимого источника с границами периода не нашлось.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "doulton-lambeth-faience",
+      "name_ru": "Круглая марка «Doulton Lambeth Faience»",
+      "inscription_text": "LAMBETH DOULTON FAIENCE",
+      "inscription_translation_ru": "«Ламбет, Долтон, фаянс»",
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "monogram",
+        "text_only"
+      ],
+      "year_from": 1872,
+      "year_to": 1914,
+      "is_approximate": true,
+      "period_text": "1872 — около 1914",
+      "confidence": "medium",
+      "placement_ru": "Оттиснута в массе на дне вазы, блюда или плитки; часто вместе с вдавленным годом, номером и написанной краской монограммой художницы. На изделиях около 1900 года к ней добавлялась печатная марка «Doulton Lambeth England».",
+      "description_ru": "Знак особой линии Ламбета — «ламбетского фаянса», то есть глазурованной фаянсовой (не каменной и не фарфоровой) посуды, расписанной красками по утильному обжигу. Марка круглая: по кругу слова «LAMBETH», «DOULTON», «FAIENCE», в центре — переплетённые буквы D. Чаффер помещает её рисунок на полях и пишет, что она ставилась с самого начала этой линии. Рядом почти всегда стоит роспись художницы: монограммы Мэри Кейпс, Эвфимии Тэтчер, Маргарет Томпсон и других, номер рисунка, иногда оттиснутый год (1878, 1879 на вазах Музея Виктории и Альберта).",
+      "dating_ru": "Начало — 1872 год, когда, по Чафферу, появился ламбетский фаянс. Оттиснутый рядом год даёт точную дату. Слово «England» в сопровождающей печатной марке указывает на время после 1891 года. Позднюю границу (около 1914) называет только вторичный справочник.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с бёрслемским фаянсом и фарфором: там в розетке слова «Doulton Burslem», а не «Lambeth Faience».",
+      "notes_ru": "Начало 1872 — Чаффер (1912) и antique-marks.com согласны. Конец 1914 — только antique-marks.com («1872 - 1914 Impressed or printed mark on Lambeth Faience wares»); Чаффер верхней границы не даёт.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "chaffers",
+          "locator": "с. 902, рисунок марки на полях (кадр page/n939)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "To this ware the name of “Lambeth faience” has been applied, and the distinctive mark in the margin has from the commencement been used."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 902 (кадр page/n939)",
+          "supports": [
+            "years"
+          ],
+          "quote": "In the year 1872 Messrs. Doulton turned their attention to a finer quality of ware, which in its “biscuit” state was submitted to the artist."
+        },
+        {
+          "source": "antique_marks",
+          "locator": "Lambeth marks",
+          "supports": [
+            "years"
+          ],
+          "quote": "1872 - 1914 Impressed or printed mark on Lambeth Faience wares."
+        },
+        {
+          "source": "vam_capes_vase",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "DOULTON LAMBETH FAIENCE' and four inerlaced D's within a circle and '1879'"
+        },
+        {
+          "source": "vam_thatcher_vase",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "Doulton Lambeth Faience (impressed) mark"
+        }
+      ],
+      "clues": [],
+      "verification": "Начало сверено по Чафферу (1912, archive.org) и antique-marks.com — 1872 у обоих; датированные вазы V&A 1878 и 1879 с этой маркой. Конец 1914 подтверждён только вторичным источником.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "doulton-burslem-rosette",
+      "name_ru": "Розетка «Doulton Burslem» с четырьмя D",
+      "inscription_text": "DOULTON BURSLEM",
+      "inscription_translation_ru": "«Долтон, Бёрслем»",
+      "inscription_translit": null,
+      "mark_type": "overglaze_print",
+      "colors": [],
+      "motifs": [
+        "monogram",
+        "wreath"
+      ],
+      "year_from": 1882,
+      "year_to": 1902,
+      "is_approximate": true,
+      "period_text": "1882 — около 1902",
+      "confidence": "medium",
+      "placement_ru": "Печатная марка на дне посуды и фигурок, часто вместе с названием рисунка; на фаянсе бывает и оттиск «Doulton Burslem» в массе.",
+      "description_ru": "Первая заводская марка Бёрслема: слова «DOULTON» и «BURSLEM» вокруг фигурного медальона из четырёх переплетённых букв D. По Чафферу, это знак, перешедший к Долтону от прежних владельцев фабрики — Pinder, Bourne & Co.; на его рисунке над медальоном корона, ниже — «Trade Mark». Ставилась на фаянсовую посуду с печатным рисунком (кружка к юбилею королевы Виктории 1887 года в Музее Виктории и Альберта) и, с середины 1880-х, на костяной фарфор. В отличие от ламбетских марок, рисунок здесь печатный, а не вдавленный, и вместо «Lambeth» стоит «Burslem».",
+      "dating_ru": "Имя «Doulton Burslem» без слов «Royal Doulton» относит предмет к 1882 — началу 1900-х годов. Слово «England» под маркой, по thepotteries.org и Gorringe's, появляется после 1891 года: без него — скорее 1882–1891. Номер регистрации рисунка (Rd No) уточняет дату.",
+      "fakes_ru": null,
+      "confusions_ru": "Похожая марка с тем же медальоном, но со словами «Doulton Lambeth», ставилась на ламбетские изделия; на бёрслемских — «Burslem».",
+      "notes_ru": "Начало 1882 — год переименования фабрики Pinder, Bourne & Co. в Doulton & Co. (thepotteries.org; V&A пишет о переезде в Бёрслем в 1882 году). Конец: Gorringe's — 1901, antique-marks.com — 1902, thepotteries.org — 1891 для варианта без «England» и 1891–1902 для варианта с ним. Gorringe's пишет, что марки Pinder, Bourne и Doulton встречаются вперемешку с около 1884 года.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "chaffers",
+          "locator": "с. 904, рисунок на полях (кадр page/n941)",
+          "supports": [
+            "description"
+          ],
+          "quote": "Mark used for the Burslem Pottery, transferred to Doulton’s from Pinder and Bourne."
+        },
+        {
+          "source": "antique_marks",
+          "locator": "Burslem marks",
+          "supports": [
+            "years"
+          ],
+          "quote": "1882-1902 Adapted from an early Lambeth mark."
+        },
+        {
+          "source": "thepotteries",
+          "locator": "Marks used on ware for identification, «Doulton Burslem»",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Doulton Burslem c.1882-1891 marks prior to 1891 generally didn't include ENGLAND"
+        },
+        {
+          "source": "gorringes",
+          "locator": "Backstamps and trademarks 1882-1901",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The most prevalent Doulton mark features four interlocking letter ‘Ds’ in a circular formation - which was also seen on later marks."
+        },
+        {
+          "source": "vam_jubilee_mug",
+          "locator": "Marks and inscriptions; датировка 1887",
+          "supports": [
+            "description"
+          ],
+          "quote": "'DOULTON BURSLEM' surrounding four interlaced D's within a shaped medallion"
+        },
+        {
+          "source": "vam_burslem_plate",
+          "locator": "Marks and inscriptions; датировка 1883",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Doulton Burslem (impressed)"
+        },
+        {
+          "source": "vam_irving",
+          "locator": "Marks and inscriptions; bone china, ca.1900",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "DOULTON BURSLEM ENGLAND"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: thepotteries.org, Gorringe's, antique-marks.com (все вторичные) — начало 1882, конец 1901/1902; V&A — переезд в Бёрслем 1882, датированные предметы 1883 и 1887 с этой маркой, фигурка около 1900 с «DOULTON BURSLEM ENGLAND». Верхняя граница расходится на год.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "doulton-burslem-crown",
+      "name_ru": "Розетка «Doulton Burslem» под короной",
+      "inscription_text": "DOULTON BURSLEM",
+      "inscription_translation_ru": "«Долтон, Бёрслем»",
+      "inscription_translit": null,
+      "mark_type": "overglaze_print",
+      "colors": [],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1886,
+      "year_to": 1902,
+      "is_approximate": true,
+      "period_text": "1886 — около 1902",
+      "confidence": "low",
+      "placement_ru": "Печатная марка на дне фаянсовой и фарфоровой посуды Бёрслема.",
+      "description_ru": "Вариант бёрслемской марки: тот же медальон из четырёх переплетённых букв D со словами «Doulton Burslem», но над ним — небольшая корона. Поздние справочники объясняют корону тем, что Генри Долтон получил звание поставщика принца Уэльского. Марка ставилась параллельно с вариантом без короны; после 1891 года под ней может стоять слово «England». От марки «Royal Doulton» её отличает отсутствие льва на короне и слово «Doulton» без «Royal». Фирма в эти годы делала и фаянс, и костяной фарфор — марка на обоих.",
+      "dating_ru": "Корона над розеткой без льва и без слова «Royal» указывает на 1886 — начало 1900-х годов; «England» под маркой — после 1891 года.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с маркой «Royal Doulton» после 1901–1902 годов: там на короне стоит лев, а в надписи — «Royal Doulton».",
+      "notes_ru": "Только вторичные источники: Gorringe's — с 1886 года, antique-marks.com — 1886–1902. Корону в бёрслемской марке Чаффер (1912, с. 904) рисует уже для знака, перешедшего от Pinder, Bourne & Co., — то есть корона могла быть и раньше 1886 года; это расхождение не разрешено.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "gorringes",
+          "locator": "Backstamps and trademarks 1882-1901",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "From 1886, to commemorate Doulton being appointed potters to His Royal Highness The Prince of Wales, a similar mark was used, but this time featuring a crown above."
+        },
+        {
+          "source": "antique_marks",
+          "locator": "Burslem marks",
+          "supports": [
+            "years"
+          ],
+          "quote": "1886 - 1902 Coronet added to mark the appoinment of Henry Doulton as Potter to HRH The Prince of Wales."
+        },
+        {
+          "source": "gorringes",
+          "locator": "Backstamps and trademarks 1882-1901",
+          "supports": [
+            "dating"
+          ],
+          "quote": "From 1891 to 1901, the word ‘England’ may appear below both of these marks"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено по Gorringe's и antique-marks.com (оба вторичные): начало 1886 совпадает, конец 1901/1902. Надёжного (музейного или книжного) подтверждения начала 1886 не найдено.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "royal-doulton-lion-crown",
+      "name_ru": "«Royal Doulton» — лев на короне над розеткой",
+      "inscription_text": "ROYAL DOULTON ENGLAND",
+      "inscription_translation_ru": "«Королевский Долтон, Англия»",
+      "inscription_translit": null,
+      "mark_type": "overglaze_print",
+      "colors": [],
+      "motifs": [
+        "lion",
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1902,
+      "year_to": 1922,
+      "is_approximate": true,
+      "period_text": "1901/1902 — 1922",
+      "confidence": "medium",
+      "placement_ru": "На бёрслемском фаянсе и фарфоре — печатная марка на дне; на ламбетской каменной массе тот же знак оттиснут в массе.",
+      "description_ru": "Главная марка фирмы XX века: круг со словами «ROYAL DOULTON» и «ENGLAND», в центре — четыре переплетённые буквы D, сверху — корона, на которой стоит лев. Название «Royal» фирма получила вместе с королевским патентом 1901 года. Рисунок этой марки приводят уже Бёртон и Хобсон в 1909 году. Ставилась и в Бёрслеме (печатью на фаянсе и костяном фарфоре, на фигурках), и в Ламбете (оттиском на каменной массе — вазы 1905, 1909, 1914 годов в Музее Виктории и Альберта). В отличие от марки 1922–1927 годов здесь есть большая корона под львом, а в отличие от марок после 1928 года нет маленького числа-кода.",
+      "dating_ru": "Лев на короне и «Royal Doulton» — не раньше 1901–1902 годов. Без слов «Made in England» и без числа-кода рядом — вероятнее всего 1902–1922. Номер HN на фигурке появляется не раньше 1913 года. Если рядом есть маленькое число, марка относится к 1928 году и позже (см. марку с числом-кодом). На ламбетской каменной массе 1902–1914 годов, по antique-marks.com, рядом бывает щиток со строчной буквой года.",
+      "fakes_ru": null,
+      "confusions_ru": "Похожий знак без большой короны под розеткой (только корона под львом) — 1922–1927; со словами «Made in England» и числом — с 1928–1930 годов.",
+      "notes_ru": "Начало: Gorringe's — 1901 (год патента), antique-marks.com и thepotteries.org — 1902 (около 1902). Самый ранний датированный предмет V&A с маркой — кружка 1902 года. Конец 1922 — Gorringe's и antique-marks.com; Gorringe's пишет также о возвращении стандартной марки в 1928 году (в заголовке раздела — «1927»). В V&A марка встречается и на вазе Бёрслема около 1920–1922 годов (оттиск со львом и короной).",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "burton_hobson",
+          "locator": "с. 119, «Modern British potters' marks», рисунок «Doulton and Co. Lambeth» (кадр page/n136)",
+          "supports": [
+            "description"
+          ],
+          "quote": "Doulton and Co. Lambeth"
+        },
+        {
+          "source": "vam_mug_1902",
+          "locator": "Marks and inscriptions; датировка 1902",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "‘Royal Doulton England’ around four interlaced ds, under lion and crown"
+        },
+        {
+          "source": "vam_pope_vase",
+          "locator": "Marks and inscriptions; каменная масса, Ламбет, 1905",
+          "supports": [
+            "placement",
+            "description"
+          ],
+          "quote": "'ROYAL DOULTON ENGLAND' , interlocked 'D's, a crown and a lion"
+        },
+        {
+          "source": "vam_persian",
+          "locator": "Marks and inscriptions; Бёрслем, около 1920–22",
+          "supports": [
+            "description"
+          ],
+          "quote": "Royal Doulton England (impressed mark with crown and lion)"
+        },
+        {
+          "source": "gorringes",
+          "locator": "1901-1922 (and 1927-c. 1936)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The words ‘Royal Doulton’ and England feature in the standard mark between 1901 and 1922."
+        },
+        {
+          "source": "antique_marks",
+          "locator": "Burslem marks",
+          "supports": [
+            "years"
+          ],
+          "quote": "1902 - 1922 Introduced to mark the grant of the Royal Warrant by King Edward VII."
+        },
+        {
+          "source": "thepotteries",
+          "locator": "Marks used on ware, «Royal Doulton England»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Royal Doulton England standard trade mark introduced c.1902 after the Royal Warrant was granted by King Edward VIII. in 1901"
+        },
+        {
+          "source": "antique_marks",
+          "locator": "Lambeth marks",
+          "supports": [
+            "dating"
+          ],
+          "quote": "In 1902 to 1914 an impressed shield is also present which includes a lower case letter."
+        },
+        {
+          "source": "vam_pickwick",
+          "locator": "Summary",
+          "supports": [
+            "dating"
+          ],
+          "quote": "HN numbers were added to Royal Doulton wares from 1913."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: V&A (кружка 1902 года с маркой; вазы Ламбета 1905 года и Бёрслема около 1920–1922), Бёртон и Хобсон 1909 (рисунок марки), Gorringe's (1901–1922), antique-marks.com (1902–1922), thepotteries.org (около 1902). Начало 1901/1902 расходится на год; конец 1922 — только вторичные.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "royal-doulton-lambeth-england",
+      "name_ru": "Оттиск «Royal Doulton Lambeth England»",
+      "inscription_text": "ROYAL DOULTON LAMBETH ENGLAND",
+      "inscription_translation_ru": "«Королевский Долтон, Ламбет, Англия»",
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "monogram",
+        "text_only"
+      ],
+      "year_from": 1912,
+      "year_to": 1956,
+      "is_approximate": true,
+      "period_text": "около 1912 — 1956",
+      "confidence": "medium",
+      "placement_ru": "Оттиснута в массе на дне или на тыльной стороне каменной массы и терракоты Ламбета: кувшинов-тоби, фигурок, ваз.",
+      "description_ru": "Поздняя ламбетская марка: круглый оттиск, в котором вокруг четырёх переплетённых букв D идут слова «ROYAL DOULTON LAMBETH ENGLAND». Ставилась на соляную каменную массу и терракоту лондонской мастерской — кувшины-тоби Гарри Симеона, фигурки Джона Брода, вазы. От бёрслемских марок того же времени её отличает слово «Lambeth» и способ нанесения: оттиск в массе, а не печать краской. Фарфора с этой маркой нет — Ламбет фарфор не делал. Рядом обычно процарапаны монограмма художника и номера.",
+      "dating_ru": "Слово «Lambeth» вместе с «Royal Doulton» указывает на XX век — по Музею Виктории и Альберта, от около 1912 года до закрытия ламбетской мастерской в 1956 году. Точнее датируют монограмма художника и номер модели.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с оттиском «Royal Doulton England» со львом и короной (1902–1922), который тоже ставился на ламбетскую каменную массу, но без слова «Lambeth».",
+      "notes_ru": "Музей Виктории и Альберта в описании фигуры «Помона» прямо называет период марки 1912–1956; конец 1956 подтверждают thepotteries.org и V&A (закрытие ламбетской фабрики). antique-marks.com делит ламбетские марки иначе: стандартный оттиск со львом и короной 1902–1922 и вариант без короны 1922–1956, — без указания на слово «Lambeth».",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "vam_pomona",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Royal Doulton Lambeth England (impressed mark) for 1912-1956"
+        },
+        {
+          "source": "vam_toby",
+          "locator": "Marks and inscriptions; датировка 1912-1930",
+          "supports": [
+            "description"
+          ],
+          "quote": "'ROYAL DOULTON LAMBETH ENGLAND' around interlaced 'D's"
+        },
+        {
+          "source": "thepotteries",
+          "locator": "вводный раздел",
+          "supports": [
+            "years"
+          ],
+          "quote": "The company took on the Doulton name in 1853 when John, and his son Henry, established themselves as makers of fine English stoneware. Manufacturing continued here until 1956."
+        },
+        {
+          "source": "antique_marks",
+          "locator": "Lambeth marks",
+          "supports": [
+            "years"
+          ],
+          "quote": "1922 -1956 Variation of standard impressed mark without the crown."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: V&A (фигура около 1912 года — «for 1912-1956»; тоби 1912–1930), thepotteries.org — Ламбет работал до 1956. Начало 1912 даёт только V&A; antique-marks.com начинает поздний ламбетский оттиск с 1922 года.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "royal-doulton-without-crown",
+      "name_ru": "«Royal Doulton» без большой короны",
+      "inscription_text": "ROYAL DOULTON ENGLAND",
+      "inscription_translation_ru": "«Королевский Долтон, Англия»",
+      "inscription_translit": null,
+      "mark_type": "overglaze_print",
+      "colors": [],
+      "motifs": [
+        "lion",
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1922,
+      "year_to": 1927,
+      "is_approximate": true,
+      "period_text": "1922 — 1927",
+      "confidence": "low",
+      "placement_ru": "Печатная марка на дне столовой посуды Бёрслема.",
+      "description_ru": "Короткий вариант стандартной марки 1920-х годов: тот же круг «ROYAL DOULTON ENGLAND» с четырьмя переплетёнными D, лев сверху, но без большой короны, на которой лев стоит в обычной марке, — корона остаётся только маленькой, на голове льва. Gorringe's предполагает, что это просто уменьшенный знак для мелких предметов, и прямо пишет, что причина неизвестна. Марка ставилась на фаянсовую и фарфоровую столовую посуду. Чисел-кодов года рядом ещё нет.",
+      "dating_ru": "Лев без короны под собой и без числа-кода рядом — 1922–1927 годы, по вторичным справочникам. С 1928 года возвращается полная марка, к которой добавляют число (1 = 1928).",
+      "fakes_ru": null,
+      "confusions_ru": "Похожа на стандартную марку 1902–1922 годов; различие — в короне под львом.",
+      "notes_ru": "Только вторичные источники: Gorringe's — 1922–1927; antique-marks.com — около 1923–1927. Музейного подтверждения не найдено.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "gorringes",
+          "locator": "1922-1927",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "From 1922 to 1927, Royal Doulton tableware appears bearing a mark that lacks the traditional crown (aside from the one atop the lion’s head)."
+        },
+        {
+          "source": "gorringes",
+          "locator": "1922-1927",
+          "supports": [
+            "description"
+          ],
+          "quote": "It is not known why this new mark was implemented, however it may have been as simple as a smaller mark befitting smaller pieces."
+        },
+        {
+          "source": "antique_marks",
+          "locator": "Burslem marks",
+          "supports": [
+            "years"
+          ],
+          "quote": "c1923 - 1927 Variation of standard print mark - without the crown"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено по Gorringe's (1922–1927) и antique-marks.com (около 1923–1927), оба вторичные; начало расходится на год.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "royal-doulton-made-in-england-date-number",
+      "name_ru": "«Made in England / Royal Doulton» с числом-кодом года",
+      "inscription_text": "MADE IN ENGLAND ROYAL DOULTON ENGLAND",
+      "inscription_translation_ru": "«Сделано в Англии. Королевский Долтон, Англия»",
+      "inscription_translit": null,
+      "mark_type": "overglaze_print",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "lion",
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1928,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "с 1928 года (число-код — до 1950-х)",
+      "confidence": "low",
+      "placement_ru": "Печатная марка на дне посуды, кувшинов-персонажей и фигурок; маленькое число стоит справа или под маркой, рядом бывают номер модели (D…, HN…) и номер регистрации (Rd No).",
+      "description_ru": "Стандартная марка — лев на короне над кругом «ROYAL DOULTON ENGLAND» с четырьмя переплетёнными D — в позднем виде: над ней добавлены слова «MADE IN ENGLAND», а рядом печатается небольшое число — код года. Так помечен, например, кувшин-персонаж «John Barleycorn» 1934 года из Музея Виктории и Альберта: марка напечатана зелёным, с номером модели D5327 и номером регистрации. На военном «утилитарном» фаянсе того же типа рядом стоит буква «A» (по thepotteries.org — знак производства по военной программе концентрации, около 1942–1952 годов). На фарфоре позже добавлялись слова «Bone China».",
+      "dating_ru": "Число у марки — год выпуска по коду: 1 = 1928, далее прибавляют 1927 (7 = 1934, 17 = 1944). Слова «Made in England» по thepotteries.org (со ссылкой на Годдена) и Gorringe's — около 1930 года и позже. Номер HN на фигурке — с 1913 года; дата первого выпуска модели — нижняя граница. Буква «A» у марки — около 1942–1952 годов.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с маркой 1902–1922 годов: у неё нет «Made in England» и числа-кода.",
+      "notes_ru": "Расхождения. Начало «Made in England» — около 1930 года (thepotteries.org, Gorringe's), а Музей Виктории и Альберта датирует «1920-ми» несколько предметов с надписью «MADE IN ENGLAND. ROYAL DOULTON. ENGLAND», у одного из них рядом число 7 — по коду это 1934 год. Конец кода: Gorringe's в одном месте пишет «до около 1936», в другом — что числа шли до 30 в 1957 году. Буква «A» и число 17 на «утилитарном» блюде V&A около 1945 года согласуются с кодом (1944).",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "gorringes",
+          "locator": "1928 - c.1936",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "From 1928 - circa 1936, the introduction of a number was included in Royal Doulton marks, with 1 relating to 1928, 2 to 1929 and so on sequentially until the number 30 in 1957."
+        },
+        {
+          "source": "gorringes",
+          "locator": "Circa 1930 - circa 1993",
+          "supports": [
+            "dating"
+          ],
+          "quote": "In circa 1930, the words ‘Made in England’ appeared for the first time above the Royal Doulton name."
+        },
+        {
+          "source": "thepotteries",
+          "locator": "Marks used on ware, «Made in England Royal Doulton England»",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Made in England Royal Doulton England marks including \"Made in England\" from c.1930+"
+        },
+        {
+          "source": "thepotteries",
+          "locator": "Doulton war-time output",
+          "supports": [
+            "dating"
+          ],
+          "quote": "c.1942-52 the inclusion of the letter A indicates that the ware was made under the provisions of the Wartime Concentration Scheme"
+        },
+        {
+          "source": "vam_barleycorn",
+          "locator": "Marks and inscriptions; датировка 1934",
+          "supports": [
+            "description"
+          ],
+          "quote": "'ROYAL DOULTON / ENGLAND' in circular form around a geometrical device, above which 'MADE IN ENGLAND' and a crown surmounted by a lion, and below which 'Rd No 782778', printed in green, on base."
+        },
+        {
+          "source": "vam_cup_7",
+          "locator": "Marks and inscriptions; датировка 1920s",
+          "supports": [
+            "description"
+          ],
+          "quote": "'MADE IN ENGLAND. ROYAL DOULTON. ENGLAND. 7'"
+        },
+        {
+          "source": "vam_utility",
+          "locator": "Marks and inscriptions; датировка ca.1945",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Doulton mark with lion and crown and with 'A' and '17'"
+        },
+        {
+          "source": "vam_pickwick",
+          "locator": "Summary",
+          "supports": [
+            "dating"
+          ],
+          "quote": "HN numbers were added to Royal Doulton wares from 1913."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: Gorringe's и thepotteries.org (вторичные) — число-код с 1928, «Made in England» около 1930; V&A — кувшин 1934 года с этой маркой и «утилитарное» блюдо около 1945 года с «A» и 17. Расходится датировка V&A «1920-е» у чашки с «Made in England» и числом 7.",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}

@@ -1,0 +1,1161 @@
+{
+  "maker": {
+    "slug": "coalport",
+    "name_ru": "Фарфоровый завод Коулпорт (Coalport)",
+    "name_original": "Coalport Porcelain Works (John Rose & Co.); Coalport China Co.; Coalport China Ltd",
+    "kind": "factory",
+    "country_code": "GB",
+    "city": "Коулпорт (Шропшир); с 1926 — Сток-он-Трент",
+    "active_from": 1795,
+    "active_to": null
+  },
+  "history_ru": "## Завод в Шропшире\nКоулпорт стоял на берегу реки Северн в Шропшире, в той части долины Коулбрукдейл, которую сейчас называют ущельем Айрон-Бридж. Основатель — Джон Роуз, сын местного фермера, учившийся фарфоровому делу у Томаса Тёрнера на соседней фабрике в Коэли (Caughley). По Чафферу, Роуз сначала завёл небольшое дело в Джекфилде, а затем перенёс его на другой берег, в Коулпорт. Год основания источники называют по-разному: справочник Grace's Guide — 1795, V&A — «около 1796», Чаффер — промежуток между 1780 и 1790 годами, считая с джекфилдского начала. Фирма всё время называлась «John Rose & Co.».\n\nВ 1799 году Роуз купил фабрику в Коэли. Там продолжали делать фарфор, но больше в «бисквите», без росписи, и отвозили его расписывать в Коулпорт; около 1814 года фабрику в Коэли закрыли совсем, а её постройки разобрали для расширения коулпортских цехов.\n\n## Медаль и поглощённые фабрики\nВ 1820 году Роуз купил валлийские фарфоровые фабрики Суонси и Нантгарв и пригласил к себе Уильяма Биллингсли, знаменитого мастера мягкого фарфора, — тот работал в Коулпорте до своей смерти в 1828 году. В том же 1820 году Общество искусств наградило Роуза золотой медалью за полевошпатовый фарфор и глазурь без свинца; об этой награде завод десять лет сообщал в своей печатной марке. Память о поглощённых фабриках сохранилась в вензеле 1860-х годов, где буквы C, S и N означают Коэли, Суонси и Нантгарв.\n\n## Подражания Севру и Мейсену\nКоулпорт славился копиями чужих стилей. Чаффер пишет, что завод копировал узоры Дрездена и Челси вместе с их знаками — скрещёнными мечами и золотым якорем, а севрский фарфор повторял и по форме, и по росписи; особенно удавался розовый фон «помпадур». Изделия Коулпорта шли на пополнение старых севрских сервизов, иногда с подделанным двойным «L» Севра. V&A показывает тарелку 1850 года, которая подражает севрскому фарфору 1760-х годов.\n\n## После Роуза\nДжон Роуз умер в 1841 году; дело продолжил его племянник У. Ф. Роуз, позднее владельцем стал Уильям Пью, а имя «John Rose & Co.» оставалось в марке до 1860-х годов. По данным thepotteries.org, в 1889 году завод перешёл к семье Броу и стал называться Coalport China Co. В 1924 году его купила компания Cauldon Potteries, и в 1926 году производство перевели в Сток-он-Трент, на фабрику Cauldon Place в Шелтоне.\n\n## В Стаффордшире\nДальше Коулпорт несколько раз менял владельцев и адреса: с 1935 года он работал при фабрике George Jones (Crescent Works) в Стоке, в 1958 году его фарфоровое производство купила E. Brain & Co. и перенесла в Фентон, а в 1967 году фирму вместе с Коулпортом приобрёл Josiah Wedgwood & Sons. С 1985 года изделия Коулпорта делали на бывшей фабрике Crown Staffordshire (Minerva Works) в Фентоне, с 2000 года — на главной фабрике Веджвуда в Барластоне. Марку Коулпорт Веджвуд сохранял по крайней мере до 2010 года.\n\nСтарые заводские корпуса в Коулпорте теперь занимает музей фарфора Coalport China Museum.",
+  "history_sources": [
+    {
+      "source": "chaffers",
+      "locator": "с. 769 (лист скана n800), раздел Caughley",
+      "supports": [
+        "history"
+      ],
+      "quote": "Mr. John Rose, the son of a farmer in the neighbourhood, also learned his art under Mr. Turner ; he left about 1780, and commenced a small business at Jackfield."
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 769, раздел Caughley",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1799 Mr. Turner retired, and Messrs. John Rose & Co. became proprietors of the Caughley works by purchase."
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 770 (лист скана n801)",
+      "supports": [
+        "history"
+      ],
+      "quote": "These works were established by Mr. John Rose between 1780 and 1790, when he removed his manufactory from Jackfield"
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 770 (лист скана n801)",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1820, having purchased both the Swansea and Nantgarw manufactories, they were incorporated with Coalport, and Messrs. Billingsley and Walker, proprietors of Nantgarw, were both engaged, and remained until Billingsley’s death, which happened in 1828."
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 770 (лист скана n801)",
+      "supports": [
+        "history"
+      ],
+      "quote": "The proprietors have copied the Sevres china both in form and decoration, and produced some exquisitely-painted pieces by first-rate artists"
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 772 (лист скана n803)",
+      "supports": [
+        "history"
+      ],
+      "quote": "Lord Tweedmouth had a very large set, the English supplements to which are thus marked, but in some cases the double L of Sèvres has been used."
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 772 (лист скана n803)",
+      "supports": [
+        "history"
+      ],
+      "quote": "Mr. John Rose died in 1841 ; he was succeeded by his nephew, Mr. W. F. Rose, of Rock House, Coalport."
+    },
+    {
+      "source": "vam_plate_1850",
+      "locator": "Summary description, раздел Place",
+      "supports": [
+        "history"
+      ],
+      "quote": "The Coalport porcelain factory was established as John Rose & Co. at Coalbrookdale in Shropshire in about 1796."
+    },
+    {
+      "source": "graces",
+      "locator": "хронология",
+      "supports": [
+        "history"
+      ],
+      "quote": "1795 Coalport Porcelain Works (John Rose and Co) was founded."
+    },
+    {
+      "source": "potteries_stoke",
+      "locator": "таблица владельцев и текст",
+      "supports": [
+        "history"
+      ],
+      "quote": "Following financial difficulties at Coalport China the business was rescued when, in 1924 it was purchased by Cauldon Potteries"
+    },
+    {
+      "source": "potteries_stoke",
+      "locator": "таблица владельцев",
+      "supports": [
+        "history"
+      ],
+      "quote": "Coalport China Co Coalport, Shropshire Brough family 1889 1924/5"
+    },
+    {
+      "source": "potteries_stoke",
+      "locator": "основной текст",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 2000 the manufacture of Coalport ware was moved to a purpose built facility at the main Wedgwood factory in Barlaston. Wedgwood maintained the Coalport brand until at least 2010."
+    },
+    {
+      "source": "graces",
+      "locator": "хронология",
+      "supports": [
+        "history"
+      ],
+      "quote": "1967 Coalport became part of the Wedgwood Group 1985 moved to the Minerva Works in Park Street, Fenton."
+    }
+  ],
+  "sources": [
+    {
+      "key": "chaffers",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain",
+      "author": "William Chaffers (ред. Frederick Litchfield)",
+      "year": 1912,
+      "publisher": "Reeves & Turner, London",
+      "url": "https://archive.org/details/marksmonogra00chaf",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "burton",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "William Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan, London",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_plate_1810",
+      "title": "V&A, тарелка, ок. 1810 (O249261)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O249261/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_cup_swords",
+      "title": "V&A, чашка с блюдцем, 1825–1840 (O335078)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O335078/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_basket_swords",
+      "title": "V&A, корзина для фруктов, ок. 1830 (O175747)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O175747/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_plate_soa",
+      "title": "V&A, тарелка, ок. 1820–1830 (O1260590)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1260590/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_plate_improved",
+      "title": "V&A, тарелка, ок. 1825 (O307344)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O307344/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_dish_soa_late",
+      "title": "V&A, блюдо, 1820–1850 (O335137)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O335137/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_plate_1850",
+      "title": "V&A, тарелка «John Rose & Co. / Colebrook Dale / 1850» (O11296)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O11296/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_vase_cbd",
+      "title": "V&A, ваза с крышкой, 1851–1861 (O335141)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O335141/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_cbd_blue",
+      "title": "V&A, изделие с монограммой CBD, ок. 1850–1860 (O175754)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O175754/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_cbd_daniell",
+      "title": "V&A, изделие с монограммой CBD и подвязкой DANIELL. LONDON, середина XIX века (O335152)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O335152/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_vase_csn",
+      "title": "V&A, ваза с крышкой, ок. 1865 (O1135428)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1135428/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_saucer_crown",
+      "title": "V&A, блюдце, XX век (O1774315)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1774315/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_1970",
+      "title": "V&A, изделие узора «Strange Orchid», 1970 (O1769467)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1769467/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_1991",
+      "title": "V&A, изделие «Mayfield», 1991 (O1774027)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1774027/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_wedgwood_group",
+      "title": "V&A, тарелка ограниченного выпуска, конец XX века (O1774229)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1774229/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "ngv",
+      "title": "Coalport Porcelain Works, Dessert dish (1820–1830), 1118-D2",
+      "author": null,
+      "year": null,
+      "publisher": "National Gallery of Victoria, Melbourne",
+      "url": "https://www.ngv.vic.gov.au/explore/collection/work/17029",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "potteries_marks",
+      "title": "Ceramic Trade Marks — Coalport Porcelain Works",
+      "author": "Steve Birks",
+      "year": null,
+      "publisher": "thepotteries.org",
+      "url": "https://thepotteries.org/mark/c/coalport.html",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "potteries_stoke",
+      "title": "Coalport China at Stoke-on-Trent",
+      "author": "Steve Birks",
+      "year": null,
+      "publisher": "thepotteries.org",
+      "url": "https://thepotteries.org/allpotters/283.htm",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "antique_marks",
+      "title": "Coalport Porcelain & Dating Coalport Marks",
+      "author": null,
+      "year": null,
+      "publisher": "Antique Marks",
+      "url": "https://antique-marks.com/coalport-marks.html",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "graces",
+      "title": "Coalport China",
+      "author": null,
+      "year": null,
+      "publisher": "Grace's Guide to British Industrial History",
+      "url": "https://www.gracesguide.co.uk/Coalport_China",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "inscription_text": "Coalbrookdale; C. Dale; C.D.",
+      "inscription_translation_ru": "«Коулбрукдейл» — название долины на реке Северн, где стоял завод",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "Чаффер предупреждает, что названия «Колбрук-Дейл» и «Коулпорт» означают один и тот же завод и путаница между ними возникает постоянно. Позднюю монограмму «CBD» (1850-е) с ранней рукописной надписью путать не стоит: монограмма — сплетённые буквы, а не слово.",
+      "notes_ru": "Границы 1810–1825 даёт только справочник коллекционеров (antique-marks.com); V&A датирует одну тарелку с красной надписью около 1810 года (1805–1814). Чаффер приводит рисунки «C. Dale», «C.D.», «C Dale» без дат. Поэтому достоверность низкая.",
+      "clues": [],
+      "outside_active_years": null,
+      "is_approximate": true,
+      "slug": "coalbrookdale-ot-ruki",
+      "name_ru": "Надпись «Coalbrookdale» или «C. Dale» от руки",
+      "mark_type": "handwritten",
+      "colors": [
+        "red",
+        "blue"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1810,
+      "year_to": 1825,
+      "period_text": "около 1810 — 1825 года",
+      "confidence": "low",
+      "placement_ru": "На дне изделия, кистью: красной краской поверх глазури или синей под глазурью.",
+      "description_ru": "Одна из самых ранних и редких подписей завода. Большая часть фарфора Коулпорта начала XIX века не марковалась вовсе, а на немногих вещах мастер от руки писал название долины, где стоял завод: полностью «Coalbrookdale» или сокращённо «C. Dale», «C.D.». Надпись выполнена кистью, без печати и без рамки, поэтому почерк и написание от вещи к вещи различаются. В собрании V&A такая надпись красного цвета стоит на тарелке около 1810 года; справочник коллекционеров называет и синие подглазурные варианты, чаще на вазах и корзинах с лепными цветами. Название «Колбрук-Дейл» для этих изделий — синоним Коулпорта, а не отдельная фабрика.",
+      "dating_ru": "Рукописное «Coalbrookdale», «C. Dale» или «C.D.» без печатной рамки и без имени Джона Роуза указывает на первую четверть XIX века, примерно 1810–1825 годы. Печатных марок у завода тогда ещё не было: они появились с 1820 года.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "vam_plate_1810",
+          "locator": "поле Marks and inscriptions; датировка предмета ca. 1810",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "'Coalbrookdale'"
+        },
+        {
+          "source": "antique_marks",
+          "locator": "раздел Dating Coalport Marks, абзац c1810 to 1825",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "c1810 to 1825 , rare examples of Coalport porcelain is marked in underglaze blue, 'Coalbrookdale', 'CD' or 'C. Dale' after the local town."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 771 (лист скана n802), пояснение к рисункам марок",
+          "supports": [
+            "description",
+            "inscription"
+          ],
+          "quote": "Colebrook Dale is synonymous with Coalport, but the different titles have caused confusion."
+        }
+      ],
+      "verification": "Сверено по V&A (красное «Coalbrookdale», тарелка ок. 1810) и antique-marks.com (1810–1825, синие подглазурные варианты); Чаффер — рисунки без дат. Границы периода — только из вторичного источника."
+    },
+    {
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "fakes_ru": "Это и есть подражание: Чаффер упрекает завод в том, что он подделывал мейсенские мечи и золотой якорь Челси. Такую вещь можно принять за мейсенскую; отличают по массе, глазури и манере росписи.",
+      "confusions_ru": "Главная опасность — спутать с настоящим Мейсеном. У Мейсена мечи — часть системы датировки (точка, звезда, дуга между рукоятями), у Коулпорта это просто знак «качества» без такой системы.",
+      "notes_ru": "Даты расходятся: antique-marks.com относит мечи к группе марок 1810–1825, V&A датирует помеченные мечами предметы 1825–1840 и около 1830 года. Чаффер (с. 770) связывает копирование знаков Дрездена и Челси с периодом после 1821 года, когда на заводе работал Уокер из Нантгарва.",
+      "clues": [],
+      "outside_active_years": null,
+      "is_approximate": true,
+      "slug": "skreshchennye-mechi-podrazhanie",
+      "name_ru": "Скрещённые мечи — подражание Мейсену",
+      "mark_type": "underglaze",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "crossed_swords"
+      ],
+      "year_from": 1810,
+      "year_to": 1840,
+      "period_text": "1810-е — 1830-е годы",
+      "confidence": "low",
+      "placement_ru": "На дне, синей краской под глазурью.",
+      "description_ru": "Синие скрещённые мечи под глазурью — знак Мейсенской мануфактуры, который Коулпорт ставил на свои изделия в духе саксонского фарфора, прежде всего на вазы, корзины и чашки с налепными цветами. Сама марка не говорит о Коулпорте ничего: это заимствование, которым английские фабрики хотели показать, что вещь «не хуже дрезденской». Узнают такой предмет не по мечам, а по материалу и росписи: английская костяная масса, мягкая глазурь, характерные для Коулпорта рельефные цветы. В V&A так помечены чашка с блюдцем 1825–1840 годов и корзина для фруктов около 1830 года; Чаффер прямо пишет, что завод копировал узоры Дрездена и Челси вместе с их знаками — мечами и золотым якорем.",
+      "dating_ru": "Мечи на английской костяной массе с налепными цветами указывают на 1810-е — 1830-е годы, время «рокайльного возрождения», когда Коулпорт подражал Мейсену. Точнее датируют по форме и росписи, а не по марке.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "vam_cup_swords",
+          "locator": "поле Marks and inscriptions: In underglaze blue; датировка 1825-1840",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Crossed swords"
+        },
+        {
+          "source": "vam_basket_swords",
+          "locator": "Summary description",
+          "supports": [
+            "years",
+            "description",
+            "fakes"
+          ],
+          "quote": "This piece is marked underneath with two crossed swords, originally a mark used by the Meissen factory but which was subsequently employed by many firms to suggest quality."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 770 (лист скана n801)",
+          "supports": [
+            "fakes",
+            "description"
+          ],
+          "quote": "they not only copied the patterns of Dresden and Chelsea china, but counterfeited the crossed swords and the gold anchor"
+        },
+        {
+          "source": "antique_marks",
+          "locator": "раздел Dating Coalport Marks, абзац c1810 to 1825",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Some bear a crossed swords mark. Most are found on colourful floral encrusted porcelain wares."
+        }
+      ],
+      "verification": "Сверено по V&A (две вещи 1825–1840 и ок. 1830), Чафферу (копирование мечей и якоря) и antique-marks.com (1810–1825): по нижней границе источники расходятся."
+    },
+    {
+      "inscription_text": "Coalport Felt Spar Porcelain · Patronised by the Society of Arts · The Gold Medal awarded May 30th 1820 · J. Rose & Co.",
+      "inscription_translation_ru": "«Коулпортский полевошпатовый фарфор · Под покровительством Общества искусств · Золотая медаль присуждена 30 мая 1820 года · Дж. Роуз и К°»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "V&A и NGV (Мельбурн) датируют предметы с этой маркой 1820–1830 годами, antique-marks.com — «с июня 1820 до около 1830». Но одно блюдо с вариантом «IMPROVED» V&A датирует шире — 1820–1850, поэтому верхняя граница условна.",
+      "clues": [],
+      "outside_active_years": null,
+      "is_approximate": true,
+      "slug": "society-of-arts",
+      "name_ru": "Печатная марка «Society of Arts» с золотой медалью 1820 года",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "wreath",
+        "text_only"
+      ],
+      "year_from": 1820,
+      "year_to": 1830,
+      "period_text": "с июня 1820 до около 1830 года",
+      "confidence": "high",
+      "placement_ru": "На дне, печатью поверх глазури, обычно красной; круглая марка около 5 см в поперечнике.",
+      "description_ru": "Первая большая печатная марка завода и самая узнаваемая из ранних. В центре — лавровый венок, внутри него слова «Coalport Felt Spar Porcelain» (иногда «Fell Spar» или «Feltspar», с ошибкой в слове «felspar»), по кругу — «Patronised by the Society of Arts. The Gold Medal awarded May 30th 1820», сверху или снизу — имя фирмы «J. Rose & Co.» («I. Rose & Co.»). Марка напоминает о золотой медали Общества искусств, которую Джон Роуз получил в 1820 году за полевошпатовый фарфор и неядовитую, без свинца, глазурь. Есть вариант со словом «IMPROVED» над «Feltspar». Ставили её на десертные и чайные сервизы, обычно на главные предметы.",
+      "dating_ru": "Марка не могла появиться раньше награды — 30 мая 1820 года. Музеи датируют предметы с ней 1820–1830 годами; вариант со словом «IMPROVED» справочник коллекционеров относит к времени около 1825 года и позже.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "chaffers",
+          "locator": "с. 770 (лист скана n801)",
+          "supports": [
+            "years",
+            "inscription",
+            "description",
+            "placement"
+          ],
+          "quote": "In 1820 Mr. Rose received the gold medal of the Society of Arts for his felspar porcelain and an improved glaze, which is found recorded on some pieces, by a tablet 2 inches in diameter"
+        },
+        {
+          "source": "vam_plate_soa",
+          "locator": "поле Marks and inscriptions (mark printed in red within a laurel wreath); датировка ca. 1820 - 1830",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "The GOLD MEDAL awarded MAY 30th 1820 by the SOCIETY of ARTS"
+        },
+        {
+          "source": "ngv",
+          "locator": "Inscription; заголовок Dessert dish (1820-1830)",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "Inscription printed in red on base c.: Coalport / Felt Spar / Porcelain (all in a wreath) Patronised by the SOCIETY of ARTS"
+        },
+        {
+          "source": "vam_plate_improved",
+          "locator": "поле Marks and inscriptions (Printed in red); датировка ca. 1825",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "'Coalport / IMPROVED / Feltspar / <b>Porcelain</b>' [within bands of laurel surrounded by the words] 'PATRONISED by the SOCIETY of ARTS. The  GOLD MEDAL awarded MAY 30th 1820'"
+        },
+        {
+          "source": "vam_dish_soa_late",
+          "locator": "поле Marks and inscriptions (Printed in dark red); датировка 1820-1850",
+          "supports": [
+            "years"
+          ],
+          "quote": "'Coalport IMPROVED Feltspar (sic) Porcelain' within a wreath surrounded by the words 'PATRONISED by the SOCIETY OF ARTS. THE GOLD MEDAL awarded MAY 30 1820. J. ROSE & CO.'"
+        },
+        {
+          "source": "antique_marks",
+          "locator": "раздел Dating Coalport Marks",
+          "supports": [
+            "years"
+          ],
+          "quote": "From June 1820 to c1830 , a series of prominent printed 'Society of Arts' marks were placed on Coalport porcelain wares."
+        }
+      ],
+      "verification": "Сверено: Чаффер (награда 1820), V&A (1820–1830, ок. 1825), NGV (1820–1830), antique-marks.com (июнь 1820 — ок. 1830) согласны; одно блюдо V&A датировано 1820–1850."
+    },
+    {
+      "inscription_text": "John Rose & Co.; J. Rose & Co.; J R & Co; English Porcelain; Coalport",
+      "inscription_translation_ru": "«Джон Роуз и К°»; «Английский фарфор»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Источники расходятся: thepotteries.org датирует печатные марки с именем «John Rose & Co» (включая овал «English Porcelain») около 1830–1850 годов, antique-marks.com относит марки с инициалами «J. R. & Co.» и словами «English Porcelain» к 1850–1870 годам. V&A пишет, что имя Роуза оставалось в марке до 1865 года как минимум.",
+      "clues": [],
+      "outside_active_years": null,
+      "is_approximate": true,
+      "slug": "pechatnye-marki-john-rose",
+      "name_ru": "Печатные марки с именем «John Rose & Co.»",
+      "mark_type": "overglaze_print",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1830,
+      "year_to": 1870,
+      "period_text": "1830-е — 1860-е годы",
+      "confidence": "low",
+      "placement_ru": "На дне, печатью поверх глазури.",
+      "description_ru": "После медали 1820 года завод долго ставил разные печатные марки с названием фирмы: «John Rose & Co.», «J. Rose & Co.» или одни инициалы «J R & Co» («I R & Co»), часто вместе с местом — «Coalport». Один из типичных видов — овальная подвязка с надписью «John Rose & Co.» по кругу и словами «English Porcelain» и «Coalport» внутри. Имя фирмы сохранялось и после смерти Джона Роуза в 1841 году: дело продолжили его племянник и компаньоны под прежним названием, поэтому имя основателя в марке ещё не означает, что вещь сделана при его жизни.",
+      "dating_ru": "Имя «John Rose & Co.» или инициалы «J R & Co» без короны и без слова «England» указывают на середину XIX века, примерно 1830–1870 годы. По V&A имя Роуза держалось в марке как минимум до 1865 года.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "potteries_marks",
+          "locator": "марка CO 1",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Printed mark, one of several incorporating the name 'John Rose & Co' or 'J.Rose & Co' Many printed marks also incorporate the initials 'J R & Co' or 'I R & Co'. c. 1830-50"
+        },
+        {
+          "source": "antique_marks",
+          "locator": "раздел Dating Coalport Marks, абзац c1850 to 1870",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "c1850 to 1870 , Several Coalport printed marks include the initials; ' J. R. & Co. ' or ' J R & Co '. They may also include the words ' English Porcelain '."
+        },
+        {
+          "source": "vam_plate_1850",
+          "locator": "Summary description, раздел Place",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Although Rose died in 1841, his name was retained as the company's title in the backstamp until at least 1865."
+        }
+      ],
+      "verification": "Сверено по thepotteries.org (ок. 1830–1850) и antique-marks.com (1850–1870) — расходятся; V&A подтверждает имя Роуза в марке до 1865 года."
+    },
+    {
+      "inscription_text": "John Rose & Co. / Colebrook Dale. / 1850",
+      "inscription_translation_ru": "«Джон Роуз и К° / Колбрук-Дейл / 1850»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "Тарелки с этой маркой подражают севрскому фарфору (розовый фон «помпадур»); без марки их можно принять за французские.",
+      "notes_ru": "Год 1850 в марке и датировка предметов V&A совпадают. Почему именно этот год вписан в марку, источники не объясняют. antique-marks.com пишет, что такие тарелки Джон Роуз в 1850 году передал в музей — это не проверено по документам V&A.",
+      "clues": [],
+      "outside_active_years": null,
+      "is_approximate": false,
+      "slug": "john-rose-colebrook-dale-1850",
+      "name_ru": "«John Rose & Co. / Colebrook Dale / 1850»",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1850,
+      "year_to": 1850,
+      "period_text": "1850 год",
+      "confidence": "medium",
+      "placement_ru": "На дне, печатью малинового цвета поверх глазури.",
+      "description_ru": "Трёхстрочная печатная надпись малиновой краской без рамки: имя фирмы, название места в старом написании «Colebrook Dale» и год «1850». Её знают по тарелкам в собрании V&A, расписанным в духе Севра — с розовым фоном «помпадур», золотом и букетами; одну из них приписывают Уильяму Куку, одному из лучших живописцев завода. Бёртон и Хобсон помещают эту надпись в свою таблицу марок Коулпорта. Написание «Colebrook Dale» вместо «Coalbrookdale» показывает, что в середине века название ещё писали по-разному.",
+      "dating_ru": "Год стоит в самой марке: такие вещи датируют 1850 годом. Это одна из немногих марок Коулпорта с прямой датой.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "vam_plate_1850",
+          "locator": "поле Marks and inscriptions (Maker's mark printed in crimson); датировка 1850",
+          "supports": [
+            "years",
+            "inscription",
+            "placement"
+          ],
+          "quote": "'John Rose & Co. / COLEBROOK DALE. / 1850'"
+        },
+        {
+          "source": "vam_plate_1850",
+          "locator": "Gallery label (British Galleries)",
+          "supports": [
+            "description"
+          ],
+          "quote": "This plate imitates one of several bright 'ground colours' used by the French porcelain factory at Sèvres in the 1760s."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 96, таблица «British Porcelain — Coalport» (лист скана n113), левая колонка",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "JOHN ROSE & CO. COLEBROOK DALE 1850"
+        },
+        {
+          "source": "antique_marks",
+          "locator": "раздел Dating Coalport Marks, абзац c1830 to 1850",
+          "supports": [
+            "years"
+          ],
+          "quote": "a selection of plates presented by John Rose to the Victoria & Albert Musuem in 1850 are simply marked ' JOHN ROSE - COALBROOK DALE - 1850 '"
+        }
+      ],
+      "verification": "Сверено по V&A (марка и датировка 1850) и таблице Бёртона и Хобсона (рисунок марки без даты); antique-marks.com повторяет 1850."
+    },
+    {
+      "inscription_text": "CBD",
+      "inscription_translation_ru": "инициалы «Coal-Brook-Dale» — Коулбрукдейл",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "Ранние рукописные надписи «C. Dale», «C.D.» (начало века) — это слова и сокращения, а не сплетённая монограмма. Подвязка «DANIELL. LONDON» — знак продавца, а не отдельной фабрики.",
+      "notes_ru": "V&A датирует вазу с золотой монограммой 1851–1861 годами, thepotteries.org и antique-marks.com дают те же годы; другие предметы V&A с монограммой — около 1850 и 1850–1860 годов.",
+      "clues": [],
+      "outside_active_years": null,
+      "is_approximate": true,
+      "slug": "monogramma-cbd",
+      "name_ru": "Монограмма CBD (Coalbrookdale)",
+      "mark_type": "handwritten",
+      "colors": [
+        "gold",
+        "blue"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1851,
+      "year_to": 1861,
+      "period_text": "около 1851 — 1861 года",
+      "confidence": "high",
+      "placement_ru": "На дне или под крышкой, кистью: золотом или синей эмалью поверх глазури.",
+      "description_ru": "Сплетённые буквы C, B и D — сокращение названия долины Коулбрукдейл. Монограмму писали от руки золотом или синей эмалью, а не печатали, и ставили на парадный, богато расписанный фарфор: вазы, флаконы для духов, предметы с живописью в медальонах. В рисунке буква D охватывает B, а C пересекает их вертикальным штрихом, поэтому знак легко принять за одну стилизованную букву. Встречается и печатный вариант: монограмма внутри подвязки с именем лондонского торговца «DANIELL. LONDON» — так помечали вещи, сделанные для этой фирмы.",
+      "dating_ru": "Монограмма CBD указывает на 1850-е годы, примерно 1851–1861. После 1861 года её сменила монограмма с буквами C, S и N.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "vam_vase_cbd",
+          "locator": "поле Marks and inscriptions; датировка 1851-1861",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "In gilding on the lid for Coalbrookdale"
+        },
+        {
+          "source": "vam_cbd_blue",
+          "locator": "поле Marks and inscriptions; датировка ca. 1850-60",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "In monogram painted in overglaze blue"
+        },
+        {
+          "source": "vam_cbd_daniell",
+          "locator": "поле Marks and inscriptions (Printed in crimson)",
+          "supports": [
+            "description"
+          ],
+          "quote": "'C B D' in monogram within a garter inscribed 'DANIELL. LONDON'"
+        },
+        {
+          "source": "potteries_marks",
+          "locator": "марка CO 2",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Painted or gilt monogram mark. c. 1851-61"
+        },
+        {
+          "source": "antique_marks",
+          "locator": "раздел Dating Coalport Marks",
+          "supports": [
+            "years"
+          ],
+          "quote": "c1851 to 1861 , Ornate porcelain wares can feature a gold painted mark of interlinked CBD."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 771 (лист скана n802)",
+          "supports": [
+            "description"
+          ],
+          "quote": "Another mark of C.B.D. (Colebrook Dale), in monogram, used by the same firm on ornamental china, sometimes in gold."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 96, таблица «British Porcelain — Coalport» (лист скана n113)",
+          "supports": [
+            "description",
+            "inscription"
+          ],
+          "quote": "CBD = Colebrookdale"
+        }
+      ],
+      "verification": "Сверено: V&A (ваза 1851–1861), thepotteries.org (ок. 1851–61) и antique-marks.com (1851–1861) согласны; Чаффер и Бёртон–Хобсон описывают монограмму без годов."
+    },
+    {
+      "inscription_text": "C S (вензель) с буквами C, S, N в петлях",
+      "inscription_translation_ru": "C и S — Coalport и Salop (Шропшир); C, S, N — Caughley, Swansea, Nantgarw",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "Буквы C, S, N не означают, что вещь сделана в Суонси или Нантгарве: это память о фабриках, поглощённых Коулпортом, а не место изготовления.",
+      "notes_ru": "Начало: Чаффер — с 1861 года, Бёртон и Хобсон — «с около 1860», thepotteries.org — около 1861. Конец около 1875 года дают только вторичные справочники (thepotteries.org, antique-marks.com). V&A датирует две вазы с золотым вензелем около 1865 года.",
+      "clues": [],
+      "outside_active_years": null,
+      "is_approximate": true,
+      "slug": "monogramma-csn",
+      "name_ru": "Монограмма «амперсанд» с буквами C, S, N",
+      "mark_type": null,
+      "colors": [
+        "gold",
+        "red"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1861,
+      "year_to": 1875,
+      "period_text": "с 1861 до около 1875 года",
+      "confidence": "high",
+      "placement_ru": "На дне, поверх глазури: золотом или розовой краской с золотом, кистью или печатью.",
+      "description_ru": "Вензель, похожий на знак «&», отчего коллекционеры зовут его «амперсандом». Чаффер расшифровывает его так: курсивные C и S — Коулпорт и Салоп (старое название Шропшира), а печатные C, S и N в петлях вензеля — фабрики Коэли, Суонси и Нантгарв, которые вошли в состав Коулпорта. Знак ставили на фарфор с 1861 года, обычно розовым и золотом. Название «Coalport» рядом с ним появляется редко, так что узнавать завод приходится по самому вензелю.",
+      "dating_ru": "Вензель C–S с буквами C, S, N указывает на 1860-е — первую половину 1870-х годов: по Чафферу его ставят с 1861 года, по справочникам коллекционеров — до около 1875 года, когда появилась надпись «COALPORT A.D. 1750».",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "chaffers",
+          "locator": "с. 772 (лист скана n803)",
+          "supports": [
+            "years",
+            "description",
+            "inscription",
+            "placement"
+          ],
+          "quote": "A monogram used since 1861 for porcelain. This curious mark, usually in pink and gold, may be thus explained: the cursive letters represent a C and S, for Coalport and Salop"
+        },
+        {
+          "source": "burton",
+          "locator": "с. 96, таблица «British Porcelain — Coalport» (лист скана n113)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Monogram of C. S. with letters C = Caughley, S = Swansea, N = Nantgarw, factories absorbed by Coalport ; used since c. 1860"
+        },
+        {
+          "source": "potteries_marks",
+          "locator": "марка CO 3",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Printed or gilt 'ampersand' mark. c. 1861-1875 The name 'Coalport' rarely appears with this mark."
+        },
+        {
+          "source": "vam_vase_csn",
+          "locator": "поле Marks and inscriptions (In gold); датировка ca. 1865",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "A monogram composed of letters 'C' and 'S' enclosing 'C', 'S' and 'N'."
+        },
+        {
+          "source": "antique_marks",
+          "locator": "раздел Dating Coalport Marks",
+          "supports": [
+            "years"
+          ],
+          "quote": "c1861 to 1875 , Some Coalport marks feature a painted or gilt ampersand."
+        }
+      ],
+      "verification": "Сверено: Чаффер (с 1861), Бёртон–Хобсон (с ок. 1860), thepotteries.org и antique-marks.com (1861–1875), V&A (ок. 1865) согласны; конец периода — только по вторичным."
+    },
+    {
+      "inscription_text": "COALPORT A.D. 1750",
+      "inscription_translation_ru": "«Коулпорт, год 1750 от Рождества Христова»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "Год 1750 в марке легко принять за дату предмета. Это рекламная дата фирмы; изделия с ней сделаны не раньше 1870-х годов.",
+      "notes_ru": "Годы 1875–1881 дают только два вторичных справочника (thepotteries.org, antique-marks.com), и они согласны. Откуда взят 1750 год, источники не объясняют.",
+      "clues": [],
+      "outside_active_years": null,
+      "is_approximate": true,
+      "slug": "coalport-ad-1750",
+      "name_ru": "Надпись «COALPORT A.D. 1750» без короны",
+      "mark_type": "overglaze_print",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1875,
+      "year_to": 1881,
+      "period_text": "около 1875 — 1881 года",
+      "confidence": "low",
+      "placement_ru": "На дне, печатью или от руки.",
+      "description_ru": "Короткая надпись в две строки — «COALPORT» и «A.D. 1750», — ещё без короны над ней. Год 1750 — не дата изготовления и не год основания Коулпорта: завод возник в 1790-х годах, и ни один из наших источников не возводит его начало к 1750-му. Эта же дата перейдёт потом во все марки с короной и доживёт до конца XX века в виде «Est. 1750». Надпись ставили печатью или писали от руки; в остальном она повторяет нижнюю часть позднейшей стандартной марки.",
+      "dating_ru": "«COALPORT A.D. 1750» без короны и без слова «England» указывает на конец 1870-х годов, примерно 1875–1881. С 1881 года над надписью появляется корона.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "potteries_marks",
+          "locator": "марка CO 4",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "COALPORT AD 1750 CO 4 Printed or painted mark c. 1875-81"
+        },
+        {
+          "source": "antique_marks",
+          "locator": "раздел Dating Coalport Marks",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "c1875 to 1881 , Printed or painted ' COALPORT AD 1750 '"
+        },
+        {
+          "source": "graces",
+          "locator": "хронология, 1795",
+          "supports": [
+            "description"
+          ],
+          "quote": "1795 Coalport Porcelain Works (John Rose and Co) was founded."
+        }
+      ],
+      "verification": "Сверено по thepotteries.org и antique-marks.com — оба дают ок. 1875–1881; музейного подтверждения не найдено."
+    },
+    {
+      "inscription_text": "COALPORT A.D. 1750",
+      "inscription_translation_ru": "«Коулпорт, год 1750»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "Тот же рисунок с «England» над короной — уже 1891 год и позже. Год 1750 в марке — не дата предмета.",
+      "notes_ru": "Годы дают только thepotteries.org и antique-marks.com; оба согласны: стандартная марка с короной — с 1881 года, «England» — с около 1891 года.",
+      "clues": [],
+      "outside_active_years": null,
+      "is_approximate": true,
+      "slug": "korona-coalport-ad-1750",
+      "name_ru": "Корона над «COALPORT A.D. 1750», без «England»",
+      "mark_type": "overglaze_print",
+      "colors": [],
+      "motifs": [
+        "crown",
+        "text_only"
+      ],
+      "year_from": 1881,
+      "year_to": 1891,
+      "period_text": "около 1881 — 1891 года",
+      "confidence": "low",
+      "placement_ru": "На дне, печатью поверх глазури.",
+      "description_ru": "С 1881 года над надписью «COALPORT A.D. 1750» печатают корону — так появилась стандартная марка завода, которая с небольшими дополнениями продержится больше полувека. В первом варианте ниже и выше короны нет никаких слов о стране: только корона, название и год 1750. Вариантов рисунка короны много, иногда рядом печатают название узора или знак продавца. Отличить ранний вариант от поздних можно только по отсутствию слова «England» или «Made in England».",
+      "dating_ru": "Корона с «COALPORT A.D. 1750», но без «England», указывает на 1880-е годы, примерно 1881–1891. В 1891 году к марке добавили «England» — это требование американского таможенного закона, общее для всего английского фарфора (см. датирующую надпись «England»).",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "potteries_marks",
+          "locator": "марка CO 5",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Standard printed mark from 1881 to c.1939. 'England' added to the mark c.1891"
+        },
+        {
+          "source": "antique_marks",
+          "locator": "раздел Dating Coalport Marks",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "c1881 to 1939, Coalport introduced a standard Crown mark. From c1881 all Coalport porcelain wares include a version of this Coalport Crown mark."
+        }
+      ],
+      "verification": "Сверено по thepotteries.org и antique-marks.com — согласны (1881, «England» с ок. 1891); музейного подтверждения нет."
+    },
+    {
+      "inscription_text": "ENGLAND / COALPORT / A.D. 1750",
+      "inscription_translation_ru": "«Англия / Коулпорт / год 1750»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "Поздняя марка «Made in England» с той же короной — после 1920 года. Год 1750 — не дата предмета.",
+      "notes_ru": "Годы 1891–1920 — по thepotteries.org и antique-marks.com (согласны). Бёртон и Хобсон (1909) и Чаффер (1912) подтверждают, что марка была в ходу в эти годы, но сами годов начала и конца не дают.",
+      "clues": [],
+      "outside_active_years": null,
+      "is_approximate": true,
+      "slug": "korona-england",
+      "name_ru": "Корона, «ENGLAND» и «COALPORT A.D. 1750»",
+      "mark_type": "overglaze_print",
+      "colors": [],
+      "motifs": [
+        "crown",
+        "text_only"
+      ],
+      "year_from": 1891,
+      "year_to": 1920,
+      "period_text": "около 1891 — 1920 года",
+      "confidence": "medium",
+      "placement_ru": "На дне, печатью поверх глазури; иногда с названием узора.",
+      "description_ru": "Стандартная марка с короной, к которой над короной добавлено слово «ENGLAND»: сверху «ENGLAND», посередине корона, внизу «COALPORT» и «A.D. 1750». Именно её Бёртон и Хобсон в 1909 году приводят как «современную марку» Коулпорта, а Чаффер в 1912 году описывает марку новой Coalport China Company как императорскую корону со словами «England» и «Coalport». Иногда рядом печатают название узора. Это самая частая марка Коулпорта на вещах рубежа XIX и XX веков.",
+      "dating_ru": "Слово «England» над короной указывает на время с 1891 года, а отсутствие «Made in England» — на время до около 1920 года. Общее правило для английского фарфора — в справочнике надписей («England», «Made in England»).",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "potteries_marks",
+          "locator": "марки CO 5–CO 8",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Standard marks with \"England\" - from c1891 Sometimes the name of the pattern is included."
+        },
+        {
+          "source": "antique_marks",
+          "locator": "раздел Dating Coalport Marks",
+          "supports": [
+            "years"
+          ],
+          "quote": "From c1891 the Coalport marks also include ' England ' and from c1920 the Coalport standard mark includes ' Made In England '"
+        },
+        {
+          "source": "burton",
+          "locator": "с. 96, таблица «British Porcelain — Coalport» (лист скана n113), рисунок «ENGLAND / корона / COALPORT A.D. 1750», подпись",
+          "supports": [
+            "description",
+            "inscription"
+          ],
+          "quote": "Modern mark pr."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 729, Coalport China Company",
+          "supports": [
+            "description",
+            "inscription"
+          ],
+          "quote": "Its mark is an Imperial Crown with the words England and Coalport above and below the crown."
+        },
+        {
+          "source": "vam_saucer_crown",
+          "locator": "поле Marks and inscriptions",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "ENGLAND / CROWN MOTIF / COALPORT / A.D. 1750 (printed)"
+        }
+      ],
+      "verification": "Сверено: thepotteries.org и antique-marks.com дают ок. 1891–1920; марку в ходу в 1909 и 1912 годах подтверждают Бёртон–Хобсон и Чаффер; V&A — пример надписи без точной даты."
+    },
+    {
+      "inscription_text": "COALPORT / MADE IN ENGLAND / A.D. 1750",
+      "inscription_translation_ru": "«Коулпорт / Сделано в Англии / год 1750»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "Похожие послевоенные марки добавляют «Bone China» или «Fine Bone China» и позднее «Est. 1750» вместо «A.D. 1750».",
+      "notes_ru": "Годы — только по thepotteries.org («Made in England» с около 1920, стандартная марка до около 1939) и antique-marks.com (с около 1920, корона до 1939); оба вторичные.",
+      "clues": [],
+      "outside_active_years": null,
+      "is_approximate": true,
+      "slug": "korona-made-in-england",
+      "name_ru": "Корона, «COALPORT» и «MADE IN ENGLAND»",
+      "mark_type": "overglaze_print",
+      "colors": [],
+      "motifs": [
+        "crown",
+        "text_only"
+      ],
+      "year_from": 1920,
+      "year_to": 1939,
+      "period_text": "около 1920 — 1939 года",
+      "confidence": "low",
+      "placement_ru": "На дне, печатью поверх глазури.",
+      "description_ru": "Та же стандартная марка с короной и «COALPORT A.D. 1750», но вместо одного слова «England» напечатано «Made in England». В эти годы завод уже не в Шропшире: в 1926 году производство перевели в Сток-он-Трент, на фабрику Cauldon Place в Шелтоне, а потом на Crescent Works в Стоке; марку при переездах не меняли, поэтому по ней нельзя сказать, сделана вещь в Коулпорте или уже в Стаффордшире. Иногда к марке добавлено название узора.",
+      "dating_ru": "«Made in England» под короной указывает на время после около 1920 года. По справочникам коллекционеров стандартная марка с короной в таком виде держалась до около 1939 года; послевоенные марки отличаются словами «Bone China».",
+      "sort_order": 110,
+      "sources": [
+        {
+          "source": "potteries_marks",
+          "locator": "марка CO 5",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'Made in England' replaced 'England' from about 1920."
+        },
+        {
+          "source": "antique_marks",
+          "locator": "раздел Dating Coalport Marks",
+          "supports": [
+            "years"
+          ],
+          "quote": "c1881 to 1939, Coalport introduced a standard Crown mark."
+        },
+        {
+          "source": "potteries_stoke",
+          "locator": "основной текст статьи",
+          "supports": [
+            "description"
+          ],
+          "quote": "In 1926 Coalport manufacture was moved from Shropshire to the Cauldon Place works in Shelton, Stoke-on-Trent."
+        }
+      ],
+      "verification": "Сверено по thepotteries.org и antique-marks.com — согласны (ок. 1920 — ок. 1939); музейного подтверждения дат нет."
+    },
+    {
+      "inscription_text": "COALPORT / BONE CHINA / MADE IN ENGLAND / A.D. 1750; позднее EST. 1750",
+      "inscription_translation_ru": "«Коулпорт / костяной фарфор / Сделано в Англии / год 1750»; «основан в 1750»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "Год 1750 — рекламная дата фирмы, а не возраст вещи: все изделия с «Bone China» сделаны после войны.",
+      "notes_ru": "Нижняя граница «после войны» — по подписи thepotteries.org («post-war printed mark»), точного года смены марки источники не дают. Музейные примеры (V&A): «A.D. 1750» — 1970 год, «Est. 1750» — 1991 год.",
+      "clues": [],
+      "outside_active_years": null,
+      "is_approximate": true,
+      "slug": "bone-china-poslevoennaya",
+      "name_ru": "Послевоенные марки «Bone China» с короной",
+      "mark_type": "overglaze_print",
+      "colors": [],
+      "motifs": [
+        "crown",
+        "text_only"
+      ],
+      "year_from": 1945,
+      "year_to": null,
+      "period_text": "после Второй мировой войны",
+      "confidence": "low",
+      "placement_ru": "На дне, печатью; часто с названием узора, номером и подписью живописца.",
+      "description_ru": "После войны к короне и названию добавили слова «Bone China» (позже «Fine Bone China») — указание на костяной фарфор. Долгое время внизу оставалась старая формула «A.D. 1750»: в V&A она стоит на вещи узора «Strange Orchid» 1970 года. К концу XX века её сменила запись «Est. 1750» («основан в 1750»), а на памятных и коллекционных выпусках появилась строка «Member of the Wedgwood Group»: с 1967 года Коулпорт принадлежал Веджвуду. Вещи этого времени часто несут название узора и имя живописца.",
+      "dating_ru": "«Bone China» в марке Коулпорта — признак послевоенных изделий. «A.D. 1750» при этом ещё встречается около 1970 года, а «Est. 1750» и «Member of the Wedgwood Group» указывают на последнюю треть XX века (в V&A — вещи 1991 и 1993 годов).",
+      "sort_order": 120,
+      "sources": [
+        {
+          "source": "potteries_marks",
+          "locator": "марка CO 10",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Example of post-war printed mark."
+        },
+        {
+          "source": "vam_1970",
+          "locator": "поле Marks and inscriptions; датировка 1970",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "COALPORT /BONE [crown motif] CHINA / MADE IN ENGLAND / AD 1750"
+        },
+        {
+          "source": "vam_1991",
+          "locator": "поле Marks and inscriptions; датировка 1991",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "FINE BONE CHINA / COALPORT / MADE IN ENGLAND / EST 1750 / MAYFIELD / 1991"
+        },
+        {
+          "source": "vam_wedgwood_group",
+          "locator": "поле Marks and inscriptions",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "COALPORT / MEMBER OF THE WEDGWOOD GROUP"
+        },
+        {
+          "source": "potteries_stoke",
+          "locator": "основной текст статьи",
+          "supports": [
+            "description"
+          ],
+          "quote": "In 1967 Josiah Wedgwood & Sons acquired the share capital of E. Brain & Co., including the Coalport subsidiary."
+        }
+      ],
+      "verification": "Сверено по thepotteries.org («post-war») и датированным вещам V&A (1970 — «AD 1750», 1991 — «Est 1750»); точной даты смены марки нет."
+    }
+  ],
+  "commons_candidates": []
+}
