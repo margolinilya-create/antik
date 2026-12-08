@@ -378,6 +378,46 @@
       "url": "https://inkwellresearch.com/inkipedia/porcelain-blue-white-lippert-haas/",
       "kind": "web",
       "reliability": "secondary"
+    },
+    {
+      "key": "arecenze",
+      "title": "Staré šálky na kávu mají vysokou hodnotu… o ceně rozhoduje značka na dně",
+      "author": null,
+      "year": null,
+      "publisher": "arecenze.cz",
+      "url": "https://www.arecenze.cz/clanky/stare-salky-na-kavu-maji-vysokou-hodnotu-jeden-se-vydrazil-za-60-000-kc-o-cene-rozhoduje-znacka-na-dne/",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "mak_12336",
+      "title": "Saucer, Schlaggenwald Lippert & Haas",
+      "author": null,
+      "year": null,
+      "publisher": "MAK — Museum für angewandte Kunst, Wien",
+      "url": "https://sammlung.mak.at/en/collect/saucer_12336",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mak_19001",
+      "title": "Tureen, Schlaggenwald Lippert & Haas",
+      "author": null,
+      "year": null,
+      "publisher": "MAK — Museum für angewandte Kunst, Wien",
+      "url": "https://sammlung.mak.at/en/collect/tureen_19001",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "tos_chodov",
+      "title": "Chodov marks",
+      "author": null,
+      "year": null,
+      "publisher": "theoldstuff.com",
+      "url": "https://www.theoldstuff.com/en/porcelain-marks/category/338-chodov-marks",
+      "kind": "web",
+      "reliability": "secondary"
     }
   ],
   "marks": [
@@ -429,9 +469,17 @@
             "placement"
           ],
           "quote": "with the letter S in black and also the same letter incised. Sometimes the mark is in blue under glaze, and in red over glaze. Specimens occasionally have the S in gold."
+        },
+        {
+          "source": "arecenze",
+          "locator": "таблица периодов",
+          "supports": [
+            "years"
+          ],
+          "quote": "1793 až 1812"
         }
       ],
-      "verification": "Годы — только Antik Praha (вторичный); Бёртон и Хобсон подтверждают саму букву S и начало «с 1792», верхнюю границу 1812 второй источник не подтверждает. Достоверность низкая.",
+      "verification": "Независимая проверка годов (2026-12-08): 1792/1793–1812; источники проверяющего: arecenze.cz, archive.org (Йенникке 1878: S с годом 1800; Бёртон и Хобсон 1909: с 1792). Совпало; верхнюю границу подтверждают только вторичные сайты.",
       "inscription_translit": null,
       "fakes_ru": null,
       "confusions_ru": null,
@@ -456,7 +504,7 @@
       "placement_ru": "Оттиск в массе на дне изделия, без краски. Венгерский музей описывает чашку с блюдцем: на чашке марка синим под глазурью, на блюдце — вдавленная S.",
       "description_ru": "Буква S, оттиснутая штампом в сырой массе: бесцветный углублённый знак, который виден под глазурью как рельеф. Чешская таблица относит такую марку к первым годам товарищества Липперта и Хааса. В отличие от рукописных S того же времени, оттиск делали в сырой массе до обжига, то есть он появлялся на предмете раньше росписи и не связан с её цветом. Старый английский справочник тоже отмечает, что на предмете из собрания Фрэнкса та же буква не только написана краской, но и процарапана или вдавлена. На одном предмете вдавленная S может соседствовать с рукописной маркой.",
       "dating_ru": "Чешская таблица датирует вдавленную S 1810–1820 годами. Музейные записи показывают, что оттиск применяли и позже: чайная пара из Хансагского музея с вдавленной S датирована 1817–1830 годами. Поэтому вдавленная S без других признаков означает «первая треть XIX века», а не точное десятилетие.",
-      "notes_ru": "Расхождение: Antik Praha — 1810–1820; Хансагский музей (Мошонмадьяровар) датирует предмет с вдавленной S 1817–1830 годами. Верхняя граница условна.",
+      "notes_ru": "Расхождение: Antik Praha — 1810–1820; Хансагский музей (Мошонмадьяровар) датирует предмет с вдавленной S 1817–1830 годами. Верхняя граница условна. Чешский сайт arecenze.cz даёт для вдавленной и золотой S 1810–1826 годы.",
       "sort_order": 20,
       "sources": [
         {
@@ -485,9 +533,17 @@
             "inscription"
           ],
           "quote": "with the letter S in black and also the same letter incised. Sometimes the mark is in blue under glaze, and in red over glaze. Specimens occasionally have the S in gold."
+        },
+        {
+          "source": "arecenze",
+          "locator": "таблица периодов, строка «vtlačené nebo zlaté S»",
+          "supports": [
+            "years"
+          ],
+          "quote": "1810 až 1826"
         }
       ],
-      "verification": "Годы 1810–1820 — Antik Praha; музейная запись Хансагского музея (1817–1830) с той же маркой выходит за верхнюю границу. Источники расходятся — достоверность низкая.",
+      "verification": "Независимая проверка годов (2026-12-08): 1810–1826; источники проверяющего: arecenze.cz, archive.org (Чафферс 1912: S вдавленная, без дат). Расхождения: у сборщика 1810–1820, у arecenze.cz 1810–1826; MAK показывает вдавленные номера с годами 832–844 рядом с S.",
       "inscription_translit": null,
       "fakes_ru": null,
       "confusions_ru": null,
@@ -535,9 +591,17 @@
             "placement"
           ],
           "quote": "with the letter S in black and also the same letter incised. Sometimes the mark is in blue under glaze, and in red over glaze. Specimens occasionally have the S in gold."
+        },
+        {
+          "source": "arecenze",
+          "locator": "таблица периодов, строка «vtlačené nebo zlaté S»",
+          "supports": [
+            "years"
+          ],
+          "quote": "1810 až 1826"
         }
       ],
-      "verification": "Годы — только Antik Praha; Чафферс (1912) подтверждает вариант «S in gold» без дат. Достоверность низкая.",
+      "verification": "Независимая проверка годов (2026-12-08): 1810–1826; источники проверяющего: arecenze.cz, archive.org (Чафферс 1912: S золотом, без дат). Совпало; оба источника годов вторичные.",
       "inscription_translit": null,
       "fakes_ru": null,
       "confusions_ru": null,
@@ -630,9 +694,27 @@
             "inscription"
           ],
           "quote": "Schlaggenwald"
+        },
+        {
+          "source": "mak_12336",
+          "locator": "поле Inscriptions; датировка предмета: about 1843",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "plate mark (reverse side) : S"
+        },
+        {
+          "source": "mak_19001",
+          "locator": "поле Inscriptions; датировка предмета: after 1832",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "plate mark (reverse side) : S, III, 844, 29"
         }
       ],
-      "verification": "Годы 1830–1846 — Antik Praha. MAK (предметы около 1832 и около 1843 года с маркой S) согласуется с этим интервалом, но аптечный музей в Гейдельберге (1825) и записи MAK о тарелках Августа Хааса середины XIX века выходят за обе границы. Достоверность низкая, границы условные.",
+      "verification": "Независимая проверка годов (2026-12-08): 1830–1846; источники проверяющего: arecenze.cz, sammlung.mak.at (блюдце около 1843, супница после 1832 с S и «844»). Совпало с интервалом; цвет S в записях MAK не указан, расхождения сборщика (1825, 1817–1830, середина XIX века) остаются — достоверность низкая.",
       "inscription_translit": null,
       "fakes_ru": null,
       "confusions_ru": null,
@@ -704,7 +786,7 @@
           "quote": "teprve po její smrti v roce 1808 podíl koupil její zeť, slavkovský lékař Johann Georg Lippert, jenž se spojil s důlním mistrem Wenzelem Haasem."
         }
       ],
-      "verification": "Рисунок марки совпадает в трёх книгах (Чафферс 1912, Бёртон и Хобсон 1909, Грессе 1919). Годов марки ни один открытый источник не даёт — поля годов пустые, достоверность низкая.",
+      "verification": "Независимая проверка годов (2026-12-08): годы не установлены; проверяющий датировки не нашёл. Совпало: поля пустые.",
       "inscription_translit": null,
       "fakes_ru": null,
       "confusions_ru": null,
@@ -784,9 +866,17 @@
             "dating"
           ],
           "quote": "Používají se měditiskové dekorace, tisk černých kontur, rozvíjí se zdobení kobaltem."
+        },
+        {
+          "source": "arecenze",
+          "locator": "таблица периодов",
+          "supports": [
+            "years"
+          ],
+          "quote": "Lippert & Haas in Schlaggenwald, modré S nebo S."
         }
       ],
-      "verification": "Годы 1830–1846 — Antik Praha; Общество коллекционеров чернильниц даёт 1808–1867. Оба источника вторичные и расходятся — достоверность низкая. Рисунки марки сверены по Чафферсу (с. 491) и Грессе (с. 219).",
+      "verification": "Независимая проверка годов (2026-12-08): 1830–1846; источники проверяющего: arecenze.cz, archive.org (Чафферс 1912: владелец Липперт в 1842). Совпало с Antik Praha; оба сайта вторичные, расхождение с 1808–1867 остаётся.",
       "inscription_translit": null,
       "fakes_ru": null,
       "confusions_ru": null,
@@ -857,9 +947,17 @@
             "dating"
           ],
           "quote": "mid 19th century"
+        },
+        {
+          "source": "arecenze",
+          "locator": "таблица периодов",
+          "supports": [
+            "years"
+          ],
+          "quote": "August Haas in Schlaggenwald"
         }
       ],
-      "verification": "Годы 1847–1867 — Antik Praha; согласуются с датами владения по sokolov-vychod.cz (1843 + четыре года совместного управления; смена владельцев в 1867). Рисунки сверены по Чафферсу (с. 491). Оба источника годов вторичные — достоверность средняя, не высокая.",
+      "verification": "Независимая проверка годов (2026-12-08): 1847–1867; источники проверяющего: arecenze.cz, archive.org (Йенникке 1878: марка «A. HAAS SCHLAGGENWALD»). Совпало.",
       "inscription_translit": null,
       "fakes_ru": null,
       "confusions_ru": null,
@@ -937,9 +1035,17 @@
             "description"
           ],
           "quote": "Haas & Czizek"
+        },
+        {
+          "source": "arecenze",
+          "locator": "таблица периодов",
+          "supports": [
+            "years"
+          ],
+          "quote": "Haas & Czjzek, případně Schlaggenwald"
         }
       ],
-      "verification": "Начало в 1867 году подтверждают Antik Praha, сайт Общества коллекционеров чернильниц и история владения по sokolov-vychod.cz. Верхняя граница не найдена ни в одном источнике — поле пустое, достоверность средняя.",
+      "verification": "Независимая проверка годов (2026-12-08): с 1867, конец не установлен; источники проверяющего: arecenze.cz, archive.org (Чафферс 1912: марка известна). Совпало.",
       "inscription_translit": null,
       "fakes_ru": null,
       "confusions_ru": null,
@@ -962,7 +1068,7 @@
       "placement_ru": "Печатная марка; цвет печати источник не указывает.",
       "description_ru": "Первая рисованная марка фирмы Haas & Czjzek: две скрещённые стрелы остриями вниз, с пышным оперением наверху, и буква S в нижнем углу перекрестья. Имени владельцев и названия города в марке нет — о Шлаггенвальде говорит только буква. Марка открывает ряд печатных фабричных знаков, которые в конце XIX века заменили вдавленные и рукописные надписи: такой знак наносили печатью сразу на большие серии посуды. Чешская таблица отводит ей восемь лет; от более поздних знаков её отличает отсутствие даты «1792», сокращения H&C и деревьев.",
       "dating_ru": "По чешской таблице марка применялась с 1888 по 1896 год, так что предмет с ней относится к концу XIX века. Других датированных публикаций этой марки найти не удалось, поэтому дату стоит сверять со стилем предмета.",
-      "notes_ru": "Единственный источник — таблица Antik Praha (составлена по чешской литературе: Кнапек, Браунова). Независимого подтверждения годов нет.",
+      "notes_ru": "Единственный источник — таблица Antik Praha (составлена по чешской литературе: Кнапек, Браунова). Независимого подтверждения годов нет. Те же годы (1888–1896) приводит arecenze.cz — вероятно, по тем же чешским справочникам, поэтому это не независимое подтверждение.",
       "sort_order": 90,
       "sources": [
         {
@@ -974,9 +1080,17 @@
             "description"
           ],
           "quote": "Tištěná značka porcelánu s písmenem \"S\" jako Schlaggenwald a překříženými šípy, 1888-1896"
+        },
+        {
+          "source": "arecenze",
+          "locator": "таблица периодов",
+          "supports": [
+            "years"
+          ],
+          "quote": "S s překříženými šípy"
         }
       ],
-      "verification": "Годы 1888–1896 — только Antik Praha; второго источника нет. Рисунок описан по изображению на той же странице. Достоверность низкая.",
+      "verification": "Независимая проверка годов (2026-12-08): 1888–1896; источники проверяющего: arecenze.cz. Совпало, но источник вторичный и, вероятно, зависит от тех же чешских справочников.",
       "inscription_translit": null,
       "fakes_ru": null,
       "confusions_ru": null,
@@ -1003,7 +1117,7 @@
       "description_ru": "Геральдический щит, в котором стоит ель; по сторонам ствола — буквы H и C со знаком & между ними, над щитом — дата «1792». Это первая марка, где появляются сразу три постоянных мотива поздних знаков Шлаггенвальда: сокращение фирмы H&C, хвойное дерево и год основания мануфактуры. Дата в марке — не год изготовления предмета, а напоминание о старшинстве фабрики среди богемских; чешский указатель марок отдельно отмечает, что год основания старейшей чешской фабрики время от времени ставили на её фарфоре. Названия города и страны в этой марке нет.",
       "dating_ru": "Чешская таблица датирует марку 1888–1906 годами. Отсутствие слова «Czechoslovakia» отличает её от овальной марки 1918–1938 годов с теми же буквами и деревом. Венский MAK датирует сервиз с маркой «H & C» первой четвертью XX века, не уточняя вариант знака.",
       "confusions_ru": "Сокращение H&C с буквами «CH» или словом «Chodau» — марка ходовской фабрики той же фирмы, а не Шлаггенвальда.",
-      "notes_ru": "Годы — только Antik Praha. Запись MAK (марка «H & C», первая четверть XX века) подтверждает употребление сокращения, но не границы.",
+      "notes_ru": "Годы — только Antik Praha. Запись MAK (марка «H & C», первая четверть XX века) подтверждает употребление сокращения, но не границы. Расхождение: theoldstuff.com показывает марку «H&C» с деревом в разделе ходовской фабрики Haas & Czjzek с годами 1918–1938; тот ли это вариант со щитом и «1792», не проверено.",
       "sort_order": 100,
       "sources": [
         {
@@ -1040,9 +1154,17 @@
             "dating"
           ],
           "quote": "1st quarter of the 20th century"
+        },
+        {
+          "source": "tos_chodov",
+          "locator": "подпись к марке в разделе Chodov",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Haas & Czjzek H&C tree 1918 - 1938 mark"
         }
       ],
-      "verification": "Годы 1888–1906 — только Antik Praha. MAK подтверждает марку «H & C» на предмете первой четверти XX века без описания варианта. Достоверность низкая.",
+      "verification": "Независимая проверка годов (2026-12-08): 1918–1938 (неуверенно); источники проверяющего: theoldstuff.com (раздел Chodov), sammlung.mak.at. Расхождения: у сборщика 1888–1906 (Antik Praha), у theoldstuff марка H&C с деревом — 1918–1938; вариант не сверен. Достоверность низкая.",
       "inscription_translit": null,
       "fakes_ru": null,
       "clues": [],
@@ -1107,9 +1229,17 @@
             "description"
           ],
           "quote": "a nápis „H&C CHODAU“ nebo jen „H&C CH“. Porcelánka v Chodově poté, co se stala součástí společnosti Haas & Cžjžek z Horního Slavkova."
+        },
+        {
+          "source": "arecenze",
+          "locator": "таблица периодов",
+          "supports": [
+            "years"
+          ],
+          "quote": "S se dvěma stromy"
         }
       ],
-      "verification": "Годы 1900–1945 — Antik Praha; запись Будапештского исторического музея (вариант марки на предмете 1920-х годов) лежит внутри интервала и подтверждает зелёный подглазурный штамп. Границы подтверждает один вторичный источник — достоверность средняя.",
+      "verification": "Независимая проверка годов (2026-12-08): 1900–1945; источники проверяющего: arecenze.cz. Совпало; источники годов вторичные.",
       "inscription_translit": null,
       "fakes_ru": null,
       "clues": [],
@@ -1178,7 +1308,7 @@
           "quote": "körirata: „SCHLAGGENWALD” „CZECKOSLOVAKIA” felette „1792\"."
         }
       ],
-      "verification": "Нижняя граница 1918 совпадает у Antik Praha и Будапештского исторического музея; верхняя расходится (1938 против 1945). Описание марки сверено по музейной записи и рисунку Antik Praha. Достоверность средняя.",
+      "verification": "Независимая проверка годов (2026-12-08): после 1918 (название страны) — около 1945; источники проверяющего: sammlung.mak.at (H & C, первая четверть XX века). Совпало по нижней границе; прямой датировки варианта проверяющий не нашёл.",
       "inscription_translit": null,
       "fakes_ru": null,
       "clues": [],

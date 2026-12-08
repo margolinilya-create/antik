@@ -1032,7 +1032,7 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Kovels Komments: EPIAG Mark (March 4, 2009), ответ редакции [years]: «It became Springer & Co. in 1885 and joined OEPIAG, an association of potteries, in 1918. In 1920 the name of the association was changed to EPIAG (First Bohemian Porcelain Industry).»
 — PM&M: Related / Bohemia / Dallwitz (Dalovice), раздел [9] Pröscholdt & Co. (1891 until 1918) [description]: «re-activating the well-known basic ''DF'' mark originally used by David and Friedrich Riedl von Riedelstein»
 
-Проверка: Сборщик: годы 1918–1920 — PM&M (подпись к марке, заголовок раздела ÖPIAG) и Kovels Komments (вступление в OEPIAG в 1918, переименование в 1920) — совпали; оба источника вторичные.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): 1918–1920; источники проверяющего: porcelainmarksandmore.com. Совпало; сайт тот же, что у сборщика.' from ins;
 
 -- Марка epiag/epiag-df-v-kruge-cecho-slov
 
@@ -1061,7 +1061,7 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — PM&M: Mark view M110403, ''Czechoslovakia'' section, текст над маркой [description]: «However, I cannot say who was responsible for the one shown here.»
 — Kovels forum: Royal EPIAG (answer by C. S. Marshall, 2015-07-13), ответ C. S. Marshall от 2015-07-13 [dating]: «As the addition reads “Czechoslovakia” (without a hyphen or C-Hatschek character) it was not used earlier than 1921; it remained in use until 1938»
 
-Проверка: Сборщик: начало (1920) — только PM&M; конец употребления не найден ни в одном источнике. Переименование общества в 1920 году подтверждает и Kovels Komments, но о самой марке он не пишет.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): с 1920; источники проверяющего: porcelainmarksandmore.com. Совпало; сайт тот же, что у сборщика.' from ins;
 
 -- Марка epiag/epiag-df-czechoslovakia
 
@@ -1092,7 +1092,7 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Kovels forum: Royal EPIAG (answer by C. S. Marshall, 2015-07-13), ответ C. S. Marshall от 2015-07-13 [years, dating]: «As the addition reads “Czechoslovakia” (without a hyphen or C-Hatschek character) it was not used earlier than 1921; it remained in use until 1938»
 — Značení českého porcelánu a keramiky — rejstřík značek, буква E, строка «Epiag D. F. Czechoslovakia» [inscription, description]: «Epiag D. F. Czechoslovakia. Značka dalovické porcelánky v době, kdy spadala pod koncertn Epiag.»
 
-Проверка: Сборщик: прямой датировки нет ни в одном источнике; период EPIAG в Даловице (1920–1945) — PM&M, границы написания «Czechoslovakia» (1921–1938) — тот же автор на форуме Kovels. Независимого второго источника годов нет.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): 1920–1945 (рамка периода EPIAG); источники проверяющего: porcelainmarksandmore.com. Совпало в пределах рамки; прямой датировки нет и у проверяющего.' from ins;
 
 -- Марка epiag/epiag-ruka-s-mechom-loket
 
@@ -1126,7 +1126,7 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Kovels Komments: EPIAG Mark (March 4, 2009), ответ редакции [years]: «In 1920 the name of the association was changed to EPIAG (First Bohemian Porcelain Industry).»
 — HAIDINGER Eugen 1790–1861 (Biografický slovník českých zemí), конец биографической статьи [dating]: «1918 se loketská porcelánka spojila s dalšími podniky do koncernu Epiag.»
 
-Проверка: Сборщик: годы марки — только Antik Praha (1918–1938); нижняя граница поправлена на 1920 по дате переименования общества (PM&M, Kovels). Вхождение Локета в концерн в 1918 году подтверждает Биографический словарь чешских земель (HIÚ AV ČR).' from ins;
+Проверка: Независимая проверка годов (2026-12-08): 1920–1945 (рамка периода EPIAG); источники проверяющего: archive.org (Чафферс 1912, Бёртон и Хобсон 1909: рука с мечом — знак Эльбогена с 1815 года). Совпало в пределах рамки; датировки именно варианта с «Epiag» проверяющий не нашёл.' from ins;
 
 -- Марка epiag/epiag-pirkenhammer-molotki-pod-koronoy
 
@@ -1163,7 +1163,7 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Značení českého porcelánu a keramiky — rejstřík značek, буква E, строка «Epiag PIRKEN HAMMER Made in Czechoslovakia» [inscription]: «Epiag PIRKEN HAMMER Made in Czechoslovakia. Koncern Epiag, porcelánka Březová.»
 — Karlovarský porcelán, Stará Role (1937) 1958–1993 (1997). Inventář, EL NAD č. 11040, AP č. 742, Inventář, s. 44, inv. č. 148 (Březová), 1958–1987 [dating]: «Obnova ochranných známek Epiag Pirkenhammer,»
 
-Проверка: Сборщик: TheOldStuff (1920–1938) и Antik Praha (1918–1938) — конец совпал, начало расходится; принято 1920 по дате появления названия EPIAG. Источники вторичные, но независимые; музейный экземпляр Рейксмюсеума (около 1935) укладывается в этот интервал.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): 1920–1938; источники проверяющего: theoldstuff.com. Совпало; сайт тот же, что у сборщика.' from ins;
 
 -- Марка epiag/epiag-aich-made-in-czechoslovakia
 
@@ -1199,7 +1199,7 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Doubí u Karlových Varů (Aich) — porcelán, второй абзац [years]: «Roku 1922 se Doubí stalo součástí koncernu EPIAG, který fungoval až do znárodnění roku 1945.»
 — Doubí u Karlových Varů (Aich) — porcelán, первый абзац [description]: «Továrna v Doubí (německy Aich) na Karlovarsku bývá mylně zaměňována s Dubím u Teplic (německy Eichwald).»
 
-Проверка: Сборщик: начало — 1922 (USHMM, Antik Praha; экземпляр IMM «около 1922») против 1923 (PM&M, TheOldStuff); конец — 1933 (USHMM, TheOldStuff) совпал. Два музейных источника с разных сайтов.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): 1923–1933; источники проверяющего: theoldstuff.com, porcelainmarksandmore.com (Aich в EPIAG с 1923 года). Совпало (у сборщика начало 1922 — по музейной записи).' from ins;
 
 -- Марка epiag/epiag-royal-v-venke-altrohlau
 
@@ -1235,7 +1235,7 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — PM&M: Related / Bohemia / Klösterle — Vereinigte Porzellanfabriken "Porzellan-Union" AG, раздел «Comment(s)» [description]: «Sometimes the black-on-green cover-up mark barely hides the original manufacturer mark used by the direct competitor.»
 — Oscar & Edgar Gutherz — porcelán, первый абзац [description]: «Firma Oscar & Edgar Gutherz, soustředící se na výrobu porcelánu sídlila, ve Staré Roli od roku 1899, než se po vyhlášení samostatného Československa stala součástí koncernu Epiag.»
 
-Проверка: Сборщик: TheOldStuff (1920–1939 и 1945–1958) против автора PM&M на форуме Kovels (1921–1938) — расходятся и по годам второго варианта, и по атрибуции (Victoria против Гутерц). Архив в Пльзени подтверждает принадлежность знака заводу Стара-Роле и его продление после войны.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): 1920–1939; источники проверяющего: theoldstuff.com (марка фабрики Victoria в Альтролау; послевоенный вариант «Royal Epiag» — 1945–1958). Совпало.' from ins;
 
 -- Марка epiag/epiag-germany-deutschland
 
@@ -1269,7 +1269,7 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Březová (Pirkenhammer) — porcelán, подписи к маркам внизу страницы [years, description]: «Březová (Pirkenhammer), značka porcelánu Royal EPIAG Germany z let 1938-1945»
 — Kovels Komments: EPIAG Mark (March 4, 2009), ответ редакции [years]: «This mark was used from 1941 to 1945.»
 
-Проверка: Сборщик: конец (1945) совпал у PM&M, Antik Praha и Kovels; начало расходится — 1938, около 1940 или 1941 в зависимости от завода и источника.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): 1938–1945 («около 1940»); источники проверяющего: porcelainmarksandmore.com. Совпало.' from ins;
 
 -- Марка epiag/epiag-df-czecho-slovakia-poslevoennaya
 
@@ -1299,7 +1299,7 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 
 Годы вне жизни фабрики: Объединение EPIAG существовало в 1918–1945 годах и после войны было национализировано; имя Epiag как товарный знак продолжали использовать заводы-наследники (архивные дела о знаках Epiag DF, Epiag Loket, Epiag Pirkenhammer, Epiag Royal за 1946–1987 годы, предприятие EPIAG – Porcelán Dalovice с 1990 года, EPIAG Lofida с 2002 года). Эта марка — поздняя марка завода в Даловице.
 
-Проверка: Сборщик: дата «около 1946» — только PM&M; архив в Пльзени подтверждает знак «Epiag DF» в делах 1946–1957 годов, но не описывает рисунок марки.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): около 1946 (проверяющий: 1945–1947); источники проверяющего: porcelainmarksandmore.com. Совпало по сути; верхняя граница 1958 у сборщика — рамка раздела истории, а не дата марки.' from ins;
 
 -- Марка epiag/epiag-df-porcelaine-fine-de-boheme-carlsbad
 
@@ -1332,7 +1332,7 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 
 Годы вне жизни фабрики: Объединение EPIAG существовало в 1918–1945 годах и после войны было национализировано; имя Epiag как товарный знак продолжали использовать заводы-наследники (архивные дела о знаках Epiag DF, Epiag Loket, Epiag Pirkenhammer, Epiag Royal за 1946–1987 годы, предприятие EPIAG – Porcelán Dalovice с 1990 года, EPIAG Lofida с 2002 года). Эта марка — поздняя марка завода в Даловице.
 
-Проверка: Сборщик: прямых дат нет («No exact dates known», PM&M); рамка 1958–1992 — период Karlovarský porcelán по PM&M, вариант с «1804» — около 1990. Второго источника с рисунком марки не найдено.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): годы не установлены; источники проверяющего: porcelainmarksandmore.com («No exact dates known»). Совпало: прямой датировки нет.' from ins;
 
 -- Марка epiag/epiag-lofida
 
@@ -1361,7 +1361,7 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 
 Годы вне жизни фабрики: Объединение EPIAG существовало в 1918–1945 годах и после войны было национализировано; имя Epiag как товарный знак продолжали использовать заводы-наследники (архивные дела о знаках Epiag DF, Epiag Loket, Epiag Pirkenhammer, Epiag Royal за 1946–1987 годы, предприятие EPIAG – Porcelán Dalovice с 1990 года, EPIAG Lofida с 2002 года). Эта марка — поздняя марка завода в Даловице.
 
-Проверка: Сборщик: 2002 — PM&M; 2013 — Antik Praha (несостоятельность фирмы). Источники вторичные, каждый подтверждает одну границу.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): с 2002; источники проверяющего: porcelainmarksandmore.com. Совпало по началу; конец проверяющий не нашёл.' from ins;
 
 -- ==== marks/cz/haas-czjzek.json
 
@@ -1449,6 +1449,22 @@ insert into reference_sources (title, author, year, publisher, url, kind, reliab
 select 'Porcelain — Blue & White Lippert & Haas (Inkipedia)', null, null, 'The Society of Inkwell Collectors', 'https://inkwellresearch.com/inkipedia/porcelain-blue-white-lippert-haas/', 'web'::source_kind, 'secondary'::source_reliability
 where not exists (select 1 from reference_sources where url = 'https://inkwellresearch.com/inkipedia/porcelain-blue-white-lippert-haas/');
 
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Staré šálky na kávu mají vysokou hodnotu… o ceně rozhoduje značka na dně', null, null, 'arecenze.cz', 'https://www.arecenze.cz/clanky/stare-salky-na-kavu-maji-vysokou-hodnotu-jeden-se-vydrazil-za-60-000-kc-o-cene-rozhoduje-znacka-na-dne/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.arecenze.cz/clanky/stare-salky-na-kavu-maji-vysokou-hodnotu-jeden-se-vydrazil-za-60-000-kc-o-cene-rozhoduje-znacka-na-dne/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Saucer, Schlaggenwald Lippert & Haas', null, null, 'MAK — Museum für angewandte Kunst, Wien', 'https://sammlung.mak.at/en/collect/saucer_12336', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://sammlung.mak.at/en/collect/saucer_12336');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Tureen, Schlaggenwald Lippert & Haas', null, null, 'MAK — Museum für angewandte Kunst, Wien', 'https://sammlung.mak.at/en/collect/tureen_19001', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://sammlung.mak.at/en/collect/tureen_19001');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Chodov marks', null, null, 'theoldstuff.com', 'https://www.theoldstuff.com/en/porcelain-marks/category/338-chodov-marks', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/338-chodov-marks');
+
 with ins as (
 insert into maker_reference_texts (maker_id, body_ru) select (select id from makers where slug = 'haas-czjzek'), '## Первая фарфоровая мануфактура Богемии
 Мануфактура в Шлаггенвальде (ныне Горни-Славков, Карловарский край Чехии) возникла в 1792 году; чешские источники называют её первой фарфоровой мануфактурой в чешских землях. У её истоков стояли местный торговец Иоганн Георг Паулус и технолог Иоганн Георг Ройман. Ранние изделия — посуда и головки курительных трубок — были невысокого качества, а разрешения на выпуск фарфора власти долго не давали: производство, способное соперничать с венским, монархии было не нужно. В 1800 году основатели продали предприятие Луизе Софии Грайнер.
@@ -1491,7 +1507,8 @@ select ins.id, v.source_id, v.locator::text, v.supports::text[]
 from ins cross join (values
   ((select id from reference_sources where url = 'https://www.antikpraha.cz/horni-slavkov' order by created_at, id limit 1), 'таблица марок, подпись к первому рисунку', array['years', 'inscription', 'description']::text[]),
   ((select id from reference_sources where url = 'https://archive.org/details/handbookofmarkso00burt' order by created_at, id limit 1), 'с. 39, таблица, строка Schlaggenwald (рисунки S. и рукописной S)', array['years', 'inscription']::text[]),
-  ((select id from reference_sources where url = 'https://archive.org/details/marksmonogra00chaf' order by created_at, id limit 1), 'с. 490, статья Schlaggenwald', array['inscription', 'placement']::text[])
+  ((select id from reference_sources where url = 'https://archive.org/details/marksmonogra00chaf' order by created_at, id limit 1), 'с. 490, статья Schlaggenwald', array['inscription', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://www.arecenze.cz/clanky/stare-salky-na-kavu-maji-vysokou-hodnotu-jeden-se-vydrazil-za-60-000-kc-o-cene-rozhoduje-znacka-na-dne/' order by created_at, id limit 1), 'таблица периодов', array['years']::text[])
 ) as v (source_id, locator, supports)
 on conflict (mark_id, source_id) do nothing
 )
@@ -1499,8 +1516,9 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Horní Slavkov (Schlaggenwald) — porcelán, porcelánka (энциклопедия чешских фарфоровых заводов, таблица марок с датами), таблица марок, подпись к первому рисунку [years, inscription, description]: «Porcelánová značka "S" (Slavkov/Schlaggenwald), J. J. Paulus - L. Greiner, 1793-1812.»
 — Handbook of Marks on Pottery & Porcelain, с. 39, таблица, строка Schlaggenwald (рисунки S. и рукописной S) [years, inscription]: «Schlaggenwald (Bohemia) 1792 onwards»
 — Marks and Monograms on European and Oriental Pottery and Porcelain, с. 490, статья Schlaggenwald [inscription, placement]: «with the letter S in black and also the same letter incised. Sometimes the mark is in blue under glaze, and in red over glaze. Specimens occasionally have the S in gold.»
+— Staré šálky na kávu mají vysokou hodnotu… o ceně rozhoduje značka na dně, таблица периодов [years]: «1793 až 1812»
 
-Проверка: Годы — только Antik Praha (вторичный); Бёртон и Хобсон подтверждают саму букву S и начало «с 1792», верхнюю границу 1812 второй источник не подтверждает. Достоверность низкая.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): 1792/1793–1812; источники проверяющего: arecenze.cz, archive.org (Йенникке 1878: S с годом 1800; Бёртон и Хобсон 1909: с 1792). Совпало; верхнюю границу подтверждают только вторичные сайты.' from ins;
 
 -- Марка haas-czjzek/s-vdavlennaya
 
@@ -1510,7 +1528,7 @@ insert into marks (maker_id, slug, name_ru, inscription_text, inscription_transl
   fakes_ru, confusions_ru, notes_ru, sort_order, status)
 select (select id from makers where slug = 'haas-czjzek'), 's-vdavlennaya', 'Вдавленная буква «S»', 'S', 'S — Schlaggenwald', null, 'impressed'::mark_type,
   '{}'::text[], array['text_only']::text[], 1810, 1820, '1810-е годы; по музейным записям встречается и позже', true, 'low'::confidence_level,
-  'Оттиск в массе на дне изделия, без краски. Венгерский музей описывает чашку с блюдцем: на чашке марка синим под глазурью, на блюдце — вдавленная S.', 'Буква S, оттиснутая штампом в сырой массе: бесцветный углублённый знак, который виден под глазурью как рельеф. Чешская таблица относит такую марку к первым годам товарищества Липперта и Хааса. В отличие от рукописных S того же времени, оттиск делали в сырой массе до обжига, то есть он появлялся на предмете раньше росписи и не связан с её цветом. Старый английский справочник тоже отмечает, что на предмете из собрания Фрэнкса та же буква не только написана краской, но и процарапана или вдавлена. На одном предмете вдавленная S может соседствовать с рукописной маркой.', 'Чешская таблица датирует вдавленную S 1810–1820 годами. Музейные записи показывают, что оттиск применяли и позже: чайная пара из Хансагского музея с вдавленной S датирована 1817–1830 годами. Поэтому вдавленная S без других признаков означает «первая треть XIX века», а не точное десятилетие.', null, null, 'Расхождение: Antik Praha — 1810–1820; Хансагский музей (Мошонмадьяровар) датирует предмет с вдавленной S 1817–1830 годами. Верхняя граница условна.', 20, 'review'::reference_status
+  'Оттиск в массе на дне изделия, без краски. Венгерский музей описывает чашку с блюдцем: на чашке марка синим под глазурью, на блюдце — вдавленная S.', 'Буква S, оттиснутая штампом в сырой массе: бесцветный углублённый знак, который виден под глазурью как рельеф. Чешская таблица относит такую марку к первым годам товарищества Липперта и Хааса. В отличие от рукописных S того же времени, оттиск делали в сырой массе до обжига, то есть он появлялся на предмете раньше росписи и не связан с её цветом. Старый английский справочник тоже отмечает, что на предмете из собрания Фрэнкса та же буква не только написана краской, но и процарапана или вдавлена. На одном предмете вдавленная S может соседствовать с рукописной маркой.', 'Чешская таблица датирует вдавленную S 1810–1820 годами. Музейные записи показывают, что оттиск применяли и позже: чайная пара из Хансагского музея с вдавленной S датирована 1817–1830 годами. Поэтому вдавленная S без других признаков означает «первая треть XIX века», а не точное десятилетие.', null, null, 'Расхождение: Antik Praha — 1810–1820; Хансагский музей (Мошонмадьяровар) датирует предмет с вдавленной S 1817–1830 годами. Верхняя граница условна. Чешский сайт arecenze.cz даёт для вдавленной и золотой S 1810–1826 годы.', 20, 'review'::reference_status
 on conflict (maker_id, slug) do nothing
 returning id),
 l1 as (
@@ -1519,7 +1537,8 @@ select ins.id, v.source_id, v.locator::text, v.supports::text[]
 from ins cross join (values
   ((select id from reference_sources where url = 'https://www.antikpraha.cz/horni-slavkov' order by created_at, id limit 1), 'таблица марок, второй рисунок', array['years', 'inscription', 'description']::text[]),
   ((select id from reference_sources where url = 'https://global.museum-digital.org/object/1483448' order by created_at, id limit 1), 'поле «Felirat/szignó»; датировка записи 1817–1830', array['years', 'placement']::text[]),
-  ((select id from reference_sources where url = 'https://archive.org/details/marksmonogra00chaf' order by created_at, id limit 1), 'с. 490, статья Schlaggenwald', array['inscription']::text[])
+  ((select id from reference_sources where url = 'https://archive.org/details/marksmonogra00chaf' order by created_at, id limit 1), 'с. 490, статья Schlaggenwald', array['inscription']::text[]),
+  ((select id from reference_sources where url = 'https://www.arecenze.cz/clanky/stare-salky-na-kavu-maji-vysokou-hodnotu-jeden-se-vydrazil-za-60-000-kc-o-cene-rozhoduje-znacka-na-dne/' order by created_at, id limit 1), 'таблица периодов, строка «vtlačené nebo zlaté S»', array['years']::text[])
 ) as v (source_id, locator, supports)
 on conflict (mark_id, source_id) do nothing
 )
@@ -1527,8 +1546,9 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Horní Slavkov (Schlaggenwald) — porcelán, porcelánka (энциклопедия чешских фарфоровых заводов, таблица марок с датами), таблица марок, второй рисунок [years, inscription, description]: «Vtlačená značka "S" porcelánky v Horním Slavkově, J. J. Lippert & V. Haas, 1810-1820»
 — Csésze aljjal (Schlaggenwald, 1817–1830), HAN_GYIp_95.207.7.1-2, поле «Felirat/szignó»; датировка записи 1817–1830 [years, placement]: «Schlaggenwald, jegy: glazúr alatt kékkel (a csészén), aljon: S nyomva»
 — Marks and Monograms on European and Oriental Pottery and Porcelain, с. 490, статья Schlaggenwald [inscription]: «with the letter S in black and also the same letter incised. Sometimes the mark is in blue under glaze, and in red over glaze. Specimens occasionally have the S in gold.»
+— Staré šálky na kávu mají vysokou hodnotu… o ceně rozhoduje značka na dně, таблица периодов, строка «vtlačené nebo zlaté S» [years]: «1810 až 1826»
 
-Проверка: Годы 1810–1820 — Antik Praha; музейная запись Хансагского музея (1817–1830) с той же маркой выходит за верхнюю границу. Источники расходятся — достоверность низкая.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): 1810–1826; источники проверяющего: arecenze.cz, archive.org (Чафферс 1912: S вдавленная, без дат). Расхождения: у сборщика 1810–1820, у arecenze.cz 1810–1826; MAK показывает вдавленные номера с годами 832–844 рядом с S.' from ins;
 
 -- Марка haas-czjzek/s-zolotom
 
@@ -1546,15 +1566,17 @@ insert into mark_sources (mark_id, source_id, locator, supports)
 select ins.id, v.source_id, v.locator::text, v.supports::text[]
 from ins cross join (values
   ((select id from reference_sources where url = 'https://www.antikpraha.cz/horni-slavkov' order by created_at, id limit 1), 'таблица марок, третий рисунок', array['years', 'inscription', 'description']::text[]),
-  ((select id from reference_sources where url = 'https://archive.org/details/marksmonogra00chaf' order by created_at, id limit 1), 'с. 490, статья Schlaggenwald', array['inscription', 'placement']::text[])
+  ((select id from reference_sources where url = 'https://archive.org/details/marksmonogra00chaf' order by created_at, id limit 1), 'с. 490, статья Schlaggenwald', array['inscription', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://www.arecenze.cz/clanky/stare-salky-na-kavu-maji-vysokou-hodnotu-jeden-se-vydrazil-za-60-000-kc-o-cene-rozhoduje-znacka-na-dne/' order by created_at, id limit 1), 'таблица периодов, строка «vtlačené nebo zlaté S»', array['years']::text[])
 ) as v (source_id, locator, supports)
 on conflict (mark_id, source_id) do nothing
 )
 insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
 — Horní Slavkov (Schlaggenwald) — porcelán, porcelánka (энциклопедия чешских фарфоровых заводов, таблица марок с датами), таблица марок, третий рисунок [years, inscription, description]: «Zlatá značka "S" porcelánky Slavkov (Schlaggenwald), J. J. Lippert & V. Haas, 1810-1826»
 — Marks and Monograms on European and Oriental Pottery and Porcelain, с. 490, статья Schlaggenwald [inscription, placement]: «with the letter S in black and also the same letter incised. Sometimes the mark is in blue under glaze, and in red over glaze. Specimens occasionally have the S in gold.»
+— Staré šálky na kávu mají vysokou hodnotu… o ceně rozhoduje značka na dně, таблица периодов, строка «vtlačené nebo zlaté S» [years]: «1810 až 1826»
 
-Проверка: Годы — только Antik Praha; Чафферс (1912) подтверждает вариант «S in gold» без дат. Достоверность низкая.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): 1810–1826; источники проверяющего: arecenze.cz, archive.org (Чафферс 1912: S золотом, без дат). Совпало; оба источника годов вторичные.' from ins;
 
 -- Марка haas-czjzek/s-sinyaya-podglazurnaya
 
@@ -1577,7 +1599,9 @@ from ins cross join (values
   ((select id from reference_sources where url = 'https://global.museum-digital.org/object/4385260' order by created_at, id limit 1), 'описание предмета; датировка записи 1825', array['inscription', 'placement']::text[]),
   ((select id from reference_sources where url = 'https://sammlung.mak.at/en/collect/teller_2928' order by created_at, id limit 1), 'поле Production (марка в записи: S, штампы 29, 616)', array['dating']::text[]),
   ((select id from reference_sources where url = 'https://archive.org/details/marksmonogra00chaf' order by created_at, id limit 1), 'с. 490, статья Schlaggenwald, рисунки «S.» и рукописной S', array['inscription', 'placement']::text[]),
-  ((select id from reference_sources where url = 'https://archive.org/details/fhrerfrsammlervo00grss' order by created_at, id limit 1), 'с. 219, таблица Schlaggenwald, № 1–2', array['inscription']::text[])
+  ((select id from reference_sources where url = 'https://archive.org/details/fhrerfrsammlervo00grss' order by created_at, id limit 1), 'с. 219, таблица Schlaggenwald, № 1–2', array['inscription']::text[]),
+  ((select id from reference_sources where url = 'https://sammlung.mak.at/en/collect/saucer_12336' order by created_at, id limit 1), 'поле Inscriptions; датировка предмета: about 1843', array['years', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://sammlung.mak.at/en/collect/tureen_19001' order by created_at, id limit 1), 'поле Inscriptions; датировка предмета: after 1832', array['years', 'dating']::text[])
 ) as v (source_id, locator, supports)
 on conflict (mark_id, source_id) do nothing
 )
@@ -1589,8 +1613,10 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Teller, Schlaggenwald August Haas, MAK Inv.nr. KE 10498-1, поле Production (марка в записи: S, штампы 29, 616) [dating]: «mid 19th century»
 — Marks and Monograms on European and Oriental Pottery and Porcelain, с. 490, статья Schlaggenwald, рисунки «S.» и рукописной S [inscription, placement]: «with the letter S in black and also the same letter incised. Sometimes the mark is in blue under glaze, and in red over glaze. Specimens occasionally have the S in gold.»
 — Führer für Sammler von Porzellan und Fayence, Steinzeug, Steingut usw., с. 219, таблица Schlaggenwald, № 1–2 [inscription]: «Schlaggenwald»
+— Saucer, Schlaggenwald Lippert & Haas, поле Inscriptions; датировка предмета: about 1843 [years, dating]: «plate mark (reverse side) : S»
+— Tureen, Schlaggenwald Lippert & Haas, поле Inscriptions; датировка предмета: after 1832 [years, dating]: «plate mark (reverse side) : S, III, 844, 29»
 
-Проверка: Годы 1830–1846 — Antik Praha. MAK (предметы около 1832 и около 1843 года с маркой S) согласуется с этим интервалом, но аптечный музей в Гейдельберге (1825) и записи MAK о тарелках Августа Хааса середины XIX века выходят за обе границы. Достоверность низкая, границы условные.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): 1830–1846; источники проверяющего: arecenze.cz, sammlung.mak.at (блюдце около 1843, супница после 1832 с S и «844»). Совпало с интервалом; цвет S в записях MAK не указан, расхождения сборщика (1825, 1817–1830, середина XIX века) остаются — достоверность низкая.' from ins;
 
 -- Марка haas-czjzek/l-h-v-shchite
 
@@ -1622,7 +1648,7 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Marks and Monograms on European and Oriental Pottery and Porcelain, с. 491, первый рисунок в ряду дополнительных марок [inscription]: «additional marks, not hitherto published in any English book, on Schlaggenwald porcelain»
 — Porcelánka Haas a Czjzek HS (проект «Průmyslové památky Sokolovska»), первый абзац, 1808 и 1843 годы [dating]: «teprve po její smrti v roce 1808 podíl koupil její zeť, slavkovský lékař Johann Georg Lippert, jenž se spojil s důlním mistrem Wenzelem Haasem.»
 
-Проверка: Рисунок марки совпадает в трёх книгах (Чафферс 1912, Бёртон и Хобсон 1909, Грессе 1919). Годов марки ни один открытый источник не даёт — поля годов пустые, достоверность низкая.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): годы не установлены; проверяющий датировки не нашёл. Совпало: поля пустые.' from ins;
 
 -- Марка haas-czjzek/lippert-haas-in-schlaggenwald
 
@@ -1643,7 +1669,8 @@ from ins cross join (values
   ((select id from reference_sources where url = 'https://inkwellresearch.com/inkipedia/porcelain-blue-white-lippert-haas/' order by created_at, id limit 1), 'описание предмета', array['years', 'inscription']::text[]),
   ((select id from reference_sources where url = 'https://archive.org/details/marksmonogra00chaf' order by created_at, id limit 1), 'с. 490, статья Schlaggenwald; рисунки — с. 491', array['inscription', 'description']::text[]),
   ((select id from reference_sources where url = 'https://archive.org/details/fhrerfrsammlervo00grss' order by created_at, id limit 1), 'с. 219, таблица Schlaggenwald, № 4', array['inscription']::text[]),
-  ((select id from reference_sources where url = 'https://www.sokolov-vychod.cz/porcelanka-haas-a-czjzek-hs' order by created_at, id limit 1), 'первый абзац, 1840-е годы', array['dating']::text[])
+  ((select id from reference_sources where url = 'https://www.sokolov-vychod.cz/porcelanka-haas-a-czjzek-hs' order by created_at, id limit 1), 'первый абзац, 1840-е годы', array['dating']::text[]),
+  ((select id from reference_sources where url = 'https://www.arecenze.cz/clanky/stare-salky-na-kavu-maji-vysokou-hodnotu-jeden-se-vydrazil-za-60-000-kc-o-cene-rozhoduje-znacka-na-dne/' order by created_at, id limit 1), 'таблица периодов', array['years']::text[])
 ) as v (source_id, locator, supports)
 on conflict (mark_id, source_id) do nothing
 )
@@ -1654,8 +1681,9 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Marks and Monograms on European and Oriental Pottery and Porcelain, с. 490, статья Schlaggenwald; рисунки — с. 491 [inscription, description]: «some pieces are marked “Leppert und Haas.”»
 — Führer für Sammler von Porzellan und Fayence, Steinzeug, Steingut usw., с. 219, таблица Schlaggenwald, № 4 [inscription]: «Schlaggenwald»
 — Porcelánka Haas a Czjzek HS (проект «Průmyslové památky Sokolovska»), первый абзац, 1840-е годы [dating]: «Používají se měditiskové dekorace, tisk černých kontur, rozvíjí se zdobení kobaltem.»
+— Staré šálky na kávu mají vysokou hodnotu… o ceně rozhoduje značka na dně, таблица периодов [years]: «Lippert & Haas in Schlaggenwald, modré S nebo S.»
 
-Проверка: Годы 1830–1846 — Antik Praha; Общество коллекционеров чернильниц даёт 1808–1867. Оба источника вторичные и расходятся — достоверность низкая. Рисунки марки сверены по Чафферсу (с. 491) и Грессе (с. 219).' from ins;
+Проверка: Независимая проверка годов (2026-12-08): 1830–1846; источники проверяющего: arecenze.cz, archive.org (Чафферс 1912: владелец Липперт в 1842). Совпало с Antik Praha; оба сайта вторичные, расхождение с 1808–1867 остаётся.' from ins;
 
 -- Марка haas-czjzek/august-haas-in-schlaggenwald
 
@@ -1676,7 +1704,8 @@ from ins cross join (values
   ((select id from reference_sources where url = 'https://www.sokolov-vychod.cz/porcelanka-haas-a-czjzek-hs' order by created_at, id limit 1), 'первый абзац (1843 год и четырёхлетнее совместное управление); второй абзац (1867)', array['years', 'dating']::text[]),
   ((select id from reference_sources where url = 'https://archive.org/details/marksmonogra00chaf' order by created_at, id limit 1), 'с. 491, рисунки трёх марок August Haas', array['inscription', 'description']::text[]),
   ((select id from reference_sources where url = 'https://archive.org/details/markenundmonogra00jaen' order by created_at, id limit 1), 'указатель фабрикантов, буква H', array['inscription']::text[]),
-  ((select id from reference_sources where url = 'https://sammlung.mak.at/en/collect/teller_2928' order by created_at, id limit 1), 'поля Production и Inscriptions', array['dating']::text[])
+  ((select id from reference_sources where url = 'https://sammlung.mak.at/en/collect/teller_2928' order by created_at, id limit 1), 'поля Production и Inscriptions', array['dating']::text[]),
+  ((select id from reference_sources where url = 'https://www.arecenze.cz/clanky/stare-salky-na-kavu-maji-vysokou-hodnotu-jeden-se-vydrazil-za-60-000-kc-o-cene-rozhoduje-znacka-na-dne/' order by created_at, id limit 1), 'таблица периодов', array['years']::text[])
 ) as v (source_id, locator, supports)
 on conflict (mark_id, source_id) do nothing
 )
@@ -1686,8 +1715,9 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Marks and Monograms on European and Oriental Pottery and Porcelain, с. 491, рисунки трёх марок August Haas [inscription, description]: «additional marks, not hitherto published in any English book, on Schlaggenwald porcelain»
 — Marken und Monogramme auf Fayence, Porzellan, Steinzeug und sonstigen keramischen Erzeugnissen, указатель фабрикантов, буква H [inscription]: «Haas, A., in Schlaggenwald, M. 2517—2518.»
 — Teller, Schlaggenwald August Haas, MAK Inv.nr. KE 10498-1, поля Production и Inscriptions [dating]: «mid 19th century»
+— Staré šálky na kávu mají vysokou hodnotu… o ceně rozhoduje značka na dně, таблица периодов [years]: «August Haas in Schlaggenwald»
 
-Проверка: Годы 1847–1867 — Antik Praha; согласуются с датами владения по sokolov-vychod.cz (1843 + четыре года совместного управления; смена владельцев в 1867). Рисунки сверены по Чафферсу (с. 491). Оба источника годов вторичные — достоверность средняя, не высокая.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): 1847–1867; источники проверяющего: arecenze.cz, archive.org (Йенникке 1878: марка «A. HAAS SCHLAGGENWALD»). Совпало.' from ins;
 
 -- Марка haas-czjzek/haas-czjzek-in-schlaggenwald
 
@@ -1708,7 +1738,8 @@ from ins cross join (values
   ((select id from reference_sources where url = 'https://inkwellresearch.com/inkipedia/porcelain-blue-white-lippert-haas/' order by created_at, id limit 1), 'исторический абзац', array['years']::text[]),
   ((select id from reference_sources where url = 'https://www.sokolov-vychod.cz/porcelanka-haas-a-czjzek-hs' order by created_at, id limit 1), 'второй абзац', array['years', 'dating']::text[]),
   ((select id from reference_sources where url = 'https://archive.org/details/marksmonogra00chaf' order by created_at, id limit 1), 'с. 491, последний рисунок ряда', array['inscription']::text[]),
-  ((select id from reference_sources where url = 'https://archive.org/details/fhrerfrsammlervo00grss' order by created_at, id limit 1), 'с. 219, таблица «19.—20. Jahrhundert», Chodau, № 2', array['description']::text[])
+  ((select id from reference_sources where url = 'https://archive.org/details/fhrerfrsammlervo00grss' order by created_at, id limit 1), 'с. 219, таблица «19.—20. Jahrhundert», Chodau, № 2', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://www.arecenze.cz/clanky/stare-salky-na-kavu-maji-vysokou-hodnotu-jeden-se-vydrazil-za-60-000-kc-o-cene-rozhoduje-znacka-na-dne/' order by created_at, id limit 1), 'таблица периодов', array['years']::text[])
 ) as v (source_id, locator, supports)
 on conflict (mark_id, source_id) do nothing
 )
@@ -1719,8 +1750,9 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Porcelánka Haas a Czjzek HS (проект «Průmyslové památky Sokolovska»), второй абзац [years, dating]: «V roce 1867 se vedení firmy ujímají syn Augusta Eusebia Haase Georg a synovec Hans Cžjžek.»
 — Marks and Monograms on European and Oriental Pottery and Porcelain, с. 491, последний рисунок ряда [inscription]: «additional marks, not hitherto published in any English book, on Schlaggenwald porcelain»
 — Führer für Sammler von Porzellan und Fayence, Steinzeug, Steingut usw., с. 219, таблица «19.—20. Jahrhundert», Chodau, № 2 [description]: «Haas & Czizek»
+— Staré šálky na kávu mají vysokou hodnotu… o ceně rozhoduje značka na dně, таблица периодов [years]: «Haas & Czjzek, případně Schlaggenwald»
 
-Проверка: Начало в 1867 году подтверждают Antik Praha, сайт Общества коллекционеров чернильниц и история владения по sokolov-vychod.cz. Верхняя граница не найдена ни в одном источнике — поле пустое, достоверность средняя.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): с 1867, конец не установлен; источники проверяющего: arecenze.cz, archive.org (Чафферс 1912: марка известна). Совпало.' from ins;
 
 -- Марка haas-czjzek/s-skreshchennye-strely
 
@@ -1730,21 +1762,23 @@ insert into marks (maker_id, slug, name_ru, inscription_text, inscription_transl
   fakes_ru, confusions_ru, notes_ru, sort_order, status)
 select (select id from makers where slug = 'haas-czjzek'), 's-skreshchennye-strely', 'Скрещённые стрелы с буквой «S»', 'S', 'S — Schlaggenwald', null, 'stamp'::mark_type,
   '{}'::text[], '{}'::text[], 1888, 1896, '1888–1896', false, 'low'::confidence_level,
-  'Печатная марка; цвет печати источник не указывает.', 'Первая рисованная марка фирмы Haas & Czjzek: две скрещённые стрелы остриями вниз, с пышным оперением наверху, и буква S в нижнем углу перекрестья. Имени владельцев и названия города в марке нет — о Шлаггенвальде говорит только буква. Марка открывает ряд печатных фабричных знаков, которые в конце XIX века заменили вдавленные и рукописные надписи: такой знак наносили печатью сразу на большие серии посуды. Чешская таблица отводит ей восемь лет; от более поздних знаков её отличает отсутствие даты «1792», сокращения H&C и деревьев.', 'По чешской таблице марка применялась с 1888 по 1896 год, так что предмет с ней относится к концу XIX века. Других датированных публикаций этой марки найти не удалось, поэтому дату стоит сверять со стилем предмета.', null, null, 'Единственный источник — таблица Antik Praha (составлена по чешской литературе: Кнапек, Браунова). Независимого подтверждения годов нет.', 90, 'review'::reference_status
+  'Печатная марка; цвет печати источник не указывает.', 'Первая рисованная марка фирмы Haas & Czjzek: две скрещённые стрелы остриями вниз, с пышным оперением наверху, и буква S в нижнем углу перекрестья. Имени владельцев и названия города в марке нет — о Шлаггенвальде говорит только буква. Марка открывает ряд печатных фабричных знаков, которые в конце XIX века заменили вдавленные и рукописные надписи: такой знак наносили печатью сразу на большие серии посуды. Чешская таблица отводит ей восемь лет; от более поздних знаков её отличает отсутствие даты «1792», сокращения H&C и деревьев.', 'По чешской таблице марка применялась с 1888 по 1896 год, так что предмет с ней относится к концу XIX века. Других датированных публикаций этой марки найти не удалось, поэтому дату стоит сверять со стилем предмета.', null, null, 'Единственный источник — таблица Antik Praha (составлена по чешской литературе: Кнапек, Браунова). Независимого подтверждения годов нет. Те же годы (1888–1896) приводит arecenze.cz — вероятно, по тем же чешским справочникам, поэтому это не независимое подтверждение.', 90, 'review'::reference_status
 on conflict (maker_id, slug) do nothing
 returning id),
 l1 as (
 insert into mark_sources (mark_id, source_id, locator, supports)
 select ins.id, v.source_id, v.locator::text, v.supports::text[]
 from ins cross join (values
-  ((select id from reference_sources where url = 'https://www.antikpraha.cz/horni-slavkov' order by created_at, id limit 1), 'таблица марок, рисунок со стрелами', array['years', 'inscription', 'description']::text[])
+  ((select id from reference_sources where url = 'https://www.antikpraha.cz/horni-slavkov' order by created_at, id limit 1), 'таблица марок, рисунок со стрелами', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.arecenze.cz/clanky/stare-salky-na-kavu-maji-vysokou-hodnotu-jeden-se-vydrazil-za-60-000-kc-o-cene-rozhoduje-znacka-na-dne/' order by created_at, id limit 1), 'таблица периодов', array['years']::text[])
 ) as v (source_id, locator, supports)
 on conflict (mark_id, source_id) do nothing
 )
 insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
 — Horní Slavkov (Schlaggenwald) — porcelán, porcelánka (энциклопедия чешских фарфоровых заводов, таблица марок с датами), таблица марок, рисунок со стрелами [years, inscription, description]: «Tištěná značka porcelánu s písmenem "S" jako Schlaggenwald a překříženými šípy, 1888-1896»
+— Staré šálky na kávu mají vysokou hodnotu… o ceně rozhoduje značka na dně, таблица периодов [years]: «S s překříženými šípy»
 
-Проверка: Годы 1888–1896 — только Antik Praha; второго источника нет. Рисунок описан по изображению на той же странице. Достоверность низкая.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): 1888–1896; источники проверяющего: arecenze.cz. Совпало, но источник вторичный и, вероятно, зависит от тех же чешских справочников.' from ins;
 
 -- Марка haas-czjzek/1792-hc-shchit-s-derevom
 
@@ -1754,7 +1788,7 @@ insert into marks (maker_id, slug, name_ru, inscription_text, inscription_transl
   fakes_ru, confusions_ru, notes_ru, sort_order, status)
 select (select id from makers where slug = 'haas-czjzek'), '1792-hc-shchit-s-derevom', 'Щит с елью, «H & C» и датой «1792»', '1792 H & C', '1792 — год основания мануфактуры; H & C — Haas & Czjzek', null, 'stamp'::mark_type,
   '{}'::text[], array['shield', 'monogram']::text[], 1888, 1906, '1888–1906', false, 'low'::confidence_level,
-  'Печатная марка; цвет печати источник не указывает.', 'Геральдический щит, в котором стоит ель; по сторонам ствола — буквы H и C со знаком & между ними, над щитом — дата «1792». Это первая марка, где появляются сразу три постоянных мотива поздних знаков Шлаггенвальда: сокращение фирмы H&C, хвойное дерево и год основания мануфактуры. Дата в марке — не год изготовления предмета, а напоминание о старшинстве фабрики среди богемских; чешский указатель марок отдельно отмечает, что год основания старейшей чешской фабрики время от времени ставили на её фарфоре. Названия города и страны в этой марке нет.', 'Чешская таблица датирует марку 1888–1906 годами. Отсутствие слова «Czechoslovakia» отличает её от овальной марки 1918–1938 годов с теми же буквами и деревом. Венский MAK датирует сервиз с маркой «H & C» первой четвертью XX века, не уточняя вариант знака.', null, 'Сокращение H&C с буквами «CH» или словом «Chodau» — марка ходовской фабрики той же фирмы, а не Шлаггенвальда.', 'Годы — только Antik Praha. Запись MAK (марка «H & C», первая четверть XX века) подтверждает употребление сокращения, но не границы.', 100, 'review'::reference_status
+  'Печатная марка; цвет печати источник не указывает.', 'Геральдический щит, в котором стоит ель; по сторонам ствола — буквы H и C со знаком & между ними, над щитом — дата «1792». Это первая марка, где появляются сразу три постоянных мотива поздних знаков Шлаггенвальда: сокращение фирмы H&C, хвойное дерево и год основания мануфактуры. Дата в марке — не год изготовления предмета, а напоминание о старшинстве фабрики среди богемских; чешский указатель марок отдельно отмечает, что год основания старейшей чешской фабрики время от времени ставили на её фарфоре. Названия города и страны в этой марке нет.', 'Чешская таблица датирует марку 1888–1906 годами. Отсутствие слова «Czechoslovakia» отличает её от овальной марки 1918–1938 годов с теми же буквами и деревом. Венский MAK датирует сервиз с маркой «H & C» первой четвертью XX века, не уточняя вариант знака.', null, 'Сокращение H&C с буквами «CH» или словом «Chodau» — марка ходовской фабрики той же фирмы, а не Шлаггенвальда.', 'Годы — только Antik Praha. Запись MAK (марка «H & C», первая четверть XX века) подтверждает употребление сокращения, но не границы. Расхождение: theoldstuff.com показывает марку «H&C» с деревом в разделе ходовской фабрики Haas & Czjzek с годами 1918–1938; тот ли это вариант со щитом и «1792», не проверено.', 100, 'review'::reference_status
 on conflict (maker_id, slug) do nothing
 returning id),
 l1 as (
@@ -1763,7 +1797,8 @@ select ins.id, v.source_id, v.locator::text, v.supports::text[]
 from ins cross join (values
   ((select id from reference_sources where url = 'https://www.antikpraha.cz/horni-slavkov' order by created_at, id limit 1), 'таблица марок, рисунок щита', array['years', 'inscription', 'description']::text[]),
   ((select id from reference_sources where url = 'https://www.antikpraha.cz/znaceni-porcelanu' order by created_at, id limit 1), 'указатель марок, запись «1792»; указатель марок, записи «H&C CH» и «H&C CHODAU»', array['description', 'dating']::text[]),
-  ((select id from reference_sources where url = 'https://sammlung.mak.at/en/collect/tureen_14644' order by created_at, id limit 1), 'поля Production и Inscriptions (plate mark: H & C)', array['dating']::text[])
+  ((select id from reference_sources where url = 'https://sammlung.mak.at/en/collect/tureen_14644' order by created_at, id limit 1), 'поля Production и Inscriptions (plate mark: H & C)', array['dating']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/338-chodov-marks' order by created_at, id limit 1), 'подпись к марке в разделе Chodov', array['dating']::text[])
 ) as v (source_id, locator, supports)
 on conflict (mark_id, source_id) do nothing
 )
@@ -1772,8 +1807,9 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Značení českého porcelánu a keramiky — rejstřík značek, указатель марок, запись «1792» [description, dating]: «Datum založení nejstarší české porcelánky v Horním Slavkově se občas objevovalo na jejím porcelánu.»
 — Značení českého porcelánu a keramiky — rejstřík značek, указатель марок, записи «H&C CH» и «H&C CHODAU» [description]: «Porcelánka z Chodova v období, kdy spadala pod hornoslavkovskou společnost Haas & Cžjžek.»
 — Tureen, Schlaggenwald Haas & Czjzek, MAK Inv.nr. KE 11005-1, поля Production и Inscriptions (plate mark: H & C) [dating]: «1st quarter of the 20th century»
+— Chodov marks, подпись к марке в разделе Chodov [dating]: «Haas & Czjzek H&C tree 1918 - 1938 mark»
 
-Проверка: Годы 1888–1906 — только Antik Praha. MAK подтверждает марку «H & C» на предмете первой четверти XX века без описания варианта. Достоверность низкая.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): 1918–1938 (неуверенно); источники проверяющего: theoldstuff.com (раздел Chodov), sammlung.mak.at. Расхождения: у сборщика 1888–1906 (Antik Praha), у theoldstuff марка H&C с деревом — 1918–1938; вариант не сверен. Достоверность низкая.' from ins;
 
 -- Марка haas-czjzek/dve-eli-korona-s
 
@@ -1792,7 +1828,8 @@ select ins.id, v.source_id, v.locator::text, v.supports::text[]
 from ins cross join (values
   ((select id from reference_sources where url = 'https://www.antikpraha.cz/horni-slavkov' order by created_at, id limit 1), 'таблица марок, рисунок с двумя деревьями', array['years', 'inscription', 'description']::text[]),
   ((select id from reference_sources where url = 'https://www.antikpraha.cz/znaceni-porcelanu' order by created_at, id limit 1), 'указатель марок, запись «Dva stromy»; указатель марок, запись «Dva jehličnaté stromy»', array['description']::text[]),
-  ((select id from reference_sources where url = 'https://global.museum-digital.org/object/2366490' order by created_at, id limit 1), 'поле «Felirat/szignó»; датировка записи — 1920-е годы', array['years', 'description', 'placement']::text[])
+  ((select id from reference_sources where url = 'https://global.museum-digital.org/object/2366490' order by created_at, id limit 1), 'поле «Felirat/szignó»; датировка записи — 1920-е годы', array['years', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://www.arecenze.cz/clanky/stare-salky-na-kavu-maji-vysokou-hodnotu-jeden-se-vydrazil-za-60-000-kc-o-cene-rozhoduje-znacka-na-dne/' order by created_at, id limit 1), 'таблица периодов', array['years']::text[])
 ) as v (source_id, locator, supports)
 on conflict (mark_id, source_id) do nothing
 )
@@ -1801,8 +1838,9 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Značení českého porcelánu a keramiky — rejstřík značek, указатель марок, запись «Dva stromy» [description]: «na kopcích, korunka a písmeno „S“. Porcelán z Horního Slavkova.»
 — Lapos kerek tál (Haas & Czjzek, 1920-е), KM_KÜÖ_77.25.1, поле «Felirat/szignó»; датировка записи — 1920-е годы [years, description, placement]: «máz alatt zöld színű gyári pecsét: két hegytetőn álló fenyőfa, alatta „h & c” körirat „SCHLAGGENWALD".»
 — Značení českého porcelánu a keramiky — rejstřík značek, указатель марок, запись «Dva jehličnaté stromy» [description]: «a nápis „H&C CHODAU“ nebo jen „H&C CH“. Porcelánka v Chodově poté, co se stala součástí společnosti Haas & Cžjžek z Horního Slavkova.»
+— Staré šálky na kávu mají vysokou hodnotu… o ceně rozhoduje značka na dně, таблица периодов [years]: «S se dvěma stromy»
 
-Проверка: Годы 1900–1945 — Antik Praha; запись Будапештского исторического музея (вариант марки на предмете 1920-х годов) лежит внутри интервала и подтверждает зелёный подглазурный штамп. Границы подтверждает один вторичный источник — достоверность средняя.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): 1900–1945; источники проверяющего: arecenze.cz. Совпало; источники годов вторичные.' from ins;
 
 -- Марка haas-czjzek/1792-schlaggenwald-hc-czechoslovakia
 
@@ -1832,7 +1870,7 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Značení českého porcelánu a keramiky — rejstřík značek, указатель марок, запись «H&C CHODAU» [description]: «Porcelánka v Chodově během působení pod hlavičkou hornoslavkovské společnosti Haas & Cžjžek.»
 — Kávéskanna (Haas & Czjzek), KM_KÜÖ_77.25.11, поле «Felirat/szignó»; датировка записи — 1920-е годы [inscription]: «körirata: „SCHLAGGENWALD” „CZECKOSLOVAKIA” felette „1792".»
 
-Проверка: Нижняя граница 1918 совпадает у Antik Praha и Будапештского исторического музея; верхняя расходится (1938 против 1945). Описание марки сверено по музейной записи и рисунку Antik Praha. Достоверность средняя.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): после 1918 (название страны) — около 1945; источники проверяющего: sammlung.mak.at (H & C, первая четверть XX века). Совпало по нижней границе; прямой датировки варианта проверяющий не нашёл.' from ins;
 
 -- ==== marks/cz/thun.json
 
@@ -1883,6 +1921,10 @@ where not exists (select 1 from reference_sources where url = 'https://thun.cz/e
 insert into reference_sources (title, author, year, publisher, url, kind, reliability)
 select 'Trade marks Thun 1794 a.s.', null, null, 'Thun 1794 a.s.', 'https://thun.cz/en/section/51-trade-marks.html', 'web'::source_kind, 'primary'::source_reliability
 where not exists (select 1 from reference_sources where url = 'https://thun.cz/en/section/51-trade-marks.html');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Kanne, Gräfl. Thun´sche Porzellan-Fabrik Klösterle', null, null, 'MAK — Museum für angewandte Kunst, Wien', 'https://sammlung.mak.at/en/collect/kanne_11062', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://sammlung.mak.at/en/collect/kanne_11062');
 
 with ins as (
 insert into maker_reference_texts (maker_id, body_ru) select (select id from makers where slug = 'thun'), '## Основание: опыты лесничего Вебера
@@ -1950,7 +1992,7 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Klášterec nad Ohří (Klösterle), Thun — porcelán, подпись к рисунку марки № 4 [years]: «Klášterec (Klösterle) M. Weber 1796 - 1803, červená, černá»
 — Marks and Monograms on European and Oriental Pottery and Porcelain (13th ed.), с. 494, статья «Klosterle» [description]: «the other marks are in blue under glaze, and also in red, orange, black, and gold over glaze.»
 
-Проверка: Годы сверены по трём сайтам: Лангхаммер 1969 («Bis 1803»), сайт города Клаштерец (смена K с рогами на TK при переходе к Туну в 1803 году), Antik Praha (варианты 1794–1798 и 1796–1803) — совпадают. Расхождение: Antik Praha два варианта с рогами датирует 1804–1830. Рисунки марки проверены по Чафферу 1912 (с. 494), Грессе 1919 (с. 218, № 1) и Бёртону 1909 (с. 39).' from ins;
+Проверка: Независимая проверка годов (2026-12-08): 1794–1803; источники проверяющего: bohemia-online.de (Лангхаммер 1969). Совпало; сайт тот же, что у сборщика, нового сайта по годам нет.' from ins;
 
 -- Марка thun/tk-ligatura-risovannaya
 
@@ -1986,7 +2028,7 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — 1794: first porcelain produced in Klášterec nad Ohří, абзац о переходе фабрики к графу Туну [description]: «Under his ownership, the brand mark changed from "K" to "TK".»
 — Marks and Monograms on European and Oriental Pottery and Porcelain (13th ed.), с. 494, статья «Klosterle» [description]: «The monogram which is given by Dr. Gustav Pazaurek as one of the marks, is the same as appears on a Hochst figure (wheel mark) in the Franks Collection, Bethnal Green Museum»
 
-Проверка: Годы сверены: Лангхаммер 1969 (1803 — «gegen 1830»), Antik Praha (1804–1830), сайт города (смена на TK в 1803 году). Начало расходится на один год (1803 / 1804), конец совпадает. Рисунки лигатуры — Чаффер 1912 (с. 494), Грессе 1919 (с. 218, № 2 и 4), Бёртон 1909 (с. 39).' from ins;
+Проверка: Независимая проверка годов (2026-12-08): 1803 — около 1830; источники проверяющего: bohemia-online.de (Лангхаммер 1969). Совпало; нового сайта по годам нет.' from ins;
 
 -- Марка thun/tk-v-vide-hk
 
@@ -2018,7 +2060,7 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Führer für Sammler von Porzellan und Fayence, Steinzeug, Steingut usw., с. 218, таблица «Österreichisches Porzellan», ячейка «Pirkhammer», № 1; легенда к с. 218 [description]: «1 — 4: Pazaurek.»
 — Klášterec nad Ohří (Klösterle), Thun — porcelán, подписи к рисункам марок № 11–12 [description]: «Klášterec (Klösterle) Gräfliche Thun''sche Porzellanfabrik, značka z let 1804 - 1830, modrá, zlatá»
 
-Проверка: Годы — только по Лангхаммеру 1969 (после 1811, до 1821). Antik Praha отдельного периода не выделяет (общая подпись 1804–1830). Ошибочная атрибуция Пиркенхаммеру проверена по скану Грессе 1919, с. 218: в ячейке «Pirkhammer» № 1 нарисовано «HK».' from ins;
+Проверка: Независимая проверка годов (2026-12-08): 1811–1821; источники проверяющего: bohemia-online.de (Лангхаммер 1969, с. 197 и примеч. 114). Совпало; второго независимого источника годов не найдено, достоверность оставлена средней.' from ins;
 
 -- Марка thun/k-risovannaya-s-tochkoy-ili-krestom
 
@@ -2027,8 +2069,8 @@ insert into marks (maker_id, slug, name_ru, inscription_text, inscription_transl
   colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
   fakes_ru, confusions_ru, notes_ru, sort_order, status)
 select (select id from makers where slug = 'thun'), 'k-risovannaya-s-tochkoy-ili-krestom', 'Рисованная буква «K» с точкой или крестиком', 'K', 'K — Klösterle (Клаштерец)', null, 'underglaze'::mark_type,
-  array['blue']::text[], '{}'::text[], 1803, 1830, '1803 — около 1830', true, 'medium'::confidence_level,
-  'На дне изделия, синей краской под глазурью.', 'В годы рисованной лигатуры «TK» фабрика ставила и одну букву «K» — уже без оленьих рогов. Узнаётся она по короткому косому росчерку у стойки буквы; над буквой иногда стоит точка, под ней — крестик. Из-за росчерка и точки знак в старых таблицах похож на рукописное «iK». По Мейеру, на которого ссылается Лангхаммер, такая марка бывает только синей под глазурью. Буква по-прежнему означает Клёстерле; в тексте арендного договора 1805 года, напечатанном у Лангхаммера в приложении, утверждённый фабричный знак для фаянсовых изделий записан именно как «(K)». От ранней марки Вебера эта буква отличается отсутствием рогов, от поздней вдавленной «K» — тем, что написана кистью.', 'Рисованная синяя «K» с росчерком относится к тому же промежутку, что и рисованная лигатура, — 1803 — около 1830 года. Если над простой «K» нет рогов, но стоит одна точка, вещь может быть и чуть более ранней: Лангхаммер пишет, что рога иногда пропускали ещё при Вебере и, возможно, намеренно — после его смерти.', null, null, 'Годы периода даёт Лангхаммер («in diesem Zeitraum» — о времени 1803 — около 1830). Antik Praha показывает похожие рисунки с подписью «1804 - 1830, modrá, zlatá» и отдельно — простую «K» с подписью «1830 - 1893» (судя по соседней подписи, это уже оттиск); у Лангхаммера вдавленная «K» для периода после 1830 года не упомянута.', 40, 'review'::reference_status
+  array['blue']::text[], '{}'::text[], 1803, 1830, '1803 — около 1830', true, 'high'::confidence_level,
+  'На дне изделия, синей краской под глазурью.', 'В годы рисованной лигатуры «TK» фабрика ставила и одну букву «K» — уже без оленьих рогов. Узнаётся она по короткому косому росчерку у стойки буквы; над буквой иногда стоит точка, под ней — крестик. Из-за росчерка и точки знак в старых таблицах похож на рукописное «iK». По Мейеру, на которого ссылается Лангхаммер, такая марка бывает только синей под глазурью. Буква по-прежнему означает Клёстерле; в тексте арендного договора 1805 года, напечатанном у Лангхаммера в приложении, утверждённый фабричный знак для фаянсовых изделий записан именно как «(K)». От ранней марки Вебера эта буква отличается отсутствием рогов, от поздней вдавленной «K» — тем, что написана кистью.', 'Рисованная синяя «K» с росчерком относится к тому же промежутку, что и рисованная лигатура, — 1803 — около 1830 года. Если над простой «K» нет рогов, но стоит одна точка, вещь может быть и чуть более ранней: Лангхаммер пишет, что рога иногда пропускали ещё при Вебере и, возможно, намеренно — после его смерти.', null, null, 'Годы периода даёт Лангхаммер («in diesem Zeitraum» — о времени 1803 — около 1830). Antik Praha показывает похожие рисунки с подписью «1804 - 1830, modrá, zlatá» и отдельно — простую «K» с подписью «1830 - 1893» (судя по соседней подписи, это уже оттиск); у Лангхаммера вдавленная «K» для периода после 1830 года не упомянута. Кувшин из MAK (Вена) с рисованной «K» с косым штрихом и точками датирован музеем первой третью XIX века — это согласуется с периодом Лангхаммера.', 40, 'review'::reference_status
 on conflict (maker_id, slug) do nothing
 returning id),
 l1 as (
@@ -2036,7 +2078,8 @@ insert into mark_sources (mark_id, source_id, locator, supports)
 select ins.id, v.source_id, v.locator::text, v.supports::text[]
 from ins cross join (values
   ((select id from reference_sources where url = 'https://www.bohemia-online.de/index.php/bohemia/article/view/4539' order by created_at, id limit 1), 'с. 197; с. 196; с. 229, приложение: договор аренды 1805 года, п. 13', array['years', 'description', 'placement', 'dating']::text[]),
-  ((select id from reference_sources where url = 'https://www.antikpraha.cz/porcelanka-klasterec' order by created_at, id limit 1), 'подпись к рисунку марки № 13; подпись к рисунку марки № 16', array['description']::text[])
+  ((select id from reference_sources where url = 'https://www.antikpraha.cz/porcelanka-klasterec' order by created_at, id limit 1), 'подпись к рисунку марки № 13; подпись к рисунку марки № 16', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://sammlung.mak.at/en/collect/kanne_11062' order by created_at, id limit 1), 'поле Inscriptions; датировка предмета: 1st third of the 19th century', array['years']::text[])
 ) as v (source_id, locator, supports)
 on conflict (mark_id, source_id) do nothing
 )
@@ -2048,8 +2091,9 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Klösterler Porzellan, с. 229, приложение: договор аренды 1805 года, п. 13 [description]: «Soll H. Pächter Mölzer das bereits eingeführte von der gräflichen Obrigkeit und dem k. Kreisamt bestättigte Fabrikszeichen (K) auf den erzeugten Steingutwaren wie nicht minder folgende Benennung der Fabrik: Gräflich Thunsche Fabrik in Klösterle unverändert beibehalten»
 — Klášterec nad Ohří (Klösterle), Thun — porcelán, подпись к рисунку марки № 13 [description]: «Klášterec (Klösterle) Gräfliche Thun''sche Porzellanfabrik 1804 - 1830, modrá, zlatá»
 — Klášterec nad Ohří (Klösterle), Thun — porcelán, подпись к рисунку марки № 16 [description]: «Porcelánová značka "K" (Klášterec/Klösterle) Gräfliche Thun''sche Porzellanfabrik 1830 - 1893»
+— Kanne, Gräfl. Thun´sche Porzellan-Fabrik Klösterle, поле Inscriptions; датировка предмета: 1st third of the 19th century [years]: «plate mark (reverse side) : /K . .»
 
-Проверка: Годы — по Лангхаммеру 1969 (тот же период, что у лигатуры: 1803 — около 1830). Рисунок «K с точкой» есть у Чаффера 1912 (с. 494), Грессе 1919 (с. 218, № 3) и Бёртона 1909 (с. 39) без дат. Antik Praha: общая подпись 1804–1830.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): 1803 — около 1830; источники проверяющего: bohemia-online.de (Лангхаммер 1969), sammlung.mak.at (кувшин с маркой «/K . .», первая треть XIX века). Совпало; достоверность повышена до высокой (научная статья и музейная запись на разных сайтах).' from ins;
 
 -- Марка thun/tk-ottisk-v-masse
 
@@ -2085,7 +2129,7 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Klášterec nad Ohří (Klösterle), Thun — porcelán, подпись к рисунку марки № 15 [years, description]: «Porcelánová značka TK - Klášterec, Gräfliche Thun''sche Porzellanfabrik 1830 - 1893, vtlačeno»
 — Výroba porcelánu — Historie, раздел «1. polovina 19. století» [years]: «Nad tuto značku pak ještě v roce 1895 přibyla korunka.»
 
-Проверка: Годы сверены: Лангхаммер 1969 (около 1830 — 1895, на отдельных изделиях до 1935), Antik Praha (1830–1893, вдавленная), сайт города (корона с 1895 года). Начало совпадает; конец — 1895 по двум источникам, 1893 по Antik Praha. Рисунок «TK» — Чаффер 1912 (с. 494), Грессе 1919 (с. 218, № 5), Бёртон 1909 (с. 39).' from ins;
+Проверка: Независимая проверка годов (2026-12-08): около 1830 — 1895 (на отдельных изделиях до 1935); источники проверяющего: bohemia-online.de (Лангхаммер 1969). Совпало.' from ins;
 
 -- Марка thun/tk-v-shchite-pod-koronoy
 
@@ -2116,7 +2160,7 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Klösterler Porzellan, с. 193 [description]: «Auf diesen Tellern ist auch eine eigene Fabriksmarke T K in Sepia, darüber die Grafenkrone. Das war 1900.»
 — Marks and Monograms on European and Oriental Pottery and Porcelain (13th ed.), с. 494, статья «Klosterle»: последний рисунок под текстом — «TK» в щите под короной [description]: «Another small Bohemian factory founded in 1793, of which very little seems to be known.»
 
-Проверка: Годы сверены: Лангхаммер 1969 («Seit 1895») и сайт города (корона с 1895 года) совпадают; Antik Praha даёт 1893 год. Верхняя граница — по началу следующей марки (после 1918 года, три источника). Рисунок щита с короной проверен по скану Чаффера 1912, с. 494.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): с 1895, конец источником не назван; источники проверяющего: bohemia-online.de (Лангхаммер 1969). Совпало (верхняя граница 1918 — по началу следующей марки, как у сборщика).' from ins;
 
 -- Марка thun/korona-tk-thun
 
@@ -2148,7 +2192,7 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Klášterec nad Ohří (Klösterle), Thun — porcelán, подпись к рисунку марки № 19 (корона, «TK», «CZECHOSLOVAKIA» дугой) [years, description]: «Klášterec (Klösterle) Gräfliche Thun''sche Porzellanfabrik, značka od roku 1918»
 — Značení českého porcelánu a keramiky — rejstřík značek, строки на букву T [description]: «TK Thun CZECHOSLOVAKIA»
 
-Проверка: Начало сверено по трём сайтам: Лангхаммер 1969 (после Первой мировой войны), сайт города (после 1918 года), Antik Praha (с 1918 года) — совпадают. Конец периода ни один источник не называет.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): после 1918, конец не назван; источники проверяющего: bohemia-online.de (Лангхаммер 1969). Совпало.' from ins;
 
 -- Марка thun/korona-1794-thun
 
@@ -2177,7 +2221,7 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Značení českého porcelánu a keramiky — rejstřík značek, строки в начале реестра (цифры) [description, dating]: «Značka společnosti Thun - Karlovarský porcelán působící po sametové revoluci.»
 — Značení českého porcelánu a keramiky — rejstřík značek, строки в начале реестра (цифры) [description]: «1794 Thun BOHEMIAN PORCELAIN CZECH REPUBLIC»
 
-Проверка: Годы не установлены: сайт Thun 1794 a.s. показывает знак без дат; Antik Praha — «после бархатной революции» без года. Изображение знака проверено по странице товарных знаков компании.' from ins;
+Проверка: Независимая проверка годов (2026-12-08): годы не установлены; источники проверяющего: english.radio.cz (только упоминание фирмы Thun 1794). Совпало: датировки знака нет и у проверяющего.' from ins;
 
 -- ==== marks/de/allach.json
 
@@ -8869,6 +8913,751 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Hugo Meisel: „Schlechte Zeiten“ oder „Untergang“. 1921 (TLMH K 1170), Marke; Hugo Meisel, 1921 [dating]: «an der Sockelrückseite FG Spiegelmarke mit Krone, blau unter der Glasur»
 
 Проверка: Независимая проверка годов (2026-12-08): после 1945 — 1990; источники проверяющего: global.museum-digital.org (Морицбург, Галле: «Krone, verschlungene Initialien FG und 1762» на выпуске 1966 года; Хайдексбург: вензель FG под короной без года уже в 1921), theoldstuff.com (вторичный). Совпало; начало варианта с «1762» не подтверждено музеем.' from ins;
+
+-- ==== marks/fr/bernardaud.json
+
+-- Фабрика bernardaud
+
+insert into makers (slug, name_ru, kind, name_original, country_code, city, active_from, active_to, show_in_store)
+values ('bernardaud', 'Фарфоровая мануфактура Bernardaud (Бернардо)', 'factory'::maker_kind, 'Bernardaud (L. Bernardaud & Cie; до 1900 — R. Delinières & Cie)', 'FR', 'Лимож', 1863, null, false)
+on conflict (slug) do nothing;
+
+update makers set name_original = coalesce(name_original, 'Bernardaud (L. Bernardaud & Cie; до 1900 — R. Delinières & Cie)'), country_code = coalesce(country_code, 'FR'), city = coalesce(city, 'Лимож'), active_from = coalesce(active_from, 1863) where slug = 'bernardaud';
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Usine de porcelaine Guerry et Delinières, puis Bernardaud et Cie (notice IA87000210)', null, null, 'Ministère de la Culture, Inventaire général du patrimoine culturel (base Mérimée, POP)', 'https://pop.culture.gouv.fr/notice/merimee/IA87000210', 'archive'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://pop.culture.gouv.fr/notice/merimee/IA87000210');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Usine de porcelaine Vignaud Brothers, puis Bernardaud (notice IA87000249)', null, null, 'Ministère de la Culture, Inventaire général du patrimoine culturel (base Mérimée, POP)', 'https://pop.culture.gouv.fr/notice/merimee/IA87000249', 'archive'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://pop.culture.gouv.fr/notice/merimee/IA87000249');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Usine de porcelaine Alluaud, puis Charles Field Haviland, puis G.D.M., puis G.D.A., puis S.L.G.P., puis Royal-Limoges (notice IA87000220)', null, null, 'Ministère de la Culture, Inventaire général du patrimoine culturel (base Mérimée, POP)', 'https://pop.culture.gouv.fr/notice/merimee/IA87000220', 'archive'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://pop.culture.gouv.fr/notice/merimee/IA87000220');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'The history of a unique brand (Itinéraire d''une marque)', null, null, 'Bernardaud', 'https://www.bernardaud.com/fr/la-maison-bernardaud/itineraire-d-une-marque', 'web'::source_kind, 'primary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.bernardaud.com/fr/la-maison-bernardaud/itineraire-d-une-marque');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'FAQ', null, null, 'Bernardaud', 'https://www.bernardaud.com/fr/faq', 'web'::source_kind, 'primary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.bernardaud.com/fr/faq');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Dessert Plate, c. 1900 (Bernardaud, Limoges; retailed by Dulin and Martin Company), accession 2006-4-22', null, null, 'Philadelphia Museum of Art', 'https://www.philamuseum.org/objects/296268', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.philamuseum.org/objects/296268');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Porcelain and pottery marks — Bernardaud marks', null, null, 'TheOldStuff.com', 'https://www.theoldstuff.com/en/porcelain-marks/category/294-bernardaud-marks', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/294-bernardaud-marks');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Porcelain Dessert Service — Art Deco Period — Bernardaud & Co In Limoges (объявление антиквара)', null, null, 'Proantic', 'https://www.proantic.com/en/953081-porcelain-dessert-service-art-deco-period-bernardaud-amp-co-in-limoges.html', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.proantic.com/en/953081-porcelain-dessert-service-art-deco-period-bernardaud-amp-co-in-limoges.html');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'French porcelain plates, Limoges, France (обсуждение коллекционеров)', null, null, 'Collectors Weekly', 'https://collectorsweekly.com/stories/307042-french-porcelain-plates-limoges-france', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://collectorsweekly.com/stories/307042-french-porcelain-plates-limoges-france');
+
+with ins as (
+insert into maker_reference_texts (maker_id, body_ru) select (select id from makers where slug = 'bernardaud'), '## Фабрика 1863 года
+Фабрика, из которой выросла фирма Bernardaud, появилась в Лиможе в 1863 году. По данным французской государственной описи культурного наследия, её построил Пьер Герри, до того руководивший фарфоровой фабрикой в Солиньяке под Лиможем; вместе с цехами он возвёл и дом владельца. Улица, на которой стоит фабрика, теперь называется авеню Альбера Тома. Сама фирма в своей истории говорит о «двух промышленниках из Лиможа», не называя имён. В 1869 году к Герри присоединился его шурин Реми Делиньер, и предприятие стало товариществом Пьера Герри и Реми Делиньера. После смерти Герри в 1878 году дело продолжилось под именем «Rémi Delinières et Cie»; с этим временем связана марка «D & C°».
+
+## Леонар Бернардо
+Леонар Бернардо работал у Делиньера и с 1895 года был его компаньоном. В 1900 году он стал управляющим нового товарищества «Léonard Bernardaud et Cie» — отсюда марки «B & C°» и «L. Bernardaud & Cie». Фирма рассказывает, что Бернардо пришёл на фабрику учеником, через двадцать лет возглавил продажи и стал компаньоном основателей, и подчёркивает его ставку на американский рынок. По данным описи, в 1906 году построили новые мастерские росписи, а в 1911 году Жак Бернардо открыл торговую контору в Нью-Йорке. Само здание фабрики семья выкупила в 1919 году.
+
+## Сыновья и внуки
+Леонар Бернардо умер в 1923 году, дело перешло к сыновьям Мишелю и Жаку. После смерти Мишеля в 1949 году Жак руководил один, а с 1962 года фирму возглавил его племянник Пьер Бернардо. В 1949 году на фабрике пустили туннельную печь — фирма называет её первой во Франции. В 1970 году Bernardaud купила лиможскую фабрику братьев Виньо на улице Шеншово, в 1979 году построила завод белого фарфора в Орадур-сюр-Глан, а в 1986 году приобрела «Ancienne Manufacture Royale». После расширения завода в Орадуре в 1991 году фарфор в самом Лиможе больше не формуют и не обжигают: там остались мастерские росписи, а часть старых цехов отдана под музей и магазин. С 1994 года фирму возглавляет Мишель Бернардо, сын Пьера.
+
+## «Limoges» — это город, а не фабрика
+Надпись «Limoges» или «Limoges France» на донце сама по себе не указывает на Bernardaud. В Лиможе работало много фарфоровых фабрик — государственная опись наследия описывает, например, кроме фабрики Bernardaud, фабрику Аллюо, позднее Хэвиленда, и фабрику братьев Виньо. С 2017 года «Limoges» — защищённое географическое указание: им вправе пользоваться все производители, которые делают и расписывают изделия в Лиможе или в департаменте Верхняя Вьенна. Поэтому фирму определяют по её собственным буквам и имени — «D & C°», «B & C°», «L. Bernardaud & Cie», «Bernardaud» — а слово «Limoges» говорит только о месте.'
+where (select id from makers where slug = 'bernardaud') is not null on conflict (maker_id) do nothing
+returning maker_id)
+insert into maker_sources (maker_id, source_id, locator, supports)
+select ins.maker_id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://pop.culture.gouv.fr/notice/merimee/IA87000210' order by created_at, id limit 1), 'раздел «Historique»', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://pop.culture.gouv.fr/notice/merimee/IA87000220' order by created_at, id limit 1), 'заголовок notice', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://pop.culture.gouv.fr/notice/merimee/IA87000249' order by created_at, id limit 1), 'раздел «Historique»', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://www.bernardaud.com/fr/la-maison-bernardaud/itineraire-d-une-marque' order by created_at, id limit 1), 'абзац о начале истории; раздел «A taste for innovation»; раздел «Innovate, modernize and create»; раздел «Stepping into the third millennium»', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://www.bernardaud.com/fr/faq' order by created_at, id limit 1), 'вопрос «Is the name "Limoges" an assurance of quality?»; тот же ответ', array['history']::text[])
+) as v (source_id, locator, supports)
+on conflict (maker_id, source_id) do nothing;
+
+-- Марка bernardaud/d-co-france-delinieres
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'bernardaud'), 'd-co-france-delinieres', '«D & C° / FRANCE» — марка Delinières', 'D & C° FRANCE', 'D & C° — «Делиньер и компания» (R. Delinières & Cie); FRANCE — «Франция»', null, null,
+  '{}'::text[], array['text_only']::text[], 1894, 1900, 'последние годы товарищества Delinières, до 1900 года', true, 'low'::confidence_level,
+  'На дне изделия.', 'Марка предшественника Bernardaud — товарищества «R. Delinières & Cie», которое владело той же фабрикой на нынешней авеню Альбера Тома. Две строки печатных заглавных букв: вверху «D & C°» с подчёркнутой маленькой «o», под чертой — «FRANCE». Ни имени, ни слова «Limoges» в ней нет. По начертанию это прямой предок марки «B & C°»: та же схема «инициал владельца, амперсанд, C° и название страны», только буква другая. Поэтому на донце важно разглядеть первую букву: «D» — время Делиньера, «B» — уже Бернардо.', 'Буква «D» относит белое изделие ко времени товарищества Делиньера, то есть до 1900 года, когда его сменило товарищество Леонара Бернардо. Слово «FRANCE» на экспортном фарфоре обычно появляется после 1891 года (см. датирующую надпись «France» в справочнике), что согласуется с годами 1894–1900 у справочника марок; точное начало употребления не подтверждено.', null, 'Легко принять за «B & C°» при стёртой или смазанной первой букве. Надпись «Limoges» или «Limoges France» без букв фирмы — не марка Bernardaud: так обозначают город, и ею пользуются все лиможские фабрики и мастерские (с 2017 года это защищённое географическое указание). Атрибутирует предмет только имя или инициалы фирмы.', 'Годы 1894–1900 даёт только справочник theoldstuff.com (вторичный источник). Товарищество «Rémi Delinières et Cie» существовало с 1878 года (опись Mérimée), поэтому марка с «D» могла ставиться и раньше 1894 года; независимого подтверждения начальной даты не найдено. Тот же сайт пишет, что фабрику в 1863 году основал Реми Делиньер, — опись Mérimée называет основателем Пьера Герри, а Делиньер присоединился в 1869 году.', 10, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/294-bernardaud-marks' order by created_at, id limit 1), 'подпись к марке «Delinières mark»', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://pop.culture.gouv.fr/notice/merimee/IA87000210' order by created_at, id limit 1), 'раздел «Historique»', array['dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Porcelain and pottery marks — Bernardaud marks, подпись к марке «Delinières mark» [years, inscription, description]: «D&Co France R. Delinières Limoges 1894 - 1900 mark»
+— Usine de porcelaine Guerry et Delinières, puis Bernardaud et Cie (notice IA87000210), раздел «Historique» [dating]: «A la mort de Guerry en 1878, son gendre Pierre Malaud rejoint Delinières (Rémi Delinières et Cie).»
+— Usine de porcelaine Guerry et Delinières, puis Bernardaud et Cie (notice IA87000210), раздел «Historique» [dating]: «Léonard Bernardaud, collaborateur de Delinières et associé depuis 1895, devient gérant de la société en commandite Léonard Bernardaud et Cie en 1900.»
+
+Проверка: Сборщик: годы 1894–1900 — только theoldstuff.com; рамки товарищества Delinières (1878–1900) — опись Mérimée IA87000210. Второго источника по самой марке нет.' from ins;
+
+-- Марка bernardaud/b-co-france-zelenaya
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'bernardaud'), 'b-co-france-zelenaya', '«B & C° / FRANCE» зелёная', 'B & C° FRANCE', 'B & C° — «Бернардо и компания» (L. Bernardaud & Cie); FRANCE — «Франция»', null, null,
+  array['green']::text[], array['text_only']::text[], 1900, null, 'с 1900 года; когда перестали ставить — источники расходятся', true, 'medium'::confidence_level,
+  'На дне изделия, обычно в центре; рядом может стоять отдельная марка росписи или магазина.', 'Главная марка фирмы после 1900 года: зелёные печатные заглавные буквы «B & C°» с подчёркнутой маленькой «o», под ними — «FRANCE»; встречается и вариант с добавленной строкой «LIMOGES» между ними. Буква «B» — инициал товарищества «L. Bernardaud & Cie», сменившего в 1900 году товарищество Делиньера. На десертной тарелке около 1900 года из Филадельфийского художественного музея зелёная «B & C° / FRANCE» стоит выше оранжевой надписи вашингтонского магазина «Dulin & Martin Co.», продававшего этот фарфор. Схема марки повторяет прежнюю «D & C°» — меняется только первая буква.', 'Буква «B» вместо «D» означает, что изделие сделано не раньше 1900 года. Верхней границы марка сама не даёт: коллекционеры и торговцы называют то 1920-е годы, то конец 1970-х, поэтому точнее датировать по марке росписи, рядом стоящей марке магазина или по стилю декора. Слово «FRANCE» — признак экспортного фарфора (см. надпись «France» в справочнике).', null, 'При смазанной первой букве её путают с маркой предшественника «D & C° / FRANCE» (до 1900 года). Надпись «Limoges» или «Limoges France» без букв фирмы — не марка Bernardaud: так обозначают город, и ею пользуются все лиможские фабрики и мастерские (с 2017 года это защищённое географическое указание). Атрибутирует предмет только имя или инициалы фирмы.', 'Начало — 1900 год: theoldstuff.com («used from 1900»), тарелка Филадельфийского музея датирована «c. 1900» (зелёная марка видна на фото оборота). Конец не установлен: участник форума Collectors Weekly со ссылкой на справочные сайты пишет «possibly until 1979», антиквар на Proantic датирует сервиз с подписью L. Bernardaud & Co 1900–1927. Цвет и вариант с «LIMOGES» — по фотографиям на theoldstuff.com и в музее.', 20, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/294-bernardaud-marks' order by created_at, id limit 1), 'подпись к марке «B&Co mark»', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.philamuseum.org/objects/296268' order by created_at, id limit 1), 'карточка предмета, датировка; фото оборота (дополнительный снимок 2006-4-22det); карточка предмета, поле Retailer', array['years', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://collectorsweekly.com/stories/307042-french-porcelain-plates-limoges-france' order by created_at, id limit 1), 'комментарий о марках B & Co', array['dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Porcelain and pottery marks — Bernardaud marks, подпись к марке «B&Co mark» [years, inscription, description]: «B&Co FRANCE Bernardaud mark used from 1900»
+— Dessert Plate, c. 1900 (Bernardaud, Limoges; retailed by Dulin and Martin Company), accession 2006-4-22, карточка предмета, датировка; фото оборота (дополнительный снимок 2006-4-22det) [years, description, placement]: «Bernardaud, Limoges, France, Dessert Plate, c. 1900»
+— Dessert Plate, c. 1900 (Bernardaud, Limoges; retailed by Dulin and Martin Company), accession 2006-4-22, карточка предмета, поле Retailer [description]: «Dulin and Martin Company, Washington, D.C.»
+— French porcelain plates, Limoges, France (обсуждение коллекционеров), комментарий о марках B & Co [dating]: «Replacements doesn''t date the pattern, but per these sites, those backstamps was used from 1900, and possibly until 1979»
+
+Проверка: Сборщик: начало 1900 года — theoldstuff.com и датировка тарелки «c. 1900» в Филадельфийском музее (разные сайты, согласны); но музей датирует предмет, а не срок марки, и конец употребления источники называют по-разному (форум — до 1979, антиквар — до 1927), поэтому — средняя.' from ins;
+
+-- Марка bernardaud/l-bernardaud-cie-limoges-krasnaya
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'bernardaud'), 'l-bernardaud-cie-limoges-krasnaya', '«L. Bernardaud & Cie / Limoges» красная', 'L. Bernardaud & Cie Limoges', '«Л. Бернардо и компания, Лимож»', null, null,
+  array['red']::text[], array['text_only']::text[], 1900, null, 'с 1900 года, ранний период товарищества Леонара Бернардо', true, 'low'::confidence_level,
+  'На дне изделия.', 'Полное имя товарищества в две строки: «L. Bernardaud & Cie», под ним — «Limoges». На известных снимках буквы красные, строчные с заглавными, с засечками, слово «Limoges» написано тем же шрифтом мельче. В отличие от зелёной «B & C°», которая называет фабрику инициалом, здесь имя фирмы выписано целиком, без слова «FRANCE». Это более «говорящая» марка: по ней фирму узнают сразу, без знания того, что значит буква «B», а строка «Limoges» здесь лишь указывает город.', 'Имя «L. Bernardaud & Cie» могло появиться не раньше 1900 года, когда было создано это товарищество. Красный цвет и шрифт с засечками без строки «FRANCE» справочник коллекционеров относит к раннему периоду; более поздний вариант (с 1940-х) набран чёрными заглавными и сопровождается названием декора.', null, 'Не путать с поздней чёрной «L. BERNARDAUD & Cie / LIMOGES» с названием декора. Надпись «Limoges» или «Limoges France» без букв фирмы — не марка Bernardaud: так обозначают город, и ею пользуются все лиможские фабрики и мастерские (с 2017 года это защищённое географическое указание). Атрибутирует предмет только имя или инициалы фирмы.', 'Начало 1900 года — theoldstuff.com («red mark used from 1900») и антиквар на Proantic (подпись L. Bernardaud & Co, «stamped between 1900 & 1927»); оба источника вторичные, верхняя граница не подтверждена. Способ нанесения (над или под глазурью) по источникам не установлен.', 30, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/294-bernardaud-marks' order by created_at, id limit 1), 'подпись к марке «Bernardaud red mark»', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.proantic.com/en/953081-porcelain-dessert-service-art-deco-period-bernardaud-amp-co-in-limoges.html' order by created_at, id limit 1), 'описание лота', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://pop.culture.gouv.fr/notice/merimee/IA87000210' order by created_at, id limit 1), 'раздел «Historique»', array['dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Porcelain and pottery marks — Bernardaud marks, подпись к марке «Bernardaud red mark» [years, inscription, description]: «L. Bernardaud & Cie Limoges red mark used from 1900»
+— Porcelain Dessert Service — Art Deco Period — Bernardaud & Co In Limoges (объявление антиквара), описание лота [years]: «L.BERNARDAUD & CO in Limoges.(stamped between 1900 & 1927)»
+— Usine de porcelaine Guerry et Delinières, puis Bernardaud et Cie (notice IA87000210), раздел «Historique» [dating]: «Léonard Bernardaud, collaborateur de Delinières et associé depuis 1895, devient gérant de la société en commandite Léonard Bernardaud et Cie en 1900.»
+
+Проверка: Сборщик: год начала 1900 — theoldstuff.com и Proantic (оба вторичные), согласуется с созданием товарищества в 1900 году по описи Mérimée. Конец периода источники не дают или дают без оснований (1927).' from ins;
+
+-- Марка bernardaud/l-bernardaud-cie-limoges-s-nazvaniem-dekora
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'bernardaud'), 'l-bernardaud-cie-limoges-s-nazvaniem-dekora', '«L. BERNARDAUD & Cie / LIMOGES» с названием декора', 'L. BERNARDAUD & Cie LIMOGES', '«Л. Бернардо и компания, Лимож»', null, null,
+  array['black', 'purple']::text[], array['text_only']::text[], 1942, 1956, 'около 1942 — около 1956', true, 'low'::confidence_level,
+  'На дне изделия.', 'Имя фирмы набрано чёрными заглавными буквами с засечками в две строки — «L. BERNARDAUD & Cie» и «LIMOGES», а под ним другим цветом и курсивом в кавычках стоит название рисунка: на снимке у справочника коллекционеров это розово-пурпурное «Arbre des Indes» («Индийское дерево»). От ранней красной марки её отличают заглавные буквы, чёрный цвет и именно строка с названием декора: фирма начала подписывать рисунки, и по этому названию сервиз можно найти в каталогах и у дилеров, подбирающих посуду.', 'Справочник коллекционеров относит марку с названием декора к периоду около 1942–1956 годов. Надёжнее датировать по самому рисунку: зная название декора, можно найти годы его выпуска.', null, 'Не путать с ранней красной «L. Bernardaud & Cie / Limoges» без названия рисунка. Надпись «Limoges» или «Limoges France» без букв фирмы — не марка Bernardaud: так обозначают город, и ею пользуются все лиможские фабрики и мастерские (с 2017 года это защищённое географическое указание). Атрибутирует предмет только имя или инициалы фирмы.', 'Годы «circa 1942 - 1956» — только theoldstuff.com; других подтверждений не найдено. Цвет названия декора — по снимку на том же сайте; в других декорах цвет строки может быть иным.', 40, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/294-bernardaud-marks' order by created_at, id limit 1), 'подпись к марке «Bernardaud Limoges mark» (фото с декором «Arbre des Indes»)', array['years', 'inscription', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Porcelain and pottery marks — Bernardaud marks, подпись к марке «Bernardaud Limoges mark» (фото с декором «Arbre des Indes») [years, inscription, description]: «L. Bernardaud & Cie Limoges plus decoration mark circa 1942 - 1956»
+
+Проверка: Сборщик: годы около 1942–1956 — один вторичный источник (theoldstuff.com); второго не найдено.' from ins;
+
+-- Марка bernardaud/les-residences-de-bernardaud
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'bernardaud'), 'les-residences-de-bernardaud', '«Les Résidences de Bernardaud» — марка серии', 'Les Résidences de Bernardaud Limoges France', '«Резиденции Бернардо», Лимож, Франция', null, null,
+  '{}'::text[], array['text_only']::text[], 1995, 2007, 'по годам выпуска декора «Café Paris»', true, 'low'::confidence_level,
+  'На дне изделия.', 'Марка отдельной линии посуды фирмы: вместо имени товарищества стоит название серии «Les Résidences de Bernardaud», под ним — название рисунка (на известном снимке «Café Paris») и «Limoges France». В отличие от старых марок с «& Cie» здесь нет ни инициала, ни формы товарищества: имя Bernardaud уже работает как торговая марка, а название линии и декора набрано крупнее, чем место изготовления. Это поздний фарфор конца XX — начала XXI века, к антиквариату он не относится, но по нему видно, как фирма маркировала отдельные серии.', 'Сама марка серии годов не даёт; датирует название декора. Для «Café Paris» справочник коллекционеров называет выпуск 1995–2007 годов; у других декоров этой линии годы свои.', null, 'Надпись «Limoges» или «Limoges France» без букв фирмы — не марка Bernardaud: так обозначают город, и ею пользуются все лиможские фабрики и мастерские (с 2017 года это защищённое географическое указание). Атрибутирует предмет только имя или инициалы фирмы.', 'Годы 1995–2007 относятся к выпуску декора «Café Paris», а не ко всей линии «Les Résidences»; источник один (theoldstuff.com, в подписи опечатка «Bernardeud»). Годы существования самой линии не найдены.', 60, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/294-bernardaud-marks' order by created_at, id limit 1), 'подпись к марке «Cafe Paris mark»', array['years', 'inscription', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Porcelain and pottery marks — Bernardaud marks, подпись к марке «Cafe Paris mark» [years, inscription, description]: «Les Residences de Bernardeud Cafe Paris Limoges France mark. The Cafe Paris pattern was produced between 1995-2007»
+
+Проверка: Сборщик: годы декора 1995–2007 — один вторичный источник; линия «Les Résidences» другими источниками не подтверждена.' from ins;
+
+-- Марка bernardaud/bernardaud-limoges-france-sovremennaya
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'bernardaud'), 'bernardaud-limoges-france-sovremennaya', '«BERNARDAUD / LIMOGES / FRANCE» — современная марка', 'BERNARDAUD LIMOGES FRANCE', '«Бернардо, Лимож, Франция»', null, null,
+  array['gold']::text[], array['text_only']::text[], null, null, 'современная марка; год введения не установлен', true, 'low'::confidence_level,
+  'На дне изделия.', 'Нынешний знак фирмы: крупное слово «BERNARDAUD» тонкими заглавными, ниже — «LIMOGES» курсивом и мелкое «FRANCE»; над надписью — небольшая эмблема. На известном снимке марка золотая; у современных серий под ней обычно стоит и название коллекции. Здесь уже нет ни «& Cie», ни инициала «B & C°»: фирма подписывает изделия просто фамилией. Сама фирма пишет, что все изделия с её маркой, продаваемые в её магазинах, сделаны во Франции — на заводе в Орадур-сюр-Глан и в Лиможе.', 'Марка с одной фамилией без «& Cie» указывает на современную продукцию фирмы, но год перехода к ней в найденных источниках не назван. Точнее датировать по названию коллекции под маркой.', null, 'Надпись «Limoges» или «Limoges France» без букв фирмы — не марка Bernardaud: так обозначают город, и ею пользуются все лиможские фабрики и мастерские (с 2017 года это защищённое географическое указание). Атрибутирует предмет только имя или инициалы фирмы.', 'Источник по виду марки — theoldstuff.com («contemporary mark»), без годов; с какого года ставится марка без «& Cie», не установлено. Сведения о месте изготовления — FAQ фирмы. Фирма также сообщает, что по своему архиву может подтвердить, что предмет сделан на её фабрике и несёт её марку.', 50, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/294-bernardaud-marks' order by created_at, id limit 1), 'подпись к марке «Golden Bernardaud mark»', array['inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.bernardaud.com/fr/faq' order by created_at, id limit 1), 'вопрос «Are Bernardaud products still made in France?»; вопрос «Can Bernardaud appraise my dinnerware set?»', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Porcelain and pottery marks — Bernardaud marks, подпись к марке «Golden Bernardaud mark» [inscription, description]: «Bernardaud Limoges France contemporary mark»
+— FAQ, вопрос «Are Bernardaud products still made in France?» [description]: «All of the pieces bearing the Bernardaud stamp that are sold on our website and at our physical stores are made in France.»
+— FAQ, вопрос «Can Bernardaud appraise my dinnerware set?» [description]: «However, Bernardaud has extensive archives and can often certify that a particular piece was made at its manufacturing site and bears its mark.»
+
+Проверка: Сборщик: годов нет ни в одном найденном источнике; вид марки — theoldstuff.com, современность и место изготовления — сайт фирмы.' from ins;
+
+-- ==== marks/fr/haviland.json
+
+-- Фабрика haviland
+
+insert into makers (slug, name_ru, kind, name_original, country_code, city, active_from, active_to, show_in_store)
+values ('haviland', 'Фарфоровая мануфактура Haviland (Хэвиленд)', 'factory'::maker_kind, 'Haviland & Co. (Haviland et Cie); Théodore Haviland et Cie', 'FR', 'Лимож', 1842, null, false)
+on conflict (slug) do nothing;
+
+update makers set name_original = coalesce(name_original, 'Haviland & Co. (Haviland et Cie); Théodore Haviland et Cie'), country_code = coalesce(country_code, 'FR'), city = coalesce(city, 'Лимож'), active_from = coalesce(active_from, 1842) where slug = 'haviland';
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76)', null, null, 'Haviland Collectors Internationale Foundation', 'https://havilandcollectors.com/hcif/haviland-backmarks/', 'web'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://havilandcollectors.com/hcif/haviland-backmarks/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Haviland Backmarks: Blank and Decorators Marks', null, null, 'Haviland Online', 'https://havilandonline.com/backmark.htm', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://havilandonline.com/backmark.htm');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Haviland History', null, null, 'Haviland Collectors Internationale Foundation', 'https://havilandcollectors.com/hcif/haviland-history/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://havilandcollectors.com/hcif/haviland-history/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'The Havilands, a family of china manufacturers', 'Laurens d''Albis', null, 'Musée protestant', 'https://museeprotestant.org/en/notice/the-havilands-were-a-family-of-china-manufacturers/', 'article'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://museeprotestant.org/en/notice/the-havilands-were-a-family-of-china-manufacturers/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'The history of Haviland, a Limoges porcelain manufacturer since 1842', null, null, 'Haviland', 'https://www.haviland.fr/en/lhistoire-2/', 'web'::source_kind, 'primary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.haviland.fr/en/lhistoire-2/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Marks and Monograms on European and Oriental Pottery and Porcelain (14th ed.)', 'William Chaffers', 1912, 'Reeves & Turner', 'https://archive.org/details/marksmonogra00chaf', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://archive.org/details/marksmonogra00chaf');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Bowl, Ernest Chaplet, Haviland & Co., Paris, 1882–5 (O35025)', null, null, 'Victoria and Albert Museum', 'https://collections.vam.ac.uk/item/O35025/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://collections.vam.ac.uk/item/O35025/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Bowl and cover, Théodore Haviland, early 20th century (O256755)', null, null, 'Victoria and Albert Museum', 'https://collections.vam.ac.uk/item/O256755/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://collections.vam.ac.uk/item/O256755/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Vase, Haviland et Cie, 1878 (O346634)', null, null, 'Victoria and Albert Museum', 'https://collections.vam.ac.uk/item/O346634/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://collections.vam.ac.uk/item/O346634/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Oyster Plate, designed by Theodore Russell Davis, Haviland & Co. (object 201864)', null, null, 'The Art Institute of Chicago', 'https://www.artic.edu/artworks/201864', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.artic.edu/artworks/201864');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Lobster plate from the Rutherford B. Hayes state service (object 83892)', null, null, 'Minneapolis Institute of Art', 'https://collections.artsmia.org/art/83892', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://collections.artsmia.org/art/83892');
+
+with ins as (
+insert into maker_reference_texts (maker_id, body_ru) select (select id from makers where slug = 'haviland'), '## Американец в Лиможе
+Давид Хэвиленд (1814–1879) торговал фарфором в Нью-Йорке. По рассказу семейного историка Лорана д''Альбиса, осенью 1841 года он приехал во Францию, а весной 1842 года поселился в Лиможе с женой и маленьким сыном Шарлем; в августе того же года родился второй сын, Теодор. Сама фирма считает годом своего начала 1842-й. Лимож выбрали из-за каолина: месторождения белой глины были рядом.
+
+Поначалу Хэвиленд не делал фарфор сам: он отбирал изделия местных фабрик для магазина брата в Нью-Йорке, а потом стал заказывать белую посуду и расписывать её по своему вкусу. Вскоре фирма получила медаль на выставке в Нью-Йорке 1853 года. Общество Haviland et Compagnie официально учреждено 1 марта 1864 года; к 1870 году на фабрике работало шесть печей. На Парижской выставке 1867 года Haviland & Co. показывала свой фарфор — её упоминает и Чаффер в справочнике 1912 года.
+
+## Сыновья и мастерская в Отёе
+Фабрикой руководил старший сын Шарль, а Теодор после Гражданской войны в США построил там сбыт. Шарль пригласил гравёра Феликса Бракемона и открыл художественную мастерскую в Отёе, на улице Микеланджело в Париже (сама фирма датирует её 1872 годом). Там делали японизированный декор, хромолитографию на фарфоре и художественную каменную массу; работали Эрнест Шапле, братья Дамуз и другие. Фарфор Haviland заказывал и Белый дом — среди прочего сервиз президента Хейса по акварелям Теодора Дэвиса.
+
+## Две фирмы одной семьи
+В начале 1890-х годов Теодор Хэвиленд основал собственную фабрику — Théodore Haviland et Cie; таблица коллекционеров датирует её марки с 1892 года, сайт фонда коллекционеров называет 1893 год, а д''Альбис — конец 1880-х. С этого времени у Haviland две линии марок: старой фирмы (H & Co, Haviland France) и фирмы Теодора (T H, Théodore Haviland). В 1903 году к отцу пришёл его сын Уильям, с 1919 года он руководил делом. Фирма Шарля Хэвиленда прекратила работу в 1931 году. В 1936 году Теодор перевёл часть производства в США, где оно работало до 1957 года, а в 1941 году Уильям Хэвиленд собрал узоры обеих фирм. Так имя Haviland перешло к линии Теодора.
+
+## После войны
+В 1992 году производство переехало на новую фабрику в Лиможе. Семье фирма принадлежала до 1981 года, затем несколько раз меняла владельцев, а в декабре 2024 года её купила лиможская фирма Bernardaud.
+
+## Однофамильцы
+Charles Field Haviland — племянник Давида, с 1859 года работал в другой фарфоровой семье Лиможа; его марки CFH и CFH/GDM — продукция другой фирмы, хотя имя то же. Иоганн Хэвиленд, внук Давида, основал в 1907 году фабрику в Баварии, не связанную с французскими Haviland.'
+where (select id from makers where slug = 'haviland') is not null on conflict (maker_id) do nothing
+returning maker_id)
+insert into maker_sources (maker_id, source_id, locator, supports)
+select ins.maker_id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://museeprotestant.org/en/notice/the-havilands-were-a-family-of-china-manufacturers/' order by created_at, id limit 1), 'раздел о Давиде Хэвиленде; раздел A thriving industrial business; раздел A new process of decorating; раздел Art Nouveau and Art Deco', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://www.haviland.fr/en/lhistoire-2/' order by created_at, id limit 1), 'раздел DAVID HAVILAND, IN PURSUIT OF WHITE GOLD; раздел THE AUTEUIL WORKSHOP; раздел TODAY’S MOMENTUM', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/marksmonogra00chaf' order by created_at, id limit 1), 'с. 621, Limoges', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://collections.vam.ac.uk/item/O346634/' order by created_at, id limit 1), 'Physical description', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://havilandcollectors.com/hcif/haviland-history/' order by created_at, id limit 1), 'раздел о Haviland; раздел The Sale of Haviland to Bernardaud; раздел Charles Field Haviland; раздел Johann Haviland', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://havilandcollectors.com/hcif/haviland-backmarks/' order by created_at, id limit 1), 'лист 2 (BM2r), заголовок раздела', array['history']::text[])
+) as v (source_id, locator, supports)
+on conflict (maker_id, source_id) do nothing;
+
+-- Марка haviland/fabrique-par-haviland
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'haviland'), 'fabrique-par-haviland', 'Надглазурные марки декора и заказчика до 1876 года', 'FABRIQUÉ PAR HAVILAND & Co. POUR J.W. BOTELER & BRO. WASHINGTON; HAVILAND & Co LIMOGES', '«Изготовлено Хэвилендом и К° для J.W. Boteler & Bro., Вашингтон»; «Хэвиленд и К°, Лимож»', null, 'overglaze_print'::mark_type,
+  '{}'::text[], array['text_only']::text[], null, 1875, 'до 1876 года', true, 'medium'::confidence_level,
+  'На дне изделия, поверх глазури; как правило, рядом с зелёной подглазурной маркой белья.', 'Ранняя группа надглазурных марок, которые стояли на посуде Haviland до введения постоянной зелёной марки белья. Таблица коллекционеров показывает два типичных вида: многострочную надпись «Fabriqué par Haviland & Co. pour …» с именем американского торгового дома-заказчика и городом (в образце — J.W. Boteler & Bro., Вашингтон) и овал с надписью «Haviland & Co» по дуге и «Limoges» внизу. Подглазурного знака фабрики у таких вещей ещё нет: его начали ставить только с 1876 года. Имя заказчика в марке — обычное дело для фирмы, которая с самого начала работала на американский рынок через своих посредников.', 'Надпись «Fabriqué par Haviland & Co.» или овал «Haviland & Co / Limoges» без зелёной подглазурной марки указывают на время до 1876 года. Если рядом есть зелёное «H & Co», вещь сделана уже в 1876 году или позже.', null, null, 'Нижней границы таблица не даёт («prior to 1876»), поэтому year_from пуст. Год основания фирмы — 1842 (haviland.fr, Musée protestant). Таблица Haviland Online воспроизводит ту же таблицу, что и сайт HCIF (на странице: «Used with the permission of the Haviland Collectors Internationale Foundation»), а та — страницы 75–76 каталога выставки «Celebrating 150 Years of Haviland China». Поэтому это не два независимых источника, а один, и достоверность — средняя.', 10, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://havilandcollectors.com/hcif/haviland-backmarks/' order by created_at, id limit 1), 'лист 1 (BM1r), строка Mark a; лист 1 (BM1r), раздел DECORATOR MARKS, подзаголовок', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://havilandonline.com/backmark.htm' order by created_at, id limit 1), 'строка Mark a, подпись к рисункам; заголовок группы марок декора; сноска (1) внизу страницы', array['years', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), строка Mark a [years, inscription, description]: «Mark a — prior to 1876»
+— Haviland Backmarks: Blank and Decorators Marks, строка Mark a, подпись к рисункам [years]: «Prior to 1876»
+— Haviland Backmarks: Blank and Decorators Marks, заголовок группы марок декора [description]: «Decorators Marks: (Varied Colors Overglaze)»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), раздел DECORATOR MARKS, подзаголовок [description]: «Varied Colors Overglaze»
+— Haviland Backmarks: Blank and Decorators Marks, сноска (1) внизу страницы [years]: «Used with the permission of the Haviland Collectors Internationale Foundation.»
+
+Проверка: Сверено по таблице HCIF (лист 1) и Haviland Online: «prior to 1876» в обеих; это одна таблица, второй независимой датировки нет.' from ins;
+
+-- Марка haviland/h-co-zelenaya
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'haviland'), 'h-co-zelenaya', '«H & Co» зелёным под глазурью, без подчёркивания', 'H & Co', '«Хэвиленд и компания»', null, 'underglaze'::mark_type,
+  array['green']::text[], array['monogram']::text[], 1876, 1879, null, false, 'medium'::confidence_level,
+  'На дне изделия, под глазурью; обычно рядом стоит вторая, надглазурная марка декора.', 'Первая постоянная марка белья Haviland & Co.: короткая надпись «H & Co» (H — Haviland, Co — компания) зелёной краской под глазурью, без черты под буквами и без буквы L. Это знак самой фабрики на белом, ещё не расписанном изделии; декор подтверждала вторая марка поверх глазури. В том же 1876 году появились варианты с одной и двумя чертами и с буквой L внизу, поэтому голая надпись без черты — самая короткоживущая из ранних зелёных марок.', 'Зелёное «H & Co» без черты и без L относит изделие к 1876–1879 годам. Если под буквами есть черта — смотрите марку с подчёркиванием (до 1886 года), если под ними стоит L — марку «H & Co / L» (до 1889 года).', null, null, 'Отдельная марка 1877 года (Mark E) — «H & Co» с одной чертой — в справочник не вынесена. Таблица Haviland Online воспроизводит ту же таблицу, что и сайт HCIF (на странице: «Used with the permission of the Haviland Collectors Internationale Foundation»), а та — страницы 75–76 каталога выставки «Celebrating 150 Years of Haviland China». Поэтому это не два независимых источника, а один, и достоверность — средняя.', 20, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://havilandcollectors.com/hcif/haviland-backmarks/' order by created_at, id limit 1), 'лист 1 (BM1r), строка Mark C; лист 1 (BM1r), раздел HAVILAND & CIE. 1842-1931, подзаголовок', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://havilandonline.com/backmark.htm' order by created_at, id limit 1), 'строка Mark C, подпись к рисунку; раздел Haviland & CIE 1842-1931, заголовок группы марок белья; вступление к таблице; сноска (1) внизу страницы', array['years', 'description', 'placement']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), строка Mark C [years, description]: «Mark C — 1876-1879»
+— Haviland Backmarks: Blank and Decorators Marks, строка Mark C, подпись к рисунку [years]: «1876-1879»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), раздел HAVILAND & CIE. 1842-1931, подзаголовок [description]: «Underglaze Green Marks»
+— Haviland Backmarks: Blank and Decorators Marks, раздел Haviland & CIE 1842-1931, заголовок группы марок белья [description]: «Underglaze Green Marks»
+— Haviland Backmarks: Blank and Decorators Marks, вступление к таблице [placement]: «Backmarks (1) are the mark on the Underside of a plate or item. There is usually two marks- the Manufacturers mark and the Decorator mark.»
+— Haviland Backmarks: Blank and Decorators Marks, сноска (1) внизу страницы [years]: «Used with the permission of the Haviland Collectors Internationale Foundation.»
+
+Проверка: Годы 1876–1879 совпадают в таблице HCIF (лист 1) и на Haviland Online (Mark C); источник по сути один.' from ins;
+
+-- Марка haviland/h-co-dvoynaya-cherta
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'haviland'), 'h-co-dvoynaya-cherta', '«H & Co» с двойной чертой', 'H & Co', '«Хэвиленд и компания»', null, 'underglaze'::mark_type,
+  array['green']::text[], array['monogram']::text[], 1876, 1886, null, false, 'medium'::confidence_level,
+  'На дне изделия, под глазурью; обычно рядом стоит вторая, надглазурная марка декора.', 'Та же надпись «H & Co», что и у первой марки, но подчёркнутая двумя параллельными чертами. Таблица коллекционеров даёт её зелёной подглазурной маркой белья с 1876 по 1886 год — дольше, чем голое «H & Co». Именно такую марку описывают музеи на предметах президентского сервиза Хейса, сделанного Haviland по рисункам Теодора Дэвиса: Институт искусств Чикаго — «H&Co.» с двойным подчёркиванием на устричной тарелке 1880–1887 годов, Миннеаполисский институт искусств — «H&Co» среди марок на тарелке с омаром около 1882 года.', '«H & Co» с двумя чертами — 1876–1886 годы. В сочетании с надглазурной маркой декора 1879–1883 или 1879–1889 годов (кольцо, «Haviland & Co» прямым шрифтом) период сужается.', null, null, 'Датировка марки — по таблице HCIF и Haviland Online; музейные предметы её не датируют, но подтверждают, что марка стояла на вещах начала 1880-х годов (AIC: 1880–87; MIA: около 1882). Цвет в записи AIC — «light black ink», в таблице марка стоит в группе «Underglaze Green Marks». Таблица Haviland Online воспроизводит ту же таблицу, что и сайт HCIF (на странице: «Used with the permission of the Haviland Collectors Internationale Foundation»), а та — страницы 75–76 каталога выставки «Celebrating 150 Years of Haviland China». Поэтому это не два независимых источника, а один, и достоверность — средняя.', 30, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://havilandcollectors.com/hcif/haviland-backmarks/' order by created_at, id limit 1), 'лист 1 (BM1r), строка Mark D; лист 1 (BM1r), раздел HAVILAND & CIE. 1842-1931, подзаголовок', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://havilandonline.com/backmark.htm' order by created_at, id limit 1), 'строка Mark D, подпись к рисунку; сноска (1) внизу страницы', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://www.artic.edu/artworks/201864' order by created_at, id limit 1), 'поле Inscriptions; дата; дата предмета', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://collections.artsmia.org/art/83892' order by created_at, id limit 1), 'поле Inscription', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://www.haviland.fr/en/lhistoire-2/' order by created_at, id limit 1), 'раздел THE MOST BEAUTIFUL TABLES IN THE WORLD', array['dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), строка Mark D [years, description]: «Mark D — 1876-1886»
+— Haviland Backmarks: Blank and Decorators Marks, строка Mark D, подпись к рисунку [years]: «1876-1886»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), раздел HAVILAND & CIE. 1842-1931, подзаголовок [description]: «Underglaze Green Marks»
+— Oyster Plate, designed by Theodore Russell Davis, Haviland & Co. (object 201864), поле Inscriptions; дата [years, description]: «marked, light black ink: "H&Co." [double underscored]»
+— Oyster Plate, designed by Theodore Russell Davis, Haviland & Co. (object 201864), дата предмета [years]: «Designed 1879; produced 1880–87»
+— Lobster plate from the Rutherford B. Hayes state service (object 83892), поле Inscription [description]: «on bottom, in various colors: [(American eagle symbol)], [H&Co], [FABRIQUE PAR/ HAVILAND a Co/ d''après les dessins DE/ Theo. R. David]»
+— The history of Haviland, a Limoges porcelain manufacturer since 1842, раздел THE MOST BEAUTIFUL TABLES IN THE WORLD [dating]: «The Hayes service (1877–1881), comprising more than 1,000 pieces adorned with watercolors by Theodore Davis»
+— Haviland Backmarks: Blank and Decorators Marks, сноска (1) внизу страницы [years]: «Used with the permission of the Haviland Collectors Internationale Foundation.»
+
+Проверка: Таблица HCIF и Haviland Online: 1876–1886 (Mark D). Музеи (AIC 201864, MIA 83892) показывают «H&Co» с двойной чертой на сервизе Хейса начала 1880-х — внутри периода, расхождений нет.' from ins;
+
+-- Марка haviland/h-co-l
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'haviland'), 'h-co-l', '«H & Co» над чертой и буквой L', 'H & Co / L', '«Хэвиленд и компания, Лимож»', null, 'underglaze'::mark_type,
+  array['green']::text[], array['monogram']::text[], 1876, 1889, null, false, 'medium'::confidence_level,
+  'На дне изделия, под глазурью; обычно рядом стоит вторая, надглазурная марка декора.', 'Зелёная подглазурная марка белья в две строки: сверху «H & Co», под ней черта, ниже крупная буква L — Limoges. Это самая долгоживущая из ранних марок Haviland & Co.: таблица даёт её с 1876 по 1889 год, то есть она пережила и голое «H & Co», и вариант с двумя чертами. Слова FRANCE в ней ещё нет — оно появится в следующей марке того же рисунка; по этому признаку их и различают. Учтите, что та же композиция «H & Co / L» встречается и на каменной массе мастерской Haviland (таблица ставит её в 1875–1882 годы), так что материал изделия тоже важен.', '«H & Co / L» без слова FRANCE — 1876–1889 годы. С надписью FRANCE по дуге под буквой L — уже 1888–1896 годы. На фаянсе и каменной массе такая же марка относится к 1875–1882 годам.', null, 'С маркой «H & Co / L / FRANCE» (1888–1896): отличие — дуга FRANCE внизу. С маркой V каменной массы Haviland (тот же рисунок, 1875–1882) — по материалу.', 'Дилерские описания повторяют ту же датировку 1876–1889; встречается и 1876–1892, но без источника. Таблица Haviland Online воспроизводит ту же таблицу, что и сайт HCIF (на странице: «Used with the permission of the Haviland Collectors Internationale Foundation»), а та — страницы 75–76 каталога выставки «Celebrating 150 Years of Haviland China». Поэтому это не два независимых источника, а один, и достоверность — средняя.', 40, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://havilandcollectors.com/hcif/haviland-backmarks/' order by created_at, id limit 1), 'лист 1 (BM1r), строка Mark F; лист 1 (BM1r), раздел HAVILAND & CIE. 1842-1931, подзаголовок; лист 1 (BM1r), раздел Haviland Pottery and Stoneware, строка Mark V', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://havilandonline.com/backmark.htm' order by created_at, id limit 1), 'строка Mark F, подпись к рисунку; сноска (1) внизу страницы', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), строка Mark F [years, description]: «Mark F — 1876-1889»
+— Haviland Backmarks: Blank and Decorators Marks, строка Mark F, подпись к рисунку [years]: «1876-1889»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), раздел HAVILAND & CIE. 1842-1931, подзаголовок [description]: «Underglaze Green Marks»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), раздел Haviland Pottery and Stoneware, строка Mark V [description]: «Mark V — 1875-1882»
+— Haviland Backmarks: Blank and Decorators Marks, сноска (1) внизу страницы [years]: «Used with the permission of the Haviland Collectors Internationale Foundation.»
+
+Проверка: Таблица HCIF и Haviland Online: 1876–1889 (Mark F); совпадают, но источник один. Дилерские страницы повторяют ту же таблицу.' from ins;
+
+-- Марка haviland/h-co-l-france
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'haviland'), 'h-co-l-france', '«H & Co / L» с надписью FRANCE', 'H & Co / L / FRANCE', '«Хэвиленд и компания, Лимож, Франция»', null, 'underglaze'::mark_type,
+  array['green']::text[], array['monogram']::text[], 1888, 1896, null, false, 'medium'::confidence_level,
+  'На дне изделия, под глазурью; обычно рядом стоит вторая, надглазурная марка декора.', 'Развитие марки «H & Co / L»: те же буквы «H & Co» и L под ними, но без черты, а снизу по дуге набрано слово FRANCE. Страна в марке — признак экспортной посуды конца 1880-х — 1890-х годов; у более ранних зелёных марок Haviland её нет. Марка недолгая: в 1894 году её начинает сменять новая марка белья «Haviland / France», и несколько лет обе встречаются параллельно. Это последняя марка фирмы, в которой имя ещё сокращено до «H & Co».', '«H & Co / L / FRANCE» зелёным — 1888–1896 годы. Слово FRANCE отличает её от более ранней «H & Co / L» (1876–1889); полное слово «Haviland» над «France» — уже следующая марка (1894–1931).', null, 'С «H & Co / L» без слова FRANCE (1876–1889).', 'Таблица Haviland Online воспроизводит ту же таблицу, что и сайт HCIF (на странице: «Used with the permission of the Haviland Collectors Internationale Foundation»), а та — страницы 75–76 каталога выставки «Celebrating 150 Years of Haviland China». Поэтому это не два независимых источника, а один, и достоверность — средняя.', 50, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://havilandcollectors.com/hcif/haviland-backmarks/' order by created_at, id limit 1), 'лист 1 (BM1r), строка Mark H; лист 1 (BM1r), раздел HAVILAND & CIE. 1842-1931, подзаголовок', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://havilandonline.com/backmark.htm' order by created_at, id limit 1), 'строка Mark H, подпись к рисунку; сноска (1) внизу страницы', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), строка Mark H [years, description]: «Mark H — 1888-1896»
+— Haviland Backmarks: Blank and Decorators Marks, строка Mark H, подпись к рисунку [years]: «1888-1896»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), раздел HAVILAND & CIE. 1842-1931, подзаголовок [description]: «Underglaze Green Marks»
+— Haviland Backmarks: Blank and Decorators Marks, сноска (1) внизу страницы [years]: «Used with the permission of the Haviland Collectors Internationale Foundation.»
+
+Проверка: Таблица HCIF и Haviland Online: 1888–1896 (Mark H); совпадают, источник один.' from ins;
+
+-- Марка haviland/haviland-france
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'haviland'), 'haviland-france', '«Haviland / France» зелёным под глазурью', 'Haviland / France', '«Хэвиленд, Франция»', null, 'underglaze'::mark_type,
+  array['green']::text[], array['text_only']::text[], 1894, 1931, null, false, 'medium'::confidence_level,
+  'На дне изделия, под глазурью; обычно рядом стоит вторая, надглазурная марка декора.', 'Последняя и самая распространённая марка белья Haviland & Co.: слово «Haviland» полностью, по дуге, а под ним прямо «France», зелёной краской под глазурью. Сокращения «H & Co» здесь уже нет. Марка продержалась почти до конца фирмы Шарля Хэвиленда — фирма прекратила работу в 1931 году, — и на рынке её больше всего: по Haviland Online, чаще всего встречается именно она вместе с надглазурной маркой «Haviland & Co / Limoges», потому что на эти годы пришлись самые большие продажи.', '«Haviland / France» зелёным — 1894–1931 годы. Уточнить помогает марка декора рядом: «Haviland & Co / Limoges» (1889–1931), «Feu de Four» (1893–1931), «Décoré par…» (1905–1931). Если марки декора нет, вещь, скорее всего, расписана не на фабрике.', null, 'С поздней маркой белья фирмы Теодора Хэвиленда «Haviland / France» (1946–1962) того же рисунка — у неё бывает и третья строка «Limoges» (1962). Помогают марка декора и стиль росписи.', 'HCIF (история): фирма Шарля Хэвиленда закрылась в 1931 году — это и верхняя граница марки. Таблица Haviland Online воспроизводит ту же таблицу, что и сайт HCIF (на странице: «Used with the permission of the Haviland Collectors Internationale Foundation»), а та — страницы 75–76 каталога выставки «Celebrating 150 Years of Haviland China». Поэтому это не два независимых источника, а один, и достоверность — средняя.', 60, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://havilandcollectors.com/hcif/haviland-backmarks/' order by created_at, id limit 1), 'лист 1 (BM1r), строка Mark I; лист 1 (BM1r), раздел HAVILAND & CIE. 1842-1931, подзаголовок', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://havilandonline.com/backmark.htm' order by created_at, id limit 1), 'строка Mark I, подпись к рисунку; вступление к таблице; сноска (1) внизу страницы', array['years', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://havilandcollectors.com/hcif/haviland-history/' order by created_at, id limit 1), 'раздел о Haviland', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), строка Mark I [years, description]: «Mark I — 1894-1931»
+— Haviland Backmarks: Blank and Decorators Marks, строка Mark I, подпись к рисунку [years]: «1894-1931»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), раздел HAVILAND & CIE. 1842-1931, подзаголовок [description]: «Underglaze Green Marks»
+— Haviland Backmarks: Blank and Decorators Marks, вступление к таблице [dating]: «The most popular mark you will find is Mark I combined with Mark c as this was when the most Haviland was sold.»
+— Haviland History, раздел о Haviland [years]: «Charles Haviland’s company went out of business in 1931.»
+— Haviland Backmarks: Blank and Decorators Marks, вступление к таблице [dating]: «If there is only one mark (and it is the Manufacturers mark), the item was decorated elsewhere, either sold as whiteware and painted by the owner, or by a hand painting artist/ studio such as Stouffer or Pickard.»
+— Haviland Backmarks: Blank and Decorators Marks, сноска (1) внизу страницы [years]: «Used with the permission of the Haviland Collectors Internationale Foundation.»
+
+Проверка: Таблица HCIF и Haviland Online: 1894–1931 (Mark I); конец периода согласуется с закрытием фирмы в 1931 году (HCIF, история). Источник по годам марки один.' from ins;
+
+-- Марка haviland/haviland-co-limoges-dekor
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'haviland'), 'haviland-co-limoges-dekor', '«Haviland & Co / Limoges» — основная марка декора', 'Haviland & Co / Limoges', '«Хэвиленд и К°, Лимож»', null, 'overglaze_print'::mark_type,
+  '{}'::text[], array['text_only']::text[], 1876, 1931, '1876–1878 и 1889–1931', false, 'medium'::confidence_level,
+  'На дне изделия, поверх глазури; как правило, рядом с зелёной подглазурной маркой белья.', 'Главная марка декора фирмы: «Haviland & Co» рукописным шрифтом по дуге и «Limoges» под ней. Она ставилась поверх глазури и означала, что роспись или печатный декор выполнены на самой фабрике. Краска бывала разной (таблица прямо пишет о разных цветах надглазурных марок), чаще всего встречается красная. Особенность марки — два периода: короткий в 1876–1878 годах и долгий с 1889 по 1931 год; в промежутке фирма ставила другие марки декора (прямое «Haviland & Co», кольцо, «Elite», «Special»).', 'Сама по себе марка даёт широкий интервал, поэтому датируйте по паре с маркой белья: с зелёным «H & Co» без L — 1876–1878; с «Haviland / France» — 1894–1931; с «H & Co / L / France» — 1889–1896.', null, null, 'Цвет в поле не указан: таблица называет цвета марок декора разными. Таблица Haviland Online воспроизводит ту же таблицу, что и сайт HCIF (на странице: «Used with the permission of the Haviland Collectors Internationale Foundation»), а та — страницы 75–76 каталога выставки «Celebrating 150 Years of Haviland China». Поэтому это не два независимых источника, а один, и достоверность — средняя.', 70, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://havilandcollectors.com/hcif/haviland-backmarks/' order by created_at, id limit 1), 'лист 1 (BM1r), строка Mark c; лист 1 (BM1r), раздел DECORATOR MARKS, подзаголовок', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://havilandonline.com/backmark.htm' order by created_at, id limit 1), 'строка Mark c, подпись к рисунку; заголовок группы марок декора; вступление к таблице; сноска (1) внизу страницы', array['years', 'description', 'placement', 'dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), строка Mark c [years, description]: «Mark c — 1876-1878/ 1889-1931»
+— Haviland Backmarks: Blank and Decorators Marks, строка Mark c, подпись к рисунку [years]: «1876-1878/1889-1931»
+— Haviland Backmarks: Blank and Decorators Marks, заголовок группы марок декора [description]: «Decorators Marks: (Varied Colors Overglaze)»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), раздел DECORATOR MARKS, подзаголовок [description]: «Varied Colors Overglaze»
+— Haviland Backmarks: Blank and Decorators Marks, вступление к таблице [placement]: «Backmarks (1) are the mark on the Underside of a plate or item. There is usually two marks- the Manufacturers mark and the Decorator mark.»
+— Haviland Backmarks: Blank and Decorators Marks, вступление к таблице [dating]: «The most popular mark you will find is Mark I combined with Mark c as this was when the most Haviland was sold.»
+— Haviland Backmarks: Blank and Decorators Marks, сноска (1) внизу страницы [years]: «Used with the permission of the Haviland Collectors Internationale Foundation.»
+
+Проверка: Таблица HCIF и Haviland Online: 1876–1878 и 1889–1931 (Mark c), совпадают; источник один.' from ins;
+
+-- Марка haviland/koltso-haviland-limoges
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'haviland'), 'koltso-haviland-limoges', 'Кольцо «Haviland & Co Limoges»', 'HAVILAND & Co LIMOGES', '«Хэвиленд и К°, Лимож»', null, 'overglaze_print'::mark_type,
+  '{}'::text[], array['text_only']::text[], 1879, 1889, null, false, 'medium'::confidence_level,
+  'На дне изделия, поверх глазури; как правило, рядом с зелёной подглазурной маркой белья.', 'Марка декора в форме кольца: толстый круг-«бублик», по нему сверху «HAVILAND & Co», снизу «LIMOGES». Ставилась поверх глазури в 1879–1889 годах, когда основная рукописная марка декора на время вышла из употребления. В те же годы фирма пользовалась и прямой надписью «HAVILAND & Co» (1879–1883) и круглыми знаками «H & Co / ELITE» (1878–1883) и «H & Co / SPECIAL» (1879–1889) — по таблице это тоже марки декора. Кольцо легко узнать по сплошному контуру, внутри которого пусто.', 'Кольцо «Haviland & Co Limoges» — 1879–1889 годы. Обычно рядом зелёное «H & Co» с чертами или «H & Co / L»; вместе они дают 1879–1886 или 1879–1889 годы.', null, 'С кольцевой маркой Charles Field Haviland «CH FIELD HAVILAND LIMOGES» — у неё внутри кольца другое имя; это марка другой фирмы (см. историю).', 'Дилерские описания называют такую марку «donut» и датируют так же 1879–1889. Таблица Haviland Online воспроизводит ту же таблицу, что и сайт HCIF (на странице: «Used with the permission of the Haviland Collectors Internationale Foundation»), а та — страницы 75–76 каталога выставки «Celebrating 150 Years of Haviland China». Поэтому это не два независимых источника, а один, и достоверность — средняя.', 80, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://havilandcollectors.com/hcif/haviland-backmarks/' order by created_at, id limit 1), 'лист 1 (BM1r), строка Mark g; лист 1 (BM1r), строка Mark d; лист 1 (BM1r), строка Mark e; лист 1 (BM1r), строка Mark f; лист 3 (BM3r), строка Mark C-8; лист 1 (BM1r), раздел DECORATOR MARKS, подзаголовок', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://havilandonline.com/backmark.htm' order by created_at, id limit 1), 'строка Mark g, подпись к рисунку; заголовок группы марок декора; сноска (1) внизу страницы', array['years', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), строка Mark g [years, description]: «Mark g — 1879-1889»
+— Haviland Backmarks: Blank and Decorators Marks, строка Mark g, подпись к рисунку [years]: «1879-1889»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), строка Mark d [description]: «Mark d — 1879-1883»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), строка Mark e [description]: «Mark e — 1878-1883»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), строка Mark f [description]: «Mark f — 1879-1889»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 3 (BM3r), строка Mark C-8 [description]: «Decorator Mark. Used from 1862- to Present.»
+— Haviland Backmarks: Blank and Decorators Marks, заголовок группы марок декора [description]: «Decorators Marks: (Varied Colors Overglaze)»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), раздел DECORATOR MARKS, подзаголовок [description]: «Varied Colors Overglaze»
+— Haviland Backmarks: Blank and Decorators Marks, сноска (1) внизу страницы [years]: «Used with the permission of the Haviland Collectors Internationale Foundation.»
+
+Проверка: Таблица HCIF и Haviland Online: 1879–1889 (Mark g), совпадают; источник один.' from ins;
+
+-- Марка haviland/feu-de-four
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'haviland'), 'feu-de-four', '«Haviland & Co / Limoges / Feu de Four»', 'Haviland & Co / Limoges / Feu de Four', '«Хэвиленд и К°, Лимож. Огонь печи»', null, 'overglaze_print'::mark_type,
+  '{}'::text[], array['text_only']::text[], 1893, 1931, null, false, 'medium'::confidence_level,
+  'На дне изделия, поверх глазури; как правило, рядом с зелёной подглазурной маркой белья.', 'Марка декора в три строки: мелкое «Haviland & Co» по дуге, «Limoges» и крупное рукописное «Feu de Four» — «огонь печи». Слова указывают на роспись, закреплённую обжигом в печи, то есть на заводской декор. Таблица коллекционеров даёт эту марку с 1893 по 1931 год, параллельно с основной маркой «Haviland & Co / Limoges». Как и у других марок декора, цвет краски бывает разным; от основной марки её отличает именно третья строка с этими словами.', '«Feu de Four» — 1893–1931 годы. Рядом обычно стоит зелёное «Haviland / France» (1894–1931) или «H & Co / L / France» (1888–1896).', null, null, 'Перевод «Feu de Four» — дословный; что именно фирма вкладывала в эту надпись, источники не объясняют. Таблица Haviland Online воспроизводит ту же таблицу, что и сайт HCIF (на странице: «Used with the permission of the Haviland Collectors Internationale Foundation»), а та — страницы 75–76 каталога выставки «Celebrating 150 Years of Haviland China». Поэтому это не два независимых источника, а один, и достоверность — средняя.', 90, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://havilandcollectors.com/hcif/haviland-backmarks/' order by created_at, id limit 1), 'лист 1 (BM1r), строка Mark h; лист 1 (BM1r), раздел DECORATOR MARKS, подзаголовок', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://havilandonline.com/backmark.htm' order by created_at, id limit 1), 'строка Mark h, подпись к рисунку; заголовок группы марок декора; сноска (1) внизу страницы', array['years', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), строка Mark h [years, description]: «Mark h — 1893-1931»
+— Haviland Backmarks: Blank and Decorators Marks, строка Mark h, подпись к рисунку [years]: «1893-1931»
+— Haviland Backmarks: Blank and Decorators Marks, заголовок группы марок декора [description]: «Decorators Marks: (Varied Colors Overglaze)»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), раздел DECORATOR MARKS, подзаголовок [description]: «Varied Colors Overglaze»
+— Haviland Backmarks: Blank and Decorators Marks, сноска (1) внизу страницы [years]: «Used with the permission of the Haviland Collectors Internationale Foundation.»
+
+Проверка: Таблица HCIF и Haviland Online: 1893–1931 (Mark h), совпадают; источник один.' from ins;
+
+-- Марка haviland/decore-par-haviland
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'haviland'), 'decore-par-haviland', '«Décoré par Haviland & Co / Limoges»', 'Décoré par / Haviland & Co / Limoges', '«Расписано Хэвилендом и К°, Лимож»', null, 'overglaze_print'::mark_type,
+  '{}'::text[], array['text_only']::text[], 1905, 1931, '1905–1930 (для США), 1926–1931 (для Франции)', false, 'medium'::confidence_level,
+  'На дне изделия, поверх глазури; как правило, рядом с зелёной подглазурной маркой белья.', 'Марка декора с поясняющими словами «Décoré par» («расписано») над привычной дугой «Haviland & Co» и строкой «Limoges». Она прямо говорит, что декор нанесён фабрикой, и появилась уже в XX веке. По таблице у неё два рынка и два срока: на посуде для Америки — 1905–1930 годы, на посуде для самой Франции — только 1926–1931 годы. От основной марки декора её отличает лишь верхняя строка, поэтому на стёртом клейме её стоит искать внимательно.', '«Décoré par Haviland & Co» — не раньше 1905 года; на вещи, проданной во Франции, — 1926–1931 годы. Марка белья рядом — как правило, «Haviland / France».', null, null, 'Таблица Haviland Online воспроизводит ту же таблицу, что и сайт HCIF (на странице: «Used with the permission of the Haviland Collectors Internationale Foundation»), а та — страницы 75–76 каталога выставки «Celebrating 150 Years of Haviland China». Поэтому это не два независимых источника, а один, и достоверность — средняя.', 100, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://havilandcollectors.com/hcif/haviland-backmarks/' order by created_at, id limit 1), 'лист 1 (BM1r), строка Mark i; лист 1 (BM1r), раздел DECORATOR MARKS, подзаголовок', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://havilandonline.com/backmark.htm' order by created_at, id limit 1), 'строка Mark i, подпись к рисунку; заголовок группы марок декора; сноска (1) внизу страницы', array['years', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), строка Mark i [years, description]: «Mark i — 1905-1930 (America) 1926-1931 (France)»
+— Haviland Backmarks: Blank and Decorators Marks, строка Mark i, подпись к рисунку [years]: «1905-1930 (American)/ 1926-1931(France)»
+— Haviland Backmarks: Blank and Decorators Marks, заголовок группы марок декора [description]: «Decorators Marks: (Varied Colors Overglaze)»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), раздел DECORATOR MARKS, подзаголовок [description]: «Varied Colors Overglaze»
+— Haviland Backmarks: Blank and Decorators Marks, сноска (1) внизу страницы [years]: «Used with the permission of the Haviland Collectors Internationale Foundation.»
+
+Проверка: Таблица HCIF и Haviland Online: 1905–1930 (Америка) и 1926–1931 (Франция) (Mark i), совпадают; источник один.' from ins;
+
+-- Марка haviland/chetki-h-co-kamennaya-massa
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'haviland'), 'chetki-h-co-kamennaya-massa', '«H & Co» в кольце-чётках — каменная масса', 'H & Co', '«Хэвиленд и компания»', null, 'impressed'::mark_type,
+  '{}'::text[], array['monogram', 'cross']::text[], 1882, 1885, 'первая половина 1880-х', true, 'medium'::confidence_level,
+  'Оттиснута в массе на дне изделия из каменной массы.', 'Марка не фарфора, а каменной массы (грубого керамического материала с высоким обжигом), которую Haviland делала в парижской мастерской в Отёе: буквы «H & Co» в кольце из точек, похожем на чётки, а снизу — крестик, как у настоящих чёток. Знак вдавлен в массу. Музей Виктории и Альберта описывает его на чаше Эрнеста Шапле с росписью братьев Дамуз (производитель — Haviland & Co., Париж, 1882–1885): «чётки» вокруг «H & Co» и номера. Это знак художественной керамики, а не столовой посуды.', 'Кольцо-чётки с «H & Co» на каменной массе — первая половина 1880-х: таблица коллекционеров даёт 1883–1885, V&A датирует предмет с такой маркой 1882–1885 годами.', null, 'С фарфоровыми марками «H & Co» Лиможа: они печатные и зелёные, эта — оттиск на каменной массе. На керамике мастерской встречаются и другие знаки Haviland — «H & Co / L», «HAVILAND & Co / Limoges» (1875–1882).', 'Расхождение: таблица HCIF и Haviland Online — 1883–1885 (Mark X), V&A датирует чашу с этой маркой 1882–5. Взяты общие границы 1882–1885 как приблизительные. Таблица HCIF и Haviland Online — один источник.', 110, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://havilandcollectors.com/hcif/haviland-backmarks/' order by created_at, id limit 1), 'лист 1 (BM1r), раздел Haviland Pottery and Stoneware, строка Mark X; лист 1 (BM1r), строка Mark V; лист 1 (BM1r), строка Mark W', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://havilandonline.com/backmark.htm' order by created_at, id limit 1), 'строка Mark X, подпись к рисунку', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://collections.vam.ac.uk/item/O35025/' order by created_at, id limit 1), 'раздел Marks and inscriptions; там же, примечание; дата и материал', array['description', 'placement', 'years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), раздел Haviland Pottery and Stoneware, строка Mark X [years, description]: «Mark X — 1883-1885»
+— Haviland Backmarks: Blank and Decorators Marks, строка Mark X, подпись к рисунку [years]: «1883-1885»
+— Bowl, Ernest Chaplet, Haviland & Co., Paris, 1882–5 (O35025), раздел Marks and inscriptions [description, placement]: «A circle in the form of a rosary around ''H & Co, 132, 50, 50''»
+— Bowl, Ernest Chaplet, Haviland & Co., Paris, 1882–5 (O35025), там же, примечание [placement]: «makers marks impressed»
+— Bowl, Ernest Chaplet, Haviland & Co., Paris, 1882–5 (O35025), дата и материал [years]: «1882-5»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), строка Mark V [description]: «Mark V — 1875-1882»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 1 (BM1r), строка Mark W [description]: «Mark W — 1875-1882»
+
+Проверка: Таблица HCIF/Haviland Online: 1883–1885; V&A (O35025): предмет с маркой 1882–1885, оттиск. Расходятся на год в начале периода.' from ins;
+
+-- Марка haviland/theodore-t-h
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'haviland'), 'theodore-t-h', 'Théodore Haviland: «T H» под крыльями', 'T H', 'инициалы Théodore Haviland — «Теодор Хэвиленд»', null, 'underglaze'::mark_type,
+  array['green']::text[], array['monogram']::text[], 1894, 1957, null, false, 'medium'::confidence_level,
+  'На дне изделия, под глазурью.', 'Марка белья отдельной фирмы Теодора Хэвиленда, младшего сына Давида, который в начале 1890-х годов основал своё производство в Лиможе. Крупные буквы T и H, между ними звёздочка-цветок, а сверху — широкая горизонтальная планка с завитками на концах, похожая на крылья. По таблице она ставилась очень долго, с 1894 по 1957 год, обычно зелёной краской под глазурью; в 1894 году существовал и вариант с подписью «Porcelaine Mousseline». Это другая фирма, чем Haviland & Co., хотя после 1941 года именно она унаследовала имя Haviland.', '«T H» с планкой — фарфор фирмы Теодора Хэвиленда, 1894–1957 годы. Точнее датирует марка декора рядом: например, «Théodore Haviland / Limoges / FRANCE» — с 1903 года.', null, 'С марками Haviland & Co. («H & Co», «Haviland / France» 1894–1931) — это разные фирмы братьев.', 'Цвет — «usually green» по таблице HCIF (подзаголовок «Colors Usually Green Underglaze»). Год основания фирмы Теодора: таблица — 1892, HCIF (история) — 1893, Musée protestant — «конец 1880-х». Таблица HCIF и Haviland Online — один источник.', 120, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://havilandcollectors.com/hcif/haviland-backmarks/' order by created_at, id limit 1), 'лист 2 (BM2r), раздел THÉODORE HAVILAND 1892-1967, BLANKS, строка Mark M; лист 2 (BM2r), подзаголовок раздела BLANKS; лист 2 (BM2r), строка Mark l', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://havilandonline.com/backmark.htm' order by created_at, id limit 1), 'строка Mark M, подпись к рисунку', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://museeprotestant.org/en/notice/the-havilands-were-a-family-of-china-manufacturers/' order by created_at, id limit 1), 'раздел Art Nouveau and Art Deco', array['dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 2 (BM2r), раздел THÉODORE HAVILAND 1892-1967, BLANKS, строка Mark M [years, description]: «Mark M — 1894-1957»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 2 (BM2r), подзаголовок раздела BLANKS [description]: «Colors Usually Green Underglaze»
+— Haviland Backmarks: Blank and Decorators Marks, строка Mark M, подпись к рисунку [years]: «1894-1957»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 2 (BM2r), строка Mark l [description]: «Mark l — 1894»
+— The Havilands, a family of china manufacturers, раздел Art Nouveau and Art Deco [dating]: «At the end of the 1880’s, Théodore returned from the States and set up his own company: “Théodore Haviland et Cie.”»
+
+Проверка: Таблица HCIF (лист 2) и Haviland Online: 1894–1957 (Mark M), совпадают; источник один.' from ins;
+
+-- Марка haviland/theodore-haviland-limoges-france
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'haviland'), 'theodore-haviland-limoges-france', 'Théodore Haviland: «Théodore Haviland / Limoges / FRANCE»', 'Théodore Haviland / Limoges / FRANCE', '«Теодор Хэвиленд, Лимож, Франция»', null, null,
+  array['red']::text[], array['text_only']::text[], 1903, null, 'с 1903 года; около 1925 года — другой шрифт', true, 'medium'::confidence_level,
+  'На дне изделия.', 'Марка декора фирмы Теодора Хэвиленда: полное имя «Théodore Haviland» рукописным шрифтом, под ним «Limoges» и прописными «FRANCE». Таблица коллекционеров показывает её в варианте 1903 года (иногда с чертой под именем) и в варианте около 1925 года, где имя набрано другим, более ровным шрифтом. Музей Виктории и Альберта описывает такую надпись на супнице начала XX века как напечатанную красным. В 1903 — середине 1920-х годов рядом иногда стоит «Patent applied for».', 'Надпись «Théodore Haviland / Limoges / FRANCE» — не раньше 1903 года. Рукописный наклонный шрифт — скорее 1900–1910-е, прямой ровный — с середины 1920-х. «Patent applied for» рядом — 1903 — середина 1920-х.', null, 'С более ранней маркой «Théodore Haviland / Limoges» без FRANCE (1897) и с маркой декора Haviland & Co. «Haviland & Co / Limoges» (другая фирма).', 'Верхней границы таблица не даёт: следующая марка декора фирмы — 1958 года, поэтому year_to пуст. Способ нанесения не указан: таблица HCIF пишет «Colors Green and/or Red Underglaze», V&A — «Printed in red». Таблица HCIF и Haviland Online — один источник.', 130, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://havilandcollectors.com/hcif/haviland-backmarks/' order by created_at, id limit 1), 'лист 2 (BM2r), DECORATOR MARKS, строка Mark q; лист 2 (BM2r), DECORATOR MARKS, строка Mark r; лист 2 (BM2r), подзаголовок DECORATOR MARKS', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://havilandonline.com/backmark.htm' order by created_at, id limit 1), 'строка Mark p; строка Mark r; заголовок раздела марок декора Théodore Haviland', array['years', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://collections.vam.ac.uk/item/O256755/' order by created_at, id limit 1), 'раздел Marks and inscriptions; там же, примечание; дата предмета — early 20th century', array['description', 'inscription']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 2 (BM2r), DECORATOR MARKS, строка Mark q [years, description]: «Mark q — 1903»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 2 (BM2r), DECORATOR MARKS, строка Mark r [years, description]: «Mark r — 1925»
+— Haviland Backmarks: Blank and Decorators Marks, строка Mark p [years]: «1903 (has an underline)»
+— Haviland Backmarks: Blank and Decorators Marks, строка Mark r [years]: «1925 (different script)»
+— Haviland Backmarks: Blank and Decorators Marks, заголовок раздела марок декора Théodore Haviland [dating]: «Theodore Haviland 1892-2000- Decorator Marks (some say "Patent applied for"- 1903 to mid-1920s)»
+— Bowl and cover, Théodore Haviland, early 20th century (O256755), раздел Marks and inscriptions [description, inscription]: «''Théodore Haviland-Limoges FRANCE''»
+— Bowl and cover, Théodore Haviland, early 20th century (O256755), там же, примечание; дата предмета — early 20th century [description]: «Printed in red»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 2 (BM2r), подзаголовок DECORATOR MARKS [description]: «Colors Green and/or Red Underglaze»
+
+Проверка: Таблица HCIF и Haviland Online: 1903 (Mark p, q) и 1925 (Mark r); V&A (O256755): надпись на предмете начала XX века, красным — согласуется.' from ins;
+
+-- Марка haviland/theodore-haviland-france-poslevoennaya
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'haviland'), 'theodore-haviland-france-poslevoennaya', 'Théodore Haviland: «Haviland / France» после 1946 года', 'Haviland / France', '«Хэвиленд, Франция»', null, 'underglaze'::mark_type,
+  array['green']::text[], array['text_only']::text[], 1946, 1962, null, false, 'medium'::confidence_level,
+  'На дне изделия, под глазурью.', 'Послевоенная марка белья фирмы Теодора Хэвиленда во Франции. После того как в 1941 году Уильям Хэвиленд собрал узоры обеих фирм семьи, его фирма стала пользоваться просто именем «Haviland», и марка белья получила тот же вид, что у прежней Haviland & Co.: «Haviland» по дуге и «France» под ним. По таблице её ставили в 1946–1962 годах; в 1962 году появилась версия с третьей строкой «Limoges». Это главная ловушка при датировке Haviland.', '«Haviland / France» может означать и 1894–1931 (Haviland & Co.), и 1946–1962 (фирма Теодора Хэвиленда). Различайте по марке декора: у ранней — «Haviland & Co / Limoges», у поздней — марки фирмы Теодора; и по стилю декора.', null, 'С маркой белья Haviland & Co. «Haviland / France» 1894–1931 годов того же рисунка.', 'Время 1936–1957 годов: HCIF (история) пишет, что Теодор перенёс производство в США в 1936 году, где оно работало до 1957 года; французская марка 1946–1962 годов — по таблице. Таблица HCIF и Haviland Online — один источник.', 140, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://havilandcollectors.com/hcif/haviland-backmarks/' order by created_at, id limit 1), 'лист 2 (BM2r), THÉODORE HAVILAND, BLANKS, строки Mark Q и Mark R; лист 2 (BM2r), строка Mark R', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://havilandonline.com/backmark.htm' order by created_at, id limit 1), 'строка Mark Q, подпись к рисунку', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://havilandcollectors.com/hcif/haviland-history/' order by created_at, id limit 1), 'раздел о Haviland', array['dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 2 (BM2r), THÉODORE HAVILAND, BLANKS, строки Mark Q и Mark R [years, description]: «Mark Q — 1946-1962»
+— Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76), лист 2 (BM2r), строка Mark R [description]: «Mark R — 1962»
+— Haviland Backmarks: Blank and Decorators Marks, строка Mark Q, подпись к рисунку [years]: «1946-1962»
+— Haviland History, раздел о Haviland [dating]: «The patterns of both companies were gathered and bought in 1941 by William Haviland who retired in 1972.»
+— Haviland History, раздел о Haviland [dating]: «Because of the approaching hostilities in Europe, Théodore moved his company to the United States in 1936, where it operated until 1957.»
+
+Проверка: Таблица HCIF и Haviland Online: 1946–1962 (Mark Q), совпадают; источник один.' from ins;
 
 -- ==== marks/lv/riga.json
 
