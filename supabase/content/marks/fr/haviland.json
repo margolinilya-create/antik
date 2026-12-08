@@ -1,0 +1,1436 @@
+{
+  "maker": {
+    "slug": "haviland",
+    "name_ru": "Фарфоровая мануфактура Haviland (Хэвиленд)",
+    "name_original": "Haviland & Co. (Haviland et Cie); Théodore Haviland et Cie",
+    "kind": "factory",
+    "country_code": "FR",
+    "city": "Лимож",
+    "active_from": 1842,
+    "active_to": null
+  },
+  "history_ru": "## Американец в Лиможе\nДавид Хэвиленд (1814–1879) торговал фарфором в Нью-Йорке. По рассказу семейного историка Лорана д'Альбиса, осенью 1841 года он приехал во Францию, а весной 1842 года поселился в Лиможе с женой и маленьким сыном Шарлем; в августе того же года родился второй сын, Теодор. Сама фирма считает годом своего начала 1842-й. Лимож выбрали из-за каолина: месторождения белой глины были рядом.\n\nПоначалу Хэвиленд не делал фарфор сам: он отбирал изделия местных фабрик для магазина брата в Нью-Йорке, а потом стал заказывать белую посуду и расписывать её по своему вкусу. Вскоре фирма получила медаль на выставке в Нью-Йорке 1853 года. Общество Haviland et Compagnie официально учреждено 1 марта 1864 года; к 1870 году на фабрике работало шесть печей. На Парижской выставке 1867 года Haviland & Co. показывала свой фарфор — её упоминает и Чаффер в справочнике 1912 года.\n\n## Сыновья и мастерская в Отёе\nФабрикой руководил старший сын Шарль, а Теодор после Гражданской войны в США построил там сбыт. Шарль пригласил гравёра Феликса Бракемона и открыл художественную мастерскую в Отёе, на улице Микеланджело в Париже (сама фирма датирует её 1872 годом). Там делали японизированный декор, хромолитографию на фарфоре и художественную каменную массу; работали Эрнест Шапле, братья Дамуз и другие. Фарфор Haviland заказывал и Белый дом — среди прочего сервиз президента Хейса по акварелям Теодора Дэвиса.\n\n## Две фирмы одной семьи\nВ начале 1890-х годов Теодор Хэвиленд основал собственную фабрику — Théodore Haviland et Cie; таблица коллекционеров датирует её марки с 1892 года, сайт фонда коллекционеров называет 1893 год, а д'Альбис — конец 1880-х. С этого времени у Haviland две линии марок: старой фирмы (H & Co, Haviland France) и фирмы Теодора (T H, Théodore Haviland). В 1903 году к отцу пришёл его сын Уильям, с 1919 года он руководил делом. Фирма Шарля Хэвиленда прекратила работу в 1931 году. В 1936 году Теодор перевёл часть производства в США, где оно работало до 1957 года, а в 1941 году Уильям Хэвиленд собрал узоры обеих фирм. Так имя Haviland перешло к линии Теодора.\n\n## После войны\nВ 1992 году производство переехало на новую фабрику в Лиможе. Семье фирма принадлежала до 1981 года, затем несколько раз меняла владельцев, а в декабре 2024 года её купила лиможская фирма Bernardaud.\n\n## Однофамильцы\nCharles Field Haviland — племянник Давида, с 1859 года работал в другой фарфоровой семье Лиможа; его марки CFH и CFH/GDM — продукция другой фирмы, хотя имя то же. Иоганн Хэвиленд, внук Давида, основал в 1907 году фабрику в Баварии, не связанную с французскими Haviland.",
+  "history_sources": [
+    {
+      "source": "mp",
+      "locator": "раздел о Давиде Хэвиленде",
+      "supports": [
+        "history"
+      ],
+      "quote": "He travelled to Limoges, where he arrived in April/May 1842, together with his wife Mary and their two-year old son Charles."
+    },
+    {
+      "source": "mp",
+      "locator": "раздел о Давиде Хэвиленде",
+      "supports": [
+        "history"
+      ],
+      "quote": "A second son, Theodore, was born in August of the same year."
+    },
+    {
+      "source": "mp",
+      "locator": "раздел A thriving industrial business",
+      "supports": [
+        "history"
+      ],
+      "quote": "Encouraged by his success, David decided not only to continue making china himself but also to have this “plain” chin decorated, in accordance with his own ideas."
+    },
+    {
+      "source": "mp",
+      "locator": "раздел A thriving industrial business",
+      "supports": [
+        "history"
+      ],
+      "quote": "The French company Haviland et Compagnie (H et Cie)was officially founded on the 1st March 1864."
+    },
+    {
+      "source": "mp",
+      "locator": "раздел A thriving industrial business",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1870 the factory boasted 6 kilns and coal was used for the first time to heat them"
+    },
+    {
+      "source": "mp",
+      "locator": "раздел A new process of decorating",
+      "supports": [
+        "history"
+      ],
+      "quote": "it was situated at 116, Rue Michel Ange in Paris and was called the Auteuil workshop."
+    },
+    {
+      "source": "mp",
+      "locator": "раздел Art Nouveau and Art Deco",
+      "supports": [
+        "history"
+      ],
+      "quote": "At the end of the 1880’s, Théodore returned from the States and set up his own company: “Théodore Haviland et Cie.”"
+    },
+    {
+      "source": "mp",
+      "locator": "раздел Art Nouveau and Art Deco",
+      "supports": [
+        "history"
+      ],
+      "quote": "William Dannat Haviland, son of Théodore, joined the firm in 1903 and became Manager in 1919"
+    },
+    {
+      "source": "hav_fr",
+      "locator": "раздел DAVID HAVILAND, IN PURSUIT OF WHITE GOLD",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1842, he crossed the Atlantic to settle in Limoges and established his own manufacture there."
+    },
+    {
+      "source": "hav_fr",
+      "locator": "раздел THE AUTEUIL WORKSHOP",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1872, Haviland reached a decisive milestone by establishing an artists’ studio on rue Michel-Ange in Auteuil, entrusted to Félix Bracquemond"
+    },
+    {
+      "source": "hav_fr",
+      "locator": "раздел TODAY’S MOMENTUM",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1992, the manufacture moved into a modern factory in Limoges"
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 621, Limoges",
+      "supports": [
+        "history"
+      ],
+      "quote": "A porcelain manufactory is carried on by Haviland & Co. Specimens in Paris Exhibition, 1867."
+    },
+    {
+      "source": "vam_vase",
+      "locator": "Physical description",
+      "supports": [
+        "history"
+      ],
+      "quote": "The vase was made by Haviland et Cie of Paris and Limoges. It was exhibited and bought from the manufacturer at the Paris Universal Exhibition of 1878."
+    },
+    {
+      "source": "hcif_history",
+      "locator": "раздел о Haviland",
+      "supports": [
+        "history"
+      ],
+      "quote": "Théodore Haviland left the company to start his own in 1893 and was a very innovative marketer."
+    },
+    {
+      "source": "hcif_history",
+      "locator": "раздел о Haviland",
+      "supports": [
+        "history"
+      ],
+      "quote": "Charles Haviland’s company went out of business in 1931."
+    },
+    {
+      "source": "hcif_history",
+      "locator": "раздел о Haviland",
+      "supports": [
+        "history"
+      ],
+      "quote": "Because of the approaching hostilities in Europe, Théodore moved his company to the United States in 1936, where it operated until 1957."
+    },
+    {
+      "source": "hcif_history",
+      "locator": "раздел о Haviland",
+      "supports": [
+        "history"
+      ],
+      "quote": "The patterns of both companies were gathered and bought in 1941 by William Haviland who retired in 1972."
+    },
+    {
+      "source": "hcif_history",
+      "locator": "раздел The Sale of Haviland to Bernardaud",
+      "supports": [
+        "history"
+      ],
+      "quote": "In December of 2024, Haviland was purchased by Bernardaud, one of the original Limoges porcelain manufacturers."
+    },
+    {
+      "source": "hcif_history",
+      "locator": "раздел The Sale of Haviland to Bernardaud",
+      "supports": [
+        "history"
+      ],
+      "quote": "Haviland was family-owned until 1981, after which it went through several changes in ownership"
+    },
+    {
+      "source": "hcif_history",
+      "locator": "раздел Charles Field Haviland",
+      "supports": [
+        "history"
+      ],
+      "quote": "Charles Field Haviland, the nephew of David Haviland, married into another porcelain family in 1859."
+    },
+    {
+      "source": "hcif_history",
+      "locator": "раздел Johann Haviland",
+      "supports": [
+        "history"
+      ],
+      "quote": "Johann Haviland, the grandson of David Haviland, started his own company in Bavaria, Germany, in 1907, and went out of business by 1924."
+    },
+    {
+      "source": "hcif_marks",
+      "locator": "лист 2 (BM2r), заголовок раздела",
+      "supports": [
+        "history"
+      ],
+      "quote": "THÉODORE HAVILAND 1892-1967"
+    }
+  ],
+  "sources": [
+    {
+      "key": "hcif_marks",
+      "title": "Haviland Backmarks (таблицы марок по каталогу выставки «Celebrating 150 Years of Haviland China», с. 75–76)",
+      "author": null,
+      "year": null,
+      "publisher": "Haviland Collectors Internationale Foundation",
+      "url": "https://havilandcollectors.com/hcif/haviland-backmarks/",
+      "kind": "web",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "havonline",
+      "title": "Haviland Backmarks: Blank and Decorators Marks",
+      "author": null,
+      "year": null,
+      "publisher": "Haviland Online",
+      "url": "https://havilandonline.com/backmark.htm",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "hcif_history",
+      "title": "Haviland History",
+      "author": null,
+      "year": null,
+      "publisher": "Haviland Collectors Internationale Foundation",
+      "url": "https://havilandcollectors.com/hcif/haviland-history/",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "mp",
+      "title": "The Havilands, a family of china manufacturers",
+      "author": "Laurens d'Albis",
+      "year": null,
+      "publisher": "Musée protestant",
+      "url": "https://museeprotestant.org/en/notice/the-havilands-were-a-family-of-china-manufacturers/",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hav_fr",
+      "title": "The history of Haviland, a Limoges porcelain manufacturer since 1842",
+      "author": null,
+      "year": null,
+      "publisher": "Haviland",
+      "url": "https://www.haviland.fr/en/lhistoire-2/",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "chaffers",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain (14th ed.)",
+      "author": "William Chaffers",
+      "year": 1912,
+      "publisher": "Reeves & Turner",
+      "url": "https://archive.org/details/marksmonogra00chaf",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_bowl",
+      "title": "Bowl, Ernest Chaplet, Haviland & Co., Paris, 1882–5 (O35025)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O35025/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_theo",
+      "title": "Bowl and cover, Théodore Haviland, early 20th century (O256755)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O256755/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_vase",
+      "title": "Vase, Haviland et Cie, 1878 (O346634)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O346634/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "aic_oyster",
+      "title": "Oyster Plate, designed by Theodore Russell Davis, Haviland & Co. (object 201864)",
+      "author": null,
+      "year": null,
+      "publisher": "The Art Institute of Chicago",
+      "url": "https://www.artic.edu/artworks/201864",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mia_lobster",
+      "title": "Lobster plate from the Rutherford B. Hayes state service (object 83892)",
+      "author": null,
+      "year": null,
+      "publisher": "Minneapolis Institute of Art",
+      "url": "https://collections.artsmia.org/art/83892",
+      "kind": "museum",
+      "reliability": "authoritative"
+    }
+  ],
+  "marks": [
+    {
+      "inscription_text": "FABRIQUÉ PAR HAVILAND & Co. POUR J.W. BOTELER & BRO. WASHINGTON; HAVILAND & Co LIMOGES",
+      "inscription_translation_ru": "«Изготовлено Хэвилендом и К° для J.W. Boteler & Bro., Вашингтон»; «Хэвиленд и К°, Лимож»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Нижней границы таблица не даёт («prior to 1876»), поэтому year_from пуст. Год основания фирмы — 1842 (haviland.fr, Musée protestant). Таблица Haviland Online воспроизводит ту же таблицу, что и сайт HCIF (на странице: «Used with the permission of the Haviland Collectors Internationale Foundation»), а та — страницы 75–76 каталога выставки «Celebrating 150 Years of Haviland China». Поэтому это не два независимых источника, а один, и достоверность — средняя.",
+      "clues": [],
+      "outside_active_years": null,
+      "period_text": "до 1876 года",
+      "is_approximate": true,
+      "slug": "fabrique-par-haviland",
+      "name_ru": "Надглазурные марки декора и заказчика до 1876 года",
+      "mark_type": "overglaze_print",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": null,
+      "year_to": 1875,
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, поверх глазури; как правило, рядом с зелёной подглазурной маркой белья.",
+      "description_ru": "Ранняя группа надглазурных марок, которые стояли на посуде Haviland до введения постоянной зелёной марки белья. Таблица коллекционеров показывает два типичных вида: многострочную надпись «Fabriqué par Haviland & Co. pour …» с именем американского торгового дома-заказчика и городом (в образце — J.W. Boteler & Bro., Вашингтон) и овал с надписью «Haviland & Co» по дуге и «Limoges» внизу. Подглазурного знака фабрики у таких вещей ещё нет: его начали ставить только с 1876 года. Имя заказчика в марке — обычное дело для фирмы, которая с самого начала работала на американский рынок через своих посредников.",
+      "dating_ru": "Надпись «Fabriqué par Haviland & Co.» или овал «Haviland & Co / Limoges» без зелёной подглазурной марки указывают на время до 1876 года. Если рядом есть зелёное «H & Co», вещь сделана уже в 1876 году или позже.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), строка Mark a",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Mark a — prior to 1876"
+        },
+        {
+          "source": "havonline",
+          "locator": "строка Mark a, подпись к рисункам",
+          "supports": [
+            "years"
+          ],
+          "quote": "Prior to 1876"
+        },
+        {
+          "source": "havonline",
+          "locator": "заголовок группы марок декора",
+          "supports": [
+            "description"
+          ],
+          "quote": "Decorators Marks: (Varied Colors Overglaze)"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), раздел DECORATOR MARKS, подзаголовок",
+          "supports": [
+            "description"
+          ],
+          "quote": "Varied Colors Overglaze"
+        },
+        {
+          "source": "havonline",
+          "locator": "сноска (1) внизу страницы",
+          "supports": [
+            "years"
+          ],
+          "quote": "Used with the permission of the Haviland Collectors Internationale Foundation."
+        }
+      ],
+      "verification": "Сверено по таблице HCIF (лист 1) и Haviland Online: «prior to 1876» в обеих; это одна таблица, второй независимой датировки нет."
+    },
+    {
+      "inscription_text": "H & Co",
+      "inscription_translation_ru": "«Хэвиленд и компания»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Отдельная марка 1877 года (Mark E) — «H & Co» с одной чертой — в справочник не вынесена. Таблица Haviland Online воспроизводит ту же таблицу, что и сайт HCIF (на странице: «Used with the permission of the Haviland Collectors Internationale Foundation»), а та — страницы 75–76 каталога выставки «Celebrating 150 Years of Haviland China». Поэтому это не два независимых источника, а один, и достоверность — средняя.",
+      "clues": [],
+      "outside_active_years": null,
+      "period_text": null,
+      "is_approximate": false,
+      "slug": "h-co-zelenaya",
+      "name_ru": "«H & Co» зелёным под глазурью, без подчёркивания",
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1876,
+      "year_to": 1879,
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, под глазурью; обычно рядом стоит вторая, надглазурная марка декора.",
+      "description_ru": "Первая постоянная марка белья Haviland & Co.: короткая надпись «H & Co» (H — Haviland, Co — компания) зелёной краской под глазурью, без черты под буквами и без буквы L. Это знак самой фабрики на белом, ещё не расписанном изделии; декор подтверждала вторая марка поверх глазури. В том же 1876 году появились варианты с одной и двумя чертами и с буквой L внизу, поэтому голая надпись без черты — самая короткоживущая из ранних зелёных марок.",
+      "dating_ru": "Зелёное «H & Co» без черты и без L относит изделие к 1876–1879 годам. Если под буквами есть черта — смотрите марку с подчёркиванием (до 1886 года), если под ними стоит L — марку «H & Co / L» (до 1889 года).",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), строка Mark C",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Mark C — 1876-1879"
+        },
+        {
+          "source": "havonline",
+          "locator": "строка Mark C, подпись к рисунку",
+          "supports": [
+            "years"
+          ],
+          "quote": "1876-1879"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), раздел HAVILAND & CIE. 1842-1931, подзаголовок",
+          "supports": [
+            "description"
+          ],
+          "quote": "Underglaze Green Marks"
+        },
+        {
+          "source": "havonline",
+          "locator": "раздел Haviland & CIE 1842-1931, заголовок группы марок белья",
+          "supports": [
+            "description"
+          ],
+          "quote": "Underglaze Green Marks"
+        },
+        {
+          "source": "havonline",
+          "locator": "вступление к таблице",
+          "supports": [
+            "placement"
+          ],
+          "quote": "Backmarks (1) are the mark on the Underside of a plate or item. There is usually two marks- the Manufacturers mark and the Decorator mark."
+        },
+        {
+          "source": "havonline",
+          "locator": "сноска (1) внизу страницы",
+          "supports": [
+            "years"
+          ],
+          "quote": "Used with the permission of the Haviland Collectors Internationale Foundation."
+        }
+      ],
+      "verification": "Годы 1876–1879 совпадают в таблице HCIF (лист 1) и на Haviland Online (Mark C); источник по сути один."
+    },
+    {
+      "inscription_text": "H & Co",
+      "inscription_translation_ru": "«Хэвиленд и компания»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Датировка марки — по таблице HCIF и Haviland Online; музейные предметы её не датируют, но подтверждают, что марка стояла на вещах начала 1880-х годов (AIC: 1880–87; MIA: около 1882). Цвет в записи AIC — «light black ink», в таблице марка стоит в группе «Underglaze Green Marks». Таблица Haviland Online воспроизводит ту же таблицу, что и сайт HCIF (на странице: «Used with the permission of the Haviland Collectors Internationale Foundation»), а та — страницы 75–76 каталога выставки «Celebrating 150 Years of Haviland China». Поэтому это не два независимых источника, а один, и достоверность — средняя.",
+      "clues": [],
+      "outside_active_years": null,
+      "period_text": null,
+      "is_approximate": false,
+      "slug": "h-co-dvoynaya-cherta",
+      "name_ru": "«H & Co» с двойной чертой",
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1876,
+      "year_to": 1886,
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, под глазурью; обычно рядом стоит вторая, надглазурная марка декора.",
+      "description_ru": "Та же надпись «H & Co», что и у первой марки, но подчёркнутая двумя параллельными чертами. Таблица коллекционеров даёт её зелёной подглазурной маркой белья с 1876 по 1886 год — дольше, чем голое «H & Co». Именно такую марку описывают музеи на предметах президентского сервиза Хейса, сделанного Haviland по рисункам Теодора Дэвиса: Институт искусств Чикаго — «H&Co.» с двойным подчёркиванием на устричной тарелке 1880–1887 годов, Миннеаполисский институт искусств — «H&Co» среди марок на тарелке с омаром около 1882 года.",
+      "dating_ru": "«H & Co» с двумя чертами — 1876–1886 годы. В сочетании с надглазурной маркой декора 1879–1883 или 1879–1889 годов (кольцо, «Haviland & Co» прямым шрифтом) период сужается.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), строка Mark D",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Mark D — 1876-1886"
+        },
+        {
+          "source": "havonline",
+          "locator": "строка Mark D, подпись к рисунку",
+          "supports": [
+            "years"
+          ],
+          "quote": "1876-1886"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), раздел HAVILAND & CIE. 1842-1931, подзаголовок",
+          "supports": [
+            "description"
+          ],
+          "quote": "Underglaze Green Marks"
+        },
+        {
+          "source": "aic_oyster",
+          "locator": "поле Inscriptions; дата",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "marked, light black ink: \"H&Co.\" [double underscored]"
+        },
+        {
+          "source": "aic_oyster",
+          "locator": "дата предмета",
+          "supports": [
+            "years"
+          ],
+          "quote": "Designed 1879; produced 1880–87"
+        },
+        {
+          "source": "mia_lobster",
+          "locator": "поле Inscription",
+          "supports": [
+            "description"
+          ],
+          "quote": "on bottom, in various colors: [(American eagle symbol)], [H&Co], [FABRIQUE PAR/ HAVILAND a Co/ d'après les dessins DE/ Theo. R. David]"
+        },
+        {
+          "source": "hav_fr",
+          "locator": "раздел THE MOST BEAUTIFUL TABLES IN THE WORLD",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The Hayes service (1877–1881), comprising more than 1,000 pieces adorned with watercolors by Theodore Davis"
+        },
+        {
+          "source": "havonline",
+          "locator": "сноска (1) внизу страницы",
+          "supports": [
+            "years"
+          ],
+          "quote": "Used with the permission of the Haviland Collectors Internationale Foundation."
+        }
+      ],
+      "verification": "Таблица HCIF и Haviland Online: 1876–1886 (Mark D). Музеи (AIC 201864, MIA 83892) показывают «H&Co» с двойной чертой на сервизе Хейса начала 1880-х — внутри периода, расхождений нет."
+    },
+    {
+      "inscription_text": "H & Co / L",
+      "inscription_translation_ru": "«Хэвиленд и компания, Лимож»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "С маркой «H & Co / L / FRANCE» (1888–1896): отличие — дуга FRANCE внизу. С маркой V каменной массы Haviland (тот же рисунок, 1875–1882) — по материалу.",
+      "notes_ru": "Дилерские описания повторяют ту же датировку 1876–1889; встречается и 1876–1892, но без источника. Таблица Haviland Online воспроизводит ту же таблицу, что и сайт HCIF (на странице: «Used with the permission of the Haviland Collectors Internationale Foundation»), а та — страницы 75–76 каталога выставки «Celebrating 150 Years of Haviland China». Поэтому это не два независимых источника, а один, и достоверность — средняя.",
+      "clues": [],
+      "outside_active_years": null,
+      "period_text": null,
+      "is_approximate": false,
+      "slug": "h-co-l",
+      "name_ru": "«H & Co» над чертой и буквой L",
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1876,
+      "year_to": 1889,
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, под глазурью; обычно рядом стоит вторая, надглазурная марка декора.",
+      "description_ru": "Зелёная подглазурная марка белья в две строки: сверху «H & Co», под ней черта, ниже крупная буква L — Limoges. Это самая долгоживущая из ранних марок Haviland & Co.: таблица даёт её с 1876 по 1889 год, то есть она пережила и голое «H & Co», и вариант с двумя чертами. Слова FRANCE в ней ещё нет — оно появится в следующей марке того же рисунка; по этому признаку их и различают. Учтите, что та же композиция «H & Co / L» встречается и на каменной массе мастерской Haviland (таблица ставит её в 1875–1882 годы), так что материал изделия тоже важен.",
+      "dating_ru": "«H & Co / L» без слова FRANCE — 1876–1889 годы. С надписью FRANCE по дуге под буквой L — уже 1888–1896 годы. На фаянсе и каменной массе такая же марка относится к 1875–1882 годам.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), строка Mark F",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Mark F — 1876-1889"
+        },
+        {
+          "source": "havonline",
+          "locator": "строка Mark F, подпись к рисунку",
+          "supports": [
+            "years"
+          ],
+          "quote": "1876-1889"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), раздел HAVILAND & CIE. 1842-1931, подзаголовок",
+          "supports": [
+            "description"
+          ],
+          "quote": "Underglaze Green Marks"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), раздел Haviland Pottery and Stoneware, строка Mark V",
+          "supports": [
+            "description"
+          ],
+          "quote": "Mark V — 1875-1882"
+        },
+        {
+          "source": "havonline",
+          "locator": "сноска (1) внизу страницы",
+          "supports": [
+            "years"
+          ],
+          "quote": "Used with the permission of the Haviland Collectors Internationale Foundation."
+        }
+      ],
+      "verification": "Таблица HCIF и Haviland Online: 1876–1889 (Mark F); совпадают, но источник один. Дилерские страницы повторяют ту же таблицу."
+    },
+    {
+      "inscription_text": "H & Co / L / FRANCE",
+      "inscription_translation_ru": "«Хэвиленд и компания, Лимож, Франция»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "С «H & Co / L» без слова FRANCE (1876–1889).",
+      "notes_ru": "Таблица Haviland Online воспроизводит ту же таблицу, что и сайт HCIF (на странице: «Used with the permission of the Haviland Collectors Internationale Foundation»), а та — страницы 75–76 каталога выставки «Celebrating 150 Years of Haviland China». Поэтому это не два независимых источника, а один, и достоверность — средняя.",
+      "clues": [],
+      "outside_active_years": null,
+      "period_text": null,
+      "is_approximate": false,
+      "slug": "h-co-l-france",
+      "name_ru": "«H & Co / L» с надписью FRANCE",
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1888,
+      "year_to": 1896,
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, под глазурью; обычно рядом стоит вторая, надглазурная марка декора.",
+      "description_ru": "Развитие марки «H & Co / L»: те же буквы «H & Co» и L под ними, но без черты, а снизу по дуге набрано слово FRANCE. Страна в марке — признак экспортной посуды конца 1880-х — 1890-х годов; у более ранних зелёных марок Haviland её нет. Марка недолгая: в 1894 году её начинает сменять новая марка белья «Haviland / France», и несколько лет обе встречаются параллельно. Это последняя марка фирмы, в которой имя ещё сокращено до «H & Co».",
+      "dating_ru": "«H & Co / L / FRANCE» зелёным — 1888–1896 годы. Слово FRANCE отличает её от более ранней «H & Co / L» (1876–1889); полное слово «Haviland» над «France» — уже следующая марка (1894–1931).",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), строка Mark H",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Mark H — 1888-1896"
+        },
+        {
+          "source": "havonline",
+          "locator": "строка Mark H, подпись к рисунку",
+          "supports": [
+            "years"
+          ],
+          "quote": "1888-1896"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), раздел HAVILAND & CIE. 1842-1931, подзаголовок",
+          "supports": [
+            "description"
+          ],
+          "quote": "Underglaze Green Marks"
+        },
+        {
+          "source": "havonline",
+          "locator": "сноска (1) внизу страницы",
+          "supports": [
+            "years"
+          ],
+          "quote": "Used with the permission of the Haviland Collectors Internationale Foundation."
+        }
+      ],
+      "verification": "Таблица HCIF и Haviland Online: 1888–1896 (Mark H); совпадают, источник один."
+    },
+    {
+      "inscription_text": "Haviland / France",
+      "inscription_translation_ru": "«Хэвиленд, Франция»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "С поздней маркой белья фирмы Теодора Хэвиленда «Haviland / France» (1946–1962) того же рисунка — у неё бывает и третья строка «Limoges» (1962). Помогают марка декора и стиль росписи.",
+      "notes_ru": "HCIF (история): фирма Шарля Хэвиленда закрылась в 1931 году — это и верхняя граница марки. Таблица Haviland Online воспроизводит ту же таблицу, что и сайт HCIF (на странице: «Used with the permission of the Haviland Collectors Internationale Foundation»), а та — страницы 75–76 каталога выставки «Celebrating 150 Years of Haviland China». Поэтому это не два независимых источника, а один, и достоверность — средняя.",
+      "clues": [],
+      "outside_active_years": null,
+      "period_text": null,
+      "is_approximate": false,
+      "slug": "haviland-france",
+      "name_ru": "«Haviland / France» зелёным под глазурью",
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1894,
+      "year_to": 1931,
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, под глазурью; обычно рядом стоит вторая, надглазурная марка декора.",
+      "description_ru": "Последняя и самая распространённая марка белья Haviland & Co.: слово «Haviland» полностью, по дуге, а под ним прямо «France», зелёной краской под глазурью. Сокращения «H & Co» здесь уже нет. Марка продержалась почти до конца фирмы Шарля Хэвиленда — фирма прекратила работу в 1931 году, — и на рынке её больше всего: по Haviland Online, чаще всего встречается именно она вместе с надглазурной маркой «Haviland & Co / Limoges», потому что на эти годы пришлись самые большие продажи.",
+      "dating_ru": "«Haviland / France» зелёным — 1894–1931 годы. Уточнить помогает марка декора рядом: «Haviland & Co / Limoges» (1889–1931), «Feu de Four» (1893–1931), «Décoré par…» (1905–1931). Если марки декора нет, вещь, скорее всего, расписана не на фабрике.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), строка Mark I",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Mark I — 1894-1931"
+        },
+        {
+          "source": "havonline",
+          "locator": "строка Mark I, подпись к рисунку",
+          "supports": [
+            "years"
+          ],
+          "quote": "1894-1931"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), раздел HAVILAND & CIE. 1842-1931, подзаголовок",
+          "supports": [
+            "description"
+          ],
+          "quote": "Underglaze Green Marks"
+        },
+        {
+          "source": "havonline",
+          "locator": "вступление к таблице",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The most popular mark you will find is Mark I combined with Mark c as this was when the most Haviland was sold."
+        },
+        {
+          "source": "hcif_history",
+          "locator": "раздел о Haviland",
+          "supports": [
+            "years"
+          ],
+          "quote": "Charles Haviland’s company went out of business in 1931."
+        },
+        {
+          "source": "havonline",
+          "locator": "вступление к таблице",
+          "supports": [
+            "dating"
+          ],
+          "quote": "If there is only one mark (and it is the Manufacturers mark), the item was decorated elsewhere, either sold as whiteware and painted by the owner, or by a hand painting artist/ studio such as Stouffer or Pickard."
+        },
+        {
+          "source": "havonline",
+          "locator": "сноска (1) внизу страницы",
+          "supports": [
+            "years"
+          ],
+          "quote": "Used with the permission of the Haviland Collectors Internationale Foundation."
+        }
+      ],
+      "verification": "Таблица HCIF и Haviland Online: 1894–1931 (Mark I); конец периода согласуется с закрытием фирмы в 1931 году (HCIF, история). Источник по годам марки один."
+    },
+    {
+      "inscription_text": "Haviland & Co / Limoges",
+      "inscription_translation_ru": "«Хэвиленд и К°, Лимож»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Цвет в поле не указан: таблица называет цвета марок декора разными. Таблица Haviland Online воспроизводит ту же таблицу, что и сайт HCIF (на странице: «Used with the permission of the Haviland Collectors Internationale Foundation»), а та — страницы 75–76 каталога выставки «Celebrating 150 Years of Haviland China». Поэтому это не два независимых источника, а один, и достоверность — средняя.",
+      "clues": [],
+      "outside_active_years": null,
+      "period_text": "1876–1878 и 1889–1931",
+      "is_approximate": false,
+      "slug": "haviland-co-limoges-dekor",
+      "name_ru": "«Haviland & Co / Limoges» — основная марка декора",
+      "mark_type": "overglaze_print",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1876,
+      "year_to": 1931,
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, поверх глазури; как правило, рядом с зелёной подглазурной маркой белья.",
+      "description_ru": "Главная марка декора фирмы: «Haviland & Co» рукописным шрифтом по дуге и «Limoges» под ней. Она ставилась поверх глазури и означала, что роспись или печатный декор выполнены на самой фабрике. Краска бывала разной (таблица прямо пишет о разных цветах надглазурных марок), чаще всего встречается красная. Особенность марки — два периода: короткий в 1876–1878 годах и долгий с 1889 по 1931 год; в промежутке фирма ставила другие марки декора (прямое «Haviland & Co», кольцо, «Elite», «Special»).",
+      "dating_ru": "Сама по себе марка даёт широкий интервал, поэтому датируйте по паре с маркой белья: с зелёным «H & Co» без L — 1876–1878; с «Haviland / France» — 1894–1931; с «H & Co / L / France» — 1889–1896.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), строка Mark c",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Mark c — 1876-1878/ 1889-1931"
+        },
+        {
+          "source": "havonline",
+          "locator": "строка Mark c, подпись к рисунку",
+          "supports": [
+            "years"
+          ],
+          "quote": "1876-1878/1889-1931"
+        },
+        {
+          "source": "havonline",
+          "locator": "заголовок группы марок декора",
+          "supports": [
+            "description"
+          ],
+          "quote": "Decorators Marks: (Varied Colors Overglaze)"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), раздел DECORATOR MARKS, подзаголовок",
+          "supports": [
+            "description"
+          ],
+          "quote": "Varied Colors Overglaze"
+        },
+        {
+          "source": "havonline",
+          "locator": "вступление к таблице",
+          "supports": [
+            "placement"
+          ],
+          "quote": "Backmarks (1) are the mark on the Underside of a plate or item. There is usually two marks- the Manufacturers mark and the Decorator mark."
+        },
+        {
+          "source": "havonline",
+          "locator": "вступление к таблице",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The most popular mark you will find is Mark I combined with Mark c as this was when the most Haviland was sold."
+        },
+        {
+          "source": "havonline",
+          "locator": "сноска (1) внизу страницы",
+          "supports": [
+            "years"
+          ],
+          "quote": "Used with the permission of the Haviland Collectors Internationale Foundation."
+        }
+      ],
+      "verification": "Таблица HCIF и Haviland Online: 1876–1878 и 1889–1931 (Mark c), совпадают; источник один."
+    },
+    {
+      "inscription_text": "HAVILAND & Co LIMOGES",
+      "inscription_translation_ru": "«Хэвиленд и К°, Лимож»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "С кольцевой маркой Charles Field Haviland «CH FIELD HAVILAND LIMOGES» — у неё внутри кольца другое имя; это марка другой фирмы (см. историю).",
+      "notes_ru": "Дилерские описания называют такую марку «donut» и датируют так же 1879–1889. Таблица Haviland Online воспроизводит ту же таблицу, что и сайт HCIF (на странице: «Used with the permission of the Haviland Collectors Internationale Foundation»), а та — страницы 75–76 каталога выставки «Celebrating 150 Years of Haviland China». Поэтому это не два независимых источника, а один, и достоверность — средняя.",
+      "clues": [],
+      "outside_active_years": null,
+      "period_text": null,
+      "is_approximate": false,
+      "slug": "koltso-haviland-limoges",
+      "name_ru": "Кольцо «Haviland & Co Limoges»",
+      "mark_type": "overglaze_print",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1879,
+      "year_to": 1889,
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, поверх глазури; как правило, рядом с зелёной подглазурной маркой белья.",
+      "description_ru": "Марка декора в форме кольца: толстый круг-«бублик», по нему сверху «HAVILAND & Co», снизу «LIMOGES». Ставилась поверх глазури в 1879–1889 годах, когда основная рукописная марка декора на время вышла из употребления. В те же годы фирма пользовалась и прямой надписью «HAVILAND & Co» (1879–1883) и круглыми знаками «H & Co / ELITE» (1878–1883) и «H & Co / SPECIAL» (1879–1889) — по таблице это тоже марки декора. Кольцо легко узнать по сплошному контуру, внутри которого пусто.",
+      "dating_ru": "Кольцо «Haviland & Co Limoges» — 1879–1889 годы. Обычно рядом зелёное «H & Co» с чертами или «H & Co / L»; вместе они дают 1879–1886 или 1879–1889 годы.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), строка Mark g",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Mark g — 1879-1889"
+        },
+        {
+          "source": "havonline",
+          "locator": "строка Mark g, подпись к рисунку",
+          "supports": [
+            "years"
+          ],
+          "quote": "1879-1889"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), строка Mark d",
+          "supports": [
+            "description"
+          ],
+          "quote": "Mark d — 1879-1883"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), строка Mark e",
+          "supports": [
+            "description"
+          ],
+          "quote": "Mark e — 1878-1883"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), строка Mark f",
+          "supports": [
+            "description"
+          ],
+          "quote": "Mark f — 1879-1889"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 3 (BM3r), строка Mark C-8",
+          "supports": [
+            "description"
+          ],
+          "quote": "Decorator Mark. Used from 1862- to Present."
+        },
+        {
+          "source": "havonline",
+          "locator": "заголовок группы марок декора",
+          "supports": [
+            "description"
+          ],
+          "quote": "Decorators Marks: (Varied Colors Overglaze)"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), раздел DECORATOR MARKS, подзаголовок",
+          "supports": [
+            "description"
+          ],
+          "quote": "Varied Colors Overglaze"
+        },
+        {
+          "source": "havonline",
+          "locator": "сноска (1) внизу страницы",
+          "supports": [
+            "years"
+          ],
+          "quote": "Used with the permission of the Haviland Collectors Internationale Foundation."
+        }
+      ],
+      "verification": "Таблица HCIF и Haviland Online: 1879–1889 (Mark g), совпадают; источник один."
+    },
+    {
+      "inscription_text": "Haviland & Co / Limoges / Feu de Four",
+      "inscription_translation_ru": "«Хэвиленд и К°, Лимож. Огонь печи»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Перевод «Feu de Four» — дословный; что именно фирма вкладывала в эту надпись, источники не объясняют. Таблица Haviland Online воспроизводит ту же таблицу, что и сайт HCIF (на странице: «Used with the permission of the Haviland Collectors Internationale Foundation»), а та — страницы 75–76 каталога выставки «Celebrating 150 Years of Haviland China». Поэтому это не два независимых источника, а один, и достоверность — средняя.",
+      "clues": [],
+      "outside_active_years": null,
+      "period_text": null,
+      "is_approximate": false,
+      "slug": "feu-de-four",
+      "name_ru": "«Haviland & Co / Limoges / Feu de Four»",
+      "mark_type": "overglaze_print",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1893,
+      "year_to": 1931,
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, поверх глазури; как правило, рядом с зелёной подглазурной маркой белья.",
+      "description_ru": "Марка декора в три строки: мелкое «Haviland & Co» по дуге, «Limoges» и крупное рукописное «Feu de Four» — «огонь печи». Слова указывают на роспись, закреплённую обжигом в печи, то есть на заводской декор. Таблица коллекционеров даёт эту марку с 1893 по 1931 год, параллельно с основной маркой «Haviland & Co / Limoges». Как и у других марок декора, цвет краски бывает разным; от основной марки её отличает именно третья строка с этими словами.",
+      "dating_ru": "«Feu de Four» — 1893–1931 годы. Рядом обычно стоит зелёное «Haviland / France» (1894–1931) или «H & Co / L / France» (1888–1896).",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), строка Mark h",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Mark h — 1893-1931"
+        },
+        {
+          "source": "havonline",
+          "locator": "строка Mark h, подпись к рисунку",
+          "supports": [
+            "years"
+          ],
+          "quote": "1893-1931"
+        },
+        {
+          "source": "havonline",
+          "locator": "заголовок группы марок декора",
+          "supports": [
+            "description"
+          ],
+          "quote": "Decorators Marks: (Varied Colors Overglaze)"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), раздел DECORATOR MARKS, подзаголовок",
+          "supports": [
+            "description"
+          ],
+          "quote": "Varied Colors Overglaze"
+        },
+        {
+          "source": "havonline",
+          "locator": "сноска (1) внизу страницы",
+          "supports": [
+            "years"
+          ],
+          "quote": "Used with the permission of the Haviland Collectors Internationale Foundation."
+        }
+      ],
+      "verification": "Таблица HCIF и Haviland Online: 1893–1931 (Mark h), совпадают; источник один."
+    },
+    {
+      "inscription_text": "Décoré par / Haviland & Co / Limoges",
+      "inscription_translation_ru": "«Расписано Хэвилендом и К°, Лимож»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Таблица Haviland Online воспроизводит ту же таблицу, что и сайт HCIF (на странице: «Used with the permission of the Haviland Collectors Internationale Foundation»), а та — страницы 75–76 каталога выставки «Celebrating 150 Years of Haviland China». Поэтому это не два независимых источника, а один, и достоверность — средняя.",
+      "clues": [],
+      "outside_active_years": null,
+      "period_text": "1905–1930 (для США), 1926–1931 (для Франции)",
+      "is_approximate": false,
+      "slug": "decore-par-haviland",
+      "name_ru": "«Décoré par Haviland & Co / Limoges»",
+      "mark_type": "overglaze_print",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1905,
+      "year_to": 1931,
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, поверх глазури; как правило, рядом с зелёной подглазурной маркой белья.",
+      "description_ru": "Марка декора с поясняющими словами «Décoré par» («расписано») над привычной дугой «Haviland & Co» и строкой «Limoges». Она прямо говорит, что декор нанесён фабрикой, и появилась уже в XX веке. По таблице у неё два рынка и два срока: на посуде для Америки — 1905–1930 годы, на посуде для самой Франции — только 1926–1931 годы. От основной марки декора её отличает лишь верхняя строка, поэтому на стёртом клейме её стоит искать внимательно.",
+      "dating_ru": "«Décoré par Haviland & Co» — не раньше 1905 года; на вещи, проданной во Франции, — 1926–1931 годы. Марка белья рядом — как правило, «Haviland / France».",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), строка Mark i",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Mark i — 1905-1930 (America) 1926-1931 (France)"
+        },
+        {
+          "source": "havonline",
+          "locator": "строка Mark i, подпись к рисунку",
+          "supports": [
+            "years"
+          ],
+          "quote": "1905-1930 (American)/ 1926-1931(France)"
+        },
+        {
+          "source": "havonline",
+          "locator": "заголовок группы марок декора",
+          "supports": [
+            "description"
+          ],
+          "quote": "Decorators Marks: (Varied Colors Overglaze)"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), раздел DECORATOR MARKS, подзаголовок",
+          "supports": [
+            "description"
+          ],
+          "quote": "Varied Colors Overglaze"
+        },
+        {
+          "source": "havonline",
+          "locator": "сноска (1) внизу страницы",
+          "supports": [
+            "years"
+          ],
+          "quote": "Used with the permission of the Haviland Collectors Internationale Foundation."
+        }
+      ],
+      "verification": "Таблица HCIF и Haviland Online: 1905–1930 (Америка) и 1926–1931 (Франция) (Mark i), совпадают; источник один."
+    },
+    {
+      "inscription_text": "H & Co",
+      "inscription_translation_ru": "«Хэвиленд и компания»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "С фарфоровыми марками «H & Co» Лиможа: они печатные и зелёные, эта — оттиск на каменной массе. На керамике мастерской встречаются и другие знаки Haviland — «H & Co / L», «HAVILAND & Co / Limoges» (1875–1882).",
+      "notes_ru": "Расхождение: таблица HCIF и Haviland Online — 1883–1885 (Mark X), V&A датирует чашу с этой маркой 1882–5. Взяты общие границы 1882–1885 как приблизительные. Таблица HCIF и Haviland Online — один источник.",
+      "clues": [],
+      "outside_active_years": null,
+      "period_text": "первая половина 1880-х",
+      "is_approximate": true,
+      "slug": "chetki-h-co-kamennaya-massa",
+      "name_ru": "«H & Co» в кольце-чётках — каменная масса",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "monogram",
+        "cross"
+      ],
+      "year_from": 1882,
+      "year_to": 1885,
+      "confidence": "medium",
+      "placement_ru": "Оттиснута в массе на дне изделия из каменной массы.",
+      "description_ru": "Марка не фарфора, а каменной массы (грубого керамического материала с высоким обжигом), которую Haviland делала в парижской мастерской в Отёе: буквы «H & Co» в кольце из точек, похожем на чётки, а снизу — крестик, как у настоящих чёток. Знак вдавлен в массу. Музей Виктории и Альберта описывает его на чаше Эрнеста Шапле с росписью братьев Дамуз (производитель — Haviland & Co., Париж, 1882–1885): «чётки» вокруг «H & Co» и номера. Это знак художественной керамики, а не столовой посуды.",
+      "dating_ru": "Кольцо-чётки с «H & Co» на каменной массе — первая половина 1880-х: таблица коллекционеров даёт 1883–1885, V&A датирует предмет с такой маркой 1882–1885 годами.",
+      "sort_order": 110,
+      "sources": [
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), раздел Haviland Pottery and Stoneware, строка Mark X",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Mark X — 1883-1885"
+        },
+        {
+          "source": "havonline",
+          "locator": "строка Mark X, подпись к рисунку",
+          "supports": [
+            "years"
+          ],
+          "quote": "1883-1885"
+        },
+        {
+          "source": "vam_bowl",
+          "locator": "раздел Marks and inscriptions",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "A circle in the form of a rosary around 'H & Co, 132, 50, 50'"
+        },
+        {
+          "source": "vam_bowl",
+          "locator": "там же, примечание",
+          "supports": [
+            "placement"
+          ],
+          "quote": "makers marks impressed"
+        },
+        {
+          "source": "vam_bowl",
+          "locator": "дата и материал",
+          "supports": [
+            "years"
+          ],
+          "quote": "1882-5"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), строка Mark V",
+          "supports": [
+            "description"
+          ],
+          "quote": "Mark V — 1875-1882"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 1 (BM1r), строка Mark W",
+          "supports": [
+            "description"
+          ],
+          "quote": "Mark W — 1875-1882"
+        }
+      ],
+      "verification": "Таблица HCIF/Haviland Online: 1883–1885; V&A (O35025): предмет с маркой 1882–1885, оттиск. Расходятся на год в начале периода."
+    },
+    {
+      "inscription_text": "T H",
+      "inscription_translation_ru": "инициалы Théodore Haviland — «Теодор Хэвиленд»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "С марками Haviland & Co. («H & Co», «Haviland / France» 1894–1931) — это разные фирмы братьев.",
+      "notes_ru": "Цвет — «usually green» по таблице HCIF (подзаголовок «Colors Usually Green Underglaze»). Год основания фирмы Теодора: таблица — 1892, HCIF (история) — 1893, Musée protestant — «конец 1880-х». Таблица HCIF и Haviland Online — один источник.",
+      "clues": [],
+      "outside_active_years": null,
+      "period_text": null,
+      "is_approximate": false,
+      "slug": "theodore-t-h",
+      "name_ru": "Théodore Haviland: «T H» под крыльями",
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1894,
+      "year_to": 1957,
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, под глазурью.",
+      "description_ru": "Марка белья отдельной фирмы Теодора Хэвиленда, младшего сына Давида, который в начале 1890-х годов основал своё производство в Лиможе. Крупные буквы T и H, между ними звёздочка-цветок, а сверху — широкая горизонтальная планка с завитками на концах, похожая на крылья. По таблице она ставилась очень долго, с 1894 по 1957 год, обычно зелёной краской под глазурью; в 1894 году существовал и вариант с подписью «Porcelaine Mousseline». Это другая фирма, чем Haviland & Co., хотя после 1941 года именно она унаследовала имя Haviland.",
+      "dating_ru": "«T H» с планкой — фарфор фирмы Теодора Хэвиленда, 1894–1957 годы. Точнее датирует марка декора рядом: например, «Théodore Haviland / Limoges / FRANCE» — с 1903 года.",
+      "sort_order": 120,
+      "sources": [
+        {
+          "source": "hcif_marks",
+          "locator": "лист 2 (BM2r), раздел THÉODORE HAVILAND 1892-1967, BLANKS, строка Mark M",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Mark M — 1894-1957"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 2 (BM2r), подзаголовок раздела BLANKS",
+          "supports": [
+            "description"
+          ],
+          "quote": "Colors Usually Green Underglaze"
+        },
+        {
+          "source": "havonline",
+          "locator": "строка Mark M, подпись к рисунку",
+          "supports": [
+            "years"
+          ],
+          "quote": "1894-1957"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 2 (BM2r), строка Mark l",
+          "supports": [
+            "description"
+          ],
+          "quote": "Mark l — 1894"
+        },
+        {
+          "source": "mp",
+          "locator": "раздел Art Nouveau and Art Deco",
+          "supports": [
+            "dating"
+          ],
+          "quote": "At the end of the 1880’s, Théodore returned from the States and set up his own company: “Théodore Haviland et Cie.”"
+        }
+      ],
+      "verification": "Таблица HCIF (лист 2) и Haviland Online: 1894–1957 (Mark M), совпадают; источник один."
+    },
+    {
+      "inscription_text": "Théodore Haviland / Limoges / FRANCE",
+      "inscription_translation_ru": "«Теодор Хэвиленд, Лимож, Франция»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "С более ранней маркой «Théodore Haviland / Limoges» без FRANCE (1897) и с маркой декора Haviland & Co. «Haviland & Co / Limoges» (другая фирма).",
+      "notes_ru": "Верхней границы таблица не даёт: следующая марка декора фирмы — 1958 года, поэтому year_to пуст. Способ нанесения не указан: таблица HCIF пишет «Colors Green and/or Red Underglaze», V&A — «Printed in red». Таблица HCIF и Haviland Online — один источник.",
+      "clues": [],
+      "outside_active_years": null,
+      "period_text": "с 1903 года; около 1925 года — другой шрифт",
+      "is_approximate": true,
+      "slug": "theodore-haviland-limoges-france",
+      "name_ru": "Théodore Haviland: «Théodore Haviland / Limoges / FRANCE»",
+      "mark_type": null,
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1903,
+      "year_to": null,
+      "confidence": "medium",
+      "placement_ru": "На дне изделия.",
+      "description_ru": "Марка декора фирмы Теодора Хэвиленда: полное имя «Théodore Haviland» рукописным шрифтом, под ним «Limoges» и прописными «FRANCE». Таблица коллекционеров показывает её в варианте 1903 года (иногда с чертой под именем) и в варианте около 1925 года, где имя набрано другим, более ровным шрифтом. Музей Виктории и Альберта описывает такую надпись на супнице начала XX века как напечатанную красным. В 1903 — середине 1920-х годов рядом иногда стоит «Patent applied for».",
+      "dating_ru": "Надпись «Théodore Haviland / Limoges / FRANCE» — не раньше 1903 года. Рукописный наклонный шрифт — скорее 1900–1910-е, прямой ровный — с середины 1920-х. «Patent applied for» рядом — 1903 — середина 1920-х.",
+      "sort_order": 130,
+      "sources": [
+        {
+          "source": "hcif_marks",
+          "locator": "лист 2 (BM2r), DECORATOR MARKS, строка Mark q",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Mark q — 1903"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 2 (BM2r), DECORATOR MARKS, строка Mark r",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Mark r — 1925"
+        },
+        {
+          "source": "havonline",
+          "locator": "строка Mark p",
+          "supports": [
+            "years"
+          ],
+          "quote": "1903 (has an underline)"
+        },
+        {
+          "source": "havonline",
+          "locator": "строка Mark r",
+          "supports": [
+            "years"
+          ],
+          "quote": "1925 (different script)"
+        },
+        {
+          "source": "havonline",
+          "locator": "заголовок раздела марок декора Théodore Haviland",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Theodore Haviland 1892-2000- Decorator Marks (some say \"Patent applied for\"- 1903 to mid-1920s)"
+        },
+        {
+          "source": "vam_theo",
+          "locator": "раздел Marks and inscriptions",
+          "supports": [
+            "description",
+            "inscription"
+          ],
+          "quote": "'Théodore Haviland-Limoges FRANCE'"
+        },
+        {
+          "source": "vam_theo",
+          "locator": "там же, примечание; дата предмета — early 20th century",
+          "supports": [
+            "description"
+          ],
+          "quote": "Printed in red"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 2 (BM2r), подзаголовок DECORATOR MARKS",
+          "supports": [
+            "description"
+          ],
+          "quote": "Colors Green and/or Red Underglaze"
+        }
+      ],
+      "verification": "Таблица HCIF и Haviland Online: 1903 (Mark p, q) и 1925 (Mark r); V&A (O256755): надпись на предмете начала XX века, красным — согласуется."
+    },
+    {
+      "inscription_text": "Haviland / France",
+      "inscription_translation_ru": "«Хэвиленд, Франция»",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "С маркой белья Haviland & Co. «Haviland / France» 1894–1931 годов того же рисунка.",
+      "notes_ru": "Время 1936–1957 годов: HCIF (история) пишет, что Теодор перенёс производство в США в 1936 году, где оно работало до 1957 года; французская марка 1946–1962 годов — по таблице. Таблица HCIF и Haviland Online — один источник.",
+      "clues": [],
+      "outside_active_years": null,
+      "period_text": null,
+      "is_approximate": false,
+      "slug": "theodore-haviland-france-poslevoennaya",
+      "name_ru": "Théodore Haviland: «Haviland / France» после 1946 года",
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1946,
+      "year_to": 1962,
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, под глазурью.",
+      "description_ru": "Послевоенная марка белья фирмы Теодора Хэвиленда во Франции. После того как в 1941 году Уильям Хэвиленд собрал узоры обеих фирм семьи, его фирма стала пользоваться просто именем «Haviland», и марка белья получила тот же вид, что у прежней Haviland & Co.: «Haviland» по дуге и «France» под ним. По таблице её ставили в 1946–1962 годах; в 1962 году появилась версия с третьей строкой «Limoges». Это главная ловушка при датировке Haviland.",
+      "dating_ru": "«Haviland / France» может означать и 1894–1931 (Haviland & Co.), и 1946–1962 (фирма Теодора Хэвиленда). Различайте по марке декора: у ранней — «Haviland & Co / Limoges», у поздней — марки фирмы Теодора; и по стилю декора.",
+      "sort_order": 140,
+      "sources": [
+        {
+          "source": "hcif_marks",
+          "locator": "лист 2 (BM2r), THÉODORE HAVILAND, BLANKS, строки Mark Q и Mark R",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Mark Q — 1946-1962"
+        },
+        {
+          "source": "hcif_marks",
+          "locator": "лист 2 (BM2r), строка Mark R",
+          "supports": [
+            "description"
+          ],
+          "quote": "Mark R — 1962"
+        },
+        {
+          "source": "havonline",
+          "locator": "строка Mark Q, подпись к рисунку",
+          "supports": [
+            "years"
+          ],
+          "quote": "1946-1962"
+        },
+        {
+          "source": "hcif_history",
+          "locator": "раздел о Haviland",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The patterns of both companies were gathered and bought in 1941 by William Haviland who retired in 1972."
+        },
+        {
+          "source": "hcif_history",
+          "locator": "раздел о Haviland",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Because of the approaching hostilities in Europe, Théodore moved his company to the United States in 1936, where it operated until 1957."
+        }
+      ],
+      "verification": "Таблица HCIF и Haviland Online: 1946–1962 (Mark Q), совпадают; источник один."
+    }
+  ],
+  "commons_candidates": []
+}
