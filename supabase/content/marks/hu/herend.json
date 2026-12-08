@@ -1,0 +1,1014 @@
+{
+  "maker": {
+    "slug": "herend",
+    "name_ru": "Херендская фарфоровая мануфактура",
+    "name_original": "Herendi Porcelánmanufaktúra",
+    "kind": "factory",
+    "country_code": "HU",
+    "city": "Херенд",
+    "active_from": 1826,
+    "active_to": null
+  },
+  "history_ru": "## Основание\nПредприятие в Херенде, деревне в комитате Веспрем у Бакони, мануфактура возводит к 1826 году. Основателем называют Винце Штингла, уроженца Шопрона, который учился тонкому керамическому ремеслу в Вене. Год основания установили не сразу: на собственном сайте мануфактуры сказано, что настоящий год стал известен из архивных исследований, и в 1976 году завод торжественно отметил 150 лет. Поэтому в старой литературе встречаются другие даты: Чаффер (1912) относит начало производства к концу XVIII века, а годом основания фарфоровой фабрики Мора Фишера называет 1839.\n\n## Мор Фишер\nС 1839 года, по хронологии мануфактуры, заводом руководил Мор Фишер из Таты; историк Йожеф Худи пишет, что Фишер владел херендским заводом и управлял им в 1840–1874 годах. При нём Херенд стал известен сначала в Венгрии, затем в Европе. Завод прославился точными копиями чужих образцов: Бёртон и Хобсон (1909) называют восточный фарфор, Севр и Каподимонте, а Чаффер пишет, что лучшие подражания старому Севру либо не имели марки вовсе, либо несли поддельную севрскую. В собрании Музея прикладного искусства в Будапеште есть херендская тарелка с подглазурными скрещёнными мечами — по описанию музея, вероятно, подражанием мейсенскому знаку.\n\nНа Всемирной выставке 1851 года в Лондоне королева Виктория заказала у Херенда сервиз. Фишер получил венгерское дворянство с гербом в 1866 году и приставку «Фаркашхази» в 1870 году; в 1872 году император Франц Иосиф дал мануфактуре звание поставщика императорского и королевского двора. В 1874 году Фишер передал руководство сыновьям, которые, по Худи, перешли к массовому производству.\n\n## Конец XIX и XX век\nВ 1896 году, по хронологии мануфактуры, государство предложило продать завод внуку Мора Фишера Енё Фаркашхази. 2 марта 1948 года Херенд, как и другие предприятия, национализировали. 30 июня 1992 года была учреждена Herendi Porcelánmanufaktúra — правопреемник прежнего завода; 75 процентов её акций принадлежат работникам.\n\n## Марки\nНа дне херендских изделий обычно несколько знаков сразу: оттиснутое в массе слово HEREND (в середине XIX века — иногда с буквами FM), рисованная или штампованная марка — коронованный венгерский герб или корона над лентой с названием, — а также номера формы и декора и знаки живописцев. Даты из музейных записей позволяют связать эти знаки с периодами, но границы периодов условные.",
+  "history_sources": [
+    {
+      "source": "herend-history",
+      "locator": "хронология, 1826 «Vince Stingl founds the Herend plant»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Archival research proved that Vince Stingl, born in Sopron, who learned the craft of the fine ceramics industry in Vienna"
+    },
+    {
+      "source": "herend-history",
+      "locator": "хронология, 1976 «Herend is 150 years old»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Historical research reveals the manufactory's real year of founding"
+    },
+    {
+      "source": "herend-history",
+      "locator": "хронология, 1839",
+      "supports": [
+        "history"
+      ],
+      "quote": "The Manufactory flourished, Herend enjoyed its halcyon days under Mór Fischer's management"
+    },
+    {
+      "source": "herend-history",
+      "locator": "хронология, 1851",
+      "supports": [
+        "history"
+      ],
+      "quote": "International success: at the Great Exhibition in London, Queen Victoria orders a china set"
+    },
+    {
+      "source": "herend-history",
+      "locator": "хронология, 1872",
+      "supports": [
+        "history"
+      ],
+      "quote": "Emperor Francis Joseph awards the title of Supplier to the Imperial and Royal Court to the Manufactory"
+    },
+    {
+      "source": "herend-history",
+      "locator": "хронология, 1896",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1896, the year of the anniversary of the Magyar conquest of the Carpathian Basin, the state offered to sell the factory"
+    },
+    {
+      "source": "herend-history",
+      "locator": "хронология, 1948",
+      "supports": [
+        "history"
+      ],
+      "quote": "On 2 March 1948, Herend Porcelain Manufactory was also nationalised and, in line with the politics of centralisation"
+    },
+    {
+      "source": "herend-history",
+      "locator": "хронология, 1992",
+      "supports": [
+        "history"
+      ],
+      "quote": "On 30 June 1992, Herend Porcelain Manufactory is established as legal successor to Herend Porcelain Factory"
+    },
+    {
+      "source": "hudi-2024",
+      "locator": "с. 381, примечание 4",
+      "supports": [
+        "history"
+      ],
+      "quote": "1840–1874 között a herendi gyár tulajdonosa és irányítója. 1874-ben a gyár vezetését fiainak adta át, akik tömegtermelésre tértek át."
+    },
+    {
+      "source": "hudi-2024",
+      "locator": "с. 381, примечание 4",
+      "supports": [
+        "history"
+      ],
+      "quote": "Munkásságát az uralkodó 1866-ban magyar nemességgel és címer adományozásával, 1870-ben a farkasházi előnév használatával"
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 488, раздел Herend",
+      "supports": [
+        "history"
+      ],
+      "quote": "Porcelain  manufactory  carried  on  by Morice  Fischer.  The  mark  used  by  him  is  the shield  of  arms  of  Austria;  established  in  1839."
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 489, раздел Herend",
+      "supports": [
+        "history"
+      ],
+      "quote": "Some  of  the  most  artistic  productions  of  Morice  Fischer  were  very carefully-finished  imitations  of  old  Sevres  :  these  either  bore  no  mark  or that  of  the  fabrique  counterfeited."
+    },
+    {
+      "source": "burton",
+      "locator": "с. 40, таблица Bohemia—Austria-Hungary, Herend",
+      "supports": [
+        "history"
+      ],
+      "quote": "Celebrated for copies of Oriental, Sèvres, Capo di Monte, and other porcelains."
+    },
+    {
+      "source": "imm-20295",
+      "locator": "запись предмета, поля «Date of production» и «Inscription»",
+      "supports": [
+        "history"
+      ],
+      "quote": "alján máz alatt kobalttal festve: keresztbe tett két kard / csillag (feltehetően a Meisseni Porcelángyár jegyének utánzata)"
+    }
+  ],
+  "sources": [
+    {
+      "key": "chaffers",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain",
+      "author": "William Chaffers (ред. Frederick Litchfield)",
+      "year": 1912,
+      "publisher": "Reeves & Turner, London",
+      "url": "https://archive.org/details/marksmonogra00chaf",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "burton",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "William Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan, London",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "herend-history",
+      "title": "Herend — History (хронология мануфактуры)",
+      "author": null,
+      "year": null,
+      "publisher": "Herendi Porcelánmanufaktúra Zrt.",
+      "url": "https://herend.com/en/history",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "hudi-2024",
+      "title": "Újraolvasó: A herendi porcelángyár leírása 1847-ből",
+      "author": "Hudi József",
+      "year": 2024,
+      "publisher": "Acta Papensia XXIV (2024) 3–4. sz., 381–386",
+      "url": "https://real.mtak.hu/217602/1/AP_2024_3-4_381-386_Ujraolvaso_Hudi.pdf",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam-1228-1888",
+      "title": "Plate, Herend, Hungary, 19th century (1228-1888)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O282823",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam-1229-1888",
+      "title": "Plate, Herend, Hungary, 19th century (1229-1888)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O282822",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam-1403-1888",
+      "title": "Cup and saucer, Hungarian (Herend), 19th century (1403-1888)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O345245",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-21467",
+      "title": "Iparművészeti Múzeum, база коллекций: тарелка, 21467",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/plate/21467",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-21464",
+      "title": "Iparművészeti Múzeum, база коллекций: блюдо с монограммой I. B., 21464",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/dish-i-b-monogrammal/21464",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-21966",
+      "title": "Iparművészeti Múzeum, база коллекций: тарелка, 21966",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/plate/21966",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-54812",
+      "title": "Iparművészeti Múzeum, база коллекций: молочник, 54812",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/milk-jug-part-of-a-service-with-blue-scales-and-floral-decoration/54812",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-37954",
+      "title": "Iparművészeti Múzeum, база коллекций: плакетка с пастухом, 37954",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/plaque-with-a-shepherd/37954",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-40622",
+      "title": "Iparművészeti Múzeum, база коллекций: цветочный горшок, 40622",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/flower-pot/40622",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-39826",
+      "title": "Iparművészeti Múzeum, база коллекций: десертная тарелка, 39826",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/dessert-plate/39826",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-39838",
+      "title": "Iparművészeti Múzeum, база коллекций: тарелка, 39838",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/plate/39838",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-22415",
+      "title": "Iparművészeti Múzeum, база коллекций: кофейник, 22415",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/coffeepot/22415",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-63019",
+      "title": "Iparművészeti Múzeum, база коллекций: соусник с крышкой, 63019",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/sauce-bowl-with-lid-dubarry-mintaval/63019",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-22404",
+      "title": "Iparművészeti Múzeum, база коллекций: десертная тарелка, 22404",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/dessert-plate/22404",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-12838",
+      "title": "Iparművészeti Múzeum, база коллекций: чайная чашка с блюдцем, 12838",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/tea-cup-and-saucer-part-of-a-service-chinoiserie-ming-dekorral/12838",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-40618",
+      "title": "Iparművészeti Múzeum, база коллекций: грелка для чая, 40618",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/teafutarto-betetfedovel-fedellel/40618",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-13484",
+      "title": "Iparművészeti Múzeum, база коллекций: чашка с блюдцем, 13484",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/cup-and-saucer-with-fleurs-des-indes-pattern/13484",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-39809",
+      "title": "Iparművészeti Múzeum, база коллекций: блюдце кофейной чашки, 39809",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/kavescsesze-alj/39809",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-39812",
+      "title": "Iparművészeti Múzeum, база коллекций: чашка с блюдцем, 39812",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/cup-and-saucer/39812",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-28691",
+      "title": "Iparművészeti Múzeum, база коллекций: тарелка, 28691",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/plate/28691",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-39870",
+      "title": "Iparművészeti Múzeum, база коллекций: десертная тарелка, 39870",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/dessert-plate-magyar-cimerrel/39870",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-39840",
+      "title": "Iparművészeti Múzeum, база коллекций: поднос, 39840",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/tray/39840",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-37874",
+      "title": "Iparművészeti Múzeum, база коллекций: гасильник для сигарет, 37874",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/cigarette-extinguisher/37874",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-39854",
+      "title": "Iparművészeti Múzeum, база коллекций: чернильница, 39854",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/tintatarto-talpazattal-es-fedellel/39854",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-26065",
+      "title": "Iparművészeti Múzeum, база коллекций: тарелка, 51.1382.1 (26065)",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/pdfexport/26065-plate",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm-20295",
+      "title": "Iparművészeti Múzeum, база коллекций: декоративная тарелка, 20295",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts), Budapest",
+      "url": "https://collections.imm.hu/gyujtemeny/ornamental-plate-attort-peremmel-es-viragokkal-diszitve/20295",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "theoldstuff",
+      "title": "Herend marks",
+      "author": null,
+      "year": null,
+      "publisher": "The Old Stuff (справочник марок коллекционеров)",
+      "url": "https://theoldstuff.com/en/porcelain-marks/category/224-herend-marks",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "ottisk-fm-herend",
+      "name_ru": "Оттиск «FM / HEREND» (Мор Фишер)",
+      "inscription_text": "FM / HEREND",
+      "inscription_translation_ru": "инициалы Мора Фишера (Fischer Mór) и название завода",
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "monogram",
+        "text_only"
+      ],
+      "year_from": 1845,
+      "year_to": 1874,
+      "is_approximate": true,
+      "period_text": "около 1845 — 1870-е",
+      "confidence": "medium",
+      "placement_ru": "Вдавлено в массу на дне до обжига, без краски; рядом могут стоять номера формы и рисованная марка.",
+      "description_ru": "Две строки, вдавленные штампом в ещё сырую массу: сверху буквы FM, снизу название завода HEREND (иногда с точкой). FM — инициалы Мора Фишера по венгерскому порядку имени: сначала фамилия, затем имя (Fischer Mór). Марка не окрашена, видна как углубление в черепке и под глазурью читается на просвет или под косым светом. Это самая ранняя из херендских марок, надёжно связанных с музейными предметами: в Музее прикладного искусства в Будапеште она стоит на тарелке, датированной около 1845 года, и на блюде около 1850 года. Позже инициалы из оттиска исчезают, и остаётся одно слово HEREND.",
+      "dating_ru": "Буквы FM в оттиске указывают на время Мора Фишера — середину XIX века. Музейные предметы с таким оттиском датированы около 1845–1850 годов и шире — второй половиной XIX века; верхняя граница 1874 года взята по году, когда Фишер передал завод сыновьям, и не подтверждена прямо для самой марки.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Музей прикладного искусства датирует предметы с оттиском FM / HEREND около 1845 и около 1850 годов, третий — второй половиной XIX века. Верхняя граница — по Худи (Фишер руководил заводом в 1840–1874 годах), это граница владения, а не марки.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "imm-21467",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Date of production: ca. 1845 Inscription: alján masszába nyomott FM / HEREND."
+        },
+        {
+          "source": "imm-21464",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "alján masszába nyomva: FM / HEREND"
+        },
+        {
+          "source": "imm-21966",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "Date of production: second half of the 19th cent. Inscription: alján, a masszába nyomva: FM HEREND"
+        },
+        {
+          "source": "hudi-2024",
+          "locator": "с. 381, примечание 4",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1840–1874 között a herendi gyár tulajdonosa és irányítója."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы — по датировкам трёх предметов Музея прикладного искусства (около 1845, около 1850, вторая половина XIX века); второй независимой датировки самой марки не нашёл, поэтому medium.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "ottisk-herend",
+      "name_ru": "Оттиск «HEREND» в массе",
+      "inscription_text": "HEREND",
+      "inscription_translation_ru": "Херенд — название деревни и завода",
+      "inscription_translit": "Херенд",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1845,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "с середины XIX века",
+      "confidence": "medium",
+      "placement_ru": "Вдавлено в массу на дне или на обороте изделия; обычно рядом с рисованной или штампованной маркой и номерами.",
+      "description_ru": "Слово HEREND, вдавленное в массу штампом заглавными буквами (в середине XIX века встречается и строчное «Herend.» с точкой). Краски нет: знак виден как рельефное углубление. Это постоянный спутник херендских марок — на музейных предметах он стоит и под коронованным гербом XIX века, и под короной с лентой 1880–1890-х годов, и под синими марками XX века. Бёртон и Хобсон приводят HEREND как оттиск, а Чаффер отмечает, что встречается оттиснутое слово вместе с нарисованным гербом. Иногда под словом вдавлен год: в Музее прикладного искусства есть два предмета с оттиском «HEREND / 1899», и оба датированы 1899 годом.",
+      "dating_ru": "Сам по себе оттиск HEREND датирует плохо: его ставили больше века. Решает то, что стоит рядом. Буквы FM над словом — время Фишера; вдавленный под словом год (например, 1899) — прямая дата изготовления; рисованный герб, корона с лентой или синий штамп с HUNGARY уточняют период по своим маркам.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Чаффер приводит рукописное «Herend» с датой «about 1800» — это расходится с основанием завода в 1826 году и, видимо, отражает старое мнение о раннем происхождении фабрики. Нижняя граница 1845 — по самому раннему датированному предмету с маркой Фишера в Музее прикладного искусства.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "imm-54812",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "Date of production: ca. 1850 Place of production: Herend Inscription: Alján benyomva Herend"
+        },
+        {
+          "source": "imm-37954",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Date of production: ca. 1909 Place of production: Herend Inscription: alján, a masszába nyomva: HEREND"
+        },
+        {
+          "source": "imm-40622",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "years",
+            "dating",
+            "description"
+          ],
+          "quote": "Date of production: 1899 Place of production: Herend Inscription: alján, masszába nyomott HEREND jelzés / 1899"
+        },
+        {
+          "source": "burton",
+          "locator": "с. 40, таблица Bohemia—Austria-Hungary, Herend",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "in Hungary 19th cent."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 488, раздел Herend",
+          "supports": [
+            "description"
+          ],
+          "quote": "Sometimes  we  find  the  word  Herend impressed,  and  the  arms  painted  on  the  same  pieces."
+        }
+      ],
+      "clues": [],
+      "verification": "Наличие оттиска — Чаффер, Бёртон и Хобсон, Музей прикладного искусства; годы — по датировкам предметов музея (около 1850 — около 1909) и «XIX век» у Бёртона. Точной нижней границы ни один источник не даёт, поэтому medium.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "herend-kursivom-kobaltom",
+      "name_ru": "Рукописное «Herend.» кобальтом",
+      "inscription_text": "Herend.",
+      "inscription_translation_ru": "Херенд — название завода",
+      "inscription_translit": "Херенд",
+      "mark_type": "handwritten",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1850,
+      "year_to": 1860,
+      "is_approximate": true,
+      "period_text": "около 1850-х",
+      "confidence": "medium",
+      "placement_ru": "На дне, кистью кобальтом поверх глазури; рядом — вдавленные номера.",
+      "description_ru": "Название завода, написанное от руки наклонным письменным почерком кобальтово-синей краской поверх глазури, с точкой на конце: «Herend.». Герба и короны нет. На предметах Музея прикладного искусства такая надпись соседствует с вдавленными номерами формы, а сами предметы датированы 1850–1860 годами и серединой XIX века. От позднейших марок её отличает именно рукописный характер: в конце века и в XX веке название ставили печатными буквами — в ленте под короной или по кругу у герба.",
+      "dating_ru": "Рукописное «Herend.» синим без герба указывает на середину XIX века, время Мора Фишера. Это ранний и редкий знак; если та же надпись сопровождается печатным HUNGARY или штампом, это уже другая, поздняя марка.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с рукописными подписями живописцев вида «K. Anton in Herend», которые выполнены золотом или марганцевой краской и обозначают художника, а не завод.",
+      "notes_ru": "Датировки музея: 1850–1860, середина XIX века, около 1850 (кофейник). Других источников по этой марке не нашёл.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "imm-39826",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Date of production: 1850-1860 Inscription: alján, a masszába nyomva: 635; máz felett kobaltkékkel festett Herend. [ kurzív ] jelzés"
+        },
+        {
+          "source": "imm-39838",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "Date of production: mid 19th century Inscription: alján, a masszába nyomva: 635; 9 / 82; máz felett kobaltkékkel festett Herend. [ kurzív ] jelzés"
+        },
+        {
+          "source": "imm-22415",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "years"
+          ],
+          "quote": "máz felett kobaltkékkel, kézzel festve: Herend."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы — только по трём датировкам Музея прикладного искусства (1850–1860, середина XIX века, около 1850); второй источник не найден.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "monogramma-mf",
+      "name_ru": "Монограмма MF синим",
+      "inscription_text": "MF",
+      "inscription_translation_ru": "монограмма Мора Фишера (Fischer Mór)",
+      "inscription_translit": null,
+      "mark_type": "handwritten",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1860,
+      "year_to": 1870,
+      "is_approximate": true,
+      "period_text": "1860-е",
+      "confidence": "medium",
+      "placement_ru": "На дне синей краской; на предметах рядом вдавлено «Herend».",
+      "description_ru": "Связанные буквы M и F синей краской — монограмма владельца завода Мора Фишера. Чаффер рисует её в виде сплетённых печатных букв и пишет, что Фишер ставил эту марку на свой лучший фарфор; его пример — часть жёлтого сервиза из собрания доктора Даймонда. В Музее прикладного искусства соединённая монограмма MF синим стоит вместе с оттиском «Herend» на соуснике с крышкой, датированном 1860–1870 годами. В отличие от оттиска FM / HEREND, это не вдавленный знак, а монограмма краской, и стоит она на нарядных, расписных вещах.",
+      "dating_ru": "Монограмма MF относит предмет ко времени Мора Фишера, до передачи завода его сыновьям в 1874 году. Единственный найденный датированный музейный пример — 1860–1870 годы; поэтому границы условные.",
+      "fakes_ru": null,
+      "confusions_ru": "В V&A на блюдце 1880-х годов поступления монограмма прочитана как MD и тоже приписана Мору Фишеру — сплетённые буквы читаются по-разному.",
+      "notes_ru": "Чаффер даёт монограмму без дат. V&A (1403-1888) описывает «MD, the monogram of the painter Móric Fischer» — чтение букв расходится с Чаффером и Музеем прикладного искусства.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "chaffers",
+          "locator": "с. 489, раздел Herend, рисунок MF",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "This  mark  is  used  by  Morice  Fischer on  his  best  porcelain  ;  on  part  of  a  service  of  yellow china  formerly  in  Dr.  Diamond’s  Collection."
+        },
+        {
+          "source": "imm-63019",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Date of production: 1860-1870 Inscription: alján masszába nyomva: Herend; kékkel: MF egybekapcsolt monogram"
+        },
+        {
+          "source": "vam-1403-1888",
+          "locator": "Physical description",
+          "supports": [
+            "description"
+          ],
+          "quote": "Mark on the saucer, 864, 2, and MD, the monogram of the painter Móric Fischer, the director of the manufactory in blue."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы — один датированный предмет Музея прикладного искусства (1860–1870); Чаффер и V&A подтверждают принадлежность монограммы Фишеру, но годов не дают.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "koronovannyy-gerb-kobaltom",
+      "name_ru": "Коронованный венгерский герб кобальтом",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "handwritten",
+      "colors": [
+        "cobalt",
+        "blue"
+      ],
+      "motifs": [
+        "shield",
+        "crown"
+      ],
+      "year_from": 1850,
+      "year_to": 1920,
+      "is_approximate": true,
+      "period_text": "около 1850 — 1920-е",
+      "confidence": "medium",
+      "placement_ru": "На дне, кистью кобальтом — чаще поверх глазури, иногда под глазурью; рядом обычно вдавлено HEREND и номера.",
+      "description_ru": "Главная херендская марка XIX века: щит с гербом Венгрии — слева полосы, справа двойной крест на холме — под королевской короной, нарисованный кистью синим кобальтом. Рисунки в книгах Чаффера и Грессе показывают и вытянутый щит с высокой короной, и маленький круглый щит под открытой короной с бусинами. Марку писали от руки, поэтому форма щита и короны от вещи к вещи заметно меняется; рядом кистью ставили номер декора или букву живописца. В музейных описаниях она стоит на предметах около 1850 года, на вещах 1860–1890-х годов, на цветочном горшке с вдавленным годом 1899 и на предметах около 1910 и около 1920 годов.",
+      "dating_ru": "Рисованный от руки коронованный герб без надписей HUNGARY и HANDPAINTED — признак XIX — начала XX века. Если тот же герб нанесён штампом и окружён надписями HEREND, HUNGARY или HANDPAINTED, это уже марка XX века. Точнее датирует вдавленный рядом год, если он есть.",
+      "fakes_ru": null,
+      "confusions_ru": "Чаффер называет этот знак то «щитом с гербом Австрии», то «венгерским гербом под короной»; на его рисунке — венгерский герб. Под таким же гербом на поздних марках появляются надписи и кисти — это другие марки.",
+      "notes_ru": "Чаффер (с. 488) связывает щит с гербом с фабрикой Фишера, «established in 1839», без дат самой марки. Годы — по датировкам предметов Музея прикладного искусства (около 1850, 1899, около 1910, около 1920) и V&A («19th century»). Источники говорят то о росписи поверх глазури, то под глазурью.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "chaffers",
+          "locator": "с. 488, раздел Herend, второй рисунок",
+          "supports": [
+            "description"
+          ],
+          "quote": "the  Hungarian  arms  sur- mounted  by  a  crown."
+        },
+        {
+          "source": "imm-22404",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Date of production: ca. 1850 Inscription: alján, a masszába nyomva: Herend; máz felett kobaltkékkel, kézzel festve: koronás magyar címer"
+        },
+        {
+          "source": "imm-40622",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Date of production: 1899 Place of production: Herend Inscription: alján, masszába nyomott HEREND jelzés / 1899; máz felett kobaltkékkel festett koronás magyar címer"
+        },
+        {
+          "source": "imm-13484",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Date of production: ca. 1910 Place of production: Herend Inscription: alján masszába nyomva: HEREND; máz alatt kékkel: koronás magyar címer"
+        },
+        {
+          "source": "imm-40618",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Date of production: ca. 1920 Inscription: 53 .4974 .1 .1 .: alján, masszába nyomott HEREND jelzés; máz felett kobaltkékkel festett koronás magyar címer"
+        },
+        {
+          "source": "imm-12838",
+          "locator": "запись предмета, описание",
+          "supports": [
+            "description"
+          ],
+          "quote": "The inscription Herend appears pressed in the middle, together with the Hungarian coat of arms painted in blue."
+        },
+        {
+          "source": "vam-1228-1888",
+          "locator": "Marks and inscriptions; дата «19th century»",
+          "supports": [
+            "description"
+          ],
+          "quote": "A shield with the arms of Hungary under a crown in blue"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы — по датировкам предметов Музея прикладного искусства (около 1850 — около 1920, в том числе предмет с вдавленным 1899); V&A подтверждает марку на предметах XIX века без точной даты. Отдельной таблицы датировок марки от завода не нашёл — medium.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "korona-nad-lentoy-herend",
+      "name_ru": "Корона над лентой с надписью HEREND",
+      "inscription_text": "HEREND",
+      "inscription_translation_ru": "Херенд — название завода",
+      "inscription_translit": "Херенд",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "green",
+        "cobalt",
+        "red",
+        "gold"
+      ],
+      "motifs": [
+        "crown",
+        "text_only"
+      ],
+      "year_from": 1850,
+      "year_to": 1900,
+      "is_approximate": true,
+      "period_text": "около 1850; чаще 1880-е — 1890-е",
+      "confidence": "medium",
+      "placement_ru": "На дне или на обороте: зелёным или железно-красным поверх глазури, кобальтом под глазурью, на ранних вещах — золотом; рядом вдавлено HEREND.",
+      "description_ru": "Корона Святого Стефана с крестом над изогнутой дугой лентой, на которой печатными буквами написано HEREND (иногда с точкой). Щита с гербом нет — этим марка и отличается от коронованного герба. Её писали кистью или ставили штампом разными цветами: в Музее прикладного искусства чаще всего зелёным поверх глазури, реже кобальтом под глазурью и железно-красным; на одном сервизе около 1850 года корона и лента нарисованы золотом. Похожий знак есть у Грессе (1919) среди херендских марок. На изделии из твёрдого фаянса музей отмечает такую же марку марганцевой краской.",
+      "dating_ru": "Зелёная, кобальтовая или красная корона над лентой HEREND — признак конца XIX века: музейные предметы с ней датированы около 1880, около 1890 и около 1892 годов. Золотой вариант встречен на сервизе около 1850 года. В XX веке на смену этому знаку пришли штампы с гербом и надписью HUNGARY.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы — только по датировкам Музея прикладного искусства. Золотой вариант известен по одному сервизу (несколько предметов одного поступления), поэтому нижняя граница 1850 условна; основная масса датированных предметов — 1880–1892.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "imm-39809",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Date of production: ca. 1850 Inscription: alján, masszába nyomott HEREND jelzés; máz felett arannyal festett korona / máz felett arannyal festett, ívben elhelyezkedő szalagban HEREND felirat"
+        },
+        {
+          "source": "imm-39812",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Date of production: ca. 1880 Inscription: a csésze alján, máz alatt kobaltkékkel festett korona / ívben elhelyezkedő szalagban HEREND felirat"
+        },
+        {
+          "source": "imm-28691",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Date of production: ca. 1890 Inscription: alján, masszába nyomott HEREND jelzés; máz alatt kobaltkékkel bélyegzett korona / ívben elhelyezkedő szalagban HEREND felirat"
+        },
+        {
+          "source": "imm-39840",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Date of production: ca. 1890 Inscription: hátoldalán, masszába nyomott HEREND jelzés; vasvörössel bélyegzett korona / ívben elhelyezkedő szalagban HEREND felirat"
+        },
+        {
+          "source": "imm-39870",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Date of production: ca. 1892 Inscription: alján, masszába nyomott HEREND jelzés; 6; máz felett zölddel festett korona / ívben elhelyezkedő szalagban HEREND felirat"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы — по датировкам предметов Музея прикладного искусства (около 1850 золотом, около 1880–1892 зелёным, синим и красным); второго независимого источника с годами не нашёл.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "gerb-herend-hungary-handpainted",
+      "name_ru": "Синий штамп: коронованный герб, HEREND, HUNGARY, HANDPAINTED",
+      "inscription_text": "HEREND HUNGARY HANDPAINTED",
+      "inscription_translation_ru": "Херенд, Венгрия, ручная роспись",
+      "inscription_translit": null,
+      "mark_type": "stamp",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "shield",
+        "crown",
+        "text_only"
+      ],
+      "year_from": 1930,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "около 1930-х",
+      "confidence": "medium",
+      "placement_ru": "На дне, синим штампом; рядом вдавлено HEREND.",
+      "description_ru": "Печатная марка кобальтово-синего цвета: коронованный венгерский герб, под ним в две строки HEREND и HUNGARY, а полукругом над гербом — слово HANDPAINTED, «расписано вручную». Это уже не рисунок кистью, а штамп с ровными буквами. Указание страны по-английски и слово о ручной росписи появились в XX веке, когда завод много работал на экспорт. В Музее прикладного искусства такая марка стоит на предмете, датированном около 1930 года. От рисованного коронованного герба XIX века её отличают надписи и механическая чёткость штампа.",
+      "dating_ru": "Штамп с HUNGARY и HANDPAINTED указывает на XX век, в музейном примере — около 1930 года. Справочник коллекционеров The Old Stuff называет похожие марки «1930» и «used from 1932». Если в штампе есть год, он и есть дата; верхнюю границу ни один найденный источник не называет.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Музей прикладного искусства: около 1930. The Old Stuff (вторичный) — «Herend Hungary Handpainted 1930 mark» и «Handpainted Herend Hungary mark used from 1932». Утверждение коллекционеров, что корона над гербом означает время до 1948 года, проверить по надёжному источнику не удалось, поэтому year_to не указан.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "imm-37874",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Date of production: ca. 1930 Inscription: alján, masszába nyomott HEREND jelzés; kobaltkékkel bélyegzett koronás magyar címer / HEREND / HUNGARY, félkörívben HANDPAINTED körirattal"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "запись «Herend Hungary mark», handpainted",
+          "supports": [
+            "years"
+          ],
+          "quote": "Handpainted Herend Hungary mark used from 1932."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы: Музей прикладного искусства (около 1930) и вторичный справочник The Old Stuff (1930, с 1932) — согласны в пределах нескольких лет; надёжный источник один, поэтому medium.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "gerb-s-kistyami-i-godom",
+      "name_ru": "Коронованный герб со скрещёнными кистями и годом",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "stamp",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "shield",
+        "crown"
+      ],
+      "year_from": 1939,
+      "year_to": 1948,
+      "is_approximate": true,
+      "period_text": "1939 — 1948",
+      "confidence": "low",
+      "placement_ru": "На дне, синим штампом поверх глазури; рядом вдавлено HEREND и номер формы.",
+      "description_ru": "Синий штамп: коронованный венгерский герб, под ним две скрещённые кисти живописца, а ниже — четыре цифры года. В Музее прикладного искусства так помечена тарелка: под гербом и кистями стоит 1943, рядом вдавлены HEREND и номер 524. Кисти указывают на ручную роспись и связывают эту марку с более поздними херендскими штампами с кистями. Главное отличие от остальных марок — год внутри самого знака: он даёт точную дату, которую обычно приходится угадывать по стилю. Справочник коллекционеров пишет, что такие годы ставили во многих марках 1939–1948 годов.",
+      "dating_ru": "Год в марке — прямая дата изготовления или выпуска. Период 1939–1948, когда, по справочнику коллекционеров, год часто включали в марку, подтверждён только вторичным источником; музейный пример с годом 1943 в него укладывается.",
+      "fakes_ru": null,
+      "confusions_ru": "Юбилейные марки 1939 года («100 лет») тоже несут год, но обозначают годовщину, а не дату изготовления.",
+      "notes_ru": "Границы 1939–1948 — только по вторичному справочнику The Old Stuff («1939 to 1948 marks in many cases had a year incorporated in a mark»). Музей прикладного искусства описывает тарелку с 1943 в марке, но без собственной даты предмета.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "imm-26065",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "inscription",
+            "description",
+            "years"
+          ],
+          "quote": "alján masszába nyomva: HEREND / 524, máz felett kékkel bélyegzett koronás magyar címer alatt két, e gymást keresztező ecset, alatta 1943"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "запись «Herend Hungaria mark»",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "1939 to 1948 marks in many cases had a year incorporated in a mark. Here 1941."
+        }
+      ],
+      "clues": [],
+      "verification": "Границы периода — только вторичный справочник; музейная запись подтверждает сам вид марки с годом 1943. Поэтому low.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "gerb-hp-s-kistyami-herend-hungary",
+      "name_ru": "Герб с буквами HP и скрещёнными кистями, по кругу HEREND HUNGARY",
+      "inscription_text": "HP · HEREND HUNGARY",
+      "inscription_translation_ru": "HP — Herendi Porcelán (херендский фарфор); Херенд, Венгрия",
+      "inscription_translit": null,
+      "mark_type": "stamp",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "shield",
+        "monogram",
+        "text_only"
+      ],
+      "year_from": null,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "XX век, с первой половины века",
+      "confidence": "low",
+      "placement_ru": "На дне или на обороте, синим штампом поверх глазури; рядом вдавлено HEREND и процарапан номер формы.",
+      "description_ru": "Синий штамп: венгерский герб, над ним буквы HP, под ним две скрещённые кисти, а по дуге в три четверти круга — надпись HEREND HUNGARY. В музейных описаниях встречаются оба варианта — с короной над гербом и без неё. Это знакомая большинству владельцев херендская марка XX века; на предметах её почти всегда сопровождают вдавленное HEREND и процарапанный номер формы (у фигурок — пятизначный). От штампа с HANDPAINTED её отличают буквы HP и кисти, от марки с годом — отсутствие цифр года под кистями.",
+      "dating_ru": "Марка указывает на XX век; Музей прикладного искусства датирует чернильницу с ней первой половиной XX века, остальные предметы с этим штампом в его собрании без даты. Точных границ варианта с короной и без короны надёжные источники, найденные для справочника, не дают.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Расшифровку HP как Herendi Porcelán источник прямо не даёт — это общепринятое чтение, в тексте приведено как перевод. Утверждение коллекционерских сайтов, что корона над гербом означает время до 1948 года, не подтверждено надёжным источником; годы поэтому не указаны.",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "imm-39854",
+          "locator": "запись предмета, поля «Date of production» и «Inscription»",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Date of production: first half of the 20th century Inscription: a talapzat alján, máz felett kobaltkékkel bélyegzett magyar címer, felette HP / két egymást keresztező ecset, háromnegyedkörívben HEREND HUNGARY felirattal"
+        }
+      ],
+      "clues": [],
+      "verification": "Вид марки — по записям Музея прикладного искусства (с короной и без); датировка — один предмет «первая половина XX века». Надёжной таблицы годов не нашёл — годы не указаны, low.",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}
