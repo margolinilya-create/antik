@@ -1,0 +1,1269 @@
+{
+  "maker": {
+    "slug": "hoechst",
+    "name_ru": "Хёхстская фарфоровая мануфактура",
+    "name_original": "Höchster Porzellan-Manufaktur",
+    "kind": "factory",
+    "country_code": "DE",
+    "city": "Хёхст (Франкфурт-на-Майне)",
+    "active_from": 1746,
+    "active_to": null
+  },
+  "history_ru": "## Основание: фаянс и первый фарфор\nМануфактуру в Хёхсте на Майне, во владениях майнцского курфюрста, основали в 1746 году. По Шнорру фон Карольсфельду, начал дело мейсенский живописец Адам Фридрих фон Лёвенфинк при поддержке франкфуртских купцов Гёльца и Кларуса; курфюрст выдал привилегию на пятьдесят лет и разрешил ставить на изделия колесо из своего герба — оно и осталось маркой Хёхста. Музей Виктории и Альберта называет фабрику третьей в немецких землях после Мейсена и Вены. Первые годы здесь делали только фаянс: фарфор, по сведениям того же музея, начали выпускать лишь в 1750 году, когда на фабрику пришёл Иоганн Якоб Ринглер. Фаянс делали и дальше, пока в 1758 году его производство не прекратили совсем.\n\n## Владельцы и мастера\nЛёвенфинк ушёл через три года после основания, сменивший его Иоганн Бенкграф в 1753 году перебрался в Фюрстенберг. Гёльц, оставшийся единственным владельцем, не справился с долгами, и до 1765 года фабрику на свой счёт вёл асессор Иоганн Генрих Маас. С 1765 по 1778 год предприятие было акционерным и называлось «Курфюршеской майнцской привилегированной фарфоровой фабрикой»; в 1778 году курфюрсту пришлось взять его в казну.\n\nСлаву Хёхсту принесла мелкая пластика. Каталог Баварского национального музея относит работу модельмейстера Лоренца Руссингера к 1762–1766 годам, а модели Иоганна Петера Мельхиора — к 1766–1779 годам. Старая литература (Цайс) считала началом работы Мельхиора 1770 год; музей Виктории и Альберта пишет, что его первая известная группа была готова уже к 1766 году.\n\n## Закрытие и судьба форм\nВ 1796 году работа остановилась, а два года спустя имущество фабрики продали с торгов. Формы фигур попали в Дамм под Ашаффенбургом, где фабрика Даниэля Эрнста Мюллера повторяла хёхстские модели уже не в фарфоре, а в расписном фаянсе тонкого черепка (штейнгуте). О времени её работы источники говорят по-разному: Майнцский земельный музей пишет, что фабрика основана в 1827 году и закрыта в 1884-м, Цайс относил основание примерно к 1840 году, каталог Баварского национального музея датирует даммские повторения 1840–1850 годами. По сведениям справочника марок The Old Stuff, в начале XX века около 350 хёхстских форм приобрела фирма Dressel, Kister & Cie в Пассау. Изделия Дамма и Пассау — не марки Хёхста, но на них тоже стоит колесо; как их отличать, сказано в описаниях марок.\n\n## Возрождение\nВ 1947 году, почти ровно через двести лет после основания, предприятие создали заново. По данным The Old Stuff, производство разместилось во франкфуртском районе Зоссенхайм, в 1963 году фирму закрыли, а через два года работу возобновили. В июне 2022 года мануфактура объявила о несостоятельности; в конце того же года сообщалось, что её имущество выкупила земля Гессен, а продолжать дело будет Высшая школа дизайна в Оффенбахе.",
+  "history_sources": [
+    {
+      "source": "schnorr1912",
+      "locator": "с. 162, глава «Die Porzellanmanufaktur zu Höchst seit 1746»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Der Kurfürst von Mainz erteilte ein günstiges Privileg auf 50 Jahre und verlieh der Manufaktur das Recht, das Rad des kurfürstlichen Wappens als Fabrikmarke zu führen."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 162, там же",
+      "supports": [
+        "history"
+      ],
+      "quote": "Auch sein Nachfolger, Johann Benckgraff, blieb nur bis 1753 und trat dann zur Fürstenberger Fabrik über."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 162, там же",
+      "supports": [
+        "history"
+      ],
+      "quote": "Seit 1765 bis 1778 war die Fabrik Aktienunternehmen und führte den Titel „Churfürstlich-Mainzische privilegierte Porzellaine-Fabrique\"."
+    },
+    {
+      "source": "schnorr1912",
+      "locator": "с. 162, там же",
+      "supports": [
+        "history"
+      ],
+      "quote": "1796 wurde der Betrieb eingestellt. Zwei Jahre später gelangte die Manufaktur zum Verkauf."
+    },
+    {
+      "source": "vam_o225075",
+      "locator": "Summary",
+      "supports": [
+        "history"
+      ],
+      "quote": "The Höchst porcelain factory was founded in 1746, making it the third in the German Reich following on from Meissen in 1710 and Vienna in 1718."
+    },
+    {
+      "source": "vam_o225075",
+      "locator": "Summary",
+      "supports": [
+        "history"
+      ],
+      "quote": "It was only when the chemist Johann Jacob Ringler (another escapee from Meissen) arrived at the factory in 1750 however, that porcelain started to be made at Höchst.  Prior to that date only faience was produced."
+    },
+    {
+      "source": "zais1887",
+      "locator": "с. 69, глава «Technologie»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Maas stellte 1758 die Fabrikation von Fayence gänzlich ein."
+    },
+    {
+      "source": "hofmann1908",
+      "locator": "с. 172, заголовок раздела перед № 860; примечание к № 859",
+      "supports": [
+        "history"
+      ],
+      "quote": "Modelle von Johann Peter Melchior. 1766 bis 1779."
+    },
+    {
+      "source": "vam_o209587",
+      "locator": "Summary",
+      "supports": [
+        "history"
+      ],
+      "quote": "This group, completed by 1766, was accompanied by a series of individual figures of Chinese children and musicians, among which is this figure playing the cymbals."
+    },
+    {
+      "source": "mainz_8096",
+      "locator": "Beschreibung",
+      "supports": [
+        "history"
+      ],
+      "quote": "Die 1827 gegründete Steingutfabrik in Damm bei Aschaffenburg erwarb die Formmodelle der Höchster Porzellanmanufaktur und produzierte bis zu ihrer Schließung im Jahre 1884 zahlreiche Höchster Modelle in Steingut nach, so auch diese Figur."
+    },
+    {
+      "source": "zais1887",
+      "locator": "с. 57, глава «Technologie»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Man zählt in der Steingutfabrik zu Damm bei Aschaffenburg, welche um 1840 von dem im Jahre 1868 zu Aschaffenburg verstorbenen Forstmeister Dr. Daniel Ernst Müller gegründet wurde, noch einige hundert Höchster Figurenformen"
+    },
+    {
+      "source": "hofmann1908",
+      "locator": "с. 180, раздел «Damm», подзаголовок перед № 892",
+      "supports": [
+        "history"
+      ],
+      "quote": "Nachbildungen von Höchster Modellen Melchiors. 1840 bis 1850."
+    },
+    {
+      "source": "theoldstuff_passau",
+      "locator": "вводный текст страницы",
+      "supports": [
+        "history"
+      ],
+      "quote": "At the beggining of the 20th century they acquired ca. 350 molds from the Höchst porcelain manufactory, which had been closed in 1796."
+    },
+    {
+      "source": "heidelberg24_2022",
+      "locator": "раздел «Die Geschichte hinter dem Unternehmen»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Erst 1947 – also fast genau 200 Jahre nach der ersten Gründung – wird das Unternehmen noch einmal zum Leben erweckt."
+    },
+    {
+      "source": "theoldstuff_hoechst",
+      "locator": "вводный текст страницы",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1947 the the Höchst company was revived with a production facility located in Frankfurt-Sossenheim. In 1963 the company was again closed but two years later production was resumed."
+    },
+    {
+      "source": "heidelberg24_2022",
+      "locator": "начало статьи",
+      "supports": [
+        "history"
+      ],
+      "quote": "Sein Bundesland hat zuvor die Vermögenswerte der Höchster Porzellanmanufaktur (HPM) 1746 GmbH gekauft. Auch die Hochschule für Gestaltung Offenbach (HfG) spielt dabei eine wichtige Rolle."
+    }
+  ],
+  "sources": [
+    {
+      "key": "zais1887",
+      "title": "Die kurmainzische Porzellan-Manufaktur zu Höchst: ein Beitrag zur Geschichte des deutschen Kunstgewerbes",
+      "author": "Ernst Zais",
+      "year": 1887,
+      "publisher": "J. Diemer, Mainz",
+      "url": "https://archive.org/details/bub_gb_c6EaAAAAYAAJ",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "schnorr1912",
+      "title": "Porzellan der europäischen Fabriken des 18. Jahrhunderts",
+      "author": "Ludwig Schnorr von Carolsfeld",
+      "year": 1912,
+      "publisher": "Richard Carl Schmidt & Co., Berlin",
+      "url": "https://archive.org/details/porzellandereuro00schn",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hofmann1908",
+      "title": "Das europäische Porzellan des Bayerischen Nationalmuseums (Kataloge des Bayerischen Nationalmuseums, Bd. 13)",
+      "author": "Friedrich H. Hofmann",
+      "year": 1908,
+      "publisher": "Bayerisches Nationalmuseum, München",
+      "url": "https://archive.org/details/gri_33125015242643",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "chaffers1912",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain (13th ed.)",
+      "author": "William Chaffers (ред. F. Litchfield, R. L. Hobson, J. Brinckmann)",
+      "year": 1912,
+      "publisher": "Reeves and Turner, London",
+      "url": "https://archive.org/details/marksmonogra00chaf",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "burton1909",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "William Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan, London",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o225075",
+      "title": "Chocolate pot and cover, Höchst porcelain factory, ca. 1765-1775 (C.61A-1929)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O225075/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o334022",
+      "title": "Teapot and cover, Höchst porcelain factory, ca. 1755 (C.1502&A-1919)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334022/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o333981",
+      "title": "Vase, Höchst porcelain factory, 1755-1760 (C.53-1956)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O333981/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o307178",
+      "title": "Teacup and saucer, Höchst, painted by A. P. Oettner, 1763-1766 (C.1510&A-1919)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O307178/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o209587",
+      "title": "Figure of a dancing musician, Höchst, J. P. Melchior, ca. 1766-1770 (C.934-1919)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O209587/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o334336",
+      "title": "Teacup and saucer, Höchst porcelain factory, ca. 1790 (C.382&A-1914)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334336/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o334332",
+      "title": "Teapot, Höchst porcelain factory, ca. 1770 (C.1501-1919)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334332/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o307126",
+      "title": "Cruet bottle and cover, Höchst porcelain factory, ca. 1760 (C.1503&A-1919)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O307126/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o162002",
+      "title": "Vase, tin-glazed earthenware, painted by Adam Ludwig, Höchst, ca. 1749-1758 (C.221-1938)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O162002/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o161458",
+      "title": "Butter dish, tin-glazed earthenware, painted by Philip Zisler, Höchst, ca. 1750 (C.125-1951)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O161458/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o162178",
+      "title": "Vase, tin-glazed earthenware, Höchst, ca. 1750 (C.239-1931)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O162178/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o334322",
+      "title": "Dish, Höchst porcelain factory, ca. 1760 (C.54-1956)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334322/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o160418",
+      "title": "Figure of Hebe, after a Höchst porcelain model, Damm, ca. 1830 (39-1872)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O160418/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mainz_8058",
+      "title": "Deckelterrine mit Reliefdekor „Alt Brandenstein“ auf Platte, Höchster Porzellanmanufaktur, 1750-1760",
+      "author": null,
+      "year": null,
+      "publisher": "Landesmuseum Mainz (museum-digital)",
+      "url": "https://rlp.museum-digital.de/object/8058",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mainz_8326",
+      "title": "Drei Spielkörbchen in Holzschatulle, Höchster Porzellanmanufaktur, 1760-65",
+      "author": null,
+      "year": null,
+      "publisher": "Landesmuseum Mainz (museum-digital)",
+      "url": "https://rlp.museum-digital.de/object/8326",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mainz_8163",
+      "title": "Réchaud mit bunten Vögeln, Höchster Porzellanmanufaktur, 1750-1755",
+      "author": null,
+      "year": null,
+      "publisher": "Landesmuseum Mainz (museum-digital)",
+      "url": "https://rlp.museum-digital.de/object/8163",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mainz_8274",
+      "title": "Schokoladenkanne mit Landschaft, Höchster Porzellanmanufaktur, um 1755",
+      "author": null,
+      "year": null,
+      "publisher": "Landesmuseum Mainz (museum-digital)",
+      "url": "https://rlp.museum-digital.de/object/8274",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mainz_8287",
+      "title": "Putto als Venus, Höchster Porzellanmanufaktur, vor 1770",
+      "author": null,
+      "year": null,
+      "publisher": "Landesmuseum Mainz (museum-digital)",
+      "url": "https://rlp.museum-digital.de/object/8287",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mainz_8124",
+      "title": "Platte mit bunter Szene und Streublumen in Gold, Höchster Porzellanmanufaktur",
+      "author": null,
+      "year": null,
+      "publisher": "Landesmuseum Mainz (museum-digital)",
+      "url": "https://rlp.museum-digital.de/object/8124",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mainz_8061",
+      "title": "Kakaotasse, Höchster Porzellanmanufaktur, 1765-70",
+      "author": null,
+      "year": null,
+      "publisher": "Landesmuseum Mainz (museum-digital)",
+      "url": "https://rlp.museum-digital.de/object/8061",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mainz_8218",
+      "title": "Neckerei, Höchster Porzellanmanufaktur, um 1775",
+      "author": null,
+      "year": null,
+      "publisher": "Landesmuseum Mainz (museum-digital)",
+      "url": "https://rlp.museum-digital.de/object/8218",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mainz_8030",
+      "title": "Koch, Höchster Porzellanmanufaktur, um 1765",
+      "author": null,
+      "year": null,
+      "publisher": "Landesmuseum Mainz (museum-digital)",
+      "url": "https://rlp.museum-digital.de/object/8030",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mainz_8090",
+      "title": "Mädchen mit Schirmmütze, Höchster Porzellanmanufaktur, um 1775",
+      "author": null,
+      "year": null,
+      "publisher": "Landesmuseum Mainz (museum-digital)",
+      "url": "https://rlp.museum-digital.de/object/8090",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mainz_8155",
+      "title": "Portraitmedaillon des Kurfürsten Emmerich Joseph von Breidbach-Bürresheim, Höchster Porzellanmanufaktur, 1770",
+      "author": null,
+      "year": null,
+      "publisher": "Landesmuseum Mainz (museum-digital)",
+      "url": "https://rlp.museum-digital.de/object/8155",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mainz_8070",
+      "title": "Knabe als Sultan (Kopie, Bock-Wallendorf, nach 1903)",
+      "author": null,
+      "year": null,
+      "publisher": "Landesmuseum Mainz (museum-digital)",
+      "url": "https://rlp.museum-digital.de/object/8070",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mainz_8096",
+      "title": "Knabe mit Vogelnest im Hut (Steingut, Damm; blaue Radmarke, blaues „D“)",
+      "author": null,
+      "year": null,
+      "publisher": "Landesmuseum Mainz (museum-digital)",
+      "url": "https://rlp.museum-digital.de/object/8096",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mainz_8075",
+      "title": "Knabe mit Vogelnest im Hut (Steingut, Damm; blaue Radmarke, Ritzzeichen 350)",
+      "author": null,
+      "year": null,
+      "publisher": "Landesmuseum Mainz (museum-digital)",
+      "url": "https://rlp.museum-digital.de/object/8075",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "theoldstuff_hoechst",
+      "title": "Hoechst marks",
+      "author": null,
+      "year": null,
+      "publisher": "The Old Stuff",
+      "url": "https://www.theoldstuff.com/en/porcelain-marks/category/404-hoechst-marks",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "theoldstuff_passau",
+      "title": "Passau marks",
+      "author": null,
+      "year": null,
+      "publisher": "The Old Stuff",
+      "url": "https://www.theoldstuff.com/en/porcelain-marks/category/474-passau-marks",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "heidelberg24_2022",
+      "title": "Seit über 270 Jahren in Betrieb: Traditionsunternehmen vor Insolvenz gerettet",
+      "author": "Daniel Hagen",
+      "year": 2022,
+      "publisher": "Heidelberg24",
+      "url": "https://www.heidelberg24.de/verbraucher/hoechster-porzellanmanufaktur-insolvenz-rettung-hochschule-gestaltung-offenbach-hessen-92000096.html",
+      "kind": "article",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "koleso-s-literami-zhivopistsa-na-fayanse",
+      "name_ru": "Колесо с буквами живописца на фаянсе",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "handwritten",
+      "colors": [
+        "black",
+        "red",
+        "brown",
+        "gray"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1746,
+      "year_to": 1758,
+      "is_approximate": true,
+      "period_text": "фаянсовый период, 1746 — 1758",
+      "confidence": "medium",
+      "placement_ru": "Под дном изделия, надглазурной краской. На вазе из собрания музея Виктории и Альберта колесо и полная подпись живописца написаны чёрным под основанием.",
+      "description_ru": "Марка хёхстского фаянса — того, что фабрика делала в первые годы, до фарфора и некоторое время рядом с ним. Это то же майнцское колесо о шести спицах, но написанное краской поверх оловянной глазури, и почти всегда рядом с ним стоит буква, монограмма или полная подпись расписчика. На предметах музея Виктории и Альберта колесо сопровождают «Z» (Филипп Цислер), «H» (Гесс), «AL» и полное имя «ADAM LUDWIG»; у Чафферса описаны инициалы Иоганна Цешингера, который иногда подписывался и целиком. Цвет знака случайный — чёрный, серый, красный, коричневый: писали той же краской, что была в работе. Буква рядом с колесом — знак живописца, а не фабрики.",
+      "dating_ru": "Колесо с буквами на фаянсе (толстый пористый черепок под белой непрозрачной глазурью) относит предмет к 1746–1758 годам: фарфора до 1750 года в Хёхсте не делали, а выпуск фаянса, по Цайсу, прекратили в 1758 году. Внутри этого промежутка помогает подпись: вазы Адама Людвига музей Виктории и Альберта датирует около 1749–1758 годов, предметы Цислера и Гесса — около 1750 года.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с колесом и буквой «D» на фигурах из Дамма: там «D» — первая буква места, фигуры сделаны в XIX веке из штейнгута по старым хёхстским формам, и знак написан синим. Чафферс описывает даммскую марку в той же статье о хёхстском фаянсе.",
+      "notes_ru": "Отдельных лет для фаянсовой марки справочники не дают; период выведен из двух фактов: конец выпуска фаянса в 1758 году (Цайс) и музейные датировки подписных предметов (V&A: около 1746–1750, около 1749–1758, около 1750). Музей пересматривал атрибуции: предметы с «Z» раньше приписывали Цешингеру (его знак — «IZ»), с 1968 года — Цислеру. Чафферс (1912) ошибочно относит основание фабрики к началу XVIII века.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "zais1887",
+          "locator": "с. 69, глава «Technologie»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Maas stellte 1758 die Fabrikation von Fayence gänzlich ein."
+        },
+        {
+          "source": "vam_o162002",
+          "locator": "Brief description; Marks and inscriptions: «Wheel with six spokes» — «In black»; «'ADAM LUDWIG'» — «In black under the base»",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Tin-glazed earthenware painted in colours. Painted by Adam Ludwig. German (Höchst), about 1749-58"
+        },
+        {
+          "source": "vam_o161458",
+          "locator": "Brief description; Marks and inscriptions: «A wheel and 'Z'» — «in grey enamel»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Butter dish with relief decoration, covered with a tin glaze and painted in colours. Painted by Philip Zisler. German, Höchst, about 1750."
+        },
+        {
+          "source": "vam_o161458",
+          "locator": "Object history",
+          "supports": [
+            "description"
+          ],
+          "quote": "Originally thought to have been painted by Johann Zeschinger whose mark is normally 'IZ'."
+        },
+        {
+          "source": "vam_o162178",
+          "locator": "Brief description; Marks and inscriptions: «A wheel and 'H'» — «in red»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Vase of buff earthenware covered with a tin glaze and painted with colours. Probably painted by Fredrich Hess. German (Hochst), c.1750."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 292, «Fayence — Höchst»",
+          "supports": [
+            "description"
+          ],
+          "quote": "The mark is a wheel of six spokes, taken from the arms of the Archbishop of Mayence, protector of the fabrique."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 292, там же",
+          "supports": [
+            "description"
+          ],
+          "quote": "An artist of the name of Zeschinger sometimes signed his name at length, but more frequently his initials only."
+        },
+        {
+          "source": "vam_o225075",
+          "locator": "Summary",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Prior to that date only faience was produced."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по Цайсу (1887, с. 69: фаянс до 1758) и по датировкам четырёх подписных предметов V&A (ок. 1746–1758); согласуются, но ни один источник не называет период самой марки — поэтому «средняя».",
+      "outside_active_years": null
+    },
+    {
+      "slug": "koleso-krasnoe-ili-purpurnoe-nadglazurnoe",
+      "name_ru": "Колесо железно-красное или пурпурное, надглазурное",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "handwritten",
+      "colors": [
+        "red",
+        "purple"
+      ],
+      "motifs": [],
+      "year_from": 1750,
+      "year_to": 1765,
+      "is_approximate": true,
+      "period_text": "около 1750 — середина 1760-х (время Гёльца и Мааса)",
+      "confidence": "high",
+      "placement_ru": "Под дном или под основанием фигуры, краской поверх глазури; рядом часто вдавлены или процарапаны буквы и цифры мастеров. На шоколаднице из музея Виктории и Альберта красное колесо написано на неглазурованном дне.",
+      "description_ru": "Колесо о шести спицах из герба Майнцского курфюршества, написанное от руки муфельной краской поверх глазури — железно-красной или пурпурной (Шнорр называет ещё чёрную и коричневую). Это марка первых полутора десятилетий хёхстского фарфора: её наносили вместе с росписью и закрепляли тем же обжигом, поэтому, как замечает Цайс, знак чуть выступает над поверхностью и ощущается пальцем — в отличие от позднего синего колеса, которое лежит под глазурью. Рисунок беглый и от предмета к предмету разный: обод и шесть спиц, иногда с намеченной ступицей; музей Виктории и Альберта описывает и вариант из двух концентрических окружностей со спицами.",
+      "dating_ru": "Красное или пурпурное колесо — признак раннего Хёхста. Цайс заметил, что такие марки встречаются главным образом при Гёльце и Маасе, то есть до 1765 года; каталог Баварского национального музея исходит из того, что цветные марки предшествуют синим. Музейные датировки это подтверждают: Майнц — 1750–1760 и 1760–1765, музей Виктории и Альберта — около 1755, 1755–1760, 1763–1766. Строгой границы нет: шоколадницу с красным колесом тот же музей относит к 1765–1775 годам, поэтому поздний декор при красной марке сам по себе не означает подделки.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Нижняя граница — начало выпуска фарфора в 1750 году (V&A), верхняя условна. Цайс (1887): красные и фиолетовые марки — главным образом при Гёльце и Маасе (Маас вёл фабрику до 1765 года, Шнорр). Шнорр (1912): с 1770 года марка почти исключительно синяя. Гофман (1908) формулирует первенство цветных марок осторожно («если верно, что…»). Выбивается из ряда шоколадница V&A C.61A-1929 с красным колесом, датированная около 1765–1775. Цайс отвергает старое мнение, будто цвет марки означал сорт изделия: в актах фабрики такого различия нет.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "zais1887",
+          "locator": "с. 107, глава «Stilistischer Entwicklungsgang…», абзац о марках",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Es will scheinen, dass die roten und violetten Porzellanmarken sich hauptsächlich unter Goltz und Maas vorfinden."
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 162, глава «Die Porzellanmanufaktur zu Höchst seit 1746»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Bis 1765 leitete der Pfandamtsassessor Johann Heinrich Maß die Fabrik auf eigene Rechnung."
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 163, абзац о марке",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Sie wurde mit dem Stempel eingedrückt, oder in Schwarz, Braun, Purpur, Eisenrot und Gold auf die Glasur gemalt. Seit 1770 erscheint sie fast ausschließlich in Unterglasurblau."
+        },
+        {
+          "source": "zais1887",
+          "locator": "с. 68, глава «Technologie»",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Diese letzteren Marken sind gleich der übrigen im Muffelofen eingebrannten Schmelzmalerei fühlbare Erhabenheiten."
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 172, примечание к № 860",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Wenn es richtig ist, dass die eisenroten, purpurnen etc. Radmarken zeitlich den Blaumarken vorausgehen, so müsste hier eben, wie so häufig, eine spätere Ausformung eines früher entstandenen Modells vorliegen."
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 168, № 834 (чайница)",
+          "supports": [
+            "years"
+          ],
+          "quote": "Um 1755. Marke (purpur): Rad"
+        },
+        {
+          "source": "vam_o334022",
+          "locator": "Brief description; Marks and inscriptions: «A wheel» — «In red»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Teapot and cover of hard-paste porcelain painted with enamels, Höchst porcelain factory, Höchst, ca. 1755."
+        },
+        {
+          "source": "vam_o333981",
+          "locator": "Brief description; Marks and inscriptions: «A wheel with six spokes» — «In purple»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Vase of hard-paste porcelain painted with enamels, Höchst porcelain factory, Höchst, 1755-1760."
+        },
+        {
+          "source": "vam_o307178",
+          "locator": "Brief description; Marks and inscriptions: «A wheel» — «In red»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Teacup and saucer of hard-paste porcelain painted with enamels and gilded, Höchst porcelain factory, painted by A.P. Oettner, Höchst, 1763-1766"
+        },
+        {
+          "source": "vam_o225075",
+          "locator": "Brief description; Marks and inscriptions: «wheel mark comprising two concentric circles with spokes» — «painted in red on the unglazed base of the chocolate pot»",
+          "supports": [
+            "dating",
+            "description",
+            "placement"
+          ],
+          "quote": "Chocolate pot and cover of hard-paste porcelain, painted with flower sprigs, made at the Höchst porcelain factory, near Frankfurt-am-Main, ca. 1765-1775."
+        },
+        {
+          "source": "mainz_8058",
+          "locator": "Beschreibung",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Höchster Porzellanmanufaktur 1750-1760 Bezeichnung unter dem Boden: Terrine: eisenrote Radmarke / Platte: eisenrote Radmarke, eingepresst \"H\" ,\"V\""
+        },
+        {
+          "source": "mainz_8326",
+          "locator": "Beschreibung",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Höchster Porzellanmanufaktur 1760-65 Drei Spielkörbchen aus Porzellan, farbig staffiert mit bunten Blumen. Eins der drei Porzellankörbchen ist unter dem Boden mit einer purpurnen Radmarke bezeichnet."
+        },
+        {
+          "source": "vam_o225075",
+          "locator": "Summary",
+          "supports": [
+            "years"
+          ],
+          "quote": "It was only when the chemist Johann Jacob Ringler (another escapee from Meissen) arrived at the factory in 1750 however, that porcelain started to be made at Höchst."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по Цайсу (1887, с. 107) и Шнорру (1912, с. 162–163) — archive.org, по шести датированным предметам V&A и Майнцского земельного музея (1750–1766): согласуются; один предмет V&A (ок. 1765–1775) выходит за верхнюю границу — отмечено в примечаниях.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "koleso-zolotom",
+      "name_ru": "Колесо золотом",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "handwritten",
+      "colors": [
+        "gold"
+      ],
+      "motifs": [],
+      "year_from": 1750,
+      "year_to": 1765,
+      "is_approximate": true,
+      "period_text": "1750-е — начало 1760-х",
+      "confidence": "medium",
+      "placement_ru": "Под дном, золотом поверх глазури; на предметах Майнцского музея рядом вдавлены знаки «N I» / «I N», у шоколадницы к колесу приписана буква «C».",
+      "description_ru": "То же шестиспицевое колесо, но написанное золотом поверх глазури и закреплённое муфельным обжигом вместе с позолотой предмета. У собирателей XIX века «золотая марка» считалась знаком высшего сорта: Чафферс ещё в 1912 году писал, что колесо ставили золотом, красным или синим «по качеству». Цайс, работавший с архивом фабрики, это отверг: о значении цвета в актах ничего нет, а золотое колесо нередко стоит на вещах рядового исполнения. Поэтому золото здесь — приём ранних лет, а не оценка изделия. От красной и пурпурной марок того же времени золотая отличается только материалом; форма колеса та же.",
+      "dating_ru": "Музейные предметы с золотым колесом относятся к первым десятилетиям фарфора: Майнцский земельный музей датирует их 1750–1755 и около 1755 года, у Шнорра золотая марка стоит на кувшине около 1760 года (парный к нему таз уже с синим колесом под глазурью). Позже, по Шнорру, марка почти всегда синяя. Точных границ источники не дают.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Период условный: он опирается на датированные предметы (Майнц: 1750–1755, около 1755; Шнорр: около 1760), а не на таблицу марок. Чафферс (1912): цвет марки — «according to the quality»; Цайс (1887) прямо возражает против такого толкования. В Майнцском музее золотое колесо есть и на большой вазе-попурри с подписью живописца Шёльхаммера — в описании музея она не датирована.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "mainz_8163",
+          "locator": "Beschreibung",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Höchster Porzellanmanufaktur 1750-1755 Bezeichnung unter dem Boden: goldene Radmarke, Preßmarke \"N I\", unter dem Kümpchen Preßmarke \"I N\""
+        },
+        {
+          "source": "mainz_8274",
+          "locator": "Beschreibung",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Höchster Porzellanmanufaktur um 1755 Bezeichnung unter dem Boden: goldene Radmarke und \"C\", Preßmarke \"N I\""
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 164 (к илл. 88: «Höchst, um 1760»)",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Die Kanne trägt die goldene, das Becken die unterglasurblaue Radmarke."
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 163, абзац о марке",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Sie wurde mit dem Stempel eingedrückt, oder in Schwarz, Braun, Purpur, Eisenrot und Gold auf die Glasur gemalt. Seit 1770 erscheint sie fast ausschließlich in Unterglasurblau."
+        },
+        {
+          "source": "zais1887",
+          "locator": "с. 107, абзац о марках",
+          "supports": [
+            "description"
+          ],
+          "quote": "In der That treffen wir dieses Zeichen öfters bei Stücken von untergeordneter Ausführung an, denen man auch vor hundert Jahren unmöglich einen höheren Wert beigemessen hat."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 504, «Porcelain — Höchst»",
+          "supports": [
+            "description"
+          ],
+          "quote": "This mark is a wheel, — the arms of the Archbishop of Mayence, — sometimes surmounted by a crown, in gold, red, or blue, according to the quality."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы — по двум предметам Майнцского земельного музея (1750–1755, ок. 1755) и по Шнорру (1912, с. 164: кувшин ок. 1760); источники не противоречат друг другу, но периода марки ни один не называет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "koleso-ottisk-v-masse",
+      "name_ru": "Колесо, оттиснутое в массе",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [],
+      "year_from": 1750,
+      "year_to": 1770,
+      "is_approximate": true,
+      "period_text": "1750-е — 1760-е",
+      "confidence": "medium",
+      "placement_ru": "Под дном, вдавлено штемпелем в сырую массу до обжига; встречается и одно, и вместе с написанной краской маркой — красной, пурпурной или синим колесом под курфюршеской шапкой.",
+      "description_ru": "Бесцветное колесо, вдавленное в массу штемпелем: его видно как неглубокий рельеф под глазурью. Цайс называет этот вариант первым в перечне — «бесцветная» марка наряду с синей, красной, фиолетовой и золотой; Шнорр и Бёртон с Хобсоном тоже упоминают оттиск. Оттиск мог быть единственным знаком, но часто его дополняли написанным колесом. Рядом с ним бывают вдавлены буквы: штемпель с колесом и литерами «I S» Цайс и вслед за ним Гофман связывают с формовщиком Йозефом Шнайдером, а одиночные буквы и цифры Цайс считал внутренними знаками мастеров и сортов массы. Это знаки цеха, а не датирующие надписи.",
+      "dating_ru": "Сам по себе оттиск даёт только общий ориентир — ранние десятилетия фарфора. Майнцский земельный музей датирует фигуры с одним вдавленным колесом временем до 1770 года; блюдо музея Виктории и Альберта с рельефным шестиспицевым колесом — около 1760 года; предметы со штемпелем «I S» в каталоге Баварского национального музея — около 1760 года. Если рядом есть написанная марка, датировать следует по ней.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Границы периода условны и выведены из музейных датировок (Майнц: «vor 1770»; V&A: около 1760; Гофман: около 1760); справочники лет для оттиска не дают — Бёртон и Хобсон указывают для всех видов марки общие 1746–1796. В записи V&A колесо описано как «in relief» — выпуклое, а не вдавленное; я отношу его сюда как бесцветную марку в массе, но это толкование. В описании Майнцского музея у блюда с синей шапочной маркой отдельно названа «eingepreßte Radmarke».",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "mainz_8287",
+          "locator": "Beschreibung",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Putto als Venus Höchster Porzellanmanufaktur vor 1770 Bezeichnung unter dem Boden: eingepresste Radmarke"
+        },
+        {
+          "source": "vam_o334322",
+          "locator": "Brief description; Marks and inscriptions: «A wheel with six spokes» — «In relief»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Dish of hard-paste porcelain painted with enamels, Höchst porcelain factory, Höchst, ca. 1760"
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 169, примечание к № 840",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Um 1760. — Die eingedrückte Marke I S bezieht sich auf den Modelleur Joseph Schneider"
+        },
+        {
+          "source": "zais1887",
+          "locator": "с. 106, абзац о марках",
+          "supports": [
+            "description"
+          ],
+          "quote": "Die Marke begegnet uns bei den Porzellanen sowohl farblos (in diesem Fall mit einem Stempel eingepresst), als in Blau (unter der Glasur gemalt), Rot, Violett und Gold."
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 35, таблица «German porcelain — Meissen, Ansbach, Höchst»",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Hochst 1746-96 p. in blue or colours, or impressed."
+        },
+        {
+          "source": "mainz_8124",
+          "locator": "Beschreibung",
+          "supports": [
+            "placement"
+          ],
+          "quote": "Bezeichnung unter dem Boden: unterglasurblaue Kurhutmarke, eingepreßte Radmarke, Preßmarke \"S\", \"I\""
+        }
+      ],
+      "clues": [],
+      "verification": "Годы — по датированным предметам Майнцского земельного музея (до 1770), V&A (ок. 1760) и каталога Гофмана (ок. 1760); согласуются между собой, но периода марки не называет ни один источник, а Бёртон и Хобсон дают только общие 1746–1796.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "koleso-sinee-podglazurnoe",
+      "name_ru": "Колесо синее, подглазурное",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [],
+      "year_from": 1760,
+      "year_to": 1796,
+      "is_approximate": true,
+      "period_text": "около 1760 — 1796; с 1770 года — почти единственная марка",
+      "confidence": "high",
+      "placement_ru": "Под дном посуды и под основанием фигур, синей краской под глазурью; рядом обычны процарапанные или вдавленные буквы и номера («IN», «N1», «No 95»).",
+      "description_ru": "Шестиспицевое майнцское колесо, написанное от руки синей краской по обожжённому на утель черепку и затем покрытое глазурью. Это главная и самая частая марка Хёхста: Цайс пишет, что на изделиях последних тридцати лет работы мануфактуры она стоит почти как правило, и объясняет это технологией — знак обжигали вместе с глазурью, без отдельного муфельного обжига. От ранних красных, пурпурных и золотых колёс её отличает не форма, а положение: синяя марка лежит под глазурью и на ощупь не чувствуется. Рисунок небрежный и разный — от ровного круга со спицами до нескольких быстрых штрихов; встречается колесо под курфюршеской шапкой (оно описано отдельно).",
+      "dating_ru": "Синее колесо указывает на вторую половину жизни мануфактуры. Самые ранние датированные предметы — около 1760 года (каталог Баварского национального музея), уверенно марка идёт с середины 1760-х: Майнц — 1765–1770, 1770–1775, около 1775; музей Виктории и Альберта — от 1766–1770 до около 1790 года. По Шнорру, с 1770 года другие варианты почти не встречаются, так что красное или золотое колесо на вещи в стиле 1780-х должно настораживать. Верхняя граница — закрытие в 1796 году. Внутри периода датируют по стилю и модели, сама марка не менялась.",
+      "fakes_ru": "Синее колесо стоит и на более поздних повторениях. По сведениям справочника The Old Stuff, фирма Dressel, Kister & Cie в Пассау, получив в начале XX века около 350 хёхстских форм, обычно ставила на фигуры хёхстское колесо, иногда с буквой «D» или епископским посохом. Такие фигуры — фарфор XX века, а не Хёхст XVIII века.",
+      "confusions_ru": "Чаще всего путают с Даммом. Фабрика в Дамме под Ашаффенбургом в XIX веке отливала хёхстские модели из штейнгута и ставила синее колесо с буквой «D»; по Цайсу, процарапанные на таких фигурках числа совпадают с номерами даммского прейскуранта. Буква есть не всегда: в Майнцском музее хранится даммская фигура «Мальчик с гнездом» только с синим колесом и процарапанным номером 350. Решает материал: в Хёхсте, как подчёркивает Цайс, фигур из штейнгута не делали — только фарфор.",
+      "notes_ru": "Начало периода источники определяют по-разному: Цайс (1887) — «последние тридцать лет мануфактуры», то есть примерно с 1766 года; Шнорр (1912) — «с 1770 года почти исключительно»; в каталоге Гофмана (1908) синее колесо есть уже на предметах около 1760 года; Шнорр воспроизводит таз около 1760 года с подглазурной маркой. Нижняя граница 1760 поэтому условна. Чафферс называет годом конца 1794-й, Шнорр и Цайс — 1796-й. О Дамме: Майнцский музей — фабрика 1827–1884; Цайс — основана около 1840; Гофман датирует даммские фигуры 1840–1850; V&A датирует свою «Гебу» с «D» над колесом около 1830 года.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "schnorr1912",
+          "locator": "с. 163, абзац о марке",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Sie wurde mit dem Stempel eingedrückt, oder in Schwarz, Braun, Purpur, Eisenrot und Gold auf die Glasur gemalt. Seit 1770 erscheint sie fast ausschließlich in Unterglasurblau."
+        },
+        {
+          "source": "zais1887",
+          "locator": "с. 106, абзац о марках",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "In der Regel findet man — sicher bei Erzeugnissen, die stilistisch den letzten dreissig Jahren der Manufaktur angehören — die blaue Marke."
+        },
+        {
+          "source": "zais1887",
+          "locator": "с. 68, глава «Technologie»",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Auch die blauen Marken, bei uns das Mainzer Rad, sind unter der Glasur aufgetragen"
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 162",
+          "supports": [
+            "years"
+          ],
+          "quote": "1796 wurde der Betrieb eingestellt."
+        },
+        {
+          "source": "vam_o209587",
+          "locator": "Summary; Marks and inscriptions: «wheel mark» — «painted in blue under base»; дата записи: ca. 1766-1770",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "This group, completed by 1766, was accompanied by a series of individual figures of Chinese children and musicians, among which is this figure playing the cymbals."
+        },
+        {
+          "source": "vam_o334336",
+          "locator": "Brief description; Marks and inscriptions: «A wheel» — «In blue»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Teacup and saucer of hard-paste porcelain painted with enamels, Höchst porcelain factory, Höchst, ca. 1790."
+        },
+        {
+          "source": "mainz_8061",
+          "locator": "Beschreibung",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Höchster Porzellanmanufaktur 1765-70 Bezeichnung unter dem Boden: beide Teile: unterglasurblaue Radmarke"
+        },
+        {
+          "source": "mainz_8218",
+          "locator": "Beschreibung",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Höchster Porzellanmanufaktur um 1775 Bezeichnung unter dem Boden: unterglasurblaue Radmarke, Ritzzeichen \"No 95\" \"MG\""
+        },
+        {
+          "source": "zais1887",
+          "locator": "с. 109",
+          "supports": [
+            "description"
+          ],
+          "quote": "aus den alten Formen in Steingut — einer Masse, die Höchst für figürliche Arbeiten nicht kannte — verfertigt wurden, tragen neben dem Rad ein D."
+        },
+        {
+          "source": "mainz_8096",
+          "locator": "Beschreibung",
+          "supports": [
+            "description"
+          ],
+          "quote": "Bezeichnung unter dem Boden: blaue Radmarke, blaues \"D\""
+        },
+        {
+          "source": "mainz_8075",
+          "locator": "Beschreibung",
+          "supports": [
+            "description"
+          ],
+          "quote": "Bezeichnung unter dem Boden: blaue Radmarke, Ritzzeichen 350"
+        },
+        {
+          "source": "vam_o160418",
+          "locator": "Brief description; Marks and inscriptions: «'D' over a wheel» — «Painted in blue»",
+          "supports": [
+            "description"
+          ],
+          "quote": "Figure of Hebe, after a Höchst porcelain model, made in Damm near Aschaffenburg, about 1830, cream-coloured earthenware painted in enamel colours"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 505, «Porcelain — Höchst»",
+          "supports": [
+            "description"
+          ],
+          "quote": "The wheel is sometimes accompanied by the letter D. in blue ; these are generally figures, the heads of which are rather large in proportion to their bodies, and are the work of a potter of later period"
+        },
+        {
+          "source": "theoldstuff_passau",
+          "locator": "вводный текст страницы",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "The porcelain figurines based on it were generally marked with the Höchst wheel (sometimes in connection with the letter \"D\" or a bishop's crook)."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по Шнорру (1912, с. 162–163) и Цайсу (1887, с. 106) — archive.org, и по датированным предметам V&A (1766–1790) и Майнцского земельного музея (1765–1775): согласны в том, что это марка 1760-х — 1796 годов; расходится только начало (ок. 1760 / ок. 1766 / «с 1770 почти исключительно»).",
+      "outside_active_years": null
+    },
+    {
+      "slug": "koleso-pod-kurfyursheskoy-shapkoy",
+      "name_ru": "Колесо под курфюршеской шапкой",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "crown"
+      ],
+      "year_from": 1765,
+      "year_to": 1775,
+      "is_approximate": true,
+      "period_text": "около 1765 — 1775; отдельные предметы музеи датируют около 1760 года",
+      "confidence": "medium",
+      "placement_ru": "Под дном посуды и под основанием фигур, синей краской под глазурью; рядом встречаются процарапанные знаки («HM», «SI», «B») и вдавленное колесо.",
+      "description_ru": "Синее подглазурное колесо, над которым нарисована курфюршеская шапка — головной убор майнцского курфюрста-архиепископа из его герба. В немецкой литературе марку зовут Kurhutmarke, в каталоге Баварского национального музея — «колесо с короной», у Чафферса — колесо, «иногда увенчанное короной»; английские музейные описания называют её и короной, и шапкой курфюрста, а в одной записи музея Виктории и Альберта верх знака прочитан как крест. Рисунок маленький и беглый, шапка часто сводится к дуге с крестиком. От обычного синего колеса марка отличается только этой надстройкой и встречается заметно реже: по Чафферсу, обычно колесо ставили без короны.",
+      "dating_ru": "Музейные предметы с этой маркой собраны вокруг 1765–1775 годов: Майнцский земельный музей — около 1765, 1765–1770, 1770 (портретный медальон курфюрста Эммериха Иосифа), около 1775; музей Виктории и Альберта — около 1765, 1770, 1775; каталог Баварского национального музея — около 1770 и около 1775. Для моделей более раннего времени музей оговаривает, что отливка поздняя («около 1760, отливка 1765–1770»). Два предмета музея Виктории и Альберта датированы около 1760 и 1760–1765 годов, так что начало периода размыто.",
+      "fakes_ru": "Шапочную марку повторяли. В Майнцском земельном музее хранится «Мальчик-султан» с подглазурной синей шапочной маркой, который по устройству основания отнесён к мануфактуре Бок-Валлендорф в Тюрингии и сделан после 1903 года. Марка сама по себе подлинности не доказывает — смотреть нужно массу, основание и качество лепки.",
+      "confusions_ru": null,
+      "notes_ru": "Ни один из открытых источников не называет годы марки прямо; период 1765–1775 выведен из датировок двух десятков музейных предметов (Майнц, V&A, Баварский национальный музей). В справочнике The Old Stuff есть марка с подписью «Hoechst 1765 - 1778», но без описания, и уверенно соотнести её с шапочной нельзя. Шнорр (1912) упоминает шапку без дат: колесо бывает «одно или вместе с курфюршеской шапкой». Чафферс относил корону и цвет к «качеству» — это мнение опровергнуто Цайсом.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "mainz_8030",
+          "locator": "Beschreibung",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Koch Höchster Porzellanmanufaktur um 1765 Bezeichnung unter dem Boden: unterglasurblaue Kurhutmarke"
+        },
+        {
+          "source": "mainz_8090",
+          "locator": "Beschreibung",
+          "supports": [
+            "years"
+          ],
+          "quote": "Mädchen mit Schirmmütze Höchster Porzellanmanufaktur um 1775 Bezeichnung unter dem Boden: unterglasurblaue Kurhutmarke"
+        },
+        {
+          "source": "mainz_8155",
+          "locator": "Beschreibung",
+          "supports": [
+            "years"
+          ],
+          "quote": "Höchster Porzellanmanufaktur 1770 Bezeichnung unter dem Boden: unterglasurblaue Kurhutmarke"
+        },
+        {
+          "source": "vam_o334332",
+          "locator": "Brief description; Marks and inscriptions: «A wheel under an Electoral Hat» — «In blue»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Teapot of hard-paste porcelain painted with enamels and gilded, Höchst porcelain factory, Höchst, ca. 1770."
+        },
+        {
+          "source": "vam_o307126",
+          "locator": "Brief description; Marks and inscriptions: «A wheel under an Electoral Hat» — «In underglaze blue»",
+          "supports": [
+            "dating",
+            "description"
+          ],
+          "quote": "Cruet bottle and cover of hard-paste porcelain painted with enamels and gilded, Höchst porcelain factory, Höchst, ca. 1760."
+        },
+        {
+          "source": "hofmann1908",
+          "locator": "с. 170, № 852 (десертная тарелка)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Um 1775. Marke (blau): Rad mit Krone"
+        },
+        {
+          "source": "schnorr1912",
+          "locator": "с. 163, абзац о марке",
+          "supports": [
+            "description"
+          ],
+          "quote": "Die Marke der Höchster Manufaktur, das sechsspeichige Rad aus dem Kurmainzischen Wappen, kommt allein oder in Verbindung mit dem Kurhut vor."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 504, «Porcelain — Höchst»",
+          "supports": [
+            "description"
+          ],
+          "quote": "This mark is a wheel, — the arms of the Archbishop of Mayence, — sometimes surmounted by a crown, in gold, red, or blue, according to the quality."
+        },
+        {
+          "source": "mainz_8070",
+          "locator": "Beschreibung",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Die Figur muß aufgrund der Art der Grasnarbe (Stein-, Erdkanten) und besonders auch der Sockelunterseite (ohne Loch) der Manufaktur Bock-Wallendorf /Thüringen zugeschrieben werden."
+        },
+        {
+          "source": "mainz_8070",
+          "locator": "Beschreibung",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Die Figur ist daher nach 1903 entstanden."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы — по датированным предметам Майнцского земельного музея (ок. 1765 — ок. 1775), V&A (ок. 1760 — ок. 1775) и каталога Гофмана (ок. 1770, ок. 1775); ядро 1765–1775 совпадает на трёх сайтах, но прямого указания лет марки нет, а два предмета V&A раньше — поэтому «средняя».",
+      "outside_active_years": null
+    },
+    {
+      "slug": "koleso-nad-nadpisyu-hochst-poslevoennoe",
+      "name_ru": "Колесо над надписью «HÖCHST», послевоенное",
+      "inscription_text": "HÖCHST",
+      "inscription_translation_ru": "Хёхст — название места и мануфактуры",
+      "inscription_translit": "Хёхст",
+      "mark_type": null,
+      "colors": [
+        "blue"
+      ],
+      "motifs": [],
+      "year_from": 1947,
+      "year_to": 1964,
+      "is_approximate": false,
+      "period_text": "1947 — 1964",
+      "confidence": "low",
+      "placement_ru": null,
+      "description_ru": "Марка возрождённой мануфактуры: шестиспицевое колесо, а под ним название «HÖCHST» прописными буквами. На снимке в справочнике The Old Stuff знак синий, колесо залито цветом между спицами и нарисовано довольно грубо, буквы надписи широкие, с засечками; точки над «O» на этом снимке не читаются. Главное отличие от марок XVIII века — слово под колесом: старая мануфактура названия не писала никогда, на её изделиях стоит только колесо, иногда с шапкой курфюрста или с буквами мастеров. Поэтому предмет с колесом и словом «HÖCHST» — работа предприятия, заново созданного в 1947 году, пусть даже по старой модели.",
+      "dating_ru": "По справочнику The Old Stuff, этот вариант служил с 1947 по 1964 год — от возрождения предприятия до перерыва в его работе (в 1963 году фирму закрыли, через два года производство возобновили), после чего появился знак с более строгим рисунком. Других источников с годами этой марки найти не удалось, поэтому датировку следует считать предварительной.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Единственный источник лет — вторичный справочник The Old Stuff (подпись к снимку «Wheel Hoechst 1947 - 1964 mark»); описание сделано по этому снимку. Год возрождения (1947) подтверждает и статья Heidelberg24. Способ нанесения источник не называет, поэтому тип марки не указан. Сайт мануфактуры при сборе сведений был недоступен, музейных описаний послевоенных марок не найдено.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "theoldstuff_hoechst",
+          "locator": "подпись к снимку марки",
+          "supports": [
+            "years",
+            "description",
+            "inscription"
+          ],
+          "quote": "Wheel Hoechst 1947 - 1964 mark"
+        },
+        {
+          "source": "theoldstuff_hoechst",
+          "locator": "вводный текст страницы",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "In 1947 the the Höchst company was revived with a production facility located in Frankfurt-Sossenheim. In 1963 the company was again closed but two years later production was resumed."
+        },
+        {
+          "source": "heidelberg24_2022",
+          "locator": "раздел «Die Geschichte hinter dem Unternehmen»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Erst 1947 – also fast genau 200 Jahre nach der ersten Gründung – wird das Unternehmen noch einmal zum Leben erweckt."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы взяты из одного вторичного источника (The Old Stuff); год начала согласуется с датой возрождения 1947 (Heidelberg24), год конца — с перерывом 1963–1965 в том же справочнике. Независимого подтверждения нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "koleso-nad-nadpisyu-hochst-sovremennoe",
+      "name_ru": "Колесо над надписью «HÖCHST», современное",
+      "inscription_text": "HÖCHST",
+      "inscription_translation_ru": "Хёхст — название места и мануфактуры",
+      "inscription_translit": "Хёхст",
+      "mark_type": null,
+      "colors": [
+        "blue"
+      ],
+      "motifs": [],
+      "year_from": 1965,
+      "year_to": null,
+      "is_approximate": false,
+      "period_text": "с 1965 года",
+      "confidence": "low",
+      "placement_ru": null,
+      "description_ru": "Современная марка мануфактуры: аккуратное синее колесо о шести спицах — тонкий ровный обод и прямые спицы без заливки — и под ним слово «HÖCHST» ровным шрифтом с засечками, с двумя точками над «O». Так знак выглядит на снимке в справочнике The Old Stuff. От послевоенного варианта 1947–1964 годов его отличают чёткий, словно вычерченный рисунок и хорошо читаемый умлаут; от марок XVIII века — и надпись, которой на старом Хёхсте не было, и сама правильность круга: старые колёса писали кистью от руки, и двух одинаковых среди них нет. В том же справочнике показаны и отдельные марки декоров и юбилейных серий 1980–1990-х годов; здесь они не описаны.",
+      "dating_ru": "По справочнику The Old Stuff, знак в ходу с 1965 года, когда после двухлетнего перерыва производство возобновили. Более дробной датировки внутри этого периода открытые источники не дают; уточнять время приходится по декору и сопроводительным надписям серии.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Единственный источник — вторичный справочник The Old Stuff (подпись «Hoechst wheel mark used since 1965»); описание сделано по его снимку. Используется ли знак без изменений сейчас, после несостоятельности 2022 года и передачи дела Высшей школе дизайна в Оффенбахе, проверить не удалось. Способ нанесения источник не называет, поэтому тип марки не указан. Сайт мануфактуры при сборе сведений был недоступен, музейных описаний послевоенных марок не найдено.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "theoldstuff_hoechst",
+          "locator": "подпись к снимку марки",
+          "supports": [
+            "years",
+            "description",
+            "inscription"
+          ],
+          "quote": "Hoechst wheel mark used since 1965"
+        },
+        {
+          "source": "theoldstuff_hoechst",
+          "locator": "вводный текст страницы",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "In 1963 the company was again closed but two years later production was resumed."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы взяты из одного вторичного источника (The Old Stuff); начало согласуется с возобновлением производства через два года после закрытия 1963 года в том же источнике. Независимого подтверждения нет.",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}
