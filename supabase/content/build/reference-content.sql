@@ -1490,6 +1490,1079 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 
 Проверка: Независимая проверка годов (2026-12-08): 1945–1947; источники проверяющего: antique-marks.com, meidabank.de. Оба источника — вторичные справочники; музейного или официального подтверждения не найдено (на сайте мануфактуры и в её брошюре этот вариант не упомянут). antique-marks называет элемент «crescent» (полумесяц), meidabank — «bow» (дуга).' from ins;
 
+-- ==== marks/lv/riga.json
+
+-- Фабрика riga
+
+insert into makers (slug, name_ru, kind, name_original, country_code, city, active_from, active_to, show_in_store)
+values ('riga', 'Рижский фарфоровый завод (бывш. Кузнецова)', 'factory'::maker_kind, 'Rīgas porcelāna rūpnīca', 'LV', 'Рига', 1920, 1997, false)
+on conflict (slug) do nothing;
+
+update makers set name_original = coalesce(name_original, 'Rīgas porcelāna rūpnīca'), country_code = coalesce(country_code, 'LV'), city = coalesce(city, 'Рига'), active_from = coalesce(active_from, 1920), active_to = coalesce(active_to, 1997) where slug = 'riga';
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Rīgas porcelāns', 'Ingunda Šperberga, Ilgars Grosvalds', 2016, 'Rīgas Tehniskā universitāte, «Humanitārās un sociālās zinātnes» (The Humanities and Social Science. History of Science and Higher Education), 2016/26, с. 25–35', 'https://ortus.rtu.lv/science/en/publications/23738', 'article'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://ortus.rtu.lv/science/en/publications/23738');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Smalkkeramikas ražošana Latvijā (1944–1990)', 'Ilgars Grosvalds, Uldis Alksnis', 2010, 'Rīgas Tehniskā universitāte, Scientific Journal of Riga Technical University, The Humanities and Social Science. History of Science and Higher Education, vol. 16', 'https://ortus.rtu.lv/science/en/publications/8969', 'article'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://ortus.rtu.lv/science/en/publications/8969');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'White and painted Riga porcelain from 1950s–1960s (выставка 6.10.2023 – 11.02.2024)', null, 2023, 'Eesti Tarbekunsti- ja Disainimuuseum (Эстонский музей прикладного искусства и дизайна)', 'https://www.etdm.ee/en/naitused/white-and-painted-riga-porcelain-from-1950s-1960s', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.etdm.ee/en/naitused/white-and-painted-riga-porcelain-from-1950s-1960s');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Riga Porcelain Museum — About us', null, null, 'Rīgas Porcelāna muzejs', 'https://porcelanamuzejs.riga.lv/en/about-us/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://porcelanamuzejs.riga.lv/en/about-us/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Unique china sets from Peter Avens’ private collection', null, null, 'Rīgas Porcelāna muzejs', 'https://porcelanamuzejs.riga.lv/en/news/unique-china-sets-from-peter-avens%e2%80%99-private-collection-/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://porcelanamuzejs.riga.lv/en/news/unique-china-sets-from-peter-avens%e2%80%99-private-collection-/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Riga porcelain marks', 'Mārtiņš Batrags', null, 'rigasporcelans.lv — сайт коллекционера рижского фарфора', 'https://www.rigasporcelans.lv/useful-information/porcelain-marks/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.rigasporcelans.lv/useful-information/porcelain-marks/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select '446 Riga marks (страница 1)', null, null, 'The Old Stuff — справочник клейм', 'https://www.theoldstuff.com/en/porcelain-marks/123-porcelain-and-pottery-marks/446-riga-marks', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/123-porcelain-and-pottery-marks/446-riga-marks');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select '446 Riga marks (страница 2)', null, null, 'The Old Stuff — справочник клейм', 'https://www.theoldstuff.com/en/porcelain-marks/123-porcelain-and-pottery-marks/446-riga-marks?start=20', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/123-porcelain-and-pottery-marks/446-riga-marks?start=20');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Kuznetsov porcelain', null, null, 'Antonia — антикварный магазин, Рига', 'https://www.antonia.lv/en/porcelain/kuznetsov-porcelain/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.antonia.lv/en/porcelain/kuznetsov-porcelain/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Kuzņecova porcelāna fabrika Latvijā', 'Ginta Elksne', null, 'Rīgas Porcelāna muzejs; публикация на keramikaskarte.lv', 'https://www.keramikaskarte.lv/sites/default/files/2025-12/Ginta_Elksne_Kuznecova_porcelana_%20fabrika_Latvija.pdf', 'article'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.keramikaskarte.lv/sites/default/files/2025-12/Ginta_Elksne_Kuznecova_porcelana_%20fabrika_Latvija.pdf');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Porcelāna markas', null, null, 'rigasporcelans.lv (латышская версия страницы)', 'https://www.rigasporcelans.lv/informacija/zimogi/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.rigasporcelans.lv/informacija/zimogi/');
+
+with ins as (
+insert into maker_reference_texts (maker_id, body_ru) select (select id from makers where slug = 'riga'), '## Истоки: рижская фабрика Кузнецовых
+Фарфоровое производство в Риге начали Кузнецовы: в 1841 году на окраине города, у Дрейлинмуйжи, Сидор Терентьевич Кузнецов основал фабрику, которую рижские историки техники считают первой фарфоровой мануфактурой Латвии. До Первой мировой войны она входила в империю Товарищества М. С. Кузнецова; марки этого времени — с двуглавым орлом и надписью «в Риге» — описаны в статье о Товариществе.
+
+## Латвийская фирма «М. С. Кузнецов» (1920–1940)
+Во время войны корпуса фабрики были разрушены, оборудование вывезено. После мира между Латвией и Советской Россией часть семьи Кузнецовых вернулась в Ригу, и 1 октября 1920 года фабрика на Московской улице снова начала выпуск. В 1922 году оформили фирму «М. С. Кузнецов», руководили ею члены семьи. Кризис 1929–1933 годов ударил по сбыту; после убыточного 1933 года часть акций продали Мартиньшу Калниньшу, руководителю химического производства,, и предприятие стало акционерным обществом «M. S. Kuzņecovs. Porcelāna, fajansa un mālu izstrādājumu fabrika». К оформлению изделий привлекли латышских художников — Романа Суту, Яниса Кугу, Екаба Бине и других; стенд фабрики получил Гран-при на всемирных выставках в Брюсселе (1935) и Париже (1937). Марки этих лет — латиницей, с названием Риги или Латвии.
+
+## Национализация и война (1940–1945)
+После установления советской власти все фарфоровые фабрики национализировали; бывшее предприятие Кузнецовых получило название «Sarkanā zvaigzne» («Красная звезда»). Многих членов семьи Кузнецовых репрессировали. При немецкой оккупации 1941–1944 годов обе рижские фабрики — бывшая Кузнецова и бывшая Йессена — назывались «Rīgas keramikas fabrika».
+
+## Рижский фарфоро-фаянсовый завод (1946–1968)
+После войны производство на Московской улице, 257, восстановили, и в 1946 году предприятие назвали Рижским фарфоро-фаянсовым заводом. Отдельно работала бывшая фабрика Йессена в Милгрависе — Рижский фарфоровый завод; в 1953 году там создали художественную лабораторию во главе с Зиной Улсте. В сентябре 1963 года оба завода объединили в одно предприятие под именем фарфоро-фаянсового, и бывшая фабрика Йессена стала его вторым участком.
+
+## Рижский фарфоровый завод (1968–1997)
+В 1968 году выпуск фаянса прекратили, и завод переименовали в Рижский фарфоровый завод (Rīgas porcelāna rūpnīca, RPR). В 1991 году его разделили: участок на Московской улице отошёл латвийско-швейцарскому совместному предприятию «Latvpotik», участок на улице Ледургас — акционерному обществу «Rīgas porcelāns». В 1997 году предприятие закрыли. Заводскую коллекцию удалось сохранить: на её основе в 2001 году открылся Рижский музей фарфора, где большая часть собрания — изделия завода 1950–1990-х годов.'
+where (select id from makers where slug = 'riga') is not null on conflict (maker_id) do nothing
+returning maker_id)
+insert into maker_sources (maker_id, source_id, locator, supports)
+select ins.maker_id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://ortus.rtu.lv/science/en/publications/23738' order by created_at, id limit 1), 'аннотация (Kopsavilkums); раздел IV.A «Kuzņecovu Rīgas porcelāna un fajansa fabrika»; раздел V.A; раздел V.C; раздел V.A, о выставках 1935 и 1937 гг.; раздел VI, вступление; раздел VI.A; раздел VI.C; раздел VI.C, конец; раздел VI.D; раздел VI.D, конец', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://ortus.rtu.lv/science/en/publications/8969' order by created_at, id limit 1), 'раздел «Rīgas porcelāna (bij. Jesena) rūpnīcas (1945-1963)»; раздел «Porcelāns»', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://www.etdm.ee/en/naitused/white-and-painted-riga-porcelain-from-1950s-1960s' order by created_at, id limit 1), 'текст выставки', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://porcelanamuzejs.riga.lv/en/news/unique-china-sets-from-peter-avens%e2%80%99-private-collection-/' order by created_at, id limit 1), 'подпись к фото сервиза «Труд и отдых»', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://porcelanamuzejs.riga.lv/en/about-us/' order by created_at, id limit 1), 'раздел о музее; раздел о коллекции', array['history']::text[])
+) as v (source_id, locator, supports)
+on conflict (maker_id, source_id) do nothing;
+
+-- Марка riga/sab-ms-kuznecov-riga-1920-1933
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'riga'), 'sab-ms-kuznecov-riga-1920-1933', 'Овальная или круглая печать «Sab. M.S. Kuznecov Rigā»', 'Sab. M.S. KUZNECOV RIGĀ', '«Sab. М. С. Кузнецов в Риге»; Rigā — латышская форма «в Риге», Sab., по-видимому, сокращение латышского sabiedrība («общество, компания»)', null, null,
+  array['red', 'blue']::text[], array['text_only']::text[], 1920, 1933, '1920-е — начало 1930-х годов', true, 'low'::confidence_level,
+  'На дне изделия; источники места нанесения отдельно не описывают, на снимках коллекционеров марка стоит в центре донца.', 'Чисто шрифтовая марка без герба: два вложенных овала (встречается и круглый вариант), во внутреннем — слово RIGĀ, по внешнему кольцу — «Sab.» сверху и «M.S. KUZNECOV» снизу, по бокам — маленькие звёздочки или точки. Надпись латиницей и по-латышски: Rigā — местный падеж, «в Риге». Это марка рижской фабрики, восстановленной Кузнецовыми после Первой мировой войны уже в независимой Латвии, когда российское Товарищество перестало существовать. От дореволюционных рижских марок Кузнецова её отличают отсутствие двуглавого орла и латышское написание; от марок середины 1930-х — отсутствие петли с числом 1812 и слова LATVIJĀ. Известна красной и синей.', 'Марка указывает на межвоенную латвийскую фирму Кузнецовых: фабрика снова заработала 1 октября 1920 г., фирма «М. С. Кузнецов» оформлена в 1922 г., а после кризиса 1933 г. её преобразовали в акционерное общество с новым названием. Поэтому предмет с этой маркой относят к 1920-м — началу 1930-х годов; точные границы употребления известны только по справочникам коллекционеров.', null, 'Близкая по рисунку марка с надписью «T-wo M.S. Kusnezow Riga» относится к тому же периоду, но написана иначе (см. соседнюю марку).', 'Годы марки (1920–1933) даёт только справочник The Old Stuff; там же круглый синий вариант датирован осторожнее — «ca. 1920s – 1930s». Границы периода подтверждает статья И. Шперберги и И. Гросвалдса (РТУ, 2016): возобновление производства 1.10.1920, фирма 1922 г., преобразование в акционерное общество после убыточного 1933 г. Расшифровка «Sab.» как sabiedrība — наше прочтение, в источниках не дана. Antonia (антикварный магазин) пишет, что часть акций продана М. Калниньшу в 1932 г., статья РТУ — после 1933 г.', 10, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/123-porcelain-and-pottery-marks/446-riga-marks?start=20' order by created_at, id limit 1), 'клеймо «Sab. mark», подпись к фото; клеймо «Kuznecov mark» (синий круглый вариант), подпись к фото', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://ortus.rtu.lv/science/en/publications/23738' order by created_at, id limit 1), 'раздел V.A «Kuzņecova porcelāna un fajansa fabrika» (1920–1944); раздел V.A; раздел V.A, о преобразовании фирмы', array['dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— 446 Riga marks (страница 2), клеймо «Sab. mark», подпись к фото [years, inscription, description]: «Sab. M.S. Kuznecov Riga 1920 - 1933 mark»
+— 446 Riga marks (страница 2), клеймо «Kuznecov mark» (синий круглый вариант), подпись к фото [years, description]: «Sab. M.S. Kuznecov Riga ca. 1920s - 1930s mark»
+— Rīgas porcelāns, раздел V.A «Kuzņecova porcelāna un fajansa fabrika» (1920–1944) [dating]: «1920. gada 1. oktobrī fabrika atsāka produkcijas ražošanu.»
+— Rīgas porcelāns, раздел V.A [dating]: «1922. gadā izveidoja M. S. Kuzņecova firmu.»
+— Rīgas porcelāns, раздел V.A, о преобразовании фирмы [dating]: «Uzņēmumu pārveidoja par akciju sabiedrību “M. S. Kuzņecovs. Porcelāna, fajansa un mālu izstrādājumu fabrika”.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1920–1933; источники проверяющего: theoldstuff.com, porcelanamuzejs.riga.lv (косвенно). Совпало с The Old Stuff (единственный источник лет). Рижский музей фарфора называет акционерное общество «M. S. Kuznecovs» 1934–1940 гг. — это согласуется с концом периода прежнего названия.' from ins;
+
+-- Марка riga/t-wo-ms-kusnezow-riga-1920-1933
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'riga'), 't-wo-ms-kusnezow-riga-1920-1933', 'Печать «T-wo M.S. Kusnezow Riga»', 'T-wo M.S. KUSNEZOW Riga', '«Т-во М. С. Кузнецов, Рига»; T-wo — по-видимому, латинская передача русского сокращения «Т-во» (товарищество), фамилия в немецком написании Kusnezow', null, null,
+  array['red']::text[], array['text_only']::text[], 1920, 1933, '1920-е — начало 1930-х годов', true, 'low'::confidence_level,
+  'На дне изделия; отдельного описания места в источниках нет.', 'Шрифтовая марка того же устройства, что и «Sab. M.S. Kuznecov Rigā»: овал или круг из двух колец, в центре — Riga, по кольцу — «T-wo» сверху и «M.S. KUSNEZOW» снизу, по бокам — звёздочки или точки. Отличие — в языке надписи: вместо латышского «Sab.» и написания Kuznecov здесь сокращение T-wo и фамилия в немецкой транслитерации Kusnezow, а название города без латышского окончания. Двуглавого орла, как на дореволюционных рижских марках Товарищества, нет. На известных снимках марка красная или рыжевато-красная.', 'Как и марка с «Sab.», указывает на латвийскую фирму Кузнецовых 1920-х — начала 1930-х годов: после 1933 г. фирма стала акционерным обществом «M. S. Kuzņecovs», и на марках появилось латышское «Kuzņecovs Latvijā». Какая из двух шрифтовых марок раньше, источники не говорят.', null, 'Не путать с дореволюционной маркой «Т-ва М. С. Кузнецова в Риге» (1889–1917): у той есть двуглавый орёл и кириллическая надпись.', 'Годы (1920–1933, для круглого варианта — ca. 1920s–1930s) даёт только The Old Stuff. Расшифровка «T-wo» — наше прочтение. Рамки периода фирмы — по статье РТУ 2016. «T-wo» (товарищество) — форма прежнего, дореволюционного названия дела Кузнецовых; не исключено, что марка ставилась и до 1918 г.', 20, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/123-porcelain-and-pottery-marks/446-riga-marks?start=20' order by created_at, id limit 1), 'клеймо «Kusnezow mark» (овальный вариант), подпись к фото; клеймо «Kusnezow mark» (круглый вариант), подпись к фото', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://ortus.rtu.lv/science/en/publications/23738' order by created_at, id limit 1), 'раздел V.A «Kuzņecova porcelāna un fajansa fabrika» (1920–1944); раздел V.A, о преобразовании фирмы', array['dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— 446 Riga marks (страница 2), клеймо «Kusnezow mark» (овальный вариант), подпись к фото [years, inscription, description]: «T-wo M.S. Kusnezow Riga 1920 - 1933 mark»
+— 446 Riga marks (страница 2), клеймо «Kusnezow mark» (круглый вариант), подпись к фото [years, description]: «T-wo M.S. Kusnezow Riga ca. 1920s - 1930s mark»
+— Rīgas porcelāns, раздел V.A «Kuzņecova porcelāna un fajansa fabrika» (1920–1944) [dating]: «1920. gada 1. oktobrī fabrika atsāka produkcijas ražošanu.»
+— Rīgas porcelāns, раздел V.A, о преобразовании фирмы [dating]: «Uzņēmumu pārveidoja par akciju sabiedrību “M. S. Kuzņecovs. Porcelāna, fajansa un mālu izstrādājumu fabrika”.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1920–1933; источники проверяющего: theoldstuff.com. Совпало с The Old Stuff (там же вторая подпись «ca. 1920s - 1930s»); других источников нет. «T-wo» (товарищество) не исключает, что марка дореволюционная.' from ins;
+
+-- Марка riga/kuznecovs-latvija-1812-1934-1940
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'riga'), 'kuznecovs-latvija-1812-1934-1940', 'Петля с числом 1812 и надпись «Kuzņecovs Latvijā»', '18 12 KUZŅECOVS LATVIJĀ', '«Кузнецов в Латвии» (латышское написание фамилии и местный падеж Latvijā — «в Латвии»)', null, null,
+  '{}'::text[], '{}'::text[], 1934, 1940, 'середина 1930-х — 1940 год', true, 'medium'::confidence_level,
+  'На дне изделия; отдельного описания места в источниках нет.', 'Рисованная марка акционерного общества «M. S. Kuzņecovs»: вверху — петля из перекрещённой ленты (похожа на завязанный бант без узла), в развилке над перекрестьем — цифры «18» и «12», под петлёй в две строки — KUZŅECOVS и LATVIJĀ. Фамилия написана по правилам латышской орфографии (Ņ с седилью), страна названа прямо. От шрифтовых марок 1920-х годов отличается рисунком-петлёй и словом LATVIJĀ; от юбилейной марки 1937 года — отсутствием лент с датами и числа 125. На известном снимке справочника марка рыжевато-коричневая.', 'Марка относится ко времени акционерного общества «M. S. Kuzņecovs. Porcelāna, fajansa un mālu izstrādājumu fabrika», созданного после кризисного 1933 г., и не могла ставиться после национализации 1940 г. Справочник The Old Stuff даёт 1934–1940. Число 1812 на марке — не дата изготовления предмета.', null, null, 'Годы марки (1934–1940) даёт The Old Stuff; они совпадают с годами акционерного общества «M. S. Kuznecovs» по Рижскому музею фарфора (1934–1940). 1812 — год, с которого Кузнецовы отсчитывали своё дело: в 1937 г. отмечали 125-летие фабрик (Г. Элксне, Рижский музей фарфора); у Кузнецовых в разных источниках называются и другие годы начала семейного дела. Нижняя граница согласуется со статьёй РТУ 2016 (акционерное общество после 1933 г.), верхняя — с национализацией 1940 г. Цвет взят только по снимку в справочнике, поэтому в поле цветов не внесён.', 30, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/123-porcelain-and-pottery-marks/446-riga-marks' order by created_at, id limit 1), 'клеймо «1812 mark», подпись к фото', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://ortus.rtu.lv/science/en/publications/23738' order by created_at, id limit 1), 'раздел V.A, о кризисе 1929–1933 гг.; раздел V.A, о преобразовании фирмы; раздел V.C, конец', array['dating']::text[]),
+  ((select id from reference_sources where url = 'https://porcelanamuzejs.riga.lv/en/news/unique-china-sets-from-peter-avens%e2%80%99-private-collection-/' order by created_at, id limit 1), 'новость музея о сервизах из собрания П. Авенса', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— 446 Riga marks (страница 1), клеймо «1812 mark», подпись к фото [years, inscription, description]: «1812 Kuznecovs Latvija (Kuznetsov Latvia) 1934 - 1940 mark»
+— Rīgas porcelāns, раздел V.A, о кризисе 1929–1933 гг. [dating]: «1933. gadu tā beidza ar zaudējumiem.»
+— Rīgas porcelāns, раздел V.A, о преобразовании фирмы [dating]: «Uzņēmumu pārveidoja par akciju sabiedrību “M. S. Kuzņecovs. Porcelāna, fajansa un mālu izstrādājumu fabrika”.»
+— Rīgas porcelāns, раздел V.C, конец [dating]: «Pēc padomju varas nodibināšanas visas porcelāna fabrikas nacionalizēja.»
+— Unique china sets from Peter Avens’ private collection, новость музея о сервизах из собрания П. Авенса [years]: «as well as in the joint-stock company “M. S. Kuznecovs” and J. K. Jesen’s Factory (1934-1940).»
+
+Проверка: Независимая проверка годов (2026-12-08): 1934–1940; источники проверяющего: theoldstuff.com, porcelanamuzejs.riga.lv, keramikaskarte.lv. Совпало: годы акционерного общества «M. S. Kuznecovs» по Рижскому музею фарфора — 1934–1940. Достоверность повышена с низкой до средней.' from ins;
+
+-- Марка riga/kuznecovs-latvija-125-1937
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'riga'), 'kuznecovs-latvija-125-1937', 'Юбилейная марка «125 · 1812 · 1937 · Kuzņecovs Latvija»', '1812 125 1937 KUZŅECOVS LATVIJA', '«125 · 1812 · 1937 · Кузнецов, Латвия»', null, null,
+  array['green']::text[], '{}'::text[], 1937, 1937, '1937 год', false, 'high'::confidence_level,
+  'На дне изделия; отдельного описания места в источниках нет.', 'Нарядная юбилейная марка 1937 года. Вверху — та же петля из перекрещённой ленты с цифрами «18» и «12», что и на обычной марке акционерного общества. Под ней — фигурная плашка в виде листа с крупным числом 125, по сторонам — две ленты с датами 1812 (слева) и 1937 (справа), ниже — KUZŅECOVS и LATVIJA. Справочник приводит два снимка: зелёный и рыжевато-коричневый. От обычной марки 1934–1940 годов отличается числом 125 и лентами с датами; год употребления написан на самой марке.', 'Год прямо написан на марке — 1937, и справочник датирует её этим годом. Разница 1937 − 1812 = 125 объясняет юбилейное число. Предмет с такой маркой выпущен к юбилею 1937 года или около него.', null, null, 'Справочник The Old Stuff называет марку «125th anniversary 1937 mark». Чей это юбилей, объясняет Г. Элксне (Рижский музей фарфора): в 1937 г. отмечали 125 лет фабрикам Кузнецовых, то есть 1812 — год, от которого считали начало дела. Подпись на сайте «Русские Латвии» (russkije.lv) к тарелке «к 125-летию победы России в войне 1812 года», по-видимому, ошибочна; была ли на той тарелке эта марка, не видно.', 40, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/123-porcelain-and-pottery-marks/446-riga-marks' order by created_at, id limit 1), 'клеймо «Latvija mark», подпись к фото; клеймо «Kuznecovs mark» (зелёный вариант), подпись к фото', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.keramikaskarte.lv/sites/default/files/2025-12/Ginta_Elksne_Kuznecova_porcelana_%20fabrika_Latvija.pdf' order by created_at, id limit 1), 'с. 9–10, о 1937 годе', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— 446 Riga marks (страница 1), клеймо «Latvija mark», подпись к фото [years, inscription, description]: «Kuznetsovs Latvija (Kuznetsov Latvia) 125th anniversary 1937 mark»
+— 446 Riga marks (страница 1), клеймо «Kuznecovs mark» (зелёный вариант), подпись к фото [years, description]: «Green Kuznetsovs Latvija (Kuznetsov Latvia) 125th anniversary 1937 mark»
+— Kuzņecova porcelāna fabrika Latvijā, с. 9–10, о 1937 годе [years]: «Savukārt, sakarā ar Kuzņecova fabriku dibināšanas 125 gadu jubileju un atzīmējot augstos sasniegumus starptautiskajās izstādēs, 1937. gadā Latvijas valdība Nikolajam Kuzņecovam un viņa brālim Georgijam piešķīra IV šķiras Triju Zvaigžņu ordeni»
+
+Проверка: Независимая проверка годов (2026-12-08): 1937; источники проверяющего: theoldstuff.com, keramikaskarte.lv, timenote.info. Совпало: Г. Элксне (Рижский музей фарфора) пишет о 125-летнем юбилее фабрик Кузнецовых, отмеченном в 1937 г.; год стоит и на самой марке. Достоверность повышена с низкой до высокой.' from ins;
+
+-- Марка riga/rigas-keramikas-fabrika-so-zvezdoy-1940-1941
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'riga'), 'rigas-keramikas-fabrika-so-zvezdoy-1940-1941', '«Rīgas keramikas fabrika» со звездой', 'RĪGAS KERAMIKAS FABRIKA', '«Рижская керамическая фабрика»', null, null,
+  array['red', 'blue', 'green']::text[], array['star']::text[], 1940, 1941, '1940–1941 годы (по справочнику коллекционера)', true, 'low'::confidence_level,
+  'На дне изделия; отдельного описания места в источниках нет.', 'Первая марка национализированной фабрики. По дуге сверху — надпись RĪGAS KERAMIKAS FABRIKA, в центре — эмблема: кувшин и рядом с ним волнистые вертикальные линии (похожи на языки пламени), стоящие на горизонтальной черте; под эмблемой — пятиконечная звезда. Рядом могут стоять цифры или буквы — производственные пометы. Эмблема «кувшин и волны» потом перешла на марки PFF и RPR, поэтому марка — начало целой линии советских рижских клейм. От варианта 1941–1947 годов отличается только звездой.', 'Коллекционер М. Батрагс относит вариант со звездой к 1940–1941 гг. и пишет, что это изделия бывшего АО «M. S. Kuzņecovs». Звезда согласуется с советским названием 1940 г. — «Sarkanā zvaigzne» («Красная звезда»), но по статье РТУ имя «Rīgas keramikas fabrika» фабрика получила при немецкой оккупации 1941–1944 гг., так что датировка марки спорна.', null, 'Вариант без звезды — марка 1941–1947 годов.', 'Расхождение. Справочник rigasporcelans.lv: марка со звездой — 1940–1941. Статья РТУ 2016 (Шперберга, Гросвалдс): в 1940 г. предприятие переименовали в «Sarkanā zvaigzne», а название «Rīgas keramikas fabrika» обе рижские фабрики получили при немецкой оккупации (1941–1944). Магазин Antonia: название «Rīgas keramikas fabrika» — с октября 1940 г. The Old Stuff называет 1940 г. «Red Star», а марку «Rīgas keramikas fabrika» датирует 1941–1947. Связь звезды с названием «Красная звезда» — наше предположение.', 50, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.rigasporcelans.lv/useful-information/porcelain-marks/' order by created_at, id limit 1), 'первая марка на странице, подпись к фото', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://ortus.rtu.lv/science/en/publications/23738' order by created_at, id limit 1), 'раздел V.C, о 1940 г.; раздел V.C, о немецкой оккупации', array['dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Riga porcelain marks, первая марка на странице, подпись к фото [years, inscription, description]: «"Rīgas keramikas fabrikas" -bijušās A/S M.S.Kuzņecovs - porcelāna izstrādājumi. 1940.-1941. colors: red, blue, green»
+— Rīgas porcelāns, раздел V.C, о 1940 г. [dating]: «Uzņēmumu pārdēvēja par “Sarkano zvaigzni”.»
+— Rīgas porcelāns, раздел V.C, о немецкой оккупации [dating]: «Vācu okupācijas laikā (1941–1944) abas ražotnes ieguva jaunu nosaukumu – “Rīgas keramikas fabrika”.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1940–1941; источники проверяющего: rigasporcelans.lv (латышская страница), antonia.lv. Совпало с rigasporcelans.lv; Antonia — название «Rīgas keramikas fabrika» с октября 1940 г. Независимого источника на другом сайте нет.' from ins;
+
+-- Марка riga/rigas-keramikas-fabrika-1941-1947
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'riga'), 'rigas-keramikas-fabrika-1941-1947', '«Rīgas keramikas fabrika» без звезды', 'RĪGAS KERAMIKAS FABRIKA', '«Рижская керамическая фабрика»', null, null,
+  array['red', 'blue', 'green']::text[], '{}'::text[], 1941, 1947, '1941 — 1946/1947 годы', true, 'low'::confidence_level,
+  'На дне изделия; отдельного описания места в источниках нет.', 'Та же композиция, что у марки 1940–1941 годов: дугой сверху — RĪGAS KERAMIKAS FABRIKA, в центре — кувшин и волнистые линии на черте, но без звезды внизу. Под эмблемой бывают отдельные буквы или цифры — производственные пометы (на снимке коллекционера — буква «P»). Встречается красной, синей и зелёной. Название «керамическая фабрика» — общее для военных лет и первых послевоенных лет; с переименованием в «фарфоро-фаянсовую» на марке появились буквы PFF, а эмблема осталась.', 'Марка с названием «Rīgas keramikas fabrika» без звезды указывает на годы немецкой оккупации и первые послевоенные годы: по статье РТУ название фабрика получила в 1941–1944 гг., а в 1946 г. её переименовали в Рижский фарфоро-фаянсовый завод. Коллекционеры доводят употребление марки до 1947 г.', null, 'Вариант со звездой внизу коллекционер относит к 1940–1941 гг.', 'Годы 1941–1947 одинаково дают rigasporcelans.lv и The Old Stuff (оба — справочники коллекционеров). Статья РТУ 2016: название «Rīgas keramikas fabrika» — при немецкой оккупации 1941–1944, переименование в Rīgas porcelāna un fajansa rūpnīca — 1946. Верхняя граница поэтому 1946 или 1947.', 60, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.rigasporcelans.lv/useful-information/porcelain-marks/' order by created_at, id limit 1), 'вторая марка на странице, подпись к фото', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/123-porcelain-and-pottery-marks/446-riga-marks' order by created_at, id limit 1), 'клеймо «Keramikas mark», подпись к фото', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://ortus.rtu.lv/science/en/publications/23738' order by created_at, id limit 1), 'раздел V.C, о немецкой оккупации; раздел VI.A «Rīgas porcelāna un fajansa rūpnīca (1945–1963)»', array['dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Riga porcelain marks, вторая марка на странице, подпись к фото [years, inscription, description]: «"Rīgas keramikas fabrikas" porcelāna izstrādājumi 1941.-1947. colors: red, blue, green»
+— 446 Riga marks (страница 1), клеймо «Keramikas mark», подпись к фото [years]: «Rīgas keramikas fabrika 1941 - 1947 mark»
+— Rīgas porcelāns, раздел V.C, о немецкой оккупации [dating]: «Vācu okupācijas laikā (1941–1944) abas ražotnes ieguva jaunu nosaukumu – “Rīgas keramikas fabrika”.»
+— Rīgas porcelāns, раздел VI.A «Rīgas porcelāna un fajansa rūpnīca (1945–1963)» [dating]: «1946. gadā uzņēmumu nosauca par Rīgas porcelāna un fajansa rūpnīcu.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1941–1947; источники проверяющего: rigasporcelans.lv, theoldstuff.com. Совпало (оба справочника, возможно, восходят к одному).' from ins;
+
+-- Марка riga/pff-riga-1947-1970
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'riga'), 'pff-riga-1947-1970', 'Кувшин в арке и «PFF RĪGĀ» с сортом', 'PFF RĪGĀ 1.S. / 2.S. / 3.S.', 'PFF — Porcelāna un fajansa fabrika («фарфоро-фаянсовая фабрика»), RĪGĀ — «в Риге»; 1.S., 2.S., 3.S. — первый, второй, третий сорт', null, null,
+  array['red', 'blue', 'green', 'black']::text[], '{}'::text[], 1947, 1970, 'конец 1940-х — 1960-е годы', true, 'medium'::confidence_level,
+  'На дне изделия; сорт проставлен отдельно под маркой.', 'Главная марка Рижского фарфоро-фаянсового завода. Эмблема — кувшин и волнистые вертикальные линии, заключённые в высокую арку с полукруглым верхом; под аркой буквами — PFF, ниже — RĪGĀ, ещё ниже — сорт: 1.S., 2.S. или 3.S. От марок «Rīgas keramikas fabrika» отличается тем, что эмблема заключена в арку, а название сокращено до трёх букв; от поздней марки RPR — буквами PFF. Цвет на снимках разный — красный, синий, зелёный, чёрный — и жёстко с сортом не связан: красным бывает и первый, и второй сорт.', 'Буквы PFF соответствуют официальному названию 1946–1968 гг. — Рижский фарфоро-фаянсовый завод. Оба справочника коллекционеров датируют марку 1947–1970 и отмечают, что её продолжали ставить и после слияния с бывшей фабрикой Йессена в 1963 г. Предмет с PFF, скорее всего, сделан между концом 1940-х и концом 1960-х; до 1968 г. под этой маркой выпускали и фаянс.', null, 'Не путать с марками RPF (Rīgas porcelāna fabrika — бывшая фабрика Йессена в Милгрависе, 1944–1962): у них монограмма RPF или надпись «Rigas porcelana fabrika», а не кувшин в арке.', 'Годы марки 1947–1970 дают rigasporcelans.lv и The Old Stuff; название завода — по статье РТУ 2016: «Rīgas porcelāna un fajansa rūpnīca» с 1946 г., с 1968 г. — Rīgas porcelāna rūpnīca. Расхождение в нижней границе (1946 по названию, 1947 по маркам) и в верхней (1968 по названию, 1970 по маркам). The Old Stuff приводит синий вариант 2.s. и чёрный 3.s., rigasporcelans.lv — красный 1.S. и 2.S. и чёрный 3.S.', 70, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.rigasporcelans.lv/useful-information/porcelain-marks/' order by created_at, id limit 1), 'третья марка на странице (три снимка с сортами), подпись; третья марка на странице, цвета', array['years', 'inscription', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/123-porcelain-and-pottery-marks/446-riga-marks' order by created_at, id limit 1), 'клеймо «PFF Riga mark» (красный), подпись к фото; клеймо «PFF Riga mark» (синий, 2.s.), подпись к фото', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://ortus.rtu.lv/science/en/publications/23738' order by created_at, id limit 1), 'раздел VI.A «Rīgas porcelāna un fajansa rūpnīca (1945–1963)»; раздел VI.C «Rīgas porcelāna un fajansa rūpnīca (1963–1968)»; раздел VI.C, конец', array['dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Riga porcelain marks, третья марка на странице (три снимка с сортами), подпись [years, inscription, description]: «"Rīgas Porcelāna un fajansa fabrikas" (PFF RĪGĀ) izstrādājumi 1947.-1970. Lietoja arī pēc apvienošanas ar "Rīgas porcelāna fabriku" (RPF) 1963. gadā»
+— Riga porcelain marks, третья марка на странице, цвета [description, placement]: «colors: red, blue, green, black šķiras norādītas atsevišķi zem zīmoga»
+— 446 Riga marks (страница 1), клеймо «PFF Riga mark» (красный), подпись к фото [years, description]: «Red PFF Riga, Rīgas Porcelāna un fajansa fabrika 1947 - 1970 mark (used also after 1963 merger)»
+— 446 Riga marks (страница 1), клеймо «PFF Riga mark» (синий, 2.s.), подпись к фото [years, description]: «Blue PFF Riga 2.s., Rīgas Porcelāna un fajansa fabrika 1947 - 1970 mark (used also after 1963 merger), second quality»
+— Rīgas porcelāns, раздел VI.A «Rīgas porcelāna un fajansa rūpnīca (1945–1963)» [dating]: «1946. gadā uzņēmumu nosauca par Rīgas porcelāna un fajansa rūpnīcu.»
+— Rīgas porcelāns, раздел VI.C «Rīgas porcelāna un fajansa rūpnīca (1963–1968)» [dating]: «1963. gada septembrī Rīgas porcelāna rūpnīcu apvienoja vienā uzņēmumā ar Rīgas porcelāna un fajansa rūpnīcu.»
+— Rīgas porcelāns, раздел VI.C, конец [dating]: «1968. gadā rūpnīca pārtrauca fajansa ražošanu un turpināja ražot tikai porcelāna izstrādājumus, un rūpnīcu pārdēvēja par Rīgas porcelāna rūpnīcu»
+
+Проверка: Независимая проверка годов (2026-12-08): 1947–1970; источники проверяющего: rigasporcelans.lv, theoldstuff.com, antonia.lv. Совпало; Antonia относит переименование в RPFF к первым послевоенным годам (по статье РТУ — 1946).' from ins;
+
+-- Марка riga/pff-riga-made-in-ussr-eksport-1950-1960
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'riga'), 'pff-riga-made-in-ussr-eksport-1950-1960', 'Экспортная марка «PFF RĪGĀ MADE IN USSR»', 'PFF RĪGĀ MADE IN USSR', '«Фарфоро-фаянсовая фабрика в Риге. Сделано в СССР»', null, null,
+  array['red', 'purple']::text[], '{}'::text[], 1950, 1960, '1950-е годы', true, 'low'::confidence_level,
+  'На дне изделия; отдельного описания места в источниках нет.', 'Вариант заводской марки PFF для изделий на экспорт: та же арка с кувшином и волнистыми линиями, под ней PFF и RĪGĀ, а ниже, широкой строкой во всю ширину марки, — английская надпись MADE IN USSR. Сорта под маркой на известном снимке нет. Цвет — красный или пурпурный. Это одна из немногих рижских марок с указанием страны по-английски; на марках для внутреннего рынка такой строки нет, вместо неё стоит обозначение сорта.', 'По справочнику коллекционера марку ставили на экспортные изделия Рижского фарфоро-фаянсового завода в 1950–1960 гг. Строка MADE IN USSR вместе с PFF указывает на советский период до переименования завода в 1968 г.', null, null, 'Годы даёт только rigasporcelans.lv (1950–1960); в The Old Stuff этой марки нет. Название завода в 1946–1968 гг. — по статье РТУ 2016. Файл изображения этой марки на rigasporcelans.lv назван «1948-1970_eksporta» — границы периода у самого источника неточны.', 80, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.rigasporcelans.lv/useful-information/porcelain-marks/' order by created_at, id limit 1), 'четвёртая марка на странице, подпись к фото', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://ortus.rtu.lv/science/en/publications/23738' order by created_at, id limit 1), 'раздел VI.A «Rīgas porcelāna un fajansa rūpnīca (1945–1963)»; раздел VI.C, конец', array['dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Riga porcelain marks, четвёртая марка на странице, подпись к фото [years, inscription, description]: «"Rīgas Porcelāna un fajansa fabrikas" izstrādājumi eksportam 1950.-1960. colors: red, purple»
+— Rīgas porcelāns, раздел VI.A «Rīgas porcelāna un fajansa rūpnīca (1945–1963)» [dating]: «1946. gadā uzņēmumu nosauca par Rīgas porcelāna un fajansa rūpnīcu.»
+— Rīgas porcelāns, раздел VI.C, конец [dating]: «1968. gadā rūpnīca pārtrauca fajansa ražošanu un turpināja ražot tikai porcelāna izstrādājumus, un rūpnīcu pārdēvēja par Rīgas porcelāna rūpnīcu»
+
+Проверка: Независимая проверка годов (2026-12-08): 1950–1960; источники проверяющего: rigasporcelans.lv. Совпало, но источник один; файл изображения на том же сайте назван «1948-1970_eksporta», так что границы неточны.' from ins;
+
+-- Марка riga/rpr-riga-1970-1990
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'riga'), 'rpr-riga-1970-1990', 'Кувшин в арке и «RPR RĪGA» с сортом', 'RPR RĪGA 1.S. / 2.S. / 3.S.', 'RPR — Rīgas porcelāna rūpnīca («Рижский фарфоровый завод»); 1.S., 2.S., 3.S. — первый, второй, третий сорт', null, null,
+  array['red', 'blue', 'green']::text[], '{}'::text[], 1970, 1990, '1970-е — 1980-е годы', true, 'medium'::confidence_level,
+  'На дне изделия; под маркой — сорт.', 'Марка Рижского фарфорового завода позднесоветских лет. Эмблема та же, что у PFF: кувшин и волнистые линии в арке с полукруглым верхом, но под аркой стоят буквы RPR, ниже — RĪGA и сорт (1.S., 2.S., 3.S.). По справочнику коллекционера сорт обозначали и цветом: первый — красный, второй — синий, третий — зелёный. От марок 1990-х годов её отличают буквы RPR под аркой.', 'Буквы RPR — название завода после 1968 г., когда прекратили выпуск фаянса и предприятие стало Рижским фарфоровым заводом. Справочники коллекционеров датируют марку 1970–1990. Если на предмете RPR, а не PFF, он сделан не раньше конца 1960-х; марки 1990-х годов выглядят иначе.', null, 'Не путать с RPF (Rīgas porcelāna fabrika, бывшая фабрика Йессена, 1944–1962): у той марки монограмма RPF без кувшина в арке.', 'Цвет сорта расходится. rigasporcelans.lv: первый сорт — красный, второй — синий, третий — зелёный. The Old Stuff: первый — красный, второй и третий — зелёные, есть и синий вариант без указания сорта. Годы 1970–1990 у обоих справочников совпадают; по статье РТУ 2016 название «Rīgas porcelāna rūpnīca» — с 1968 г., завод закрыт в 1997 г.', 90, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.rigasporcelans.lv/useful-information/porcelain-marks/' order by created_at, id limit 1), 'пятая марка на странице (три снимка с цветами), подпись', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/123-porcelain-and-pottery-marks/446-riga-marks' order by created_at, id limit 1), 'клеймо «RPR» (красный, первый сорт), подпись к фото; клеймо «RPR mark» (зелёный, второй сорт), подпись к фото; клеймо «Green RPR mark» (третий сорт), подпись к фото', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://ortus.rtu.lv/science/en/publications/23738' order by created_at, id limit 1), 'раздел VI.C, конец', array['dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Riga porcelain marks, пятая марка на странице (три снимка с цветами), подпись [years, inscription, description]: «"Rīgas porcelāna rūpnīcas" (RPR) izstrādājumi. 1970.-1990. 1 class - red; 2 class - blue; 3 class - green»
+— 446 Riga marks (страница 1), клеймо «RPR» (красный, первый сорт), подпись к фото [years, description]: «Rīgas porcelāna rūpnīcas RPR (Riga Porcelain Factory) 1970-1990 first quality red mark»
+— 446 Riga marks (страница 1), клеймо «RPR mark» (зелёный, второй сорт), подпись к фото [years, description]: «Rīgas porcelāna rūpnīcas RPR 2.s. 1970 - 1990 green, second quality mark»
+— 446 Riga marks (страница 1), клеймо «Green RPR mark» (третий сорт), подпись к фото [years, description]: «Rīgas porcelāna rūpnīcas RPR Riga 3.s. 1970 - 1990 green, third quality mark»
+— Rīgas porcelāns, раздел VI.C, конец [dating]: «1968. gadā rūpnīca pārtrauca fajansa ražošanu un turpināja ražot tikai porcelāna izstrādājumus, un rūpnīcu pārdēvēja par Rīgas porcelāna rūpnīcu»
+
+Проверка: Независимая проверка годов (2026-12-08): 1970–1990; источники проверяющего: rigasporcelans.lv, theoldstuff.com, antonia.lv. Совпало у обоих справочников, хотя название RPR завод получил в 1968 г. (Antonia, РТУ 2016) — марка могла появиться раньше 1970.' from ins;
+
+-- Марка riga/rpr-140-let-1841-1981
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'riga'), 'rpr-140-let-1841-1981', 'Юбилейная марка «140 лет · 1841–1981 · RPR»', 'СССР 1841 1981 RPR 140', '«140 лет Рижскому фарфоровому заводу, 1841–1981»', null, null,
+  '{}'::text[], array['wreath']::text[], 1981, 1981, '1981 год', false, 'medium'::confidence_level,
+  'На дне изделия; отдельного описания места в источниках нет.', 'Юбилейная марка к 140-летию завода. В центре — обычная эмблема RPR (кувшин и волнистые линии в арке с буквами RPR), но арка обведена толстой рамкой с зубцами, вдоль которой написаны годы 1841 и 1981. По сторонам — ветви с листьями, внизу — крупное число 140, сверху — пятиугольник с буквами СССР и знаком внутри (по рисунку — государственный Знак качества). Ни на одной другой рижской марке нет одновременно дат 1841 и 1981, поэтому марку легко узнать.', 'Год употребления написан на самой марке: 1981 — 140 лет от 1841 г., года основания рижской фабрики Кузнецовых. Оба справочника коллекционеров называют её юбилейной маркой 1981 г.', null, null, 'Год 1981 дают rigasporcelans.lv и The Old Stuff; год основания 1841 — статья РТУ 2016 и Эстонский музей прикладного искусства и дизайна. Опознание пятиугольника как Знака качества — по рисунку, источники его не называют. Цвет на снимках оранжево-коричневый; в поле цветов не внесён.', 100, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.rigasporcelans.lv/useful-information/porcelain-marks/' order by created_at, id limit 1), 'шестая марка на странице, подпись к фото', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/123-porcelain-and-pottery-marks/446-riga-marks?start=20' order by created_at, id limit 1), 'клеймо «140 mark», подпись к фото', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://ortus.rtu.lv/science/en/publications/23738' order by created_at, id limit 1), 'аннотация (Kopsavilkums)', array['dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Riga porcelain marks, шестая марка на странице, подпись к фото [years, description]: «"Rīgas porcelāna rūpnīcas" (RPR) 140 gadu jubilejas zīmogs 1981.»
+— 446 Riga marks (страница 2), клеймо «140 mark», подпись к фото [years, inscription, description]: «Anniversary Riga Porcelain Factory RPR 1841 - 1981 mark used in 1981»
+— Rīgas porcelāns, аннотация (Kopsavilkums) [dating]: «1841. gadā Rīgas pievārtē Kuzņecovu dzimta uzcēla pirmo porcelāna manufaktūru Latvijā.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1981; источники проверяющего: rigasporcelans.lv, theoldstuff.com. Совпало.' from ins;
+
+-- Марка riga/riga-1s-rigas-porcelans-1990-1996
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'riga'), 'riga-1s-rigas-porcelans-1990-1996', 'Кувшин в арке и «RĪGA 1.S.» без букв RPR', 'RĪGA 1.S.', '«Рига, первый сорт»', null, null,
+  '{}'::text[], '{}'::text[], 1990, 1996, '1990–1996 годы', true, 'low'::confidence_level,
+  'На дне изделия; под маркой — сорт.', 'Марка постсоветских лет: прежняя эмблема — кувшин и волнистые линии в арке с полукруглым верхом, но под аркой уже нет букв RPR, сразу стоит RĪGA, а ниже — сорт, например 1.S. По этому отсутствию аббревиатуры её и отличают от марки 1970–1980-х годов. Ставилась на изделия арендного предприятия «Rīgas porcelāns», а затем акционерного общества «Rīgas porcelāns», которое после раздела завода в 1991 г. работало на бывшем втором участке, на улице Ледургас.', 'Эмблема без букв RPR указывает на 1990–1996 гг.: по справочнику коллекционера это марка арендного предприятия «Rīgas porcelāns» (1990–1991) и АО «Rīgas porcelāns» (1991–1996). По статье РТУ завод разделили в 1991 г., а в 1997 г. предприятие закрыли.', null, 'Если под аркой есть буквы RPR — это марка 1970–1980-х годов; если PFF — конца 1940-х — 1960-х.', 'Годы 1990–1996 одинаково дают rigasporcelans.lv (два периода: аренда 1990–1991 и АО 1991–1996, один снимок) и The Old Stuff; оба — справочники коллекционеров. Раздел завода в 1991 г. и закрытие в 1997 г. — по статье РТУ 2016.', 110, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.rigasporcelans.lv/useful-information/porcelain-marks/' order by created_at, id limit 1), 'марка арендного предприятия и АО «Rīgas porcelāns», подпись к фото', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/123-porcelain-and-pottery-marks/446-riga-marks' order by created_at, id limit 1), 'клеймо «Riga mark» (1.s.), подпись к фото', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://ortus.rtu.lv/science/en/publications/23738' order by created_at, id limit 1), 'раздел VI.D «Rīgas porcelāna rūpnīca (1968–1997)»; раздел VI.D, конец', array['dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Riga porcelain marks, марка арендного предприятия и АО «Rīgas porcelāns», подпись к фото [years, description]: «Nomas uzņēmuma "Rīgas porcelāns" zīmogs 1990.-1991. A/S "Rīgas porcelāns" zīmogs 1991.-1996.»
+— 446 Riga marks (страница 1), клеймо «Riga mark» (1.s.), подпись к фото [years, description]: «Rīgas porcelāns 1990 - 1996, first quality mark»
+— Rīgas porcelāns, раздел VI.D «Rīgas porcelāna rūpnīca (1968–1997)» [dating]: «1991. gadā rūpnīcu sadalīja Latvijas un Šveices kopuzņēmumā “Latvpotik”, Maskavas ielā, un akciju sabiedrībā “Rīgas porcelāns”, Lēdurgas ielā.»
+— Rīgas porcelāns, раздел VI.D, конец [dating]: «Uzņēmums tika slēgts 1997. gadā»
+
+Проверка: Независимая проверка годов (2026-12-08): 1990–1996; источники проверяющего: rigasporcelans.lv, theoldstuff.com. Совпало: арендное предприятие «Rīgas porcelāns» 1990–1991 и АО «Rīgas porcelāns» 1991–1996.' from ins;
+
+-- Марка riga/porcelans-riga-rukopisnaya-p-1991-1997
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'riga'), 'porcelans-riga-rukopisnaya-p-1991-1997', 'Рукописная «P» и «PORCELĀNS · RĪGA»', 'P PORCELĀNS RĪGA', '«Фарфор · Рига»', null, null,
+  array['red']::text[], array['monogram']::text[], 1991, 1997, '1990-е годы', true, 'low'::confidence_level,
+  'На дне изделия; отдельного описания места в источниках нет.', 'Самая поздняя из марок завода и совсем не похожая на прежние: вместо кувшина в арке — крупная прописная буква P, написанная с росчерком, как в каллиграфии, а под ней по дуге — PORCELĀNS · RĪGA. Сорта и аббревиатуры RPR нет. На снимке коллекционера марка красная. Такая марка встречается на изделиях 1990-х годов, когда завод уже был разделён и вскоре закрыт; на предметах советского времени её быть не должно.', 'По справочнику коллекционера так маркировали изделия RPR в 1991–1997 гг. Это последние годы предприятия: в 1991 г. завод разделили, в 1997 г. закрыли. Предмет с этой маркой — постсоветский.', null, null, 'Годы и привязку к RPR даёт только rigasporcelans.lv; в The Old Stuff этой марки нет. Какое именно из двух предприятий 1991 г. («Latvpotik» или АО «Rīgas porcelāns») её ставило, источник не уточняет. На латышской странице того же сайта марки 1990-х подписаны иначе: «SIA "Latvpotik" 1991.-1993. gads» и «A/S "Porcelāns" 1994. -1996.gads»; по порядку изображений эта марка относится к АО «Porcelāns» (1994–1996). Сопоставление по картинке, поэтому годы карточки не меняли.', 120, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.rigasporcelans.lv/useful-information/porcelain-marks/' order by created_at, id limit 1), 'марка «RPR porcelāna izstrādājumi», подпись к фото', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://ortus.rtu.lv/science/en/publications/23738' order by created_at, id limit 1), 'раздел VI.D «Rīgas porcelāna rūpnīca (1968–1997)»; раздел VI.D, конец', array['dating']::text[]),
+  ((select id from reference_sources where url = 'https://www.rigasporcelans.lv/informacija/zimogi/' order by created_at, id limit 1), 'латышская страница «Porcelāna markas», подпись к марке АО «Porcelāns»', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Riga porcelain marks, марка «RPR porcelāna izstrādājumi», подпись к фото [years, description]: «RPR porcelāna izstrādājumi 1991. - 1997.»
+— Rīgas porcelāns, раздел VI.D «Rīgas porcelāna rūpnīca (1968–1997)» [dating]: «1991. gadā rūpnīcu sadalīja Latvijas un Šveices kopuzņēmumā “Latvpotik”, Maskavas ielā, un akciju sabiedrībā “Rīgas porcelāns”, Lēdurgas ielā.»
+— Rīgas porcelāns, раздел VI.D, конец [dating]: «Uzņēmums tika slēgts 1997. gadā»
+— Porcelāna markas, латышская страница «Porcelāna markas», подпись к марке АО «Porcelāns» [years]: «A/S "Porcelāns" 1994. -1996.gads»
+
+Проверка: Независимая проверка годов (2026-12-08): 1994–1996 (предположительно); источники проверяющего: rigasporcelans.lv (латышская страница). Расхождения: на латышской странице rigasporcelans.lv марки 1990-х подписаны «SIA "Latvpotik" 1991.-1993.» и «A/S "Porcelāns" 1994.-1996.»; по порядку изображений эта марка — АО «Porcelāns», 1994–1996. Английская страница того же сайта даёт 1991–1997. Сопоставление по картинке, годы не меняли.' from ins;
+
+-- ==== marks/ru/batenin.json
+
+-- Фабрика batenin
+
+insert into makers (slug, name_ru, kind, name_original, country_code, city, active_from, active_to, show_in_store)
+values ('batenin', 'Завод Батениных (Санкт-Петербург)', 'factory'::maker_kind, 'Заводъ Батениныхъ въ С.-Петербургѣ', 'RU', 'Санкт-Петербург', 1811, 1839, false)
+on conflict (slug) do nothing;
+
+update makers set name_original = coalesce(name_original, 'Заводъ Батениныхъ въ С.-Петербургѣ'), country_code = coalesce(country_code, 'RU'), city = coalesce(city, 'Санкт-Петербург'), active_from = coalesce(active_from, 1811), active_to = coalesce(active_to, 1839) where slug = 'batenin';
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм', 'А. В. Селиванов', 1903, 'Владимирская губернская учёная архивная комиссия, Владимир', 'https://archive.org/details/farforifajansrossijskojimperii18', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Первое прибавление к книге «Фарфор и фаянс Российской империи»', 'А. В. Селиванов', 1904, 'Владимир', 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Завод Ф.С. Батенина. Историческая справка', null, null, 'Новгородский государственный объединённый музей-заповедник, «Коллекция онлайн»', 'https://novgorod-iss.kamiscloud.ru/entity/ORG/3352', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://novgorod-iss.kamiscloud.ru/entity/ORG/3352');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Чашка с блюдцем. 1830-е гг. (Ф-2548/1)', null, null, 'Музеи Московского Кремля, «Коллекция онлайн»', 'https://collectiononline.kreml.ru/entity/OBJECT/51119', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://collectiononline.kreml.ru/entity/OBJECT/51119');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Cup with image of the palace at Gatchina (25.87)', null, null, 'Hillwood Estate, Museum & Gardens', 'https://www.hillwoodmuseum.org/collection/item/25.87', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.87');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Cup with portrait of Grand Duchess Elena Pavlovna (25.88)', null, null, 'Hillwood Estate, Museum & Gardens', 'https://www.hillwoodmuseum.org/collection/item/25.88', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.88');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Завод Батенина', null, null, 'Справочник антиквара «СОВ-АРТ»', 'https://sov-art.ru/spravochnik-antikvara/zavody/zavod-batenina', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/zavody/zavod-batenina');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Фарфоровый завод Батенина: клейма, выпускаемая продукция', null, null, 'Справочник антиквариата галереи «Лермонтов»', 'https://lermontovgallery.ru/spravochnik-antikvariata/farforovyy-zavod-batenina/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://lermontovgallery.ru/spravochnik-antikvariata/farforovyy-zavod-batenina/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'A Porcelain Coffee Pot by the Batenin Factory, St Petersburg, circa 1820', null, null, 'Christie''s (аукцион)', 'https://www.christies.com.cn/lot/lot-5380267', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.christies.com.cn/lot/lot-5380267');
+
+with ins as (
+insert into maker_reference_texts (maker_id, body_ru) select (select id from makers where slug = 'batenin'), '## Основание и Батенины
+Фарфоровый завод стоял на Выборгской стороне Петербурга, в переулке, который по нему получил название Батенинского. О его начале источники говорят по-разному. Справочная статья Новгородского музея-заповедника называет строителем завода Петра Девятова (1811) и пишет, что в 1814 году завод купил торговец фарфором Филипп Сергеевич Батенин, а в 1815 году совладельцем стал его брат Пётр. А. В. Селиванов в книге 1903 года считал основателем купца Сергея Батенина (1812), а к 1814 году находил завод уже за братьями Филиппом и Петром Сергеевичами; к 1829 году, по его данным, владельцем оставался старший брат Филипп.
+
+## Производство
+Делали в основном чайную и кофейную посуду — прежде всего чашки с блюдцами, — а также вазы. Чтобы фарфор был дешевле, вместо дорогой позолоты часто брали глянцгольд, «жидкое золото», которое ложится тонким слоем и быстро стирается; поэтому у многих сохранившихся вещей золото потёрто. По оценке Селиванова, завод был известен средней и дешёвой посудой, хотя отдельные изделия были высокого качества. Масштаб в источниках тоже разный: Селиванов приводит 18 рабочих и 3972 изделия за 1813–1814 годы, справка Новгородского музея — 42 работника и 18 000 изделий к 1815 году.
+
+## Выставка 1829 года
+В 1829 году изделия Батенина показали на первой выставке российских мануфактурных изделий в Петербурге. Новгородский музей и справочники пишут о большой золотой медали; у Селиванова сказано сдержаннее — изделия «заслужили одобрение».
+
+## Наследники и пожар
+Когда умер Ф. С. Батенин, источники расходятся: справочники называют 1830 год, Селиванов связывает переход завода в опекунское управление с 1832 годом. С 1832 года делами ведали опекуны — вдова и два купца, а завод назывался заводом наследников купца Батенина; так же назван производитель чашки 1830-х годов в собрании Музеев Московского Кремля. В 1838 году пожар, начавшийся на соседней фабрике, уничтожил почти все строения завода. Готовый товар продавали до 1839 года — этим годом Селиванов и датирует закрытие, — но производство не восстановили. Часть мастеров перешла на петербургский завод братьев Корниловых.
+
+## Марки
+Все известные марки завода — буквы, оттиснутые в сырой массе до обжига, без краски. При глазуровании оттиск часто заплывал, поэтому его нужно искать на дне или ножке под косым светом. До 1832 года ставили «С.З.К.Б.» или «С.Ф.К.Б.», реже одну букву «Б»; при наследниках — «С.П.Б. Насл. Батен.» в две строки по дуге.'
+where (select id from makers where slug = 'batenin') is not null on conflict (maker_id) do nothing
+returning maker_id)
+insert into maker_sources (maker_id, source_id, locator, supports)
+select ins.maker_id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://novgorod-iss.kamiscloud.ru/entity/ORG/3352' order by created_at, id limit 1), 'Историческая справка', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 92, «Заводъ Батениныхъ въ С.-Петербургѣ» (лист скана page/n109)', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://collectiononline.kreml.ru/entity/OBJECT/51119' order by created_at, id limit 1), 'Организация-изготовитель', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/zavody/zavod-batenina' order by created_at, id limit 1), 'история завода; раздел о марках завода', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://lermontovgallery.ru/spravochnik-antikvariata/farforovyy-zavod-batenina/' order by created_at, id limit 1), 'раздел «Особенности батенинских клейм»', array['history']::text[])
+) as v (source_id, locator, supports)
+on conflict (maker_id, source_id) do nothing;
+
+-- Марка batenin/szkb-ottisk-1814-1832
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'batenin'), 'szkb-ottisk-1814-1832', 'Оттиск «С.З.К.Б.»', 'С.З.К.Б.', 'Санкт-Петербургский завод купца Батенина', 'S.Z.K.B.', 'impressed'::mark_type,
+  '{}'::text[], array['text_only']::text[], 1814, 1832, '1810-е — 1832 год, при братьях Батениных', true, 'medium'::confidence_level,
+  'Вдавлена в массу на дне изделия или на его ножке, иногда на нижнем крае (у чашки Хиллвуда — на ободке). Краски нет; бывает в узкой прямоугольной рамке.', 'Главная и самая частая марка завода — четыре прописные кириллические буквы с точками, «С.З.К.Б.», расшифровываемые как «Санкт-Петербургский завод купца Батенина». Буквы тонкие, их выдавливали штемпелем в сырой массе до обжига, поэтому знак бесцветный и лежит под глазурью углублением. При обжиге и глазуровании оттиск нередко заплывает: часть точек пропадает, буквы становятся едва различимы, а иногда марка почти исчезает. Встречается вариант в узкой прямоугольной рамке — след слишком сильно вдавленного прямоугольного штемпеля, а также двойные оттиски. В иностранных музейных описаниях буквы передают латиницей («S.Z.K.B.») или похожими латинскими знаками («C3K5»). От наследственной марки «С.П.Б. Насл. Батен.» её отличает одна строка из четырёх букв, а не две строки по дуге.', 'Оттиск «С.З.К.Б.» указывает на время, когда заводом владели сами Батенины, — до 1832 года, когда завод перешёл к опекунам наследников и сменил марку. Нижнюю границу справочники ставят на 1814 год (покупка завода Ф. С. Батениным), Селиванов относит начало завода Батениных к 1812 году.', null, 'В иностранных каталогах кириллицу читают как латиницу: «C3K5» на чашке Хиллвуда — это та же марка «С.З.К.Б.».', 'Конец периода — 1832 год — согласован: Селиванов (1903) пишет, что после 1832 г. ставили наследственную марку, «СОВ-АРТ» и галерея «Лермонтов» дают 1814–1832. Начало расходится: справочники — 1814 (покупка у Девятова), Селиванов — основание завода Батениных в 1812 г. Год смерти владельца: справочники — 1830, Селиванов и Новгородский музей — переход к опекунам в 1832 г. Годы прямо называют только вторичные справочники, у Селиванова граница выводится из слов «после 1832 г.», поэтому достоверность средняя.', 10, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 92, «Заводъ Батениныхъ въ С.-Петербургѣ» (лист скана page/n109); табл. XVI, № 9 (лист скана page/n226)', array['years', 'inscription', 'description', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/zavody/zavod-batenina' order by created_at, id limit 1), 'раздел о марках завода', array['years', 'description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://lermontovgallery.ru/spravochnik-antikvariata/farforovyy-zavod-batenina/' order by created_at, id limit 1), 'раздел «Клейма»; раздел «Особенности батенинских клейм»', array['inscription', 'description', 'years', 'dating', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.87' order by created_at, id limit 1), 'Signature marks', array['description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.88' order by created_at, id limit 1), 'Signature marks', array['placement', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.christies.com.cn/lot/lot-5380267' order by created_at, id limit 1), 'описание лота (кофейник около 1820 г.)', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 92, «Заводъ Батениныхъ въ С.-Петербургѣ» (лист скана page/n109); табл. XVI, № 9 (лист скана page/n226) [years, inscription, description]: «Клейма ставились тиснеными въ видѣ буквъ „С. Ф. К. Б.“ (т. е. Санктпетерб. фабрика купца Батенина), или „С. З. К. Б.“ (Санктпет. зав. купца Батенина) (Таб. XVI, 9).»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 92, «Заводъ Батениныхъ въ С.-Петербургѣ» (лист скана page/n109) [years, dating]: «Послѣ 1832 г. употреблялось клеймо съ надписью: „С. П. Б. Насл. Батен.“ *) (т. е. С.-Петербургъ. Наслѣдники Батенина) (Таб. XVI, 10).»
+— Завод Батенина, раздел о марках завода [years, description, inscription]: «В первый период работы завода – от начала работы до 1832 года - ставилась марка С.З.К.Б. (Санкт-Петербургский завод купца Батенина) или С.З.К.Б. в узком прямоугольнике, и очень редко – буква Б, а также С.Ф.К.Б. (Санкт-Петербургская фабрика купца Батенина).»
+— Завод Батенина, раздел о марках завода [description]: «Оттиснутое на необожженном черепке клеймо при последующем обжиге и глазуровании фарфора теряло свою четкость, иногда просто исчезало»
+— Фарфоровый завод Батенина: клейма, выпускаемая продукция, раздел «Клейма» [inscription, description]: «Наиболее распространенной считается маркировка «С.З.К.Б.», обозначающая Санкт-Петербургский завод купца Батенина. Такой же вариант встречается и в глубоко оттиснутой прямоугольной рамке.»
+— Фарфоровый завод Батенина: клейма, выпускаемая продукция, раздел «Клейма» [years, dating]: «Первый из них начинается с момента основания предприятия в 1814 г. и завершается в 1832 г.»
+— Фарфоровый завод Батенина: клейма, выпускаемая продукция, раздел «Клейма» [placement]: «Чаще всего клеймо располагали на дне фарфорового изделия или на его ножке. Надпись делали по прямой линии или по дуге.»
+— Фарфоровый завод Батенина: клейма, выпускаемая продукция, раздел «Особенности батенинских клейм» [description]: «Для некоторых клейм характерно наличие прямоугольной рамки. Это объясняется тем, что при тиснении в массе мастера иногда слишком сильно нажимали на прямоугольный штемпель.»
+— Cup with image of the palace at Gatchina (25.87), Signature marks [description, inscription]: «MARK impressed mark: Cyrrilic initials of factory S.Z.K.B»
+— Cup with portrait of Grand Duchess Elena Pavlovna (25.88), Signature marks [placement, description]: «MARK impressed mark on rim: C3K5»
+— A Porcelain Coffee Pot by the Batenin Factory, St Petersburg, circa 1820, описание лота (кофейник около 1820 г.) [years]: «marked under base with impressed Cyrillic mark ''S.Z.K.B.''»
+
+Проверка: Независимая проверка годов (2026-12-08): 1812/1814–1832; источники проверяющего: archive.org (Селиванов), christies.com.cn. Совпало по концу: Селиванов противопоставляет «С.З.К.Б.» марке наследников «после 1832 г.»; кофейник Christie''s ок. 1820 г. с оттиском S.Z.K.B. внутри периода. Начало 1814 — только у справочников, у Селиванова завод основан в 1812 г.' from ins;
+
+-- Марка batenin/sfkb-ottisk-1814-1832
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'batenin'), 'sfkb-ottisk-1814-1832', 'Оттиск «С.Ф.К.Б.»', 'С.Ф.К.Б.', 'Санкт-Петербургская фабрика купца Батенина', 'S.F.K.B.', 'impressed'::mark_type,
+  '{}'::text[], array['text_only']::text[], 1814, 1832, 'до 1832 года', true, 'low'::confidence_level,
+  'Вдавлена в массу на дне или ножке, как и «С.З.К.Б.»; без краски.', 'Редкий вариант основной марки, в котором слово «завод» заменено словом «фабрика»: четыре кириллические буквы «С.Ф.К.Б.» — «Санкт-Петербургская фабрика купца Батенина». Способ тот же — бесцветный оттиск штемпеля в сырой массе до обжига, поэтому под глазурью буквы часто расплываются и читаются с трудом. Отличить её от «С.З.К.Б.» можно только по второй букве: «Ф» вместо «З». Селиванов упоминает обе формы рядом как равноправные клейма Батенина, но рисунок в таблице его книги даёт только «С.З.К.Б.»; музейного предмета именно с этой маркой найти не удалось.', 'Относится к первому периоду завода, при самих Батениных, — до 1832 года, когда после смерти владельцев завод перешёл к опекунам и стал метить изделия наследственной маркой «С.П.Б. Насл. Батен.».', null, null, 'Отдельных годов у этой формы в источниках нет: Селиванов (1903) называет её вместе с «С.З.К.Б.» и противопоставляет марке «после 1832 г.»; «СОВ-АРТ» и галерея «Лермонтов» относят её к первому периоду (1814–1832). Музейного примера не найдено — достоверность низкая.', 20, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 92, «Заводъ Батениныхъ въ С.-Петербургѣ» (лист скана page/n109)', array['years', 'inscription', 'description', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/zavody/zavod-batenina' order by created_at, id limit 1), 'раздел о марках завода', array['years', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://lermontovgallery.ru/spravochnik-antikvariata/farforovyy-zavod-batenina/' order by created_at, id limit 1), 'раздел «Клейма»', array['inscription', 'description', 'years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 92, «Заводъ Батениныхъ въ С.-Петербургѣ» (лист скана page/n109) [years, inscription, description]: «Клейма ставились тиснеными въ видѣ буквъ „С. Ф. К. Б.“ (т. е. Санктпетерб. фабрика купца Батенина), или „С. З. К. Б.“ (Санктпет. зав. купца Батенина) (Таб. XVI, 9).»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 92, «Заводъ Батениныхъ въ С.-Петербургѣ» (лист скана page/n109) [years, dating]: «Послѣ 1832 г. употреблялось клеймо съ надписью: „С. П. Б. Насл. Батен.“ *) (т. е. С.-Петербургъ. Наслѣдники Батенина) (Таб. XVI, 10).»
+— Завод Батенина, раздел о марках завода [years, inscription]: «В первый период работы завода – от начала работы до 1832 года - ставилась марка С.З.К.Б. (Санкт-Петербургский завод купца Батенина) или С.З.К.Б. в узком прямоугольнике, и очень редко – буква Б, а также С.Ф.К.Б. (Санкт-Петербургская фабрика купца Батенина).»
+— Фарфоровый завод Батенина: клейма, выпускаемая продукция, раздел «Клейма» [inscription, description]: «Иногда вместо слова «завод» употребляли «фабрика», поэтому клеймо выглядело как «С.Ф.К.Б».»
+— Фарфоровый завод Батенина: клейма, выпускаемая продукция, раздел «Клейма» [years]: «Первый из них начинается с момента основания предприятия в 1814 г. и завершается в 1832 г.»
+
+Проверка: Независимая проверка годов (2026-12-08): до 1832 (косвенно); источники проверяющего: archive.org (Селиванов). Совпало только косвенно: Селиванов не датирует «С.Ф.К.Б.», лишь ставит её до марки наследников (после 1832 г.); предмета с этой маркой и второго источника не нашёл.' from ins;
+
+-- Марка batenin/bukva-b-ottisk-1814-1832
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'batenin'), 'bukva-b-ottisk-1814-1832', 'Оттиск буквы «Б»', 'Б', 'начальная буква фамилии Батенин', 'B', 'impressed'::mark_type,
+  '{}'::text[], array['monogram']::text[], 1814, 1832, 'до 1832 года (по справочникам)', true, 'low'::confidence_level,
+  'Вдавлена в массу, обычно на дне; без краски.', 'Одна вдавленная буква «Б» — начальная буква фамилии владельцев. Селиванов в дополнении 1904 года пишет, что встречал на изделиях Батенина два её начертания: печатную букву и такую же букву прописью; оба рисунка помещены в его таблице XXX под номерами 16 и 17. Как и остальные батенинские марки, это бесцветный оттиск в сырой массе, который под глазурью легко теряется. Марка редкая: справочники называют её реже основной «С.З.К.Б.». Одиночная «Б» без других букв слишком проста, чтобы по ней одной уверенно приписать предмет заводу — нужно сравнивать форму, роспись и позолоту с маркированными вещами Батенина.', 'Справочники относят букву «Б» к первому периоду завода (до 1832 года); Селиванов её не датирует. Для датировки надёжнее стиль росписи и формы, чем сама буква.', null, null, 'Селиванов (1904, с. 20, табл. XXX, 16–17) описывает марку без годов. «СОВ-АРТ» относит «очень редко – буква Б» к первому периоду (до 1832); галерея «Лермонтов» упоминает её в разделе 1814–1832. Годы — только по вторичным справочникам, отсюда низкая достоверность.', 30, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44' order by created_at, id limit 1), 'с. 20, «Заводъ Батенина въ С.-Петербургѣ» (лист скана page/n29); рисунки — табл. XXX, № 16–17 (page/n63)', array['inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/zavody/zavod-batenina' order by created_at, id limit 1), 'раздел о марках завода', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://lermontovgallery.ru/spravochnik-antikvariata/farforovyy-zavod-batenina/' order by created_at, id limit 1), 'раздел «Клейма»', array['description', 'years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Первое прибавление к книге «Фарфор и фаянс Российской империи», с. 20, «Заводъ Батенина въ С.-Петербургѣ» (лист скана page/n29); рисунки — табл. XXX, № 16–17 (page/n63) [inscription, description]: «На нѣкоторыхъ издѣліяхъ Батенина мнѣ попадались вдавленныя клейма въ видѣ печатной буквы Б (Таб. XXX, 16) или таковой же прописной буквы (Таб. XXX, 17).»
+— Завод Батенина, раздел о марках завода [years, description]: «В первый период работы завода – от начала работы до 1832 года - ставилась марка С.З.К.Б. (Санкт-Петербургский завод купца Батенина) или С.З.К.Б. в узком прямоугольнике, и очень редко – буква Б, а также С.Ф.К.Б. (Санкт-Петербургская фабрика купца Батенина).»
+— Фарфоровый завод Батенина: клейма, выпускаемая продукция, раздел «Клейма» [description]: «Реже на изделиях предприятия встречаются клейма с обозначением буквы «Б», а наиболее редким считается сокращение «С.Б.».»
+— Фарфоровый завод Батенина: клейма, выпускаемая продукция, раздел «Клейма» [years]: «Первый из них начинается с момента основания предприятия в 1814 г. и завершается в 1832 г.»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: archive.org (Селиванов, «Первое прибавление» 1904). Не подтверждено: Селиванов описывает оттиск «Б» без годов; 1814–1832 держится только на вторичных справочниках.' from ins;
+
+-- Марка batenin/sb-ottisk
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'batenin'), 'sb-ottisk', 'Оттиск «С.Б.»', 'С.Б.', 'по предположению Селиванова — «Сергей Батенин»', 'S.B.', 'impressed'::mark_type,
+  '{}'::text[], array['text_only']::text[], null, null, 'не датирована', true, 'low'::confidence_level,
+  null, 'Две буквы «С.Б.», которые Селиванов встречал на некоторых вещах и осторожно прочёл как «Сергей Батенин» — имя купца, которого он считал основателем завода в 1812 году. Сам он пишет «вероятно», рисунка не приводит и годов не даёт. Справочник галереи «Лермонтов» называет это сокращение самым редким среди батенинских марок. Поскольку в музейных описаниях предметов с такой маркой найти не удалось, а прочтение остаётся догадкой, приписывать по ней одной предмет заводу Батенина нельзя: две буквы с точками могли означать и другое производство.', 'Источники марку не датируют. Если догадка Селиванова верна и буквы означают Сергея Батенина, марка относилась бы к самым первым годам завода, до 1814 года, когда владельцами уже значились братья Филипп и Пётр Сергеевичи; но это не подтверждено.', null, null, 'Единственное раннее свидетельство — Селиванов 1903 (с. 92), с оговоркой «вероятно». «Лермонтов» упоминает «С.Б.» как самую редкую марку без годов и расшифровки. Годы не заполнены.', 40, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 92, «Заводъ Батениныхъ въ С.-Петербургѣ» (лист скана page/n109)', array['inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://lermontovgallery.ru/spravochnik-antikvariata/farforovyy-zavod-batenina/' order by created_at, id limit 1), 'раздел «Клейма»', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 92, «Заводъ Батениныхъ въ С.-Петербургѣ» (лист скана page/n109) [inscription, description]: «Мнѣ попадалось на нѣкоторыхъ вещахъ клеймо: „С. Б.“, что означаетъ вѣроятно: „Сергѣй Батенинъ“.»
+— Фарфоровый завод Батенина: клейма, выпускаемая продукция, раздел «Клейма» [description]: «Реже на изделиях предприятия встречаются клейма с обозначением буквы «Б», а наиболее редким считается сокращение «С.Б.».»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: archive.org (Селиванов). Годов нет. Если верна догадка Селиванова («вероятно, Сергей Батенин»), марка относится ко времени основателя (1812 — до 1814 г.), но это лишь его предположение.' from ins;
+
+-- Марка batenin/spb-nasl-baten-1832-1838
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'batenin'), 'spb-nasl-baten-1832-1838', 'Оттиск «С.П.Б. Насл. Батен.»', 'С.П.Б. НАСЛ. БАТЕН.', 'Санкт-Петербург. Наследники Батенина', 'S.P.B. Nasl. Baten.', 'impressed'::mark_type,
+  '{}'::text[], array['text_only']::text[], 1832, 1838, '1832–1838, завод наследников купца Батенина', false, 'high'::confidence_level,
+  'Вдавлена в массу на дне или ножке, две строки по дуге; без краски.', 'Марка завода при наследниках: бесцветный оттиск в две строки, изогнутые дугой, — сверху сокращение города «С.П.Б.», ниже «НАСЛ. БАТЕН.», то есть «Наследники Батенина». В справочниках встречается и обратный порядок строк, когда «НАСЛ: БАТЕН:» стоит сверху; точки и двоеточия в оттиске бывают неполными из-за дефектов штемпеля и обжига. От ранней марки «С.З.К.Б.» её легко отличить: там одна прямая строка из четырёх букв, здесь — две дугой и слово «Насл.». Появление этой марки связано со сменой владельца: после смерти Ф. С. Батенина завод с 1832 года вели опекуны, и полное название стало «Завод наследников купца Батенина».', 'Оттиск с «Насл. Батен.» датирует предмет временем наследников — с 1832 года до пожара 1838 года, уничтожившего завод. Остатки товара продавали до 1839 года, поэтому в музейных и аукционных описаниях встречается и граница 1839.', null, 'Слово «Насл.» в плохо читаемом оттиске принимали за «Маса»: Селиванов отмечает, что так ошибочно прочёл марку Н. А. Лукутин в каталоге своей коллекции.', 'Начало — 1832 год — совпадает у Селиванова (1903: «после 1832 г.»), «СОВ-АРТ» (1832–1838), «Лермонтова» и Новгородского музея (опекуны с 1832 г.). Конец: справочники — 1838 (пожар), Селиванов — закрытие в 1839 г.; Новгородский музей: пожар 1838, товар продавали до 1839 г. Взят 1838 как конец производства.', 50, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 92, «Заводъ Батениныхъ въ С.-Петербургѣ» (лист скана page/n109); табл. XVI, № 10 (лист скана page/n226); с. 92, сноска', array['years', 'inscription', 'description', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/zavody/zavod-batenina' order by created_at, id limit 1), 'раздел о марках завода', array['years', 'inscription', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://lermontovgallery.ru/spravochnik-antikvariata/farforovyy-zavod-batenina/' order by created_at, id limit 1), 'раздел «Клейма»', array['inscription', 'description', 'years', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://novgorod-iss.kamiscloud.ru/entity/ORG/3352' order by created_at, id limit 1), 'Историческая справка', array['years', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://collectiononline.kreml.ru/entity/OBJECT/51119' order by created_at, id limit 1), 'карточка предмета Ф-2548/1, изготовитель; датировка «1830-е гг.» (марка в карточке не указана)', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 92, «Заводъ Батениныхъ въ С.-Петербургѣ» (лист скана page/n109); табл. XVI, № 10 (лист скана page/n226) [years, inscription, description, dating]: «Послѣ 1832 г. употреблялось клеймо съ надписью: „С. П. Б. Насл. Батен.“ *) (т. е. С.-Петербургъ. Наслѣдники Батенина) (Таб. XVI, 10).»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 92, «Заводъ Батениныхъ въ С.-Петербургѣ» (лист скана page/n109) [years]: «Въ 1832 г., за смертью владѣльцевъ, заводъ перешелъ въ опекунское управленіе и, до закрытія его въ 1839 г., значился подъ фирмою наслѣдниковъ Батенина.»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 92, сноска [description]: «Н. А. Лукутинъ, вмѣсто Насл., читаетъ ошибочно: Маса.»
+— Завод Батенина, раздел о марках завода [years, inscription, description, placement]: «В этот второй непродолжительный период деятельности завода (1832-1838 гг.) на изделиях ставилась новая марка: тоже буквы тиснением, но уже в 2 строки по дуге С.П.Б:/НАСЛ:БАТЕН: или НАСЛ:БАТЕН:/С.П.Б:.»
+— Фарфоровый завод Батенина: клейма, выпускаемая продукция, раздел «Клейма» [inscription, description]: «маркировка «С.П.Б: /НАСЛ:БАТЕН:» обозначает город Санкт-Петербург и наследников Батенина. Те же самые сокращения могли ставить и с переменой строк: «НАСЛ: БАТЕН:/С.П.Б.». Характерной чертой этого клейма является расположение обеих строк по дуге.»
+— Фарфоровый завод Батенина: клейма, выпускаемая продукция, раздел «Клейма» [years]: «Второй период относится ко времени правления заводом наследниками купца Батенина. Длился он вплоть до закрытия завода в 1838 г.»
+— Фарфоровый завод Батенина: клейма, выпускаемая продукция, раздел «Клейма» [placement]: «Чаще всего клеймо располагали на дне фарфорового изделия или на его ножке. Надпись делали по прямой линии или по дуге.»
+— Завод Ф.С. Батенина. Историческая справка, Историческая справка [years, dating]: «После смерти Ф.С. Батенина, с 1832 г. заводом управляли опекуны: вдова владельца Аграфена Григорьевна и купцы Петр Куханов, Иван Емов.»
+— Завод Ф.С. Батенина. Историческая справка, Историческая справка [years, dating]: «Однако в 1838 г. на соседней фабрике вспыхнул пожар, уничтоживший почти все строения завода Батенина. Сохранившуюся продукцию продавали до 1839 г., но вновь наладить производство не удалось.»
+— Чашка с блюдцем. 1830-е гг. (Ф-2548/1), карточка предмета Ф-2548/1, изготовитель; датировка «1830-е гг.» (марка в карточке не указана) [years]: «Завод наследников Батенина»
+
+Проверка: Независимая проверка годов (2026-12-08): 1832–1838/1839; источники проверяющего: archive.org (Селиванов), collectiononline.kreml.ru. Совпало: Селиванов — после 1832 г. и до закрытия в 1839 г.; Музеи Кремля датируют изделие «завода наследников Батенина» 1830-ми. Конец 1838 (пожар) или 1839 (закрытие фирмы) — расхождение в один год.' from ins;
+
+-- ==== marks/ru/dulevo.json
+
+-- Фабрика dulevo
+
+insert into makers (slug, name_ru, kind, name_original, country_code, city, active_from, active_to, show_in_store)
+values ('dulevo', 'Дулёвский фарфоровый завод', 'factory'::maker_kind, 'Дулёвский фарфоровый завод имени газеты «Правда»', 'RU', 'Ликино-Дулёво', 1918, null, false)
+on conflict (slug) do nothing;
+
+update makers set name_original = coalesce(name_original, 'Дулёвский фарфоровый завод имени газеты «Правда»'), country_code = coalesce(country_code, 'RU'), city = coalesce(city, 'Ликино-Дулёво'), active_from = coalesce(active_from, 1918) where slug = 'dulevo';
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Дулёвский фарфоровый завод (статья)', null, null, 'Большая советская энциклопедия; текст статьи на booksite.ru', 'https://www.booksite.ru/fulltext/1/001/008/034/527.htm', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.booksite.ru/fulltext/1/001/008/034/527.htm');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Марки русских и советских фарфоровых заводов (таблица марок к каталогу собрания)', null, 2011, 'Russian Art Foundation Юрия Трайсмана; таблица со ссылками на каталоги Л. Андреевой (2004) и Е. Самецкой (2004)', 'http://russianartsfoundation.com/files/89/marks.pdf', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'http://russianartsfoundation.com/files/89/marks.pdf');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Tiefer Teller', null, null, 'Museum für russlanddeutsche Kulturgeschichte, Detmold (museum-digital)', 'https://owl.museum-digital.de/object/6374', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://owl.museum-digital.de/object/6374');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Музей фарфора — официальный сайт завода', null, null, 'ПК «Дулевский фарфор»', 'https://dfz.ru/museum/', 'web'::source_kind, 'primary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://dfz.ru/museum/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Клейма русского фарфора: от императорской мануфактуры до Гжели', null, null, 'Императорский фарфоровый завод (ipm.ru), статья в разделе «Статьи о фарфоре»', 'https://www.ipm.ru/stati-o-farfore/klejma-russkogo-farfora-i-sssr/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.ipm.ru/stati-o-farfore/klejma-russkogo-farfora-i-sssr/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Дулёво: история, клейма, продукция', null, null, 'Антикварный салон «ГраффАнтик», справочник', 'https://graffantik.ru/spravochnik/dulevo-istoriya-kleyma-produktsiya/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://graffantik.ru/spravochnik/dulevo-istoriya-kleyma-produktsiya/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Dulevo marks', null, null, 'The Old Stuff, справочник марок фарфора', 'https://www.theoldstuff.com/en/porcelain-marks/category/27-dulevo-marks', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/27-dulevo-marks');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'История на дне чашки', 'Ю. Сапрыгина', 2022, '«Парламентская газета»', 'https://www.pnp.ru/culture/istoriya-na-dne-chashki.html', 'article'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.pnp.ru/culture/istoriya-na-dne-chashki.html');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Скульптура Алексея Сотникова стала эмблемой Дулевского фарфорового завода', 'Д. Роман', null, 'regions.ru (Орехово-Зуево)', 'https://regions.ru/orekhovo-zuevo/blog/skulptura-alekseja-sotnikova-stala-emblemoj-dulevskogo-farforovogo-zavoda', 'article'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://regions.ru/orekhovo-zuevo/blog/skulptura-alekseja-sotnikova-stala-emblemoj-dulevskogo-farforovogo-zavoda');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Сосуд для перца, АИМЕ 7335 (запись Госкаталога, рег. № 24501850)', null, null, 'Артёмовский исторический музей; текст записи через агрегатор exponat-online.ru', 'https://exponat-online.ru/exhibit/13592763/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/13592763/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Чайная пара, МИЕ 12127/1 (запись Госкаталога, рег. № 20709718)', null, null, 'Музей истории Екатеринбурга; текст записи через агрегатор exponat-online.ru', 'https://exponat-online.ru/exhibit/9967827/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/9967827/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Солонка «РККА», ВОКМ КП 34334/46 (запись Госкаталога, рег. № 24222207)', null, null, 'Волгоградский областной краеведческий музей; текст записи через агрегатор exponat-online.ru', 'https://exponat-online.ru/exhibit/13309964/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/13309964/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Селедочница, ОЗМ КП 2876 (запись Госкаталога, рег. № 26277502)', null, null, 'Орехово-Зуевский городской историко-краеведческий музей; текст записи через агрегатор exponat-online.ru', 'https://exponat-online.ru/exhibit/15375090/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/15375090/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Блюдце чайное, ВМИК-5450/2 (запись Госкаталога, рег. № 24149794)', null, null, 'Музей истории и культуры г. Воткинска; текст записи через агрегатор exponat-online.ru', 'https://exponat-online.ru/exhibit/13238042/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/13238042/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Ваза-конфетница, ИКМ КП ОФ 2380 (запись Госкаталога, рег. № 24420095)', null, null, 'Историко-краеведческий музей, филиал Шумихинского районного Дома культуры; текст записи через агрегатор exponat-online.ru', 'https://exponat-online.ru/exhibit/13470567/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/13470567/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Часть чайного блюдца, СГМЗ ОФ 40895/11 (запись Госкаталога, рег. № 14198708)', null, null, 'Ставропольский государственный историко-культурный и природно-ландшафтный музей-заповедник; текст записи через агрегатор exponat-online.ru', 'https://exponat-online.ru/exhibit/3573994/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/3573994/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Супница, ВКер-529 (запись Госкаталога, рег. № 3453896)', null, null, 'Тобольский историко-архитектурный музей-заповедник; текст записи через агрегатор exponat-online.ru', 'https://exponat-online.ru/exhibit/17652747/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/17652747/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Молочник, ВМИК-5463 (запись Госкаталога, рег. № 24666406)', null, null, 'Музей истории и культуры г. Воткинска; текст записи через агрегатор exponat-online.ru', 'https://exponat-online.ru/exhibit/13756064/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/13756064/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Чашка, АКМ КП-2100 (запись Госкаталога, рег. № 26955660)', null, null, 'Альметьевский краеведческий музей; текст записи через агрегатор exponat-online.ru', 'https://exponat-online.ru/exhibit/16045250/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/16045250/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Чайник заварочный из сервиза «Букет цветов», МИГКС ОФ-13413\13 (запись Госкаталога, рег. № 21533099)', null, null, 'Музей истории города-курорта Сочи; текст записи через агрегатор exponat-online.ru', 'https://exponat-online.ru/exhibit/10743359/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/10743359/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Супница из столового сервиза «Сирень», ОЗМ КП 1203/1 (запись Госкаталога, рег. № 13356336)', null, null, 'Орехово-Зуевский городской историко-краеведческий музей; текст записи через агрегатор exponat-online.ru', 'https://exponat-online.ru/exhibit/3360754/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/3360754/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Скульптура настольная «Юная балерина» (запись Госкаталога, рег. № 15179203)', null, null, 'Музей истории Екатеринбурга; текст записи через агрегатор exponat-online.ru', 'https://exponat-online.ru/exhibit/4610454/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/4610454/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость»', null, null, 'Музей-заповедник «Кузнецкая крепость» (Новокузнецк), виртуальная выставка', 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu/klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost.html', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu/klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost.html');
+
+with ins as (
+insert into maker_reference_texts (maker_id, body_ru) select (select id from makers where slug = 'dulevo'), '## Преемственность
+Завод в пустоши Дулёво основал в 1832 году Т. Я. Кузнецов; с 1889 по 1917 год он принадлежал Товариществу М. С. Кузнецова. Марки этого времени — со звездой, двуглавым орлом и словами «въ Дулевѣ» или «Т-ва М.С. Кузнецова» — описаны в карточке Товарищества М. С. Кузнецова. Эта карточка начинается с 1918 года: та же фабрика на том же месте, но уже государственная и с другими марками. С 1937 года это место — город Ликино-Дулёво Московской области.
+
+## Национализация и 1920-е годы
+По данным Музея истории культуры российских немцев в Детмольде, бывшая фабрика Кузнецова в 1918 году была национализирована и переименована. Позже завод получил имя газеты «Правда»; полное советское название — Дулёвский фарфоровый завод имени газеты «Правда». Имя Кузнецова с донышка исчезает. На первых советских марках — «РСФСР», серп и молот, звезда, во второй половине 1920-х — название треста «Центрофарфортрест».
+
+## 1930-е и военные годы
+В советское время завод реконструировали, при нём появились красочный завод и художественная лаборатория (1932). С начала 1930-х годов, по Большой советской энциклопедии, поднялся художественный уровень изделий: сервизы с росписью П. В. Леонова, новые формы О. М. Мухигули и А. В. Строчилина, скульптура А. Г. Сотникова, П. М. Кожина, О. М. Богдановой. Изделия завода получили большую золотую медаль на Всемирной выставке в Париже 1937 года. Марки 1930-х короче прежних: «НКМП ф-ка Дулево», с 1937 года — «парадная» марка со щитом и звездой, в военные годы — марка «Главфарфорфаянс» с вазой и именем завода.
+
+## Послевоенные марки
+В конце 1940-х годов завод ставил простую круглую печать «Фарфор — Дулево — завод» с сортом и годом, с 1952 года — монограмму «ДЗ» над словом «ДУЛЕВО». Двузначный год рядом с сортом — главный помощник в датировке марок этого времени.
+
+## Сокол
+Скульптура А. Г. Сотникова «Сокол» (1957) хранится в Музее керамики и «Усадьба Кусково XVIII века». На Всемирной выставке в Брюсселе 1958 года изделия завода снова отмечены большой золотой медалью. С начала 1960-х годов силуэт сокола стал заводской маркой, а товарным знаком его изображение служит с 1964 года. Соколом изделия маркируют и сейчас; цвет марки связан с сортом изделия.
+
+## Как не спутать
+В музейных описаниях Дулёвский завод иногда сокращают до «ДФЗ им. газеты „Правда“». Не путайте это сокращение с маркой «ДФЗ Вербилки» — её ставил Дмитровский фарфоровый завод в Вербилках.
+
+## Сегодня
+Завод работает в Ликино-Дулёве (сайт dfz.ru, владелец — ПК «Дулевский фарфор»); при нём есть музей с коллекцией изделий завода, в том числе работ Леонова, Сотникова, Кожина и Богдановой.'
+where (select id from makers where slug = 'dulevo') is not null on conflict (maker_id) do nothing
+returning maker_id)
+insert into maker_sources (maker_id, source_id, locator, supports)
+select ins.maker_id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.booksite.ru/fulltext/1/001/008/034/527.htm' order by created_at, id limit 1), 'основной текст статьи; подписи к иллюстрациям', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://owl.museum-digital.de/object/6374' order by created_at, id limit 1), 'Beschreibung', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://www.pnp.ru/culture/istoriya-na-dne-chashki.html' order by created_at, id limit 1), 'абзац о советских клеймах; абзац о соколе', array['history']::text[]),
+  ((select id from reference_sources where url = 'http://russianartsfoundation.com/files/89/marks.pdf' order by created_at, id limit 1), 'заголовок раздела Дулёвского завода', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://regions.ru/orekhovo-zuevo/blog/skulptura-alekseja-sotnikova-stala-emblemoj-dulevskogo-farforovogo-zavoda' order by created_at, id limit 1), 'основной текст', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/3360754/' order by created_at, id limit 1), 'заголовок записи', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/4610454/' order by created_at, id limit 1), 'заголовок записи', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://dfz.ru/museum/' order by created_at, id limit 1), 'страница «Музей»; страница «Музей», «Экспозиция и коллекция»; подвал страницы; подвал страницы, адрес', array['history']::text[])
+) as v (source_id, locator, supports)
+on conflict (maker_id, source_id) do nothing;
+
+-- Марка dulevo/rsfsr-serp-i-molot-1921-1924
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'dulevo'), 'rsfsr-serp-i-molot-1921-1924', '«РСФСР» с серпом и молотом', null, null, null, null,
+  '{}'::text[], array['hammer_sickle', 'star']::text[], 1921, 1924, 'начало 1920-х годов', true, 'low'::confidence_level,
+  null, 'Первые советские марки Дулёва, поставленные после национализации. По статье на сайте Императорского фарфорового завода, в 1920-е годы на дулёвских изделиях появляется сокращение «РСФСР ГФЗ Дулево» или полное название «Дулевский фарфоровый завод», часто вместе с серпом и молотом и пятиконечной звездой. Справочник The Old Stuff показывает такую печать с серпом и молотом и названием завода, на которой проставлен 1922 год, и относит этот тип к 1921–1924 годам. Имени Кузнецова и двуглавого орла здесь уже нет — это главное отличие от дореволюционных марок той же фабрики. От круглой марки второй половины 1920-х её отличает отсутствие названия треста «Центрофарфортрест».', 'Марка с «РСФСР», серпом и молотом и названием завода, но без названия треста указывает на первую половину 1920-х годов. Если на марке стоит год, он и датирует предмет; без года ориентир — 1921–1924 годы, но границы взяты из вторичных справочников.', null, null, 'Датировка только по вторичным источникам: The Old Stuff — 1921–1924 (образец 1922 г.); сайт ИФЗ — «1920 гг.» без точных лет; GraffAntik называет «РСФСР» и серп и молот среди ранних советских знаков. Музейного описания такой марки с датой не найдено. Сокращение «ГФЗ» в надписи приводит только сайт ИФЗ.', 10, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/27-dulevo-marks' order by created_at, id limit 1), 'подпись «1922 Dulevo mark»', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://www.ipm.ru/stati-o-farfore/klejma-russkogo-farfora-i-sssr/' order by created_at, id limit 1), 'раздел «Дулевский фарфоровый завод»', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://graffantik.ru/spravochnik/dulevo-istoriya-kleyma-produktsiya/' order by created_at, id limit 1), 'раздел «Клейма 1918–1952 года. РСФСР, «Правда», НКМП»', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Dulevo marks, подпись «1922 Dulevo mark» [years]: «1921 - 1924 Dulevo mark. This specific mark is dated 1922.»
+— Клейма русского фарфора: от императорской мануфактуры до Гжели, раздел «Дулевский фарфоровый завод» [years, inscription, description]: «в 1920 гг. появилась аббревиатура «РСФСР ГФЗ Дулево» или «Дулевский фарфоровый завод», которая зачастую дополнялась изображением серпа и молота, пятиконечной звезды;»
+— Дулёво: история, клейма, продукция, раздел «Клейма 1918–1952 года. РСФСР, «Правда», НКМП» [description]: «Ранние советские знаки: серп и молот, «РСФСР», «Центрофарфортрест», «Дулёвская им. газеты Правда», позднее «Н.К.М.П. Ф-КА ДУЛЕВО» и «Главфарфорфаянс».»
+
+Проверка: Независимая проверка годов (2026-12-08): 1921–1924; источники проверяющего: theoldstuff.com, graffantik.ru. Совпало с The Old Stuff (образец 1922 г.); оба источника вторичные, музейной датировки нет. Музей «Кузнецкая крепость» датирует 1925 годом другую раннюю марку Дулёва — с гербом СССР.' from ins;
+
+-- Марка dulevo/tsentrofarfortrest-1926-1930
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'dulevo'), 'tsentrofarfortrest-1926-1930', '«Центрофарфортрест» с серпом и молотом', 'Центрофарфортрест', 'Центральный фарфоровый трест', 'Tsentrofarfortrest', null,
+  array['blue']::text[], array['hammer_sickle', 'star']::text[], 1926, 1930, 'вторая половина 1920-х годов', true, 'medium'::confidence_level,
+  'На дне изделия (в основании).', 'Синяя печатная марка второй половины 1920-х годов, когда завод работал в составе треста «Центрофарфортрест». В таблице марок к каталогу собрания Ю. Трайсмана это круглая печать: в центре серп и молот со звездой, по кругу — надпись. Музейные описания передают её текст по-разному: «Дулевский фарфор „фарфортрест“» (Артёмовский исторический музей) и «клеймо фабрики им. газеты „Правда“» (Музей истории Екатеринбурга), то есть на марке названы и трест, и имя завода. Синий цвет отмечают и каталог, и оба музея. Тот же трест ставил свою марку и на изделия Дмитровской фабрики в Вербилках, поэтому важно найти в надписи название Дулёва. Для экспортных изделий каталог приводит отдельную марку треста другого рисунка.', 'Название «Центрофарфортрест» в дулёвской марке датирует изделие примерно 1926–1930 годами; справочник The Old Stuff продлевает период до 1931 года.', null, null, 'Каталог Трайсмана (со ссылками на Андрееву 2004, с. 229, № 32, и Самецкую 2004, с. 471, № 6) — 1926–1930; The Old Stuff — 1926–1931. Музей истории Екатеринбурга датирует чайную пару с голубой маркой фабрики им. газеты «Правда» шире — 1920–1930 гг. Экспортный вариант марки треста каталог датирует 1925/26–1930 гг.', 20, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'http://russianartsfoundation.com/files/89/marks.pdf' order by created_at, id limit 1), '№ 31 (кат. № 126); № 32; № 21 (Дмитровский завод, кат. № 72)', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/27-dulevo-marks' order by created_at, id limit 1), 'подпись «Dulevo 1926 - 1931 mark»', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/13592763/' order by created_at, id limit 1), 'заголовок записи', array['description', 'placement', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/9967827/' order by created_at, id limit 1), 'заголовок записи', array['description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://www.ipm.ru/stati-o-farfore/klejma-russkogo-farfora-i-sssr/' order by created_at, id limit 1), 'раздел «Дулевский фарфоровый завод»', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Марки русских и советских фарфоровых заводов (таблица марок к каталогу собрания), № 31 (кат. № 126) [years, inscription, description]: «Дулево. 1926–1930 год. Синяя печатная марка с надписью «Центрофарфортрест».»
+— Марки русских и советских фарфоровых заводов (таблица марок к каталогу собрания), № 32 [description]: «Dulevo Tsentrofarfortrest mark on export wares»
+— Марки русских и советских фарфоровых заводов (таблица марок к каталогу собрания), № 21 (Дмитровский завод, кат. № 72) [inscription, description]: «mark for Dmitrovsk and the Central Porcelain Trust (Tsentrofarfortrest) used between 1926 and 1930»
+— Dulevo marks, подпись «Dulevo 1926 - 1931 mark» [years]: «Dulevo 1926 - 1931 mark»
+— Сосуд для перца, АИМЕ 7335 (запись Госкаталога, рег. № 24501850), заголовок записи [description, placement, inscription]: «Клеймо синей краской в основании сосуда: Дулевский фарфор «фарфортрест»»
+— Чайная пара, МИЕ 12127/1 (запись Госкаталога, рег. № 20709718), заголовок записи [description, placement]: «На дне голубое клеймо фабрики им.газеты «Правда». Дулево. РСФСР. 1920-1930гг»
+— Клейма русского фарфора: от императорской мануфактуры до Гжели, раздел «Дулевский фарфоровый завод» [description]: «в 1920 гг. появилась аббревиатура «РСФСР ГФЗ Дулево» или «Дулевский фарфоровый завод», которая зачастую дополнялась изображением серпа и молота, пятиконечной звезды;»
+
+Проверка: Независимая проверка годов (2026-12-08): 1926–1931; источники проверяющего: theoldstuff.com, kuzn-krepost.ru (косвенно). Совпало с точностью до года (каталог Трайсмана — 1926–1930, The Old Stuff — 1926–1931). Музей «Кузнецкая крепость» датирует 1927–1931 такую же марку Центрфарфортреста у Дмитровского завода — подтверждение косвенное.' from ins;
+
+-- Марка dulevo/nkmp-fka-dulevo-1934-1937
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'dulevo'), 'nkmp-fka-dulevo-1934-1937', '«НКМП ф-ка Дулево»', 'НКМП ф-ка Дулево', 'НКМП, фабрика Дулёво', null, null,
+  '{}'::text[], array['star']::text[], 1934, 1937, 'середина 1930-х годов', true, 'low'::confidence_level,
+  null, 'Короткая марка 1930-х годов: вместо названия треста — сокращение «НКМП» и слова «ф-ка Дулево». По статье на сайте Императорского фарфорового завода, с 1930-х годов дулёвские марки становятся лаконичнее — «Дулево», «ДЗ», «НКМП ф-ка Дулево» — и сообщают сорт изделия; GraffAntik приводит написание с точками «Н.К.М.П. Ф-КА ДУЛЕВО». Справочник The Old Stuff показывает три оттиска 1934–1937 годов, в том числе второго и третьего сорта; над надписью — пятиконечная звезда. Сокращение «НКМП» в те же годы стоит и на марках Дмитровского завода в Вербилках, поэтому определяет завод только название «Дулево» в надписи.', 'Надпись «НКМП» с названием Дулёва, без гербового щита, указывает на середину 1930-х годов (по The Old Stuff — 1934–1937). Границы взяты из вторичного справочника.', null, null, 'Годы — только у The Old Stuff (вторичный): 1934–1937. Сайт ИФЗ относит «НКМП ф-ка Дулево» к 1930-м «и последующим» годам без точных границ; GraffAntik — к периоду 1918–1952 («позднее» ранних знаков). Каталог Трайсмана дулёвскую марку «НКМП» не приводит; у Дмитровского завода марка «НКМП» датирована в нём 1934–1946 гг.', 30, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/27-dulevo-marks' order by created_at, id limit 1), 'три подписи «Dulevo 1934 - 1937 mark»', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.ipm.ru/stati-o-farfore/klejma-russkogo-farfora-i-sssr/' order by created_at, id limit 1), 'раздел «Дулевский фарфоровый завод»', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://graffantik.ru/spravochnik/dulevo-istoriya-kleyma-produktsiya/' order by created_at, id limit 1), 'раздел «Клейма 1918–1952 года. РСФСР, «Правда», НКМП»', array['inscription']::text[]),
+  ((select id from reference_sources where url = 'http://russianartsfoundation.com/files/89/marks.pdf' order by created_at, id limit 1), '№ 24 (Дмитровский завод, кат. № 125)', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Dulevo marks, три подписи «Dulevo 1934 - 1937 mark» [years, description]: «Dulevo 1934 - 1937 mark,second quality»
+— Клейма русского фарфора: от императорской мануфактуры до Гжели, раздел «Дулевский фарфоровый завод» [years, inscription, description]: «в 1930 и последующие годы клейма стали более лаконичными: использовалась надпись «Дулево» или «ДЗ» (Дулевский завод), «НКМП ф-ка Дулево», указывалась марка изделия;»
+— Дулёво: история, клейма, продукция, раздел «Клейма 1918–1952 года. РСФСР, «Правда», НКМП» [inscription]: «Ранние советские знаки: серп и молот, «РСФСР», «Центрофарфортрест», «Дулёвская им. газеты Правда», позднее «Н.К.М.П. Ф-КА ДУЛЕВО» и «Главфарфорфаянс».»
+— Марки русских и советских фарфоровых заводов (таблица марок к каталогу собрания), № 24 (Дмитровский завод, кат. № 125) [description]: «Dmitrovsk NKMP mark ca. 1934–1946 in green with quality mark above; cat. 125»
+
+Проверка: Независимая проверка годов (2026-12-08): 1934–1937; источники проверяющего: theoldstuff.com, graffantik.ru. Совпало с The Old Stuff; годы есть только у вторичного справочника, GraffAntik ставит марку после ранних без лет.' from ins;
+
+-- Марка dulevo/paradnaya-marka-so-shchitom-1937-1946
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'dulevo'), 'paradnaya-marka-so-shchitom-1937-1946', '«Парадная» марка со щитом и звездой', null, null, null, 'overglaze_print'::mark_type,
+  array['black', 'red', 'blue']::text[], array['shield', 'star']::text[], 1937, 1946, '1937–1946 годы', false, 'medium'::confidence_level,
+  null, 'Нарядная печатная надглазурная марка, которую таблица марок к каталогу собрания Ю. Трайсмана со ссылкой на каталоги Л. Андреевой и Е. Самецкой называет «парадной». На снимках каталога и справочника The Old Stuff это гербовый щит, увенчанный пятиконечной звездой, с надписями завода и обозначением сорта в нижней части. Каталог называет три цвета печати — чёрный, красный и синий; The Old Stuff приводит оттиски второго и третьего сорта, то есть марка ставилась на массовую продукцию разных сортов, а не только на парадные вещи. От более ранней марки «НКМП ф-ка Дулево» её отличает щит, от марки «Главфарфорфаянс» тех же лет — щит вместо вазы.', 'Щит со звездой и надписями Дулёва датирует изделие 1937–1946 годами: по каталогу Трайсмана марку ввели в 1937 году и ставили до 1946-го (The Old Stuff — до 1947-го).', null, null, 'Каталог Трайсмана (Андреева 2004, с. 231, № 45; Самецкая 2004, с. 475, № 12) — введена в 1937 г., применялась до 1946 г.; The Old Stuff — 1937–1947. Текст надписей в источниках не приведён: на снимках читаются слова «Фарфор», «Дулево» и «сорт», но дословно их здесь не приводим.', 40, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'http://russianartsfoundation.com/files/89/marks.pdf' order by created_at, id limit 1), '№ 33 (кат. № 140); № 33 (кат. № 140), русская подпись', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/27-dulevo-marks' order by created_at, id limit 1), 'подписи «Dulevo 1937 - 1947 mark», «Second quality Dulevo mark»; подпись «Dulevo 1937 - 1947 mark»', array['years', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Марки русских и советских фарфоровых заводов (таблица марок к каталогу собрания), № 33 (кат. № 140) [years, description]: «Dulevo special (paradnaia) mark, established 1937, in use to 1946; cat. 140»
+— Марки русских и советских фарфоровых заводов (таблица марок к каталогу собрания), № 33 (кат. № 140), русская подпись [description]: «печатная надглазурная марка черным, красным и синим.»
+— Dulevo marks, подписи «Dulevo 1937 - 1947 mark», «Second quality Dulevo mark» [years, description]: «Second quality 1937 - 1947 Dulevo mark»
+— Dulevo marks, подпись «Dulevo 1937 - 1947 mark» [description]: «Third quality Dulevo 1937 - 1947 mark»
+
+Проверка: Независимая проверка годов (2026-12-08): 1937–1947; источники проверяющего: theoldstuff.com. Почти совпало: The Old Stuff — 1937–1947, каталог Трайсмана — 1937–1946; другого источника проверяющий не нашёл.' from ins;
+
+-- Марка dulevo/glavfarforfayans-zavod-im-pravdy-1937-1946
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'dulevo'), 'glavfarforfayans-zavod-im-pravdy-1937-1946', '«Главфарфорфаянс» с вазой', 'ГЛАВФАРФОРФАЯНС НКМП РСФСР ЗАВОД им. «ПРАВДА» ДУЛЕВО', null, null, null,
+  array['blue', 'green']::text[], '{}'::text[], 1937, 1946, 'конец 1930-х — середина 1940-х годов', true, 'low'::confidence_level,
+  'На обороте (на дне) изделия.', 'Марка с изображением вазы и полным названием ведомства и завода. Подробнее всего её описывает Орехово-Зуевский историко-краеведческий музей: на обороте селёдочницы — ваза и синяя печать «ГЛАВФАРФОРФАЯНС НКМП РСФСР ЗАВОД им. „ПРАВДА“ ДУЛЕВО Р-1». Другие музеи передают надпись короче: «Главфарфорфаянс РСФСР Дулево» (Музей истории и культуры Воткинска) и «Главфарфорфаянс. Завод им. „Правды“ Дулёво» (Волгоградский областной краеведческий музей). Справочник The Old Stuff показывает зелёный оттиск той же марки с вазой. В отличие от «парадной» марки со щитом, в центре здесь ваза, а имя газеты «Правда» написано прямо в марке.', 'Марку «Главфарфорфаянс» с названием завода им. «Правды» ставили с конца 1930-х до середины 1940-х годов: музей «Кузнецкая крепость» датирует блюдце с ней 1937 годом, «Парламентская газета» и Волгоградский музей называют 1940–1946 годы. Точное начало периода источники называют по-разному.', null, null, 'Расхождение в начале периода. Музей «Кузнецкая крепость» (блюдце КП 1766, надпись «Завод им. „Правда“ / ДУЛЕВО / Р-2») датирует марку 1937 годом, The Old Stuff — тоже 1937 (зелёная марка с вазой); «Парламентская газета» (2022) и Волгоградский музей — 1940–1946. При проверке 2026-12-08 нижняя граница сдвинута с 1940 на 1937 по музейной датировке; slug оставлен прежним. Каталог Трайсмана эту марку не приводит. Обозначения «Р-1» и «Р-2» в музейных описаниях не расшифрованы.', 50, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/15375090/' order by created_at, id limit 1), 'описание предмета', array['inscription', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/13309964/' order by created_at, id limit 1), 'заголовок записи', array['years', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/13238042/' order by created_at, id limit 1), 'описание предмета', array['inscription']::text[]),
+  ((select id from reference_sources where url = 'https://www.pnp.ru/culture/istoriya-na-dne-chashki.html' order by created_at, id limit 1), 'абзац о советских клеймах', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/27-dulevo-marks' order by created_at, id limit 1), 'подпись «1937 Dulevo mark»', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu/klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost.html' order by created_at, id limit 1), 'раздел «Клейма Дулёвского фарфорового завода», блюдце КП 1766', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Селедочница, ОЗМ КП 2876 (запись Госкаталога, рег. № 26277502), описание предмета [inscription, description, placement]: «На оборотной стороне марка завода Главфарфорфаянс НКМП РСФСР завода имени газеты «Правда» в виде вазы.»
+— Солонка «РККА», ВОКМ КП 34334/46 (запись Госкаталога, рег. № 24222207), заголовок записи [years, inscription]: ««ГЛАВФАРФОРФАЯНС. Завод им. «Правды» Дулёво». Дулёво. 1940-1946 гг»
+— Блюдце чайное, ВМИК-5450/2 (запись Госкаталога, рег. № 24149794), описание предмета [inscription]: «На донышке клеймо: «Главфарфорфаянс РСФСР Дулево»»
+— История на дне чашки, абзац о советских клеймах [years]: «клеймо «Главфарфорфаянс. Дулево» ставили в военные и послевоенные 1940—1946 годы, когда завод не останавливал свою работу.»
+— Dulevo marks, подпись «1937 Dulevo mark» [years, description]: «1937 green Dulevo mark»
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость», раздел «Клейма Дулёвского фарфорового завода», блюдце КП 1766 [years]: «Под лентой надпись «Завод им. «Правда»/ДУЛЕВО/Р-2». Клеймо датировано 1937 г.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1937–1946; источники проверяющего: kuzn-krepost.ru, pnp.ru, theoldstuff.com. Расхождения: музей «Кузнецкая крепость» и The Old Stuff — образцы 1937 г.; «Парламентская газета» и Волгоградский музей — 1940–1946. Годы расширены до 1937–1946, достоверность низкая.' from ins;
+
+-- Марка dulevo/farfor-dulevo-zavod-1948-1951
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'dulevo'), 'farfor-dulevo-zavod-1948-1951', '«Фарфор — Дулево — завод» в круге', 'Фарфор Дулево завод', null, null, 'overglaze_print'::mark_type,
+  array['blue']::text[], array['text_only']::text[], 1948, 1951, 'конец 1940-х — начало 1950-х годов', true, 'medium'::confidence_level,
+  null, 'Простая круглая надглазурная печать без герба и звезды: только слова «Фарфор», «Дулево» и «завод», а под ними сорт и две цифры года (на образце в таблице каталога собрания Ю. Трайсмана — «1с-51»). Каталог называет марку тёмно-синей и указывает, что она несёт обозначение сорта; справочник The Old Stuff приводит голубой оттиск первого сорта. В музейных описаниях её текст передают как «фарфор з-д Дулево» с номером сорта (историко-краеведческий музей в Шумихе). От марок 1930-х — первой половины 1940-х её отличает отсутствие ведомственных названий («НКМП», «Главфарфорфаянс») и щита, от следующей марки — отсутствие монограммы «ДЗ».', 'Год часто напечатан прямо в марке двумя цифрами рядом с сортом. Без цифр ориентир — 1948–1951 годы по каталогу Трайсмана; The Old Stuff расширяет период до 1947–1952 годов.', null, null, 'Каталог Трайсмана (Андреева 2004, с. 231, № 46) — 1948–1951; The Old Stuff для того же рисунка — 1947–1948 и 1948–1952; Ставропольский музей-заповедник датирует фрагмент блюдца «с клеймом завода „Дулево“» 1949–1952 гг. (рисунок марки в записи не описан). В музейной записи Шумихи надпись передана как «3-д Дулево» — вероятно, «з-д». Музей «Кузнецкая крепость» (чашка КП 2347, 1951 г.) пишет, что подобные клейма были в 1948–1952 гг.: верхнюю границу 1952 дают уже три источника против 1951 у Трайсмана.', 60, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'http://russianartsfoundation.com/files/89/marks.pdf' order by created_at, id limit 1), '№ 34 (кат. № 175, 308); № 34, русская подпись', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/27-dulevo-marks' order by created_at, id limit 1), 'подпись «Dulevo blue mark»; подпись «1947 - 1948 Dulevo mark»', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/13470567/' order by created_at, id limit 1), 'заголовок записи', array['inscription']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/3573994/' order by created_at, id limit 1), 'заголовок записи', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu/klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost.html' order by created_at, id limit 1), 'раздел «Клейма Дулёвского фарфорового завода», чашка КП 2347', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Марки русских и советских фарфоровых заводов (таблица марок к каталогу собрания), № 34 (кат. № 175, 308) [years, description]: «Dark blue Dulevo mark in use between 1948 and 1951; cat. 175 and cat. 308»
+— Марки русских и советских фарфоровых заводов (таблица марок к каталогу собрания), № 34, русская подпись [description]: «надглазурная печатная марка с обозначением сорта изделия. Кат. № 175, 308»
+— Dulevo marks, подпись «Dulevo blue mark» [years, description]: «Dulevo 1948 - 1952 first quality blue mark»
+— Dulevo marks, подпись «1947 - 1948 Dulevo mark» [years]: «1947 - 1948 Dulevo mark»
+— Ваза-конфетница, ИКМ КП ОФ 2380 (запись Госкаталога, рег. № 24420095), заголовок записи [inscription]: «Ваза конфетница на ножке, фарфоровая,имеется клеймо: фарфор 3-д Дулево сорт 7»
+— Часть чайного блюдца, СГМЗ ОФ 40895/11 (запись Госкаталога, рег. № 14198708), заголовок записи [years]: «С клеймом завода «Дулево» 1949-1952 гг., СССР.»
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость», раздел «Клейма Дулёвского фарфорового завода», чашка КП 2347 [years]: «Клеймо синее печатное круглое: «ФАРФОР/ДУЛЕВО/ЗАВОД», ниже сортность и датировка «1 с-51 г.» 1951 г. Подобные клейма были в 1948-52 гг.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1947/1948–1952; источники проверяющего: kuzn-krepost.ru, theoldstuff.com. Ядро совпало. Расхождения на год в границах: музей «Кузнецкая крепость» — 1948–1952, The Old Stuff — 1947–1948 и 1948–1952, каталог Трайсмана — 1948–1951. Годы карточки не меняли, достоверность средняя.' from ins;
+
+-- Марка dulevo/dz-dulevo-1952-1962
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'dulevo'), 'dz-dulevo-1952-1962', 'Монограмма «ДЗ» над словом «ДУЛЕВО»', 'ДЗ ДУЛЕВО', 'Дулевский завод, Дулёво', null, 'overglaze_print'::mark_type,
+  array['blue', 'green', 'brown']::text[], array['monogram']::text[], 1952, 1962, '1952 — начало 1960-х годов', true, 'medium'::confidence_level,
+  'На дне изделия, надглазурной печатью.', 'Марка 1950-х годов: крупные буквы «ДЗ» — сокращение «Дулевский завод» — и под ними слово «ДУЛЕВО», ниже сорт и две последние цифры года, иногда ещё номер. Полную запись такой марки даёт Тобольский историко-архитектурный музей-заповедник: коричневая надглазурная марка «ДЗ ДУЛЕВО 3С - 56Г 33» на супнице — третий сорт, 1956 год. Таблица марок к каталогу собрания Ю. Трайсмана показывает варианты по сортам: первого сорта, голубой второго сорта и зелёный; справочник The Old Stuff тоже связывает синий цвет со вторым сортом. Это последняя дулёвская марка без сокола: в начале 1960-х её сменил силуэт птицы.', 'Монограмма «ДЗ» над «ДУЛЕВО» указывает на 1952 — начало 1960-х годов: каталог Трайсмана и The Old Stuff заканчивают период 1962 годом, музей «Кузнецкая крепость» — 1964-м. Если рядом напечатан год (например, «56Г»), он и есть год выпуска.', null, null, 'Каталог Трайсмана и The Old Stuff — 1952–1962; GraffAntik — 1952 — начало 1960-х (в заголовке раздела — 1952–1964). В Альметьевском краеведческом музее описана чашка «на донышке клеймо Д.З.Дулево 2с.-85г.33»: если год прочитан верно, буквы «Д.З.» встречались и в 1980-х; по описанию не видно, была ли на марке монограмма или сокол. Музей «Кузнецкая крепость» (тарелка КП 1767, 1953 г.) датирует подобные клейма 1952–1964 гг. — конец периода расходится с Трайсманом и The Old Stuff на два года, поэтому при проверке 2026-12-08 достоверность понижена с высокой до средней.', 70, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'http://russianartsfoundation.com/files/89/marks.pdf' order by created_at, id limit 1), '№ 35 (кат. № 301); № 36 (кат. № 302); № 37 (кат. № 284)', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/27-dulevo-marks' order by created_at, id limit 1), 'подпись «Dulevo 1952-1962 mark»', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://graffantik.ru/spravochnik/dulevo-istoriya-kleyma-produktsiya/' order by created_at, id limit 1), 'раздел «Советский Дулёвский завод»', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.ipm.ru/stati-o-farfore/klejma-russkogo-farfora-i-sssr/' order by created_at, id limit 1), 'раздел «Дулевский фарфоровый завод»', array['inscription']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/17652747/' order by created_at, id limit 1), 'описание предмета', array['description', 'placement', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/13756064/' order by created_at, id limit 1), 'описание предмета', array['inscription', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/16045250/' order by created_at, id limit 1), 'заголовок записи', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu/klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost.html' order by created_at, id limit 1), 'раздел «Клейма Дулёвского фарфорового завода», тарелка КП 1767', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Марки русских и советских фарфоровых заводов (таблица марок к каталогу собрания), № 35 (кат. № 301) [years, description]: «Дулево. 1952–1962 год. Надглазурная печатная марка с обозначением сорта изделия. Кат. № 301»
+— Марки русских и советских фарфоровых заводов (таблица марок к каталогу собрания), № 36 (кат. № 302) [description]: «Dulevo mark, 1952–1962 (second quality, blue); cat. 302»
+— Марки русских и советских фарфоровых заводов (таблица марок к каталогу собрания), № 37 (кат. № 284) [description]: «Dulevo mark, 1952–1962 (second quality, green); cat. 284»
+— Dulevo marks, подпись «Dulevo 1952-1962 mark» [years, description]: «Dulevo 1952 - 1962 porcelain mark.»
+— Дулёво: история, клейма, продукция, раздел «Советский Дулёвский завод» [years, description]: «С 1952 до начала 1960-х на донышке чаще монограмма ДЗ и строка «ДУЛЕВО», сорт и иногда год. Сокол ещё не обязателен.»
+— Клейма русского фарфора: от императорской мануфактуры до Гжели, раздел «Дулевский фарфоровый завод» [inscription]: «использовалась надпись «Дулево» или «ДЗ» (Дулевский завод)»
+— Супница, ВКер-529 (запись Госкаталога, рег. № 3453896), описание предмета [description, placement, dating]: «Клеймо коричневое надглазурное: "ДЗ ДУЛЕВО 3С - 56Г 33"»
+— Молочник, ВМИК-5463 (запись Госкаталога, рег. № 24666406), описание предмета [inscription, placement]: «На донышке клеймо: «ДЗ Дулево»»
+— Чашка, АКМ КП-2100 (запись Госкаталога, рег. № 26955660), заголовок записи [description]: «Чашка без блюдца (на донышке клеймо Д.З.Дулево 2с.-85г.33)»
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость», раздел «Клейма Дулёвского фарфорового завода», тарелка КП 1767 [years]: «Клеймо печатное коричневого цвета: «ДЗ/ДУЛЕВО/3с-53» 47. Подобные клейма существовали в 1952-1964 гг.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1952–1962/1964; источники проверяющего: kuzn-krepost.ru, theoldstuff.com, graffantik.ru. Начало 1952 совпало у всех. Расхождение в конце: The Old Stuff — 1962, музей «Кузнецкая крепость» — 1964 (GraffAntik в заголовке раздела — тоже 1964). Достоверность понижена до средней.' from ins;
+
+-- Марка dulevo/sokol-s-1962
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'dulevo'), 'sokol-s-1962', 'Сокол', null, null, null, 'overglaze_print'::mark_type,
+  array['red', 'blue', 'green', 'gold']::text[], array['bird']::text[], 1962, null, 'с начала 1960-х годов по настоящее время', true, 'high'::confidence_level,
+  'На дне изделия, надглазурной печатью; рядом — сорт, год и номер.', 'Силуэт сокола — фирменный знак Дулёвского завода. Образ взят со скульптуры А. Г. Сотникова «Сокол» (1957), получившей высшую награду на Всемирной выставке в Брюсселе 1958 года. На дне — контур птицы, обращённой вправо или влево, рядом сорт и две цифры года, иногда номер и слово «Дулево». Музей истории Сочи описывает зелёную надглазурную марку с соколом и сортом «3с – 64», Орехово-Зуевский музей — синюю марку в виде сокола с надписью «Дулево 2с 33». Цвет печати связан с сортом: по GraffAntik и The Old Stuff, первый сорт — красный, второй и третий — синий или зелёный; золотом, по «Парламентской газете», отмечают авторские работы. Соколом завод маркирует изделия и сейчас.', 'Сам сокол указывает только на время после 1961–1962 годов. Точнее датирует год, напечатанный рядом с сортом: «64» — 1964 год, «91г» — 1991 год.', null, 'GraffAntik предупреждает: сокол Дулёва не следует путать ни с двуглавым орлом марок Товарищества М. С. Кузнецова, который стоял на изделиях этой фабрики до 1918 года, ни с монограммой ЛФЗ.', 'Начало: каталог Трайсмана — 1961/62; The Old Stuff и GraffAntik — с 1962 г. (GraffAntik: массово с 1964-го). Товарным знаком изображение сокола служит с 1964 г. (regions.ru). Сайт ИФЗ и «Парламентская газета» связывают появление сокола в марке с успехом скульптуры в Брюсселе (1958), без года. GraffAntik пишет, что после 1991 г. с марки исчезает «СССР» и контур птицы упрощается, — другими источниками не подтверждено, отдельной маркой не выделяем.', 80, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'http://russianartsfoundation.com/files/89/marks.pdf' order by created_at, id limit 1), '№ 38 (кат. № 226)', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/27-dulevo-marks' order by created_at, id limit 1), 'подпись «From 1962»; подпись «Dulevo 1991 mark»; подпись «Dulevo green mark»', array['years', 'description', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://graffantik.ru/spravochnik/dulevo-istoriya-kleyma-produktsiya/' order by created_at, id limit 1), 'раздел «Сокол Сотникова и поздний завод»; раздел «Клейма с соколом»; примечание под таблицей клейм', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://regions.ru/orekhovo-zuevo/blog/skulptura-alekseja-sotnikova-stala-emblemoj-dulevskogo-farforovogo-zavoda' order by created_at, id limit 1), 'основной текст', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://www.ipm.ru/stati-o-farfore/klejma-russkogo-farfora-i-sssr/' order by created_at, id limit 1), 'раздел «Дулевский фарфоровый завод»', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://www.pnp.ru/culture/istoriya-na-dne-chashki.html' order by created_at, id limit 1), 'абзац о соколе', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://www.booksite.ru/fulltext/1/001/008/034/527.htm' order by created_at, id limit 1), 'подписи к иллюстрациям', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/10743359/' order by created_at, id limit 1), 'описание предмета', array['description', 'placement', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/3360754/' order by created_at, id limit 1), 'описание предмета', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Марки русских и советских фарфоровых заводов (таблица марок к каталогу собрания), № 38 (кат. № 226) [years, description]: «Дулево. 1961/62–1980-е. Надглазурная печатная марка с обозначением сорта изделия (1-й сорт). Кат. № 226»
+— Dulevo marks, подпись «From 1962» [years]: «Dulevo mark used from 1962»
+— Dulevo marks, подпись «Dulevo 1991 mark» [description, dating]: «1991 mark»
+— Dulevo marks, подпись «Dulevo green mark» [description]: «Dulevo green falcon mark, 1987, 3rd quality»
+— Дулёво: история, клейма, продукция, раздел «Сокол Сотникова и поздний завод» [years, description]: «С 1962 года (массово с 1964-го) силуэт птицы становится товарным знаком завода. На донышке — сокол вправо или влево, «ДУЛЕВО», сорт, иногда год и «MADE IN USSR».»
+— Дулёво: история, клейма, продукция, раздел «Клейма с соколом» [description]: «Варианты: птица вправо и влево, с «ДУЛЕВО» и без, с сортом (1с красным, 2с / 3с синим или зелёным), с годом, с «MADE IN USSR».»
+— Дулёво: история, клейма, продукция, примечание под таблицей клейм [description]: «Сокол Дулёва не равен орлу Кузнецова и не равен монограмме ЛФЗ.»
+— Скульптура Алексея Сотникова стала эмблемой Дулевского фарфорового завода, основной текст [years]: «С 1964 года изображение «Сокола» используется как товарный знак Дулевского фарфорового завода.»
+— Клейма русского фарфора: от императорской мануфактуры до Гжели, раздел «Дулевский фарфоровый завод» [description]: «Символ дулевского фарфора — птица сокол, которая появилась в маркировке после того, как одноименная работа скульптора завода А. Сотникова завоевала на выставке в Брюсселе в 1958 г. золотую медаль.»
+— История на дне чашки, абзац о соколе [description]: «Клеймо может быть зеленого, синего и красного цвета — в зависимости от качества фаянса или золотым — для обозначения уникальных, авторских работ.»
+— Дулёвский фарфоровый завод (статья), подписи к иллюстрациям [description]: «Дулевский фарфоровый завод. А. Г. Сотников. «Сокол». 1957.»
+— Чайник заварочный из сервиза «Букет цветов», МИГКС ОФ-13413\13 (запись Госкаталога, рег. № 21533099), описание предмета [description, placement, dating]: «На донышке надглазурное клеймо завода-изготовителя зеленого цвета с изображением птицы сокол, и сортности изделия: 3с – 64, ниже - 40.»
+— Супница из столового сервиза «Сирень», ОЗМ КП 1203/1 (запись Госкаталога, рег. № 13356336), описание предмета [description]: «Марка в виде сокола и надпись «Дулево 2с 33» выполнены краской синего цвета»
+
+Проверка: Независимая проверка годов (2026-12-08): с 1962; источники проверяющего: theoldstuff.com, graffantik.ru, kuzn-krepost.ru, lermontovgallery.ru. Совпало: The Old Stuff и GraffAntik — с 1962 г. (массово с 1964). Лермонтовская галерея (вторичный) пишет, что птица появилась на клеймах сразу после Гран-при 1958 г.; музей «Кузнецкая крепость» года не называет. Высокая достоверность сохранена: раннюю дату даёт только вторичный источник без года.' from ins;
+
 -- ==== marks/ru/gardner.json
 
 -- Фабрика gardner
@@ -1838,6 +2911,902 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 Годы вне жизни фабрики: Марку ставили и после покупки фабрики М. С. Кузнецовым (1891–1892): её использование при Товариществе подтверждают «Кузнецкая крепость» и «СОВ-АРТ».
 
 Проверка: Независимая проверка годов (2026-12-08): 1870–1917; источники проверяющего: collections.vam.ac.uk, kuzn-krepost.ru, new.kreml.ru. Музеи (Кремль, «Кузнецкая крепость») дают основной период 1870–1890, но отмечают, что марку ставили и при Кузнецове (с 1891–1892). V&A и ГраффАнтик («Вербилки, марка Гарднера при Кузнецове», 1892–1917) продлевают её до 1917 года. Я взял 1870–1917; если считать только гарднеровский период — 1870–1890.' from ins;
+
+-- ==== marks/ru/konakovo.json
+
+-- Фабрика konakovo
+
+insert into makers (slug, name_ru, kind, name_original, country_code, city, active_from, active_to, show_in_store)
+values ('konakovo', 'Конаковский фаянсовый завод', 'factory'::maker_kind, 'Конаковский фаянсовый завод имени М. И. Калинина', 'RU', 'Конаково', 1809, null, false)
+on conflict (slug) do nothing;
+
+update makers set name_original = coalesce(name_original, 'Конаковский фаянсовый завод имени М. И. Калинина'), country_code = coalesce(country_code, 'RU'), city = coalesce(city, 'Конаково'), active_from = coalesce(active_from, 1809) where slug = 'konakovo';
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Конаковский фаянс', 'Е. А. Бубнова', 1978, 'Москва: Изобразительное искусство; полный текст книги опубликован на сайте библиотеки г. Конаково', 'https://www.konakovobiblioteka.ru/index.php/konakovskij-fayans', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.konakovobiblioteka.ru/index.php/konakovskij-fayans');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Фарфор и фаянс Российской империи', 'А. В. Селиванов', 1903, 'Владимир; скан в Internet Archive', 'https://archive.org/details/farforifajansrossijskojimperii18', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Первое прибавление к книге «Фарфор и фаянс Российской империи»', 'А. В. Селиванов', 1904, 'Владимир; скан в Internet Archive', 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Кувшин-тоби «Славный малый» (Hearty Good Fellow Toby Jug), завод Андрея Ауэрбаха, ГИМ', 'Д. Тарлыгина (статья)', 2016, 'The Tretyakov Gallery Magazine, № 2 (51), 2016; предмет из собрания Государственного исторического музея', 'https://tretyakovgallerymagazine.ru/catalog/en/picture/25923', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://tretyakovgallerymagazine.ru/catalog/en/picture/25923');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость»', null, null, 'Музей-заповедник «Кузнецкая крепость» (Новокузнецк), виртуальная выставка', 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu.html?view=article&id=1128:klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost&catid=15:virt-vistavka', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu.html?view=article&id=1128:klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost&catid=15:virt-vistavka');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Konakovo marks', null, null, 'TheOldStuff — справочник марок фарфора', 'https://www.theoldstuff.com/en/porcelain-marks/category/176-konakovo-marks', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/176-konakovo-marks');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'ЗиК Конаково: клейма по годам', null, 2021, 'Антикварный салон «Погореловъ», блог коллекционера', 'https://pogorelovs.ru/blog/gid-kollekcionera/sovetskiy-farfor-zik-konakovo-kleima-po-godam/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://pogorelovs.ru/blog/gid-kollekcionera/sovetskiy-farfor-zik-konakovo-kleima-po-godam/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Фаянс Конаково с 1809: История. Клейма. Продукция.', null, null, 'Graff Antik, справочник антиквариата', 'https://graffantik.ru/spravochnik/konakovo-istoriya-kleyma-produktsiya/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://graffantik.ru/spravochnik/konakovo-istoriya-kleyma-produktsiya/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Фарфорово-фаянсовый завод Ауэрбаха: клейма, выпускаемая продукция', null, null, 'Галерея «Лермонтов», справочник антиквариата', 'https://lermontovgallery.ru/spravochnik-antikvariata/farforovo-fayansovyy-zavod-auerbakha/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://lermontovgallery.ru/spravochnik-antikvariata/farforovo-fayansovyy-zavod-auerbakha/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'История', null, null, '«Конаковский фаянс» (faience.konakovo.org)', 'https://faience.konakovo.org/story/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://faience.konakovo.org/story/');
+
+with ins as (
+insert into maker_reference_texts (maker_id, body_ru) select (select id from makers where slug = 'konakovo'), '## Основание в Домкине
+Завод вырос из небольшого фаянсового заведения в сельце Домкино Корчевского уезда Тверской губернии. По Е. А. Бубновой, его в августе 1809 года завёл аптекарь Фридрих Христиан Бриннер: он арендовал землю у помещика Головачёва и пригласил с завода Гарднера двух мастеров — Рейнера и Кобоцкого. Уже в 1810 году единственным владельцем стал лифляндский провизор Андрей Яковлевич Ауэрбах. А. В. Селиванов (1903) называет тот же 1809 год основания, но относит продажу Ауэрбаху к 1812 году.
+
+## Завод Ауэрбаха
+При Ауэрбахе предприятие стало одним из ведущих фаянсовых заводов России; Селиванов пишет, что известностью оно было почти наравне с гарднеровским. В 1820-х годах завод исполнил три заказных сервиза — для Павловского дворца, для придворной конторы и для Тверского путевого дворца. Производство перевели из Домкина в купленное Ауэрбахом село Кузнецово того же уезда; Бубнова датирует перенос 1829 годом, Селиванов — 1839-м. В 1833 году на выставке в Петербурге завод получил право ставить на изделиях государственный герб, а в 1861 году — снова. Позже заводом владели сыновья основателя: Селиванов называет владельцем в 1843 году Александра Андреевича, а продал завод М. С. Кузнецову в 1870 году его брат Андрей Андреевич.
+
+## Тверская фабрика Кузнецовых
+С 1870 года предприятие называлось Тверской фабрикой М. С. Кузнецова, затем вошло в Товарищество. Марки этого времени — «Быв. Ауербахъ», «Фабрики М. С. Кузнецова въ Твери», «Т. Ф.» под орлом — описаны на странице Товарищества М. С. Кузнецова и здесь не повторяются.
+
+## Советский завод
+Декретом от 28 июня 1918 года фабрику национализировали, она стала Государственной Тверской фабрикой. Имя М. И. Калинина ей присвоили в 1923 году по данным музея «Кузнецкая крепость», в 1924 году — по Бубновой. В 1929 году село Кузнецово переименовали в Конаково; с 1931 года предприятие — Конаковская фаянсовая фабрика имени М. И. Калинина, с 1937 года — Конаковский фаянсовый завод имени М. И. Калинина. Основная продукция — фаянсовая и майоликовая посуда и мелкая скульптура.
+
+## Что не подтверждено
+Год прекращения работы надёжными источниками не подтверждён. Справочники коллекционеров пишут о банкротстве завода (Graff Antik называет 2013 год) и о компании «Конаковский фаянс», работающей на базе бывшей художественной лаборатории. Поэтому год закрытия в карточке не указан.'
+where (select id from makers where slug = 'konakovo') is not null on conflict (maker_id) do nothing
+returning maker_id)
+insert into maker_sources (maker_id, source_id, locator, supports)
+select ins.maker_id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.konakovobiblioteka.ru/index.php/konakovskij-fayans' order by created_at, id limit 1), 'глава I «1809–1870 годы»; глава II «1870–1918 годы»; глава III «1918–1945 годы»; введение', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 81 (лист n98 скана), «Заводъ Ауербаха въ Кузнецовѣ»; с. 82 (лист n99 скана)', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu.html?view=article&id=1128:klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost&catid=15:virt-vistavka' order by created_at, id limit 1), 'раздел «Клейма Конаковского фаянсового завода»', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://graffantik.ru/spravochnik/konakovo-istoriya-kleyma-produktsiya/' order by created_at, id limit 1), 'раздел «ЗиК. Конаково имени Калинина»', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://pogorelovs.ru/blog/gid-kollekcionera/sovetskiy-farfor-zik-konakovo-kleima-po-godam/' order by created_at, id limit 1), 'раздел «Современное состояние»', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/176-konakovo-marks' order by created_at, id limit 1), 'вводный текст', array['history']::text[])
+) as v (source_id, locator, supports)
+on conflict (maker_id, source_id) do nothing;
+
+-- Марка konakovo/auerbach-latinitsey-1810-1816
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'konakovo'), 'auerbach-latinitsey-1810-1816', '«Auerbach» латиницей, без герба', 'Auerbach', 'фамилия владельца — Ауэрбах — латинскими буквами', null, 'impressed'::mark_type,
+  '{}'::text[], array['text_only']::text[], 1810, 1816, 'первые годы завода в Домкине, 1810-е', true, 'medium'::confidence_level,
+  'На дне изделия; по справочникам коллекционеров — оттиском в сырой массе, без краски.', 'Самая ранняя марка завода по Е. А. Бубновой — фамилия владельца латинскими буквами, «Auerbach». Ни герба, ни названия места в ней нет, и именно это заводу поставили в вину: правительство требовало, чтобы фабриканты клеймили изделия русскими буквами, с именем владельца и местом фабрики. Справочники коллекционеров описывают эту марку как вдавленную в массу и передают надпись как «AUERBAGH». От поздних латинских надписей под гербом её отличает отсутствие двуглавого орла: право на герб завод получил только в 1833 году. От «корчевских» марок — латиница и отсутствие названия города.', 'Одна латинская фамилия, без орла и без «Корчевы», указывает на первые годы завода в Домкине — примерно 1810–1816 годы, до перехода на русские литеры. Если над латинской надписью вдавлен двуглавый орёл, вещь относится уже к периоду после 1833 года.', null, null, 'Бубнова: «Auerbach» — марка первых лет, смена марки после замечания 1816 г. Graff Antik даёт для «AUERBAGH» 1811–1817 в тексте и 1810–1817 в подписи к фото, «Лермонтов» — 1811–1817; оба справочника вторичны и, похоже, восходят к одному тексту. А. В. Селиванов (1903) считал самой старой известной ему маркой «Ауербахъ. Корчева» и латинской надписи без герба не приводит — это расхождение с Бубновой.', 10, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.konakovobiblioteka.ru/index.php/konakovskij-fayans' order by created_at, id limit 1), 'глава I «1809–1870 годы»', array['years', 'inscription', 'description', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://lermontovgallery.ru/spravochnik-antikvariata/farforovo-fayansovyy-zavod-auerbakha/' order by created_at, id limit 1), 'раздел «Клейма завода»', array['years', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://graffantik.ru/spravochnik/konakovo-istoriya-kleyma-produktsiya/' order by created_at, id limit 1), 'раздел «Клейма 1809–1870. Ауэрбах»', array['years', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Конаковский фаянс, глава I «1809–1870 годы» [years, inscription, description]: «В первые годы существования завода Ауэрбаха в селе Домкино Тверской губернии на изделиях ставится марка «Auerbach».»
+— Конаковский фаянс, глава I «1809–1870 годы» [description]: «Однако обозначение марки русской фабрики латинскими буквами без указания ее местонахождения считалось в то время грубым нарушением указа правительства.»
+— Конаковский фаянс, глава I «1809–1870 годы» [years, dating]: «Видимо, после замечания, полученного Ауэрбахом в 1816 году, завод начал ставить на изделиях новую марку: «Ауербахъ. Корчева» или сокращенно «А. К.», выполнявшуюся тиснением в массе.»
+— Фарфорово-фаянсовый завод Ауэрбаха: клейма, выпускаемая продукция, раздел «Клейма завода» [years, description, placement]: «Наиболее частым клеймом в период 1811–1817 гг. является надпись на латыни AUERBAGH, вдавленная массу.»
+— Фаянс Конаково с 1809: История. Клейма. Продукция., раздел «Клейма 1809–1870. Ауэрбах» [years, description]: «1811–1817 — вдавленное AUERBAGH. После предписания Козодавлева — русские литеры и место: «Ауэрбахъ. Корчева», «А. К.» в одну или две строки. С 1833 под орлом AUERBAGH или «АУЕРБАХЪ», иногда розовая подглазурная краска.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1811–1817; источники проверяющего: lermontovgallery.ru. Почти совпало: Лермонтовская галерея — 1811–1817, в карточке 1810–1816 (по Бубновой). Селиванов этой латинской марки не знал.' from ins;
+
+-- Марка konakovo/auerbakh-korcheva-1817-1833
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'konakovo'), 'auerbakh-korcheva-1817-1833', '«Ауербахъ. Корчева» оттиском в массе', 'Ауербахъ. Корчева', 'фамилия владельца и Корчева — уездный город, к которому относились Домкино и Кузнецово', 'Auerbakh. Korcheva', 'impressed'::mark_type,
+  '{}'::text[], array['text_only']::text[], 1817, 1833, 'после 1816 года — до получения права на герб в 1833 году', true, 'medium'::confidence_level,
+  'На дне изделия, оттиском в сырой массе (тиснение), без краски; на предметах дворцовых сервизов 1820-х годов рядом стоят отдельные клейма с названием дворца или конторы.', 'Надпись русскими буквами в две строки: фамилия «Ауербахъ» и «Корчева» — название уездного города, к которому относилось Домкино. Так завод выполнил требование министра внутренних дел Козодавлева указывать имя фабриканта и место фабрики российскими литерами. Марка вдавлена в массу, герба в ней нет; на рисунке А. В. Селиванова (табл. III, 2) это простой шрифтовой оттиск. Её сокращённый вариант — две буквы «А. К.» (следующая марка). По Е. А. Бубновой, «Ауербахъ. Корчева» или «А. К.» стоят на всех предметах трёх сервизов 1820-х годов — для Павловского дворца, придворной конторы и Тверского путевого дворца, — рядом с клеймами «Павловского дворца», «Придворной конторы», «Тверского дворца».', 'Русская надпись с «Корчевой» и без орла относит вещь к периоду после 1816 года и до получения права на герб в 1833 году — по Бубновой, это время дворцовых сервизов 1820-х. Двуглавый орёл над фамилией означает уже более поздний период.', null, null, 'Селиванов (1903): самая старая из известных ему марок завода. Бубнова: новая марка после замечания 1816 г. Верхняя граница 1833 г. прямо названа только вторичным Graff Antik («А. К. / Ауэрбахъ. Корчева» — 1817–1833); у Бубновой и Селиванова конца периода нет, он выведен из получения права на герб в 1833 г.', 20, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 82 (лист n99 скана); табл. III, 2', array['inscription', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://www.konakovobiblioteka.ru/index.php/konakovskij-fayans' order by created_at, id limit 1), 'глава I «1809–1870 годы»', array['years', 'inscription', 'description', 'placement', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://graffantik.ru/spravochnik/konakovo-istoriya-kleyma-produktsiya/' order by created_at, id limit 1), 'раздел «Клейма 1809–1870. Ауэрбах»', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://lermontovgallery.ru/spravochnik-antikvariata/farforovo-fayansovyy-zavod-auerbakha/' order by created_at, id limit 1), 'раздел «Клейма завода»', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи, с. 82 (лист n99 скана); табл. III, 2 [inscription, description, placement]: «Наиболѣе старое изъ клеймъ, котор. мнѣ извѣстны, представляетъ собою вдавленную надпись: „Ауербахъ. Корчева“ (Таб. III, 2).»
+— Конаковский фаянс, глава I «1809–1870 годы» [years, inscription, description, placement]: «Видимо, после замечания, полученного Ауэрбахом в 1816 году, завод начал ставить на изделиях новую марку: «Ауербахъ. Корчева» или сокращенно «А. К.», выполнявшуюся тиснением в массе.»
+— Конаковский фаянс, глава I «1809–1870 годы» [description]: «предложил предписать и Ауэрбаху и другим фабрикантам, «дабы они непременно полагали на своих изделиях клейма с означением российскими литерами имени фабриканта и места, в коем фабрика находится».»
+— Конаковский фаянс, глава I «1809–1870 годы» [description, dating, placement]: «На всех изделиях, кроме марки завода « А. К.» или «Ауербахъ. Корчева», есть еще клейма: «Павловского дворца», «Придворной конторы», «Тверского дворца».»
+— Конаковский фаянс, глава I «1809–1870 годы» [years, dating]: «В 1833 году на Третьей выставке мануфактурных изделий в Петербурге Ауэрбах удостаивается высшей награды — права употребления на своих изделиях государственного герба.»
+— Фаянс Конаково с 1809: История. Клейма. Продукция., раздел «Клейма 1809–1870. Ауэрбах» [years, description]: «1811–1817 — вдавленное AUERBAGH. После предписания Козодавлева — русские литеры и место: «Ауэрбахъ. Корчева», «А. К.» в одну или две строки. С 1833 под орлом AUERBAGH или «АУЕРБАХЪ», иногда розовая подглазурная краска.»
+— Фарфорово-фаянсовый завод Ауэрбаха: клейма, выпускаемая продукция, раздел «Клейма завода» [description]: «После этого события в фабричных клеймах стали использовать русские буквы, а также указывать местонахождение завода (Корчевский уезд).»
+
+Проверка: Независимая проверка годов (2026-12-08): 1817–1833; источники проверяющего: archive.org (Селиванов 1903), graffantik.ru. Совпало. Селиванов (с. 82, Таб. III, 2) называет «Ауербахъ. Корчева» самой старой известной ему маркой, но лет не даёт.' from ins;
+
+-- Марка konakovo/a-k-1817-1833
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'konakovo'), 'a-k-1817-1833', 'Буквы «А. К.» оттиском в массе', 'А. К.', 'сокращение от «Ауербахъ. Корчева»', 'A. K.', 'impressed'::mark_type,
+  '{}'::text[], array['monogram']::text[], 1817, 1833, '1817–1833 (кувшин из собрания ГИМ)', true, 'high'::confidence_level,
+  'На дне изделия, оттиском в сырой массе, без краски; буквы стоят одна над другой или в строку.', 'Сокращение марки «Ауербахъ. Корчева» до двух вдавленных букв — «А.» и «К.». На рисунке А. В. Селиванова (табл. XXVII, 3) они стоят одна под другой, справочники коллекционеров пишут, что встречается и запись в одну строку. Расшифровку дал сам Селиванов в «Первом прибавлении» (1904): в основной книге он отнёс эти буквы к заводу Кирьякова при селе Спасском, а затем исправился — «А» и «К» означают «Ауербахъ Корчева». Е. А. Бубнова называет «А. К.» вместе с полной надписью маркой завода после 1816 года и находит её на предметах дворцовых сервизов 1820-х годов. Такая марка, вдавленная «AK», стоит, например, на фаянсовом кувшине-тоби «Славный малый» из собрания Государственного исторического музея.', 'Вдавленные «А. К.» без орла — период «корчевских» марок, примерно 1817–1833 годы. ГИМ датирует кувшин с этой маркой 1817–1833 годами, Graff Antik даёт для «А. К.» те же годы.', null, 'Две буквы без рисунка легко принять за марку другого завода: Селиванов в книге 1903 года отнёс вдавленные «А» и «К» к заводу Кирьякова при селе Спасском и лишь в «Первом прибавлении» (1904) переатрибутировал их заводу Ауэрбаха.', 'ГИМ в подписи к кувшину указывает местом село Кузнецово, хотя по Бубновой завод переведён туда только в 1829 г., по Селиванову — в 1839 г.; датировка предмета 1817–1833 при этом совпадает с периодом марки у Graff Antik.', 30, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://tretyakovgallerymagazine.ru/catalog/en/picture/25923' order by created_at, id limit 1), 'карточка предмета, ГИМ', array['years', 'dating', 'inscription', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44' order by created_at, id limit 1), 'с. 7 (лист n16 скана), «Заводъ Кирьякова при с. Спасскомъ»; с. 17 (лист n26 скана), «Заводъ Ауербаха въ Кузнецовѣ»; табл. XXVII (лист n61)', array['inscription', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://www.konakovobiblioteka.ru/index.php/konakovskij-fayans' order by created_at, id limit 1), 'глава I «1809–1870 годы»', array['years', 'inscription', 'description', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://graffantik.ru/spravochnik/konakovo-istoriya-kleyma-produktsiya/' order by created_at, id limit 1), 'раздел «Клейма 1809–1870. Ауэрбах»', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://lermontovgallery.ru/spravochnik-antikvariata/farforovo-fayansovyy-zavod-auerbakha/' order by created_at, id limit 1), 'раздел «Клейма завода»', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Кувшин-тоби «Славный малый» (Hearty Good Fellow Toby Jug), завод Андрея Ауэрбаха, ГИМ, карточка предмета, ГИМ [years, dating]: «Andrei Auerbach factory, Kuznetsovo Village, Korchevsky Uyezd, Tver Province, Russia. 1817-1833»
+— Кувшин-тоби «Славный малый» (Hearty Good Fellow Toby Jug), завод Андрея Ауэрбаха, ГИМ, карточка предмета, ГИМ [inscription, description, placement]: «Impressed mark reads “AK”»
+— Первое прибавление к книге «Фарфор и фаянс Российской империи», с. 7 (лист n16 скана), «Заводъ Кирьякова при с. Спасскомъ» [inscription, description]: «На стр. 36 моей книги я ошибочно относилъ марку изъ двухъ вдавленныхъ буквъ А и К. (Таб. VII, 18) къ этой фабрикѣ, тогда какъ эти буквы означаютъ: „Ауербахъ Корчева“.»
+— Первое прибавление к книге «Фарфор и фаянс Российской империи», с. 17 (лист n26 скана), «Заводъ Ауербаха въ Кузнецовѣ»; табл. XXVII (лист n61) [inscription, description, placement]: «Кромѣ описанныхъ мною клеймъ я могу указать еще на клеймо въ видѣ вдавленныхъ въ тѣсто буквъ А и К (Таб. XXVII, 3), которое я прежде ошибочно относилъ къ числу клеймъ Кирьяковской фабрики (Таб. VII, 18)»
+— Конаковский фаянс, глава I «1809–1870 годы» [years, inscription]: «Видимо, после замечания, полученного Ауэрбахом в 1816 году, завод начал ставить на изделиях новую марку: «Ауербахъ. Корчева» или сокращенно «А. К.», выполнявшуюся тиснением в массе.»
+— Конаковский фаянс, глава I «1809–1870 годы» [description, dating]: «На всех изделиях, кроме марки завода « А. К.» или «Ауербахъ. Корчева», есть еще клейма: «Павловского дворца», «Придворной конторы», «Тверского дворца».»
+— Фаянс Конаково с 1809: История. Клейма. Продукция., раздел «Клейма 1809–1870. Ауэрбах» [years, description]: «1811–1817 — вдавленное AUERBAGH. После предписания Козодавлева — русские литеры и место: «Ауэрбахъ. Корчева», «А. К.» в одну или две строки. С 1833 под орлом AUERBAGH или «АУЕРБАХЪ», иногда розовая подглазурная краска.»
+— Фарфорово-фаянсовый завод Ауэрбаха: клейма, выпускаемая продукция, раздел «Клейма завода» [description]: «Эти клейма ставились в дополнение к основным клеймам, то есть «А. К.» или «Ауэрбахъ. Корчева».»
+
+Проверка: Независимая проверка годов (2026-12-08): 1817–1833; источники проверяющего: tretyakovgallerymagazine.ru (ГИМ), archive.org (Селиванов 1904). Совпало: предмет ГИМ с вдавленной «А К» датирован 1817–1833; в «Первом прибавлении» (с. 17) Селиванов признаёт, что прежде относил марку к Кирьяковской фабрике.' from ins;
+
+-- Марка konakovo/gerb-auerbach-latinitsey-1833-1860
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'konakovo'), 'gerb-auerbach-latinitsey-1833-1860', 'Двуглавый орёл и «AUERBACH» оттиском в массе', 'AUERBACH', 'фамилия владельца — Ауэрбах — латинскими буквами', null, 'impressed'::mark_type,
+  '{}'::text[], array['double_eagle']::text[], 1833, 1860, 'после получения права на государственный герб (1833)', true, 'medium'::confidence_level,
+  'На дне изделия, оттиском в сырой массе; иногда рядом — синий подглазурный знак из двух перекрещённых чёрточек.', 'Вдавленный в массу государственный герб — двуглавый орёл — и под ним латинская надпись с фамилией владельца. Право ставить герб завод получил в 1833 году на Третьей выставке мануфактурных изделий в Петербурге. На таблице III у А. В. Селиванова (1903) такие оттиски нарисованы с надписью «AUERBACH», иногда с дополнительным знаком под ней — буквой «Р» или римской «I». Справочники коллекционеров передают надпись как «AUERBAGH» и отмечают при ней цифры и другие знаки. Селиванову попадались и изделия, где рядом с обычным вдавленным клеймом стоит синий подглазурный знак из двух перекрещённых чёрточек; на его рисунке (табл. III, 3) этот знак показан рядом с орлом и «AUERBACH». От кузнецовского оттиска «Быв. Ауербахъ» эту марку отличает отсутствие слова «быв.» и латинское написание.', 'Орёл с латинской фамилией — не раньше 1833 года. Справочники коллекционеров ограничивают его 1860 годом, после которого фамилию под гербом стали писать по-русски; надёжный источник верхнюю границу прямо не называет.', null, 'Тот же вдавленный орёл с надписью «Быв. Ауербахъ» или «Быв. Ауэрбахъ» ставили уже при М. С. Кузнецове, в первой половине 1870-х годов (Бубнова): перед фамилией нужно искать слово «быв.».', 'Нижняя граница — Бубнова (право на герб в 1833 г.). Период 1833–1860 для латинской надписи под орлом — «Лермонтов» и Graff Antik (оба вторичны; Graff Antik при этом допускает под орлом с 1833 г. и кириллицу «АУЕРБАХЪ»). Селиванов годов не даёт: орёл с надписью у него идёт после «Ауербахъ. Корчева».', 40, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.konakovobiblioteka.ru/index.php/konakovskij-fayans' order by created_at, id limit 1), 'глава I «1809–1870 годы»', array['years', 'dating', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 82 (лист n99 скана)–83; табл. III, 1, 3, 4, 6; с. 83 (лист n100 скана), табл. III, 3', array['inscription', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://lermontovgallery.ru/spravochnik-antikvariata/farforovo-fayansovyy-zavod-auerbakha/' order by created_at, id limit 1), 'раздел «Клейма завода»', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://graffantik.ru/spravochnik/konakovo-istoriya-kleyma-produktsiya/' order by created_at, id limit 1), 'раздел «Клейма 1809–1870. Ауэрбах»', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://faience.konakovo.org/story/' order by created_at, id limit 1), 'запись 1833 года', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Конаковский фаянс, глава I «1809–1870 годы» [years, dating, description]: «В 1833 году на Третьей выставке мануфактурных изделий в Петербурге Ауэрбах удостаивается высшей награды — права употребления на своих изделиях государственного герба.»
+— Фарфор и фаянс Российской империи, с. 82 (лист n99 скана)–83; табл. III, 1, 3, 4, 6 [inscription, description, placement]: «Затѣмъ стали употреблять государственный гербъ, вдавленный въ тѣсто, съ надписью, также вдавленною: „Ауербахъ“ или „Auerbach“ (Таб. III, 1, 3. 4, 5, 6).»
+— Фарфор и фаянс Российской империи, с. 83 (лист n100 скана), табл. III, 3 [description, placement]: «Мнѣ попадались также издѣлія ауербаховскаго завода съ синей подглазурной маркой въ видѣ двухъ перекрещивающихся черточекъ, независимо отъ вдавленнаго обычнаго клейма (Таб. III, 3).»
+— Фарфорово-фаянсовый завод Ауэрбаха: клейма, выпускаемая продукция, раздел «Клейма завода» [years, inscription, description]: «В период с 1833 по 1860 годы встречается надпись AUERBAGH, расположенная под двуглавым орлом, а также цифры и другие элементы.»
+— Фаянс Конаково с 1809: История. Клейма. Продукция., раздел «Клейма 1809–1870. Ауэрбах» [years]: «1811–1817 — вдавленное AUERBAGH. После предписания Козодавлева — русские литеры и место: «Ауэрбахъ. Корчева», «А. К.» в одну или две строки. С 1833 под орлом AUERBAGH или «АУЕРБАХЪ», иногда розовая подглазурная краска.»
+— Конаковский фаянс, глава I «1809–1870 годы» [description]: «В музеях встречаются изделия, которые имеют своей маркой изображение государственного герба и надпись «Быв. Ауербахъ» или «Быв. Ауэрбахъ». Эти произведения относятся к первой половине 1870-х годов»
+— История, запись 1833 года [years]: «права употребления на своих изделиях государственного герба (двуглавого орла)»
+
+Проверка: Независимая проверка годов (2026-12-08): 1833–1860; источники проверяющего: faience.konakovo.org, archive.org (Селиванов 1903), lermontovgallery.ru. Совпало: 1833 — получение права на государственный герб (сайт «Конаковский фаянс»); Селиванов ставит орёл с надписью после «Корчевы»; верхняя граница 1860 — только вторичный справочник, поэтому достоверность оставлена средней.' from ins;
+
+-- Марка konakovo/gerb-auerbakh-kirillitsey-1860-1870
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'konakovo'), 'gerb-auerbakh-kirillitsey-1860-1870', 'Двуглавый орёл и «АУЕРБАХЪ» / «АУЭРБАХЪ» оттиском в массе', 'АУЕРБАХЪ', 'фамилия владельца русскими буквами; часто пишется через «э» — «Ауэрбахъ»', 'Auerbakh', 'impressed'::mark_type,
+  '{}'::text[], array['double_eagle']::text[], 1860, 1870, 'последнее десятилетие завода Ауэрбаха', true, 'medium'::confidence_level,
+  'На дне изделия, оттиском в сырой массе (тиснение), без краски.', 'Тот же вдавленный двуглавый орёл, но фамилия под ним набрана русскими буквами — «АУЕРБАХЪ», а по наблюдению Е. А. Бубновой часто через «э»: «Ауэрбахъ»; так фамилия пишется и в документах того времени. Бубнова связывает такую марку с последним десятилетием завода Ауэрбаха, 1860–1870 годами; в 1861 году завод на выставке в Петербурге снова получил право ставить государственный герб. У А. В. Селиванова (табл. III, 1) — рисунок вдавленного орла над кириллической надписью «АУЕРБАХЪ». От латинской марки под тем же орлом её отличает русское написание, от кузнецовского оттиска первой половины 1870-х — отсутствие слова «быв.» перед фамилией.', 'Кириллическая фамилия под вдавленным орлом, особенно через «э», указывает на 1860-е годы — до продажи завода М. С. Кузнецову в 1870 году. Слово «быв.» перед фамилией сдвигает вещь в первую половину 1870-х.', null, 'Оттиск «Быв. Ауербахъ» / «Быв. Ауэрбахъ» с тем же гербом ставили на Тверской фабрике М. С. Кузнецова в первой половине 1870-х годов (Бубнова) — это уже марка нового владельца.', 'Бубнова: в 1860–1870 гг. марка — фамилия русскими буквами, часто через «э», и государственный герб. «Лермонтов» (вторичный): после 1860 г. — «АУЕРБАХЪ» с гербом тиснением. Graff Antik (вторичный) расходится: кириллица под орлом у него возможна с 1833 г.', 50, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.konakovobiblioteka.ru/index.php/konakovskij-fayans' order by created_at, id limit 1), 'глава I «1809–1870 годы»; глава I, о марке «Быв. Ауербахъ»', array['years', 'inscription', 'description', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 82 (лист n99 скана)–83; табл. III, 1', array['inscription', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://lermontovgallery.ru/spravochnik-antikvariata/farforovo-fayansovyy-zavod-auerbakha/' order by created_at, id limit 1), 'раздел «Клейма завода»', array['years', 'inscription', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://graffantik.ru/spravochnik/konakovo-istoriya-kleyma-produktsiya/' order by created_at, id limit 1), 'раздел «Клейма 1809–1870. Ауэрбах»', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Конаковский фаянс, глава I «1809–1870 годы» [years, inscription, description, dating]: «В этот период маркой служила фамилия владельца, написанная русскими буквами и часто через букву «э», а также изображение государственного герба.»
+— Конаковский фаянс, глава I «1809–1870 годы» [years, dating]: «В последнее десятилетие существования завода Ауэрбаха (то есть с 1860 по 1870 год) положение его, кажущееся при беглом взгляде вполне благополучным, в действительности сильно пошатнулось.»
+— Конаковский фаянс, глава I «1809–1870 годы» [description]: «В 1861 году на Двенадцатой выставке мануфактурных изделий в Петербурге завод Ауэрбаха снова получает право употреблять на своих изделиях и вывесках государственный герб»
+— Фарфор и фаянс Российской империи, с. 82 (лист n99 скана)–83; табл. III, 1 [inscription, description, placement]: «Затѣмъ стали употреблять государственный гербъ, вдавленный въ тѣсто, съ надписью, также вдавленною: „Ауербахъ“ или „Auerbach“ (Таб. III, 1, 3. 4, 5, 6).»
+— Фарфорово-фаянсовый завод Ауэрбаха: клейма, выпускаемая продукция, раздел «Клейма завода» [years, inscription, description, placement]: «После 1860 года завод вновь использует клеймо на русском языке «АУЕРБАХЪ» с российским гербом, выполненное техникой тиснения. Это же клеймо иногда делали с помощью розовой подглазурной краски.»
+— Фаянс Конаково с 1809: История. Клейма. Продукция., раздел «Клейма 1809–1870. Ауэрбах» [years]: «1811–1817 — вдавленное AUERBAGH. После предписания Козодавлева — русские литеры и место: «Ауэрбахъ. Корчева», «А. К.» в одну или две строки. С 1833 под орлом AUERBAGH или «АУЕРБАХЪ», иногда розовая подглазурная краска.»
+— Конаковский фаянс, глава I, о марке «Быв. Ауербахъ» [description]: «В музеях встречаются изделия, которые имеют своей маркой изображение государственного герба и надпись «Быв. Ауербахъ» или «Быв. Ауэрбахъ». Эти произведения относятся к первой половине 1870-х годов»
+
+Проверка: Независимая проверка годов (2026-12-08): 1860–1870; источники проверяющего: lermontovgallery.ru, archive.org (Селиванов 1903). Совпало: после 1860 (Лермонтовская галерея) и до продажи завода Кузнецову в 1870 г. (Селиванов).' from ins;
+
+-- Марка konakovo/rozovyy-gerb-a-auerbakh-1860-1870
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'konakovo'), 'rozovyy-gerb-a-auerbakh-1860-1870', 'Розовый подглазурный герб и «А. АУЭРБАХЪ»', 'А. АУЭРБАХЪ', 'инициал и фамилия владельца', 'A. Auerbakh', 'underglaze'::mark_type,
+  '{}'::text[], array['double_eagle']::text[], 1860, 1870, 'по справочникам коллекционеров — после 1860 года', true, 'low'::confidence_level,
+  'На дне изделия, печатью под глазурью, розовой краской.', 'Единственная известная марка завода Ауэрбаха, нанесённая краской, а не оттиском: государственный герб и под ним дугой надпись с фамилией, отпечатанные розовым цветом под глазурью. На рисунке А. В. Селиванова в «Первом прибавлении» (1904, табл. XXVII, 4) орёл в короне, под ним — «А. АУЭРБАХЪ», с инициалом и через «э», хотя в тексте Селиванов передаёт надпись как «Ауербахъ». Поскольку краска лежит под глазурью, марка видна как гладкий розовый рисунок, а не рельеф. Справочники коллекционеров считают её вариантом кириллической марки с гербом, исполненным розовой подглазурной краской.', 'Годы известны только по вторичным справочникам, и они расходятся: «Лермонтов» относит розовый вариант ко времени после 1860 года, Graff Antik — к периоду с 1833 года. Написание фамилии через «э» Бубнова считает признаком последнего десятилетия завода (1860–1870), что согласуется с первой версией.', null, null, 'Селиванов (1904) описывает марку, но годов не даёт. Годы 1860–1870 — по «Лермонтову» и косвенно по Бубновой (написание через «э»); Graff Antik допускает розовую подглазурную краску с 1833 г. В словаре цветов справочника нет розового, поэтому цвет не проставлен — он назван в тексте.', 60, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44' order by created_at, id limit 1), 'с. 17 (лист n26 скана), «Заводъ Ауербаха въ Кузнецовѣ»; табл. XXVII (лист n61)', array['inscription', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://lermontovgallery.ru/spravochnik-antikvariata/farforovo-fayansovyy-zavod-auerbakha/' order by created_at, id limit 1), 'раздел «Клейма завода»', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://graffantik.ru/spravochnik/konakovo-istoriya-kleyma-produktsiya/' order by created_at, id limit 1), 'раздел «Клейма 1809–1870. Ауэрбах»', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.konakovobiblioteka.ru/index.php/konakovskij-fayans' order by created_at, id limit 1), 'глава I «1809–1870 годы»', array['dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Первое прибавление к книге «Фарфор и фаянс Российской империи», с. 17 (лист n26 скана), «Заводъ Ауербаха въ Кузнецовѣ»; табл. XXVII (лист n61) [inscription, description, placement]: «а также на подглазурное розоваго цвѣта клеймо съ изображеніемъ государств. герба и надписью „Ауербахъ“ (Таб. XXVII, 4).»
+— Фарфорово-фаянсовый завод Ауэрбаха: клейма, выпускаемая продукция, раздел «Клейма завода» [years, description]: «После 1860 года завод вновь использует клеймо на русском языке «АУЕРБАХЪ» с российским гербом, выполненное техникой тиснения. Это же клеймо иногда делали с помощью розовой подглазурной краски.»
+— Фаянс Конаково с 1809: История. Клейма. Продукция., раздел «Клейма 1809–1870. Ауэрбах» [years, description]: «1811–1817 — вдавленное AUERBAGH. После предписания Козодавлева — русские литеры и место: «Ауэрбахъ. Корчева», «А. К.» в одну или две строки. С 1833 под орлом AUERBAGH или «АУЕРБАХЪ», иногда розовая подглазурная краска.»
+— Конаковский фаянс, глава I «1809–1870 годы» [dating]: «В этот период маркой служила фамилия владельца, написанная русскими буквами и часто через букву «э», а также изображение государственного герба.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1860–1870; источники проверяющего: archive.org (Селиванов 1904), lermontovgallery.ru. Совпало: Селиванов (1904, Таб. XXVII, 4) описывает розовый подглазурный герб без лет, Лермонтовская галерея относит его к периоду после 1860; верхняя граница — продажа завода в 1870.' from ins;
+
+-- Марка konakovo/rsfsr-gos-tverskaya-fab-1918-1919
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'konakovo'), 'rsfsr-gos-tverskaya-fab-1918-1919', '«РСФСР. Гос. Тверская фаб.» с серпом и молотом', 'РСФСР ГОС. ТВЕРСКАЯ ФАБ.', 'Государственная Тверская фабрика', 'RSFSR Gos. Tverskaya fab.', 'stamp'::mark_type,
+  '{}'::text[], array['hammer_sickle', 'wreath']::text[], 1918, 1919, 'первые годы после национализации', true, 'low'::confidence_level,
+  'На дне изделия, печатью.', 'Первая советская марка бывшей Тверской фабрики Кузнецовых: сверху дугой «РСФСР», в центре серп и молот в венке, внизу на ленте — «Гос. Тверская фаб.». Надпись повторяет название, которое предприятие получило при национализации в 1918 году, — Государственная Тверская фабрика. Ни имени Кузнецова, ни двуглавого орла здесь уже нет, а имени Калинина и названия села Кузнецово ещё нет. Советская символика — серп и молот, колосья, государственный герб — по музею «Кузнецкая крепость» вообще характерна для марок завода этого времени в разных сочетаниях.', 'Марка «Гос. Тверская фаб.» без имени Калинина относит изделие к первым годам после национализации 1918 года; справочники коллекционеров дают 1918–1919 годы. В 1920-е годы на марках появляется название села Кузнецово, а затем имя Калинина.', null, null, 'Годы марки — только по вторичным справочникам (TheOldStuff, «Погореловъ»), они согласны: 1918–1919. Музей «Кузнецкая крепость» подтверждает название «Государственная Тверская фабрика» с 1918 г., но саму марку не описывает. Цвет на фотографиях справочников разный, поэтому не указан.', 70, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://pogorelovs.ru/blog/gid-kollekcionera/sovetskiy-farfor-zik-konakovo-kleima-po-godam/' order by created_at, id limit 1), 'раздел «Клейма по годам», период 1', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/176-konakovo-marks' order by created_at, id limit 1), 'подпись к фото марки', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu.html?view=article&id=1128:klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost&catid=15:virt-vistavka' order by created_at, id limit 1), 'раздел «Клейма Конаковского фаянсового завода»', array['description', 'dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— ЗиК Конаково: клейма по годам, раздел «Клейма по годам», период 1 [years]: «1.Период:1918 -1919 гг.»
+— ЗиК Конаково: клейма по годам, раздел «Клейма по годам», период 1 [inscription, description]: «Клеймо «РСФСР ГОС. ТВЕРСКАЯ ФАБ.»После национализации фабрика была переименована в Государственную Тверскую Фабрику.»
+— Konakovo marks, подпись к фото марки [years]: «1918 - 1919 Tver State factory mark.»
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость», раздел «Клейма Конаковского фаянсового завода» [description, dating]: «В 1918 г. предприятие было национализировано под названием Государственная Тверская фабрика.»
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость», раздел «Клейма Конаковского фаянсового завода» [description]: «В советский период для клейм предприятия характерно наличие советской атрибутики. В разных сочетаниях изображался серп и молот, колосья пшеницы, герб страны.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1918–1919; источники проверяющего: theoldstuff.com, graffantik.ru. Совпало; оба источника вторичные.' from ins;
+
+-- Марка konakovo/tverskaya-gosfabrika-v-kuznetsove-1920-1927
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'konakovo'), 'tverskaya-gosfabrika-v-kuznetsove-1920-1927', 'Марки с названием села Кузнецово', 'Тверская госфабрика в Кузнецове Тверск. г.', null, 'Tverskaya gosfabrika v Kuznetsove Tversk. g.', 'stamp'::mark_type,
+  '{}'::text[], array['hammer_sickle']::text[], 1920, 1927, '1920-е годы, до переименования села в Конаково', true, 'medium'::confidence_level,
+  'На дне изделия, печатью.', 'В 1920-е годы на марках фабрики появляется название села — Кузнецово Тверской губернии — и новое название самой фабрики; так этот период описывает музей-заповедник «Кузнецкая крепость». Справочник «Погореловъ» показывает несколько вариантов: «Тверская госфабрика в Кузнецове Тверск. г.» с серпом и молотом над надписью; круглые марки с серпом и молотом и надписью по кругу «Ф. им. Калинина Кузнецово Твер. г.» и «Ф.Ф.Ц.Т. Кузнецово-Твер. г. Ф. им. Калинина»; овальную марку «Тверская фабр. им. Калинина. Фарфортрест». Слова «Конаково» на них ещё нет: село переименовали только в 1929 году.', 'Название «Кузнецово» без «Конакова» — 1920-е годы; музей датирует такие марки 1920–1927 годами, «Погореловъ» — 1920–1929. Варианты с именем Калинина не старше 1923–1924 годов, когда фабрике присвоено это имя («Кузнецкая крепость» называет 1923 год, Бубнова — 1924-й).', null, null, 'Музей описывает марки этого периода обобщённо, без рисунков отдельных вариантов; надписи вариантов — по вторичному справочнику «Погореловъ». Верхняя граница расходится: музей — 1927, «Погореловъ» — 1929.', 80, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu.html?view=article&id=1128:klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost&catid=15:virt-vistavka' order by created_at, id limit 1), 'раздел «Клейма Конаковского фаянсового завода»', array['years', 'description', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://pogorelovs.ru/blog/gid-kollekcionera/sovetskiy-farfor-zik-konakovo-kleima-po-godam/' order by created_at, id limit 1), 'раздел «Клейма по годам», период 2', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.konakovobiblioteka.ru/index.php/konakovskij-fayans' order by created_at, id limit 1), 'глава III «1918–1945 годы»', array['dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость», раздел «Клейма Конаковского фаянсового завода» [years, description]: «В 1920-1927 гг. в клейме присутствовало название села Кузнецово Тверской губернии и новое название фабрики. В тот же период использовалось более лаконичное клеймо из букв «Т» и «Ф», обозначавшее «тверской фарфор».»
+— ЗиК Конаково: клейма по годам, раздел «Клейма по годам», период 2 [years]: «2.Период:1920 — 1929 гг.»
+— ЗиК Конаково: клейма по годам, раздел «Клейма по годам», период 2 [inscription, description]: «1. Клеймо «Тверская Госфабрика в Кузнецове Тверск.г.»»
+— ЗиК Конаково: клейма по годам, раздел «Клейма по годам», период 2 [inscription, description]: «5. Клеймо «Ф. ИМ. КАЛИНИНА КУЗНЕЦОВО ТВЕР.Г.»»
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость», раздел «Клейма Конаковского фаянсового завода» [dating]: «В 1923 г. предприятию присваивается имя М.И. Калинина. В 1929 г. село Кузнецово переименовывается в Конаково в честь революционера П.П. Конакова.»
+— Конаковский фаянс, глава III «1918–1945 годы» [dating]: «В 1924 году Тверской фабрике было присвоено имя М.И. Калинина. Она стала называться «Тверская фарфорово-фаянсовая фабрика имени М.И. Калинина в Кузнецове».»
+
+Проверка: Независимая проверка годов (2026-12-08): 1920–1927; источники проверяющего: kuzn-krepost.ru, graffantik.ru. Совпало: музей «Кузнецкая крепость» — 1920–1927, GraffAntik — 1920-е.' from ins;
+
+-- Марка konakovo/monogramma-tf-1920-1927
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'konakovo'), 'monogramma-tf-1920-1927', 'Монограмма «ТФ» с серпом и молотом', 'ТФ', 'по музею «Кузнецкая крепость» — «тверской фарфор»', 'TF', 'stamp'::mark_type,
+  '{}'::text[], array['monogram', 'hammer_sickle']::text[], 1920, 1927, '1920-е годы', true, 'medium'::confidence_level,
+  'На дне изделия, печатью.', 'Лаконичная марка 1920-х годов из двух букв — «Т» и «Ф». По музею-заповеднику «Кузнецкая крепость», она обозначала «тверской фарфор» и применялась в те же годы, что и марки с названием села Кузнецово. В справочнике «Погореловъ» показан вариант, где буквы сплетены в монограмму, а над ней — серп и молот. Литеры «Т» и «Ф» встречаются и внутри круглых марок фабрики имени Калинина вокруг серпа и молота. Главное отличие от дореволюционной марки Товарищества М. С. Кузнецова с литерами «Т. Ф.» — советская символика: у Товарищества те же буквы стоят под двуглавым орлом и означают его Тверскую фабрику.', 'Монограмма «ТФ» с серпом и молотом — 1920-е годы (музей: 1920–1927). Справочник TheOldStuff датирует круглую марку «Тверск. фабр. им. Калинина» с литерами «Т» и «Ф» 1929–1932 годами, так что буквы, видимо, держались и дольше.', null, 'Литеры «Т. Ф.» под двуглавым орлом на марке Товарищества М. С. Кузнецова тоже означают эту фабрику, но это дореволюционная марка (после 1889 года) — без серпа и молота.', 'Музей: «Т» и «Ф» — 1920–1927. «Погореловъ»: «ТФ» с серпом и молотом в периоде 1920–1929. TheOldStuff: марка «Тверск. фабр. им. Калинина» с Т и Ф — 1929–1932. Годы расходятся в верхней границе.', 90, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu.html?view=article&id=1128:klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost&catid=15:virt-vistavka' order by created_at, id limit 1), 'раздел «Клейма Конаковского фаянсового завода»', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://pogorelovs.ru/blog/gid-kollekcionera/sovetskiy-farfor-zik-konakovo-kleima-po-godam/' order by created_at, id limit 1), 'раздел «Клейма по годам», период 2', array['inscription', 'description', 'years']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/176-konakovo-marks' order by created_at, id limit 1), 'подпись к фото марки', array['dating']::text[]),
+  ((select id from reference_sources where url = 'https://graffantik.ru/spravochnik/konakovo-istoriya-kleyma-produktsiya/' order by created_at, id limit 1), 'раздел «Клейма 1870–1917. Кузнецов въ Твери»', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость», раздел «Клейма Конаковского фаянсового завода» [years, inscription, description]: «В 1920-1927 гг. в клейме присутствовало название села Кузнецово Тверской губернии и новое название фабрики. В тот же период использовалось более лаконичное клеймо из букв «Т» и «Ф», обозначавшее «тверской фарфор».»
+— ЗиК Конаково: клейма по годам, раздел «Клейма по годам», период 2 [inscription, description]: «2. Клеймо «ТФ» + серп и молот»
+— ЗиК Конаково: клейма по годам, раздел «Клейма по годам», период 2 [years]: «2.Период:1920 — 1929 гг.»
+— Konakovo marks, подпись к фото марки [dating]: «Tver Kalinin factory 1929 - 1932 mark.»
+— Фаянс Конаково с 1809: История. Клейма. Продукция., раздел «Клейма 1870–1917. Кузнецов въ Твери» [description]: «После 1889 — формула Товарищества; литера Т. Ф. на общей марке — эта фабрика, не Дулёво.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1920–1927 / 1929–1932; источники проверяющего: kuzn-krepost.ru, theoldstuff.com. Расхождения: музей — 1920–1927, The Old Stuff — 1929–1932 для круглого варианта с именем Калинина; возможно, это разные варианты «ТФ».' from ins;
+
+-- Марка konakovo/nkmp-rsfsr-v-konakove-1934-1940
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'konakovo'), 'nkmp-rsfsr-v-konakove-1934-1940', 'Круглая марка «Н.К.М.П. РСФСР им. М. И. Калинина в Конакове»', 'Н.К.М.П. РСФСР им. М.И. Калинина в Конакове', null, 'N.K.M.P. RSFSR im. M.I. Kalinina v Konakove', 'stamp'::mark_type,
+  array['green']::text[], array['hammer_sickle']::text[], 1934, 1940, '1934–1940', false, 'high'::confidence_level,
+  'На дне изделия, зелёной печатью.', 'Круглая зелёная печатная марка: в центральном круге — чайная пара, серп и молот, под ними надпись «в Конакове»; по внешнему кольцу — «Н.К.М.П. РСФСР» и «им. М. И. Калинина». Это первая из марок, где стоит новое название посёлка — Конаково (село переименовано в 1929 году), а имя Калинина соседствует с аббревиатурой наркомата. Так её описывает музей-заповедник «Кузнецкая крепость» по фаянсовым чашам с крупным цветочным рисунком и большому блюду из своего собрания. От марок 1920-х годов её отличает «Конакове» вместо «Кузнецово», от военной марки «Главфарфорфаянс» — чайная пара в центре вместо лампочки.', 'Музей «Кузнецкая крепость» датирует марку 1934–1940 годами, справочник TheOldStuff — теми же годами. «Погореловъ» включает её в более широкий период 1929–1940.', null, null, 'Музей и TheOldStuff согласны: 1934–1940. «Погореловъ» — период 1929–1940 для группы марок с именем Калинина и Конаковом.', 100, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu.html?view=article&id=1128:klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost&catid=15:virt-vistavka' order by created_at, id limit 1), 'раздел «Клейма Конаковского фаянсового завода», КП 1762; раздел «Клейма Конаковского фаянсового завода»', array['years', 'inscription', 'description', 'placement', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/176-konakovo-marks' order by created_at, id limit 1), 'подпись к фото марки', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://pogorelovs.ru/blog/gid-kollekcionera/sovetskiy-farfor-zik-konakovo-kleima-po-godam/' order by created_at, id limit 1), 'раздел «Клейма по годам», период 3', array['inscription', 'dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость», раздел «Клейма Конаковского фаянсового завода», КП 1762 [years, inscription, description, placement]: «Клеймо круглое печатное зелёного цвета. В центральном круге изображение чайной пары, серпа и молота, ниже надпись «в Конакове», снаружи по окружности надпись «Н.К.М.П. РСФСР/им.М.И.КАЛИНИНА». Клеймо датируется 1934-1940 гг. КП 1762»
+— Konakovo marks, подпись к фото марки [years]: «1934 - 1940 Kalinin Konakov factory mark.»
+— ЗиК Конаково: клейма по годам, раздел «Клейма по годам», период 3 [inscription]: «1. Клеймо «НКМП РСФСР ИМ М.И.КАЛИНИНА В КОНАКОВЕ»»
+— ЗиК Конаково: клейма по годам, раздел «Клейма по годам», период 3 [dating]: «3.Период:1929 — 1940 гг.»
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость», раздел «Клейма Конаковского фаянсового завода» [dating]: «В 1923 г. предприятию присваивается имя М.И. Калинина. В 1929 г. село Кузнецово переименовывается в Конаково в честь революционера П.П. Конакова.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1934–1940; источники проверяющего: kuzn-krepost.ru, theoldstuff.com. Совпало.' from ins;
+
+-- Марка konakovo/glavfarforfayans-konakovo-1941-1946
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'konakovo'), 'glavfarforfayans-konakovo-1941-1946', '«Главфарфорфаянс. НКМП РСФСР. Им. Калинина. Конаково»', 'ГЛАВФАРФОРФАЯНС НКМП РСФСР им. КАЛИНИНА КОНАКОВО', null, 'Glavfarforfayans NKMP RSFSR im. Kalinina Konakovo', 'stamp'::mark_type,
+  array['green']::text[], '{}'::text[], 1941, 1946, 'военные и первые послевоенные годы', true, 'medium'::confidence_level,
+  'На дне изделия, зелёной печатью; рядом бывают цифры.', 'Марка объединения «Главфарфорфаянс» — так её называет музей «Кузнецкая крепость» — с адресом конаковской фабрики. Зелёная печатная: на фоне языков пламени — контур электрической лампочки («лампочки Ильича»), под ней надпись «ГЛАВФАРФОРФАЯНС» со стилизованной «Ф» в центре, ниже на ленте «НКМП РСФСР», а под лентой — «им. Калинина / Конаково». Музей показывает её на фаянсовых тарелках с рельефным бортом и цветочной росписью, на блюде и на маслёнке с васильками. Конаковскую фабрику здесь называет только нижняя строка; от довоенной круглой марки эту отличает лампочка в центре вместо чайной пары, от марки 1950-х — развёрнутая надпись вместо монограммы.', 'Музей «Кузнецкая крепость» датирует марку 1941–1946 годами; TheOldStuff для того же рисунка тоже даёт 1941–1946, но похожий вариант относит к 1946–1952; «Погореловъ» — общий период 1941–1952. Вещь с этой маркой — военные или первые послевоенные годы, но не позже начала 1950-х, когда появилась марка «ЗиК».', null, null, 'Музей: 1941–1946 (КП 1756–1758, 2695). TheOldStuff: 1941–1946 и для похожего варианта 1946–1952. «Погореловъ»: 1941–1952. Отличительные признаки варианта 1946–1952 источники не называют.', 110, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu.html?view=article&id=1128:klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost&catid=15:virt-vistavka' order by created_at, id limit 1), 'раздел «Клейма Конаковского фаянсового завода», КП 1756; раздел «Клейма Конаковского фаянсового завода», КП 2695', array['years', 'inscription', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/176-konakovo-marks' order by created_at, id limit 1), 'подпись к фото марки', array['years', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://pogorelovs.ru/blog/gid-kollekcionera/sovetskiy-farfor-zik-konakovo-kleima-po-godam/' order by created_at, id limit 1), 'раздел «Клейма по годам», период 4', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость», раздел «Клейма Конаковского фаянсового завода», КП 1756 [years, inscription, description, placement]: «Клеймо объединения Главфарфорфаянс: зеленое, печатное на фоне пламени контур «лампочки Ильича» и надпись ГЛАВФАРФОРФАЯНС со стилизованной центральной «Ф». Ниже на ленте надпись НКМП РСФСР. Под лентой надпись «им.КАЛИНИНА/КОНАКОВО». Клеймо датировано 1941-1946 гг. КП 1756»
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость», раздел «Клейма Конаковского фаянсового завода», КП 2695 [years, description]: «К периоду 1941-1946 годов относится и маслёнка с росписью васильками (КП 2695).»
+— Konakovo marks, подпись к фото марки [years]: «1941 - 1946 Konakovo mark.»
+— Konakovo marks, подпись к фото марки [dating]: «Konakovo Kalinin factory 1946 - 1952 mark.»
+— ЗиК Конаково: клейма по годам, раздел «Клейма по годам», период 4 [years]: «4.Период:1941 — 1952 гг.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1941–1946 (вариант — до 1952); источники проверяющего: kuzn-krepost.ru, theoldstuff.com. Совпало для 1941–1946; The Old Stuff приводит и похожий вариант 1946–1952.' from ins;
+
+-- Марка konakovo/zik-konakovo-s-godom-1952-1959
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'konakovo'), 'zik-konakovo-s-godom-1952-1959', '«ЗиК» в незамкнутом круге и «КОНАКОВО» с годом', 'ЗиК КОНАКОВО', null, 'ZiK Konakovo', 'stamp'::mark_type,
+  array['green']::text[], array['monogram']::text[], 1952, 1959, '1950-е годы', false, 'high'::confidence_level,
+  'На дне изделия, зелёной печатью.', 'Самая простая марка послевоенного завода: зелёная печатная монограмма «ЗиК» внутри незамкнутого круга, снаружи снизу — «КОНАКОВО» и две последние цифры года. На фаянсовой тарелке с голубой полосой по борту из собрания музея «Кузнецкая крепость» стоит «КОНАКОВО /56», то есть 1956 год. Музей отмечает, что именно в 1950-е годы, когда завод вышел на довоенные объёмы производства, заводская марка стала такой лаконичной. От варианта 1960–1962 годов эту марку отличают цифры года, от поздней марки — отсутствие еловой ветки.', 'Если под «КОНАКОВО» стоят две цифры, это год выпуска (например, 56 — 1956). Музей «Кузнецкая крепость» и TheOldStuff датируют такие марки 1952–1959 годами.', null, null, 'Музей и TheOldStuff согласны: 1952–1959. «Погореловъ» не разделяет варианты с годом и без и даёт общий период 1952–1962.', 120, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu.html?view=article&id=1128:klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost&catid=15:virt-vistavka' order by created_at, id limit 1), 'раздел «Клейма Конаковского фаянсового завода», КП 1760; раздел «Клейма Конаковского фаянсового завода»', array['years', 'inscription', 'description', 'dating', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/176-konakovo-marks' order by created_at, id limit 1), 'подпись к фото марки', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://pogorelovs.ru/blog/gid-kollekcionera/sovetskiy-farfor-zik-konakovo-kleima-po-godam/' order by created_at, id limit 1), 'раздел «Клейма по годам», период 5', array['dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость», раздел «Клейма Конаковского фаянсового завода», КП 1760 [years, inscription, description, dating, placement]: «Клеймо зелёное печатное: в незамкнутом круге надпись «ЗиК», снаружи внизу надпись КОНАКОВО /56. Такие клейма датируются 1952-1959 гг. В данном случае год указан – 1956. КП 1760»
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость», раздел «Клейма Конаковского фаянсового завода» [description]: «В 1950-е годы предприятие выходит на довоенные объемы производства. Заводское клеймо становится очень лаконичным: «ЗиК». Конаково.»
+— Konakovo marks, подпись к фото марки [years]: «Konakovo 1952 - 1959 mark.»
+— ЗиК Конаково: клейма по годам, раздел «Клейма по годам», период 5 [dating]: «5.Период:1952 — 1962 гг.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1952–1959; источники проверяющего: kuzn-krepost.ru, theoldstuff.com. Совпало.' from ins;
+
+-- Марка konakovo/zik-konakovo-bez-goda-1960-1962
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'konakovo'), 'zik-konakovo-bez-goda-1960-1962', '«ЗиК» в незамкнутом круге и «КОНАКОВО» без года', 'ЗиК КОНАКОВО', null, 'ZiK Konakovo', 'stamp'::mark_type,
+  array['green']::text[], array['monogram']::text[], 1960, 1962, 'начало 1960-х', false, 'medium'::confidence_level,
+  'На дне изделия, зелёной печатью; рядом бывает отдельная цифра.', 'Вариант предыдущей марки: та же зелёная монограмма «ЗиК» в незамкнутом круге и надпись «КОНАКОВО» под ней, но без цифр года, а буквы немного другого рисунка. Музей-заповедник «Кузнецкая крепость» показывает её на глубокой фаянсовой тарелке и датирует 1960–1962 годами. Отличить её от марки 1950-х можно по отсутствию года под названием города и по форме букв, поэтому для уверенной датировки стоит смотреть и на сам предмет — форму, роспись, массу. Позже на смену ей пришла марка с еловой веткой.', '«ЗиК / КОНАКОВО» без года — по музею 1960–1962 годы. «Погореловъ» не отделяет её от марки с годом и даёт общий период 1952–1962.', null, null, 'Годы именно этого варианта даёт только музей «Кузнецкая крепость»; «Погореловъ» — общий период 1952–1962 для марок «ЗиК КОНАКОВО».', 130, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu.html?view=article&id=1128:klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost&catid=15:virt-vistavka' order by created_at, id limit 1), 'раздел «Клейма Конаковского фаянсового завода», КП 1761', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://pogorelovs.ru/blog/gid-kollekcionera/sovetskiy-farfor-zik-konakovo-kleima-po-godam/' order by created_at, id limit 1), 'раздел «Клейма по годам», период 5', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость», раздел «Клейма Конаковского фаянсового завода», КП 1761 [years, description]: «Подобное клеймо без указания года, немного отличающееся формой букв, датируется 1960-62 годы.»
+— ЗиК Конаково: клейма по годам, раздел «Клейма по годам», период 5 [years]: «5.Период:1952 — 1962 гг.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1960–1962; источники проверяющего: kuzn-krepost.ru, graffantik.ru. Совпало с музеем; GraffAntik пишет «с 1950-х» и не выделяет вариант без года.' from ins;
+
+-- Марка konakovo/yolochka-zik-1962-1974
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'konakovo'), 'yolochka-zik-1962-1974', 'Еловая ветка («ёлочка») над волнами и «ЗиК»', 'ЗиК', null, 'ZiK', 'stamp'::mark_type,
+  array['green']::text[], array['monogram']::text[], 1962, 1974, '1960-е — начало 1970-х', true, 'medium'::confidence_level,
+  'На дне изделия, печатью; встречается и вариант, вдавленный в массу.', 'Марка с еловой веткой — «ёлочкой» — над волнистыми линиями и монограммой «ЗиК» под ними; на фотографиях справочников она зелёная, иногда с цифрой под монограммой. TheOldStuff показывает и вариант с веткой и волнами без букв, а также оттиск в массе. Справочник «Погореловъ» различает два типа ёлочки: первый — 1962–1974 годов, второй — с 1974 года; по каким признакам их различать, источник не пишет, показывая только фотографии. От марок 1950-х — начала 1960-х эту отличает ветка над монограммой и отсутствие круга вокруг «ЗиК». Музейной датировки этой марки найти не удалось.', 'Ёлочка с «ЗиК» появилась в 1962 году (музей «Кузнецкая крепость», справочники коллекционеров). По справочникам коллекционеров ёлочку первого типа ставили до 1974 года, затем — ёлочку второго типа; конец периода известен только из вторичных источников.', null, null, 'Начало периода — 1962 год — называют музей «Кузнецкая крепость», TheOldStuff (1962–1974, три варианта) и «Погореловъ» (тип 1 — 1962–1974, тип 2 — с 1974). Конец периода (1974) — только у вторичных TheOldStuff и «Погореловъ». Graff Antik лишь отмечает, что ёлочка появилась позже «ЗиК КОНАКОВО».', 140, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/176-konakovo-marks' order by created_at, id limit 1), 'подпись к фото марки', array['years', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://pogorelovs.ru/blog/gid-kollekcionera/sovetskiy-farfor-zik-konakovo-kleima-po-godam/' order by created_at, id limit 1), 'раздел «Клейма по годам», период 6; раздел «Клейма по годам», период 7', array['years', 'description', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://graffantik.ru/spravochnik/konakovo-istoriya-kleyma-produktsiya/' order by created_at, id limit 1), 'раздел «Клейма с 1918. Калинин, ЗиК, ёлочка»', array['dating']::text[]),
+  ((select id from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu.html?view=article&id=1128:klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost&catid=15:virt-vistavka' order by created_at, id limit 1), 'раздел «Клейма Конаковского фаянсового завода»', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Konakovo marks, подпись к фото марки [years, description]: «1962 - 1974 Konakovo mark.»
+— Konakovo marks, подпись к фото марки [years, description]: «ZIK Konakovo 1962 - 1974 mark.»
+— Konakovo marks, подпись к фото марки [years, description, placement]: «ZIK Konakovo impressed 1962 - 1974 mark.»
+— ЗиК Конаково: клейма по годам, раздел «Клейма по годам», период 6 [years]: «6.Период:1962 — 1974 гг.»
+— ЗиК Конаково: клейма по годам, раздел «Клейма по годам», период 6 [description]: «Клеймо «ЗиК» + знак ёлочки (тип 1)»
+— ЗиК Конаково: клейма по годам, раздел «Клейма по годам», период 7 [dating]: «7.Период:с 1974 г.»
+— Фаянс Конаково с 1809: История. Клейма. Продукция., раздел «Клейма с 1918. Калинин, ЗиК, ёлочка» [dating]: «С 1950-х лаконичное ЗиК / «ЗиК КОНАКОВО», позднее ёлочка.»
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость», раздел «Клейма Конаковского фаянсового завода» [years]: «В 1962 г. на клейме появляется изображение еловой ветки и надпись «ЗиК».»
+
+Проверка: Независимая проверка годов (2026-12-08): 1962–1974; источники проверяющего: kuzn-krepost.ru, theoldstuff.com. Совпало: 1962 как год появления ёлочки называет и музей «Кузнецкая крепость»; конец 1974 — только у вторичных. Достоверность повышена с низкой до средней.' from ins;
+
+-- ==== marks/ru/kornilov.json
+
+-- Фабрика kornilov
+
+insert into makers (slug, name_ru, kind, name_original, country_code, city, active_from, active_to, show_in_store)
+values ('kornilov', 'Завод братьев Корниловых', 'factory'::maker_kind, 'Фарфоровый завод братьев Корниловых', 'RU', 'Санкт-Петербург', 1835, 1917, false)
+on conflict (slug) do nothing;
+
+update makers set name_original = coalesce(name_original, 'Фарфоровый завод братьев Корниловых'), country_code = coalesce(country_code, 'RU'), city = coalesce(city, 'Санкт-Петербург'), active_from = coalesce(active_from, 1835), active_to = coalesce(active_to, 1917) where slug = 'kornilov';
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Фарфор и фаянс Российской империи: описание фабрик и заводов с изображениями фабричных клейм', 'А. В. Селиванов', 1903, 'Владимирская губернская учёная архивная комиссия (скан — Internet Archive)', 'https://archive.org/details/farforifajansrossijskojimperii18', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Русский фарфор частных заводов. Подносные блюда из коллекции Музеев Московского Кремля', 'Н. В. Шарикова', null, 'Музеи Московского Кремля', 'https://new.kreml.ru/storage/mediafiles/files/researches/26043/naykabiblmatisst13sbor26.pdf', 'article'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://new.kreml.ru/storage/mediafiles/files/researches/26043/naykabiblmatisst13sbor26.pdf');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Фарфоровый завод братьев Корниловых (именной указатель авторов)', 'Л. Матвеев (краткая справка)', 2024, 'Государственный Русский музей, «Виртуальный Русский музей»', 'https://rusmuseumvrm.ru/reference/classifier/author/farforoviy_zavod_bratev_kornilovih/index.php', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://rusmuseumvrm.ru/reference/classifier/author/farforoviy_zavod_bratev_kornilovih/index.php');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Сливочник. Из сервиза с декором в китайском стиле («шинуазри»), Ф-10529', null, null, 'Государственный Русский музей, «Виртуальный Русский музей»', 'https://rusmuseumvrm.ru/data/collections/arts_and_crafts/f-10529/index.php', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://rusmuseumvrm.ru/data/collections/arts_and_crafts/f-10529/index.php');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Saucer, Kornilov Brothers Factory, 25.524', null, null, 'Hillwood Estate, Museum & Gardens', 'https://hillwoodmuseum.org/collection/item/25.524', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://hillwoodmuseum.org/collection/item/25.524');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Cup, Kornilov Brothers Factory, 25.153.1', null, null, 'Hillwood Estate, Museum & Gardens', 'https://www.hillwoodmuseum.org/collection/item/25.153.1', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.153.1');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Dinner plate from a service for the von Derwies family, 2008.7.1', null, null, 'Hillwood Estate, Museum & Gardens', 'https://www.hillwoodmuseum.org/collection/item/2008.7.1', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/2008.7.1');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Tumbler (Pushkin centenary), Kornilov Brothers Factory, 25.162', null, null, 'Hillwood Estate, Museum & Gardens', 'https://www.hillwoodmuseum.org/collection/item/25.162', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.162');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Soup plate, Kornilov Brothers Factory, 25.160', null, null, 'Hillwood Estate, Museum & Gardens', 'https://www.hillwoodmuseum.org/collection/item/25.160', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.160');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Bird plate, one of 12, Kornilov Brothers Factory, 25.164.3', null, null, 'Hillwood Estate, Museum & Gardens', 'https://www.hillwoodmuseum.org/collection/item/25.164.3', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.164.3');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Coffee cup from a coffee set, Kornilov Brothers Factory, 25.169.11', null, null, 'Hillwood Estate, Museum & Gardens', 'https://www.hillwoodmuseum.org/collection/item/25.169.11', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.169.11');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Завод братьев Корниловых — клейма завода', null, null, 'Антикварный салон «СОВ-АРТ», справочник антиквара', 'https://sov-art.ru/spravochnik-antikvara/zavody/zavod-bratev-kornilovykh', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/zavody/zavod-bratev-kornilovykh');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Kornilov Brothers marks', null, null, 'The Old Stuff (справочник марок фарфора)', 'https://www.theoldstuff.com/en/porcelain-marks/category/191-kornilov-brothers-marks', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/191-kornilov-brothers-marks');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'A Set of Six Porcelain Armorial Plates, by the Kornilov Factory, St. Petersburg, 1861-1884', null, null, 'Christie''s (аукцион)', 'https://www.christies.com.cn/lot/lot-5307158', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.christies.com.cn/lot/lot-5307158');
+
+with ins as (
+insert into maker_reference_texts (maker_id, body_ru) select (select id from makers where slug = 'kornilov'), '## Основание
+Фарфоровый завод Корниловых появился в 1835 году на Выборгской стороне Петербурга, в деревне Полюстрово; позже его адрес — Полюстровский проспект. Кто стоял у истоков, источники называют по-разному. А. В. Селиванов (1903) пишет, что завод основали сыновья Савина Васильевича Корнилова, торговавшего посудой с 1791 года, а главным устроителем и автором самой идеи был второй из братьев — Михаил Савинович. В справке Русского музея основательницей названа купчиха М. В. Корнилова, а её пять сыновей — совладельцами. Мастеров пригласили с Императорского фарфорового завода, рабочих набрали там же и на частных заводах Батенина, Гинтера, Гарднера и Попова.
+
+## Признание и государственный герб
+Уже в 1839 году завод получил золотую медаль на Московской выставке, в 1841-м — такую же в Варшаве. В 1843 году ему разрешили ставить на изделиях государственный герб и присвоили звание поставщика императорского двора; по Н. В. Шариковой, привилегия была вновь подтверждена в 1861 году. С этого времени завод исполнял придворные заказы: в первую очередь «доделки» к старым дворцовым сервизам, а также новые сервизы. В 1844 году на заводе работал французский керамист Дарт, соратник Александра Броньяра из Севра. Рисунки заказывали известным художникам и архитекторам — Огюсту Монферрану, Елизавете Бём, Николаю Каразину, Ивану Билибину.
+
+## Товарищество и экспорт
+По Селиванову, в 1881 году завод первым ввёл хромолитографское украшение фарфора, в 1885-м — электромагнитную очистку массы, в 1896 году выстроил огромный горн. Михаил Савинович умер в декабре 1886 года; его наследники — два сына и четыре дочери — образовали «Товарищество братьев Корниловых», устав которого утвердили в 1892 году, а работать товарищество начало с 1 января 1893 года. По Шариковой, с 1886 года завод вывозил фарфор в США и Канаду; Русский музей называет и другие рынки — Персию, Данию, Болгарию, Францию.
+
+## После 1917 года
+В 1918 году завод национализировали. В 1921 году его перевели на электротехнический фарфор и переименовали в «Пролетарий» (в той же справке Русского музея есть и вариант «Пролетариат»). В середине 1990-х годов предприятие акционировали, в 2003 году ликвидировали. Марки на фарфоре Корниловых менялись часто, поэтому по ним предмет датируется точнее, чем у многих частных заводов.'
+where (select id from makers where slug = 'kornilov') is not null on conflict (maker_id) do nothing
+returning maker_id)
+insert into maker_sources (maker_id, source_id, locator, supports)
+select ins.maker_id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 101 (лист скана n114), «Заводъ Братьевъ Корниловыхъ въ С.-Петербургѣ»; с. 101 (лист скана n114); с. 102 (лист скана n115)', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://rusmuseumvrm.ru/reference/classifier/author/farforoviy_zavod_bratev_kornilovih/index.php' order by created_at, id limit 1), 'краткая справка; полный текст справки', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://new.kreml.ru/storage/mediafiles/files/researches/26043/naykabiblmatisst13sbor26.pdf' order by created_at, id limit 1), 'раздел о заводе братьев Корниловых', array['history']::text[])
+) as v (source_id, locator, supports)
+on conflict (maker_id, source_id) do nothing;
+
+-- Марка kornilov/fabriki-bratev-kornilovykh-1835-1839
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'kornilov'), 'fabriki-bratev-kornilovykh-1835-1839', 'Надпись «Фабрики Братьевъ Корниловыхъ въ С.-Петербургѣ»', 'Фабрики Братьевъ Корниловыхъ въ С.-Петербургѣ', 'Фабрики братьев Корниловых в Санкт-Петербурге', 'Fabriki Bratev Kornilovykh v S.-Peterburge', 'overglaze_print'::mark_type,
+  '{}'::text[], array['text_only']::text[], 1835, 1839, '1835–1839, первые годы завода', false, 'medium'::confidence_level,
+  'На дне изделия, поверх глазури.', 'Самая ранняя печатная марка завода: только надпись, без герба, без рамки и без крыльев. Слова расположены в четыре строки — крупное «Фабрики» сверху, ниже «Братьевъ», затем крупно «Корниловыхъ» и в конце «въ С.-Петербургѣ»; строки разделены небольшими завитками, а часть надписи выполнена рукописным шрифтом. От следующих марок её отличает и формулировка: здесь «Фабрики», а в марках с 1839 года — «Заводъ» и круглый ободок. Это та марка, по которой узнают изделия первых пяти лет работы предприятия, ещё до медалей и до права ставить государственный герб.', 'По Селиванову марку ставили с 1835 по 1839 год, поэтому предмет с ней относится к самому началу работы завода. Если надпись заключена в круглый ободок со словом «Заводъ», это уже 1839 год или позже.', null, null, 'Годы известны по Селиванову (1903); каталог «СОВ-АРТ» даёт те же 1835–1839 годы, но его текст о марках пересказывает Селиванова, поэтому независимым вторым источником он не считается. Цвет марки Селиванов не называет.', 10, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 102 (лист скана n115); рисунок — табл. XVI, № 2 (лист скана n226)', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/zavody/zavod-bratev-kornilovykh' order by created_at, id limit 1), 'галерея «Клейма завода», 1-е изображение', array['years', 'placement']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи: описание фабрик и заводов с изображениями фабричных клейм, с. 102 (лист скана n115); рисунок — табл. XVI, № 2 (лист скана n226) [years, inscription, description]: «Съ 1835 по 1839 г. на издѣліяхъ ставилось клеймо съ надписью: „Фабрики Братьевъ Корниловыхъ въ С.-Петербургѣ“ (Таб. XVI, 2).»
+— Завод братьев Корниловых — клейма завода, галерея «Клейма завода», 1-е изображение [years, placement]: «1835-1839гг. Надглозурная печатная.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1835–1839; источники проверяющего: archive.org (Селиванов). Совпало, но только с тем же Селивановым: второго источника (музейного предмета или справочника, не пересказывающего его) не нашёл. Бёртон и Хобсон (1909, с. 54) ставят у Korniloff год 1827 — с основанием 1835 расходится, к марке прямо не относится.' from ins;
+
+-- Марка kornilov/ottisk-br-ko-1835-1843
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'kornilov'), 'ottisk-br-ko-1835-1843', 'Оттиск «Б Р К О» или «Б Р К» в массе', 'БР КО', 'сокращение: «Братья Корниловы»', 'BR KO', 'impressed'::mark_type,
+  '{}'::text[], array['monogram']::text[], 1835, 1843, '1835–1843, ранний период', false, 'high'::confidence_level,
+  'Вдавлен в массу на дне изделия, без краски; обычно сочетается с печатной маркой.', 'Буквы, вдавленные штампом в сырую массу до обжига: «Б Р» над «К О» в две строки или «Б Р К» в одну строку. По объяснению Селиванова, это сокращение слов «Братья Корниловы». Краски у оттиска нет, поэтому его видно только под косым светом, и он сохраняется даже там, где печатная марка стёрлась. Встречается вместе с печатными марками первых лет — например, на блюдце Хиллвуда оттиск соседствует с красной надписью завода. Американский каталог читает буквы латиницей («GP (KO)»), но речь о том же кириллическом сокращении. Позднюю зелёную подглазурную «Б. К.» с этим оттиском путать не следует.', 'Оттиск указывает на ранний период — до 1843 года (Селиванов: «первоначальной эпохи до 1843 г.»; Хиллвуд по справочнику Попова — 1835–1843). Точнее предмет датируют по печатной марке рядом.', null, 'С подглазурной зелёной маркой «Б. К.» конца XIX века (Селиванов, табл. XXV, 3): та нанесена краской под глазурь, а ранний оттиск — без краски, вдавлен в массу.', 'Хиллвуд записывает буквы как «GP (KO)» — это прочтение кириллических «БР КО» латиницей. «СОВ-АРТ» показывает два варианта оттиска с теми же годами 1835–1843.', 20, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 102–103 (листы скана n115–n116); рисунки — табл. XVI, № 4 и 7 (лист скана n226)', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://hillwoodmuseum.org/collection/item/25.524' order by created_at, id limit 1), 'Signature marks', array['years', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/zavody/zavod-bratev-kornilovykh' order by created_at, id limit 1), 'галерея «Клейма завода», 2-е и 3-е изображения', array['years', 'placement']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи: описание фабрик и заводов с изображениями фабричных клейм, с. 102–103 (листы скана n115–n116); рисунки — табл. XVI, № 4 и 7 (лист скана n226) [years, inscription, description]: «Независимо отъ этихъ клеймъ встрѣчаются на издѣліяхъ первоначальной эпохи до 1843 г. вдавленныя клейма въ видѣ буквъ: „Б Р К О“ (т. е. Братья Корниловы) или „Б Р К“ (Таб XVI, 4 и 7).»
+— Saucer, Kornilov Brothers Factory, 25.524, Signature marks [years, description, placement]: «in red overglaze name of Kornilov factory, see Popov #191 1840-1861, impress GP (KO) 1835-1843 see Popov #189»
+— Завод братьев Корниловых — клейма завода, галерея «Клейма завода», 2-е и 3-е изображения [years, placement]: «1835-1843гг. Тисненная в массе.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1835–1843; источники проверяющего: archive.org (Селиванов), hillwoodmuseum.org. Совпало: Селиванов — «до 1843 г.», Hillwood (25.524, по В. А. Попову № 189) — 1835–1843.' from ins;
+
+-- Марка kornilov/krugly-obodok-s-krylyami-1839-1840
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'kornilov'), 'krugly-obodok-s-krylyami-1839-1840', 'Круглый ободок с крыльями «Въ С.-Петербургѣ. Заводъ Братьевъ Корниловыхъ»', 'Въ С.-Петербургѣ. Заводъ Братьевъ Корниловыхъ', 'В Санкт-Петербурге. Завод братьев Корниловых', 'V S.-Peterburge. Zavod Bratev Kornilovykh', 'overglaze_print'::mark_type,
+  '{}'::text[], array['text_only']::text[], 1839, 1840, '1839–1840', false, 'medium'::confidence_level,
+  'На дне изделия, поверх глазури.', 'Круглая марка-медальон: по окружности идёт надпись «Въ С.-Петербургѣ», в середине в три строки — «Заводъ / Братьевъ / Корниловыхъ». Ободок внизу перехвачен подобием ленты или пряжки с небольшой подвеской, а над верхним краем — пара крыльев вокруг шара. Именно крылья отличают эту марку от следующей, почти такой же круглой марки 1840–1861 годов, где их уже нет. Слово «Заводъ» вместо прежнего «Фабрики» тоже отделяет её от первой марки 1835–1839 годов. Марка жила недолго, поэтому по ней предмет датируется очень узко.', 'По Селиванову круглый ободок с крыльями ставили в 1839–1840 годах. Тот же ободок без крыльев — уже 1840–1861 годы.', null, 'С круглой красной маркой 1840–1861 годов (Селиванов, табл. XVI, 1): надпись и ободок те же, но крыльев у верхнего края нет.', 'Годы — по Селиванову; «СОВ-АРТ» (вторичный, на основе того же текста) даёт те же 1839–1840. Цвет марки Селиванов не называет.', 30, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 102 (лист скана n115); рисунок — табл. XVI, № 3 (лист скана n226)', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/zavody/zavod-bratev-kornilovykh' order by created_at, id limit 1), 'галерея «Клейма завода», 4-е изображение', array['years', 'placement']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи: описание фабрик и заводов с изображениями фабричных клейм, с. 102 (лист скана n115); рисунок — табл. XVI, № 3 (лист скана n226) [years, inscription, description]: «Съ 1839 г. по 1840 г. клеймо имѣло надпись: „Въ С.-Петербургѣ. Заводъ Братьевъ Корниловыхъ“ въ кругломъ ободкѣ съ подобіемъ крыльевъ у верхняго края (Таб. XVI, 3).»
+— Завод братьев Корниловых — клейма завода, галерея «Клейма завода», 4-е изображение [years, placement]: «1839-1840гг.Надглозурная печатная.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1839–1840; источники проверяющего: archive.org (Селиванов). Совпало только с Селивановым; второго источника не нашёл.' from ins;
+
+-- Марка kornilov/krugly-obodok-krasny-1840-1861
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'kornilov'), 'krugly-obodok-krasny-1840-1861', 'Круглый красный ободок «Въ С.-Петербургѣ. Заводъ Братьевъ Корниловыхъ»', 'Въ С.-Петербургѣ. Заводъ Братьевъ Корниловыхъ', 'В Санкт-Петербурге. Завод братьев Корниловых', 'V S.-Peterburge. Zavod Bratev Kornilovykh', 'overglaze_print'::mark_type,
+  array['red']::text[], array['text_only']::text[], 1840, 1861, '1840–1861', false, 'high'::confidence_level,
+  'На дне изделия, красной краской поверх глазури; рядом может быть ранний оттиск «БР КО» в массе.', 'Красная печатная марка в виде круглого ободка: по кругу — «Въ С.-Петербургѣ», внутри в три строки — «Заводъ Братьевъ Корниловыхъ», снизу ободок замыкает подобие пряжки с подвеской. Это прямое продолжение марки 1839–1840 годов, но без крыльев над верхним краем. Марка красная, без герба: государственный орёл появился в маркировке только с 1843 года, а круглую марку ставили параллельно с ним до 1861 года. На блюдце Хиллвуда красная надпись завода стоит вместе с оттиском «БР КО».', 'Красный круглый ободок без крыльев и без герба датирует предмет 1840–1861 годами. Если на том же предмете есть оттиск «БР КО» — скорее начало этого периода (до 1843 года).', null, 'С маркой 1839–1840 годов — у той над ободком крылья. С красной маркой под государственным гербом 1843–1861 годов — у той надпись «Братьевъ Корниловыхъ въ С.-Петербургѣ» в картуше под двуглавым орлом.', 'Селиванов и Хиллвуд (по справочнику Попова, № 191) дают одинаковые годы 1840–1861.', 40, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 103 (лист скана n116); рисунок — табл. XVI, № 1 (лист скана n226)', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://hillwoodmuseum.org/collection/item/25.524' order by created_at, id limit 1), 'Signature marks', array['years', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.153.1' order by created_at, id limit 1), 'Signature marks; датировка предмета 1840-1861', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи: описание фабрик и заводов с изображениями фабричных клейм, с. 103 (лист скана n116); рисунок — табл. XVI, № 1 (лист скана n226) [years, inscription, description]: «Съ 1840 по 1861 г. клеймо дѣлалось краснаго цвѣта съ надписью: „Въ С.-Петербургѣ. Заводъ Братьевъ Корниловыхъ“, но безъ крыльевъ у ободка (Таб XVI, 1).»
+— Saucer, Kornilov Brothers Factory, 25.524, Signature marks [years, description, placement]: «in red overglaze name of Kornilov factory, see Popov #191 1840-1861, impress GP (KO) 1835-1843 see Popov #189»
+— Cup, Kornilov Brothers Factory, 25.153.1, Signature marks; датировка предмета 1840-1861 [years]: «MARK   stamp of factory, See Popov #191 1840-1861»
+
+Проверка: Независимая проверка годов (2026-12-08): 1840–1861; источники проверяющего: archive.org (Селиванов), hillwoodmuseum.org (25.153.1, 25.524). Совпало: Селиванов и Hillwood (по В. А. Попову № 191) — 1840–1861; Hillwood называет марку красным названием завода, ободок не описывает.' from ins;
+
+-- Марка kornilov/krasnaya-pod-gerbom-1843-1861
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'kornilov'), 'krasnaya-pod-gerbom-1843-1861', 'Красная марка под двуглавым орлом «Братьевъ Корниловыхъ въ С.-Петербургѣ»', 'Братьевъ Корниловыхъ въ С.-Петербургѣ', '[Завод] братьев Корниловых в Санкт-Петербурге', 'Bratev Kornilovykh v S.-Peterburge', 'overglaze_print'::mark_type,
+  array['red']::text[], array['double_eagle', 'crown']::text[], 1843, 1861, '1843–1861', false, 'high'::confidence_level,
+  'На дне изделия, красной краской поверх глазури.', 'Первая марка с государственным гербом. Сверху — двуглавый орёл под короной, под ним — картуш с завитками, внутри которого в три строки написано «Братьевъ / Корниловыхъ / въ С.-Петербургѣ»; слово «Корниловыхъ» выделено крупнее. Герб на марке означает, что в 1843 году завод получил право ставить государственный герб и звание поставщика двора. Марку печатали красной краской до 1861 года; затем рисунок остался тем же, а цвет сменился на синий (иногда чёрный). В те же годы завод продолжал ставить и круглую красную марку без герба.', 'Красный цвет марки с орлом — признак 1843–1861 годов. Тот же рисунок синим или чёрным — после 1861 года, золотом — особые заказы (см. отдельную марку).', null, 'С синей маркой того же рисунка (1861–1884) и с золотой. С поздней маркой с 1884 года — у той орёл изображён на щите, а надпись идёт по лентам сверху и снизу.', 'Селиванов (1843–1861, красная) и Шарикова (Музеи Кремля, со ссылкой на клеймовник каталога «Фарфор братьев Корниловых», 2003: с 1843 года, до 1861 года красная) согласны. Независимая проверка: Вторичный справочник The Old Stuff даёт для одной из марок 1844–1861, а для «красной» — 1861–1884; какой рисунок к какой подписи относится, без иллюстрации не сопоставить — на годы Селиванова и Шариковой это не влияет.', 50, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 103 (лист скана n116); рисунок — табл. XVI, № 5 (лист скана n226)', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://new.kreml.ru/storage/mediafiles/files/researches/26043/naykabiblmatisst13sbor26.pdf' order by created_at, id limit 1), 'описание подносного блюда (ил. 15)', array['years', 'description', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/zavody/zavod-bratev-kornilovykh' order by created_at, id limit 1), 'галерея «Клейма завода», 7-е изображение', array['years', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/191-kornilov-brothers-marks' order by created_at, id limit 1), '«Kornilov Brothers china mark» (без указания цвета)', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи: описание фабрик и заводов с изображениями фабричных клейм, с. 103 (лист скана n116); рисунок — табл. XVI, № 5 (лист скана n226) [years, inscription, description]: «Съ 1843 по 1861 г. ставилось клеймо красною же краскою съ надписью: „Братьевъ Корниловыхъ въ С.-Петербургѣ“ подъ государств. гербомъ (Таб. XVI, 5).»
+— Русский фарфор частных заводов. Подносные блюда из коллекции Музеев Московского Кремля, описание подносного блюда (ил. 15) [years, description, dating]: «Марки такого типа ставились на изделия завода с 1843 г., когда предприятию было присвоено почетное звание поставщика двора его императорского величества. До 1861 г. марка была красного цвета, затем - синяя или черная.»
+— Завод братьев Корниловых — клейма завода, галерея «Клейма завода», 7-е изображение [years, placement]: «1843-1861гг. Надглозурная печатная.»
+— Kornilov Brothers marks, «Kornilov Brothers china mark» (без указания цвета) [years]: «1844 - 1861 Kornilov Brothers porcelain mark.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1843–1861; источники проверяющего: archive.org (Селиванов), theoldstuff.com. Совпало с Селивановым (1843 — год получения права на герб); вторичный theoldstuff даёт 1844–1861 для марки без цвета и 1861–1884 для «красной» — подписи неоднозначны. Музейного предмета не нашёл.' from ins;
+
+-- Марка kornilov/sinyaya-pod-gerbom-1861-1884
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'kornilov'), 'sinyaya-pod-gerbom-1861-1884', 'Синяя марка под двуглавым орлом «Братьевъ Корниловыхъ въ С.-Петербургѣ»', 'Братьевъ Корниловыхъ въ С.-Петербургѣ', '[Завод] братьев Корниловых в Санкт-Петербурге', 'Bratev Kornilovykh v S.-Peterburge', 'overglaze_print'::mark_type,
+  array['blue', 'black']::text[], array['double_eagle', 'crown']::text[], 1861, 1884, '1861–1884', false, 'high'::confidence_level,
+  'На дне изделия, синей (реже чёрной) краской поверх глазури.', 'Рисунок тот же, что у красной марки 1843–1861 годов: двуглавый орёл под короной и под ним картуш с надписью «Братьевъ / Корниловыхъ / въ С.-Петербургѣ». Отличается только цвет — после 1861 года марку печатали синей надглазурной краской; Н. В. Шарикова отмечает и чёрный вариант. Такая марка стоит, например, на предметах «китайского» сервиза в Русском музее и на двух подносных блюдах Музеев Кремля, поднесённых Александру II в 1876 и 1879 годах. В 1884 году её сменила марка в виде гербового щита.', 'Синий цвет марки с орлом над картушем датирует предмет 1861–1884 годами. Блюда Кремля с этой маркой подтверждают её употребление во второй половине 1870-х.', null, 'С красной маркой того же рисунка (1843–1861). С маркой-щитом с 1884 года: у неё орёл помещён на щите, а надпись разделена на ленты сверху и снизу; на ней тоже бывает синий цвет (синий щит у тарелок Хиллвуда).', 'Начало — 1861 год — подтверждают Селиванов и Шарикова; конец — 1884 год — Селиванов и «СОВ-АРТ». Русский музей датирует сливочник с синей маркой 1865–1884 годами. Шарикова упоминает и чёрный цвет, Селиванов — только синий.', 60, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 103 (лист скана n116)', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://new.kreml.ru/storage/mediafiles/files/researches/26043/naykabiblmatisst13sbor26.pdf' order by created_at, id limit 1), 'описание подносного блюда (ил. 15); описание подносных блюд (ил. 17, 18)', array['years', 'description', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://rusmuseumvrm.ru/data/collections/arts_and_crafts/f-10529/index.php' order by created_at, id limit 1), 'описание предмета; датировка 1865–1884', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/zavody/zavod-bratev-kornilovykh' order by created_at, id limit 1), 'галерея «Клейма завода», 8-е изображение', array['years', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://www.christies.com.cn/lot/lot-5307158' order by created_at, id limit 1), 'описание лота (датировка лота 1861–1884)', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/191-kornilov-brothers-marks' order by created_at, id limit 1), '«Blue Kornilovs mark»', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи: описание фабрик и заводов с изображениями фабричных клейм, с. 103 (лист скана n116) [years, description]: «Но съ 1861 г. по 1884 г. клеймо было такое же, но дѣлалось синяго цвѣта.»
+— Русский фарфор частных заводов. Подносные блюда из коллекции Музеев Московского Кремля, описание подносного блюда (ил. 15) [years, description]: «До 1861 г. марка была красного цвета, затем - синяя или черная.»
+— Русский фарфор частных заводов. Подносные блюда из коллекции Музеев Московского Кремля, описание подносных блюд (ил. 17, 18) [description, dating]: «Оба блюда из собрания Музеев Московского Кремля имеют синие надглазурные марки»
+— Сливочник. Из сервиза с декором в китайском стиле («шинуазри»), Ф-10529, описание предмета; датировка 1865–1884 [years, inscription, description]: «Марка синяя надглазурная: изображение двуглавого орла с надписью — Братьевъ/Корниловыхъ/въ С.Петербург_»
+— Завод братьев Корниловых — клейма завода, галерея «Клейма завода», 8-е изображение [years, placement]: «1861-1884гг. Надглозурная печатная.»
+— A Set of Six Porcelain Armorial Plates, by the Kornilov Factory, St. Petersburg, 1861-1884, описание лота (датировка лота 1861–1884) [years]: «marked under base with overglaze blue factory mark»
+— Kornilov Brothers marks, «Blue Kornilovs mark» [years]: «1861 - 1884 Kornilov Brothers mark.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1861–1884; источники проверяющего: archive.org (Селиванов), christies.com.cn, theoldstuff.com. Совпало: Селиванов — синяя с 1861 по 1884; аукцион Christie''s (тарелки с синей надглазурной маркой, 1861–1884) и theoldstuff — те же годы. Чёрный вариант у Селиванова не упомянут.' from ins;
+
+-- Марка kornilov/zolotaya-pod-gerbom-1856-1884
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'kornilov'), 'zolotaya-pod-gerbom-1856-1884', 'Золотая марка под двуглавым орлом «Братьевъ Корниловыхъ въ С.-Петербургѣ»', 'Братьевъ Корниловыхъ въ С.-Петербургѣ', '[Завод] братьев Корниловых в Санкт-Петербурге', 'Bratev Kornilovykh v S.-Peterburge', 'overglaze_print'::mark_type,
+  array['gold']::text[], array['double_eagle', 'crown']::text[], 1856, 1884, 'около 1856 — 1884', true, 'low'::confidence_level,
+  'На дне изделия, золотом поверх глазури.', 'Тот же тип марки, что красный и синий: двуглавый орёл и под ним надпись «Братьевъ / Корниловыхъ / въ С.-Петербургѣ», но выполненный золотом. Такая марка встречается на корниловском фарфоре нечасто. По наблюдению Н. В. Шариковой, ею отмечали, вероятно, только высокохудожественные изделия и предметы по особому заказу — например, подносные блюда, поднесённые Александру II, и сервиз с вензелем Александра III. Золотые марки стоят и на предметах, где обычные заказы того же двора отмечены красными или синими марками.', 'Исследователи датируют золотые марки 1861–1884 годами, но кремлёвское блюдо с такой маркой было поднесено Александру II уже в 1856 году, а другое — в 1872-м. Поэтому золотая марка указывает на период около 1856–1884 годов и, вероятно, на особый заказ.', null, 'С красной и синей марками того же рисунка — отличается только цвет; цвет здесь говорит о назначении изделия больше, чем о годах.', 'Источники расходятся по нижней границе: клеймовник каталога «Фарфор братьев Корниловых» (2003), на который ссылается Шарикова, — 1861–1884; Шарикова по описи Оружейной палаты расширяет датировку — блюдо с золотой маркой поднесено в 1856 году. Селиванов золотую марку не упоминает. Других источников по годам нет.', 70, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://new.kreml.ru/storage/mediafiles/files/researches/26043/naykabiblmatisst13sbor26.pdf' order by created_at, id limit 1), 'описание подносного блюда (ил. 15); описание подносного блюда (ил. 16)', array['years', 'description', 'dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Русский фарфор частных заводов. Подносные блюда из коллекции Музеев Московского Кремля, описание подносного блюда (ил. 15) [years, description, dating]: «Подобные золотые марки не часто встречаются на корниловском фарфоре, исследователи датируют их 1861-1884 гг.»
+— Русский фарфор частных заводов. Подносные блюда из коллекции Музеев Московского Кремля, описание подносного блюда (ил. 15) [years, dating]: «Однако блюдо из собрания Оружейной палаты было поднесено императору Александру II в 1856 г.»
+— Русский фарфор частных заводов. Подносные блюда из коллекции Музеев Московского Кремля, описание подносного блюда (ил. 15) [description]: «Вероятно, они ставились только на высокохудожественные изделия или предметы, выполненные по особому заказу»
+— Русский фарфор частных заводов. Подносные блюда из коллекции Музеев Московского Кремля, описание подносного блюда (ил. 16) [years, dating]: «Это блюдо было преподнесено императору Александру II в 1872 г.»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: archive.org (Селиванов) — золотой марки нет. Не подтверждено: ни у Селиванова, ни в музейных описаниях и справочниках, которые удалось открыть, золотой марки под гербом нет; годы держатся только на статье Шариковой.' from ins;
+
+-- Марка kornilov/gerbovy-shchit-s-lentami-1884-1917
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'kornilov'), 'gerbovy-shchit-s-lentami-1884-1917', 'Гербовый щит с лентами «Въ С.-Петербургѣ — Братьевъ Корниловыхъ»', 'Въ С.-Петербургѣ Братьевъ Корниловыхъ', 'В Санкт-Петербурге [завод] братьев Корниловых', 'V S.-Peterburge Bratev Kornilovykh', 'overglaze_print'::mark_type,
+  array['blue', 'multicolor']::text[], array['double_eagle', 'shield']::text[], 1884, 1917, 'с 1884 года до конца работы завода', true, 'medium'::confidence_level,
+  'На дне изделия, поверх глазури.', 'Марка в виде государственного герба: двуглавый орёл помещён на щите, а надпись разделена на две ленты — сверху «Въ С.-Петербургѣ», снизу «Братьевъ Корниловыхъ». Этим она отличается от марок 1843–1884 годов, где орёл стоит над картушем с трёхстрочной надписью. В музейных описаниях Хиллвуда марка выглядит как синий щит с двуглавым орлом и персиковой лентой с надписью; штамп завода с двуглавым орлом Хиллвуд отмечает и на стакане 1900 года к столетию Пушкина, но какой это вариант марки, в описании не сказано. Синий цвет щита у этой марки не означает раннего времени: по цвету её с марками 1861–1884 годов не различить, только по рисунку.', 'По Селиванову щит с лентами ставили с 1884 года, и в 1903 году он ещё был в ходу; «СОВ-АРТ» продолжает его до 1917 года. Предмет с такой маркой относится к 1884 году или позже.', null, 'С марками 1843–1884 годов, где орёл расположен над картушем с надписью, а не на щите.', 'Начало — 1884 год — дают Селиванов и «СОВ-АРТ». Конечная граница 1917 — только по «СОВ-АРТ» и по концу работы завода: Селиванов пишет «до послѣдняго времени» (на 1903 год). Цвета: Хиллвуд описывает синий щит и персиковую ленту; «СОВ-АРТ» показывает и многоцветный вариант. Варианты с новым названием столицы после 1914 года источники с цитатой не описывают. Независимая проверка: Вторичный theoldstuff даёт этой марке 1884–1914 и отдельную марку 1914–1917 — возможно, это вариант после переименования столицы; надёжного источника на это нет.', 80, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 103 (лист скана n116); рисунок — табл. XVI, № 6 (лист скана n226)', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/zavody/zavod-bratev-kornilovykh' order by created_at, id limit 1), 'галерея «Клейма завода», 12-е изображение', array['years', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/2008.7.1' order by created_at, id limit 1), 'Signature marks', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.162' order by created_at, id limit 1), 'Signature marks; датировка предмета 1900', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/191-kornilov-brothers-marks' order by created_at, id limit 1), '«Kornilov mark» (щит с надписью «Petersburg»)', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи: описание фабрик и заводов с изображениями фабричных клейм, с. 103 (лист скана n116); рисунок — табл. XVI, № 6 (лист скана n226) [years, inscription, description]: «Съ 1884 г. до послѣдняго времени ставится клеймо въ видѣ государственнаго герба съ надписью сверху: „Въ С.-Петербургѣ“ и снизу: „Братьевъ Корниловыхъ“ (Таб. XVI, 6).»
+— Завод братьев Корниловых — клейма завода, галерея «Клейма завода», 12-е изображение [years, placement]: «1884-1917гг. Надглозурная печатная.»
+— Dinner plate from a service for the von Derwies family, 2008.7.1, Signature marks [description]: «a blue shield with a two-headed eagle and a peach-colored banderole below with an inscription “въ СПетербурге Братьевъ Корниловыхъ” [in St. Petersburg by the Kornilov Brothers]»
+— Tumbler (Pushkin centenary), Kornilov Brothers Factory, 25.162, Signature marks; датировка предмета 1900 [description]: «MARK  stamp of Kornilov factory, double headed eagle»
+— Kornilov Brothers marks, «Kornilov mark» (щит с надписью «Petersburg») [years]: «Kornilov Brothers Petersburg 1884 - 1914 mark.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1884 — не позже 1917; источники проверяющего: archive.org (Селиванов), theoldstuff.com. Начало 1884 совпало (Селиванов; theoldstuff). Конец расходится: Селиванов — «до последняго времени» (1903), theoldstuff — 1884–1914 и отдельная марка 1914–1917; 1917 — по концу частного завода.' from ins;
+
+-- Марка kornilov/bk-zelenaya-podglazurnaya-1884-1900
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'kornilov'), 'bk-zelenaya-podglazurnaya-1884-1900', 'Зелёная подглазурная «Б. К.»', 'Б. К.', 'сокращение: «Братья Корниловы»', 'B. K.', 'underglaze'::mark_type,
+  array['green']::text[], array['monogram']::text[], 1884, 1900, 'около 1890-х годов', true, 'low'::confidence_level,
+  'На дне изделия, зелёной краской; по Селиванову — под глазурью.', 'Две буквы «Б. К.» с чертой сверху и снизу, нанесённые зелёной краской. По Селиванову, это подглазурная марка, которую ставили кроме основных марок завода примерно за десять лет до выхода его книги, то есть около 1893 года. Буквы означают то же, что ранний оттиск «БР КО», — «Братья Корниловы», но это совсем другой знак: он нанесён краской, а не вдавлен, и относится к концу XIX века. Подглазурную марку ставили на «бельё» до росписи, поэтому на предмете рядом обычно есть и надглазурная марка завода.', 'Зелёная «Б. К.» указывает на конец XIX века: по Селиванову — около 1893 года («лѣтъ десять тому назадъ» на 1903 год), по «СОВ-АРТ» — 1884–1900. Точнее датируют по надглазурной марке рядом.', null, 'С ранним оттиском «Б Р К» / «БР КО» 1835–1843 годов: тот вдавлен в массу без краски.', 'Источники расходятся: Селиванов называет только примерное время («лет десять тому назад», то есть около 1893 года) и подглазурный способ; «СОВ-АРТ» даёт 1884–1900 и подписывает марку как надглазурную. Годы 1884–1900 взяты по вторичному источнику, поэтому условные.', 90, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 103 (лист скана n116); рисунок — табл. XXV, № 3 (лист скана n244)', array['years', 'inscription', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/zavody/zavod-bratev-kornilovykh' order by created_at, id limit 1), 'галерея «Клейма завода», 10-е изображение', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/191-kornilov-brothers-marks' order by created_at, id limit 1), '«BK Kornilov mark»', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи: описание фабрик и заводов с изображениями фабричных клейм, с. 103 (лист скана n116); рисунок — табл. XXV, № 3 (лист скана n244) [years, inscription, description, placement]: «Лѣтъ десять тому назадъ, кромѣ описанныхъ клеймъ, ставилась еще на издѣліяхъ подглазурная марка зеленаго цвѣта въ видѣ буквъ Б. К. (Таб. XXV, 3).»
+— Завод братьев Корниловых — клейма завода, галерея «Клейма завода», 10-е изображение [years]: «1884-1900гг. Надглозурная печатная.»
+— Kornilov Brothers marks, «BK Kornilov mark» [years]: «BK Kornilov Brothers 1884 - 1900 mark.»
+
+Проверка: Независимая проверка годов (2026-12-08): около 1893 (Селиванов), 1884–1900 (вторичные); источники проверяющего: archive.org (Селиванов), theoldstuff.com. Расхождения: Селиванов в 1903 г. пишет «лет десять тому назад» — около 1893 г., в прошедшем времени; theoldstuff, как и «СОВ-АРТ», — 1884–1900. Нижняя граница 1884 надёжным источником не подтверждена.' from ins;
+
+-- Марка kornilov/made-in-russia-medved-1891-1917
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'kornilov'), 'made-in-russia-medved-1891-1917', 'Экспортная марка с медведем «Made in Russia by Kornilov Bros.»', 'Made in Russia by Kornilov Bros.', 'Сделано в России братьями Корниловыми', null, 'overglaze_print'::mark_type,
+  array['red', 'green', 'brown']::text[], '{}'::text[], 1891, 1917, 'около 1900 года (1890-е — 1917)', true, 'low'::confidence_level,
+  'На дне изделия, поверх глазури; часто рядом номер узора красной краской.', 'Экспортная марка на английском языке: прямоугольник с изображением медведя и надписью «Made in Russia by Kornilov Bros.». В описаниях Хиллвуда это прямоугольник с медведем на нефритово-зелёном фоне и красной надписью (суповая тарелка около 1900 года) или коричневая надпись под медведем со знаком «JHV» (тарелка с птицами по рисункам Н. Н. Каразина, около 1900 года). Встречается и сама надпись «Made in Russia by Kornilov Bros» без медведя — на кофейной чашке Хиллвуда. Английская надпись рассчитана на заграничного покупателя: по Н. В. Шариковой, с 1886 года завод вывозил фарфор в США и Канаду.', 'Предметы Хиллвуда с этой маркой датированы около 1900 года; «СОВ-АРТ» даёт вариант с медведем как 1891–1917. Марка указывает на конец XIX — начало XX века и на изделие, сделанное для заграницы.', null, null, 'Годы известны только по вторичному источнику («СОВ-АРТ», 1891–1917) и по датировке отдельных предметов Хиллвуда («c. 1900», «ca. 1900»; чашка без медведя — 1884–1917). Распространённое утверждение, что завод первым ввёл надпись «Made in Russia» в 1893 году, проверить по надёжному источнику не удалось, поэтому в описание оно не включено.', 100, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.160' order by created_at, id limit 1), 'Signature marks; датировка предмета c. 1900', array['years', 'description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.164.3' order by created_at, id limit 1), 'Signature marks; датировка предмета ca. 1900', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.169.11' order by created_at, id limit 1), 'Signature marks; датировка предмета 1884-1917', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/zavody/zavod-bratev-kornilovykh' order by created_at, id limit 1), 'галерея «Клейма завода», 14-е изображение', array['years', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://new.kreml.ru/storage/mediafiles/files/researches/26043/naykabiblmatisst13sbor26.pdf' order by created_at, id limit 1), 'раздел о заводе братьев Корниловых', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Soup plate, Kornilov Brothers Factory, 25.160, Signature marks; датировка предмета c. 1900 [years, description, inscription]: «MARK  stamp of Kornilov factory, rectangle with bear on jade green ground and inscription in red, Made in Russia by Kornilov Bro; red overglaze 209»
+— Bird plate, one of 12, Kornilov Brothers Factory, 25.164.3, Signature marks; датировка предмета ca. 1900 [years, description]: «MARK   Made in Russia by Kornilov Bros brown overglaze below bear with sign JHV, red overglaze number, red overglaze English name of bird»
+— Coffee cup from a coffee set, Kornilov Brothers Factory, 25.169.11, Signature marks; датировка предмета 1884-1917 [description]: «MARK   Made in Russia by Kornilov Bros, 47 in overglaze red»
+— Завод братьев Корниловых — клейма завода, галерея «Клейма завода», 14-е изображение [years, placement]: «1891-1917гг. Надглозурная печатная.»
+— Русский фарфор частных заводов. Подносные блюда из коллекции Музеев Московского Кремля, раздел о заводе братьев Корниловых [description]: «С 1886 г. завод начал экспортировать фарфор в Соединенные Штаты Америки и Канаду»
+
+Проверка: Независимая проверка годов (2026-12-08): около 1900 (по предметам); источники проверяющего: hillwoodmuseum.org (25.160, 25.164.3). Не подтверждено: нашёл только предметы Hillwood ок. 1900 г. с медведем и «Made in Russia by Kornilov Bros»; год введения (1891 или 1893) и конец 1917 надёжным источником не подтверждены.' from ins;
 
 -- ==== marks/ru/kuznetsov.json
 
@@ -3015,5 +4984,3086 @@ insert into mark_private_notes (mark_id, note) select ins.id, 'Основани�
 — Victoria and Albert Museum: Teapot and cover, C.28:1, 2-2001, 2001, Marks and inscriptions; dated 2001 [dating]: «A monogram incorporating ''L'', ''MADE IN RUSSIA'' and ''53''(?)»
 
 Проверка: Независимая проверка годов (2026-12-08): 2006–н. в.; источники проверяющего: antique-marks.com, graffantik.ru, theoldstuff.com. Марка используется до сих пор. antique-marks даёт начало 2005, theoldstuff и ГраффАнтик — 2006. Сайт завода (ipm.ru) год смены марки не называет.' from ins;
+
+-- ==== marks/ru/pesochnoe.json
+
+-- Фабрика pesochnoe
+
+insert into makers (slug, name_ru, kind, name_original, country_code, city, active_from, active_to, show_in_store)
+values ('pesochnoe', 'Первомайский фарфоровый завод (Песочное)', 'factory'::maker_kind, 'Первомайский фарфоровый завод', 'RU', 'Песочное', 1884, 2012, false)
+on conflict (slug) do nothing;
+
+update makers set name_original = coalesce(name_original, 'Первомайский фарфоровый завод'), country_code = coalesce(country_code, 'RU'), city = coalesce(city, 'Песочное'), active_from = coalesce(active_from, 1884), active_to = coalesce(active_to, 2012) where slug = 'pesochnoe';
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм', 'А. В. Селиванов', 1903, 'Владимирская губернская учёная архивная комиссия, Владимир (скан — Internet Archive)', 'https://archive.org/details/farforifajansrossijskojimperii18', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Первомайский фарфоровый завод — организация в онлайн-коллекции Рыбинского музея-заповедника (историческая справка)', null, null, 'Рыбинский государственный историко-архитектурный и художественный музей-заповедник', 'http://iss.rybmuseum.ru/entity/ORGAN/5836', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'http://iss.rybmuseum.ru/entity/ORGAN/5836');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Блюдо «100 — Первомайский фарфоровый завод», З. А. Гурченкова, 1984 (РБМ-25056)', null, null, 'Рыбинский государственный историко-архитектурный и художественный музей-заповедник', 'http://iss.rybmuseum.ru/entity/OBJECT/106136', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'http://iss.rybmuseum.ru/entity/OBJECT/106136');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Клейма на фарфоровой и фаянсовой посуде XIX — начала XX вв. из собрания музея-заповедника «Кузнецкая крепость» (виртуальная выставка)', null, null, 'Музей-заповедник «Кузнецкая крепость», Новокузнецк', 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu.html?view=article&id=956%3Aklejma-na-farforovoj-i-fayansovoj-posude-xix-nachala-xx-vv-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost&catid=15%3Avirt-vistavka', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu.html?view=article&id=956%3Aklejma-na-farforovoj-i-fayansovoj-posude-xix-nachala-xx-vv-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost&catid=15%3Avirt-vistavka');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Марки русских и советских фарфоровых заводов (таблица марок к каталогу собрания)', null, 2011, 'Russian Art Foundation Юрия Трайсмана; таблица со ссылками на каталоги Л. Андреевой (2004) и Е. Самецкой (2004)', 'http://russianartsfoundation.com/files/89/marks.pdf', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'http://russianartsfoundation.com/files/89/marks.pdf');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'А был ли фарфор до Кузнецова? (по статьям Н. Е. Коноваловой, Рыбинский музей-заповедник)', 'Ю. Галанцева', 2023, 'Газета «Рыбинские известия», 16.09.2023', 'https://gazeta-rybinsk.ru/2023/09/16/123204', 'article'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://gazeta-rybinsk.ru/2023/09/16/123204');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Песочное. Первомайский фарфоровый завод, музей «Фарфоровая мозаика» (краеведческий очерк)', null, null, 'elvik-foto.ru', 'https://elvik-foto.ru/pesochnoe/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://elvik-foto.ru/pesochnoe/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Клейма: Первомайский фарфоровый завод (Песочное)', null, null, 'Салон «Сов-Арт», справочник антиквара', 'https://sov-art.ru/spravochnik-antikvara/klejma/pervomayskiy-farforovyy-zavod-pesochnoe', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/klejma/pervomayskiy-farforovyy-zavod-pesochnoe');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Чайник заварочный, керамический, округлый, белый (Первомайский фарфоровый завод)', null, null, 'МБУК «Армавирский краеведческий музей» (данные Госкаталога в зеркале exponat-online.ru)', 'https://exponat-online.ru/exhibit/43819/', 'museum'::source_kind, 'primary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/43819/');
+
+with ins as (
+insert into maker_reference_texts (maker_id, body_ru) select (select id from makers where slug = 'pesochnoe'), '## Фабрика Никитина
+Фабрику в деревне Песочной Романово-Борисоглебского уезда Ярославской губернии, на берегу Волги выше Рыбинска, основал рыбинский купец Павел Андреевич Никитин. По исторической справке Рыбинского музея-заповедника, в 1884 г. это был кирпичный завод, который в 1885 г. стал фарфоро-фаянсовой фабрикой; «Рыбинские известия», пересказывая исследования сотрудницы музея Н. Е. Коноваловой, пишут, что первая посуда вышла уже в 1884 г. После пожара в конце 1885 г. Никитин продал фабрику: договор заключён 21 мая 1886 г.
+
+## Торговый дом «Карякин и Рахманов»
+В 1886 г. фабрику купил торговый дом рыбинского купца Василия Карякина и петербургского купца Рахманова (у Селиванова он «В. Рахмановъ», у Рыбинского музея — Гавриил Степанович). При них делали и фарфор, и фаянс; в 1890 г. изделия торгового дома получили Большую серебряную медаль на выставке в Казани. Хотя фабрика стояла в другом уезде, во всех документах и на марках она значилась «в Рыбинске»: Селиванов объясняет это тем, что через Рыбинск шли сбыт изделий и подвоз материалов.
+
+## Рыбинская фабрика Товарищества М. С. Кузнецова
+В 1894 г. фабрику купило Товарищество М. С. Кузнецова. По Селиванову, с этого времени фаянс перестали делать и выпускали один фарфор, прежде всего чайную посуду; в 1901 г. на фабрике было 689 рабочих. Часть продукции шла на восточный рынок. Общие марки Товарищества с двуглавым орлом описаны в справочнике отдельно, у Товарищества М. С. Кузнецова; здесь — только марки, называющие Рыбинск.
+
+## Первомайский фарфоровый завод
+По данным Рыбинского музея-заповедника, фабрику национализировали 4 февраля 1919 г. С ноября 1923 г. она называлась Государственной Рыбинской фабрикой имени 1-го Мая, затем Первомайской фарфоровой фабрикой, а в конце 1936 г. стала Первомайским фарфоровым заводом. Изделия завода показывали на зарубежных выставках 1950-х годов. В 1992 г. завод стал закрытым акционерным обществом, с 2002 г. назывался «Первомайский фарфор». Весной 2012 г. производство остановили, в 2013 г. предприятие признали банкротом.
+
+## Не путать с Песочней
+Песоченской фабрикой называют и другой завод — в селе Песочня Жиздринского уезда Калужской губернии, основанный С. И. Мальцовым и позднее тоже принадлежавший Кузнецовым. Марки этих двух заводов не связаны.'
+where (select id from makers where slug = 'pesochnoe') is not null on conflict (maker_id) do nothing
+returning maker_id)
+insert into maker_sources (maker_id, source_id, locator, supports)
+select ins.maker_id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'http://iss.rybmuseum.ru/entity/ORGAN/5836' order by created_at, id limit 1), 'поле «Историческая справка»', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 87, «Ярославская губерния», статья «Фабрика М. С. Кузнецова въ Рыбинскѣ» (лист скана n104); с. 13, «Калужская губернія», статья «Фабрика тов. М. С. Кузнецова въ Песочнѣ» (лист скана n26)', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://gazeta-rybinsk.ru/2023/09/16/123204' order by created_at, id limit 1), 'раздел «От кирпичей – к керамике»; раздел «От бунта – к больнице и библиотеке»; заключительная часть статьи', array['history']::text[])
+) as v (source_id, locator, supports)
+on conflict (maker_id, source_id) do nothing;
+
+-- Марка pesochnoe/pniko-krasnym-ot-ruki-1884-1886
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'pesochnoe'), 'pniko-krasnym-ot-ruki-1884-1886', '«ПНиКо» красным от руки (фабрика П. А. Никитина)', 'ПНиКо', '«П. Никитин и компания» — сокращение названия фабрики Павла Никитина и его компаньона', 'PNiKo', 'handwritten'::mark_type,
+  array['red']::text[], array['text_only']::text[], 1884, 1886, '1884 — 1886, время П. А. Никитина', true, 'low'::confidence_level,
+  null, 'Самый ранний знак завода в Песочном. Его ставили на посуду «Фабрики фарфоровой и фаянсовой посуды Никитина и К° в Рыбинске», которой рыбинский купец Павел Никитин владел меньше двух лет. По публикации «Рыбинских известий», основанной на статьях сотрудницы Рыбинского музея-заповедника Н. Е. Коноваловой, это красное сокращение «ПНиКо», нанесённое от руки, а не печатью. Краеведческий очерк о Песочном добавляет, что в марке Никитина указывалось и место — «в Рыбинске», а название отражало наличие компаньона. Рисунка этой марки в доступных источниках нет; Селиванов (1903) её не приводит. От марок следующих владельцев, Карякина и Рахманова, её отличают рукописное исполнение, красный цвет и отсутствие короны.', 'Предмет с этим знаком сделан между началом производства посуды (1884) и продажей фабрики в мае 1886 г. Изделий Никитина сохранилось очень мало, поэтому любую находку стоит сверять с музейными образцами.', null, null, 'Надпись известна только по пересказам статей Н. Е. Коноваловой (газета «Рыбинские известия», очерк elvik-foto.ru); рисунка и музейного описания марки с надписью не найдено. Газета пишет «ПНиКо», очерк — что в марке было указано «в Рыбинске»; полное написание марки не установлено. Год начала: музей — кирпичный завод 1884 г., посуда с 1885 г.; газета — первая продукция в 1884 г.', 10, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://gazeta-rybinsk.ru/2023/09/16/123204' order by created_at, id limit 1), 'раздел «От кирпичей – к керамике»; раздел «От кирпичей – к керамике», о продаже фабрики', array['inscription', 'description', 'years']::text[]),
+  ((select id from reference_sources where url = 'https://elvik-foto.ru/pesochnoe/' order by created_at, id limit 1), 'раздел об истории фабрики, период П. А. Никитина', array['description']::text[]),
+  ((select id from reference_sources where url = 'http://iss.rybmuseum.ru/entity/ORGAN/5836' order by created_at, id limit 1), 'поле «Историческая справка»', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— А был ли фарфор до Кузнецова? (по статьям Н. Е. Коноваловой, Рыбинский музей-заповедник), раздел «От кирпичей – к керамике» [inscription, description]: «Каждое изделие рыбинца маркировалось – красный знак ПНиКо наносили от руки.»
+— А был ли фарфор до Кузнецова? (по статьям Н. Е. Коноваловой, Рыбинский музей-заповедник), раздел «От кирпичей – к керамике» [years]: «Первую продукцию «Фабрика фарфоровой и фаянсовой посуды Никитина и К° в Рыбинске» дала уже в 1884 году.»
+— А был ли фарфор до Кузнецова? (по статьям Н. Е. Коноваловой, Рыбинский музей-заповедник), раздел «От кирпичей – к керамике», о продаже фабрики [years]: «21 мая 1886 года он заключил договор о продаже за 10 000 рублей «завода фарфорового и фаянсового с постройками, приспособлениями и разною движимостью».»
+— Песочное. Первомайский фарфоровый завод, музей «Фарфоровая мозаика» (краеведческий очерк), раздел об истории фабрики, период П. А. Никитина [description]: «Изделия, выпускавшиеся на фабрике «П. Никитина и Ко», имели свою марку, где указывалось местонахождение – «в Рыбинске».»
+— Первомайский фарфоровый завод — организация в онлайн-коллекции Рыбинского музея-заповедника (историческая справка), поле «Историческая справка» [years]: «Основан П.А. Никитиным как кирпичный завод в 1884 г., в 1885 г. преобразован в фарфоро-фаянсовую фабрику.»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл марку; Никитин — 1884–1886; источники проверяющего: archive.org (Селиванов 1903, с. 87). Селиванов подтверждает владение Никитина 1884–1886, но марку «ПНиКо» не описывает; самой марки ни в одном открытом мной источнике не нашёл.' from ins;
+
+-- Марка pesochnoe/v-rybinske-karyakin-i-rakhmanov-pod-koronoy-1886-1894
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'pesochnoe'), 'v-rybinske-karyakin-i-rakhmanov-pod-koronoy-1886-1894', '«Въ Рыбинскѣ Карякин. и Рахманов» под короной', 'Въ Рыбинскѣ Карякин. и Рахманов', '«В Рыбинске. Карякин и Рахманов»', 'V Rybinske Karyakin. i Rakhmanov', null,
+  array['blue']::text[], array['crown']::text[], 1886, 1894, '1886 — 1894, торговый дом «Карякин и Рахманов»', false, 'high'::confidence_level,
+  null, 'Основная марка второго владельца фабрики в Песочном — торгового дома рыбинского купца В. А. Карякина и петербургского купца Г. С. Рахманова. На рисунках у Селиванова (табл. XIII, № 13 и 14) это незамкнутое кольцо с завитками на концах, похожее на подкову, над ним корона; внутри кольца — «Въ Рыбинскѣ», по самому кольцу — «Карякин. и Рахманов». Селиванов описывает её как надглазурную, синего цвета. Хотя фабрика стояла в деревне Песочной Романово-Борисоглебского уезда, на марке указан Рыбинск: туда шёл сбыт и оттуда завозили материалы. Позднее Кузнецов сохранил ту же форму кольца, но поставил над ним звезду вместо короны и своё имя вместо имён купцов.', 'Имена Карякина и Рахманова датируют предмет временем их владения фабрикой: с покупки у Никитина в 1886 г. до продажи Товариществу М. С. Кузнецова в 1894 г.', null, null, 'Селиванов называет совладельца «В. Рахмановъ», Рыбинский музей-заповедник — Гавриил Степанович Рахманов. «Рыбинские известия» пишут, что торговый дом создан в 1885 г., а договор о покупке фабрики заключён 21 мая 1886 г.; музей и Селиванов — покупка в 1886 г.', 20, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 87, «Ярославская губерния», статья «Фабрика М. С. Кузнецова въ Рыбинскѣ» (лист скана n104); табл. XIII, рис. 13–15 и подпись к ним под таблицей (лист скана n222)', array['inscription', 'description', 'years']::text[]),
+  ((select id from reference_sources where url = 'http://iss.rybmuseum.ru/entity/ORGAN/5836' order by created_at, id limit 1), 'поле «Историческая справка»', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 87, «Ярославская губерния», статья «Фабрика М. С. Кузнецова въ Рыбинскѣ» (лист скана n104) [inscription, description, years]: «Клейма временъ Карякина и Рахманова надглазурныя синяго цвѣта съ надписью подъ короной: „Въ Рыбинскѣ Карякин. и Рахманов“ или „Фабрики К. и Р. въ Рыбинскѣ“ (Таб. XIII, 13—15).»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, табл. XIII, рис. 13–15 и подпись к ним под таблицей (лист скана n222) [description]: «Фабр. Карякина и Рахманова въ Рыбинскѣ.»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 87, «Ярославская губерния», статья «Фабрика М. С. Кузнецова въ Рыбинскѣ» (лист скана n104) [years]: «Была ознована въ 1884 г. купцомъ Никитинымъ, но въ 1886 г. продана торговому дому В. Карякинъ и В. Рахмановъ.»
+— Первомайский фарфоровый завод — организация в онлайн-коллекции Рыбинского музея-заповедника (историческая справка), поле «Историческая справка» [years]: «В 1886 г. приобретена Торговым домом "Карякин и Рахманов".»
+— Первомайский фарфоровый завод — организация в онлайн-коллекции Рыбинского музея-заповедника (историческая справка), поле «Историческая справка» [years]: «В 1894 г. продан "Товариществу М.С. Кузнецова"...»
+
+Проверка: Независимая проверка годов (2026-12-08): 1886–1894; источники проверяющего: archive.org (Селиванов 1903, с. 87). Совпало; источник тот же (Селиванов), своего второго не нашёл.' from ins;
+
+-- Марка pesochnoe/fabriki-k-i-r-v-rybinske-1886-1894
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'pesochnoe'), 'fabriki-k-i-r-v-rybinske-1886-1894', '«Фабрики К. и Р. въ Рыбинскѣ»', 'Фабрики К. и Р. въ Рыбинскѣ', '«Фабрики Карякина и Рахманова в Рыбинске»', 'Fabriki K. i R. v Rybinske', null,
+  array['blue']::text[], array['crown']::text[], 1886, 1894, '1886 — 1894, торговый дом «Карякин и Рахманов»', false, 'high'::confidence_level,
+  null, 'Второй вариант марки торгового дома «Карякин и Рахманов», в котором фамилии сокращены до инициалов. На рисунке Селиванова (табл. XIII, № 15) надпись идёт тремя ярусами: дугой «Фабрики», в середине крупные «К и Р», ниже по дуге «въ Рыбинскѣ»; буквы выглядят как написанные от руки, над надписью — маленькая корона, по бокам — группы точек. Цвет, как и у основной марки, синий, нанесение надглазурное. От основной марки с кольцом-подковой её отличают отсутствие кольца и полных фамилий, а от марок Кузнецова — корона и буквы «К и Р» вместо его имени.', 'Как и основная марка торгового дома, указывает на 1886–1894 гг. — время, когда фабрикой в Песочном владели Карякин и Рахманов.', null, null, 'Селиванов не уточняет, какой из двух вариантов марки ранний; оба относятся к одному сроку владения. Буквы «КиР» по «Рыбинским известиям» стояли и на кирпиче, который фабрика делала для своих построек, — это не марка посуды.', 30, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 87, «Ярославская губерния», статья «Фабрика М. С. Кузнецова въ Рыбинскѣ» (лист скана n104); табл. XIII, рис. 13–15 и подпись к ним под таблицей (лист скана n222)', array['inscription', 'description', 'years']::text[]),
+  ((select id from reference_sources where url = 'http://iss.rybmuseum.ru/entity/ORGAN/5836' order by created_at, id limit 1), 'поле «Историческая справка»', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 87, «Ярославская губерния», статья «Фабрика М. С. Кузнецова въ Рыбинскѣ» (лист скана n104) [inscription, description, years]: «Клейма временъ Карякина и Рахманова надглазурныя синяго цвѣта съ надписью подъ короной: „Въ Рыбинскѣ Карякин. и Рахманов“ или „Фабрики К. и Р. въ Рыбинскѣ“ (Таб. XIII, 13—15).»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, табл. XIII, рис. 13–15 и подпись к ним под таблицей (лист скана n222) [description]: «Фабр. Карякина и Рахманова въ Рыбинскѣ.»
+— Первомайский фарфоровый завод — организация в онлайн-коллекции Рыбинского музея-заповедника (историческая справка), поле «Историческая справка» [years]: «В 1886 г. приобретена Торговым домом "Карякин и Рахманов".»
+— Первомайский фарфоровый завод — организация в онлайн-коллекции Рыбинского музея-заповедника (историческая справка), поле «Историческая справка» [years]: «В 1894 г. продан "Товариществу М.С. Кузнецова"...»
+
+Проверка: Независимая проверка годов (2026-12-08): 1886–1894; источники проверяющего: archive.org (Селиванов 1903, с. 87). Совпало; источник тот же (Селиванов), своего второго не нашёл.' from ins;
+
+-- Марка pesochnoe/v-rybinske-ms-kuznetsova-so-zvezdoy-1894-1918
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'pesochnoe'), 'v-rybinske-ms-kuznetsova-so-zvezdoy-1894-1918', '«Въ Рыбинскѣ М. С. Кузнецова» со звездой и арабской надписью', 'Въ Рыбинскѣ М.С. Кузнецова', '«В Рыбинске. М. С. Кузнецова»', 'V Rybinske M.S. Kuznetsova', null,
+  array['black']::text[], array['star']::text[], 1894, 1918, '1894 — 1918, Рыбинская фабрика Товарищества М. С. Кузнецова', true, 'medium'::confidence_level,
+  'На дне изделия, надглазурно (чашка из собрания музея «Кузнецкая крепость»).', 'Марка фабрики в Песочном после её покупки Товариществом М. С. Кузнецова, сфотографированная на чашке из раскопок Кузнецкой крепости. На снимке музея — то же незамкнутое кольцо-подкова с завитками, что у Карякина и Рахманова, но над ним шестиконечная звезда вместо короны; внутри кольца «Въ Рыбинскѣ», по кольцу «М.С. Кузнецова», а ниже — строка арабской вязью. По объяснению музея, арабская надпись означает «азиатский товар»: такую посуду продавали в Средней Азии. Музей описывает марку как чёрную надглазурную и оговаривает, что цвет мог измениться. Слова «Товарищество» на этой марке нет, и от общих марок Товарищества с двуглавым орлом она отличается звездой и названием города.', 'Звезда, кольцо и «Въ Рыбинскѣ» с именем Кузнецова указывают на рыбинскую (песоченскую) фабрику Товарищества, то есть на 1894–1918 гг.; точнее по самой марке не датировать. Арабская строка говорит о товаре для восточного рынка.', null, null, 'Надпись прочитана по фотографии клейма в виртуальной выставке музея «Кузнецкая крепость» (чашка КП 79-15); сам текст музея называет её «клеймо фабрики в Рыбинске». Годы марки музей не указывает — даны годы работы фабрики под Кузнецовым (1894–1918). Селиванов (1903) описывает «нынешние» марки этой фабрики иначе: красный или синий государственный герб с «Т-ва М. С. Кузнецова» или надпись «Фабрики т-ва М. С. Кузнецова» без герба; «Рыбинские известия» пишут, что маркировка гласила «Товарищество М.С. Кузнецова в Рыбинске». Год окончания: музей «Кузнецкая крепость» — 1918, Рыбинский музей — национализация 4.02.1919.', 40, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu.html?view=article&id=956%3Aklejma-na-farforovoj-i-fayansovoj-posude-xix-nachala-xx-vv-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost&catid=15%3Avirt-vistavka' order by created_at, id limit 1), 'раздел «Рыбинская фабрика», фарфоровая чашка КП 79-15 и фото клейма; раздел «Рыбинская фабрика», фарфоровая чашка КП 79-15; раздел «Рыбинская фабрика», вводный абзац', array['description', 'inscription', 'years']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 87, «Ярославская губерния», статья «Фабрика М. С. Кузнецова въ Рыбинскѣ» (лист скана n104)', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма на фарфоровой и фаянсовой посуде XIX — начала XX вв. из собрания музея-заповедника «Кузнецкая крепость» (виртуальная выставка), раздел «Рыбинская фабрика», фарфоровая чашка КП 79-15 и фото клейма [description, inscription]: «Черное (скорее всего, изменило изначальный цвет) надглазурное клеймо фабрики в Рыбинске проставлено на фарфоровой чашке, обнаруженной на руинах солдатской казармы (относится ко времени Кузнецкого тюремного замка) на Кузнецкой крепости.»
+— Клейма на фарфоровой и фаянсовой посуде XIX — начала XX вв. из собрания музея-заповедника «Кузнецкая крепость» (виртуальная выставка), раздел «Рыбинская фабрика», фарфоровая чашка КП 79-15 [description]: «В нижней части клейма – арабская вязь, то есть это «азиатский товар» – чашка могла продаваться на территории Средней Азии.»
+— Клейма на фарфоровой и фаянсовой посуде XIX — начала XX вв. из собрания музея-заповедника «Кузнецкая крепость» (виртуальная выставка), раздел «Рыбинская фабрика», вводный абзац [years]: «Фабрика М.С. Кузнецова в Рыбинске работала в 1894-1918 гг.»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 87, «Ярославская губерния», статья «Фабрика М. С. Кузнецова въ Рыбинскѣ» (лист скана n104) [years]: «Въ 1894 г. фабрика пріобрѣтена т-вомъ М. С. Кузнецова.»
+
+Проверка: Независимая проверка годов (2026-12-08): с 1894; источники проверяющего: archive.org (Селиванов 1903, с. 87). Нижняя граница совпала (покупка Кузнецовым в 1894). Саму марку со звездой и арабской надписью Селиванов не описывает — он называет «Т-ва М. С. Кузнецова» с гербом и без; верхнюю границу не проверял.' from ins;
+
+-- Марка pesochnoe/pervomayskaya-rybinskaya-fabrika-farfortrest-1925-1930
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'pesochnoe'), 'pervomayskaya-rybinskaya-fabrika-farfortrest-1925-1930', 'Герб РСФСР над овалом «Первомайская Рыбинская фабр. Фарфортрест»', 'Первомайская Фарфортрест Рыбинская фабр.', null, 'Pervomayskaya Farfortrest Rybinskaya fabr.', null,
+  array['red', 'blue', 'green']::text[], array['hammer_sickle', 'star', 'wreath']::text[], 1925, 1930, 'вторая половина 1920-х годов', true, 'low'::confidence_level,
+  null, 'Первая известная советская марка завода. На рисунке в справочнике «Сов-Арт» вверху герб РСФСР — серп и молот в венке из колосьев под звездой, — а под ним овал с тремя строками: по верхней дуге «Первомайская», в центре «Фарфортрест», по нижней дуге «Рыбинская фабр.». Имени Кузнецова и двуглавого орла уже нет. Цвет марки обозначал сорт изделия: по справочнику, красный — первый сорт, синий — второй, зелёный — третий. Название «Первомайская Рыбинская фабрика» соответствует второй половине 1920-х годов: с ноября 1923 г. завод назывался фабрикой имени 1-го Мая, затем Первомайской фабрикой.', 'Слово «Фарфортрест» и название «Первомайская Рыбинская фабрика» указывают на вторую половину 1920-х годов; справочник «Сов-Арт» даёт 1925–1930 гг. Цвет оттиска говорит о сорте, а не о времени.', null, null, 'Годы и рисунок марки — только по справочнику салона «Сов-Арт» (вторичный источник, без ссылки на первоисточник); надпись прочитана по рисунку марки там же. Краеведческий очерк elvik-foto.ru называет 1925–1930 гг. периодом названия «Первомайская Рыбинская фабрика»; Рыбинский музей-заповедник пишет, что с ноября 1923 г. завод именовался «Государственная Рыбинская фабрика имени 1-го Мая», затем «Первомайская фарфоровая фабрика», без точных лет.', 50, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/klejma/pervomayskiy-farforovyy-zavod-pesochnoe' order by created_at, id limit 1), 'первая марка в списке, подпись к рисунку', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://elvik-foto.ru/pesochnoe/' order by created_at, id limit 1), 'абзац о смене названий завода', array['years']::text[]),
+  ((select id from reference_sources where url = 'http://iss.rybmuseum.ru/entity/ORGAN/5836' order by created_at, id limit 1), 'поле «Историческая справка»', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма: Первомайский фарфоровый завод (Песочное), первая марка в списке, подпись к рисунку [years, description]: «1925-1930 гг. Сорт: 1-й - красный; 2-й - синий; 3-й - зеленый.»
+— Песочное. Первомайский фарфоровый завод, музей «Фарфоровая мозаика» (краеведческий очерк), абзац о смене названий завода [years]: «далее в период с 1925 по 1930 гг. — «Первомайская Рыбинская фабрика»»
+— Первомайский фарфоровый завод — организация в онлайн-коллекции Рыбинского музея-заповедника (историческая справка), поле «Историческая справка» [description]: «С ноября 1923 г. именуется как Государственная Рыбинская фабрика имени 1-го Мая. Затем переименован в Первомайскую фарфоровую фабрику.»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: exponat-online.ru (Карпинский музей, блюдце без даты). Предмет с клеймом «Первомайской Рыбинской фабрики Фарфортрест» в музее есть, но не датирован; годов не нашёл.' from ins;
+
+-- Марка pesochnoe/farforovaya-fka-1-maya-pesochnoe-n-volge-nachalo-1930-h
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'pesochnoe'), 'farforovaya-fka-1-maya-pesochnoe-n-volge-nachalo-1930-h', 'Треугольник «Фарфоровая ф-ка 1 Мая Песочное н/Волге»', 'Фарфоровая ф-ка 1 Мая Песочное н/Волге', null, 'Farforovaya f-ka 1 Maya Pesochnoe n/Volge', null,
+  '{}'::text[], array['text_only']::text[], 1930, 1934, 'начало 1930-х годов', true, 'low'::confidence_level,
+  null, 'Марка начала 1930-х годов, когда завод назывался фабрикой «1 Мая» в Песочном-на-Волге. На рисунке в справочнике «Сов-Арт» это треугольник вершиной вниз: над ним по дуге «Фарфоровая ф-ка», в верхней части треугольника «1 Мая», по сторонам — «Песочное н/Волге». Герба, серпа и молота и названия треста нет — этим она отличается и от марки 1920-х годов с гербом РСФСР, и от более поздних марок с аббревиатурами наркомата и министерства («НКМП», «ММП»). Впервые на марке появляется название посёлка Песочное вместо Рыбинска.', 'Название «фабрика 1 Мая» и «Песочное н/Волге» без «НКМП» указывают на начало 1930-х годов; точных границ источники не дают.', null, null, 'Годы и рисунок марки — только по справочнику салона «Сов-Арт» (вторичный источник, без ссылки на первоисточник); надпись прочитана по рисунку марки там же. Очерк elvik-foto.ru пишет, что в начале 30-х завод переименовали в «Фарфоровую фабрику 1 мая «Песочное-на-Волге». Верхняя граница 1934 г. взята по началу следующей марки у «Сов-Арт».', 60, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/klejma/pervomayskiy-farforovyy-zavod-pesochnoe' order by created_at, id limit 1), 'вторая марка в списке, подпись к рисунку', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://elvik-foto.ru/pesochnoe/' order by created_at, id limit 1), 'абзац о смене названий завода', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма: Первомайский фарфоровый завод (Песочное), вторая марка в списке, подпись к рисунку [years, description]: «нач. 1930-х гг.»
+— Песочное. Первомайский фарфоровый завод, музей «Фарфоровая мозаика» (краеведческий очерк), абзац о смене названий завода [years]: «затем в начале 30-х завод был переименован в «Фарфоровую фабрику 1 мая «Песочное-на-Волге».»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: —. Своего источника не нашёл.' from ins;
+
+-- Марка pesochnoe/nkmp-pervomayskiy-farfor-zd-1934-1946
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'pesochnoe'), 'nkmp-pervomayskiy-farfor-zd-1934-1946', '«НКМП Первомайский фарфор. з-д Песочное н/Волге» с серпом и молотом', 'НКМП Первомайский фарфор. зд Песочное н/Волге', '«Наркомат местной промышленности. Первомайский фарфоровый завод. Песочное на Волге»', 'NKMP Pervomayskiy farfor. zd Pesochnoe n/Volge', null,
+  array['red']::text[], array['hammer_sickle']::text[], 1934, 1946, 'середина 1930-х — 1946', true, 'low'::confidence_level,
+  null, 'Марка времени, когда завод подчинялся Народному комиссариату местной промышленности. На рисунке в справочнике «Сов-Арт» надпись выстроена углом, вершиной вниз: сверху «НКМП», ниже по дуге «Первомайский», затем «фарфор.» и «зд», внизу маленькие серп и молот, а по сторонам угла — «Песочное н/Волге». Образец, показанный там же, — красный надглазурный. От марки начала 1930-х годов её отличают аббревиатура наркомата и слово «Первомайский» вместо «1 Мая», от послевоенной — «НКМП» вместо «ММП». Рыбинский музей-заповедник подтверждает подчинение наркомату: в 1938–1939 гг. завод получал от Наркомата местной промышленности благодарность и знамёна.', '«НКМП» указывает на время до переименования наркоматов в министерства в 1946 г.; справочник «Сов-Арт» даёт 1934–1946 гг. Название «Первомайский фарфоровый завод» по музею закреплено в конце 1936 г.', null, null, 'Годы и рисунок марки — только по справочнику салона «Сов-Арт» (вторичный источник, без ссылки на первоисточник); надпись прочитана по рисунку марки там же. Рыбинский музей-заповедник: переименование в Первомайский фарфоровый завод — конец 1936 г., благодарность Наркомата местной промышленности — 1938 г.; это не противоречит, но и не уточняет нижнюю границу 1934 г.', 70, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/klejma/pervomayskiy-farforovyy-zavod-pesochnoe' order by created_at, id limit 1), 'третья марка в списке, подпись к рисунку и образец «надглазурно»', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'http://iss.rybmuseum.ru/entity/ORGAN/5836' order by created_at, id limit 1), 'поле «Историческая справка»', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма: Первомайский фарфоровый завод (Песочное), третья марка в списке, подпись к рисунку и образец «надглазурно» [years, description]: «1934-1946 гг.»
+— Первомайский фарфоровый завод — организация в онлайн-коллекции Рыбинского музея-заповедника (историческая справка), поле «Историческая справка» [description]: «В 1938 г. заводу была объявлена благодарность Наркомата местной промышленности.»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: —. Своего источника не нашёл.' from ins;
+
+-- Марка pesochnoe/mmp-pervomayskiy-farfor-zd-1946-1950
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'pesochnoe'), 'mmp-pervomayskiy-farfor-zd-1946-1950', '«ММП Первомайский фарфор. 3-д Песочное н/Волге» с цифрой сорта', 'ММП Первомайский фарфор 3-д Песочное н/Волге', '«Министерство местной промышленности. Первомайский фарфоровый завод. Песочное на Волге»', 'MMP Pervomayskiy farfor z-d Pesochnoe n/Volge', null,
+  array['red', 'blue', 'green', 'brown']::text[], array['hammer_sickle']::text[], 1946, 1950, 'конец 1940-х годов', true, 'low'::confidence_level,
+  null, 'Послевоенный вариант марки того же рисунка: надпись углом, вершиной вниз, с серпом и молотом, но вместо «НКМП» вверху стоит «ММП» — Министерство местной промышленности. По справочнику «Сов-Арт», цвет оттиска обозначал сорт: высший — красный, первый — синий, второй — зелёный, третий — коричневый; на показанных там образцах рядом с маркой стоит цифра сорта с буквой «С». От довоенной марки её отличает только аббревиатура ведомства, поэтому её стоит читать внимательно. «Сов-Арт» показывает и вариант 1950–1952 гг. с той же надписью и цифрами «50г» в центре.', '«ММП» вместо «НКМП» указывает на время после 1946 г.; справочник «Сов-Арт» даёт 1946–1950 гг. для основного варианта и 1950–1952 гг. для варианта с «50г».', null, null, 'Годы и рисунок марки — только по справочнику салона «Сов-Арт» (вторичный источник, без ссылки на первоисточник); надпись прочитана по рисунку марки там же. Вариант 1950–1952 гг. («Сорт: высший - красный; 1-й - синий; 2-й - зеленый; 3-й - коричневый/черный») отдельной маркой не выделен.', 80, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/klejma/pervomayskiy-farforovyy-zavod-pesochnoe' order by created_at, id limit 1), 'четвёртая марка в списке, подпись к рисунку; пятая марка в списке (вариант), подпись к рисунку', array['years', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма: Первомайский фарфоровый завод (Песочное), четвёртая марка в списке, подпись к рисунку [years, description]: «1946-1950 гг. Сорт: высший - красный; 1-й - синий; 2-й - зеленый; 3-й - коричневый.»
+— Клейма: Первомайский фарфоровый завод (Песочное), пятая марка в списке (вариант), подпись к рисунку [description]: «1950-1952 гг. Сорт: высший - красный; 1-й - синий; 2-й - зеленый; 3-й - коричневый/черный.»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: —. Своего источника не нашёл.' from ins;
+
+-- Марка pesochnoe/monogramma-v-kruge-pesochnoe-1952-1976
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'pesochnoe'), 'monogramma-v-kruge-pesochnoe-1952-1976', 'Монограмма в круге и «Песочное»', 'Песочное', null, 'Pesochnoe', null,
+  '{}'::text[], array['monogram']::text[], 1952, 1976, 'начало 1950-х — середина 1970-х', true, 'high'::confidence_level,
+  null, 'Марка 1950-х — 1970-х годов: в круге — сплетённые буквы, из которых крупнее всего выделяется «З», а по нижней дуге вне круга написано «Песочное». Слов «Первомайский фарфор» и аббревиатуры министерства здесь уже нет, поэтому её легко отличить от угловых надписей 1930-х — 1940-х годов. На образцах в справочнике «Сов-Арт» рядом с кругом стоят цифра сорта с буквой «С» и цифры с «г» (например, «56г», «57г»); оттиски бывают красные, синие и тёмно-зелёные. В таблице марок собрания Ю. Трайсмана (по каталогу Л. Андреевой 2004 г.) такая марка красного цвета показана как введённая в начале 1950-х годов.', 'Марка вводится в начале 1950-х годов (Трайсман по Андреевой; «Сов-Арт» — с 1952 г.) и, по «Сов-Арт», используется до 1976 г., когда её сменила эмблема с рыбками. Цифры с «г» рядом с кругом, если они есть, читаются как год выпуска, но источники этого прямо не объясняют.', null, null, 'Начало: таблица Трайсмана (по Андреевой 2004, с. 233, № 66) — «начало 1950-х», «Сов-Арт» — 1952; согласуются. Конец (1976) — только «Сов-Арт». Чтение монограммы как «ПФЗ» в источниках не дано — в описании буквы не расшифрованы. Независимая проверка: Армавирский краеведческий музей описывает этот знак как буквы «ПЗ» в круге и пишет, что он применялся в 1952–1976 годах; в музее «Земля-Космос» (Волгоградская обл.) — чайник с синим «ПЗ» в круге, «Песочное» и «63» рядом.', 90, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'http://russianartsfoundation.com/files/89/marks.pdf' order by created_at, id limit 1), 'с. 4 таблицы, раздел «Первомайский фарфоровый завод. Песочное, Рыбинск», марка № 58; с. 4 таблицы, подпись к марке № 58 (англ.)', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/klejma/pervomayskiy-farforovyy-zavod-pesochnoe' order by created_at, id limit 1), 'шестая марка в списке, подпись к рисунку', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/43819/' order by created_at, id limit 1), 'описание предмета (клеймо — буквы в круге, красное)', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Марки русских и советских фарфоровых заводов (таблица марок к каталогу собрания), с. 4 таблицы, раздел «Первомайский фарфоровый завод. Песочное, Рыбинск», марка № 58 [years, description]: «Песочное. Начало 1950-х.»
+— Марки русских и советских фарфоровых заводов (таблица марок к каталогу собрания), с. 4 таблицы, подпись к марке № 58 (англ.) [years]: «Mark introduced in the early 1950s; cat. 300»
+— Клейма: Первомайский фарфоровый завод (Песочное), шестая марка в списке, подпись к рисунку [years, description]: «1952-1976 гг.»
+— Чайник заварочный, керамический, округлый, белый (Первомайский фарфоровый завод), описание предмета (клеймо — буквы в круге, красное) [years]: «Такое клеймо образца 1952-1976гг. использовали на Первомайском фарфоровом заводе»
+
+Проверка: Независимая проверка годов (2026-12-08): 1952–1976; источники проверяющего: exponat-online.ru (Армавирский краеведческий музей, Госкаталог). Совпало: музей даёт 1952–1976, как «Сов-Арт»; начало согласуется и с таблицей Трайсмана. Музей читает монограмму как «ПЗ».' from ins;
+
+-- Марка pesochnoe/dve-rybki-i-chasha-1976-1990-e
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'pesochnoe'), 'dve-rybki-i-chasha-1976-1990-e', 'Эмблема «две рыбки и чаша»', null, null, null, null,
+  '{}'::text[], '{}'::text[], 1976, 1999, '1976 — 1990-е', true, 'low'::confidence_level,
+  null, 'Последняя советская марка завода — эмблема без надписи: две рыбки, стоящие хвостами вниз и наклонённые в стороны, а между ними чаша на ножке. Рыбинский музей-заповедник называет этот знак маркой завода: он изображён на юбилейном блюде 1984 г. «100 — Первомайский фарфоровый завод». На образцах в справочнике «Сов-Арт» рядом с эмблемой стоит цифра сорта с буквой «С»; оттиски бывают коричневые, синие и зелёные. От всех прежних марок завода её отличает отсутствие букв и названия места, поэтому без знания эмблемы предмет легко принять за изделие неизвестной фабрики.', 'По справочнику «Сов-Арт», эмблема с рыбками и чашей ставилась с 1976 г. до 1990-х годов; блюдо 1984 г. в Рыбинском музее-заповеднике подтверждает, что в 1980-е она была маркой завода. Точный год отказа от неё не установлен.', null, null, 'Годы — только «Сов-Арт» («1976-1990-е гг.»), верхняя граница 1999 г. условная. Музей подтверждает эмблему как марку завода в 1984 г. Блоги о советских клеймах называют рыбок знаком завода 1976–1991 гг., справочник dicovinka.ru, по результатам поиска, относит «рыбку» к 1952–1976 гг. — эти сайты в источники не взяты, но расхождение стоит иметь в виду.', 100, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/klejma/pervomayskiy-farforovyy-zavod-pesochnoe' order by created_at, id limit 1), 'седьмая марка в списке, подпись к рисунку', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'http://iss.rybmuseum.ru/entity/OBJECT/106136' order by created_at, id limit 1), 'описание изображения блюда', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма: Первомайский фарфоровый завод (Песочное), седьмая марка в списке, подпись к рисунку [years, description]: «1976-1990-е гг.»
+— Блюдо «100 — Первомайский фарфоровый завод», З. А. Гурченкова, 1984 (РБМ-25056), описание изображения блюда [description]: «в ценре медальона на красном фоне белая цифра "100" и марка завода - две рыбки и чаша»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: —. Своего источника не нашёл, кроме The Old Stuff (1976–1991), который совпадает с «Сов-Арт» по началу.' from ins;
+
+-- ==== marks/ru/popov.json
+
+-- Фабрика popov
+
+insert into makers (slug, name_ru, kind, name_original, country_code, city, active_from, active_to, show_in_store)
+values ('popov', 'Завод А. Г. Попова (Горбуново)', 'factory'::maker_kind, 'Фарфоровый завод А. Г. Попова', 'RU', 'Горбуново', 1806, 1875, false)
+on conflict (slug) do nothing;
+
+update makers set name_original = coalesce(name_original, 'Фарфоровый завод А. Г. Попова'), country_code = coalesce(country_code, 'RU'), city = coalesce(city, 'Горбуново'), active_from = coalesce(active_from, 1806), active_to = coalesce(active_to, 1875) where slug = 'popov';
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм', 'А. В. Селиванов', 1903, 'Владимир, Типо-литография губернского правления (скан — Internet Archive)', 'https://archive.org/details/farforifajansrossijskojimperii18', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Русский фарфор частных заводов. Подносные блюда из коллекции Музеев Московского Кремля', 'Н. В. Шарикова', null, 'Музеи Московского Кремля', 'https://new.kreml.ru/storage/mediafiles/files/researches/26043/naykabiblmatisst13sbor26.pdf', 'article'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://new.kreml.ru/storage/mediafiles/files/researches/26043/naykabiblmatisst13sbor26.pdf');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Cup and saucer, Popoff Porcelain Factory, ca. 1830–1840 (O334100)', null, null, 'Victoria and Albert Museum', 'https://collections.vam.ac.uk/item/O334100/', 'museum'::source_kind, 'primary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://collections.vam.ac.uk/item/O334100/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Plate, Popoff Porcelain Factory, ca. 1830–1849 (O278495)', null, null, 'Victoria and Albert Museum', 'https://collections.vam.ac.uk/item/O278495', 'museum'::source_kind, 'primary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://collections.vam.ac.uk/item/O278495');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Bottle and stopper, Popoff Porcelain Factory, ca. 1840 (O332570)', null, null, 'Victoria and Albert Museum', 'https://collections.vam.ac.uk/item/O332570/', 'museum'::source_kind, 'primary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://collections.vam.ac.uk/item/O332570/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Boy Playing with Garland of Flowers (25.125)', null, null, 'Hillwood Estate, Museum & Gardens', 'https://hillwoodmuseum.org/collection/item/25.125', 'museum'::source_kind, 'primary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://hillwoodmuseum.org/collection/item/25.125');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Cup with View of the Church of St. Basil, Moscow (25.117.1)', null, null, 'Hillwood Estate, Museum & Gardens', 'https://www.hillwoodmuseum.org/collection/item/25.117.1', 'museum'::source_kind, 'primary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.117.1');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Tazza (25.140)', null, null, 'Hillwood Estate, Museum & Gardens', 'https://hillwoodmuseum.org/collection/item/25.140', 'museum'::source_kind, 'primary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://hillwoodmuseum.org/collection/item/25.140');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Peasant Man (25.137)', null, null, 'Hillwood Estate, Museum & Gardens', 'https://hillwoodmuseum.org/collection/item/25.137', 'museum'::source_kind, 'primary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://hillwoodmuseum.org/collection/item/25.137');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Handbook of Marks on Pottery & Porcelain', 'W. Burton, R. L. Hobson', 1909, 'Macmillan, London (скан — Internet Archive)', 'https://archive.org/details/handbookofmarkso00burt', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://archive.org/details/handbookofmarkso00burt');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Führer für Sammler von Porzellan und Fayence, Steinzeug, Steingut usw.', 'J. G. Th. Graesse, F. Jaennicke', 1919, 'R. C. Schmidt & Co., Berlin (скан — Internet Archive)', 'https://archive.org/details/fhrerfrsammlervo00grss', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://archive.org/details/fhrerfrsammlervo00grss');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Завод А. Попова (1811–1875). Справка об авторе', null, null, 'Аукционный дом «Совком»', 'https://sovcom.ru/avtory/skulptura-i-dpi/-zavod-a-popova/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://sovcom.ru/avtory/skulptura-i-dpi/-zavod-a-popova/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Bolognese Terrier, Popov Manufactory, 1811–50 (obj. 205132), данные Open Access API', null, null, 'The Metropolitan Museum of Art', 'https://collectionapi.metmuseum.org/public/collection/v1/objects/205132', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://collectionapi.metmuseum.org/public/collection/v1/objects/205132');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Архангельское. Материалы и исследования. Ч. II. К 190-летию фарфорового завода в Архангельском', 'под ред. Л. Н. Кирюшиной', 2010, 'Государственный музей-усадьба «Архангельское»', 'https://arhangelskoe.su/upload/iblock/13d/f58e6ubr4a1kwoa7zqb0gwcx7byyr1sc.pdf', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://arhangelskoe.su/upload/iblock/13d/f58e6ubr4a1kwoa7zqb0gwcx7byyr1sc.pdf');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Tazza, Popov Porcelain Factory, c. 1840 (25.140)', null, null, 'Hillwood Estate, Museum & Gardens', 'https://hillwoodmuseum.org/collection/item/25.140', 'museum'::source_kind, 'primary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://hillwoodmuseum.org/collection/item/25.140');
+
+with ins as (
+insert into maker_reference_texts (maker_id, body_ru) select (select id from makers where slug = 'popov'), '## Основание
+Фарфоровый завод в селе Горбуново Дмитровского уезда Московской губернии основал Карл Милли (в других написаниях — Мелли). А. В. Селиванов в справочнике 1903 года называет годом основания 1806-й и оговаривает, что по другим сведениям это 1800 или 1802 год; Н. В. Шарикова (Музеи Московского Кремля) также пишет о 1806 годе, а аукционный дом «Совком» — о 1804-м и называет Милли бывшим комиссионером Гарднера. В 1811 году завод купил московский купец Алексей Гаврилович Попов, позднее получивший дворянство. С его инициалами связана заводская марка — монограмма из букв «А» и «П».
+
+## Завод при А. Г. Попове
+Попов сам руководил делом почти до смерти в 1850-х годах, в последние годы — вместе с сыном Дмитрием. Уже в первые годы производство было крупным: по ведомостям, которые приводит Селиванов, в 1812 году на заводе работал 261 человек, а в 1814 году — 283 рабочих при шести горнах. Изделия завода показывали на промышленных выставках 1833, 1835, 1839 и 1843 годов в Москве и Петербурге. Широкую известность заводу принесла прочная «трактирная» посуда, но здесь делали и художественные вещи: собиратели особенно ценят фигурки русских народных типов. Шарикова отмечает собственную палитру красок, разработанную заводской лабораторией, лазурный фон и пышный цветочный декор. В Музеях Московского Кремля хранятся четыре подносных блюда Попова, поднесённые Александру II в 1856, 1866, 1869 и 1871 годах.
+
+## Наследники и закрытие
+После смерти основателя завод перешёл к Дмитрию Алексеевичу и его сестре Татьяне, затем к сыновьям Дмитрия — Василию, Ивану, Алексею и Николаю. Производство при этом заметно сократилось. В конце 1860-х годов завод сдали в аренду купцу Жукову, потом продали Рудольфу Фёдоровичу Шредеру; в 1872 году при Шредере работали 111 человек. От Шредера завод перешёл к Халатову, а тот продал его купцу Фомичёву, при котором производство прекратилось. Год закрытия источники называют по-разному: Шарикова — 1872, «Совком» — 1875. Гипсовые формы в 1875 году продали на завод И. А. Иконникова, затем они перешли к М. М. Куринову и в итоге на завод М. С. Кузнецова в Дулёве; рецепты красок купили братья Корниловы.
+
+## Марки
+По Селиванову, клеймо за всё время существования завода не менялось: монограмма «АП» оттиском в массе или синей краской под глазурью, реже — чёрной; на некоторых изделиях рядом с оттиском ставили особый знак в виде решётки. Марку с надписью «ПОПОВЫ» печатали иностранные указатели (Бёртон и Хобсон, 1909; Грессе, 1919), но Селиванов пишет, что ни разу её не встречал, поэтому в справочник она не включена.'
+where (select id from makers where slug = 'popov') is not null on conflict (maker_id) do nothing
+returning maker_id)
+insert into maker_sources (maker_id, source_id, locator, supports)
+select ins.maker_id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 58 (лист скана n75), раздел «Заводъ Попова въ с. Горбуновѣ»; с. 58, сноска *; с. 58 (лист скана n75); с. 59 (лист скана n76); с. 59 (лист скана n76), раздел «Заводъ Попова въ с. Горбуновѣ»', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://new.kreml.ru/storage/mediafiles/files/researches/26043/naykabiblmatisst13sbor26.pdf' order by created_at, id limit 1), 'с. 176, раздел о заводе А. Г. Попова; с. 176–177', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://sovcom.ru/avtory/skulptura-i-dpi/-zavod-a-popova/' order by created_at, id limit 1), 'справка о заводе', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/handbookofmarkso00burt' order by created_at, id limit 1), 'p. 54, Russia — Moscow (лист скана n71)', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/fhrerfrsammlervo00grss' order by created_at, id limit 1), 'S. 260, Moskau — Popoff, № 1–3 (лист скана n275)', array['history']::text[])
+) as v (source_id, locator, supports)
+on conflict (maker_id, source_id) do nothing;
+
+-- Марка popov/monogramma-ap-sinyaya-podglazurnaya-1811-1875
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'popov'), 'monogramma-ap-sinyaya-podglazurnaya-1811-1875', 'Монограмма «АП» синей краской под глазурью', 'АП', 'инициалы владельца — Алексей Попов', 'AP', 'underglaze'::mark_type,
+  array['blue', 'cobalt']::text[], array['monogram']::text[], 1811, 1875, '1811 — 1870-е годы', true, 'high'::confidence_level,
+  'Синей краской под глазурью. В музейных описаниях рядом с монограммой обычно вдавлены в массе цифры или буквы (например, «20», «26», «6», «В»); бывают и номера чёрной или серой краской поверх глазури.', 'Основная марка завода в Горбуново — сплетённые русские буквы «А» и «П», инициалы Алексея Гавриловича Попова, купившего завод в 1811 году. Монограмму писали синей краской по необожжённой глазури, поэтому знак лежит под глазурным слоем. Рисунок в разных экземплярах заметно различается: в таблице XI справочника Селиванова монограмма «АП» показана в нескольких начертаниях, иногда рядом с цифрами и буквой «Р». Музейные предметы с этой маркой — тарелка и флакон Музея Виктории и Альберта, чашка и фигурка из собрания Хиллвуда — датированы от 1810-х до середины XIX века; на тарелке и флаконе под синей монограммой стоят вдавленные в массе номера. Иностранные указатели начала XX века латиницей передают эту монограмму как «AP».', 'Сама монограмма предмет почти не датирует: по Селиванову и Шариковой, заводское клеймо не менялось за всю историю завода, то есть ставилось примерно с 1811 года до закрытия в 1870-х. Её присутствие говорит лишь о том, что вещь сделана в Горбуново после покупки завода Поповым; более точную дату дают форма, роспись и сопоставление с музейными предметами.', null, null, 'Нижняя граница — 1811 год, когда завод купил А. Г. Попов: Селиванов пишет, что клеймо не менялось «за все время существования» завода (основан в 1806 году), но инициалы «АП» относятся к Попову, и о марке при Милли источники ничего не говорят. Верхняя граница условна: закрытие Шарикова относит к 1872 году, «Совком» — к 1875-му. Текст Н. В. Шариковой о марке почти дословно повторяет формулировку А. В. Селиванова (1903), поэтому как подтверждение годов эти два источника не вполне независимы. Независимое подтверждение — датированные музейные предметы V&A (около 1830–1849, около 1840) и Хиллвуда (1810–1830, 1830–около 1850). Независимая проверка: Метрополитен-музей датирует мануфактуру Попова 1811–1875 годами — это подтверждает и нижнюю границу (покупка Поповым), и верхнюю 1875 против 1872 у Шариковой. Синяя «АП» на белье 1820-х годов — в сборнике ГМУ «Архангельское» (чашки из Кускова и Архангельского).', 10, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 59 (лист скана n76), раздел «Заводъ Попова въ с. Горбуновѣ»; табл. XI, № 16–20 «Зав. Попова въ с. Горбуновѣ» (лист скана n218)', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://new.kreml.ru/storage/mediafiles/files/researches/26043/naykabiblmatisst13sbor26.pdf' order by created_at, id limit 1), 'с. 176–177, раздел о заводе А. Г. Попова', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://collections.vam.ac.uk/item/O278495' order by created_at, id limit 1), 'Marks and inscriptions; датировка ca. 1830–1849; Marks and inscriptions, примечание к монограмме', array['description', 'dating', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://collections.vam.ac.uk/item/O332570/' order by created_at, id limit 1), 'Marks and inscriptions; датировка ca. 1840', array['description', 'dating', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://hillwoodmuseum.org/collection/item/25.125' order by created_at, id limit 1), 'Signature marks; датировка 1810–1830', array['description', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.117.1' order by created_at, id limit 1), 'Signature marks; датировка 1830–ca. 1850', array['description', 'dating', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/handbookofmarkso00burt' order by created_at, id limit 1), 'p. 54, Russia — Moscow (лист скана n71)', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://collectionapi.metmuseum.org/public/collection/v1/objects/205132' order by created_at, id limit 1), 'поле artistDisplayBio у изготовителя «Popov Manufactory» (годы мануфактуры)', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://arhangelskoe.su/upload/iblock/13d/f58e6ubr4a1kwoa7zqb0gwcx7byyr1sc.pdf' order by created_at, id limit 1), 'цв. илл. 16–17 к статье Н. Л. Бережной (чашки ГМК «Кусково» и ГМУА с синей «АП»)', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 59 (лист скана n76), раздел «Заводъ Попова въ с. Горбуновѣ» [years, description]: «Клеймо завода за все время его существованія—тисненная или синяго цвѣта подглазурная монограмма изъ буквъ А и П (Таб. XI, 16, 17. 19 и 20).»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, табл. XI, № 16–20 «Зав. Попова въ с. Горбуновѣ» (лист скана n218) [description]: «16—20. Зав. Попова въ с. Горбуновѣ.»
+— Русский фарфор частных заводов. Подносные блюда из коллекции Музеев Московского Кремля, с. 176–177, раздел о заводе А. Г. Попова [years, description]: «Клеймо завода за все время его существования не менялось: монограмма из букв А и П, которая ставилась в тесте или подглазурно синей, реже —черной краской.»
+— Plate, Popoff Porcelain Factory, ca. 1830–1849 (O278495), Marks and inscriptions; датировка ca. 1830–1849 [description, dating, placement]: «''AP'' (in Russian characters) in monogram»
+— Plate, Popoff Porcelain Factory, ca. 1830–1849 (O278495), Marks and inscriptions, примечание к монограмме [description]: «Painted in underglaze blue»
+— Bottle and stopper, Popoff Porcelain Factory, ca. 1840 (O332570), Marks and inscriptions; датировка ca. 1840 [description, dating, placement]: «Cyrillic monogram of AP, in underglaze blue»
+— Boy Playing with Garland of Flowers (25.125), Signature marks; датировка 1810–1830 [description, dating]: «MARK monogram of Popov Factory, in blue underglaze over impress HC for 1810-1830 see Popov p. 288»
+— Cup with View of the Church of St. Basil, Moscow (25.117.1), Signature marks; датировка 1830–ca. 1850 [description, dating, placement]: «MARK monogram of Popov Factory, in blue underglaze, B impress, 6 impress, No. 7 black paint, 7 grey paint overglaze»
+— Handbook of Marks on Pottery & Porcelain, p. 54, Russia — Moscow (лист скана n71) [description]: «H.p. porcelain A. Popoff Early 19th cent.»
+— Bolognese Terrier, Popov Manufactory, 1811–50 (obj. 205132), данные Open Access API, поле artistDisplayBio у изготовителя «Popov Manufactory» (годы мануфактуры) [years]: «1811–75»
+— Архангельское. Материалы и исследования. Ч. II. К 190-летию фарфорового завода в Архангельском, цв. илл. 16–17 к статье Н. Л. Бережной (чашки ГМК «Кусково» и ГМУА с синей «АП») [years]: «Бельё – завод Попова. 1820-е гг.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1811–1875; источники проверяющего: archive.org (Селиванов), collectionapi.metmuseum.org, arhangelskoe.su, hillwoodmuseum.org. Совпало: Селиванов — клеймо одно на всё время завода; Met — годы мануфактуры 1811–1875; датированные предметы с синей «АП» (Кусково/ГМУА 1820-е, Hillwood 1830–ок. 1850) внутри.' from ins;
+
+-- Марка popov/ottisk-monogrammy-ap-v-masse-1811-1875
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'popov'), 'ottisk-monogrammy-ap-v-masse-1811-1875', 'Монограмма «АП» оттиском в массе', 'АП', 'инициалы владельца — Алексей Попов', 'AP', 'impressed'::mark_type,
+  '{}'::text[], array['monogram']::text[], 1811, 1875, '1811 — 1870-е годы', true, 'medium'::confidence_level,
+  'Вдавлена в сырую массу до обжига; оттиск бывает прокрашен синей краской.', 'Та же монограмма из букв «А» и «П», что и синяя, но не нарисованная, а вдавленная штампом в сырую фарфоровую массу до обжига. Селиванов называет оттиск («тиснённую» монограмму) наравне с синей подглазурной одной из двух обычных форм заводского клейма, а Шарикова пишет, что монограмма ставилась «в тесте» или синей краской. Оттиск и краску нередко совмещали: в описании фигурки крестьянина из Хиллвуда синяя монограмма стоит поверх оттиска, у тацы того же собрания синяя краска лежит по оттиску и не покрыта глазурью, а в лоте аукционного дома «Совком» марка описана как выдавленная синяя подглазурная. Оттиск легко пропустить: его видно только при боковом свете.', 'Как и синяя монограмма, оттиск ставили на протяжении всей истории завода после покупки его А. Г. Поповым, поэтому он указывает на Горбуново примерно 1811 — 1870-х годов, но не на конкретное десятилетие. Датировку уточняют по форме и росписи.', null, null, 'Годы оттиска отдельно ни один источник не называет: Селиванов и Шарикова относят оба вида клейма ко всему времени существования завода. Текст Н. В. Шариковой о марке почти дословно повторяет формулировку А. В. Селиванова (1903), поэтому как подтверждение годов эти два источника не вполне независимы. Музейные описания Хиллвуда (25.137 — 1820–1840, 25.140 — около 1840) упоминают синюю монограмму вместе с оттиском, но не уточняют, что именно вдавлено — монограмма или номер. Поэтому достоверность средняя. Независимая проверка: Метрополитен-музей даёт годы мануфактуры 1811–1875, но об оттиске ничего не говорит; отдельной датировки оттиска не нашёл и я — достоверность оставлена средней.', 20, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 59 (лист скана n76), раздел «Заводъ Попова въ с. Горбуновѣ»', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://new.kreml.ru/storage/mediafiles/files/researches/26043/naykabiblmatisst13sbor26.pdf' order by created_at, id limit 1), 'с. 176–177, раздел о заводе А. Г. Попова', array['years', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://hillwoodmuseum.org/collection/item/25.137' order by created_at, id limit 1), 'Signature marks; датировка 1820–1840', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://hillwoodmuseum.org/collection/item/25.140' order by created_at, id limit 1), 'Signature marks; датировка c. 1840', array['description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://sovcom.ru/avtory/skulptura-i-dpi/-zavod-a-popova/' order by created_at, id limit 1), 'лот № 77 «Пастушок в костюме XVIII века», описание', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://collectionapi.metmuseum.org/public/collection/v1/objects/205132' order by created_at, id limit 1), 'поле artistDisplayBio у изготовителя «Popov Manufactory» (годы мануфактуры)', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 59 (лист скана n76), раздел «Заводъ Попова въ с. Горбуновѣ» [years, description]: «Клеймо завода за все время его существованія—тисненная или синяго цвѣта подглазурная монограмма изъ буквъ А и П (Таб. XI, 16, 17. 19 и 20).»
+— Русский фарфор частных заводов. Подносные блюда из коллекции Музеев Московского Кремля, с. 176–177, раздел о заводе А. Г. Попова [years, description, placement]: «Клеймо завода за все время его существования не менялось: монограмма из букв А и П, которая ставилась в тесте или подглазурно синей, реже —черной краской.»
+— Peasant Man (25.137), Signature marks; датировка 1820–1840 [description]: «MARK monogram of Popov Factory, in blue, AP over impress, impress 6 #266 Popov»
+— Tazza (25.140), Signature marks; датировка c. 1840 [description, placement]: «MARK monogram of Popov Factory, AP, impress 14, blue over impress not glazed»
+— Завод А. Попова (1811–1875). Справка об авторе, лот № 77 «Пастушок в костюме XVIII века», описание [description]: «Выдавленная синяя подглазурная марка.»
+— Bolognese Terrier, Popov Manufactory, 1811–50 (obj. 205132), данные Open Access API, поле artistDisplayBio у изготовителя «Popov Manufactory» (годы мануфактуры) [years]: «1811–75»
+
+Проверка: Независимая проверка годов (2026-12-08): 1811–1875 (годы завода); источники проверяющего: archive.org (Селиванов), collectionapi.metmuseum.org, hillwoodmuseum.org. Совпало с годами завода; самостоятельной датировки именно оттиска нет ни в одном источнике, предмет Hillwood с оттиском AP — около 1840 г.' from ins;
+
+-- Марка popov/monogramma-ap-chernoy-kraskoy-1811-1875
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'popov'), 'monogramma-ap-chernoy-kraskoy-1811-1875', 'Монограмма «АП» чёрной краской', 'АП', 'инициалы владельца — Алексей Попов', 'AP', null,
+  array['black']::text[], array['monogram']::text[], 1811, 1875, '1811 — 1870-е годы', true, 'medium'::confidence_level,
+  null, 'Редкий вариант заводского клейма: та же монограмма из букв «А» и «П», но написанная не синей, а чёрной краской. Оба основных источника — Селиванов и Шарикова — называют чёрный цвет исключением («редко», «реже»). В таблице XI справочника Селиванова этот вариант показан под № 18: две монограммы «АП» одна над другой, рядом число «63», ниже — «5 Р»; что означают цифры и буква, книга не объясняет. Чёрной краской на поповском фарфоре писали и номера: в описании чашки Хиллвуда указан «No. 7» чёрной краской при синей монограмме, у чашки V&A — номер «no 3», напечатанный чёрным. Поэтому чёрная надпись на донце сама по себе ещё не марка — марка только чёрная монограмма «АП».', 'Отдельных лет для чёрной монограммы источники не дают; она относится к тому же времени, что и остальные варианты клейма, — примерно с 1811 года до закрытия завода в 1870-х.', null, null, 'Способ нанесения не уточнён: Селиванов пишет просто «черной краской», у Шариковой фраза «подглазурно синей, реже — черной краской» допускает и подглазурное чтение, поэтому тип марки оставлен пустым. Годы — по общему утверждению о неизменности клейма. Текст Н. В. Шариковой о марке почти дословно повторяет формулировку А. В. Селиванова (1903), поэтому как подтверждение годов эти два источника не вполне независимы.', 30, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 59 (лист скана n76), раздел «Заводъ Попова въ с. Горбуновѣ»; табл. XI, № 16–20 «Зав. Попова въ с. Горбуновѣ» (лист скана n218), № 18', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://new.kreml.ru/storage/mediafiles/files/researches/26043/naykabiblmatisst13sbor26.pdf' order by created_at, id limit 1), 'с. 176–177, раздел о заводе А. Г. Попова', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.117.1' order by created_at, id limit 1), 'Signature marks', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://collections.vam.ac.uk/item/O334100/' order by created_at, id limit 1), 'Marks and inscriptions', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://collectionapi.metmuseum.org/public/collection/v1/objects/205132' order by created_at, id limit 1), 'поле artistDisplayBio у изготовителя «Popov Manufactory» (годы мануфактуры)', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 59 (лист скана n76), раздел «Заводъ Попова въ с. Горбуновѣ» [years, description]: «Рѣдко клеймо дѣлалось черной краской (Таб. XI, 18).»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, табл. XI, № 16–20 «Зав. Попова въ с. Горбуновѣ» (лист скана n218), № 18 [description]: «16—20. Зав. Попова въ с. Горбуновѣ.»
+— Русский фарфор частных заводов. Подносные блюда из коллекции Музеев Московского Кремля, с. 176–177, раздел о заводе А. Г. Попова [years, description]: «Клеймо завода за все время его существования не менялось: монограмма из букв А и П, которая ставилась в тесте или подглазурно синей, реже —черной краской.»
+— Cup with View of the Church of St. Basil, Moscow (25.117.1), Signature marks [description]: «MARK monogram of Popov Factory, in blue underglaze, B impress, 6 impress, No. 7 black paint, 7 grey paint overglaze»
+— Cup and saucer, Popoff Porcelain Factory, ca. 1830–1840 (O334100), Marks and inscriptions [description]: «''no 3''. Printed in black»
+— Bolognese Terrier, Popov Manufactory, 1811–50 (obj. 205132), данные Open Access API, поле artistDisplayBio у изготовителя «Popov Manufactory» (годы мануфактуры) [years]: «1811–75»
+
+Проверка: Независимая проверка годов (2026-12-08): 1811–1875 (годы завода); источники проверяющего: archive.org (Селиванов), collectionapi.metmuseum.org. Совпало только в том, что годы — годы завода: чёрный вариант описан одним Селивановым («рѣдко»), датированного предмета с чёрной «АП» не нашёл.' from ins;
+
+-- Марка popov/znak-reshetka-pri-ottiske-ap-1811-1875
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'popov'), 'znak-reshetka-pri-ottiske-ap-1811-1875', 'Знак в виде решётки при оттиске «АП»', 'АП', 'инициалы владельца — Алексей Попов', 'AP', null,
+  '{}'::text[], array['monogram']::text[], 1811, 1875, '1811 — 1870-е годы', true, 'medium'::confidence_level,
+  'Особый знак ставили краской на изделие, у которого уже есть обычный оттиск монограммы «АП».', 'Дополнительный знак, который на заводе Попова ставили на некоторые изделия рядом с обычным оттиском монограммы. Селиванов описывает его как «особый знак в виде решётки», нанесённый краской, и приводит рисунок в таблице XI под № 19: над знаком — монограмма «АП», а сам знак похож на сплетённую из петель решётку или узел. Это не самостоятельная фабричная марка, а дополнение к ней: без монограммы «АП» по одной решётке изделие к заводу Попова не отнести. Что означал знак — особый сорт, мастерскую или заказ, — Селиванов не объясняет, и других источников о нём найти не удалось.', 'Источник не датирует знак отдельно; он сопровождает клеймо, которое ставили всё время после покупки завода А. Г. Поповым в 1811 году и до закрытия в 1870-х. Для датировки предмета опирайтесь на форму и роспись.', null, null, 'Знак известен только по Селиванову (1903); цвет краски и место на изделии он не указывает. Годы — по жизни завода, отдельно не подтверждены.', 40, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 59 (лист скана n76), раздел «Заводъ Попова въ с. Горбуновѣ»; табл. XI, № 16–20 «Зав. Попова въ с. Горбуновѣ» (лист скана n218), № 19', array['years', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://collectionapi.metmuseum.org/public/collection/v1/objects/205132' order by created_at, id limit 1), 'поле artistDisplayBio у изготовителя «Popov Manufactory» (годы мануфактуры)', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 59 (лист скана n76), раздел «Заводъ Попова въ с. Горбуновѣ» [years, description, placement]: «На нѣкоторыя издѣлія кромѣ тисненнаго обычнаго клейма ставился краской особый знакъ въ видѣ рѣшетки (Таб. XI, 19).»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, табл. XI, № 16–20 «Зав. Попова въ с. Горбуновѣ» (лист скана n218), № 19 [description]: «16—20. Зав. Попова въ с. Горбуновѣ.»
+— Bolognese Terrier, Popov Manufactory, 1811–50 (obj. 205132), данные Open Access API, поле artistDisplayBio у изготовителя «Popov Manufactory» (годы мануфактуры) [years]: «1811–75»
+
+Проверка: Независимая проверка годов (2026-12-08): 1811–1875 (годы завода); источники проверяющего: archive.org (Селиванов), collectionapi.metmuseum.org. Совпало только в том, что годы — годы завода: знак-решётку описывает один Селиванов (ставился краской при оттиске), второго источника и датированного предмета не нашёл.' from ins;
+
+-- ==== marks/ru/safronov.json
+
+-- Фабрика safronov
+
+insert into makers (slug, name_ru, kind, name_original, country_code, city, active_from, active_to, show_in_store)
+values ('safronov', 'Завод Сафронова (Короткая)', 'factory'::maker_kind, 'Фарфоровый завод А. Т. Сафронова', 'RU', 'деревня Короткая (Богородский уезд)', 1814, 1860, false)
+on conflict (slug) do nothing;
+
+update makers set name_original = coalesce(name_original, 'Фарфоровый завод А. Т. Сафронова'), country_code = coalesce(country_code, 'RU'), city = coalesce(city, 'деревня Короткая (Богородский уезд)'), active_from = coalesce(active_from, 1814), active_to = coalesce(active_to, 1860) where slug = 'safronov';
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Фарфор и фаянс Российской империи', 'А. В. Селиванов', 1903, 'Владимир, 1903; скан — Internet Archive', 'https://archive.org/details/farforifajansrossijskojimperii18', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Публикации. Каталоги (список изданий музея)', null, null, 'Государственный музей керамики и «Усадьба Кусково XVIII века»', 'https://kuskovo.ru/specialistam/spisok_publikacij_v_nauchno-populyarnyh_izdaniyah/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://kuskovo.ru/specialistam/spisok_publikacij_v_nauchno-populyarnyh_izdaniyah/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Живописный фарфор Сафронова: клейма, выпускаемая продукция', null, null, 'Антикварная площадка «Лермонтов», справочник антиквариата', 'https://lermontovgallery.ru/spravochnik-antikvariata/zhivopisnyy-farfor-safronova/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://lermontovgallery.ru/spravochnik-antikvariata/zhivopisnyy-farfor-safronova/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Завод Сафронова (Российская империя)', null, null, 'Antiquariat.ru, справочник «Марки и фирмы»', 'https://www.antiquariat.ru/brand/safronov_s_porcelain_factory/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.antiquariat.ru/brand/safronov_s_porcelain_factory/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Safronov plant (1814–1860)', null, null, 'Галерея «Совком», раздел «Авторы»', 'https://sovcom.ru/en/avtory/skulptura-i-dpi/-zavod-safronova/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://sovcom.ru/en/avtory/skulptura-i-dpi/-zavod-safronova/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Фарфор завода Сафронова 1820–1830-х годов из собрания Государственного музея А. С. Пушкина // Архангельское. Материалы и исследования. Ч. II', 'И. Н. Сафонова', 2010, 'Государственный музей-усадьба «Архангельское»', 'https://arhangelskoe.su/upload/iblock/13d/f58e6ubr4a1kwoa7zqb0gwcx7byyr1sc.pdf', 'article'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://arhangelskoe.su/upload/iblock/13d/f58e6ubr4a1kwoa7zqb0gwcx7byyr1sc.pdf');
+
+with ins as (
+insert into maker_reference_texts (maker_id, body_ru) select (select id from makers where slug = 'safronov'), '## Основание
+Частный фарфоровый завод Сафронова стоял в деревне Короткой Богородского уезда Московской губернии — в округе Гжели, богатой фарфоровыми глинами. Основателем источники называют Антона Трофимовича Сафронова; справочные сайты антикварного рынка пишут о нём как о крестьянине. О дате основания источники расходятся. Современная литература ведёт историю завода с 1814 года: в 2014 году Музей керамики в Кускове выпустил каталог «Фарфор завода Сафронова», посвящённый 200-летию завода. А. В. Селиванов в справочнике «Фарфор и фаянс Российской империи» (1903) называл 1830 год и полагал, что завод работал, вероятно, до начала 1840-х годов.
+
+## Расцвет
+Завод был невелик: по сведениям справочника «Лермонтов», в 1823 году на нём работали всего 14 человек. При этом его фарфор ценился высоко. В 1835 году на Московской выставке мануфактурных изделий показывали сафроновские вазы, фигуры и чайные приборы; Селиванов пишет, что изделия нередко не уступали лучшим вещам завода Гарднера, а особенно удавались эмалевые украшения. Завод выпускал посуду и сервизы, декоративные вазы и фигуры. В первые годы мастера во многом подражали заводам Гарднера и Попова, и даже марка завода — буква «С» — по виду близка к гарднеровской «G».
+
+## Наследники и Кузнецовы
+После смерти основателя завод перешёл к его родственнику Илье Абрамовичу Сафронову. Затем фабрику взяли в аренду Кузнецовы: Селиванов называет арендатором С. Т. Кузнецова, справочник «Лермонтов» — сначала Т. Я. Кузнецова, затем его сына С. Т. Кузнецова. По этим сведениям, оборудование и формы были перевезены в соседнее Дулёво, где возникло большое кузнецовское производство (его марки — на странице фабрики Кузнецова). Время закрытия завода в источниках разное: начало 1840-х у Селиванова, 1850-е годы у Antiquariat.ru, 1860-е у галереи «Совком»; верхняя граница в справочнике — 1860 год, условно.
+
+## Марки
+Основная марка — синяя подглазурная буква «С» с характерными утолщениями на концах; иногда рядом в массе вдавлена надпись печатными буквами «САФРОНОВА». Рисунки этих марок приведены у Селиванова (табл. II, рис. 6–9). Других марок завода (например, вензелей или надписей краской) в надёжных источниках найти не удалось.'
+where (select id from makers where slug = 'safronov') is not null on conflict (maker_id) do nothing
+returning maker_id)
+insert into maker_sources (maker_id, source_id, locator, supports)
+select ins.maker_id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 63, «Заводъ Сафронова въ д. Короткой» (лист скана n80); с. 63–64 (листы скана n80–n81); с. 64 (лист скана n81)', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://kuskovo.ru/specialistam/spisok_publikacij_v_nauchno-populyarnyh_izdaniyah/' order by created_at, id limit 1), 'запись «Фарфор завода Сафронова // Автор и составитель Мозжухина Т.А. – М: «Тритона», 2014»', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://lermontovgallery.ru/spravochnik-antikvariata/zhivopisnyy-farfor-safronova/' order by created_at, id limit 1), 'раздел «История завода», абзац 1; раздел «История завода», абзац 2; раздел «История завода», абзац 4', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://www.antiquariat.ru/brand/safronov_s_porcelain_factory/' order by created_at, id limit 1), 'описание завода, абзац 1', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://sovcom.ru/en/avtory/skulptura-i-dpi/-zavod-safronova/' order by created_at, id limit 1), 'заголовок и текст справки; текст справки', array['history']::text[])
+) as v (source_id, locator, supports)
+on conflict (maker_id, source_id) do nothing;
+
+-- Марка safronov/bukva-s-sinyaya-podglazurnaya-1820-1850
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'safronov'), 'bukva-s-sinyaya-podglazurnaya-1820-1850', 'Буква «С» синим под глазурью', 'С', 'кириллическая буква «С» — марка завода Сафронова', 'S', 'underglaze'::mark_type,
+  array['cobalt', 'blue']::text[], array['monogram']::text[], 1820, 1850, '1820-е — 1840-е годы (условно)', true, 'medium'::confidence_level,
+  'На дне изделия, синей краской под глазурью; марку писали от руки кистью. Иногда рядом в массе вдавлена надпись «САФРОНОВА» (см. следующую марку).', 'Основная марка завода Сафронова — одна кириллическая буква «С», написанная от руки синей краской до обжига глазури, поэтому краска лежит под глазурным слоем и не стирается. Селиванов выделяет её главный признак: концы буквы заметно утолщены, а сама буква похожа то на округлую скобку, то на крючок; на его таблице (табл. II, рис. 6–9) видно, что начертание заметно меняется от предмета к предмету. Справочник «Лермонтов» добавляет, что ранние буквы больше напоминают крючок, поздние — рисованы чётче и фигурнее, а формы бывают округлые, угловатые и ломаные. Марка не содержит ни года, ни номера, поэтому сама по себе указывает только на завод, а не на точное десятилетие.', 'Синяя подглазурная «С» указывает на время работы завода Сафронова — в основном вторую четверть XIX века. Точнее по одной марке датировать нельзя: для уточнения смотрят на форму, роспись и на то, есть ли рядом оттиск «САФРОНОВА». Если предмет по стилю относится к 1810-м годам, сравнивайте его с ранним Гарднером: у этих двух заводов буквы легко спутать.', null, 'Главная путаница — с маркой завода Гарднера: синяя подглазурная латинская «G» на гарднеровских вещах первой четверти XIX века тоже бывает написана крючком. Об этом пишет уже Селиванов (1903), и справочник «Лермонтов» отмечает, что вещи с такой буквой-крючком путают до сих пор. Помогают утолщения на концах сафроновской «С» и вдавленная надпись «САФРОНОВА», которая иногда стоит рядом.', 'Годы марки прямо не названы ни в одном источнике — взяты условно по времени работы завода и датировкам предметов. Селиванов (1903): завод основан в 1830 году и работал, вероятно, до начала 1840-х. Современные справочники: основан в 1814 году, работал до 1850-х (Antiquariat.ru, «Лермонтов») или до 1860-х («Совком»). Antiquariat.ru датирует чашку с блюдцем с этой маркой 1820–1830-ми годами. «Лермонтов» связывает раннюю «С»-крючок с подражанием Гарднеру в первые годы завода, без точных дат. Antiqueland и Antiquariat.ru повторяют один и тот же текст о заводе, поэтому как независимые не считались. Независимая проверка: статья И. Н. Сафоновой (ГМП, в сборнике ГМУ «Архангельское», 2010) по Т. Д. Карякиной даёт основание завода в 1814 г. и смерть А. Т. Сафронова в 1851 г.; изделия с синей «С» в собрании ГМП датированы 1820–1850-ми годами. Это музейный источник, поэтому достоверность поднята до средней; с Селивановым (1830 — начало 1840-х) расхождение остаётся. Сафонова различает два начертания «С»: широкую «подковку» и узкий «крючок» с утолщением внизу.', 10, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 64 (лист скана n81); Табл. II, рис. 6–9 (лист скана n200); с. 63, «Заводъ Сафронова въ д. Короткой» (лист скана n80)', array['description', 'placement', 'years']::text[]),
+  ((select id from reference_sources where url = 'https://lermontovgallery.ru/spravochnik-antikvariata/zhivopisnyy-farfor-safronova/' order by created_at, id limit 1), 'раздел «Клейма завода Сафроновых», абзац 1; раздел «Клейма завода Сафроновых», после иллюстраций', array['description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://www.antiquariat.ru/brand/safronov_s_porcelain_factory/' order by created_at, id limit 1), 'лот «Чашка с блюдцем» (№ 55538) на странице завода', array['years', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://arhangelskoe.su/upload/iblock/13d/f58e6ubr4a1kwoa7zqb0gwcx7byyr1sc.pdf' order by created_at, id limit 1), 'с. 17–18, история завода (цитата из Т. Д. Карякиной, «Марки русского фарфора…», 1998, с. 131); с. 18, о марке завода; с. 19, о предметах завода в собрании ГМП', array['years', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи, с. 64 (лист скана n81) [description, placement]: «Марка на сафроновскихъ издѣліяхъ ставилась подглазурно синяго цвѣта „С“ съ особыми характерными утолщеніями на концахъ (Таб. II, 6—9).»
+— Фарфор и фаянс Российской империи, Табл. II, рис. 6–9 (лист скана n200) [description]: «6—9. Фабр. Сафронова въ д. Коротковой.»
+— Фарфор и фаянс Российской империи, с. 63, «Заводъ Сафронова въ д. Короткой» (лист скана n80) [years]: «Находился въ д. Короткой, Богородск. у. Былъ основанъ Антономъ Трофимовичемъ Сафроновымъ въ 1830 г. и существовалъ вѣроятно до начала 40-хъ годовъ.»
+— Живописный фарфор Сафронова: клейма, выпускаемая продукция, раздел «Клейма завода Сафроновых», абзац 1 [description, placement]: «Фарфоровые изделия завода Сафронова клеймили с помощью буквы «с». Это было синее подглазурное клеймо, которое ставили от руки.»
+— Живописный фарфор Сафронова: клейма, выпускаемая продукция, раздел «Клейма завода Сафроновых», абзац 1 [description]: «В период 1800-1825 гг. на именитой фабрике Гарднера буква G, которой клеймили гарднеровский фарфор, тоже приобрела крючкообразную форму.»
+— Живописный фарфор Сафронова: клейма, выпускаемая продукция, раздел «Клейма завода Сафроновых», абзац 1 [description]: «Во всяком случае, изделия, помеченные такой буквой-крючком, путают до сих пор.»
+— Живописный фарфор Сафронова: клейма, выпускаемая продукция, раздел «Клейма завода Сафроновых», после иллюстраций [description]: «Так как ее писали от руки, существует множество вариантов написания: округлой, прямоугольной, ломаной формы. Часто у буквы клейма присутствуют утолщения на концах.»
+— Завод Сафронова (Российская империя), лот «Чашка с блюдцем» (№ 55538) на странице завода [years, dating]: «Подглазурная синяя марка "С". 1820-1830-е годы.»
+— Фарфор завода Сафронова 1820–1830-х годов из собрания Государственного музея А. С. Пушкина // Архангельское. Материалы и исследования. Ч. II, с. 17–18, история завода (цитата из Т. Д. Карякиной, «Марки русского фарфора…», 1998, с. 131) [years]: ««Завод был основан мещанином Антоном Трофимовичем Сафроновым в 1814 году в деревне Короткой. После его смерти в 1851 году перешёл к павловопосадскому купцу Илье Абрамовичу Сафронову.»
+— Фарфор завода Сафронова 1820–1830-х годов из собрания Государственного музея А. С. Пушкина // Архангельское. Материалы и исследования. Ч. II, с. 18, о марке завода [description]: «марки завода Сафронова – кобальтовой подглазурной буквы «С»: в виде округлой широкой подковки и в виде узкого крючка с утолщением внизу.»
+— Фарфор завода Сафронова 1820–1830-х годов из собрания Государственного музея А. С. Пушкина // Архангельское. Материалы и исследования. Ч. II, с. 19, о предметах завода в собрании ГМП [years]: «Завод Сафронова представлен как тиражными предметами, имеющими близкие аналогии в других музейных собраниях, так и уникальными, неординарными, заказными изделиями 1820–1850-х годов.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1820–1850; источники проверяющего: arhangelskoe.su (И. Н. Сафонова, ГМП, по Т. Д. Карякиной), archive.org (Селиванов). Совпало с музейной датировкой: ГМП — изделия с синей «С» 1820–1850-х, завод с 1814 г., владелец умер в 1851 г. Расхождение с Селивановым (завод 1830 — начало 1840-х) — он, видимо, знал не всю историю завода. Поднято до medium.' from ins;
+
+-- Марка safronov/nadpis-safronova-ottiskom-1830-1850
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'safronov'), 'nadpis-safronova-ottiskom-1830-1850', 'Надпись «САФРОНОВА» оттиском в массе', 'САФРОНОВА', '«Сафронова» — фамилия владельца в родительном падеже: изделие (завода) Сафронова', 'SAFRONOVA', 'impressed'::mark_type,
+  '{}'::text[], array['text_only']::text[], 1830, 1850, '1830-е — 1840-е годы (условно)', true, 'low'::confidence_level,
+  'На дне изделия, вдавлено в массу до обжига печатными (не рукописными) буквами; обычно на тех же предметах, что и синяя подглазурная «С».', 'Слово «САФРОНОВА» прописными печатными буквами, вдавленное в сырую массу до обжига, поэтому надпись бесцветна и видна как углублённые буквы на дне. Селиванов пишет, что такую надпись ставили иногда, в дополнение к обычной синей «С», и приводит два примера (табл. II, рис. 6 и 7): на обоих над буквой «С» стоит строка «САФРОНОВА», на одном рядом ещё цифра. В отличие от рукописной «С», оттиск называет завод полностью, и именно он позволяет уверенно отличить вещь Сафронова от гарднеровской. Справочник «Лермонтов» относит такие оттиски к позднему периоду, когда завод стал узнаваемым.', 'Оттиск «САФРОНОВА» указывает на завод Сафронова и, по справочнику «Лермонтов», на его более поздний период; лет появления надписи ни один источник не называет. Условно — 1830-е — 1840-е годы: в эти годы Селиванов помещает работу завода, по которой описал марку.', null, 'Сама надпись с другими марками не путается, но рядом с ней стоит синяя «С», которую путают с гарднеровской «G»; оттиск «САФРОНОВА» как раз снимает этот вопрос.', 'Годы условные. Селиванов (1903) описывает оттиск без дат, а сам завод датирует 1830 — началом 1840-х; «Лермонтов» говорит лишь, что именные клейма появились позже, когда завод стал узнаваемым; верхняя граница 1850 — по сведениям о работе Сафроновых до 1850-х годов (Antiquariat.ru, «Лермонтов»). Вариант с вдавленной буквой «С» (упомянут только у «Лермонтова») отдельной маркой не выделен: подтверждения в надёжном источнике нет.', 20, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 64 (лист скана n81); Табл. II, рис. 6–9 (лист скана n200); с. 63, «Заводъ Сафронова въ д. Короткой» (лист скана n80)', array['description', 'placement', 'inscription', 'years']::text[]),
+  ((select id from reference_sources where url = 'https://lermontovgallery.ru/spravochnik-antikvariata/zhivopisnyy-farfor-safronova/' order by created_at, id limit 1), 'раздел «Клейма завода Сафроновых», последние абзацы; раздел «Клейма завода Сафроновых», подпись к иллюстрации', array['description', 'years', 'placement']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи, с. 64 (лист скана n81) [description, placement, inscription]: «Марку эту часто смѣшиваютъ съ гарднеровскимъ клеймомъ, но на тѣхъ же издѣліяхъ, кромѣ обычной синей марки, иногда дѣлалась вдавленная надпись печатными буквами: „Сафронова“ (Таб. II, 6 и 7).»
+— Фарфор и фаянс Российской империи, Табл. II, рис. 6–9 (лист скана n200) [description, inscription]: «6—9. Фабр. Сафронова въ д. Коротковой.»
+— Фарфор и фаянс Российской империи, с. 63, «Заводъ Сафронова въ д. Короткой» (лист скана n80) [years]: «Находился въ д. Короткой, Богородск. у. Былъ основанъ Антономъ Трофимовичемъ Сафроновымъ въ 1830 г. и существовалъ вѣроятно до начала 40-хъ годовъ.»
+— Живописный фарфор Сафронова: клейма, выпускаемая продукция, раздел «Клейма завода Сафроновых», последние абзацы [description, years]: «Так как со временем завод стал узнаваемым, клейма стали более индивидуальными. Теперь вместо размытой буквы «с» на фарфоре указывали, что он принадлежит Сафронову.»
+— Живописный фарфор Сафронова: клейма, выпускаемая продукция, раздел «Клейма завода Сафроновых», подпись к иллюстрации [placement]: «Такое клеймо делали вдавленным в массу.»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл отдельно (ставилась вместе с синей «С»); источники проверяющего: archive.org (Селиванов), arhangelskoe.su. Не подтверждено: оттиск «Сафронова» описывает только Селиванов, без годов; статья ГМП об именном оттиске не пишет (упоминает лишь цифры, вдавленные в тесто). Нижняя граница 1830 — по Селиванову, она спорна (ГМП: завод с 1814 г.).' from ins;
+
+-- ==== marks/ru/verbilki.json
+
+-- Фабрика verbilki
+
+insert into makers (slug, name_ru, kind, name_original, country_code, city, active_from, active_to, show_in_store)
+values ('verbilki', 'Дмитровский фарфоровый завод (Вербилки)', 'factory'::maker_kind, 'Дмитровский фарфоровый завод', 'RU', 'Вербилки', 1918, null, false)
+on conflict (slug) do nothing;
+
+update makers set name_original = coalesce(name_original, 'Дмитровский фарфоровый завод'), country_code = coalesce(country_code, 'RU'), city = coalesce(city, 'Вербилки'), active_from = coalesce(active_from, 1918) where slug = 'verbilki';
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Завод Гарднера. Историческая справка', null, null, 'Музеи Московского Кремля, «Коллекция онлайн»', 'https://collectiononline.kreml.ru/entity/AVTOR/648', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://collectiononline.kreml.ru/entity/AVTOR/648');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость» (виртуальная выставка)', null, null, 'Музей-заповедник «Кузнецкая крепость»', 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu/klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost.html', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu/klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost.html');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'СССР. Медаль. 200-летие Дмитровского фарфорового завода в Вербилках. 1966 г. (Государственный Эрмитаж, КПГЭ.1967-117/9)', null, null, 'Государственный каталог музейного фонда РФ (открытые данные Минкультуры) на exponat-online.ru', 'https://exponat-online.ru/exhibit/171595/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/171595/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Блюдце, клеймо «РСФСР НКМП Дмитровская» (Музей истории г. Балаково, БМКОФ 2636)', null, null, 'Государственный каталог музейного фонда РФ (открытые данные Минкультуры) на exponat-online.ru', 'https://exponat-online.ru/exhibit/14114293/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/14114293/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Чашка чайная, клеймо «РСФСР НКМП Дмитровская» (Музей истории г. Балаково, БМКОФ 2635)', null, null, 'Государственный каталог музейного фонда РФ (открытые данные Минкультуры) на exponat-online.ru', 'https://exponat-online.ru/exhibit/14114296/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/14114296/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Тарелка «КА», «ГЛАВФАРФОРФАЯНС. Дмитровский завод. Вербилки» (Волгоградский областной краеведческий музей, ВОКМ КП № 34334/47)', null, null, 'Государственный каталог музейного фонда РФ (открытые данные Минкультуры) на exponat-online.ru', 'https://exponat-online.ru/exhibit/13309966/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/13309966/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Тарелка фаянсовая с монограммой «КА» (Тверской государственный объединённый музей, ТГОМ ОКМ КП-3082/1)', null, null, 'Государственный каталог музейного фонда РФ (открытые данные Минкультуры) на exponat-online.ru', 'https://exponat-online.ru/exhibit/12593016/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/12593016/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Тарелка столовая глубокая «РСФСР ММП Дмитровский фарфоровый завод Вербилки» (краеведческий музей г. Похвистнево, ПКМ КОФ-6386/7)', null, null, 'Государственный каталог музейного фонда РФ (открытые данные Минкультуры) на exponat-online.ru', 'https://exponat-online.ru/exhibit/7797131/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/7797131/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Скульптура «Юная балерина», клеймо «ДФЗ. Вербилки» (Музей истории Екатеринбурга, МИЕ 11844)', null, null, 'Государственный каталог музейного фонда РФ (открытые данные Минкультуры) на exponat-online.ru', 'https://exponat-online.ru/exhibit/4610454/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/4610454/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Тарелка столовая глубокая Дмитровского фарфорового завода (Верхнетагильский историко-краеведческий музей, ВТМ 10608)', null, null, 'Государственный каталог музейного фонда РФ (открытые данные Минкультуры) на exponat-online.ru', 'https://exponat-online.ru/exhibit/2098559/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/2098559/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Эмблема ДФЗ «Голова лося» (Талдомский районный историко-литературный музей, ТИЛМ КП-58)', null, null, 'Государственный каталог музейного фонда РФ (открытые данные Минкультуры) на exponat-online.ru', 'https://exponat-online.ru/exhibit/2149626/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/2149626/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Клейма. Дмитровский фарфоровый завод (Вербилки)', null, null, 'Антикварный салон «СОВ-АРТ»', 'https://sov-art.ru/spravochnik-antikvara/klejma/dmitrovskiy-farforovyy-zavod-verbilki', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/klejma/dmitrovskiy-farforovyy-zavod-verbilki');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Фарфор Гарднер Ф.Я. с 1766: история, клейма, продукция', null, null, 'Антикварный салон «ГраффАнтик»', 'https://graffantik.ru/spravochnik/zavod-gardnera-f-ya-s-1766/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://graffantik.ru/spravochnik/zavod-gardnera-f-ya-s-1766/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Фарфор, фаянс, керамика: Дмитровский фарфоровый завод (Вербилки), справка о заводе', null, null, 'Антикварный салон UpDown', 'https://updown.ru/items/crockery/author/7/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://updown.ru/items/crockery/author/7/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Вербилки: история фарфора', null, null, 'Монетник.ру', 'https://www.monetnik.ru/obuchenie/antikvariat/verbilki-farfor-istoriya/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.monetnik.ru/obuchenie/antikvariat/verbilki-farfor-istoriya/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Чайничек. Клеймо «Дмитровская госфабрика в Вербилках. Б.Гарднер». 1918-1923 гг. (инв. Э 919)', null, null, 'Музей Абинского района (данные Госкаталога в зеркале exponat-online.ru)', 'https://exponat-online.ru/exhibit/172351/', 'museum'::source_kind, 'primary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/172351/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Чашка из чайного сервиза. Дмитровская фабрика в Вербилках. 1927-1931 гг.', null, null, 'Историко-культурный музей-заповедник «Коломенский Кремль» (данные Госкаталога в зеркале exponat-online.ru)', 'https://exponat-online.ru/exhibit/6333205/', 'museum'::source_kind, 'primary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/6333205/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Чайник заварочный с деколью «28 августа 1949 г. День шахтера». Дмитровский фарфоровый завод', null, null, 'Прокопьевский городской краеведческий музей (данные Госкаталога в зеркале exponat-online.ru)', 'https://exponat-online.ru/exhibit/11195785/', 'museum'::source_kind, 'primary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/11195785/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Бокал «Статен телом, а хорош ли делом?». Дмитровский фарфоровый завод, 1970-80-е гг.', null, null, 'Кстовский историко-краеведческий музей (данные Госкаталога в зеркале exponat-online.ru)', 'https://exponat-online.ru/exhibit/4742809/', 'museum'::source_kind, 'primary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/4742809/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select '«Young Pioneer Skier», Dmitrovo Porcelain Factory, 1954 — описание лота со ссылкой на Nasonova et al., Marks on Soviet Porcelain, Faience, and Majolica, 1917–1991, vol. 1', null, null, 'Collect Russia (Atlantic Crossroads, Inc.), антикварный дилер', 'https://www.collectrussia.com/DISPITEM.HTM?ITEM=39754', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.collectrussia.com/DISPITEM.HTM?ITEM=39754');
+
+with ins as (
+insert into maker_reference_texts (maker_id, body_ru) select (select id from makers where slug = 'verbilki'), '## Наследник Гарднера и Кузнецовых
+Дмитровский фарфоровый завод работает на том же месте, что и завод Франца Гарднера, основанный в 1766 году в селе Вербилки Дмитровского уезда. В 1892 году последняя владелица, Елизавета Николаевна Гарднер, продала завод М. С. Кузнецову, и до 1917 года он входил в Товарищество Кузнецова. Марки этих двух периодов описаны на страницах фабрик Гарднера и Товарищества М. С. Кузнецова: в Вербилках Кузнецов продолжал ставить гарднеровские марки, а литеры «Д. Ф.» на кузнецовских марках большинство источников читает как «Дмитровская фабрика».
+
+## Национализация и 1920-е годы
+После революции завод национализировали; по справке Музеев Московского Кремля, с 1918 года он носит название Дмитровского фарфорового завода. В первые годы название на марках менялось: антикварные справочники называют «Дмитровскую государственную фабрику в Вербилках» с упоминанием Б. Гарднера (1918–1921), затем просто госфабрику (1921–1923), а во второй половине 1920-х завод входил в трест «Фарфортрест». Музей-заповедник «Кузнецкая крепость» пишет, что в советское время завод выпускал прежде всего массовый фарфор, а в 1920-х — первой половине 1930-х годов разрабатывал новые формы и рисунки на производственную тему.
+
+## 1930–1950-е годы
+С 1934 года при заводе работала художественная лаборатория. В 1936–1937 годах художники пробовали переносить на фарфор приёмы хохломской росписи и палехской миниатюры. Война прервала эту работу; к новым образцам вернулись во второй половине 1940-х годов. Ведомство, которому подчинялся завод, отражено в марках: Наркомат, а затем Министерство местной промышленности РСФСР, главк «Главфарфорфаянс». С середины 1950-х на марке стоит короткое «ДФЗ».
+
+## Вторая половина XX века
+В 1958 году фарфор завода получил серебряную медаль на Всемирной выставке в Брюсселе. В 1966 году отмечали 200-летие завода — к юбилею выпустили памятную медаль, она хранится в Эрмитаже. С 1965 года знаком завода стала голова лося с буквой «В» на шее.
+
+## После 1991 года
+В 1991 году работники выкупили предприятие и назвали его «Фарфор Вербилок»; в 1995 году появилось дочернее общество «Промыслы Вербилок». В конце 1990-х, чтобы пережить кризис, завод стал воссоздавать исторические образцы. Сейчас предприятие работает под названиями «Фарфор Вербилок» и «Мануфактура Гарднеръ в Вербилках».'
+where (select id from makers where slug = 'verbilki') is not null on conflict (maker_id) do nothing
+returning maker_id)
+insert into maker_sources (maker_id, source_id, locator, supports)
+select ins.maker_id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://collectiononline.kreml.ru/entity/AVTOR/648' order by created_at, id limit 1), 'историческая справка о заводе Гарднера; историческая справка о заводе Гарднера, последний абзац', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu/klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost.html' order by created_at, id limit 1), 'раздел «Клейма Дмитровского фарфорового завода», вступление; раздел «Клейма Дмитровского фарфорового завода», после описания КП 2346; раздел «Клейма Дмитровского фарфорового завода», заключение; раздел «Клейма Дмитровского фарфорового завода», о знаке лося', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://updown.ru/items/crockery/author/7/' order by created_at, id limit 1), 'справка о заводе, список названий по периодам', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://www.monetnik.ru/obuchenie/antikvariat/verbilki-farfor-istoriya/' order by created_at, id limit 1), 'раздел «Дмитровский фарфоровый завод (Вербилки)»; раздел «Дмитровский фарфоровый завод (Вербилки)», 1950–1960-е годы; раздел «Вербилки. Завод фарфора в наши дни»', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/171595/' order by created_at, id limit 1), 'название предмета', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://graffantik.ru/spravochnik/zavod-gardnera-f-ya-s-1766/' order by created_at, id limit 1), 'раздел «Советский период — Дмитровский фарфоровый завод»', array['history']::text[])
+) as v (source_id, locator, supports)
+on conflict (maker_id, source_id) do nothing;
+
+-- Марка verbilki/dmitrovskaya-gosfabrika-b-gardner-1919-1921
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'verbilki'), 'dmitrovskaya-gosfabrika-b-gardner-1919-1921', 'Герб РСФСР над овалом «Дмитровская госфаб. Б. Гарднер в Вербилках»', 'Дмитровская госфаб. Б. Гарднер в Вербилках', null, 'Dmitrovskaya gosfab. B. Gardner v Verbilkakh', null,
+  '{}'::text[], array['hammer_sickle', 'star', 'wreath']::text[], 1919, 1921, 'около 1918 — 1921', true, 'medium'::confidence_level,
+  null, 'Одна из первых марок национализированного завода. Наверху — ранний советский герб: серп и молот в лучах, венок из колосьев и пятиконечная звезда. Под ним овал, по верхней дуге которого идёт «Дмитровская госфаб.», по нижней — «в Вербилках», а в середине на плашке — «Б. Гарднер», имя прежней фабрики. Композиция повторяет дореволюционную марку с орлом над овалом, но орла сменил герб. От следующей марки 1921–1923 годов её отличают герб в венке и имя Гарднера в центре.', 'Герб в венке над овалом с именем «Б. Гарднер» указывает на первые годы после национализации — примерно 1918–1921. Если в овале вместо Гарднера стоит «Фарфортрест» или у овала нет имени, предмет моложе.', null, null, 'Годы известны только по антикварным справочникам: «СОВ-АРТ» подписывает рисунок марки «1919-1921 гг.», UpDown относит название «Дмитровская государственная фабрика в Вербилках. Б. Гарднер» к 1918–1921 годам. Музейного подтверждения не найдено. Нижняя граница расходится (1918 или 1919). Независимая проверка: музей Абинского района датирует чайничек с этим клеймом (серп и молот в колосьях, «Дмитровская госфабрика в Вербилках. Б.Гарднер») 1918–1923 годами — шире, чем у справочников (1919–1921). Справочники и музей не противоречат друг другу, но границы у них разные; достоверность повышена до средней.', 10, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/klejma/dmitrovskiy-farforovyy-zavod-verbilki' order by created_at, id limit 1), 'рисунок марки № 3 в ряду (файл dmitrovskiy-farforovyy-zavod-verbilki(40).jpg), подпись', array['years', 'description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://updown.ru/items/crockery/author/7/' order by created_at, id limit 1), 'справка о заводе, список названий по периодам', array['years', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/172351/' order by created_at, id limit 1), 'название предмета; описание предмета (клеймо)', array['years', 'inscription']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма. Дмитровский фарфоровый завод (Вербилки), рисунок марки № 3 в ряду (файл dmitrovskiy-farforovyy-zavod-verbilki(40).jpg), подпись [years, description, inscription]: «1919-1921 гг.»
+— Фарфор, фаянс, керамика: Дмитровский фарфоровый завод (Вербилки), справка о заводе, справка о заводе, список названий по периодам [years, inscription]: «Дмитровская фабрика бывш. Кузнецова и Дмитровская государственная фабрика в Вербилках. Б. Гарднер - 1918-1921 года»
+— Чайничек. Клеймо «Дмитровская госфабрика в Вербилках. Б.Гарднер». 1918-1923 гг. (инв. Э 919), название предмета [years]: «Чайничек. Клеймо «Дмитровская госфабрика в Вербилках. Б.Гарднер». 1918-1923 гг»
+— Чайничек. Клеймо «Дмитровская госфабрика в Вербилках. Б.Гарднер». 1918-1923 гг. (инв. Э 919), описание предмета (клеймо) [years, inscription]: «На донной части клеймо с изображением серпа и молота в обрамлении колосьев и  надпись: «Дмитровская госфабрика в Вербилках. Б.Гарднер»»
+
+Проверка: Независимая проверка годов (2026-12-08): 1918–1923; источники проверяющего: exponat-online.ru (Музей Абинского района, Госкаталог). Совпало по существу: музейный предмет с этим клеймом датирован 1918–1923, справочники дают 1919–1921 внутри этого интервала; точные границы не установлены.' from ins;
+
+-- Марка verbilki/dmitrovskaya-gosfabrika-v-verbilkakh-serp-i-molot-1921-1923
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'verbilki'), 'dmitrovskaya-gosfabrika-v-verbilkakh-serp-i-molot-1921-1923', 'Серп и молот над надписью «Дмитровская госфабрика в Вербилках»', 'Дмитровская госфабрика в Вербилках', null, 'Dmitrovskaya gosfabrika v Verbilkakh', null,
+  '{}'::text[], array['hammer_sickle', 'star']::text[], 1921, 1923, '1921 — 1923', false, 'low'::confidence_level,
+  null, 'Короткая марка начала 1920-х годов без герба и овала. Вверху — крупные серп и молот, под ними дугой «Дмитровская», ниже прямой строкой «госфабрика» между двумя маленькими звёздочками и снова дугой «в Вербилках». Имени Гарднера в марке уже нет, а название треста ещё не появилось. По сравнению с марками 1919–1921 и 1924–1930 годов она самая простая: только эмблема и название фабрики с местом.', 'Серп и молот над словами «Дмитровская госфабрика в Вербилках», без герба и без названия треста, — признак 1921–1923 годов. Появление в марке «Фарфортреста» или «Центрофарфортреста» означает уже середину 1920-х.', null, null, 'Годы — только по антикварным справочникам: подпись к рисунку у «СОВ-АРТ» и название «Дмитровская государственная фабрика в Вербилках - 1921-1923» у UpDown; они согласны, но оба вторичны. Музейного подтверждения не найдено.', 20, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/klejma/dmitrovskiy-farforovyy-zavod-verbilki' order by created_at, id limit 1), 'рисунок марки № 6 в ряду (файл dmitrovskiy-farforovyy-zavod-verbilki(43).jpg), подпись', array['years', 'description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://updown.ru/items/crockery/author/7/' order by created_at, id limit 1), 'справка о заводе, список названий по периодам', array['years', 'inscription']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма. Дмитровский фарфоровый завод (Вербилки), рисунок марки № 6 в ряду (файл dmitrovskiy-farforovyy-zavod-verbilki(43).jpg), подпись [years, description, inscription]: «1921-1923 гг.»
+— Фарфор, фаянс, керамика: Дмитровский фарфоровый завод (Вербилки), справка о заводе, справка о заводе, список названий по периодам [years, inscription]: «Дмитровская государственная фабрика в Вербилках - 1921-1923 года»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: —. Своего источника не нашёл: вариант без «Б. Гарднер» мне попадался только в составе клейма Абинского музея (1918–1923). Годы остаются по справочникам.' from ins;
+
+-- Марка verbilki/gerb-nad-ovalom-farfortrest-1924-1931
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'verbilki'), 'gerb-nad-ovalom-farfortrest-1924-1931', 'Герб над овалом с названием фабрики и треста (Фарфортрест, Центрофарфортрест, Росстекло-фарфор)', null, null, null, null,
+  '{}'::text[], array['hammer_sickle', 'star', 'wreath']::text[], 1924, 1931, 'середина 1920-х — 1931', true, 'low'::confidence_level,
+  null, 'Группа марок, когда завод входил в фарфоровые тресты. Сверху — герб в венке из колосьев со звездой; в центре герба у поздних вариантов изображён чайник или чашка с серпом и молотом. Ниже — овал с названием фабрики и словами «в Вербилках». Название треста стоит либо в самом овале («Фарфортрест»), либо дугой под гербом с подписью «Москва» («Центрофарфортрест», затем «Росстекло-фарфор»). Экспортные варианты дополнены надписью арабским письмом. Схема «эмблема над овалом» унаследована от дореволюционной марки с орлом.', 'По названию треста можно уточнить время: «Фарфортрест» в овале — около 1924–1927, «Центрофарфортрест. Москва» — 1926–1930, «Росстекло-фарфор. Москва» — 1930–1931 (по подписям антикварного справочника). Сама схема с гербом над овалом относится к 1920-м — самому началу 1930-х.', null, null, 'Музей «Кузнецкая крепость» описывает такую марку как первую советскую марку заводов Фарфортреста, но без годов. Годы вариантов — только «СОВ-АРТ»: Фарфортрест 1924–1927 (экспортная), Центрофарфортрест 1926–1930, Росстекло-фарфор 1930–1931. Точные надписи в овале по рисункам читаются не полностью, поэтому inscription_text не заполнен.', 30, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu/klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost.html' order by created_at, id limit 1), 'раздел «Клейма Дмитровского фарфорового завода», вступление', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/klejma/dmitrovskiy-farforovyy-zavod-verbilki' order by created_at, id limit 1), 'рисунок марки «Фарфортрест» (файл dmitrovskiy-farforovyy-zavod-verbilki(44).jpg), подпись; рисунок марки «Центрофарфортрест. Москва» (файл dmitrovskiy-farforovyy-zavod-verbilki(46).jpg), подпись; рисунок марки «Росстекло-фарфор. Москва» (файл dmitrovskiy-farforovyy-zavod-verbilki(49).jpg), подпись', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://graffantik.ru/spravochnik/zavod-gardnera-f-ya-s-1766/' order by created_at, id limit 1), 'раздел «Клейма … советского периода 1917-1940 года»', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость» (виртуальная выставка), раздел «Клейма Дмитровского фарфорового завода», вступление [description]: «Первые советские клейма созданы на основе дореволюционных с заменой двуглавого орла на герб СССР – такова марка заводов объединения Фарфортрест, в который входил и Дмитровский.»
+— Клейма. Дмитровский фарфоровый завод (Вербилки), рисунок марки «Фарфортрест» (файл dmitrovskiy-farforovyy-zavod-verbilki(44).jpg), подпись [years, description]: «1924 - 1927 гг. Экспортная марка.»
+— Клейма. Дмитровский фарфоровый завод (Вербилки), рисунок марки «Центрофарфортрест. Москва» (файл dmitrovskiy-farforovyy-zavod-verbilki(46).jpg), подпись [years, description]: «1926 - 1930 гг.»
+— Клейма. Дмитровский фарфоровый завод (Вербилки), рисунок марки «Росстекло-фарфор. Москва» (файл dmitrovskiy-farforovyy-zavod-verbilki(49).jpg), подпись [years, description]: «1930-1931 гг.»
+— Фарфор Гарднер Ф.Я. с 1766: история, клейма, продукция, раздел «Клейма … советского периода 1917-1940 года» [description]: «Итогом национализации стало не только переименование в Дмитровский фарфоровый завод, но и смена клейм завода. На клеймах стали изображать герб СССР, либо отдельные его части и название завода.»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: —. Своего источника по годам трестовых клейм не нашёл.' from ins;
+
+-- Марка verbilki/dmitrovskaya-st-verbilki-sev-zhd-1927-1931
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'verbilki'), 'dmitrovskaya-st-verbilki-sev-zhd-1927-1931', 'Серп и молот со звездой в круге «Дмитровская ст. Вербилки Сев. ж. д.»', 'Дмитровская ст. Вербилки Сев. ж. д.', null, 'Dmitrovskaya st. Verbilki Sev. zh. d.', 'stamp'::mark_type,
+  array['blue']::text[], array['hammer_sickle', 'star']::text[], 1927, 1931, '1927 — 1931', false, 'high'::confidence_level,
+  null, 'Круглая печатная марка синего цвета. В центре — пятиконечная звезда над серпом и молотом (в музейном экземпляре там же аббревиатура «Центрофарфортреста»), по окружности идёт адрес: «Дмитровская ст. Вербилки Сев. ж. д.», то есть станция Вербилки Северной железной дороги. В отличие от трестовских марок с гербом над овалом здесь нет ни венка, ни овала: название фабрики стоит по кругу вокруг эмблемы. Это переход от гербовых марок 1920-х к круглым маркам 1930-х с чайником.', 'Круглая марка с серпом, молотом и звездой и с адресом «ст. Вербилки Сев. ж. д.» по окружности датируется концом 1920-х — началом 1930-х годов: музей даёт 1927–1931, антикварный справочник подписывает рисунок 1930 годом. Если в центре круга изображён чайник, а по кругу стоит «РСФСР НКМП», предмет уже 1934 года или позже.', null, null, '«Кузнецкая крепость» (КП 2342, 2343): 1927–1931; «СОВ-АРТ» подписывает рисунок той же марки «1930 г.» — внутри музейного интервала, противоречия нет, но и подтверждения всего интервала тоже. В музейном описании в центре упомянута аббревиатура Центрфарфортреста; на рисунке «СОВ-АРТ» её нет — возможно, это разные варианты. Независимая проверка: Коломенский Кремль датирует чашку с этой маркой (серп, молот, звезда, буквы «ФЦФТ», «Дмитровская ст. Вербилки сев. ж. д.») тоже 1927–1931 годами — это второй музей, независимый от «Кузнецкой крепости».', 40, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu/klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost.html' order by created_at, id limit 1), 'чайная пара «Анютины глазки», КП 2342, 2343', array['years', 'description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/klejma/dmitrovskiy-farforovyy-zavod-verbilki' order by created_at, id limit 1), 'рисунок марки (файл dmitrovskiy-farforovyy-zavod-verbilki(45).jpg), подпись', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/6333205/' order by created_at, id limit 1), 'описание предмета (марка и датировка)', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость» (виртуальная выставка), чайная пара «Анютины глазки», КП 2342, 2343 [years, description, inscription]: «Клеймо синее печатное круглое. В центре серп, молот, пятиконечная звезда, аббревиатура названия Центрфарфортрест, по окружности надпись «Дмитровская/ ст.Вербилки /Сев.жд». Датировка по клейму 1927-1931 гг.»
+— Клейма. Дмитровский фарфоровый завод (Вербилки), рисунок марки (файл dmitrovskiy-farforovyy-zavod-verbilki(45).jpg), подпись [years]: «1930 г.»
+— Чашка из чайного сервиза. Дмитровская фабрика в Вербилках. 1927-1931 гг., описание предмета (марка и датировка) [years]: «На дне марка синяя надглазурная штампом: изображения серпа, молота, звезды, буквы Ф, Ц, Ф, Т, надпись «Дмитровская ст.Вербилки сев.ж.д.». Дмитровская фабрика в Вербилках. Московская губерния, ст. Вербилки. 1927-1931 гг.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1927–1931; источники проверяющего: exponat-online.ru (Коломенский Кремль, Госкаталог). Совпало: второй музей даёт тот же интервал 1927–1931, что и «Кузнецкая крепость».' from ins;
+
+-- Марка verbilki/rsfsr-nkmp-dmitrovskaya-chaynik-1934-1946
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'verbilki'), 'rsfsr-nkmp-dmitrovskaya-chaynik-1934-1946', 'Чайник с серпом и молотом в круге «РСФСР ★ НКМП Дмитровская ст. Вербилки»', 'РСФСР НКМП Дмитровская ст. Вербилки', 'РСФСР, Народный комиссариат местной промышленности, Дмитровская (фабрика), станция Вербилки', 'RSFSR NKMP Dmitrovskaya st. Verbilki', 'stamp'::mark_type,
+  array['blue', 'red', 'green']::text[], array['hammer_sickle', 'star']::text[], 1934, 1946, '1934 — 1940-е', true, 'medium'::confidence_level,
+  null, 'Круглая печатная марка: в центральном круге нарисован чайник с серпом и молотом на боку, по кольцу вокруг — «РСФСР ★ НКМП» вверху и «Дмитровская» внизу, под кругом дугой «ст. Вербилки». Иногда над кругом стоит сортовой знак (в музейном экземпляре — «Т 2»). Встречается синей, красной и зелёной: в одном музейном комплекте блюдце с красной маркой и чашка с зелёной. НКМП — Наркомат местной промышленности РСФСР, которому тогда подчинялся завод. От предыдущей круглой марки её отличает чайник в центре и название ведомства.', 'Чайник в круге и аббревиатура «НКМП» указывают на середину 1930-х — 1940-е годы. Музей датирует такую марку 1934–1946, антикварный справочник — 1934 — концом 1930-х. Похожая марка с «ММП» вместо «НКМП» и словом «Дмитровский» — уже послевоенная.', null, null, '«Кузнецкая крепость» (КП 2346): 1934–1946 («можно датировать»); «СОВ-АРТ»: «1934 - кон. 1930-х гг.». Нижняя граница совпадает, верхняя расходится: по «СОВ-АРТ» с 1936 года её сменяет марка «Главфарфорфаянс». Цвета: синий — «Кузнецкая крепость», красный и зелёный — Музей истории г. Балаково (БМКОФ 2636, 2635).', 50, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu/klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost.html' order by created_at, id limit 1), 'чашка чайная с цветочным декором, КП 2346', array['years', 'description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/klejma/dmitrovskiy-farforovyy-zavod-verbilki' order by created_at, id limit 1), 'рисунок марки (файл dmitrovskiy-farforovyy-zavod-verbilki(54).jpg), подпись', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/14114293/' order by created_at, id limit 1), 'название предмета', array['description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/14114296/' order by created_at, id limit 1), 'название предмета', array['description', 'inscription']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость» (виртуальная выставка), чашка чайная с цветочным декором, КП 2346 [years, description, inscription]: «Клеймо круглое, печатное синего цвета: в центральном круге изображение чайника с серпом и молотом, вокруг него надпись «РСФСР/НКМП/Дмитровская». Вверху над окружностью «Т 2», внизу под окружностью «стВербилки». Подобное клеймо можно датировать 1934-1946 гг.»
+— Клейма. Дмитровский фарфоровый завод (Вербилки), рисунок марки (файл dmitrovskiy-farforovyy-zavod-verbilki(54).jpg), подпись [years]: «1934 - кон. 1930-х гг.»
+— Блюдце, клеймо «РСФСР НКМП Дмитровская» (Музей истории г. Балаково, БМКОФ 2636), название предмета [description, inscription]: «Блюдце из белого фарфора декорировано мелкими цветами сиреневого цвета, клеймо красного цвета: «РСФСР НКМП Дмитровская»»
+— Чашка чайная, клеймо «РСФСР НКМП Дмитровская» (Музей истории г. Балаково, БМКОФ 2635), название предмета [description, inscription]: «Чашка чайная из белого фарфора, декорирована мелкими цветами сиреневого цвета, клеймо зеленого цвета: «РСФСР НКМП Дмитровская»»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: —. Своего источника не нашёл; годы остаются по «Кузнецкой крепости» и «СОВ-АРТ».' from ins;
+
+-- Марка verbilki/glavfarforfayans-nkmp-dmitrovskiy-zavod-1936-1946
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'verbilki'), 'glavfarforfayans-nkmp-dmitrovskiy-zavod-1936-1946', '«Главфарфорфаянс НКМП РСФСР. Дмитровский з-д. Вербилки»', 'Главфарфорфаянс НКМП РСФСР Дмитровский з-д Вербилки', 'Главное управление фарфоро-фаянсовой промышленности Наркомата местной промышленности РСФСР, Дмитровский завод, Вербилки', 'Glavfarforfayans NKMP RSFSR Dmitrovskiy z-d Verbilki', null,
+  '{}'::text[], '{}'::text[], 1936, 1946, 'вторая половина 1930-х — 1946', true, 'medium'::confidence_level,
+  null, 'Марка главка, объединявшего фарфоровые и фаянсовые заводы местной промышленности. В середине — ваза или кубок на фоне языков пламени, по ленте под ним «Главфарфорфаянс», ниже на плашке «НКМП РСФСР» и две строки: «Дмитровский з-д» и «Вербилки». Название главка в марке общее, поэтому завод определяют по строке «Дмитровский з-д»; фабрика здесь уже названа заводом, а не «Дмитровской фабрикой», как в марке с чайником 1930-х.', 'Марка с «Главфарфорфаянсом» и «Дмитровским з-дом» указывает на вторую половину 1930-х — первую половину 1940-х годов. Музеи датируют предметы с ней 1930-ми — началом 1940-х (Тверь) и 1940–1946 годами (Волгоград); антикварный справочник даёт марке 1936–1946.', null, null, 'Годы марки — «СОВ-АРТ» (1936–1946). Музеи датируют предметы с этой маркой: Волгоградский краеведческий — 1940–1946, Тверской объединённый — «1930-нач. 1940 гг». Музейные даты не противоречат интервалу, но относятся к предметам, а не к марке. Цвет марки в источниках не назван.', 60, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/klejma/dmitrovskiy-farforovyy-zavod-verbilki' order by created_at, id limit 1), 'рисунок марки (файл dmitrovskiy-farforovyy-zavod-verbilki(59).jpg), подпись', array['years', 'description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/13309966/' order by created_at, id limit 1), 'название предмета', array['years', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/12593016/' order by created_at, id limit 1), 'название предмета', array['years', 'inscription']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма. Дмитровский фарфоровый завод (Вербилки), рисунок марки (файл dmitrovskiy-farforovyy-zavod-verbilki(59).jpg), подпись [years, description, inscription]: «1936 - 1946 гг.»
+— Тарелка «КА», «ГЛАВФАРФОРФАЯНС. Дмитровский завод. Вербилки» (Волгоградский областной краеведческий музей, ВОКМ КП № 34334/47), название предмета [years, inscription]: «Тарелка «КА» орнамент красного цвета. «ГЛАВФАРФОРФАЯНС. Дмитровский завод. Вербилки». Вербилки. 1940-1946 гг»
+— Тарелка фаянсовая с монограммой «КА» (Тверской государственный объединённый музей, ТГОМ ОКМ КП-3082/1), название предмета [years, inscription]: «Тарелка фаянсовая с монограммой «КА» (Красная Армия) и эмблемой Красной Армии-красная звезда с серпом и молотом. Главфарфорфаянс НКМП РСФСР. Дмитровский завод, Вербилки. 1930-нач. 1940 гг»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: —. Своего источника не нашёл.' from ins;
+
+-- Марка verbilki/rsfsr-mmp-dmitrovskiy-chaynik-1946-1957
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'verbilki'), 'rsfsr-mmp-dmitrovskiy-chaynik-1946-1957', 'Чайник с серпом и молотом в круге «РСФСР ★ ММП Дмитровский ст. Вербилки»', 'РСФСР ММП Дмитровский ст. Вербилки', 'РСФСР, Министерство местной промышленности, Дмитровский (завод), станция Вербилки', 'RSFSR MMP Dmitrovskiy st. Verbilki', null,
+  '{}'::text[], array['hammer_sickle', 'star']::text[], 1946, 1957, '1946 — 1957', false, 'low'::confidence_level,
+  null, 'Послевоенный вариант круглой марки с чайником. Рисунок почти тот же, что у марки 1930-х: чайник с серпом и молотом в центральном круге, по кольцу «РСФСР ★ ММП» и «Дмитровский», под кругом дугой «ст. Вербилки». Отличий два: вместо наркомата (НКМП) стоит министерство (ММП), а название фабрики дано в мужском роде — «Дмитровский» (завод), а не «Дмитровская» (фабрика). По этим двум словам её и отличают от довоенной марки.', 'Если в круглой марке с чайником стоит «ММП» и «Дмитровский», предмет сделан примерно в 1946–1957 годах. С середины 1950-х её сменила короткая марка «ДФЗ Вербилки».', null, null, 'Годы — только «СОВ-АРТ» (1946–1957). Надпись «РСФСР ММП Дмитровский фарфоровый завод Вербилки» подтверждает музейная запись (Похвистнево, ПКМ КОФ-6386/7, без даты). «ГраффАнтик» относит марки с изображением продукции к 1940–1954 годам — расходится в границах. Начало периода у «СОВ-АРТ» совпадает с конечной датой марки «Главфарфорфаянс НКМП». Независимая проверка: в Прокопьевском музее есть чайник с клеймом «Дмитровский, ст. Вербилки» и деколью к Дню шахтёра 1949 года — предмет попадает в интервал 1946–1957, но музей не уточняет, тот ли это вариант (ММП) и где границы периода.', 70, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/klejma/dmitrovskiy-farforovyy-zavod-verbilki' order by created_at, id limit 1), 'рисунок марки (файл dmitrovskiy-farforovyy-zavod-verbilki(60).jpg), подпись', array['years', 'description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/7797131/' order by created_at, id limit 1), 'название предмета', array['inscription']::text[]),
+  ((select id from reference_sources where url = 'https://graffantik.ru/spravochnik/zavod-gardnera-f-ya-s-1766/' order by created_at, id limit 1), 'раздел «Клейма … советского периода 1940-1954 года»', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/11195785/' order by created_at, id limit 1), 'описание предмета', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма. Дмитровский фарфоровый завод (Вербилки), рисунок марки (файл dmitrovskiy-farforovyy-zavod-verbilki(60).jpg), подпись [years, description, inscription]: «1946 - 1957 гг.»
+— Тарелка столовая глубокая «РСФСР ММП Дмитровский фарфоровый завод Вербилки» (краеведческий музей г. Похвистнево, ПКМ КОФ-6386/7), название предмета [inscription]: «Тарелка столовая глубокая "РСФСР ММП Дмитровский фарфоровый завод Вербилки"»
+— Фарфор Гарднер Ф.Я. с 1766: история, клейма, продукция, раздел «Клейма … советского периода 1940-1954 года» [years, description]: «Вместо герба на клейме изображают фарфоровую продукцию.»
+— Чайник заварочный с деколью «28 августа 1949 г. День шахтера». Дмитровский фарфоровый завод, описание предмета [years]: «Чайник белого цвета с деколью "28 августа 1949 г. День шахтера". На дне клеймо "Дмитровский, ст. Вербилки".»
+
+Проверка: Независимая проверка годов (2026-12-08): 1949 (датированный предмет); источники проверяющего: exponat-online.ru (Прокопьевский музей, Госкаталог). Не противоречит: предмет 1949 г. с клеймом «Дмитровский, ст. Вербилки» внутри интервала; границ периода сам не нашёл, достоверность не меняю.' from ins;
+
+-- Марка verbilki/dfz-verbilki-1954-1965
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'verbilki'), 'dfz-verbilki-1954-1965', 'Литеры «ДФЗ» столбиком над дугой «Вербилки»', 'ДФЗ Вербилки', 'Дмитровский фарфоровый завод, Вербилки', 'DFZ Verbilki', 'stamp'::mark_type,
+  array['red', 'green']::text[], array['monogram']::text[], 1954, 1965, '1954 — середина 1960-х', true, 'medium'::confidence_level,
+  'На дне предмета («в основании», «на дне чашки» — по музейным описаниям).', 'Короткая марка без ведомственных надписей: буквы «Д», «Ф» и «З» поставлены друг под другом в узкий столбик, под ними полукругом слово «Вербилки». В одном из вариантов по сторонам столбика стоят две звёздочки, в экспортном варианте ниже добавлено «Сделано в СССР». Встречается красной и зелёной; на фаянсовой тарелке в Верхнетагильском музее зелёная марка описана как подглазурная. По сравнению с круглыми марками с чайником это резкое упрощение: остались только сокращённое имя завода и место.', 'Столбик «ДФЗ» над словом «Вербилки» — признак середины 1950-х — середины 1960-х годов. Музей «Кузнецкая крепость» и «ГраффАнтик» дают 1954–1965; антикварный справочник «СОВ-АРТ» продлевает марку до 1970 года. Голова лося вместо литер означает 1965 год и позже.', null, null, '1954–1965: «Кузнецкая крепость» (КП 2700, 2701) и «ГраффАнтик»; «СОВ-АРТ»: 1954–1970 (и вариант со звёздами, и вариант «Сделано в СССР»). Цвет: красный — «Кузнецкая крепость», зелёный — Музей истории Екатеринбурга (МИЕ 11844, предмет 1950–1960-х) и Верхнетагильский музей (ВТМ 10608, «зеленой краской (подглазурно)»). Независимая проверка: справочник Насоновой (цитата у дилера Collect Russia, знак № 183) даёт 1954–1970, как «СОВ-АРТ»; конец периода по-прежнему расходится (1965 у «Кузнецкой крепости» и «ГраффАнтик»).', 80, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu/klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost.html' order by created_at, id limit 1), 'чайная пара на чёрном фоне, КП 2700, 2701', array['years', 'description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://graffantik.ru/spravochnik/zavod-gardnera-f-ya-s-1766/' order by created_at, id limit 1), 'раздел «Клейма … советского периода 1954-1965 года»', array['years', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/klejma/dmitrovskiy-farforovyy-zavod-verbilki' order by created_at, id limit 1), 'рисунки марок «ДФЗ Вербилки» и «ДФЗ Вербилки Сделано в СССР» (файлы dmitrovskiy-farforovyy-zavod-verbilki(62).jpg и (63).jpg), подписи', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/4610454/' order by created_at, id limit 1), 'название предмета', array['description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/2098559/' order by created_at, id limit 1), 'описание предмета', array['description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://www.collectrussia.com/DISPITEM.HTM?ITEM=39754' order by created_at, id limit 1), 'описание лота (знак № 183 у Насоновой; на снимке — «ДФЗ» столбиком и дуга «Вербилки», зелёным)', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость» (виртуальная выставка), чайная пара на чёрном фоне, КП 2700, 2701 [years, description, inscription]: «Клеймо красное печатное: буквы ДФЗ друг под другом и надпись «Вербилки» ниже полукругом. Клеймо датируется 1954-1965 гг.»
+— Фарфор Гарднер Ф.Я. с 1766: история, клейма, продукция, раздел «Клейма … советского периода 1954-1965 года» [years, inscription]: «В этот период клейма меняются до неузнаваемости, теперь с 1954 г. по 1965 г. указывают сокращённо название завода ДФЗ и посередине "Вербилки"»
+— Клейма. Дмитровский фарфоровый завод (Вербилки), рисунки марок «ДФЗ Вербилки» и «ДФЗ Вербилки Сделано в СССР» (файлы dmitrovskiy-farforovyy-zavod-verbilki(62).jpg и (63).jpg), подписи [years, description]: «1954 - 1970 гг.»
+— Скульптура «Юная балерина», клеймо «ДФЗ. Вербилки» (Музей истории Екатеринбурга, МИЕ 11844), название предмета [description, inscription]: «клеймо зеленого цвета «ДФЗ. Вербилки». Димитровский фарфоровый завод. СССР. 1950-1960гг»
+— Тарелка столовая глубокая Дмитровского фарфорового завода (Верхнетагильский историко-краеведческий музей, ВТМ 10608), описание предмета [description, placement]: «В основании марка ДФЗ, выполненная зеленой краской(подглазурно).»
+— «Young Pioneer Skier», Dmitrovo Porcelain Factory, 1954 — описание лота со ссылкой на Nasonova et al., Marks on Soviet Porcelain, Faience, and Majolica, 1917–1991, vol. 1, описание лота (знак № 183 у Насоновой; на снимке — «ДФЗ» столбиком и дуга «Вербилки», зелёным) [years]: «This iteration of the graphic was in use from 1954 to 1970 (#183 in Volume One of Marks on Soviet Porcelain, Faience, and Majolica, 1917-1991 by Nasonova et al.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1954–1970; источники проверяющего: collectrussia.com (каталог Насоновой, знак № 183). Начало 1954 совпало; конец расходится: 1970 (Насонова, «СОВ-АРТ») против 1965 (музей «Кузнецкая крепость», «ГраффАнтик»). Достоверность оставлена средней.' from ins;
+
+-- Марка verbilki/golova-losya-s-bukvoy-v-1965-2009
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'verbilki'), 'golova-losya-s-bukvoy-v-1965-2009', 'Голова лося с буквой «В» на шее', 'В', 'Вербилки', 'V', null,
+  '{}'::text[], '{}'::text[], 1965, 2009, 'с 1965 — 2000-е', true, 'medium'::confidence_level,
+  null, 'Товарный знак завода: стилизованная голова лося в профиль с ветвистыми рогами, по срезу шеи — буква «В» (Вербилки). Знак не содержит ни названия завода, ни ведомства — это уже рисунок-логотип: с начала 1960-х многие советские заводы перешли на такие знаки с животными и растениями. В экспортном варианте под головой лося добавлено «Made in USSR». Тот же рисунок завод использовал как эмблему: в Талдомском музее хранится фарфоровая плакетка с рельефной головой лося и буквой «В», выделенными золотом. Позже голова лося вошла в центр марки «Фабрикъ Гарднеръ в Вербилках 1766».', 'Отдельная голова лося с буквой «В» означает 1965 год или позже. Надпись «Made in USSR» под ней — экспортный предмет до 1991 года. Голова лося внутри овала с двуглавым орлом и датой 1766 — уже 1990-е годы и позже.', null, null, 'Начало: «Кузнецкая крепость» и «ГраффАнтик» — 1965, «СОВ-АРТ» — 1966. Конец расходится: «ГраффАнтик» ограничивает советский период 1991 годом, но и для постсоветских марок пишет об изображении лося; «СОВ-АРТ» подписывает марку «1966 - 2009 гг.», экспортный вариант «Made in USSR» — «1966 - 1991 гг.». Верхняя граница 2009 — только по «СОВ-АРТ». Независимая проверка: Кстовский музей датирует бокал с головой лося 1970–80-ми годами; у Collect Russia сервиз со знаком № 189 по Насоновой (голова лося) — 1966–1991. Обе даты — даты предметов, а не границы знака.', 90, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://kuzn-krepost.ru/collections/virtualnye-vystavki-menu/klejma-na-farforovoj-i-fayansovoj-posude-proizvodstva-sssr-iz-sobraniya-muzeya-zapovednika-kuznetskaya-krepost.html' order by created_at, id limit 1), 'раздел «Клейма Дмитровского фарфорового завода», о знаке лося; вступление к выставке, о клеймах 1960-х', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://graffantik.ru/spravochnik/zavod-gardnera-f-ya-s-1766/' order by created_at, id limit 1), 'раздел «Клейма … советского периода 1965-1991 года»', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/klejma/dmitrovskiy-farforovyy-zavod-verbilki' order by created_at, id limit 1), 'рисунок марки (файл dmitrovskiy-farforovyy-zavod-verbilki(65).jpg), подпись; рисунок экспортной марки «Made in USSR» (файл dmitrovskiy-farforovyy-zavod-verbilki(66).jpg), подпись', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/2149626/' order by created_at, id limit 1), 'описание предмета', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/4742809/' order by created_at, id limit 1), 'название и описание предмета', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость» (виртуальная выставка), раздел «Клейма Дмитровского фарфорового завода», о знаке лося [years, description]: «С 1965 года символом предприятия становится изображение головы лося и буква «В» на его шее.»
+— Фарфор Гарднер Ф.Я. с 1766: история, клейма, продукция, раздел «Клейма … советского периода 1965-1991 года» [years, description]: «В этот период клейма вновь кардинально меняются, теперь на клейме изображение лося.»
+— Клейма на фарфоровой и фаянсовой посуде производства СССР из собрания музея-заповедника «Кузнецкая крепость» (виртуальная выставка), вступление к выставке, о клеймах 1960-х [description]: «С начала 1960-х гг. многие предприятия в качестве торговой марки стали использовать стилизованные изображения животных и растений.»
+— Клейма. Дмитровский фарфоровый завод (Вербилки), рисунок марки (файл dmitrovskiy-farforovyy-zavod-verbilki(65).jpg), подпись [years, description]: «1966 - 2009 гг.»
+— Клейма. Дмитровский фарфоровый завод (Вербилки), рисунок экспортной марки «Made in USSR» (файл dmitrovskiy-farforovyy-zavod-verbilki(66).jpg), подпись [years, description]: «1966 - 1991 гг. Экспортный вариант.»
+— Эмблема ДФЗ «Голова лося» (Талдомский районный историко-литературный музей, ТИЛМ КП-58), описание предмета [description]: «Лицевая сторона слегка вогнутая с рельефным изображением головы лося и буквы "В" по срезу шеи.»
+— Бокал «Статен телом, а хорош ли делом?». Дмитровский фарфоровый завод, 1970-80-е гг., название и описание предмета [years]: «На дне клеймо в виде лосиной головы коричневого цвета с буквой "В", рядом "L, С1, 5".»
+
+Проверка: Независимая проверка годов (2026-12-08): 1960-е/1970-е — 1991 (по датированным предметам); источники проверяющего: exponat-online.ru (Кстовский музей), collectrussia.com. Не противоречит: предметы с головой лося датированы 1970–80-ми (музей) и 1966–1991 (дилер со ссылкой на Насонову, знак № 189); границы знака сам не установил.' from ins;
+
+-- Марка verbilki/fabrik-gardner-v-verbilkakh-1766-orel-i-los-1990-2007
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'verbilki'), 'fabrik-gardner-v-verbilkakh-1766-orel-i-los-1990-2007', 'Двуглавый орёл над овалом «Фабрикъ Гарднеръ в Вербилкахъ 1766» с головой лося', 'Фабрикъ Гарднеръ в Вербилкахъ 1766', null, 'Fabrik Gardner v Verbilkakh 1766', null,
+  '{}'::text[], array['double_eagle']::text[], 1990, 2007, '1990-е — 2000-е', true, 'low'::confidence_level,
+  null, 'Марка постсоветского завода, вернувшая в маркировку имя Гарднера. Сверху — двуглавый орёл, под ним овал: по кольцу «Фабрикъ Гарднеръ в Вербилкахъ» в дореформенной орфографии, в тёмном центре — голова лося с буквой «В», на ленте внизу дата основания 1766. Экспортный вариант написан латиницей: «Fabric Gardner Verbilky». Композиция напоминает дореволюционную марку завода с орлом над овалом, но голова лося в центре и дата 1766 выдают современное изделие.', 'Голова лося в центре овала и дата 1766 указывают на изделие 1990-х — 2000-х годов, выпущенное после приватизации, даже если надпись стилизована под XIX век. Подлинная дореволюционная марка Гарднера с орлом лося и даты основания не содержит.', null, null, 'Годы — только «СОВ-АРТ» («1990 - 2007 гг.», экспортный вариант — так же). Второго источника не найдено. Сравнение с дореволюционной маркой сделано по рисункам на странице фабрики Гарднера, а не по тексту источника.', 100, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/klejma/dmitrovskiy-farforovyy-zavod-verbilki' order by created_at, id limit 1), 'рисунок марки (файл dmitrovskiy-farforovyy-zavod-verbilki(67).jpg), подпись; рисунок экспортной марки «Fabric Gardner Verbilky» (файл dmitrovskiy-farforovyy-zavod-verbilki(68).jpg), подпись', array['years', 'description', 'inscription']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Клейма. Дмитровский фарфоровый завод (Вербилки), рисунок марки (файл dmitrovskiy-farforovyy-zavod-verbilki(67).jpg), подпись [years, description, inscription]: «1990 - 2007 гг.»
+— Клейма. Дмитровский фарфоровый завод (Вербилки), рисунок экспортной марки «Fabric Gardner Verbilky» (файл dmitrovskiy-farforovyy-zavod-verbilki(68).jpg), подпись [years, description]: «1990 - 2007 гг. Экспортный вариант»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: —. Своего источника не нашёл.' from ins;
+
+-- ==== marks/ru/yusupov-arkhangelskoe.json
+
+-- Фабрика yusupov-arkhangelskoe
+
+insert into makers (slug, name_ru, kind, name_original, country_code, city, active_from, active_to, show_in_store)
+values ('yusupov-arkhangelskoe', 'Фарфоровое заведение князя Н. Б. Юсупова (Архангельское)', 'decorator'::maker_kind, 'Фарфоровое заведение князя Н. Б. Юсупова в Архангельском', 'RU', 'Архангельское', 1814, 1831, false)
+on conflict (slug) do nothing;
+
+update makers set name_original = coalesce(name_original, 'Фарфоровое заведение князя Н. Б. Юсупова в Архангельском'), country_code = coalesce(country_code, 'RU'), city = coalesce(city, 'Архангельское'), active_from = coalesce(active_from, 1814), active_to = coalesce(active_to, 1831) where slug = 'yusupov-arkhangelskoe';
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Архангельское. Материалы и исследования. Часть II. К 190-летию фарфорового завода в Архангельском', 'общ. ред. Л. Н. Кирюшиной; статьи Н. Л. Бережной, Т. В. Стрелки и др.', 2010, 'Государственный музей-усадьба «Архангельское»', 'https://arhangelskoe.su/upload/iblock/13d/f58e6ubr4a1kwoa7zqb0gwcx7byyr1sc.pdf', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://arhangelskoe.su/upload/iblock/13d/f58e6ubr4a1kwoa7zqb0gwcx7byyr1sc.pdf');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Ранний юсуповский фарфор: к атрибуции произведений из коллекции Екатеринбургского музея изобразительных искусств', 'А. Н. Афанасьева, Л. А. Будрина, С. Е. Винокуров', 2022, 'Вестник ЮУрГУ. Серия «Социально-гуманитарные науки». 2022. Т. 22, № 4', 'https://vestnik.susu.ru/humanities/article/download/12178/9534', 'article'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://vestnik.susu.ru/humanities/article/download/12178/9534');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм', 'А. В. Селиванов', 1903, 'Владимир (скан — Internet Archive)', 'https://archive.org/details/farforifajansrossijskojimperii18/page/n92/mode/2up', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18/page/n92/mode/2up');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Plate, Iusupov Porcelain Workshop, 1826 (25.84)', null, null, 'Hillwood Estate, Museum & Gardens', 'https://www.hillwoodmuseum.org/collection/item/25.84', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.84');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Dessert Plate, Prince Iusupov Porcelain Factory, 1826', null, null, 'The Art Institute of Chicago', 'https://www.artic.edu/artworks/158012/dessert-plate', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.artic.edu/artworks/158012/dessert-plate');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'A Russian Porcelain Plate, Yusupov Manufactory, Archangel''skoe, 1826 (лот 46, каталожная статья)', null, 2011, 'Sotheby''s, Property from the Collections of Lily & Edmond J. Safra', 'https://www.sothebys.com/en/auctions/ecatalogue/2011/property-from-the-collections-of-lily-edmond-j-safra-n08822/lot.46.html', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.sothebys.com/en/auctions/ecatalogue/2011/property-from-the-collections-of-lily-edmond-j-safra-n08822/lot.46.html');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'A Russian Porcelain Plate, Yusupov Manufactory, Archangel''skoe, 1827 (лот 45)', null, 2011, 'Sotheby''s, Property from the Collections of Lily & Edmond J. Safra', 'https://www.sothebys.com/en/auctions/ecatalogue/2011/property-from-the-collections-of-lily-edmond-j-safra-n08822/lot.45.html', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.sothebys.com/en/auctions/ecatalogue/2011/property-from-the-collections-of-lily-edmond-j-safra-n08822/lot.45.html');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Тарелка с видом Грузина, мастерская Юсупова, 1827 (лот 321)', null, 2006, 'Sotheby''s, The Russian Sale (London)', 'https://www.sothebys.com/en/auctions/ecatalogue/2006/the-russian-sale-l06110/lot.321.html', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.sothebys.com/en/auctions/ecatalogue/2006/the-russian-sale-l06110/lot.321.html');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Porcelain Cup with a portrait of T. B. Potemkina. Prince N. B. Yusupov''s Porcelain studio in Arkhangelsk, 1831 (лот 180)', null, 2021, 'Hermitage Fine Art (аукцион)', 'https://hermitagefineart.com/en/lots/2021-june-russian-art/180/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://hermitagefineart.com/en/lots/2021-june-russian-art/180/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'A Porcelain Plate by the Yusupov Factory, Archangelskoe, 1826', null, null, 'Christie''s (аукцион)', 'https://www.christies.com.cn/lot/lot-5684355', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.christies.com.cn/lot/lot-5684355');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'A Porcelain Plate from the ''Roses'' series, Yusupov Porcelain Factory, Arkhangelskoe, 1827 (лот 671)', null, 2025, 'Hermitage Fine Art (аукцион)', 'https://hermitagefineart.com/ru/lots/2025-july-design-and-jewellery/671', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://hermitagefineart.com/ru/lots/2025-july-design-and-jewellery/671');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Cup and saucer, Yusupoff Factory, 1826 (obj. 200964), данные Open Access API', null, null, 'The Metropolitan Museum of Art', 'https://collectionapi.metmuseum.org/public/collection/v1/objects/200964', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://collectionapi.metmuseum.org/public/collection/v1/objects/200964');
+
+with ins as (
+insert into maker_reference_texts (maker_id, body_ru) select (select id from makers where slug = 'yusupov-arkhangelskoe'), '## Мастерская в усадьбе
+Фарфоровое заведение князя Николая Борисовича Юсупова (1750–1831) работало в его подмосковной усадьбе Архангельское, которую князь купил в 1810 году. Начало работы источники датируют по-разному. А. В. Селиванов в справочнике 1903 года называет 1814 год; эти же границы — 1814–1831 — указывает Чикагский институт искусств. Государственный музей-усадьба «Архангельское» и составитель каталога «Юсуповский фарфор» Н. Л. Бережная отсчитывают систематическую работу с 1818 года, а екатеринбургские исследователи в 2022 году опубликовали предметы с собственноручными датами росписи 1814 года и сочли их самыми ранними из известных. В 1818 году это была небольшая живописная мастерская: три художника и несколько учеников под началом крепостного мастера И. Т. Колесникова.
+
+## Ламбер и попытка завода
+В 1822 году князь пригласил из Севра живописца Августа Филиппа Ламбера; по Бережной, он руководил мастерской около десяти лет. При нём стало больше мастеров, расширились сюжеты и, по данным музея, началась маркировка изделий; статья 2022 года относит появление надписи «Archangelski» с датой к 1823 году. К 1827 году число мастеров выросло почти до сорока, и в усадьбе открыли собственный фарфоровый завод. Однако наладить выпуск своего фарфора так и не удалось: мастерская по-прежнему расписывала покупной белый фарфор (бельё) и выпускала от 300 до 600, самое большее около 1000 предметов в год.
+
+## Чужое бельё
+В 1818–1820 годах заготовки покупали в Петербурге и Москве — на Императорском фарфоровом заводе, у Гарднеров и у Попова. Основными поставщиками за все годы Бережная называет парижскую мануфактуру Даготи и московскую лавку завода Попова; разово брали формы и на других заводах. Заказчик мог прислать собственный фарфор: серию тарелок с видами села Грузина в 1827 году расписали на севрском белье графа А. А. Аракчеева. Поэтому на юсуповских предметах нередко стоит марка другого завода — синяя «АП» Попова или севрская, — а своя надпись мастерской нанесена золотом поверх глазури.
+
+## Назначение и конец
+Изделия не продавались: князь дарил их членам императорской фамилии, родным и знакомым. Среди известных работ — тарелки с розами по альбому П.-Ж. Редуте, чашки с портретами, гербовые сервизы. Мастерская закрылась в 1831 году, со смертью князя; нерасписанный фарфор ещё долго хранился в кладовых усадьбы, и около тридцати таких заготовок сохраняет музей.'
+where (select id from makers where slug = 'yusupov-arkhangelskoe') is not null on conflict (maker_id) do nothing
+returning maker_id)
+insert into maker_sources (maker_id, source_id, locator, supports)
+select ins.maker_id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18/page/n92/mode/2up' order by created_at, id limit 1), 'с. 75 (лист скана n92), статья «Заводъ Кн. Юсуповыхъ въ с. Архангельскомъ»; с. 75 (лист скана n92)', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://www.artic.edu/artworks/158012/dessert-plate' order by created_at, id limit 1), 'строка мастера (Artist)', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://www.sothebys.com/en/auctions/ecatalogue/2011/property-from-the-collections-of-lily-edmond-j-safra-n08822/lot.46.html' order by created_at, id limit 1), 'Catalogue Note', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://arhangelskoe.su/upload/iblock/13d/f58e6ubr4a1kwoa7zqb0gwcx7byyr1sc.pdf' order by created_at, id limit 1), 'Введение, с. 6; Введение, с. 7; Н. Л. Бережная. Фарфоровые предприятия – партнёры фабрики в Архангельском, с. 28; Н. Л. Бережная, с. 28; Н. Л. Бережная, с. 36; Н. Л. Бережная, примечание 8, с. 36', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://vestnik.susu.ru/humanities/article/download/12178/9534' order by created_at, id limit 1), 'с. 69–70, раздел о дате начала мастерской; Выводы, с. 72', array['history']::text[])
+) as v (source_id, locator, supports)
+on conflict (maker_id, source_id) do nothing;
+
+-- Марка yusupov-arkhangelskoe/archangelski-s-godom-zolotom-1823-1831
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'yusupov-arkhangelskoe'), 'archangelski-s-godom-zolotom-1823-1831', 'Надпись «Archangelski» с годом, золотом', 'Archangelski 1826', '«Архангельское», название усадьбы во французском написании, и год росписи', 'Arkhangelski', 'handwritten'::mark_type,
+  array['gold']::text[], array['text_only']::text[], 1823, 1831, '1820-е годы — 1831', true, 'high'::confidence_level,
+  'На обороте тарелки — у края дна, возле ножки; на чашках и блюдцах — на донце. Пишется от руки золотом поверх глазури; рядом может стоять подглазурная марка завода, сделавшего бельё.', 'Основная марка юсуповской мастерской: название усадьбы латиницей во французском написании «Archangelski» и год, выведенные от руки тонким золотым почерком с наклоном. Это не штамп — начертание букв и цифр меняется от предмета к предмету, иногда между словом и годом стоит точка или запятая. Год означает время росписи в Архангельском, а не изготовления самой фарфоровой заготовки. В отличие от ранних литер «J. N.» 1814–1815 годов, здесь прямо названо место. Тарелки серии роз по Редуте первого комплекта несут только название и год; во втором комплекте 1826–1827 годов к ним добавлена ссылка на том и страницу альбома — это отдельная марка справочника.', 'Год в надписи — это год росписи; известны надписи от 1824 до 1831 года, а сама марка, по статье 2022 года, введена в 1823 году. Само бельё могло быть сделано раньше и в другом месте: мастерская покупала и устаревшие формы XVIII века, поэтому форму и подглазурную марку предмета датируют отдельно.', null, 'Под золотой надписью или рядом с ней часто стоит марка завода, сделавшего бельё: синяя подглазурная «АП» завода Попова, севрская марка и другие. Она говорит, где отформован и обожжён фарфор, а не где он расписан. Знаки, процарапанные или вдавленные в массу у ножки (буквы и черты), по наблюдению Н. Л. Бережной — технические метки поставщиков белья, а не марка мастерской.', 'Начало марки: статья ЮУрГУ (2022) — 1823 год; сборник музея «Архангельское» — маркировка начинается при Ламбере (приглашён в 1822 году), без точного года. Самые ранние надписи в просмотренных источниках — «Archangelski 1824» (сервиз Виельгорских, музей «Зарайский кремль»), самые поздние — 1831 (Селиванов, табл. III, № 9; чашка на аукционе Hermitage Fine Art). Hillwood описывает надпись 1826 года как «scratched, gilded» — вероятно, процарапанную по золоту.', 20, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://vestnik.susu.ru/humanities/article/download/12178/9534' order by created_at, id limit 1), 'с. 70', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://arhangelskoe.su/upload/iblock/13d/f58e6ubr4a1kwoa7zqb0gwcx7byyr1sc.pdf' order by created_at, id limit 1), 'Введение, с. 6; Т. В. Стрелка. Коллекция керамики Музея «Зарайский кремль», с. 116; Цветные иллюстрации, ил. 16 (подпись); Н. Л. Бережная, с. 35; Н. Л. Бережная, с. 29', array['years', 'description', 'placement', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18/page/n92/mode/2up' order by created_at, id limit 1), 'с. 75 (лист скана n92); табл. III, № 9 и 10 (лист скана n202): рисунки надписей «Archangelski. 1831.» под «АП» и «Archangelski 1826»', array['description', 'placement', 'inscription', 'years']::text[]),
+  ((select id from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.84' order by created_at, id limit 1), 'Signature marks, тарелка 25.84', array['description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://hermitagefineart.com/en/lots/2021-june-russian-art/180/' order by created_at, id limit 1), 'описание лота 180', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.sothebys.com/en/auctions/ecatalogue/2011/property-from-the-collections-of-lily-edmond-j-safra-n08822/lot.46.html' order by created_at, id limit 1), 'Catalogue Note', array['description', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://collectionapi.metmuseum.org/public/collection/v1/objects/200964' order by created_at, id limit 1), 'поле objectDate; изготовитель «Yusupoff Factory», годы 1814–1831', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Ранний юсуповский фарфор: к атрибуции произведений из коллекции Екатеринбургского музея изобразительных искусств, с. 70 [years, inscription, description]: «Отметим, что официальная марка предприятия появляется лишь в 1823 году в виде надписи латиницей «Archangelski» и, как правило, с указанием даты создания.»
+— Архангельское. Материалы и исследования. Часть II. К 190-летию фарфорового завода в Архангельском, Введение, с. 6 [years]: «При нём увеличивается число мастеров (в их числе появляются и девушки), расширяется тематика росписей, начинается маркировка предметов»
+— Архангельское. Материалы и исследования. Часть II. К 190-летию фарфорового завода в Архангельском, Т. В. Стрелка. Коллекция керамики Музея «Зарайский кремль», с. 116 [years, description]: «десертный сервиз с гербом графов Виельгорских, отмеченный рукописными надглазурными марками золотом: «Archangelski 1824» заведения князя Н.Б. Юсупова.»
+— Архангельское. Материалы и исследования. Часть II. К 190-летию фарфорового завода в Архангельском, Цветные иллюстрации, ил. 16 (подпись) [years, description]: «На чашке и на блюдце марка синяя подглазурная «АП» и марка золотом «Archangelski 1827». ГМК «Кусково».»
+— Архангельское. Материалы и исследования. Часть II. К 190-летию фарфорового завода в Архангельском, Н. Л. Бережная, с. 35 [description, placement]: «Одна из чашек (с полихромным портретом) имеет подглазурную марку завода Попова, «записанную» поверх золотой маркой мастерской Юсупова в виде надписи «Archangelski 1827», и датирована 1827 годом.»
+— Архангельское. Материалы и исследования. Часть II. К 190-летию фарфорового завода в Архангельском, Н. Л. Бережная, с. 29 [dating]: «Покупали и устаревшие формы белья последней четверти XVIII века, и более современные ампирные модели.»
+— Архангельское. Материалы и исследования. Часть II. К 190-летию фарфорового завода в Архангельском, Н. Л. Бережная, с. 29 [description]: «Скорее они похожи на технические метки, чем на марки или отличительные знаки производителя.»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 75 (лист скана n92) [description, placement, inscription]: «На всякомъ предметѣ ставился годъ золотыми цифрами, находящiйся всегда на окраинѣ дна тарелки; на болѣе же изящныхъ предметахъ пофранцузски, а иногда и по русски дѣлалась надпись: „Archangelski“ или „Архангельское“ (Таб. III, 7, 8, 9, 10).»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, табл. III, № 9 и 10 (лист скана n202): рисунки надписей «Archangelski. 1831.» под «АП» и «Archangelski 1826» [years, description]: «7—10. Заводъ Юсуповыхъ въ с. Архангельскомъ.»
+— Plate, Iusupov Porcelain Workshop, 1826 (25.84), Signature marks, тарелка 25.84 [description, placement]: «INSCRIPTION; MARK Archangelski 1826 on back, top of cavetto, near foot, scratched, gilded»
+— Plate, Iusupov Porcelain Workshop, 1826 (25.84), Signature marks, тарелка 25.84 [description]: «8P (letter is Cyrillic capital) on back inscribed in paste beside foot»
+— Porcelain Cup with a portrait of T. B. Potemkina. Prince N. B. Yusupov''s Porcelain studio in Arkhangelsk, 1831 (лот 180), описание лота 180 [years, description]: «marked with gold: ‘Archangelski 1831’»
+— Porcelain Cup with a portrait of T. B. Potemkina. Prince N. B. Yusupov''s Porcelain studio in Arkhangelsk, 1831 (лот 180), описание лота 180 [description]: «blue underglaze mark in Cyrillic ‘АП’»
+— A Russian Porcelain Plate, Yusupov Manufactory, Archangel''skoe, 1826 (лот 46, каталожная статья), Catalogue Note [description, dating]: «The first series bears only the inscription Archangelski in French or Russian and the date on the reverse, while the second includes the volume and page number from Redouté.»
+— Cup and saucer, Yusupoff Factory, 1826 (obj. 200964), данные Open Access API, поле objectDate; изготовитель «Yusupoff Factory», годы 1814–1831 [years]: «1826»
+
+Проверка: Независимая проверка годов (2026-12-08): 1823–1831; источники проверяющего: vestnik.susu.ru, arhangelskoe.su, collectionapi.metmuseum.org, api.artic.edu. Совпало: ЮУрГУ — официальная марка с 1823 г.; ГМУ «Архангельское» — заведение работало до 1831 г., сервиз Виельгорских с «Archangelski 1824»; Met и AIC — предметы 1826 г.' from ins;
+
+-- Марка yusupov-arkhangelskoe/archangelski-tome-redute-1826-1827
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'yusupov-arkhangelskoe'), 'archangelski-tome-redute-1826-1827', '«Archangelski» с годом и ссылкой «Tome … p. …» (розы по Редуте)', 'Archangelski 1827 Tome 1er p. 51', '«Архангельское», год росписи, «том … стр. …» — том и страница альбома П.-Ж. Редуте «Les Roses», откуда взят рисунок розы', null, 'handwritten'::mark_type,
+  array['gold']::text[], array['text_only']::text[], 1826, 1827, '1826–1827', false, 'medium'::confidence_level,
+  'На обороте десертной тарелки золотом: в одну строку название и год, ниже — том и страница. На лицевой стороне у основания зеркала золотом же подписано французское название розы.', 'Вариант золотой рукописной марки, который встречается на тарелках знаменитой серии роз: в зеркале каждой тарелки написан сорт розы по трёхтомному альбому Пьера-Жозефа Редуте «Les Roses», вышедшему в Париже в 1817–1824 годах. Под названием усадьбы и годом мастер указывал, из какого тома и с какой страницы альбома взят рисунок, например «Tome 1er p. 51» или «Tome 3. p. 15». Альбом хранился в библиотеке князя, а сама серия расписывалась дважды. По каталожной статье Sotheby''s со ссылкой на Н. Л. Бережную, ссылку на том и страницу несёт только второй комплект; на первом стоит лишь название и год. С лицевой стороны у таких тарелок золотом подписан сорт розы по-французски.', 'Ссылка «Tome … p. …» указывает на второй комплект роз, расписанный в 1826–1827 годах. Если на тарелке с розой стоит только «Archangelski» и год (1824–1826), это первый комплект.', null, 'Под золотой надписью или рядом с ней часто стоит марка завода, сделавшего бельё: синяя подглазурная «АП» завода Попова, севрская марка и другие. Она говорит, где отформован и обожжён фарфор, а не где он расписан. Знаки, процарапанные или вдавленные в массу у ножки (буквы и черты), по наблюдению Н. Л. Бережной — технические метки поставщиков белья, а не марка мастерской.', 'Границы второго комплекта (1826–1827) взяты из каталожной статьи Sotheby''s (2011), пересказывающей каталог Н. Л. Бережной (2009, с. 76–91, 224–239) — сам каталог не открыт. Датированные примеры совпадают: 1826 (Чикагский институт искусств; Селиванов, табл. III, № 7), 1827 (лоты Sotheby''s). Бережная, по пересказу Sotheby''s, предполагает, что второй комплект был подарком.', 30, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.sothebys.com/en/auctions/ecatalogue/2011/property-from-the-collections-of-lily-edmond-j-safra-n08822/lot.46.html' order by created_at, id limit 1), 'Catalogue Note', array['years', 'description', 'dating', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://www.artic.edu/artworks/158012/dessert-plate' order by created_at, id limit 1), 'Inscriptions', array['years', 'inscription', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18/page/n92/mode/2up' order by created_at, id limit 1), 'табл. III, № 7 (лист скана n202): рисунок надписи «Archangelski 1826 / Tome 1. p. 23»', array['years', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://www.sothebys.com/en/auctions/ecatalogue/2011/property-from-the-collections-of-lily-edmond-j-safra-n08822/lot.45.html' order by created_at, id limit 1), 'Description', array['years', 'inscription', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://www.christies.com.cn/lot/lot-5684355' order by created_at, id limit 1), 'описание лота', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://hermitagefineart.com/ru/lots/2025-july-design-and-jewellery/671' order by created_at, id limit 1), 'описание лота (тарелка из серии «Розы», 1827)', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— A Russian Porcelain Plate, Yusupov Manufactory, Archangel''skoe, 1826 (лот 46, каталожная статья), Catalogue Note [years, description]: «a first full set depicting the plates in all three albums was finished between 1824 and 1826. Between 1826 and 1827 most, and possibly all, of the designs were repeated.»
+— A Russian Porcelain Plate, Yusupov Manufactory, Archangel''skoe, 1826 (лот 46, каталожная статья), Catalogue Note [years, dating, inscription]: «The first series bears only the inscription Archangelski in French or Russian and the date on the reverse, while the second includes the volume and page number from Redouté.»
+— Dessert Plate, Prince Iusupov Porcelain Factory, 1826, Inscriptions [years, inscription, placement]: «Mark on front in gilding:"La Cent Feuilles De Bordeaux"; mark on back in gilding: "Archangelski 1826 / "Tome 3. p. 15"»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, табл. III, № 7 (лист скана n202): рисунок надписи «Archangelski 1826 / Tome 1. p. 23» [years, inscription]: «7—10. Заводъ Юсуповыхъ въ с. Архангельскомъ.»
+— A Russian Porcelain Plate, Yusupov Manufactory, Archangel''skoe, 1827 (лот 45), Description [years, inscription, placement]: «at the base of the cavetto and on the reverse, also in gilt letters, Archangelski 1827 and Tome 1er p. 51»
+— A Porcelain Plate by the Yusupov Factory, Archangelskoe, 1826, описание лота [years]: «the reverse with gilt inscription ''Archangelski 1826 Tome 2. p 5''»
+— A Porcelain Plate from the ''Roses'' series, Yusupov Porcelain Factory, Arkhangelskoe, 1827 (лот 671), описание лота (тарелка из серии «Розы», 1827) [years]: «The reverse inscribed with the factory mark ''Archangelski 1827'' and a reference to the source of the design»
+
+Проверка: Независимая проверка годов (2026-12-08): 1826–1827 (по датированным предметам); источники проверяющего: api.artic.edu, christies.com.cn, hermitagefineart.com. Совпало: «Tome … p. …» на тарелках 1826 г. (AIC — «Tome 3. p. 15»; Christie''s — «Tome 2. p 5») и 1827 г. (Hermitage Fine Art). Источника, который сам называл бы границы серии, кроме пересказа Sotheby''s, не нашёл — оставлено medium.' from ins;
+
+-- Марка yusupov-arkhangelskoe/arkhangelskoe-kirillitsey-zolotom-1824-1827
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'yusupov-arkhangelskoe'), 'arkhangelskoe-kirillitsey-zolotom-1824-1827', 'Надпись «Архангельское» кириллицей с годом, золотом', 'Архангельское 1827 года', null, 'Arkhangelskoe 1827 goda', 'handwritten'::mark_type,
+  array['gold']::text[], array['text_only']::text[], 1824, 1827, 'середина 1820-х годов', true, 'low'::confidence_level,
+  'На обороте предмета, от руки золотом; на известном примере — под синей маркой Севра, на белье которого сделана роспись.', 'Русский вариант той же рукописной золотой марки: вместо французского «Archangelski» мастер писал название усадьбы кириллицей и год, иногда со словом «года». Встречается реже латинского варианта. Селиванов в 1903 году отмечал, что на более изящных вещах надпись делали по-французски, а иногда и по-русски, и привёл рисунок такой надписи 1827 года над севрской маркой. Тот же год и та же связка — русская надпись с синей маркой Севра — описаны у тарелки с видом усадьбы Грузино, проданной на Sotheby''s. По каталожной статье Sotheby''s, русская надпись встречается и на первом комплекте тарелок с розами. От латинского варианта марка отличается только языком и написанием; смысл и техника те же.', 'Известные по источникам предметы с кириллической надписью относятся к 1824–1827 годам; год в надписи — год росписи в Архангельском. Марка другого завода рядом с надписью (например, Севра) датирует только бельё.', null, 'Под золотой надписью или рядом с ней часто стоит марка завода, сделавшего бельё: синяя подглазурная «АП» завода Попова, севрская марка и другие. Она говорит, где отформован и обожжён фарфор, а не где он расписан. Знаки, процарапанные или вдавленные в массу у ножки (буквы и черты), по наблюдению Н. Л. Бережной — технические метки поставщиков белья, а не марка мастерской.', 'Отдельного исследования о кириллическом варианте не найдено. Годы: 1827 — рисунок у Селиванова (табл. III, № 8, написано «Арханнгельское 1827 Года») и лот Sotheby''s 2006 года (надпись кириллицей, в каталоге дана в английском переводе); 1824–1826 — по каталожной статье Sotheby''s 2011 года о первом комплекте роз («in French or Russian»). Более поздних кириллических примеров не найдено, хотя мастерская работала до 1831 года. Тарелка Sotheby''s 2006 с видом Грузина, вероятно, из серии на севрском белье Аракчеева (Бережная, 1827), но прямо это не подтверждено.', 40, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18/page/n92/mode/2up' order by created_at, id limit 1), 'с. 75 (лист скана n92); табл. III, № 8 (лист скана n202): рисунок надписи «Арханнгельское 1827 Года» под маркой Севра', array['description', 'inscription', 'placement', 'years']::text[]),
+  ((select id from reference_sources where url = 'https://www.sothebys.com/en/auctions/ecatalogue/2006/the-russian-sale-l06110/lot.321.html' order by created_at, id limit 1), 'Description', array['years', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://www.sothebys.com/en/auctions/ecatalogue/2011/property-from-the-collections-of-lily-edmond-j-safra-n08822/lot.46.html' order by created_at, id limit 1), 'Catalogue Note', array['years', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 75 (лист скана n92) [description, inscription, placement]: «На всякомъ предметѣ ставился годъ золотыми цифрами, находящiйся всегда на окраинѣ дна тарелки; на болѣе же изящныхъ предметахъ пофранцузски, а иногда и по русски дѣлалась надпись: „Archangelski“ или „Архангельское“ (Таб. III, 7, 8, 9, 10).»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, табл. III, № 8 (лист скана n202): рисунок надписи «Арханнгельское 1827 Года» под маркой Севра [years, inscription]: «7—10. Заводъ Юсуповыхъ въ с. Архангельскомъ.»
+— Тарелка с видом Грузина, мастерская Юсупова, 1827 (лот 321), Description [years, description, placement]: «inscribed in Cyrillic to the reverse: View of the outbuildings and main house in the small town of Gruzino / Archangelski, 1827, with blue manufactory mark for Sevres»
+— A Russian Porcelain Plate, Yusupov Manufactory, Archangel''skoe, 1826 (лот 46, каталожная статья), Catalogue Note [years, description]: «a first full set depicting the plates in all three albums was finished between 1824 and 1826.»
+— A Russian Porcelain Plate, Yusupov Manufactory, Archangel''skoe, 1826 (лот 46, каталожная статья), Catalogue Note [description]: «The first series bears only the inscription Archangelski in French or Russian and the date on the reverse, while the second includes the volume and page number from Redouté.»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: archive.org (Селиванов). Не подтверждено: Селиванов в тексте называет кириллическую надпись без годов; музейного предмета или статьи с датированной надписью «Архангельское» не нашёл.' from ins;
+
+-- ==== marks/ua/baranovka.json
+
+-- Фабрика baranovka
+
+insert into makers (slug, name_ru, kind, name_original, country_code, city, active_from, active_to, show_in_store)
+values ('baranovka', 'Барановский фарфоровый завод', 'factory'::maker_kind, 'Баранівський фарфоровий завод', 'UA', 'Барановка', 1802, 2010, false)
+on conflict (slug) do nothing;
+
+update makers set name_original = coalesce(name_original, 'Баранівський фарфоровий завод'), country_code = coalesce(country_code, 'UA'), city = coalesce(city, 'Барановка'), active_from = coalesce(active_from, 1802), active_to = coalesce(active_to, 2010) where slug = 'baranovka';
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм', 'А. В. Селиванов', 1903, 'Владимирская губернская учёная архивная комиссия, Владимир', 'https://archive.org/details/farforifajansrossijskojimperii18', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Первое прибавление к книге «Фарфор и фаянс Российской империи»', 'А. В. Селиванов', 1904, 'Владимир', 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Баранівський фарфоровий завод', 'В. А. Дикий, С. С. М’ялківський', 2003, 'Енциклопедія Сучасної України, Інститут енциклопедичних досліджень НАН України', 'https://esu.com.ua/article-40394', 'article'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://esu.com.ua/article-40394');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Баранівка', 'В. В. Савич', 2003, 'Енциклопедія Сучасної України, Інститут енциклопедичних досліджень НАН України', 'https://esu.com.ua/article-40390', 'article'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://esu.com.ua/article-40390');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Спиця Володимир Григорович', 'О. П. Корусь', 2025, 'Енциклопедія Сучасної України, Інститут енциклопедичних досліджень НАН України', 'https://esu.com.ua/article-891639', 'article'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://esu.com.ua/article-891639');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Cup and saucer, Baranówka Porcelain Factory (4742&A-1901)', null, null, 'Victoria and Albert Museum', 'https://collections.vam.ac.uk/item/O334108', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://collections.vam.ac.uk/item/O334108');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Порцелянові легенди Баранівки', null, null, 'Укрінформ (ukrinform.ua)', 'https://www.ukrinform.ua/rubric-regions/2456000-porcelanovi-legendi-baranivki.html', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.ukrinform.ua/rubric-regions/2456000-porcelanovi-legendi-baranivki.html');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Porcelain Polka Dot Creamer, by Baranovka Factory, maker marked, 1973-90s (Item# 42911)', null, null, 'Collect Russia (Atlantic Crossroads, Inc.)', 'https://collectrussia.com/DISPITEM.HTM?ITEM=42911', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://collectrussia.com/DISPITEM.HTM?ITEM=42911');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Lot of 2 Hand-Painted Porcelain Saucers, by Baranovka Factory, maker marked, 1973-early 90s (Item# 47386)', null, null, 'Collect Russia (Atlantic Crossroads, Inc.)', 'https://collectrussia.com/DISPITEM.HTM?ITEM=47386', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://collectrussia.com/DISPITEM.HTM?ITEM=47386');
+
+with ins as (
+insert into maker_reference_texts (maker_id, body_ru) select (select id from makers where slug = 'baranovka'), '## Основание
+Барановка — местечко Новоград-Волынского уезда Волынской губернии на реке Случь, ныне город Житомирской области Украины. Фарфоровую фабрику здесь основал Михаил Мезер — один из двух братьев, которых граф Чарторыйский пригласил управлять фабрикой в соседнем Корце. Селиванов относит основание к 1801–1803 годам, «Энциклопедия современной Украины» называет 1802 год, а по рассказу сотрудницы местного музея первую партию изделий выпустили в 1804 году. В первые годы барановские изделия во многом повторяли корецкие.
+
+## Время Мезеров и право на герб
+По официальным сведениям 1813–1814 годов фабрика принадлежала Михаилу де Мезеру. Её фарфор заметил Александр I: после того как в Петербург привезли вазы с царским вензелем, директор получил перстень, а фабрика — право ставить на изделиях государственный герб. Селиванов пишет «около 1825 года», ЭСУ — 1825 год. После смерти основателя в конце 1820-х фабрика перешла к его сыновьям Константину и Северину и оставалась за Мезерами до 1845 года.
+
+## Аренда, Грохольская и Грипари
+После 1845 года фабрику сдавали в аренду. В 1850-е её считали лучшей в Юго-Западном крае; кроме фарфора здесь делали фаянс и каменную посуду. В 1884 году она числилась за графиней Казимирой Грохольской, а выпуск к тому времени сильно сократился. После 1894 года фабрике запретили ставить государственный герб, а в 1895 году её вместе с землёй купил Николай Петрович Грипари. В ЭСУ покупка завода Грипари (там «К. Гріпарі») отнесена к 1825 году; это расходится и с Селивановым, и с рассказом музея, где названы 1895 год и Николай Грипари. По данным музея, в 1900 году фабрика стала заводом, после пожара 1914 года была восстановлена, а в 1917 году семья Грипари эмигрировала.
+
+## Советский завод
+С 1919 по 1922 год завод стоял, затем рабочие сами восстановили производство. Во время Второй мировой войны он не работал, а первую послевоенную продукцию выпустил в мае 1944 года. В советское время предприятие называлось Барановским ордена Октябрьской Революции головным фарфоровым заводом имени В. И. Ленина и входило в производственное объединение «Фарфор-фаянс»; ЭСУ оценивает выпуск примерно в 40 миллионов изделий в год. В 1952 году, к 150-летию завода, при нём открыли музей фарфора.
+
+## После 1991 года
+С 1992 года предприятие было арендным, с 1993 года — коллективным. Сотрудница музея считает концом завода май 2010 года, когда работников перестали пускать на территорию; антикварный продавец Collect Russia называет годом банкротства и закрытия 2013-й.'
+where (select id from makers where slug = 'baranovka') is not null on conflict (maker_id) do nothing
+returning maker_id)
+insert into maker_sources (maker_id, source_id, locator, supports)
+select ins.maker_id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 117, «Фабрика Мезера въ Барановкѣ» (лист скана page/n130); с. 118 (лист скана page/n131); с. 119 (лист скана page/n132)', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-40394' order by created_at, id limit 1), 'основной текст, первый абзац; основной текст', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://www.ukrinform.ua/rubric-regions/2456000-porcelanovi-legendi-baranivki.html' order by created_at, id limit 1), 'раздел о музее, рассказ Т. Родыгиной; раздел о музее', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-40390' order by created_at, id limit 1), 'абзац о фарфоровой фабрике', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-891639' order by created_at, id limit 1), 'раздел «Рекомендована література»', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://collectrussia.com/DISPITEM.HTM?ITEM=42911' order by created_at, id limit 1), 'описание товара (Item# 42911), абзац об истории завода', array['history']::text[])
+) as v (source_id, locator, supports)
+on conflict (maker_id, source_id) do nothing;
+
+-- Марка baranovka/tri-zvezdochki-baranovka-1802-1805
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'baranovka'), 'tri-zvezdochki-baranovka-1802-1805', 'Три голубые звёздочки треугольником', 'Baranovka', 'Барановка (название местечка)', 'Baranovka', 'handwritten'::mark_type,
+  array['blue', 'black', 'red']::text[], array['star']::text[], 1802, 1805, 'первые годы фабрики — до 1805 (по Селиванову)', true, 'low'::confidence_level,
+  'Сверх глазури, краской от руки. На каком месте изделия ставилась, источники не уточняют.', 'Самая ранняя марка фабрики Михаила Мезера. Её основа — три маленькие звёздочки голубой краской, поставленные треугольником: одна вверху, две под ней. Иногда под звёздочками писали название местечка латиницей: на рисунке у Селиванова — «Baranovka», на чашке из Музея Виктории и Альберта — «Baranówka». Надпись делали чёрной или красной краской, поэтому на одной марке встречаются два цвета: голубые звёздочки и тёмное название. На втором рисунке Селиванова вместо названия рядом со звёздочками стоит число «10». Государственного герба здесь ещё нет — право на него фабрика получила только около 1825 года. От корецкого «глаза в треугольнике», с которым у ранних барановских изделий много общего, марку отличают именно звёздочки вместо глаза.', 'По Селиванову, звёздочки ставили с самого начала работы фабрики и до 1805 года. Музей Виктории и Альберта при этом датирует чашку с тремя голубыми звёздочками и надписью «Baranówka» 1810–1820 годами. Поэтому верхнюю границу стоит считать условной: марка уверенно говорит о раннем, мезеровском времени фабрики, но не обязательно о годах до 1805-го.', null, null, 'Расхождение по годам: Селиванов (1903, с. 119) — «первоначально и до 1805 года»; V&A (чашка с портретом Александра I, 4742&A-1901) — дата изготовления 1810–1820 при той же марке (в кратком описании того же предмета — «1801-1825»). Нижняя граница 1802 — год основания по ЭСУ; Селиванов даёт 1801–1803, по Укрінформу первую партию выпустили в 1804 году. Цвет надписи: Селиванов — чёрный или красный, V&A — чёрный.', 10, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 118 (лист скана page/n131)–119; с. 119 (лист скана page/n132); табл. XXII (лист скана page/n238), № 8 и 9 (рисунки марок)', array['placement', 'years', 'description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://collections.vam.ac.uk/item/O334108' order by created_at, id limit 1), 'поле Marks and inscriptions; поле Date', array['description', 'inscription', 'years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 118 (лист скана page/n131)–119 [placement]: «На издѣліяхъ употреблялись слѣдующія надглазурныя марки»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 119 (лист скана page/n132) [years, description, inscription]: «первоначально и до 1805 года три голубыя звѣздочки, расположенныя треугольникомъ, иногда съ надписью чернаго или краснаго цвѣта „Baranovka“ (Таб. XXII, 8 и 9)»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, табл. XXII (лист скана page/n238), № 8 и 9 (рисунки марок) [description]: «8—14. Фабр. Мезера въ Барановкѣ.»
+— Cup and saucer, Baranówka Porcelain Factory (4742&A-1901), поле Marks and inscriptions [description, inscription]: «Three stars in blue and ''Baranówka'' written in black»
+— Cup and saucer, Baranówka Porcelain Factory (4742&A-1901), поле Date [years]: «1810-1820»
+
+Проверка: Независимая проверка годов (2026-12-08): до 1805 (Селиванов) / 1810–1820 (V&A); источники проверяющего: archive.org (Селиванов 1903, с. 119), api.vam.ac.uk (V&A O334108). Расхождение подтверждаю: у Селиванова три звёздочки — «до 1805 года», а чашка V&A с тремя звёздочками и чёрной надписью «Baranówka» датирована 1810–1820. Других источников не нашёл.' from ins;
+
+-- Марка baranovka/nadpis-baranovka-bez-gerba-1805-1820-e
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'baranovka'), 'nadpis-baranovka-bez-gerba-1805-1820-e', 'Надпись «Барановка» / «Baranowka» без герба', 'Барановка; Baranowka', 'Барановка (название местечка)', 'Baranovka', 'handwritten'::mark_type,
+  array['red']::text[], array['text_only']::text[], 1805, 1829, 'после 1805 — до конца 1820-х', true, 'medium'::confidence_level,
+  'Сверх глазури, краской от руки; место на изделии источники не называют.', 'После звёздочек фабрика метила изделия одним названием, без знаков и герба. По Селиванову, надпись делали красной краской — по-русски («Барановка») или по-польски. Как выглядела такая марка, показывает рисунок в «Первом прибавлении» (1904): слово «Baranowka», написанное от руки наклонным почерком, с крупной заглавной буквой. Других элементов в ней нет, поэтому главный признак периода — отсутствие и звёздочек, и двуглавого орла. Красный цвет не единственный: в прибавлении Селиванов приводит сведения Бизье, что барановские марки писали поверх глазури красным, чёрным, а иногда голубым.', 'Одна надпись без герба относится, по последовательности Селиванова, ко времени после 1805 года и до конца 1820-х, когда к названию добавили государственный герб. Точных границ источник не даёт. Одна русская надпись «Барановка» снова появилась после 1894 года, поэтому польское написание говорит в пользу раннего периода, а русское само по себе период не определяет.', null, null, 'Годы выведены из последовательности марок у Селиванова (с. 119): «позднѣе» звёздочек (после 1805) и до появления герба «съ конца 20-хъ годовъ». Год 1829 как верхняя граница условен. Цвет: у Селиванова — красный; по Бизье (прибавление 1904, с. 28) — красный, чёрный, иногда голубой (для марок фабрики вообще).', 20, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 119 (лист скана page/n132)', array['years', 'description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44' order by created_at, id limit 1), 'с. 28, «Фабрика Мезера въ Барановкѣ» (лист скана page/n37); табл. XXVIII (лист скана page/n65), № 12 (рисунок надписи «Baranowka»)', array['description', 'placement', 'inscription']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 119 (лист скана page/n132) [years, description, inscription]: «позднѣе одна надпись краснаго цвѣта по русски или по польски»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 119 (лист скана page/n132) [years]: «съ конца 20-хъ годовъ кромѣ надписи изображался чернаго цвѣта государственный гербъ, неправильнаго рисунка (Таб. XXII, 10, 11, 13, 14)»
+— Первое прибавление к книге «Фарфор и фаянс Российской империи», с. 28, «Фабрика Мезера въ Барановкѣ» (лист скана page/n37) [description, placement]: «По свѣдѣніямъ г. Бизье, марки ставились сверхъ глазури краснаго, чернаго, иногда голубаго цвѣта (Таб. XXVIII, 11, 12, 13).»
+— Первое прибавление к книге «Фарфор и фаянс Российской империи», табл. XXVIII (лист скана page/n65), № 12 (рисунок надписи «Baranowka») [description, inscription]: «11—13. Фабр. Мезера въ Барановкѣ.»
+
+Проверка: Независимая проверка годов (2026-12-08): после 1805 — конец 1820-х; источники проверяющего: archive.org (Селиванов 1903), с. 119. Совпало с Селивановым («позднѣе одна надпись краснаго цвѣта»); второго источника не нашёл.' from ins;
+
+-- Марка baranovka/gerb-i-nadpis-baranovka-1825-1894
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'baranovka'), 'gerb-i-nadpis-baranovka-1825-1894', 'Государственный герб и надпись «Барановка»', 'Барановка; Baranovka; С. М.', 'Барановка (название местечка); С. М. — вероятно, инициалы Северина Мезера', 'Baranovka; S. M.', 'handwritten'::mark_type,
+  array['black']::text[], array['double_eagle', 'monogram']::text[], 1825, 1894, 'с конца 1820-х; не позже 1894', true, 'medium'::confidence_level,
+  'Сверх глазури, чёрной краской от руки; место на изделии источники не называют.', 'С конца 1820-х годов над названием фабрики стали рисовать государственный герб — двуглавого орла чёрной краской. Селиванов особо оговаривает «неправильный рисунок» герба: на таблице XXII его книги орлы схематичные, нарисованные от руки и непохожие друг на друга. Под орлом идёт название: в тексте Селиванова — латинское «Baranovka», на рисунках таблицы — русское «Барановка», иногда с номером. В части марок между гербом и названием стоят буквы «С. М.»; Селиванов считает их инициалами Северина Мезера, одного из сыновей основателя. Такой вариант — орёл, «С. М.» и латинское «Baranówka» — нарисован в «Первом прибавлении» 1904 года. Право на герб фабрика получила после того, как Александру I представили её вазы с царским вензелем.', 'Герб без даты и фамилии означает время не раньше середины 1820-х: право на государственный герб получено около 1825 года (ЭСУ называет именно 1825-й), а марку с гербом Селиванов относит к концу 1820-х. Верхняя граница — 1894 год: после него ставить герб фабрике запретили. Буквы «С. М.», если их прочтение верно, указывают на время владения сыновей Мезера — по Селиванову, фабрика оставалась за Мезерами до 1845 года.', null, null, 'Начало: Селиванов (с. 118) — право на герб «около 1825 г.», марка с гербом — «съ конца 20-хъ годовъ» (с. 119); ЭСУ — дозвіл 1825 року. Конец: запрет герба после 1894 года (Селиванов, с. 119); сколько времени марка с надписью держалась на фарфоре, источник не уточняет — 1894 только верхний предел. Прочтение «С. М.» как Северин Мезер у Селиванова предположительное («вѣроятно»).', 30, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 118 (лист скана page/n131); с. 119 (лист скана page/n132); табл. XXII (лист скана page/n238), № 10, 11, 13, 14 (рисунки марок)', array['years', 'description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44' order by created_at, id limit 1), 'табл. XXVIII (лист скана page/n65), № 11 (орёл, «С. М.», «Baranówka»)', array['description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-40394' order by created_at, id limit 1), 'основной текст, первый абзац', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 118 (лист скана page/n131) [years]: «она получила право ставить на издѣліяхъ государственный гербъ (около 1825 г.)»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 119 (лист скана page/n132) [years, description]: «съ конца 20-хъ годовъ кромѣ надписи изображался чернаго цвѣта государственный гербъ, неправильнаго рисунка (Таб. XXII, 10, 11, 13, 14)»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 119 (лист скана page/n132) [description, inscription]: «подъ гербомъ иногда ставились буквы С. М. (вѣроятно иниціалы имени и фамиліи одного изъ владѣльцевъ, Северина Мезера), а внизу надпись: „Baranovka“»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, табл. XXII (лист скана page/n238), № 10, 11, 13, 14 (рисунки марок) [description]: «8—14. Фабр. Мезера въ Барановкѣ.»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 119 (лист скана page/n132) [years]: «Послѣ 1894 года, вслѣдствіе воспрещенія употреблять государственный гербъ за плохія произведенія фабрики, издѣлія какъ фарфоровыя, такъ и фаянсовыя клеймились одной надписью по русски „Барановка“.»
+— Первое прибавление к книге «Фарфор и фаянс Российской империи», табл. XXVIII (лист скана page/n65), № 11 (орёл, «С. М.», «Baranówka») [description, inscription]: «11—13. Фабр. Мезера въ Барановкѣ.»
+— Баранівський фарфоровий завод, основной текст, первый абзац [years]: «1825 підприємство отримало дозвіл на позначення виробів держ. гербом.»
+
+Проверка: Независимая проверка годов (2026-12-08): около 1825 — 1894; источники проверяющего: archive.org (Селиванов 1903), с. 118–119. Совпало: право на герб около 1825 г., с конца 1820-х — герб над надписью, запрет герба в 1894 г.; источник тот же, что у сборщика.' from ins;
+
+-- Марка baranovka/gerb-data-f-mezera-1828-1833
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'baranovka'), 'gerb-data-f-mezera-1828-1833', 'Герб, дата и «Ф. Мезера»', 'Барановка 1829 Ф. Мезера; Барановка 1830 Ф. Мозоровъ', 'Барановка, 1829, фабрика Мезера; Барановка, 1830, фабрика Мезеров', 'Baranovka 1829 F. Mezera; Baranovka 1830 F. Mozorov', 'handwritten'::mark_type,
+  array['black']::text[], array['double_eagle']::text[], 1828, 1833, 'конец 1820-х — начало 1830-х (известны даты 1829 и 1830)', true, 'medium'::confidence_level,
+  'Сверх глазури, чёрной краской от руки; место на изделии источники не называют.', 'Разновидность гербовой марки конца 1820-х — начала 1830-х годов, самая подробная из барановских. Под чёрным двуглавым орлом по-русски написаны название местечка, год и фамилия владельцев. Селиванов приводит два чтения: «Барановка 1829 Ф. Мезера» и «Барановка 1830 Ф. Мозоровъ» — во втором фамилия искажена, имеются в виду Мезеры. Марка с годом 1830 нарисована в таблице XXII его книги (там же отдельно стоит цифра «5»), вариант с 1829 годом — в таблице XXVIII «Первого прибавления». «Ф.» перед фамилией — сокращение слова «фабрика». От простой гербовой марки её отличают год и фамилия под названием.', 'Год написан прямо на марке и датирует изделие сам. Известны 1829 и 1830 годы; Селиванов относит марки с датой и фамилией владельцев к концу 1820-х — началу 1830-х, так что соседние годы того же времени тоже возможны.', null, 'Букву «Ф.» перед фамилией польский исследователь Голембиовский прочитал как имя «Франц», а Колачковский повторил его прочтение. Селиванов считает это ошибкой из-за неразборчивой надписи: «Ф.» означает «фабрика». С той же путаницей он связывает приписку основания барановской фабрики Францу Мезеру, который, по Селиванову, был основателем фабрики в Томашове, а барановскую основал Михаил Мезер.', 'Годы — по Селиванову (с. 119): «въ концѣ 20-хъ и въ началѣ 30-хъ годовъ»; границы 1828 и 1833 условны, точно известны только даты на самих марках (1829, 1830). Прибавление 1904 (табл. XXVIII, 13) даёт рисунок варианта 1829 года.', 40, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 119 (лист скана page/n132); с. 119 (лист скана page/n132), сноска; с. 117, «Фабрика Мезера въ Барановкѣ» (лист скана page/n130), сноска; табл. XXII (лист скана page/n238), № 12 (рисунок марки с годом 1830)', array['years', 'description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44' order by created_at, id limit 1), 'табл. XXVIII (лист скана page/n65), № 13 (рисунок марки с годом 1829)', array['description', 'inscription', 'years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 119 (лист скана page/n132) [years, description, inscription]: «въ концѣ 20-хъ и въ началѣ 30-хъ годовъ, кромѣ русской чернаго цвѣта надписи подъ гербомъ, ставилась дата и обозначалась фамилія владѣльцевъ: „Барановка 1829 Ф. Мезера“»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 119 (лист скана page/n132) [years, inscription]: «или „Барановка 1830 Ф. Мозоровъ“ (т. е. Мезеровъ) (Таб. XXII, 12)»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 119 (лист скана page/n132), сноска [description, inscription]: «Буква Ф означаетъ слово „фабрика“, а не „Францъ“, какъ полагаетъ г. Голембіовскій, вѣроятно введенный въ заблужденіе неясностью надписи.»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 117, «Фабрика Мезера въ Барановкѣ» (лист скана page/n130), сноска [description]: «Въ нѣкоторыхъ польскихъ источникахъ совершенно неправильно основаніе барановской фабрики приписывается Франциску Мезеру, тогда какъ онъ былъ основателемъ фабрики въ Томашевѣ»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, табл. XXII (лист скана page/n238), № 12 (рисунок марки с годом 1830) [description]: «8—14. Фабр. Мезера въ Барановкѣ.»
+— Первое прибавление к книге «Фарфор и фаянс Российской империи», табл. XXVIII (лист скана page/n65), № 13 (рисунок марки с годом 1829) [description, inscription, years]: «11—13. Фабр. Мезера въ Барановкѣ.»
+
+Проверка: Независимая проверка годов (2026-12-08): конец 1820-х — начало 1830-х (даты в марке 1829 и 1830); источники проверяющего: archive.org (Селиванов 1903), с. 119. Совпало; источник тот же.' from ins;
+
+-- Марка baranovka/gerb-bez-nadpisi-na-fayanse-do-1894
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'baranovka'), 'gerb-bez-nadpisi-na-fayanse-do-1894', 'Государственный герб без надписи (фаянс)', null, null, null, null,
+  '{}'::text[], array['double_eagle']::text[], null, 1894, 'поздний фаянс — до 1894', true, 'medium'::confidence_level,
+  'Сверх глазури (Селиванов называет надглазурными все барановские марки); место на изделии не указано.', 'Марка, которую барановская фабрика в последние десятилетия перед 1894 годом ставила на фаянс: один государственный герб, без названия местечка, даты и инициалов. О ней сообщает Селиванов, но отдельного рисунка фаянсовой марки в его таблицах нет, и цвет её он не называет. От гербовых марок на фарфоре её отличает отсутствие надписи под орлом, а также сам материал изделия. В 1894 году фабрике запретили ставить государственный герб — по Селиванову, из-за плохого качества изделий, — и с этого времени фаянс, как и фарфор, метили одной надписью «Барановка».', 'Двуглавый орёл без надписи на барановском фаянсе указывает на время до 1894 года. Когда эта марка появилась, источник не говорит («послѣдняго времени»). Для справки: с 1845 года фабрика была в аренде, а в 1884 году числилась за графиней Казимирой Грохольской.', null, null, 'Только Селиванов (с. 119). Нижняя граница неизвестна; рисунка марки и цвета в книге нет.', 50, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 119 (лист скана page/n132); с. 118 (лист скана page/n131)–119', array['years', 'description', 'placement']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 119 (лист скана page/n132) [years, description]: «на фаянсовыхъ издѣліяхъ послѣдняго времени до 1894 года ставился только государственный гербъ.»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 119 (лист скана page/n132) [years]: «Послѣ 1894 года, вслѣдствіе воспрещенія употреблять государственный гербъ за плохія произведенія фабрики, издѣлія какъ фарфоровыя, такъ и фаянсовыя клеймились одной надписью по русски „Барановка“.»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 118 (лист скана page/n131)–119 [placement]: «На издѣліяхъ употреблялись слѣдующія надглазурныя марки»
+
+Проверка: Независимая проверка годов (2026-12-08): до 1894; источники проверяющего: archive.org (Селиванов 1903), с. 119. Совпало; нижняя граница в источнике не названа.' from ins;
+
+-- Марка baranovka/nadpis-baranovka-posle-1894
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'baranovka'), 'nadpis-baranovka-posle-1894', 'Надпись «Барановка» после 1894 года', 'Барановка', 'Барановка (название местечка)', 'Baranovka', null,
+  '{}'::text[], array['text_only']::text[], 1894, null, 'после 1894 (описана Селивановым в 1903 году)', true, 'medium'::confidence_level,
+  'Способ нанесения и место на изделии Селиванов не указывает.', 'После 1894 года фабрика лишилась права на государственный герб, и и фарфор, и фаянс стали метить одной надписью по-русски — «Барановка». Рисунка этой марки у Селиванова нет, цвет он не называет. В 1895 году фабрику вместе с землёй купил Николай Петрович Грипари; при нём делали фарфор «для местной надобности», огнеупорный кирпич и канализационные трубы, так что поздняя надпись стоит прежде всего на изделиях времени Грипари. От ранней надписи мезеровского времени её отличает язык — только русский, тогда как раньше название писали и по-польски — и отсутствие каких-либо других знаков рядом.', 'Одна русская надпись «Барановка», особенно на фаянсе, указывает на время после 1894 года. Селиванов в 1903 году описывает её как действующую; когда её сменила другая марка, найденные источники не говорят. Для отличия от ранней надписи 1805–1820-х годов важен контекст: фарфор и форма изделия, а при Грипари выпускали простую посуду для местного рынка.', null, null, 'Только Селиванов (с. 118–119). Верхняя граница не установлена: по Укрінформу, в 1917 году семья Грипари эмигрировала, но о марках источник не говорит.', 60, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 119 (лист скана page/n132); с. 118 (лист скана page/n131)', array['years', 'description', 'inscription']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 119 (лист скана page/n132) [years, description, inscription]: «Послѣ 1894 года, вслѣдствіе воспрещенія употреблять государственный гербъ за плохія произведенія фабрики, издѣлія какъ фарфоровыя, такъ и фаянсовыя клеймились одной надписью по русски „Барановка“.»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 118 (лист скана page/n131) [description]: «Въ 1895 году фабрика вмѣстѣ съ землею была пріобрѣтена Николаемъ Петровичемъ Грипари»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 118 (лист скана page/n131) [description]: «который сталъ выдѣлывать разныя фарфоровыя издѣлія для мѣстной надобности, а также огнеупорный кирпичъ и канализаціонныя трубы.»
+
+Проверка: Независимая проверка годов (2026-12-08): с 1894; источники проверяющего: archive.org (Селиванов 1903), с. 119. Совпало; верхняя граница в источнике не названа.' from ins;
+
+-- Марка baranovka/znak-b-znak-kachestva-1973-1990-e
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'baranovka'), 'znak-b-znak-kachestva-1973-1990-e', 'Заводской знак «Б» со Знаком качества', 'СССР', null, null, 'stamp'::mark_type,
+  array['red']::text[], array['monogram']::text[], 1973, 1999, '1973 — 1990-е', true, 'low'::confidence_level,
+  'На дне изделия.', 'Марка позднесоветского Барановского завода. Её основа — заводской знак: крупная стилизованная буква «Б», к которой слева примыкает узкий вертикальный элемент с заострённым верхом и волнистым основанием. На отмеченных изделиях над знаком стоит пятиугольный государственный Знак качества с надписью «СССР». Рядом бывают цифры (на снимках продавца — «8» в кружке и «44»); что они значат, источник не объясняет. По словам продавца Collect Russia, красный цвет марки означал высшую оценку заводского контроля качества, а этот вариант заводской марки он со ссылкой на справочник Насоновой (рис. 47) относит к 1973 году — 1990-м. Букв названия завода на марке нет — его узнают только по знаку «Б».', 'Знак «Б» в таком начертании, по ссылке продавца на справочник Насоновой, указывает на 1973 год — 1990-е. Знак качества над заводской маркой, по словам того же продавца, присуждали изделию обычно на два-три года, поэтому с ним время выпуска уже, но точный год по марке не определить.', null, null, 'Источник один и вторичный: описания товаров антикварного продавца Collect Russia, который ссылается на «Marks on Soviet Porcelain, Faience, and Majolica, 1917-1991», т. 1, рис. 47 (Насонова и др.); сам справочник не просмотрен. Вид знака описан по фотографиям дна на страницах продавца. Верхняя граница «1990-е» записана как 1999 условно. На фото в Commons (кандидат ниже) тот же знак синей краской с пометкой «2-С» и без Знака качества; что означает синий цвет, источники не объясняют. Ранний советский знак завода (по тому же продавцу — 1950–1957) не включён: его вид нигде не описан.', 70, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://collectrussia.com/DISPITEM.HTM?ITEM=42911' order by created_at, id limit 1), 'описание товара (Item# 42911), абзац о марке; описание товара (Item# 42911); фото дна сливочника', array['years', 'description', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://collectrussia.com/DISPITEM.HTM?ITEM=47386' order by created_at, id limit 1), 'описание товара (Item# 47386), абзац о марке; фото дна блюдец; описание товара (Item# 47386), абзац о Знаке качества', array['description', 'dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Porcelain Polka Dot Creamer, by Baranovka Factory, maker marked, 1973-90s (Item# 42911), описание товара (Item# 42911), абзац о марке [years, description]: «This version of the trademark of the Baranovka Porcelain Factory was in use from 1973 through the 1990s (fig. # 47 in Volume One of Marks on Soviet Porcelain, Faience, and Majolica, 1917-1991 by Nasonova et al).»
+— Porcelain Polka Dot Creamer, by Baranovka Factory, maker marked, 1973-90s (Item# 42911), описание товара (Item# 42911); фото дна сливочника [placement, description]: «Maker marked on the bottom.»
+— Lot of 2 Hand-Painted Porcelain Saucers, by Baranovka Factory, maker marked, 1973-early 90s (Item# 47386), описание товара (Item# 47386), абзац о марке; фото дна блюдец [description]: «The red color of the mark signifies top quality rating by the factory''s QC. The Sign of Quality above it means that this particular item was awarded special recognition for its quality.»
+— Lot of 2 Hand-Painted Porcelain Saucers, by Baranovka Factory, maker marked, 1973-early 90s (Item# 47386), описание товара (Item# 47386), абзац о Знаке качества [dating]: «Usually, the Sign of Quality was awarded for 2-3 years»
+
+Проверка: Независимая проверка годов (2026-12-08): 1973 — 1990-е; источники проверяющего: collectrussia.com (каталог Насоновой, знак № 47; на снимке лота 42911 — «Б» под пятиугольником «СССР»). Совпало, но это тот же сайт, что у сборщика; музейного предмета с датой не нашёл. Знак качества СССР — до 1991, поэтому вариант со «СССР» вероятно не позже начала 1990-х.' from ins;
+
+-- ==== marks/ua/gorodnitsa.json
+
+-- Фабрика gorodnitsa
+
+insert into makers (slug, name_ru, kind, name_original, country_code, city, active_from, active_to, show_in_store)
+values ('gorodnitsa', 'Городницкий фарфоровый завод', 'factory'::maker_kind, 'Городницький фарфоровий завод', 'UA', 'Городница', 1799, 2008, false)
+on conflict (slug) do nothing;
+
+update makers set name_original = coalesce(name_original, 'Городницький фарфоровий завод'), country_code = coalesce(country_code, 'UA'), city = coalesce(city, 'Городница'), active_from = coalesce(active_from, 1799), active_to = coalesce(active_to, 2008) where slug = 'gorodnitsa';
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм', 'А. В. Селиванов', 1903, 'Владимирская губернская учёная архивная комиссия, Владимир', 'https://archive.org/details/farforifajansrossijskojimperii18', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Первое прибавление к книге «Фарфор и фаянс Российской империи»', 'А. В. Селиванов', 1904, 'Владимир', 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Polska porcelana (1797–1914) w zbiorach Muzeum Narodowego w Kielcach', 'Magdalena Śniegulska-Gomuła', 2013, 'Rocznik Muzeum Narodowego w Kielcach, t. 28, s. 189–238', 'https://bazhum.muzhp.pl/media/texts/rocznik-muzeum-narodowego-w-kielcach/2013-tom-28/rocznik_muzeum_narodowego_w_kielcach-r2013-t28-s189-238.pdf', 'article'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://bazhum.muzhp.pl/media/texts/rocznik-muzeum-narodowego-w-kielcach/2013-tom-28/rocznik_muzeum_narodowego_w_kielcach-r2013-t28-s189-238.pdf');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Городницький фарфоровий завод', 'Т. Б. Матвійчук', 2006, 'Енциклопедія Сучасної України, т. 6 (Інститут енциклопедичних досліджень НАН України; онлайн-редакція 2024)', 'https://esu.com.ua/article-31438', 'article'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://esu.com.ua/article-31438');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Городницький порцеляновий завод: від заснування до занепаду', 'М. Сергійчук, Ю. Кондратюк', 2024, 'Державний університет «Житомирська політехніка» (матеріали конференції)', 'https://conf.ztu.edu.ua/wp-content/uploads/2024/06/207.pdf', 'article'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://conf.ztu.edu.ua/wp-content/uploads/2024/06/207.pdf');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Horodnitsa (Gorodnitsa) marks', null, null, 'The Old Stuff (сайт коллекционеров)', 'https://www.theoldstuff.com/en/porcelain-marks/category/158-horodnitsa-gorodnitsa-marks', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/158-horodnitsa-gorodnitsa-marks');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Клейма русского фарфора: от императорской мануфактуры до Гжели', null, null, 'Императорский фарфоровый завод (раздел «Статьи о фарфоре»)', 'https://www.ipm.ru/stati-o-farfore/klejma-russkogo-farfora-i-sssr/', 'article'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.ipm.ru/stati-o-farfore/klejma-russkogo-farfora-i-sssr/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Чернильница-непроливайка. Городницкий фарфоровый завод им. Коминтерна, 1930 - 1934 гг.', null, null, 'БУК Омской области «Музейно-выставочный комплекс «Моя история» (данные Госкаталога в зеркале exponat-online.ru)', 'https://exponat-online.ru/exhibit/11998215/', 'museum'::source_kind, 'primary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/11998215/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select '«Porcelain Decanter Fish & 4 Shot Glasses, by Gorodnitsa Factory, 1962-70» — описание лота со ссылкой на Nasonova et al., Marks on Soviet Porcelain, Faience, and Majolica, 1917–1991, vol. 1', null, null, 'Collect Russia (Atlantic Crossroads, Inc.), антикварный дилер', 'https://www.collectrussia.com/DISPITEM.HTM?ITEM=47385', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.collectrussia.com/DISPITEM.HTM?ITEM=47385');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select '«Hand-Painted Porcelain Serving Teapot», Gorodnitsa — описание лота со ссылкой на Nasonova et al., Marks on Soviet Porcelain, Faience, and Majolica, 1917–1991, vol. 1', null, null, 'Collect Russia (Atlantic Crossroads, Inc.), антикварный дилер', 'https://www.collectrussia.com/DISPITEM.HTM?ITEM=41896', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.collectrussia.com/DISPITEM.HTM?ITEM=41896');
+
+with ins as (
+insert into maker_reference_texts (maker_id, body_ru) select (select id from makers where slug = 'gorodnitsa'), '## Основание
+Завод в местечке Городница на реке Случь (бывший Новоград-Волынский уезд Волынской губернии, ныне Житомирская область Украины) входил в корецкие владения князя Юзефа Клеменса Чарторыйского и вырос из его фабрики в Корце. Энциклопедия современной Украины называет годом основания 1799. А. В. Селиванов (1903) осторожнее: фаянсовый завод заложен между 1799 и 1803 годами, после пожара корецкого завода, и поначалу считался временным. По архивным данным, которые приводит каталог Национального музея в Кельце, фаянсовая мануфактура в Городнице начала работу 1 апреля 1807 года.
+
+## Пять сестёр и Любомирские
+После смерти князя Чарторыйского в 1810 году имение Городница досталось его дочери Терезе, жене князя Генриха Любомирского; по Селиванову, это произошло в 1814 году. Сама фаянсовая фабрика, как уточняет кельецкий каталог, принадлежала всем пяти сёстрам Чарторыйским, а Любомирский взял её в аренду. Этим объясняется марка с пятью начальными буквами фамилий владелиц. Фаянс делали белый и расписной «на манер Веджвуда», а также каменную посуду; на петербургской выставке 1829 года городницкий фаянс сочли хорошим, но дорогим. На Варшавской промышленной выставке 1821 года был показан один фарфоровый предмет из Городницы, но массово фарфор здесь стали делать позже.
+
+## Руликовский: фарфор
+В 1856 году Ежи Любомирский, сын Генриха, продал имение вместе с фабрикой помещику Вацлаву Руликовскому. С этого времени на заводе наладили выпуск фарфора: приглашали мастеров из Франции и Чехии, производством ведал Ян Грабовский из Барановки, расписывали изделия художник Романовский с сыновьями. В 1877 году на заводе было 350 рабочих. Затем завод сгорел: кельецкий каталог относит пожар к концу 1877 или началу 1878 года, Селиванов — ко времени перед переходом завода к Рудольфу Боссе в 1880 году.
+
+## Зусман
+С 1882 года завод арендовал А. Ф. Зусман (в польских источниках — Фишель Зусман; украинская статья 2024 года называет его Феликсом и владельцем завода). В 1887 году в Городнице работал ещё один завод Зусмана; со временем оба объединили. К 1903 году здесь делали столовые, чайные и кофейные сервизы и умывальные приборы. Марки этого времени — штампы с именем Зусмана и названием местечка.
+
+## Советский и постсоветский период
+В 1917 году завод национализировали, при советской власти он получил имя Коминтерна, а с 1930-х годов перешёл на посуду и мелкую скульптуру. Во время немецкой оккупации завод разрушили, довоенного уровня он снова достиг лишь в 1950 году. С 1993 года предприятие стало коллективным. В июле 2008 года производство остановилось, а в январе 2012 года хозяйственный суд признал завод банкротом.'
+where (select id from makers where slug = 'gorodnitsa') is not null on conflict (maker_id) do nothing
+returning maker_id)
+insert into maker_sources (maker_id, source_id, locator, supports)
+select ins.maker_id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-31438' order by created_at, id limit 1), 'статья «Городницький фарфоровий завод», первый абзац; статья, советский период; статья, постсоветский период', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 122, «Заводъ Князя Чарторижскаго въ мѣстечкѣ Городницѣ» (лист скана page/n135); с. 123, «Заводъ Князя Чарторижскаго въ мѣстечкѣ Городницѣ», окончание (лист скана page/n136); с. 113, «Заводъ А. Зуссмана въ мѣстечкѣ Городницѣ» (лист скана page/n126)', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://bazhum.muzhp.pl/media/texts/rocznik-muzeum-narodowego-w-kielcach/2013-tom-28/rocznik_muzeum_narodowego_w_kielcach-r2013-t28-s189-238.pdf' order by created_at, id limit 1), 'с. 192, раздел о Городнице; с. 192; с. 192–193; с. 193; с. 191', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://conf.ztu.edu.ua/wp-content/uploads/2024/06/207.pdf' order by created_at, id limit 1), 'абзац о Зусмане; абзац о национализации; абзац о 2008 годе; абзац о банкротстве', array['history']::text[])
+) as v (source_id, locator, supports)
+on conflict (maker_id, source_id) do nothing;
+
+-- Марка gorodnitsa/horodnica-latinitsey-krasnaya-do-1856
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'gorodnitsa'), 'horodnica-latinitsey-krasnaya-do-1856', 'Рукописная надпись «Horodnica» красным или золотом', 'Horodnica', 'Городница', 'Horodnica', 'handwritten'::mark_type,
+  array['red', 'gold']::text[], array['text_only']::text[], null, 1856, 'до 1856 года (датированный пример — 1855)', true, 'medium'::confidence_level,
+  'На дне изделия, кистью от руки поверх глазури; иногда под надписью стоит год.', 'Название местечка, написанное от руки латиницей в польском написании — «Horodnica» — красной краской или золотом. Ни герба, ни короны, ни инициалов владельцев у этой марки нет. Это ранняя марка завода, времени Любомирских, до продажи имения Руликовскому. Каталог Национального музея в Кельце описывает предмет с такой маркой, под которой рукой выведена дата 1855. После 1856 года название стали писать по-русски, а позже — ставить штампом; поэтому латинская рукописная надпись без других знаков указывает на раннюю продукцию Городницы.', 'По кельецкому каталогу, красная или золотая надпись «Horodnica» ставилась до 1856 года, то есть до перехода завода к Руликовскому. Если рядом написан год, он и даёт дату. Нижнюю границу источники не называют.', null, 'Похожую надпись «Horodnica» Селиванов (по А. Ролле) упоминает и как оттиск в массе — печатными или письменными буквами, а Первое прибавление — как коричневую подглазурную марку. Цвет и способ нанесения помогают их различать.', 'Годы — по каталогу музея в Кельце (Śniegulska-Gomuła, 2013). Селиванов со ссылкой на А. Ролле пишет, что красная надпись встречается с датой 1845 года, но не уточняет, латинская она или русская.', 10, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://bazhum.muzhp.pl/media/texts/rocznik-muzeum-narodowego-w-kielcach/2013-tom-28/rocznik_muzeum_narodowego_w_kielcach-r2013-t28-s189-238.pdf' order by created_at, id limit 1), 'с. 232, «Sygnatury na porcelanie z Horodnicy»; с. 232, кат. 86', array['years', 'description', 'inscription', 'dating', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 123, «Заводъ Князя Чарторижскаго въ мѣстечкѣ Городницѣ», окончание (лист скана page/n136)', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Polska porcelana (1797–1914) w zbiorach Muzeum Narodowego w Kielcach, с. 232, «Sygnatury na porcelanie z Horodnicy» [years, description, inscription]: «Horodnica w kolorze czerwonym lub złotym (przed 1856)»
+— Polska porcelana (1797–1914) w zbiorach Muzeum Narodowego w Kielcach, с. 232, кат. 86 [years, dating, placement]: «Kat. 86 Naczynie z nakrywą z siedzącym łabędziem Horodnica, 1855 sygnatura: czerwony napis Horodnica pod nim data 1855»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 123, «Заводъ Князя Чарторижскаго въ мѣстечкѣ Городницѣ», окончание (лист скана page/n136) [description]: «По свидѣтельству Antoniego J. (Rolle), надпись краснаго цвѣта дѣлалась еще съ датой 1845 года, или чернаго безъ даты; также употреблялся оттискъ печатными или писанными буквами въ текстѣ „Horodnica“.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1845 (датированный вариант по Ролле у Селиванова); источники проверяющего: archive.org (Селиванов 1903, с. 123). Не противоречит кельецкому каталогу (до 1856, пример 1855); алфавит надписи с датой 1845 Селиванов не уточняет. Новых источников по верхней границе не нашёл.' from ins;
+
+-- Марка gorodnitsa/pslpr-horodnica-pod-koronoy-1810-1856
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'gorodnitsa'), 'pslpr-horodnica-pod-koronoy-1810-1856', '«P.S.L.P.R. HORODNICA» под короной', 'P.S.L.P.R. HORODNICA', 'Начальные буквы фамилий пяти владелиц и название «Городница»', null, null,
+  '{}'::text[], array['crown', 'text_only']::text[], 1810, 1856, 'время совладения пяти сестёр Чарторыйских (после 1810 года; конец не установлен)', true, 'low'::confidence_level,
+  null, 'Надпись в две строки в рамке-картуше под короной: сверху пять букв «P. S. L. P. R.», ниже — «HORODNICA». Буквы — начальные фамилий пяти владелиц фабрики: Потоцкой, Сангушко, Любомирской, второй Потоцкой и Ржищевской. Это дочери князя Юзефа Чарторыйского, которые после его смерти вместе владели городницкой фаянсовой фабрикой. Марка известна по рисунку в Первом прибавлении Селиванова (табл. XXVIII, № 16), взятому из статьи З. Глогера. Среди городницких марок это единственная с перечнем владельцев; более поздние марки называют только местечко.', 'Марка относится ко времени, когда фабрика принадлежала пяти сёстрам Чарторыйским, то есть после 1810 года. Источники не называют, до какого года её ставили; 1856 — год продажи фабрики Руликовскому, позже которого марка с инициалами сестёр точно невозможна.', null, null, 'Первое прибавление (по Глогеру) называет владелиц дочерьми Генриха Любомирского, но в списке фамилий есть и сама «Lubomirska»: кельецкий каталог уточняет, что фабрика принадлежала пяти сёстрам — дочерям Чарторыйского. Годы выведены из истории владения, прямой датировки марки нет. В статье Житомирской политехники (2024) буквы переданы как «P.S.I.R.» — это неточность пересказа. Независимая проверка: «Первое прибавление» (с. 29, по Глогеру) относит марку P. S. L. P. R. ко времени после кн. Генриха Любомирского и называет её первой из трёх; кельецкий каталог считает совладение пяти сестёр с 1810 года. Эти версии начала периода расходятся.', 20, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44' order by created_at, id limit 1), 'с. 29, тот же раздел, окончание (лист скана page/n38); с. 28, «Заводъ Кн. Чарторижскаго въ м. Городницѣ» (лист скана page/n37); табл. XXVIII, подпись к таблице (лист скана page/n65)', array['description', 'inscription', 'years']::text[]),
+  ((select id from reference_sources where url = 'https://bazhum.muzhp.pl/media/texts/rocznik-muzeum-narodowego-w-kielcach/2013-tom-28/rocznik_muzeum_narodowego_w_kielcach-r2013-t28-s189-238.pdf' order by created_at, id limit 1), 'с. 192', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://conf.ztu.edu.ua/wp-content/uploads/2024/06/207.pdf' order by created_at, id limit 1), 'абзац о клеймах', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Первое прибавление к книге «Фарфор и фаянс Российской империи», с. 29, тот же раздел, окончание (лист скана page/n38) [description, inscription]: «Марки въ это время представляли собою надпись Horodnica, съ пятью буквами сверху. P. S. L. P. R—иниціалы фамилій пяти владѣлицъ (Таб; XXVIII, 16).»
+— Первое прибавление к книге «Фарфор и фаянс Российской империи», с. 28, «Заводъ Кн. Чарторижскаго въ м. Городницѣ» (лист скана page/n37) [years]: «По свѣдѣніямъ Gloger’a, Городница надъ Случей, въ повѣтѣ Цвяхельскомъ, послѣ Кн. Генриха Любомірскаго принадлежала пяти его дочерямъ»
+— Первое прибавление к книге «Фарфор и фаянс Российской империи», с. 29, тот же раздел, окончание (лист скана page/n38) [inscription]: «(z Tykocina), Sanduszkowej, Lubomirskiej, Potockiej (z Łańcuta) и Rzyszczewskiej.»
+— Первое прибавление к книге «Фарфор и фаянс Российской империи», табл. XXVIII, подпись к таблице (лист скана page/n65) [description]: «14—16. Зав. Кн. Любомірскаго въ Городницѣ.»
+— Polska porcelana (1797–1914) w zbiorach Muzeum Narodowego w Kielcach, с. 192 [years]: «o ile klucz horodnicki przypadł trzeciej córce Czartoryskiego, Teresie - żonie Henryka Lubomirskiego, o tyle fajansarnia była własnością wszystkich pięciu sióstr»
+— Городницький порцеляновий завод: від заснування до занепаду, абзац о клеймах [description]: «Клеймом Городницького заводу був надпис „P.S.I.R. Horodnica» і «Фаб. Городницькой» з короною вгорі.»
+
+Проверка: Независимая проверка годов (2026-12-08): после Генриха Любомирского (лет нет); источники проверяющего: archive.org (Первое прибавление 1904, с. 29). Расхождение в начале: Прибавление ставит марку после владения Любомирского (с 1814), сборщик — с 1810 по кельецкому каталогу. Достоверность оставлена низкой.' from ins;
+
+-- Марка gorodnitsa/horodnica-korichnevaya-podglazurnaya
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'gorodnitsa'), 'horodnica-korichnevaya-podglazurnaya', '«Horodnica» коричневым под глазурью', 'Horodnica', 'Городница', 'Horodnica', 'underglaze'::mark_type,
+  array['brown']::text[], array['text_only']::text[], null, null, 'после марки «P.S.L.P.R.», годы не установлены', true, 'low'::confidence_level,
+  null, 'Название местечка латиницей, «Horodnica», нанесённое коричневой краской под глазурью. В отличие от ранней красной или золотой надписи по глазури, краска здесь закрыта глазурным слоем и не стирается. Рисунок в Первом прибавлении Селиванова (табл. XXVIII, № 14) показывает надпись письменными буквами в одну строку, без короны и других знаков. По порядку, в котором Глогер перечисляет марки, она шла после марки с инициалами пяти сестёр и до русской надписи «Фаб. Городницкой».', 'Точных лет источники не дают. Первое прибавление ставит её между маркой пяти сестёр Чарторыйских (после 1810 года) и маркой «Фаб. Городницкой» под короной, то есть в первую половину XIX века.', null, 'Не путать с надглазурной рукописной надписью «Horodnica» красным или золотом.', 'Известна только по рисунку и строке в Первом прибавлении Селиванова (по Глогеру).', 30, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44' order by created_at, id limit 1), 'с. 29, тот же раздел, окончание (лист скана page/n38); табл. XXVIII, подпись к таблице (лист скана page/n65)', array['description', 'inscription']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Первое прибавление к книге «Фарфор и фаянс Российской империи», с. 29, тот же раздел, окончание (лист скана page/n38) [description, inscription]: «Позднѣе ставилась марка коричневаго цвѣта подъ глазурью съ надписью: Horodnica (Таб. XXVIII, 14), а затѣмъ съ русской надписью подъ короной: „Фаб. Городницкой“ (Таб. XXVIII, 15).»
+— Первое прибавление к книге «Фарфор и фаянс Российской империи», табл. XXVIII, подпись к таблице (лист скана page/n65) [description]: «14—16. Зав. Кн. Любомірскаго въ Городницѣ.»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл (только порядок: после P.S.L.P.R., до «Фаб. Городницкой»); источники проверяющего: archive.org (Первое прибавление 1904, с. 29). Годов нет ни у кого.' from ins;
+
+-- Марка gorodnitsa/fab-gorodnickoy-pod-koronoy
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'gorodnitsa'), 'fab-gorodnickoy-pod-koronoy', '«Фаб. Городницкой» под короной', 'Фаб. Городницкой', null, 'Fab. Gorodnitskoy', null,
+  '{}'::text[], array['crown', 'text_only']::text[], null, null, 'после коричневой «Horodnica», годы не установлены', true, 'low'::confidence_level,
+  null, 'Русская надпись «Фаб. Городницкой» (фабрики Городницкой) в фигурной рамке с выступами, над ней корона. По композиции марка повторяет раннюю «P.S.L.P.R. HORODNICA»: та же корона над рамкой, но вместо латинских инициалов владелиц — русское название фабрики. Рисунок приведён в Первом прибавлении Селиванова (табл. XXVIII, № 15). Это первая из известных городницких марок с кириллицей; позже русское название писали от руки или ставили штампом без короны.', 'Точных лет источники не дают. По Первому прибавлению, марка появилась «затем» — после коричневой подглазурной «Horodnica», то есть позже марок времени пяти сестёр Чарторыйских.', null, null, 'Известна по Первому прибавлению Селиванова (по Глогеру); статья Житомирской политехники упоминает её без дат.', 40, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44' order by created_at, id limit 1), 'с. 29, тот же раздел, окончание (лист скана page/n38); табл. XXVIII, подпись к таблице (лист скана page/n65)', array['description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://conf.ztu.edu.ua/wp-content/uploads/2024/06/207.pdf' order by created_at, id limit 1), 'абзац о клеймах', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Первое прибавление к книге «Фарфор и фаянс Российской империи», с. 29, тот же раздел, окончание (лист скана page/n38) [description, inscription]: «Позднѣе ставилась марка коричневаго цвѣта подъ глазурью съ надписью: Horodnica (Таб. XXVIII, 14), а затѣмъ съ русской надписью подъ короной: „Фаб. Городницкой“ (Таб. XXVIII, 15).»
+— Первое прибавление к книге «Фарфор и фаянс Российской империи», табл. XXVIII, подпись к таблице (лист скана page/n65) [description]: «14—16. Зав. Кн. Любомірскаго въ Городницѣ.»
+— Городницький порцеляновий завод: від заснування до занепаду, абзац о клеймах [description]: «Клеймом Городницького заводу був надпис „P.S.I.R. Horodnica» і «Фаб. Городницькой» з короною вгорі.»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл (последняя из трёх марок у Глогера); источники проверяющего: archive.org (Первое прибавление 1904, с. 29). Годов нет ни у кого.' from ins;
+
+-- Марка gorodnitsa/gorodnica-kirillicey-rukopisnaya-1845-1880
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'gorodnitsa'), 'gorodnica-kirillicey-rukopisnaya-1845-1880', 'Рукописная «Городница» красным или чёрным', 'Городница', null, 'Gorodnitsa', 'handwritten'::mark_type,
+  array['red', 'black']::text[], array['text_only']::text[], 1845, 1880, 'середина XIX века — 1880 год', true, 'low'::confidence_level,
+  'На дне изделия, от руки поверх глазури.', 'Название местечка, написанное от руки по-русски письменными буквами — «Городница», — красной или чёрной краской поверх глазури, без герба. Рисунок у Селиванова (табл. XXII, № 17) показывает надпись в одну строку с заглавной «Г». Это та же надпись, что и в марке с чёрным орлом, но без орла. Кельецкий каталог называет среди городницких марок русскую надпись красным или чёрным цветом, а Селиванов со ссылкой на А. Ролле пишет, что красная надпись встречается с датой 1845 года, а чёрная — без даты.', 'Селиванов относит рукописную русскую надпись к заводу Чарторыйских — Любомирских — Руликовского, история которого у него заканчивается переходом к Боссе в 1880 году; самая ранняя названная дата на такой надписи — 1845. Более узких границ источники не дают.', null, 'От марки 1856–1877 годов отличается отсутствием чёрного двуглавого орла над надписью.', 'Годы выведены косвенно: 1845 — дата на красной надписи по А. Ролле (у Селиванова не сказано, русская ли это надпись), 1880 — конец описания завода у Селиванова. Кельецкий каталог эту марку не датирует.', 50, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 123, «Заводъ Князя Чарторижскаго въ мѣстечкѣ Городницѣ», окончание (лист скана page/n136); табл. XXII, подпись к таблице (лист скана page/n238)', array['description', 'inscription', 'placement', 'years', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://bazhum.muzhp.pl/media/texts/rocznik-muzeum-narodowego-w-kielcach/2013-tom-28/rocznik_muzeum_narodowego_w_kielcach-r2013-t28-s189-238.pdf' order by created_at, id limit 1), 'с. 232, «Sygnatury na porcelanie z Horodnicy»', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 123, «Заводъ Князя Чарторижскаго въ мѣстечкѣ Городницѣ», окончание (лист скана page/n136) [description, inscription, placement, years]: «Марки употреблялись въ видѣ надглазурной надписи писанными буквами по русски „Городница“ краснаго цвѣта иногда съ чернымъ орломъ (Таб. XXII, 15 и 17).»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 123, «Заводъ Князя Чарторижскаго въ мѣстечкѣ Городницѣ», окончание (лист скана page/n136) [years, dating]: «По свидѣтельству Antoniego J. (Rolle), надпись краснаго цвѣта дѣлалась еще съ датой 1845 года, или чернаго безъ даты; также употреблялся оттискъ печатными или писанными буквами въ текстѣ „Horodnica“.»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, табл. XXII, подпись к таблице (лист скана page/n238) [description]: «15. Зав. Кн. Чарторижскаго въ Городницѣ. 16—18. Зав. Зусмана въ Городницѣ.»
+— Polska porcelana (1797–1914) w zbiorach Muzeum Narodowego w Kielcach, с. 232, «Sygnatury na porcelanie z Horodnicy» [description]: «Horodnica w języku rosyjskim w kolorze czerwonym lub czarnym»
+
+Проверка: Независимая проверка годов (2026-12-08): с 1845 (датированный вариант), конец не назван; источники проверяющего: archive.org (Селиванов 1903, с. 123). Не противоречит; источник тот же, что у сборщика.' from ins;
+
+-- Марка gorodnitsa/gorodnica-pod-chernym-orlom-1856-1877
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'gorodnitsa'), 'gorodnica-pod-chernym-orlom-1856-1877', '«Городница» под чёрным двуглавым орлом', 'Городница', null, 'Gorodnitsa', 'handwritten'::mark_type,
+  array['black', 'red']::text[], array['double_eagle']::text[], 1856, 1877, 'время Вацлава Руликовского', true, 'medium'::confidence_level,
+  'На дне изделия, поверх глазури: орёл чёрной краской, надпись под ним — красной.', 'Чёрный двуглавый орёл, под ним — написанное от руки по-русски «Городница». У Селиванова (табл. XXII, № 15) орёл нарисован упрощённо, силуэтом, а надпись — письменными буквами; по его описанию, надпись делали красной краской. Кельецкий каталог называет эту марку подражанием знаку Барановки, где тоже ставили орла над названием местечка, и относит её ко времени Руликовского, когда в Городнице наладили выпуск фарфора. Производством тогда руководил Ян Грабовский, пришедший из Барановки.', 'По кельецкому каталогу, марку ставили в 1856–1877 годах — от покупки завода Руликовским до пожара, уничтожившего фабрику. Предмет с этой маркой — фарфор или фаянс второй половины XIX века.', null, 'Очень похожа на марку Барановки: там над рукописным «Барановка» тоже стоит двуглавый орёл. Решает надпись под орлом.', 'Годы даёт один надёжный источник — каталог музея в Кельце; Селиванов описывает марку (красная надпись, чёрный орёл), но без дат. Кельецкий каталог называет годы 1856–1877, Селиванов относит пожар к переходу завода к Боссе в 1880 году.', 60, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://bazhum.muzhp.pl/media/texts/rocznik-muzeum-narodowego-w-kielcach/2013-tom-28/rocznik_muzeum_narodowego_w_kielcach-r2013-t28-s189-238.pdf' order by created_at, id limit 1), 'с. 232, «Sygnatury na porcelanie z Horodnicy»', array['years', 'description', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 123, «Заводъ Князя Чарторижскаго въ мѣстечкѣ Городницѣ», окончание (лист скана page/n136); табл. XXII, подпись к таблице (лист скана page/n238)', array['description', 'inscription', 'placement']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Polska porcelana (1797–1914) w zbiorach Muzeum Narodowego w Kielcach, с. 232, «Sygnatury na porcelanie z Horodnicy» [years, description, dating]: «napis Horodnica w języku rosyjskim pod czarnym orłem carskim (naśladownictwo znaku Baranówki, stosowany w latach 1856-1877)»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 123, «Заводъ Князя Чарторижскаго въ мѣстечкѣ Городницѣ», окончание (лист скана page/n136) [description, inscription, placement]: «Марки употреблялись въ видѣ надглазурной надписи писанными буквами по русски „Городница“ краснаго цвѣта иногда съ чернымъ орломъ (Таб. XXII, 15 и 17).»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, табл. XXII, подпись к таблице (лист скана page/n238) [description]: «15. Зав. Кн. Чарторижскаго въ Городницѣ. 16—18. Зав. Зусмана въ Городницѣ.»
+
+Проверка: Независимая проверка годов (2026-12-08): годов в источнике нет; источники проверяющего: archive.org (Селиванов 1903, с. 123). Селиванов описывает красную «Городница» с чёрным орлом без дат; интервал сборщика (1856–1877, кельецкий каталог) не проверен вторым источником.' from ins;
+
+-- Марка gorodnitsa/zusman-gorodnica-orel-monogramma-af-1890-1914
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'gorodnitsa'), 'zusman-gorodnica-orel-monogramma-af-1890-1914', 'Штамп «Зусманъ Городница» с монограммой АФ', 'Зусманъ Городница', null, 'Zusman Gorodnitsa', 'stamp'::mark_type,
+  array['blue', 'green']::text[], array['double_eagle', 'monogram']::text[], 1890, 1914, 'время А. Ф. Зусмана', true, 'medium'::confidence_level,
+  'На дне изделия, штампом поверх глазури.', 'Печатный штамп синей или зелёной краской: вверху двуглавый орёл, на фоне которого — вязаная монограмма из букв А и Ф (инициалы владельца, А. Ф. Зусмана), ниже по дуге «ЗУСМАНЪ» и строкой «ГОРОДНИЦА». Рисунок у Селиванова (табл. XXII, № 16) показывает именно такую композицию. В отличие от рукописных марок предыдущих владельцев, это фабричный штамп с печатными буквами: при Зусмане завод перешёл на массовый выпуск, и марку ставили штампом. Кельецкий каталог описывает предметы с такой маркой синего и зелёного цвета.', 'По кельецкому каталогу — 1890–1914 годы. Зусман арендовал завод с 1882 года, Селиванов в 1903 году описывает марку как действующую; национализация 1917 года закрывает период.', null, 'Не путать с ранней маркой «Городница» под чёрным орлом времени Руликовского: там надпись рукописная, без монограммы и без фамилии.', 'Кельецкий каталог датирует марку 1890–1914 годами; коллекционный сайт The Old Stuff подписывает похожие штампы «ca. 1880s». Имя владельца в источниках разное: А. Ф. Зуссман (Селиванов), Фишель Зусман (кельецкий каталог), Фелікс Зусман (статья Житомирской политехники). Независимая проверка: Селиванов (с. 113) пишет, что завод арендуется А. Ф. Зуссманом с 1882 года, и приводит обе надписи («Городница Зусманъ», «F. Sussmann Gorodniza»), так что марки могли появиться раньше 1890 года.', 70, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://bazhum.muzhp.pl/media/texts/rocznik-muzeum-narodowego-w-kielcach/2013-tom-28/rocznik_muzeum_narodowego_w_kielcach-r2013-t28-s189-238.pdf' order by created_at, id limit 1), 'с. 232, «Sygnatury na porcelanie z Horodnicy»; с. 233, кат. 90', array['years', 'description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 113, «Заводъ А. Зуссмана въ мѣстечкѣ Городницѣ» (лист скана page/n126); табл. XXII, подпись к таблице (лист скана page/n238)', array['description', 'inscription', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/158-horodnitsa-gorodnitsa-marks' order by created_at, id limit 1), 'подпись к фото «Horodnitsa mark»', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Polska porcelana (1797–1914) w zbiorach Muzeum Narodowego w Kielcach, с. 232, «Sygnatury na porcelanie z Horodnicy» [years, description, inscription]: «naszkliwna niebieska lub zielona pieczątka z monogramem A F i rosyjskim napisem A. Sussmann Gorodnica (1890-1914)»
+— Polska porcelana (1797–1914) w zbiorach Muzeum Narodowego w Kielcach, с. 233, кат. 90 [years, description]: «Kat. 90 Talerz głęboki z dekoracją kobaltową Horodnica, 1890-1914 sygnatura: zielona pieczątka z monogramem wiązanym FA, niżej napis w języku rosyjskim Susman/Gorodnica»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 113, «Заводъ А. Зуссмана въ мѣстечкѣ Городницѣ» (лист скана page/n126) [description, inscription]: «Марка въ видѣ щитовъ или монограммъ различной окраски съ надписями русскими или латинскими буквами: „Городница Зусманъ“ или „F. Sussmann Gorodniza“ (Таб. XXII, 16 и 18).»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 113, «Заводъ А. Зуссмана въ мѣстечкѣ Городницѣ» (лист скана page/n126) [dating]: «Съ 1882 г. арендуется А. Ф. Зуссманомъ.»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, табл. XXII, подпись к таблице (лист скана page/n238) [description]: «15. Зав. Кн. Чарторижскаго въ Городницѣ. 16—18. Зав. Зусмана въ Городницѣ.»
+— Horodnitsa (Gorodnitsa) marks, подпись к фото «Horodnitsa mark» [years]: «Sussmann Gorodnitsa ca. 1880s mark»
+
+Проверка: Независимая проверка годов (2026-12-08): с 1882 (аренда Зуссмана); источники проверяющего: archive.org (Селиванов 1903, с. 113). Расхождение в начале: Селиванов — аренда с 1882, The Old Stuff — около 1880-х, кельецкий каталог — 1890–1914. Достоверность оставлена средней.' from ins;
+
+-- Марка gorodnitsa/f-sussmann-gorodniza-shchit-pod-koronoy-1890-1914
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'gorodnitsa'), 'f-sussmann-gorodniza-shchit-pod-koronoy-1890-1914', 'Штамп «F. Sussmann Gorodniza» с гербовым щитом под короной', 'F. Sussmann Gorodniza', 'Ф. Зусман, Городница', null, 'stamp'::mark_type,
+  array['blue']::text[], array['crown', 'shield']::text[], 1890, 1914, 'время А. Ф. Зусмана', true, 'medium'::confidence_level,
+  'На дне изделия, штампом синей краской поверх глазури.', 'Синий печатный штамп с латинской надписью: под короной — гербовый щит, по обеим сторонам которого идут слова «F. SUSSMANN» и «GORODNIZA». У Селиванова (табл. XXII, № 18) нарисован вариант, где надпись «F. SUSSMANN» обегает овал с «GORODNIZA» в середине, а сверху стоит орёл. Это вторая марка Зусмана: вместо русской надписи с монограммой — латинское написание фамилии и названия местечка. Кельецкий каталог описывает такие штампы на фигурной посуде и маслёнке рубежа XIX–XX веков и передаёт фамилию с одной «n» — «F. Sussman»; Селиванов пишет «F. Sussmann».', 'По кельецкому каталогу, предметы с этой маркой относятся к 1890–1914 годам (один из них — к 1900–1914). Селиванов в 1903 году приводит её как действующую марку завода Зусмана.', null, null, 'Кельецкий каталог: 1890–1914 и 1900–1914 для двух предметов; The Old Stuff подписывает «Sussmann Gorodniza ca. 1880s». Рисунок Селиванова (орёл над овалом) и описание каталога (корона над щитом) показывают разные варианты штампа. Независимая проверка: Селиванов (с. 113) пишет, что завод арендуется А. Ф. Зуссманом с 1882 года, и приводит обе надписи («Городница Зусманъ», «F. Sussmann Gorodniza»), так что марки могли появиться раньше 1890 года.', 80, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://bazhum.muzhp.pl/media/texts/rocznik-muzeum-narodowego-w-kielcach/2013-tom-28/rocznik_muzeum_narodowego_w_kielcach-r2013-t28-s189-238.pdf' order by created_at, id limit 1), 'с. 233, кат. 89; с. 233, кат. 93', array['years', 'description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 113, «Заводъ А. Зуссмана въ мѣстечкѣ Городницѣ» (лист скана page/n126); табл. XXII, подпись к таблице (лист скана page/n238)', array['description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/158-horodnitsa-gorodnitsa-marks' order by created_at, id limit 1), 'подпись к фото «Gorodniza mark»', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Polska porcelana (1797–1914) w zbiorach Muzeum Narodowego w Kielcach, с. 233, кат. 89 [years, description, inscription]: «Kat. 89 Naczynie z nakrywą w kształcie winnego grona Horodnica, 1890-1914 sygnatura: niebieska pieczątka - pod koroną tarcza herbowa z napisami po obu stronach F.Sussman/Gorodnica»
+— Polska porcelana (1797–1914) w zbiorach Muzeum Narodowego w Kielcach, с. 233, кат. 93 [years, description]: «Horodnica, 1900-1914 sygnatura: niebieska pieczątka - pod koroną tarcza herbowa z napisami po obu stronach F. Sussman/Gorodnica»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 113, «Заводъ А. Зуссмана въ мѣстечкѣ Городницѣ» (лист скана page/n126) [description, inscription]: «Марка въ видѣ щитовъ или монограммъ различной окраски съ надписями русскими или латинскими буквами: „Городница Зусманъ“ или „F. Sussmann Gorodniza“ (Таб. XXII, 16 и 18).»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, табл. XXII, подпись к таблице (лист скана page/n238) [description]: «15. Зав. Кн. Чарторижскаго въ Городницѣ. 16—18. Зав. Зусмана въ Городницѣ.»
+— Horodnitsa (Gorodnitsa) marks, подпись к фото «Gorodniza mark» [years]: «Sussmann Gorodniza ca. 1880s mark»
+
+Проверка: Независимая проверка годов (2026-12-08): с 1882 (аренда Зуссмана); источники проверяющего: archive.org (Селиванов 1903, с. 113). Расхождение в начале: Селиванов — аренда с 1882, The Old Stuff — около 1880-х, кельецкий каталог — 1890–1914. Достоверность оставлена средней.' from ins;
+
+-- Марка gorodnitsa/imeni-kominterna-oval-1930-1934
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'gorodnitsa'), 'imeni-kominterna-oval-1930-1934', 'Овальный штамп завода имени Коминтерна', 'Городницкий им. Коминтерна фарфоровый завод', null, null, 'stamp'::mark_type,
+  array['blue']::text[], array['text_only']::text[], 1930, 1934, 'первая половина 1930-х годов', false, 'high'::confidence_level,
+  'На дне изделия, штампом синей краской.', 'Синий штамп в форме овала с полукруглым выступом сверху; внутри в три строки — название завода: «Городницкий», «им. Коминтерна», «фарфоровый завод». Имя Коминтерна завод получил после национализации, при советской власти, — это подтверждает и статья Житомирской политехники. В отличие от дореволюционных штампов Зусмана, здесь нет ни герба, ни короны, ни фамилии владельца: марка называет государственное предприятие. Описание сделано по фотографии марки на сайте The Old Stuff.', 'Сайт коллекционеров The Old Stuff датирует этот штамп 1930–1934 годами. Других датировок в открытых источниках найти не удалось, поэтому границы условные.', null, null, 'Годы — только по коллекционному сайту The Old Stuff; музейного подтверждения нет. Название завода «ім. Комінтерну» подтверждает статья Житомирской политехники (2024), без дат марки. Независимая проверка: Омский музей «Моя история» датирует чернильницу с клеймом завода им. Коминтерна 1930–1934 годами — так же, как The Old Stuff.', 90, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/158-horodnitsa-gorodnitsa-marks' order by created_at, id limit 1), 'подпись к фото «1930s Horodnitsa mark»', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://conf.ztu.edu.ua/wp-content/uploads/2024/06/207.pdf' order by created_at, id limit 1), 'абзац о национализации', array['inscription']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/11998215/' order by created_at, id limit 1), 'название предмета (клеймо описано в тексте: штамп зелёной краской)', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Horodnitsa (Gorodnitsa) marks, подпись к фото «1930s Horodnitsa mark» [years, description]: «1930s Horodnitsa mark Detail 1930 - 1934 Horodnitsa porcelain mark.»
+— Городницький порцеляновий завод: від заснування до занепаду, абзац о национализации [inscription]: «почав працювати як Городницький порцеляновий завод ім. Комінтерну. Від 1930 – х років він перейшов на виробництво посуду і скульптури малих тіл.»
+— Чернильница-непроливайка. Городницкий фарфоровый завод им. Коминтерна, 1930 - 1934 гг., название предмета (клеймо описано в тексте: штамп зелёной краской) [years]: «Городницкий фарфоровый завод им. Коминтерна, 1930 - 1934 гг»
+
+Проверка: Независимая проверка годов (2026-12-08): 1930–1934; источники проверяющего: exponat-online.ru (музей «Моя история», Омск, Госкаталог). Совпало: музейный предмет с этим клеймом датирован 1930–1934, как у The Old Stuff.' from ins;
+
+-- Марка gorodnitsa/gfz-so-stilizovannym-znakom-1962-1972
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'gorodnitsa'), 'gfz-so-stilizovannym-znakom-1962-1972', '«ГФЗ» под стилизованным знаком, с сортом', 'ГФЗ', 'Городницкий фарфоровый завод', 'GFZ', 'stamp'::mark_type,
+  array['red', 'blue']::text[], '{}'::text[], 1962, 1972, '1960-е — начало 1970-х годов', true, 'medium'::confidence_level,
+  'На дне изделия, штампом; под буквами — обозначение сорта («1С», «2С»).', 'Буквы «ГФЗ» (Городницкий фарфоровый завод), над ними — стилизованный знак из сходящихся кверху линий, похожий на острый угол с расходящимися концами, под ними — сорт изделия: «1С» или «2С». По фотографиям на сайте The Old Stuff, первый сорт отмечали красной краской, второй — синей; на красном экземпляре над знаком стоит ещё цифра в кружке. Цвет штампа здесь — не украшение, а заводское обозначение сорта, как было принято на советских фарфоровых заводах.', 'Сайт The Old Stuff датирует обе разновидности 1962–1972 годами. Сорт читается по цвету и по надписи под буквами; других датировок источники не дают.', null, 'Буквы «ГФЗ» в советское время ставили не только в Городнице: в 1918–1925 годах так подписывал изделия Государственный фарфоровый завод в Петрограде (бывший Императорский, позже ЛФЗ), а сочетания «ГФЗ Дулево» и «ГФЗ Полонне» были у Дулёвского и Полонского заводов. У петроградских марок рядом серп и молот; у городницкой марки 1960-х — стилизованный знак над буквами и обозначение сорта под ними. Смотрите на рисунок марки целиком, а не на одни буквы.', 'Годы — только по сайту коллекционеров The Old Stuff (две подписи к фото, первый и второй сорт). Независимая проверка: дилер Collect Russia со ссылкой на каталог Насоновой (знак № 149) датирует предмет с этим знаком 1962–1970; The Old Stuff — 1962–1972. Конец периода расходится на два года.', 100, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/158-horodnitsa-gorodnitsa-marks' order by created_at, id limit 1), 'подпись к фото «1960s Horodnitsa mark»; подпись к фото «Gorodnitsa second quality mark»', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.ipm.ru/stati-o-farfore/klejma-russkogo-farfora-i-sssr/' order by created_at, id limit 1), 'раздел о советском фарфоре (ЛФЗ); таблица «Клейма фарфора СССР», строка «Полонное»; таблица «Клейма фарфора СССР», строка «Дулево»', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://www.collectrussia.com/DISPITEM.HTM?ITEM=47385' order by created_at, id limit 1), 'название лота (знак № 149 у Насоновой; на снимке — «ГФЗ» под знаком и «2С», синим)', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Horodnitsa (Gorodnitsa) marks, подпись к фото «1960s Horodnitsa mark» [years, description]: «1962 - 1972 Gorodnitsa (Horodnitsa) first quality porcelain mark.»
+— Horodnitsa (Gorodnitsa) marks, подпись к фото «Gorodnitsa second quality mark» [years, description]: «Gorodnitsa 1962 - 1972 second quality blue GFZ mark.»
+— Клейма русского фарфора: от императорской мануфактуры до Гжели, раздел о советском фарфоре (ЛФЗ) [description]: «В период 1918-1925 гг. использовались буквосочетания «ГФЗ», надписи «Гос.фарфор.завод», которые дополнялись»
+— Клейма русского фарфора: от императорской мануфактуры до Гжели, таблица «Клейма фарфора СССР», строка «Полонное» [description]: «Полонное «ГФЗ Полонне», серп и молот «Полонне», «УФТ», «УФФ», год выпуска»
+— Клейма русского фарфора: от императорской мануфактуры до Гжели, таблица «Клейма фарфора СССР», строка «Дулево» [description]: «Дулево «ГФЗ Дулево», серп и молот, звезда»
+— «Porcelain Decanter Fish & 4 Shot Glasses, by Gorodnitsa Factory, 1962-70» — описание лота со ссылкой на Nasonova et al., Marks on Soviet Porcelain, Faience, and Majolica, 1917–1991, vol. 1, название лота (знак № 149 у Насоновой; на снимке — «ГФЗ» под знаком и «2С», синим) [years]: «Porcelain Decanter Fish & 4 Shot Glasses, by Gorodnitsa Factory, 1962-70.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1962–1970; источники проверяющего: collectrussia.com (каталог Насоновой, знак № 149). Начало 1962 совпало, конец расходится: 1970 (Насонова через Collect Russia) и 1972 (The Old Stuff). Достоверность повышена до средней.' from ins;
+
+-- Марка gorodnitsa/olen-v-pryzhke-s-1970-h
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'gorodnitsa'), 'olen-v-pryzhke-s-1970-h', 'Стилизованный олень в прыжке', null, null, null, 'stamp'::mark_type,
+  array['red', 'blue', 'green']::text[], '{}'::text[], 1970, null, 'с 1970-х годов', true, 'medium'::confidence_level,
+  'На дне изделия, штампом; рядом часто цифры сорта или артикула.', 'Знак без надписи: стилизованный олень в прыжке, нарисованный несколькими линиями — вытянутое тело, закинутые назад рога и поджатые ноги. По подписям к фотографиям на сайте The Old Stuff, цвет знака обозначал сорт: красный — первый, синий — второй, зелёный — третий. На красном экземпляре над оленем стоит пятиугольный значок, по виду — государственный Знак качества. Это поздняя марка: в отличие от штампа «ГФЗ» 1960-х, название завода в ней не написано, и узнают её только по рисунку оленя.', 'The Old Stuff пишет, что олень использовался с 1970-х годов. Завод остановил производство в июле 2008 года, так что знак не может быть позже. Сорт определяют по цвету.', null, null, 'Годы — только по сайту коллекционеров The Old Stuff (три подписи к фото: красный, синий и зелёный олень). Независимая проверка: каталог Насоновой (через Collect Russia, знак № 150) — с 1970 года по 2000-е, что совпадает с The Old Stuff. Достоверность понижена до средней: годы подтверждают только вторичные источники (справочники коллекционеров, описания лотов).', 110, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/158-horodnitsa-gorodnitsa-marks' order by created_at, id limit 1), 'подпись к фото «Gorodnitsa red deer mark»; подпись к фото «Horodnitsa deer mark»; подпись к фото «Green Gorodnitsa deer mark»', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://conf.ztu.edu.ua/wp-content/uploads/2024/06/207.pdf' order by created_at, id limit 1), 'абзац о 2008 годе', array['dating']::text[]),
+  ((select id from reference_sources where url = 'https://www.collectrussia.com/DISPITEM.HTM?ITEM=41896' order by created_at, id limit 1), 'описание лота (знак № 150 у Насоновой; на снимке — прыгающий олень под Знаком качества «СССР»)', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Horodnitsa (Gorodnitsa) marks, подпись к фото «Gorodnitsa red deer mark» [years, description]: «Gorodnitsa first quality red deer mark used since 1970s.»
+— Horodnitsa (Gorodnitsa) marks, подпись к фото «Horodnitsa deer mark» [years, description]: «Horodnitsa porcelain stylized deer blue (second quality) mark used since 1970s.»
+— Horodnitsa (Gorodnitsa) marks, подпись к фото «Green Gorodnitsa deer mark» [years, description]: «Gorodnitsa green stylized deer mark, third quality, used since 1970s.»
+— Городницький порцеляновий завод: від заснування до занепаду, абзац о 2008 годе [dating]: «вступ України до СОТ (Світова організація торгівлі) в травні 2008 року і економічна криза, яка почалася у цьому ж році ускладнила діяльність заводу. У липні підприємство зупинило свою роботу.»
+— «Hand-Painted Porcelain Serving Teapot», Gorodnitsa — описание лота со ссылкой на Nasonova et al., Marks on Soviet Porcelain, Faience, and Majolica, 1917–1991, vol. 1, описание лота (знак № 150 у Насоновой; на снимке — прыгающий олень под Знаком качества «СССР») [years]: «This version of the mark of the Gorodnitsa Porcelain Factory was in use from 1970 through the 2000s (fig. # 150 in Volume One of Marks on Soviet Porcelain, Faience, and Majolica, 1917-1991 by Nasonova et al).»
+
+Проверка: Независимая проверка годов (2026-12-08): с 1970 по 2000-е; источники проверяющего: collectrussia.com (каталог Насоновой, знак № 150). Совпало с The Old Stuff (с 1970-х); оба источника вторичные, музейного предмета с датой не нашёл.' from ins;
+
+-- ==== marks/ua/korosten.json
+
+-- Фабрика korosten
+
+insert into makers (slug, name_ru, kind, name_original, country_code, city, active_from, active_to, show_in_store)
+values ('korosten', 'Коростенский фарфоровый завод', 'factory'::maker_kind, 'Коростенський фарфоровий завод', 'UA', 'Коростень', 1904, 2008, false)
+on conflict (slug) do nothing;
+
+update makers set name_original = coalesce(name_original, 'Коростенський фарфоровий завод'), country_code = coalesce(country_code, 'UA'), city = coalesce(city, 'Коростень'), active_from = coalesce(active_from, 1904), active_to = coalesce(active_to, 2008) where slug = 'korosten';
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Коростенський фарфор', 'А. С. Бохонько, Л. І. Польгуй', 2014, 'Енциклопедія Сучасної України, Інститут енциклопедичних досліджень НАН України (т. 14, оновл. 2023)', 'https://esu.com.ua/article-5176', 'article'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://esu.com.ua/article-5176');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Мистецька частина Коростенського фарфорового заводу 1900-х – 1910-х років за першоджерелами', 'О. Школьна, А. Котлярчук', 2026, 'Актуальні питання гуманітарних наук, вип. 96, т. 3', 'https://aphn-journal.in.ua/archive/96_2026/part_3/26.pdf', 'article'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://aphn-journal.in.ua/archive/96_2026/part_3/26.pdf');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Коростенська порцеляна ХХ століття: еволюція стилістики, пошук національного виразу', 'Л. Сержант', 2023, 'Українське мистецтвознавство, вип. 20 (ІМФЕ ім. М. Т. Рильського НАН України)', 'https://um.etnolog.org.ua/uploads/2023/115.pdf', 'article'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://um.etnolog.org.ua/uploads/2023/115.pdf');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень', null, null, 'Монетник (monetnik.ru)', 'https://www.monetnik.ru/obuchenie/antikvariat/korostenskij-farfor/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.monetnik.ru/obuchenie/antikvariat/korostenskij-farfor/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Porcelain and pottery marks — Korosten marks', null, null, 'The Old Stuff (theoldstuff.com)', 'https://www.theoldstuff.com/en/porcelain-marks/category/35-korosten-marks', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/35-korosten-marks');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Коростенский фарфор: история завода и ценные серии изделий', 'Александр Краснов', null, 'Я коллекционер (yacollectioner.ru)', 'https://yacollectioner.ru/korostenskij-farfor/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://yacollectioner.ru/korostenskij-farfor/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Блюдо овальной формы … «ВСЕУКРТРЕСТ. Коростень. Реестр НТУ № 250». Украина. Коростень. 1955 г.', null, null, 'ГБУК «Волгоградский областной краеведческий музей» (данные Госкаталога в зеркале exponat-online.ru)', 'https://exponat-online.ru/exhibit/13417642/', 'museum'::source_kind, 'primary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/13417642/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Тарелка мелкая пирожковая … УССР, г. Коростень, Коростенский фарфоровый завод, 1977 г. (КП 9474/14)', null, null, 'МБУК «Армавирский краеведческий музей» (данные Госкаталога в зеркале exponat-online.ru)', 'https://exponat-online.ru/exhibit/22702825/', 'museum'::source_kind, 'primary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://exponat-online.ru/exhibit/22702825/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select '«Porcelain Dessert Plate Commemorating the 10th Anniversary of the Reunification of Ukraine», Korosten, 1949 — описание лота со ссылкой на Nasonova et al., Marks on Soviet Porcelain, Faience, and Majolica, 1917–1991, vol. 1', null, null, 'Collect Russia (Atlantic Crossroads, Inc.), антикварный дилер', 'https://www.collectrussia.com/DISPITEM.HTM?ITEM=34692', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.collectrussia.com/DISPITEM.HTM?ITEM=34692');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select '«Porcelain Figurine of Running Horse», Korosten, 1955-62 — описание лота со ссылкой на Nasonova et al., Marks on Soviet Porcelain, Faience, and Majolica, 1917–1991, vol. 1', null, null, 'Collect Russia (Atlantic Crossroads, Inc.), антикварный дилер', 'https://www.collectrussia.com/DISPITEM.HTM?ITEM=41110', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.collectrussia.com/DISPITEM.HTM?ITEM=41110');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select '«Porcelain Dish Wall Plate by Korosten Factory», 1970s-80s — описание лота со ссылкой на Nasonova et al., Marks on Soviet Porcelain, Faience, and Majolica, 1917–1991, vol. 1', null, null, 'Collect Russia (Atlantic Crossroads, Inc.), антикварный дилер', 'https://www.collectrussia.com/DISPITEM.HTM?ITEM=41304', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.collectrussia.com/DISPITEM.HTM?ITEM=41304');
+
+with ins as (
+insert into maker_reference_texts (maker_id, body_ru) select (select id from makers where slug = 'korosten'), '## Основание
+Фарфоровая фабрика в Коростене (тогда — местечко Искоростень Овручского уезда Киевской губернии) связана с семьёй Пржибыльских. По статье О. Школьной и А. Котлярчука, в 1904 году братья Аполлинарий и Тимофей Карловичи Пржибыльские поставили новую фабрику у железнодорожной ветки на Ковель; у братьев уже была фарфоровая фабрика в Довбыше, и часть работников пришла оттуда. «Энциклопедия современной Украины» называет основателем польского помещика Т. Пржибыльского и считает, что предприятие действовало с 1904 года, а строительство завершили в 1909-м. Дату основания источники называют по-разному: Л. Сержант пишет, что завод основан в 1905–1906 годах и дал первую продукцию в 1908–1909-м, а Школьна и Котлярчук объясняют, что на полную мощность он заработал лишь в 1909 году — поэтому многие и считают его годом открытия.
+
+## Белый фарфор для Польши
+Первые годы завод выпускал в основном неокрашенную посуду — так называемое «бельё»: чашки, блюдца, чайники, молочники, тарелки. Её отправляли в Польшу, где и расписывали; сбыт был рассчитан на состоятельных польских покупателей. Клейм этого времени надёжные источники не описывают.
+
+## Национализация и советский трест
+В 1917 году, по ЭСУ, фабрику национализировали; по статье Школьной и Котлярчука, в том же году Тимофей Пржибыльский передал дела управляющему-технологу Давиду Каштыльяну и уехал в Польшу. В Гражданскую войну, при немецкой оккупации, завод сгорел. Сержант пишет, что завод подчинили тресту «УкрФарфор-фаянс-скло» и производство возобновилось в 1924 году; Школьна и Котлярчук приводят надпись на чернильнице из каменной массы с датой нового пуска — 14 января 1927 года. Обзор «Монетника» добавляет, что к 1935 году завод, получивший имя Ф. Э. Дзержинского, стал крупнейшим предприятием города.
+
+## После войны
+После Второй мировой войны первую продукцию — миски, чашки, стаканы — завод выпустил в 1944 году (Сержант); обзор «Монетника» относит конец восстановительных работ к маю 1945-го. В 1940–1950-е годы здесь сложился сильный творческий коллектив: в 1940-х — О. Надуличев, Г. Малицкий, А. Архиреев, В. Яцевич, в 1950-х к ним присоединились И. Ткаченко, Л. Коцюбинская, В. и Н. Трегубовы и другие. В 1972–1975 годах (по Сержант — 1972–1976) завод перестроили и главным профилем сделали хозяйственную посуду: в 1985–1990 годах он выпускал 16–17 млн тарелок в год, работали на нём больше 2,5 тыс. человек.
+
+## «Коростенский фарфор»
+С 1994 года предприятие — закрытое акционерное общество «Коростенский фарфор». По ЭСУ, около 70 % продукции уходило в страны СНГ и Балтии, в Германию, Израиль и США. В ЭСУ годы работы предприятия — 1904–2008; коллекционные обзоры пишут, что выпуск с перебоями шёл и позже и окончательно остановился к 2012 году.
+
+## Не путать
+Сокращение «КФЗ» носят и другие заводы — например, Конаковский фаянсовый завод в Тверской области. Коростенские марки узнают по названию города («Коростень», «Korosten») или по букве «К» в одной из фирменных эмблем.'
+where (select id from makers where slug = 'korosten') is not null on conflict (maker_id) do nothing
+returning maker_id)
+insert into maker_sources (maker_id, source_id, locator, supports)
+select ins.maker_id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://aphn-journal.in.ua/archive/96_2026/part_3/26.pdf' order by created_at, id limit 1), 'раздел «Виклад основного матеріалу», абзац о 1904 г.; раздел «Виклад основного матеріалу», абзац о Первой мировой войне; раздел «Виклад основного матеріалу», абзац о первых мастерах; раздел «Виклад основного матеріалу», абзац о 1909 г.; раздел «Виклад основного матеріалу», абзац о сбыте; раздел «Виклад основного матеріалу», абзац о 1917 г.; раздел «Виклад основного матеріалу», абзац о Гражданской войне', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-5176' order by created_at, id limit 1), 'основной текст статьи, первые предложения; основной текст статьи', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://um.etnolog.org.ua/uploads/2023/115.pdf' order by created_at, id limit 1), 'основной текст, абзац о начале производства; основной текст, абзац о советском периоде; основной текст, абзац о послевоенном периоде; основной текст, абзац о 1940–1950-х; основной текст, абзац о 1970-х', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://www.monetnik.ru/obuchenie/antikvariat/korostenskij-farfor/' order by created_at, id limit 1), 'раздел об истории завода', array['history']::text[])
+) as v (source_id, locator, supports)
+on conflict (maker_id, source_id) do nothing;
+
+-- Марка korosten/vseukrtrest-kz-reestr-250-1922-1934
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'korosten'), 'vseukrtrest-kz-reestr-250-1922-1934', 'Штамп «ВСЕУКРТРЕСТ» с эмблемой и буквами «К З»', 'ВСЕУКРТРЕСТ … К З … РЕЄС. Р.Н.Г.У. № 250', 'Всеукраинский трест … К З … реестр … № 250', 'VSEUKRTREST … K Z … REIeS. R.N.G.U. № 250', null,
+  array['blue']::text[], array['text_only']::text[], 1922, 1934, '1922–1934 (по коллекционным таблицам)', true, 'low'::confidence_level,
+  null, 'Самая ранняя советская марка завода, которую показывают таблицы коллекционеров. Это прямоугольный штамп: вверху крупное слово «ВСЕУКРТРЕСТ», под ним мелкая строка, которую на рисунке Монетника не удаётся прочесть уверенно, в середине овальный медальон с эмблемой, под медальоном буквы «К З», а по нижнему краю — регистрационная строка «РЕЄС. Р.Н.Г.У. № 250». На снимке The Old Stuff оттиск синий. Слово «ВСЕУКРТРЕСТ» указывает на всеукраинский трест, которому в эти годы подчинялся завод (по Л. Сержант — трест «УкрФарфор-фаянс-скло»): название Коростеня на марке не написано, завод выдают только буквы «К З» и номер 250. От следующей марки (1934–1937) её отличает отсутствие монограммы «КФЗ» и надписи «м. Коростень».', 'Предмет с этой маркой относится к межвоенному времени, до середины 1930-х. Обе таблицы дают 1922–1934 годы, но научные статьи пишут, что выпуск после Гражданской войны возобновился лишь в 1924 году (а по надписи на чернильнице — даже 14 января 1927 года), поэтому раньше 1924 года предмет с этой маркой датировать не стоит.', null, null, 'Обе таблицы (Монетник, The Old Stuff) дают 1922–1934. Это расходится с историей завода: Сержант (2023) пишет, что производство возобновилось в 1924 году, Школьна и Котлярчук (2026) — что дата нового пуска 14 января 1927 года записана на чернильнице. Нижнюю границу поэтому стоит считать условной. Монетник показывает ещё более ранний вариант с надписью «ОБ''ЄДНАННЯ» и строкой «РЕГ. У.С.Н.Х. № 250» (1921–1922); он не включён: источник один и противоречит датам возобновления выпуска. Средняя строка штампа на рисунке Монетника мелкая и читается неуверенно, поэтому в надписи опущена. Цвет — по снимку The Old Stuff. Независимая проверка: единственный найденный музейный предмет с этим штампом — блюдо Волгоградского областного краеведческого музея — датирован 1955 годом. Это противоречит 1922–1934 у коллекционных таблиц; музейная дата может быть ошибочной (трест 1920-х), но и подтверждения 1922–1934 нет.', 10, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.monetnik.ru/obuchenie/antikvariat/korostenskij-farfor/' order by created_at, id limit 1), 'раздел «Клейма Коростенского фарфорового завода», рисунок «Варианты клеймения по годам», подпись над клеймом «б. 1922 — 1934 гг.»', array['years', 'description', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/35-korosten-marks' order by created_at, id limit 1), 'галерея «Korosten marks», подпись к снимку «Korosten 1920s mark»', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://um.etnolog.org.ua/uploads/2023/115.pdf' order by created_at, id limit 1), 'основной текст, абзац о советском периоде', array['dating']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/13417642/' order by created_at, id limit 1), 'название предмета', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень, раздел «Клейма Коростенского фарфорового завода», рисунок «Варианты клеймения по годам», подпись над клеймом «б. 1922 — 1934 гг.» [years, description, inscription]: «Варианты клеймения по годам»
+— Porcelain and pottery marks — Korosten marks, галерея «Korosten marks», подпись к снимку «Korosten 1920s mark» [years, description]: «Korosten 1922 - 1934 mark.»
+— Коростенська порцеляна ХХ століття: еволюція стилістики, пошук національного виразу, основной текст, абзац о советском периоде [dating]: «Після встановлення радянської влади завод було націоналізовано й підпорядковано тресту УкрФарфор-фаянс-скло. Виробництво відновилося 1924 року.»
+— Блюдо овальной формы … «ВСЕУКРТРЕСТ. Коростень. Реестр НТУ № 250». Украина. Коростень. 1955 г., название предмета [years]: «Блюдо овальной формы с орнаментом зелёного цвета: завитки, незабудки. «ВСЕУКРТРЕСТ. Коростень. Реестр НТУ № 250». Украина. Коростень. 1955 г»
+
+Проверка: Независимая проверка годов (2026-12-08): 1955 (музейная дата предмета); источники проверяющего: exponat-online.ru (Волгоградский областной краеведческий музей, Госкаталог). Расхождение: музей датирует блюдо с этим штампом 1955 годом, коллекционные таблицы — 1922–1934. Достоверность низкая.' from ins;
+
+-- Марка korosten/kfz-oval-nkmp-usrr-1934-1937
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'korosten'), 'kfz-oval-nkmp-usrr-1934-1937', 'Монограмма «КФЗ» в овале, «НКМП УСРР · Фарфоров. з-д м. Коростень»', 'КФЗ · НКМП УСРР · ФАРФОРОВ. З-Д м. КОРОСТЕНЬ', 'Коростенский фарфоровый завод · Народный комиссариат местной промышленности УССР · фарфоровый завод, г. Коростень', 'KFZ · NKMP USRR · FARFOROV. Z-D m. KOROSTEN''', null,
+  '{}'::text[], array['monogram']::text[], 1934, 1937, '1934–1937', true, 'low'::confidence_level,
+  null, 'Марка середины 1930-х, первая, где завод назван полностью. В центре — вытянутый вертикальный овал, в который одна над другой вписаны буквы монограммы «К», «Ф», «З» (Коростенский фарфоровый завод). По сторонам от низа овала мелко стоят «НКМП» и «УСРР», а под овалом в две строки — «ФАРФОРОВ. З-Д» и «м. КОРОСТЕНЬ». Аббревиатура указывает на подчинение республиканскому наркомату местной промышленности. От трестовского штампа 1920-х её отличает собственная монограмма и название города, от треугольной марки 1937–1941 годов — овал вместо треугольника и форма «УСРР» вместо «УРСР».', 'Если на предмете овальная монограмма «КФЗ» с подписью «м. Коростень» и сокращением «УСРР», он сделан во второй половине 1930-х, до появления треугольной марки 1937 года. Среди марок на рисунке Монетника сокращение «УСРР» стоит только здесь; на следующей, треугольной марке написано уже «УРСР».', null, 'Сокращение «КФЗ» не уникально: так же сокращают, например, Конаковский фаянсовый завод (Тверская область). Коростенскую марку отличают название города «м. Коростень» под овалом и республиканская аббревиатура «НКМП УСРР».', 'Годы 1934–1937 дают Монетник (подпись на рисунке) и «Я коллекционер» (таблица); второй, судя по совпадению дат и формулировок, может опираться на тот же рисунок, так что независимость источников под вопросом. The Old Stuff этой марки не показывает. Расшифровка «УСРР» — по написанию на рисунке; в тексте Монетника для второй довоенной марки стоит «УРСР».', 20, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.monetnik.ru/obuchenie/antikvariat/korostenskij-farfor/' order by created_at, id limit 1), 'раздел «Клейма Коростенского фарфорового завода», рисунок «Варианты клеймения по годам», подпись над клеймом «1934 — 1937 гг.»; раздел «Клейма Коростенского фарфорового завода», первый абзац', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://yacollectioner.ru/korostenskij-farfor/' order by created_at, id limit 1), 'таблица «Год / Описание клейма», строка «1934 – 1937»', array['years', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень, раздел «Клейма Коростенского фарфорового завода», рисунок «Варианты клеймения по годам», подпись над клеймом «1934 — 1937 гг.» [years, inscription]: «Варианты клеймения по годам»
+— Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень, раздел «Клейма Коростенского фарфорового завода», первый абзац [description]: «В первом случае логотип КФЗ вписан в овал, под которым приведена расшифровка названия.»
+— Коростенский фарфор: история завода и ценные серии изделий, таблица «Год / Описание клейма», строка «1934 – 1937» [years, description]: «В центре аббревиатура КФЗ, под ней надпись: «ФАРФОРОВ. З-Д м. Коростень».»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: —. Своего источника не нашёл ни в музейных каталогах, ни у дилеров.' from ins;
+
+-- Марка korosten/treugolnik-korostenskiy-z-d-nkmp-ursr-1937-1941
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'korosten'), 'treugolnik-korostenskiy-z-d-nkmp-ursr-1937-1941', 'Треугольник «Коростенський з-д НКМП УРСР»', 'КОРОСТЕНСЬКИЙ З-Д НКМП УРСР', 'Коростенский завод Народного комиссариата местной промышленности УССР', 'KOROSTENS''KYI Z-D NKMP URSR', null,
+  '{}'::text[], array['text_only']::text[], 1937, 1941, '1937–1941 (предвоенные годы)', true, 'low'::confidence_level,
+  null, 'Предвоенная марка в виде перевёрнутого треугольника. Над ним дугой написано по-украински «КОРОСТЕНСЬКИЙ», ниже мелко «З-Д», а внутри треугольника крупно, в две строки, «НКМП» и «УРСР»; нижний угол треугольника остаётся пустым. Рисунка, монограммы или эмблемы нет — марка целиком текстовая. Её легко отличить от овальной марки 1934–1937 годов: там монограмма «КФЗ» и русское «Фарфоров. з-д м. Коростень», а здесь название завода дано по-украински и стоит над фигурой. Послевоенные марки 1946–1955 годов уже построены вокруг солнца или цветка.', 'Треугольная марка с «НКМП УРСР» указывает на последние предвоенные годы — 1937–1941. Следующая марка (солнце) появилась только после войны: по таблицам коллекционеров, между 1941 и 1946 годами новых марок нет.', null, null, 'Монетник (подпись на рисунке) и «Я коллекционер» дают 1937–1941; The Old Stuff — «около 1930-х — 1940-х», что не противоречит, но шире. Все три источника вторичные.', 30, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.monetnik.ru/obuchenie/antikvariat/korostenskij-farfor/' order by created_at, id limit 1), 'раздел «Клейма Коростенского фарфорового завода», рисунок «Варианты клеймения по годам», подпись над клеймом «1937 — 1941 гг.»; раздел «Клейма Коростенского фарфорового завода», первый абзац', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://yacollectioner.ru/korostenskij-farfor/' order by created_at, id limit 1), 'таблица «Год / Описание клейма», строка «1937 - 1941»', array['years', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/35-korosten-marks' order by created_at, id limit 1), 'галерея «Korosten marks», подпись к снимку «Triangle Korosten mark»', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень, раздел «Клейма Коростенского фарфорового завода», рисунок «Варианты клеймения по годам», подпись над клеймом «1937 — 1941 гг.» [years, inscription]: «Варианты клеймения по годам»
+— Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень, раздел «Клейма Коростенского фарфорового завода», первый абзац [description]: «Во втором случае центральным моментом был треугольник с аббревиатурой НКМП УРСР, а название располагалось выше.»
+— Коростенский фарфор: история завода и ценные серии изделий, таблица «Год / Описание клейма», строка «1937 - 1941» [years, inscription]: «Надпись в виде треугольника: «КОРОСТЕНСЬКИЙ з-д НКМП УРСР».»
+— Porcelain and pottery marks — Korosten marks, галерея «Korosten marks», подпись к снимку «Triangle Korosten mark» [years]: «Circa 1930s - 1940s Korosten mark.»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: —. Своего источника не нашёл.' from ins;
+
+-- Марка korosten/solntse-uft-korosten-1946-1949
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'korosten'), 'solntse-uft-korosten-1946-1949', 'Солнце с буквами «У Ф Т» и надписью «Коростень»', 'У Ф Т · КОРОСТЕНЬ', null, 'U F T · KOROSTEN''', null,
+  '{}'::text[], array['star']::text[], 1946, 1949, '1946–1949 (первые послевоенные годы)', true, 'medium'::confidence_level,
+  null, 'Первая послевоенная марка. Её центр — солнце: круг с волнистыми, похожими на языки пламени лучами. Внутри круга мелко стоят буквы — «У» вверху и «Ф Т» ниже, а под солнцем дугой написано «КОРОСТЕНЬ». В отличие от довоенных марок здесь нет ни наркомата, ни слова «завод»: о месте производства говорит только название города. Солнце держалось на марке недолго — уже около 1949 года его сменил стилизованный цветок с похожими буквами внутри. Расшифровки букв в солнце источники не дают, поэтому здесь её нет.', 'Солнце с лучами и подписью «Коростень» — признак первых послевоенных лет, 1946–1949. Завод снова выпустил продукцию в 1944 году, но марку этого вида таблицы относят к 1946 году; предметы 1944–1945 годов источники никакой маркой не описывают.', null, null, 'Буквы внутри солнца источники передают по-разному: на рисунке Монетника и в таблице «Я коллекционер» — «У Ф Т», в тексте Монетника — «УФЗ». В надписи принято «У Ф Т» по рисунку. Мотив «солнце» в словаре отсутствует — отмечена «звезда» как ближайший. The Old Stuff этой марки не показывает. Независимая проверка: каталог Насоновой (знак № 380, через дилера Collect Russia) тоже даёт 1946–1949; предмет с этим знаком — юбилейная тарелка к 10-летию «воссоединения» 1939 года, т. е. 1949 год, — внутри интервала. Музейного предмета не нашёл.', 40, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.monetnik.ru/obuchenie/antikvariat/korostenskij-farfor/' order by created_at, id limit 1), 'раздел «Клейма Коростенского фарфорового завода», рисунок «Варианты клеймения по годам», подпись над клеймом «1946 — 1949 гг.»; раздел «Клейма Коростенского фарфорового завода», первый абзац', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://yacollectioner.ru/korostenskij-farfor/' order by created_at, id limit 1), 'таблица «Год / Описание клейма», строка «1946 – 1949»', array['years', 'inscription']::text[]),
+  ((select id from reference_sources where url = 'https://um.etnolog.org.ua/uploads/2023/115.pdf' order by created_at, id limit 1), 'основной текст, абзац о послевоенном периоде', array['dating']::text[]),
+  ((select id from reference_sources where url = 'https://www.collectrussia.com/DISPITEM.HTM?ITEM=34692' order by created_at, id limit 1), 'описание лота (знак № 380 у Насоновой; на снимке — солнце с буквами и «Коростень», зелёным, «2-сорт»; тарелка к 10-летию событий 1939 г.)', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень, раздел «Клейма Коростенского фарфорового завода», рисунок «Варианты клеймения по годам», подпись над клеймом «1946 — 1949 гг.» [years, inscription]: «Варианты клеймения по годам»
+— Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень, раздел «Клейма Коростенского фарфорового завода», первый абзац [description]: «Несколько послевоенных лет главным элементом стало солнце, внутри которого значилось «УФЗ», а под ним – место производства.»
+— Коростенский фарфор: история завода и ценные серии изделий, таблица «Год / Описание клейма», строка «1946 – 1949» [years, inscription]: «Солнце, внутри которого аббревиатура УФТ. Под ним надпись: «КОРОСТЕНЬ».»
+— Коростенська порцеляна ХХ століття: еволюція стилістики, пошук національного виразу, основной текст, абзац о послевоенном периоде [dating]: «Після Другої світової війни першу продукцію завод випустив 1944 року.»
+— «Porcelain Dessert Plate Commemorating the 10th Anniversary of the Reunification of Ukraine», Korosten, 1949 — описание лота со ссылкой на Nasonova et al., Marks on Soviet Porcelain, Faience, and Majolica, 1917–1991, vol. 1, описание лота (знак № 380 у Насоновой; на снимке — солнце с буквами и «Коростень», зелёным, «2-сорт»; тарелка к 10-летию событий 1939 г.) [years]: «The back shows the sun trademark of the Korosten Factory of 1946-49 period /Trademark is #380 in Volume One of Marks on Soviet Porcelain, Faience, and Majolica, 1917- 1991 /»
+
+Проверка: Независимая проверка годов (2026-12-08): 1946–1949; источники проверяющего: collectrussia.com (каталог Насоновой, знак № 380). Совпало с Монетником и «Я коллекционер»; третий, независимый от них источник — печатный каталог (через дилера), предмет 1949 г. внутри интервала. Повышено до средней, музейного подтверждения нет.' from ins;
+
+-- Марка korosten/tsvetok-uff-korosten-1949-1955
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'korosten'), 'tsvetok-uff-korosten-1949-1955', 'Цветок со звездой, вензелем «У Ф Ф» и надписью «Коростень»', 'У Ф Ф · КОРОСТЕНЬ', null, 'U F F · KOROSTEN''', null,
+  '{}'::text[], array['flower', 'star', 'monogram']::text[], 1949, 1955, '1949–1955', true, 'low'::confidence_level,
+  null, 'Марка, сменившая послевоенное солнце. Контур — стилизованный цветок с крупными округлыми лепестками, наверху маленькая пятиконечная звезда. Внутри каллиграфическим письмом вписан вензель: буква «У» над двумя «Ф» с завитками, а по нижнему краю дугой идёт печатное «КОРОСТЕНЬ». По построению она повторяет солнце 1946–1949 годов — буквы внутри фигуры, название города снизу, — но фигура другая и буквы написаны рукописным шрифтом. Следующая марка, 1955–1962 годов, уже обходится без вензеля: в круге только надпись «Коростень» и виноградная лоза.', 'Цветок со звездой и вензелем внутри указывает на 1949–1955 годы. Если на предмете та же надпись «Коростень», но в солнце с лучами, он немного старше (1946–1949); если надпись рукописная в круге с виноградом — моложе (1955–1962).', null, null, 'Монетник (рисунок) и «Я коллекционер» дают 1949–1955. Буквы вензеля в таблице «Я коллекционер» — «УФФ»; в тексте Монетника сказано лишь, что внутри цветка «те же элементы», что в солнце (а там у него «УФЗ»). На рисунке Монетника читается «У Ф Ф». Расшифровки ни один источник не даёт.', 50, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.monetnik.ru/obuchenie/antikvariat/korostenskij-farfor/' order by created_at, id limit 1), 'раздел «Клейма Коростенского фарфорового завода», рисунок «Варианты клеймения по годам», подпись над клеймом «1949 — 1955 гг.»; раздел «Клейма Коростенского фарфорового завода», первый абзац', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://yacollectioner.ru/korostenskij-farfor/' order by created_at, id limit 1), 'таблица «Год / Описание клейма», строка «1949 – 1955»', array['years', 'inscription']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень, раздел «Клейма Коростенского фарфорового завода», рисунок «Варианты клеймения по годам», подпись над клеймом «1949 — 1955 гг.» [years, inscription]: «Варианты клеймения по годам»
+— Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень, раздел «Клейма Коростенского фарфорового завода», первый абзац [description]: «На смену солнцу пришёл цветок, внутри которого вписали те же элементы.»
+— Коростенский фарфор: история завода и ценные серии изделий, таблица «Год / Описание клейма», строка «1949 – 1955» [years, inscription]: «Символический цветок с каллиграфическим логотипом УФФ и подписью «КОРОСТЕНЬ».»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: —. Своего источника не нашёл.' from ins;
+
+-- Марка korosten/korosten-v-kruge-s-vinogradom-1955-1962
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'korosten'), 'korosten-v-kruge-s-vinogradom-1955-1962', 'Рукописное «Коростень» в круге с виноградной лозой', 'Коростень', null, 'Korosten''', null,
+  array['black', 'blue']::text[], array['text_only', 'wreath']::text[], 1955, 1962, '1955–1962', false, 'low'::confidence_level,
+  null, 'Марка второй половины 1950-х: круг, поперёк которого наклонным рукописным шрифтом написано «Коростень»; в верхней и нижней частях круга — ветки виноградной лозы с гроздьями и листьями. Букв-сокращений и аббревиатур ведомства на ней нет: завод впервые обозначен одним названием города, написанным как подпись. Монетник описывает фон как фарфоровое блюдо с росписью, «Я коллекционер» — как две виноградные лозы в окружности. The Old Stuff приводит для тех же лет и вариант с одной рукописной надписью «Коростень» без круга. От вензеля в цветке (1949–1955) её отличает отсутствие звезды и букв, от поздней «К» с крюшонницей — то, что название написано целиком.', 'Рукописное «Коростень» в круге с виноградом — 1955–1962 годы. The Old Stuff подписывает чёрный оттиск в круге как марку третьего сорта, так что цвет может подсказать сорт изделия.', null, null, 'Годы 1955–1962 совпадают у трёх вторичных источников: Монетник (рисунок), «Я коллекционер» (таблица) и The Old Stuff (две подписи: «inscription mark» и круглая марка третьего сорта). Цвета — по снимкам The Old Stuff: чёрный круг третьего сорта, синяя надпись без круга. Мотив «виноград» в словаре отсутствует — отмечен «венок» как ближайший. Независимая проверка: каталог Насоновой (знак № 383, через Collect Russia) датирует рукописное «Коростень» 1955–1962 годами, но на снимке лота надпись без круга и лозы — вариант в круге мог иметь свой номер и годы.', 60, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.monetnik.ru/obuchenie/antikvariat/korostenskij-farfor/' order by created_at, id limit 1), 'раздел «Клейма Коростенского фарфорового завода», рисунок «Варианты клеймения по годам», подпись над клеймом «1955 — 1962 гг.»; раздел «Клейма Коростенского фарфорового завода», первый абзац', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://yacollectioner.ru/korostenskij-farfor/' order by created_at, id limit 1), 'таблица «Год / Описание клейма», строка «1955 – 1962»', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/35-korosten-marks' order by created_at, id limit 1), 'галерея «Korosten marks», подпись к снимку «Round Korosten mark»; галерея «Korosten marks», подпись к снимку «Korosten inscription mark»', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.collectrussia.com/DISPITEM.HTM?ITEM=41110' order by created_at, id limit 1), 'описание лота (знак № 383 у Насоновой; на снимке — рукописное «Коростень» красным, без круга)', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень, раздел «Клейма Коростенского фарфорового завода», рисунок «Варианты клеймения по годам», подпись над клеймом «1955 — 1962 гг.» [years, inscription]: «Варианты клеймения по годам»
+— Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень, раздел «Клейма Коростенского фарфорового завода», первый абзац [description]: «Далее осью стала надпись «Коростень» на фоне фарфорового блюда с росписью.»
+— Коростенский фарфор: история завода и ценные серии изделий, таблица «Год / Описание клейма», строка «1955 – 1962» [years, description]: «В окружности надпись «КОРОСТЕНЬ» и две виноградных лозы.»
+— Porcelain and pottery marks — Korosten marks, галерея «Korosten marks», подпись к снимку «Round Korosten mark» [years, description]: «1955 - 1962 Korosten mark (third quality).»
+— Porcelain and pottery marks — Korosten marks, галерея «Korosten marks», подпись к снимку «Korosten inscription mark» [years]: «1955 - 1962 Korosten porcelain mark.»
+— «Porcelain Figurine of Running Horse», Korosten, 1955-62 — описание лота со ссылкой на Nasonova et al., Marks on Soviet Porcelain, Faience, and Majolica, 1917–1991, vol. 1, описание лота (знак № 383 у Насоновой; на снимке — рукописное «Коростень» красным, без круга) [years]: «This version of the logo of the Korosten Porcelain Factory was in use from 1955 to 1962 (fig. # 383 in Volume One of Marks on Soviet Porcelain, Faience, and Majolica, 1917-1991 by Nasonova et al).»
+
+Проверка: Независимая проверка годов (2026-12-08): 1955–1962; источники проверяющего: collectrussia.com (каталог Насоновой, знак № 383). Годы совпали, но у Насоновой показан вариант без круга с лозой, поэтому подтверждение неполное. Достоверность оставлена низкой.' from ins;
+
+-- Марка korosten/k-na-fone-kryushonnitsy-1962-1990-e
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'korosten'), 'k-na-fone-kryushonnitsy-1962-1990-e', 'Буква «К» на фоне крюшонницы (в т. ч. с «Made in USSR»)', 'К · Made in USSR', 'К · Сделано в СССР', 'K · Made in USSR', null,
+  array['red', 'blue']::text[], array['monogram']::text[], 1962, 1995, '1962 — середина 1990-х', true, 'high'::confidence_level,
+  null, 'Самая распространённая марка завода и его зарегистрированный товарный знак. Это контур округлого сосуда с крышкой и шишечкой наверху — крюшонницы (некоторые видят в нём кастрюлю), — пересечённый по бокам горизонтальной линией; в центре крупная угловатая буква «К» с двойным контуром. На изделиях для экспорта под сосудом дугой добавлено «Made in USSR». Надписи с названием города здесь уже нет: завод узнают по самому рисунку. По снимкам The Old Stuff знак встречается красным (с «Made in USSR») и синим с пометкой сорта. От постсоветских марок с той же буквой «К» её отличает сосуд вместо щита.', '«К» в крюшоннице — признак примерно 1962 — середины 1990-х годов. Надпись «Made in USSR» сужает время до 1991 года включительно и говорит об экспортной партии. Если «К» стоит на щите с короной-тризубцем, предмет уже постсоветский (с 1997 года).', 'Коллекционный обзор «Я коллекционер» предупреждает, что статуэтки завода — особенно редкие, авторства В. Трегубовой, — и агитационный фарфор подделывают, и на большинстве подделок стоят «неправильные» клейма. Сверяйте рисунок клейма с проверенными образцами.', null, 'Начало периода — 1962 год у Монетника и «Я коллекционер», «1960-е» у The Old Stuff. Конец расходится: Монетник — середина 1990-х, «Я коллекционер» — 1990 год, The Old Stuff — 1990-е; принята середина 1990-х (1995) как условная граница. Цвета сорта тоже расходятся: Монетник пишет, что высший сорт клеймили красным, первый — синим, второй — зелёным, третий — чёрным, а The Old Stuff подписывает синий знак как второй сорт. Независимая проверка: каталог Насоновой (знак № 384, через Collect Russia) — 1962 — середина 1990-х, как у Монетника; в Армавирском краеведческом музее есть тарелка с этим знаком и годом «77» в клейме (1977), что подтверждает знак внутри периода.', 70, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.monetnik.ru/obuchenie/antikvariat/korostenskij-farfor/' order by created_at, id limit 1), 'раздел «Клейма Коростенского фарфорового завода», рисунок «Варианты клеймения по годам», подпись над клеймом «1962 — сер. 1990-х гг.», варианты «а» и «б»; раздел «Клейма Коростенского фарфорового завода», первый абзац; раздел «Клейма Коростенского фарфорового завода», второй абзац', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://yacollectioner.ru/korostenskij-farfor/' order by created_at, id limit 1), 'таблица «Год / Описание клейма», строка «1962 – 1990»; раздел о подделках', array['years', 'inscription', 'fakes']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/35-korosten-marks' order by created_at, id limit 1), 'галерея «Korosten marks», подпись к снимку «1960s - 1990s»; галерея «Korosten marks», подпись к снимку «Korosten second quality mark»', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.collectrussia.com/DISPITEM.HTM?ITEM=41304' order by created_at, id limit 1), 'описание лота (знак № 384 у Насоновой)', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://exponat-online.ru/exhibit/22702825/' order by created_at, id limit 1), 'описание клейма; год в самом клейме — «77»', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень, раздел «Клейма Коростенского фарфорового завода», рисунок «Варианты клеймения по годам», подпись над клеймом «1962 — сер. 1990-х гг.», варианты «а» и «б» [years, inscription]: «Варианты клеймения по годам»
+— Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень, раздел «Клейма Коростенского фарфорового завода», первый абзац [description, inscription]: «Когда потребовался зарегистрированный товарный знак, им стала буква «К» на фоне крюшонницы (некоторые считают, что это кастрюлька). К экспортной продукции добавляли указание «Made in USSR».»
+— Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень, раздел «Клейма Коростенского фарфорового завода», второй абзац [description]: «Высший сорт клеймили красным цветом, первый – синим, второй – зелёным, а третий – чёрным.»
+— Коростенский фарфор: история завода и ценные серии изделий, таблица «Год / Описание клейма», строка «1962 – 1990» [years, inscription]: «Буква «К» на фоне крюшонницы. Для экспортных изделий предусматривалась надпись «Made in USSR».»
+— Коростенский фарфор: история завода и ценные серии изделий, раздел о подделках [fakes]: «однако на большинстве фальшивок стоят «неправильные» клейма «Коростени».»
+— Porcelain and pottery marks — Korosten marks, галерея «Korosten marks», подпись к снимку «1960s - 1990s» [years, inscription]: «Korosten mark used from 1960s to 1990s.»
+— Porcelain and pottery marks — Korosten marks, галерея «Korosten marks», подпись к снимку «1960s - 1990s» [inscription]: «''Made in USSR'' inscription was for export items.»
+— Porcelain and pottery marks — Korosten marks, галерея «Korosten marks», подпись к снимку «Korosten second quality mark» [description]: «Korosten 1960s - 1990s second quality blue mark.»
+— «Porcelain Dish Wall Plate by Korosten Factory», 1970s-80s — описание лота со ссылкой на Nasonova et al., Marks on Soviet Porcelain, Faience, and Majolica, 1917–1991, vol. 1, описание лота (знак № 384 у Насоновой) [years]: «This version of the logo of the Korosten Porcelain Factory was in use from 1962 to mid-1990s (fig. # 384 in Volume One of Marks on Soviet Porcelain, Faience, and Majolica, 1917-1991 by Nasonova et al)»
+— Тарелка мелкая пирожковая … УССР, г. Коростень, Коростенский фарфоровый завод, 1977 г. (КП 9474/14), описание клейма; год в самом клейме — «77» [years]: «Клеймо представляет собой изображение чугунка с крышкой, в центре которого расположена заглавная печатная буква «К». Ниже от клейма цифра «8» в круге, ниже цена: «0р-74 к.», ниже год изготовления: «77».»
+
+Проверка: Независимая проверка годов (2026-12-08): 1962 — середина 1990-х; источники проверяющего: collectrussia.com (каталог Насоновой, знак № 384), exponat-online.ru (Армавирский музей, тарелка 1977 г.). Совпало: печатный каталог даёт те же границы, что Монетник; музейный предмет 1977 г. с этим знаком.' from ins;
+
+-- Марка korosten/farfor-korostenskiy-shchit-korona-1997-2000
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'korosten'), 'farfor-korostenskiy-shchit-korona-1997-2000', '«Фарфор Коростенський»: «К» на щите под короной-тризубцем', 'ФАРФОР · КОРОСТЕНСЬКИЙ · К', 'Фарфор Коростенский · К', 'FARFOR · KOROSTENS''KYI · K', null,
+  array['red', 'green']::text[], array['shield', 'crown', 'monogram']::text[], 1997, 2000, 'с 1997 года (по The Old Stuff — до 2000)', true, 'low'::confidence_level,
+  null, 'Первая марка ЗАО «Коростенский фарфор». Центр — щит, внутри которого буква «К», а над буквой — трёхзубая корона, которую обзор Монетника называет щитом в форме тризубца. Вверху над щитом стоит слово «ФАРФОР» между двумя ромбиками, вдоль щита — «КОРОСТЕНСЬКИЙ», по сторонам короткие вертикальные черты. На снимках The Old Stuff внизу справа стоит буква «С» с номером сорта. Надписи украинские. Буква «К» перешла сюда со старого товарного знака, но сосуд-крюшонница заменён геральдическим щитом. От марки 2000-х её отличают кириллица и слово «ФАРФОР»: позднее надпись стала латинской.', 'Щит с короной и надписью «ФАРФОР КОРОСТЕНСЬКИЙ» — постсоветская продукция примерно с 1997 года. The Old Stuff ограничивает марку 2000 годом; с 2000-х её сменил щит с латинской надписью «UKRAINE · KOROSTEN PORCELAIN». Пометка «С» с цифрой — сорт.', null, null, 'Начало — 1997 у Монетника (подпись «С 1997 г.») и The Old Stuff. Конец расходится: The Old Stuff — 2000, Монетник конца не указывает, «Я коллекционер» относит «К на символическом щите» к времени «с 2000-го». Цвета — по снимкам The Old Stuff: красный (первый сорт) и зелёный (второй сорт).', 80, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.monetnik.ru/obuchenie/antikvariat/korostenskij-farfor/' order by created_at, id limit 1), 'раздел «Клейма Коростенского фарфорового завода», рисунок «Варианты клеймения по годам», подпись над клеймом «С 1997 г.»; раздел «Клейма Коростенского фарфорового завода», второй абзац', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/35-korosten-marks' order by created_at, id limit 1), 'галерея «Korosten marks», подпись к снимку «Korosten 1997 mark»; галерея «Korosten marks», подпись к снимку «Korosten second quality mark»', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://yacollectioner.ru/korostenskij-farfor/' order by created_at, id limit 1), 'таблица «Год / Описание клейма», строка «С 2000-го»', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень, раздел «Клейма Коростенского фарфорового завода», рисунок «Варианты клеймения по годам», подпись над клеймом «С 1997 г.» [years, inscription]: «Варианты клеймения по годам»
+— Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень, раздел «Клейма Коростенского фарфорового завода», второй абзац [description]: «Сначала эмблемой завода стала всё та же буква «К» на символическом щите в форме тризубца.»
+— Porcelain and pottery marks — Korosten marks, галерея «Korosten marks», подпись к снимку «Korosten 1997 mark» [years]: «1997 - 2000 Korosten porcelain mark.»
+— Porcelain and pottery marks — Korosten marks, галерея «Korosten marks», подпись к снимку «Korosten second quality mark» [years, description]: «1997 - 2000 Korosten second quality porcelain mark.»
+— Коростенский фарфор: история завода и ценные серии изделий, таблица «Год / Описание клейма», строка «С 2000-го» [years]: «Буква «К» на символическом щите.»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: —. Своего источника не нашёл; годы держатся только на коллекционных сайтах.' from ins;
+
+-- Марка korosten/ukraine-korosten-porcelain-shchit-2000-2005
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'korosten'), 'ukraine-korosten-porcelain-shchit-2000-2005', 'Щит с «К» и надписью «UKRAINE · KOROSTEN PORCELAIN»', 'UKRAINE · KOROSTEN PORCELAIN · К', 'Украина · коростенский фарфор · К', null, null,
+  '{}'::text[], array['shield', 'crown', 'monogram']::text[], 2000, 2005, '2000-е — 2005', true, 'low'::confidence_level,
+  null, 'Вариант той же эмблемы, рассчитанный на экспорт. В центре — щит с буквой «К» под короной-тризубцем, как на марке 1997 года, но все надписи латинские: вверху между звёздочками «UKRAINE», по левой стороне вертикально «KOROSTEN», по правой — «PORCELAIN». Монетник показывает для тех же лет и упрощённый вариант — один крупный щит с «К» и короной без надписей. Слово «Коростенський» кириллицей с марки исчезло, вместо него — название страны и завода по-английски. От марки после 2005 года её отличает щит: позже «К» вписали в арку с плотно сдвинутыми зубцами.', 'Щит с латинской надписью «UKRAINE · KOROSTEN PORCELAIN» или крупный щит с «К» без надписи относят к 2000-м — 2005 году. Предмет с такой маркой сделан уже ЗАО «Коростенский фарфор», в последние годы работы завода.', null, null, 'Годы даёт только рисунок Монетника (обе подписи «2000-е — 2005 гг.»). The Old Stuff этой марки не показывает; «Я коллекционер» лишь упоминает «К на символическом щите» с 2000 года без рисунка. Источник по годам один и вторичный.', 90, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.monetnik.ru/obuchenie/antikvariat/korostenskij-farfor/' order by created_at, id limit 1), 'раздел «Клейма Коростенского фарфорового завода», рисунок «Варианты клеймения по годам», подпись над клеймом «2000-е — 2005 гг.» (два варианта)', array['years', 'inscription', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://yacollectioner.ru/korostenskij-farfor/' order by created_at, id limit 1), 'таблица «Год / Описание клейма», строка «С 2000-го»', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень, раздел «Клейма Коростенского фарфорового завода», рисунок «Варианты клеймения по годам», подпись над клеймом «2000-е — 2005 гг.» (два варианта) [years, inscription, description]: «Варианты клеймения по годам»
+— Коростенский фарфор: история завода и ценные серии изделий, таблица «Год / Описание клейма», строка «С 2000-го» [years]: «Буква «К» на символическом щите.»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: —. Своего источника не нашёл; годы держатся только на коллекционных сайтах.' from ins;
+
+-- Марка korosten/k-v-arke-1904-korosten-porcelain-s-2005
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'korosten'), 'k-v-arke-1904-korosten-porcelain-s-2005', '«К» в арке-тризубце, «1904 · KOROSTEN PORCELAIN»', '1904 · К · PORCELAIN · KOROSTEN', '1904 · К · фарфор · Коростень', null, null,
+  array['brown']::text[], array['monogram']::text[], 2005, null, 'с 2005 года до остановки завода', true, 'low'::confidence_level,
+  null, 'Последняя марка завода. Буква «К» в шрифте с засечками стоит внутри стилизованной арки из трёх сдвинутых вместе зубцов — так Монетник описывает второй ребрендинг, когда контуры тризубца «плотно сдвинули». Встречаются два варианта: одна эмблема без надписей и полная марка, где над аркой стоит год основания «1904», под буквой «PORCELAIN», а внизу дугой «KOROSTEN». На снимке The Old Stuff полная марка — коричневато-золотистая, с пометкой «1 С» (первый сорт). Это единственная марка завода с датой основания: щита и короны в ней уже нет.', 'Арка-тризубец со сдвинутыми зубцами, часто с «1904» и «KOROSTEN», ставилась с 2005 года. Предметы с ней сделаны в последние годы работы завода: по ЭСУ предприятие действовало до 2008 года, по коллекционным обзорам выпуск окончательно прекратился к 2012 году.', null, null, '2005 как начало дают Монетник («С 2005 г.», варианты «а» и «б») и The Old Stuff (две подписи: «used from 2005 (first quality)» и «used after 2005»). Оба вторичные. Конец не указан: ЭСУ даёт годы работы предприятия 1904–2008, Монетник пишет, что работа остановилась к 2012 году. «1904» на марке — дата основания, а не дата изготовления.', 100, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://www.monetnik.ru/obuchenie/antikvariat/korostenskij-farfor/' order by created_at, id limit 1), 'раздел «Клейма Коростенского фарфорового завода», рисунок «Варианты клеймения по годам», подпись над клеймом «С 2005 г.», варианты «а» и «б»; раздел «Клейма Коростенского фарфорового завода», второй абзац; раздел об истории завода', array['years', 'inscription', 'description', 'dating']::text[]),
+  ((select id from reference_sources where url = 'https://www.theoldstuff.com/en/porcelain-marks/category/35-korosten-marks' order by created_at, id limit 1), 'галерея «Korosten marks», подпись к снимку «Contemporary Korosten mark»; галерея «Korosten marks», подпись к снимку «Contemporary Korosten mark» (вариант без надписей)', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-5176' order by created_at, id limit 1), 'основной текст статьи, первые предложения', array['dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень, раздел «Клейма Коростенского фарфорового завода», рисунок «Варианты клеймения по годам», подпись над клеймом «С 2005 г.», варианты «а» и «б» [years, inscription]: «Варианты клеймения по годам»
+— Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень, раздел «Клейма Коростенского фарфорового завода», второй абзац [description]: «Затем контуры тризубца изменили, плотно сдвинув зубцы друг к другу.»
+— Porcelain and pottery marks — Korosten marks, галерея «Korosten marks», подпись к снимку «Contemporary Korosten mark» [years, description]: «Contemporary Korosten mark used from 2005 (first quality).»
+— Porcelain and pottery marks — Korosten marks, галерея «Korosten marks», подпись к снимку «Contemporary Korosten mark» (вариант без надписей) [years]: «Contemporary Korosten mark used after 2005.»
+— Коростенський фарфор, основной текст статьи, первые предложения [dating]: «Діяло 1904–2008 у м. Коростень Житомирської області. Засноване польським поміщиком Т. Пржибильським як фабрика з випуску фаянсу і фарфору (будівництво завершено 1909; у 1917 фабрику націоналізовано)»
+— Коростенский фарфор. История предприятия и изделия, которые выпускал фарфоровый завод г. Коростень, раздел об истории завода [dating]: «К 2012 году работа завода остановилась, а ещё через год оборудование порезали на металлолом.»
+
+Проверка: Независимая проверка годов (2026-12-08): не нашёл; источники проверяющего: —. Своего источника не нашёл; годы держатся только на коллекционных сайтах.' from ins;
+
+-- ==== marks/ua/miklashevsky.json
+
+-- Фабрика miklashevsky
+
+insert into makers (slug, name_ru, kind, name_original, country_code, city, active_from, active_to, show_in_store)
+values ('miklashevsky', 'Завод А. М. Миклашевского (Волокитино)', 'factory'::maker_kind, 'Заводъ Миклашевскаго въ Волокитинѣ', 'UA', 'Волокитино', 1839, 1862, false)
+on conflict (slug) do nothing;
+
+update makers set name_original = coalesce(name_original, 'Заводъ Миклашевскаго въ Волокитинѣ'), country_code = coalesce(country_code, 'UA'), city = coalesce(city, 'Волокитино'), active_from = coalesce(active_from, 1839), active_to = coalesce(active_to, 1862) where slug = 'miklashevsky';
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм', 'А. В. Селиванов', 1903, 'Владимирская губернская учёная архивная комиссия, Владимир', 'https://archive.org/details/farforifajansrossijskojimperii18', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Первое прибавление к книге «Фарфор и фаянс Российской империи»', 'А. В. Селиванов', 1904, 'Владимир', 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44', 'book'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Побутові вироби ХІХ століття з порцеляни та фаянсу із зібрання Національного музею історії України', 'О. Попельницька', null, 'Науковий вісник Національного музею історії України, вип. 8', 'https://visnyk.nmiu.org/index.php/nv/article/download/537/494/915', 'article'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://visnyk.nmiu.org/index.php/nv/article/download/537/494/915');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Впливи французької порцеляни на вирішення фарфорових виробів мануфактури Міклашевського', 'О. Р. Копієвська', 2024, 'Вісник Національної академії керівних кадрів культури і мистецтв, 2024, № 4, с. 162–166', 'https://journals.uran.ua/visnyknakkkim/article/view/322866/313169', 'article'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://journals.uran.ua/visnyknakkkim/article/view/322866/313169');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Two Men in Fancy Costume, Miklashevskii Factory (25.182)', null, null, 'Hillwood Estate, Museum & Gardens', 'https://www.hillwoodmuseum.org/collection/item/25.182', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.182');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Head of Harlequin, Miklashevskii Factory (25.183.1-2)', null, null, 'Hillwood Estate, Museum & Gardens', 'https://hillwoodmuseum.org/collection/item/25.183.1-2', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://hillwoodmuseum.org/collection/item/25.183.1-2');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'A Porcelain Spill Vase in the Form of a Figure of a Commedia dell''Arte Character, Miklashevsky Manufactory', null, 2015, 'MacDougall''s, Russian Art Auctions, 25 March 2015', 'https://macdougallauction.com/catalogue/view?id=8660', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://macdougallauction.com/catalogue/view?id=8660');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Мистецький проєкт «Арт-простір», частина 41: фарфор Волокитинської мануфактури А. Миклашевського (1839–1861)', null, null, 'Лебединський міський художній музей ім. Б. К. Руднєва', 'https://artmuseum.lebedyn.org/mystetskyj-proekt-art-prostir-chastyna-41/', 'museum'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://artmuseum.lebedyn.org/mystetskyj-proekt-art-prostir-chastyna-41/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Справочник антиквара: клеймо «Завод А. М. Миклашевского»', null, null, 'СОВ-АРТ', 'https://sov-art.ru/spravochnik-antikvara/klejma/zavod-a-m-miklashevskogo', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/klejma/zavod-a-m-miklashevskogo');
+
+with ins as (
+insert into maker_reference_texts (maker_id, body_ru) select (select id from makers where slug = 'miklashevsky'), '## Основание
+Фарфоровый завод в селе Волокитино Глуховского уезда Черниговской губернии построил в 1839 году местный помещик Андрей Михайлович Миклашевский (1801–1895). Сейчас это село Волокитине Конотопского района Сумской области Украины. Завод поставили ради сырья: каолиновую глину брали в селе Полошки того же уезда, которое тоже принадлежало Миклашевскому; по словам А. В. Селиванова, глину там добывали издавна. Работали на заводе местные крестьяне, в большинстве крепостные.
+
+## Французские мастера
+Строить завод и налаживать производство Миклашевский пригласил французского мастера по фамилии Дарт. По Селиванову, Дарт руководил производством до 1851 года, а затем его сменил русский мастер из временнообязанных крестьян владельца. Современные украинские исследователи пишут уже о двух братьях Дарт, но расходятся в подробностях. О. Р. Копиевская называет первым директором Франсуа Дарта, отвечавшего за роспись, а его брата Августа — знатоком обжиговых печей, который вёл техническую часть. О. Попельницкая (Национальный музей истории Украины) тоже считает первым директором Ф. Дарта, но о брате А. Дарте пишет, что тот работал на заводе братьев Корниловых в Петербурге.
+
+## Расцвет
+Завод делал посуду, вазы, украшения, мелкую пластику; Селиванов отмечает, что ставка на дорогие предметы роскоши поначалу приносила владельцу большие доходы. Фарфор продавали через депо в Петербурге и лавки на главных ярмарках, часть шла к императорскому двору. На петербургской выставке 1849 года Миклашевский получил золотую медаль за образцы фарфора; Копиевская добавляет серебряную медаль выставки 1839 года и собственные магазины завода в Киеве, Москве и Петербурге. Лучшей работой завода Селиванов считает фарфоровый иконостас церкви в самом Волокитине: местные иконы в фарфоровых рамах, синие колонны, перевитые золочёной лентой, и три больших паникадила.
+
+## Упадок и закрытие
+С 1856 года, по Селиванову, изделия стали продаваться плохо: модели, когда-то новые, устарели, а ближе к покупателям появились другие фабрики. В 1860 году завод выпустил изделий на 12 025 рублей при 102 рабочих, продал на 11 450 рублей и потратил на производство 13 471 рубль, то есть работал в убыток. Отмена крепостного права в 1861 году лишила завод бесплатного труда. Год закрытия источники называют по-разному: Селиванов — 1862, Попельницкая и Копиевская — 1861 (последним годом работы), музей Хиллвуд датирует изделия завода 1838–1861 годами.
+
+## Марки
+Селиванов в 1903 году описал три марки завода — красную надглазурную монограмму «АМ» (самую распространённую), вдавленный круглый медальон с гербом владельца и надписью «Волокитинской фабрики» и более редкое вдавленное клеймо с инициалами и французской надписью «Manufacture de Wolokitine», — а в дополнении 1904 года ещё две: чёрную надглазурную печать с гербом и вдавленную монограмму на фаянсе. Ни один из найденных источников не датирует эти марки внутри срока работы завода, поэтому все они отнесены ко всему периоду 1839–1861 годов.'
+where (select id from makers where slug = 'miklashevsky') is not null on conflict (maker_id) do nothing
+returning maker_id)
+insert into maker_sources (maker_id, source_id, locator, supports)
+select ins.maker_id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 147, «Заводъ Миклашевскаго въ Волокитинѣ» (лист скана page/n160); с. 147–148 (листы скана page/n160–n161); с. 148 (лист скана page/n161)', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://visnyk.nmiu.org/index.php/nv/article/download/537/494/915' order by created_at, id limit 1), 'с. 337, основной текст; с. 338, основной текст; с. 339, основной текст', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://journals.uran.ua/visnyknakkkim/article/view/322866/313169' order by created_at, id limit 1), 'с. 163–164, основной текст; с. 164, основной текст', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.182' order by created_at, id limit 1), 'строка даты (Date) и места (Place)', array['history']::text[])
+) as v (source_id, locator, supports)
+on conflict (maker_id, source_id) do nothing;
+
+-- Марка miklashevsky/krasnaya-monogramma-am-1839-1861
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'miklashevsky'), 'krasnaya-monogramma-am-1839-1861', 'Красная монограмма «АМ»', 'АМ', 'инициалы владельца: Андрей Миклашевский', 'AM', null,
+  array['red']::text[], array['monogram']::text[], 1839, 1861, '1839–1861 (весь срок работы завода)', true, 'medium'::confidence_level,
+  'На дне изделия, поверх глазури, красной краской (по Селиванову — надглазурная).', 'Самая распространённая марка волокитинского завода, по Селиванову, — монограмма из двух букв, А и М, красного цвета, нанесённая поверх глазури. Буквы — инициалы имени и фамилии владельца, Андрея Миклашевского. На рисунке Селиванова (табл. XIX, № 7) буквы слиты в одну скорописную лигатуру без рамки, короны и надписи. От остальных марок завода её отличает именно то, что она нарисована краской, а не вдавлена в массу, и в ней нет ни герба, ни названия села. Американский музей Хиллвуд в описаниях двух фигурных изделий завода приводит марку «AA» красной и золотой краской на дне; возможно, это та же слитая монограмма, прочитанная иначе.', 'Монограмма указывает на весь срок работы завода — 1839–1861 годы. Уточнить датировку внутри этого срока по самой марке нельзя: источники не различают ранние и поздние её варианты.', null, null, 'Отдельно годы этой марки не датирует ни один найденный источник: границы — срок работы завода. Год закрытия расходится: Селиванов — 1862, О. Попельницкая и О. Копиевская — 1861; Хиллвуд датирует изделия завода 1838–1861. Верхняя граница взята 1861. Хиллвуд записывает марку как «AA» (красным — 25.182, золотом — 25.183.1-2); соответствие монограмме «АМ» — наше прочтение по рисунку Селиванова. Аукцион MacDougall''s пишет о красной надглазурной марке завода, не приводя её вида. Дилерские описания (Proantic, Pamono) называют красную монограмму подглазурной, что расходится с Селивановым; способ нанесения (кистью или печатью) источники не указывают, поэтому тип марки не задан.', 10, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 148–149 (листы скана page/n161–n162); табл. XIX, № 7 (лист скана page/n232); с. 147, «Заводъ Миклашевскаго въ Волокитинѣ» (лист скана page/n160); с. 148 (лист скана page/n161)', array['description', 'inscription', 'placement', 'years']::text[]),
+  ((select id from reference_sources where url = 'https://visnyk.nmiu.org/index.php/nv/article/download/537/494/915' order by created_at, id limit 1), 'с. 337, основной текст', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://www.hillwoodmuseum.org/collection/item/25.182' order by created_at, id limit 1), 'Marks/Inscription', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://hillwoodmuseum.org/collection/item/25.183.1-2' order by created_at, id limit 1), 'Marks/Inscription', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://macdougallauction.com/catalogue/view?id=8660' order by created_at, id limit 1), 'описание лота', array['description']::text[]),
+  ((select id from reference_sources where url = 'https://artmuseum.lebedyn.org/mystetskyj-proekt-art-prostir-chastyna-41/' order by created_at, id limit 1), 'текст проекта «Арт-простір», ч. 41', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://sov-art.ru/spravochnik-antikvara/klejma/zavod-a-m-miklashevskogo' order by created_at, id limit 1), 'подпись к изображению красной марки', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 148–149 (листы скана page/n161–n162); табл. XIX, № 7 (лист скана page/n232) [description, inscription, placement]: «Самая распространенная марка на издѣліяхъ Миклашевскаго—въ видѣ краснаго цвѣта надглазурной монограммы изъ буквъ А и М (иниціалы имени и фамиліи фабриканта) (Таб. XIX, 7).»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 147, «Заводъ Миклашевскаго въ Волокитинѣ» (лист скана page/n160) [years]: «Въ 1839 г., желая воспользоваться глиною, изстари добываемою въ с. Полошкахъ того же уѣзда, Миклашевскій выстроилъ большой фарфоровый заводъ.»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 148 (лист скана page/n161) [years]: «а отмѣна въ 1861 г. крѣпостнаго права окончательно его подорвала, почему въ 1862 г. онъ былъ закрытъ.»
+— Побутові вироби ХІХ століття з порцеляни та фаянсу із зібрання Національного музею історії України, с. 337, основной текст [years]: «Власником порцелянового заводу, що діяв у 1839–1861 рр. у с. Волокитиному на Сумщині (нині Конотопського р-ну Сумської обл.) і зразком виробництва якого є означена фігурна чорнильниця, був А. М. Миклашевський (1801–1895).»
+— Two Men in Fancy Costume, Miklashevskii Factory (25.182), Marks/Inscription [description]: «MARK in red underneath: AA»
+— Head of Harlequin, Miklashevskii Factory (25.183.1-2), Marks/Inscription [description]: «MARK in gold underneath: AA»
+— A Porcelain Spill Vase in the Form of a Figure of a Commedia dell''Arte Character, Miklashevsky Manufactory, описание лота [description]: «with red overglaze manufactory mark»
+— Мистецький проєкт «Арт-простір», частина 41: фарфор Волокитинської мануфактури А. Миклашевського (1839–1861), текст проекта «Арт-простір», ч. 41 [years]: «Фабрика існувала всього 22 роки – до 1861 р.»
+— Справочник антиквара: клеймо «Завод А. М. Миклашевского», подпись к изображению красной марки [years]: «Красная надглазурная. 1840-е - 1850-е гг.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1839–1861/1862 (срок работы завода); источники проверяющего: archive.org (Селиванов 1903), artmuseum.lebedyn.org, sov-art.ru. Совпало: Селиванов — основан в 1839, закрыт в 1862; Лебединский художественный музей — существовал до 1861 г.; sov-art (вторичный) сужает красную надглазурную марку до 1840-х — 1850-х. Отдельной музейной датировки марки нет, поэтому достоверность оставлена средней.' from ins;
+
+-- Марка miklashevsky/vdavlennyy-medalon-s-gerbom-volokitinskoy-fabriki-1839-1861
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'miklashevsky'), 'vdavlennyy-medalon-s-gerbom-volokitinskoy-fabriki-1839-1861', 'Вдавленный медальон с гербом и надписью «Волокитинской фабрики»', 'Волокитинской фабрики', null, 'Volokitinskoi fabriki', 'impressed'::mark_type,
+  '{}'::text[], array['shield']::text[], 1839, 1861, '1839–1861 (весь срок работы завода)', true, 'medium'::confidence_level,
+  'На дне изделия, вдавлено в сырую массу до обжига (по Селиванову — «вдавленный въ тѣсто»).', 'Круглый медальон, оттиснутый штампом в ещё сырой массе, поэтому марка не окрашена и видна как рельеф на неглазурованном или глазурованном дне. В центре — герб владельца, Миклашевского; на рисунке Селиванова (табл. XIX, № 6) это щит с фигурой и украшением над ним. По кругу идёт надпись «Волокитинской фабрики»: «ВОЛОКИТ…» сверху, «ФАБРИКИ» внизу. По словам Селиванова, такая марка ставилась «иногда», то есть реже красной монограммы. От очень похожей чёрной печатной марки с тем же гербом и той же надписью (см. ниже) её отличает способ нанесения: здесь знак вдавлен, а не напечатан краской. От редкого французского варианта — тем, что в центре герб, а не инициалы.', 'Указывает на завод Миклашевского в Волокитине, то есть на 1839–1861 годы. Более точных границ для этой марки источники не дают.', null, 'Легко спутать с чёрной надглазурной маркой завода с тем же гербом и надписью «Волокитинской фабрики» в двойном круге: различие — оттиск в массе против печати краской.', 'Отдельно годы этой марки не датирует ни один найденный источник: границы — срок работы завода. Год закрытия расходится: Селиванов — 1862, О. Попельницкая и О. Копиевская — 1861; Хиллвуд датирует изделия завода 1838–1861. Верхняя граница взята 1861. На рисунке Селиванова 1903 года надпись читается «ВОЛОКИТЕНСКОЙ», в тексте — «Волокитинской»; на рисунке в дополнении 1904 года — «ВОЛОКИТИНСКОЙ».', 20, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 149 (лист скана page/n162); табл. XIX, № 6 (лист скана page/n232); с. 147, «Заводъ Миклашевскаго въ Волокитинѣ» (лист скана page/n160); с. 148 (лист скана page/n161)', array['description', 'inscription', 'placement', 'years']::text[]),
+  ((select id from reference_sources where url = 'https://visnyk.nmiu.org/index.php/nv/article/download/537/494/915' order by created_at, id limit 1), 'с. 337, основной текст', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 149 (лист скана page/n162); табл. XIX, № 6 (лист скана page/n232) [description, inscription, placement]: «Иногда марка ставилась въ видѣ вдавленнаго въ тѣсто круглаго медальона съ гербомъ владѣльца и надписью: „Волокитинской фабрики“ (Таб. XIX, 6).»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 147, «Заводъ Миклашевскаго въ Волокитинѣ» (лист скана page/n160) [years]: «Въ 1839 г., желая воспользоваться глиною, изстари добываемою въ с. Полошкахъ того же уѣзда, Миклашевскій выстроилъ большой фарфоровый заводъ.»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 148 (лист скана page/n161) [years]: «а отмѣна въ 1861 г. крѣпостнаго права окончательно его подорвала, почему въ 1862 г. онъ былъ закрытъ.»
+— Побутові вироби ХІХ століття з порцеляни та фаянсу із зібрання Національного музею історії України, с. 337, основной текст [years]: «Власником порцелянового заводу, що діяв у 1839–1861 рр. у с. Волокитиному на Сумщині (нині Конотопського р-ну Сумської обл.) і зразком виробництва якого є означена фігурна чорнильниця, був А. М. Миклашевський (1801–1895).»
+
+Проверка: Независимая проверка годов (2026-12-08): 1839–1861/1862 (срок работы завода); источники проверяющего: archive.org (Селиванов 1903), sov-art.ru. Совпало со сроком работы завода; своей датировки марки (Таб. XIX, 6) нет. sov-art (вторичный) датирует вдавленные марки завода 1840-ми, но по изображению нельзя понять, о какой из них речь.' from ins;
+
+-- Марка miklashevsky/vdavlennoe-am-manufacture-de-wolokitine-1839-1861
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'miklashevsky'), 'vdavlennoe-am-manufacture-de-wolokitine-1839-1861', 'Вдавленное клеймо «АМ» с надписью «Manufacture de Wolokitine»', 'Manufacture de Wolokitine', 'Волокитинская мануфактура (франц.); в центре — инициалы «АМ»', null, 'impressed'::mark_type,
+  '{}'::text[], array['monogram']::text[], 1839, 1861, '1839–1861 (весь срок работы завода)', true, 'medium'::confidence_level,
+  'На дне изделия, вдавлено в массу до обжига.', 'Самая редкая из описанных Селивановым марок завода: такой же вдавленный в массу медальон, как марка с гербом, но в центре вместо герба стоят инициалы владельца «АМ», а надпись по кругу сделана по-французски — «Manufacture de Wolokitine», то есть «Волокитинская мануфактура». На рисунке Селиванова (табл. XIX, № 8) медальон овальный, буквы «АМ» в центре написаны скорописью, а надпись по краю видна лишь частично. Французский язык надписи согласуется с тем, что завод устраивали французские мастера Дарты. От медальона с гербом марку отличает именно монограмма и латинская надпись, от красной монограммы — оттиск в массе вместо краски.', 'Как и остальные марки, относится ко времени работы завода — 1839–1861 годам. Связь французской надписи с периодом, когда производство вёл Дарт (до 1851 года), источники не устанавливают — это лишь возможность, а не датировка.', null, null, 'Отдельно годы этой марки не датирует ни один найденный источник: границы — срок работы завода. Год закрытия расходится: Селиванов — 1862, О. Попельницкая и О. Копиевская — 1861; Хиллвуд датирует изделия завода 1838–1861. Верхняя граница взята 1861. Над медальоном на рисунке 1903 года виден небольшой знак (возможно, корона), текст Селиванова его не описывает — в мотивы не включён.', 30, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 149 (лист скана page/n162); табл. XIX, № 8 (лист скана page/n232); с. 147, «Заводъ Миклашевскаго въ Волокитинѣ» (лист скана page/n160); с. 148 (лист скана page/n161)', array['description', 'inscription', 'placement', 'years']::text[]),
+  ((select id from reference_sources where url = 'https://visnyk.nmiu.org/index.php/nv/article/download/537/494/915' order by created_at, id limit 1), 'с. 337, основной текст', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 149 (лист скана page/n162); табл. XIX, № 8 (лист скана page/n232) [description, inscription, placement]: «Гораздо рѣже встрѣчается подобное же вдавленное клеймо, но съ иниціалами имени и фамиліи вмѣсто герба и съ надписью по французски: „Manufacture de Wolokitine“ (Таб. XIX, 8).»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 147, «Заводъ Миклашевскаго въ Волокитинѣ» (лист скана page/n160) [years]: «Въ 1839 г., желая воспользоваться глиною, изстари добываемою въ с. Полошкахъ того же уѣзда, Миклашевскій выстроилъ большой фарфоровый заводъ.»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 148 (лист скана page/n161) [years]: «а отмѣна въ 1861 г. крѣпостнаго права окончательно его подорвала, почему въ 1862 г. онъ былъ закрытъ.»
+— Побутові вироби ХІХ століття з порцеляни та фаянсу із зібрання Національного музею історії України, с. 337, основной текст [years]: «Власником порцелянового заводу, що діяв у 1839–1861 рр. у с. Волокитиному на Сумщині (нині Конотопського р-ну Сумської обл.) і зразком виробництва якого є означена фігурна чорнильниця, був А. М. Миклашевський (1801–1895).»
+
+Проверка: Независимая проверка годов (2026-12-08): 1839–1861/1862 (срок работы завода); источники проверяющего: archive.org (Селиванов 1903). Совпало со сроком работы завода; своей датировки марки (Таб. XIX, 8) нет. Французская надпись могла бы указывать на ранние годы, когда производство вёл француз Дарт, но источники этого прямо не пишут.' from ins;
+
+-- Марка miklashevsky/chernaya-pechat-s-gerbom-volokitinskoy-fabriki-1839-1861
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'miklashevsky'), 'chernaya-pechat-s-gerbom-volokitinskoy-fabriki-1839-1861', 'Чёрная печать с гербом и надписью «Волокитинской фабрики»', 'Волокитинской фабрики', null, 'Volokitinskoi fabriki', 'overglaze_print'::mark_type,
+  array['black']::text[], array['shield']::text[], 1839, 1861, '1839–1861 (весь срок работы завода)', true, 'medium'::confidence_level,
+  'На дне фарфорового изделия, чёрной краской поверх глазури.', 'Марку Селиванов описал только в дополнении к своей книге (1904): чёрная надглазурная печать на фарфоре — двойной круг, внутри которого герб владельца, а между линиями круга надпись «Волокитинской фабрики». На рисунке (табл. XXX, № 10) композиция почти та же, что у вдавленного медальона: щит с фигурой и украшением над ним в центре, надпись по окружности. Главное отличие — способ нанесения: здесь рисунок напечатан чёрной краской поверх глазури, а не оттиснут в массе. От красной монограммы «АМ» марка отличается и цветом, и составом: в ней есть герб и название фабрики.', 'Относится ко времени работы завода Миклашевского — 1839–1861 годам. Когда именно применялась чёрная печать, источники не говорят.', null, 'Похожа на вдавленный медальон с тем же гербом и той же надписью; отличается тем, что напечатана чёрной краской.', 'Отдельно годы этой марки не датирует ни один найденный источник: границы — срок работы завода. Год закрытия расходится: Селиванов — 1862, О. Попельницкая и О. Копиевская — 1861; Хиллвуд датирует изделия завода 1838–1861. Верхняя граница взята 1861. Марку описывает только Селиванов (дополнение 1904 года), других упоминаний не найдено.', 40, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44' order by created_at, id limit 1), 'с. 33, «Заводъ Миклашевскаго въ Волокитинѣ» (лист скана page/n42); табл. XXX, № 10 (лист скана page/n63)', array['description', 'inscription', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 147, «Заводъ Миклашевскаго въ Волокитинѣ» (лист скана page/n160); с. 148 (лист скана page/n161)', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://visnyk.nmiu.org/index.php/nv/article/download/537/494/915' order by created_at, id limit 1), 'с. 337, основной текст', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Первое прибавление к книге «Фарфор и фаянс Российской империи», с. 33, «Заводъ Миклашевскаго въ Волокитинѣ» (лист скана page/n42); табл. XXX, № 10 (лист скана page/n63) [description, inscription, placement]: «на фарфорѣ—черное надглазурное съ надписью въ двойномъ кругѣ: „Волокитинской фабрики“ и гербомъ внутри (Таб. XXX, 10)»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 147, «Заводъ Миклашевскаго въ Волокитинѣ» (лист скана page/n160) [years]: «Въ 1839 г., желая воспользоваться глиною, изстари добываемою въ с. Полошкахъ того же уѣзда, Миклашевскій выстроилъ большой фарфоровый заводъ.»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 148 (лист скана page/n161) [years]: «а отмѣна въ 1861 г. крѣпостнаго права окончательно его подорвала, почему въ 1862 г. онъ былъ закрытъ.»
+— Побутові вироби ХІХ століття з порцеляни та фаянсу із зібрання Національного музею історії України, с. 337, основной текст [years]: «Власником порцелянового заводу, що діяв у 1839–1861 рр. у с. Волокитиному на Сумщині (нині Конотопського р-ну Сумської обл.) і зразком виробництва якого є означена фігурна чорнильниця, був А. М. Миклашевський (1801–1895).»
+
+Проверка: Независимая проверка годов (2026-12-08): 1839–1861/1862 (срок работы завода); источники проверяющего: archive.org (Селиванов 1903, 1904). Совпало со сроком работы завода; своей датировки марки («Первое прибавление» 1904, с. 33, Таб. XXX) нет. Марку описывает только «Первое прибавление».' from ins;
+
+-- Марка miklashevsky/vdavlennaya-monogramma-am-na-fayanse-1839-1861
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'miklashevsky'), 'vdavlennaya-monogramma-am-na-fayanse-1839-1861', 'Вдавленная монограмма «АМ» на фаянсе', 'АМ', 'инициалы владельца: Андрей Миклашевский', 'AM', 'impressed'::mark_type,
+  '{}'::text[], array['monogram']::text[], 1839, 1861, '1839–1861 (весь срок работы завода)', true, 'low'::confidence_level,
+  'На фаянсовых изделиях, вдавлено в массу.', 'По дополнению Селиванова 1904 года, на фаянсе волокитинского завода ставилась монограмма из букв А и М, вдавленная в массу. На рисунке (табл. XXX, № 11) это те же скорописные слитые буквы «АМ», что и у красной надглазурной марки, но без рамки и надписи. От красной монограммы её отличают материал и способ: знак оттиснут в массе фаянсового изделия, а не нарисован краской по глазури фарфора. От вдавленного клейма «Manufacture de Wolokitine» — отсутствие медальона и французской надписи. Это единственное найденное указание на марку волокитинского фаянса.', 'Относится ко времени работы завода — 1839–1861 годам; точнее по источникам не датируется.', null, null, 'Отдельно годы этой марки не датирует ни один найденный источник: границы — срок работы завода. Год закрытия расходится: Селиванов — 1862, О. Попельницкая и О. Копиевская — 1861; Хиллвуд датирует изделия завода 1838–1861. Верхняя граница взята 1861. Выпуск фаянса в Волокитине упоминает только Селиванов (1904); современные статьи (Попельницкая, Копиевская) говорят лишь о фарфоре, поэтому достоверность низкая.', 50, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://archive.org/details/pervoepribavleniekknigefarforifajansross44' order by created_at, id limit 1), 'с. 33, «Заводъ Миклашевскаго въ Волокитинѣ» (лист скана page/n42); табл. XXX, № 11 (лист скана page/n63)', array['description', 'inscription', 'placement']::text[]),
+  ((select id from reference_sources where url = 'https://archive.org/details/farforifajansrossijskojimperii18' order by created_at, id limit 1), 'с. 147, «Заводъ Миклашевскаго въ Волокитинѣ» (лист скана page/n160); с. 148 (лист скана page/n161)', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://visnyk.nmiu.org/index.php/nv/article/download/537/494/915' order by created_at, id limit 1), 'с. 337, основной текст', array['years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Первое прибавление к книге «Фарфор и фаянс Российской империи», с. 33, «Заводъ Миклашевскаго въ Волокитинѣ» (лист скана page/n42); табл. XXX, № 11 (лист скана page/n63) [description, inscription, placement]: «и на фаянсѣ въ видѣ вдавленной монограммы изъ буквъ А и М. (Таб. XXX, 11)»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 147, «Заводъ Миклашевскаго въ Волокитинѣ» (лист скана page/n160) [years]: «Въ 1839 г., желая воспользоваться глиною, изстари добываемою въ с. Полошкахъ того же уѣзда, Миклашевскій выстроилъ большой фарфоровый заводъ.»
+— Фарфор и фаянс Российской империи. Описание фабрик и заводов с изображениями фабричных клейм, с. 148 (лист скана page/n161) [years]: «а отмѣна въ 1861 г. крѣпостнаго права окончательно его подорвала, почему въ 1862 г. онъ былъ закрытъ.»
+— Побутові вироби ХІХ століття з порцеляни та фаянсу із зібрання Національного музею історії України, с. 337, основной текст [years]: «Власником порцелянового заводу, що діяв у 1839–1861 рр. у с. Волокитиному на Сумщині (нині Конотопського р-ну Сумської обл.) і зразком виробництва якого є означена фігурна чорнильниця, був А. М. Миклашевський (1801–1895).»
+
+Проверка: Независимая проверка годов (2026-12-08): 1839–1861/1862 (срок работы завода); источники проверяющего: archive.org (Селиванов 1903, 1904). Совпало со сроком работы завода; своей датировки марки («Первое прибавление» 1904, с. 33, Таб. XXX) нет. Марку на фаянсе описывает только «Первое прибавление».' from ins;
+
+-- ==== marks/ua/polonne.json
+
+-- Фабрика polonne
+
+insert into makers (slug, name_ru, kind, name_original, country_code, city, active_from, active_to, show_in_store)
+values ('polonne', 'Полонский фарфоровый завод', 'factory'::maker_kind, 'Полонський фарфоровий завод', 'UA', 'Полонное', 1889, 2008, false)
+on conflict (slug) do nothing;
+
+update makers set name_original = coalesce(name_original, 'Полонський фарфоровий завод'), country_code = coalesce(country_code, 'UA'), city = coalesce(city, 'Полонное'), active_from = coalesce(active_from, 1889), active_to = coalesce(active_to, 2008) where slug = 'polonne';
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Полонський фарфоровий завод', 'М. І. Козак', 2023, 'Енциклопедія Сучасної України, Інститут енциклопедичних досліджень НАН України', 'https://esu.com.ua/article-878311', 'article'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://esu.com.ua/article-878311');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Полонський завод художньої кераміки', 'М. І. Козак', 2023, 'Енциклопедія Сучасної України, Інститут енциклопедичних досліджень НАН України', 'https://esu.com.ua/article-878974', 'article'::source_kind, 'authoritative'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://esu.com.ua/article-878974');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Полонский фарфоровый завод. Каталог клейм ПФЗ', null, null, 'Монетник (monetnik.ru)', 'https://www.monetnik.ru/obuchenie/brand/polonskij-farforovyj-zavod/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.monetnik.ru/obuchenie/brand/polonskij-farforovyj-zavod/');
+
+insert into reference_sources (title, author, year, publisher, url, kind, reliability)
+select 'Полонский фарфоровый завод СССР (ПФЗ)', 'Михаил Орлов', 2022, 'Raritetus (raritetus.ru)', 'https://www.raritetus.ru/texts/polonskij-farforovyj-zavod-sssr-pfz/', 'web'::source_kind, 'secondary'::source_reliability
+where not exists (select 1 from reference_sources where url = 'https://www.raritetus.ru/texts/polonskij-farforovyj-zavod-sssr-pfz/');
+
+with ins as (
+insert into maker_reference_texts (maker_id, body_ru) select (select id from makers where slug = 'polonne'), '## Основание и фаянс Шапиро
+Полонное — местечко Новоград-Волынского уезда Волынской губернии, ныне город Шепетовского района Хмельницкой области Украины. Окрестности богаты огнеупорными глинами, каолином, полевым шпатом и кварцем, и с середины XIX века здесь появлялись фарфоро-фаянсовые производства. Завод, который позже стал Полонским фарфоровым, по «Энциклопедии современной Украины» основал в 1889 году славутский фабрикант М. Шапиро; на таблице марок той же статьи он назван Мойсеем Гершковичем Шапиро. Популярный обзор Raritetus пишет иначе: Шапиро в 1889 году купил уже существовавшее фаянсовое производство. С 1892 года предприятие числится фаянсовым заводом, где работали 53 человека; для размола сырья там стоял паровой двигатель.
+
+## Завод Зусмана и санитарный фаянс
+С 1897 года завод принадлежал купцу А.-Ф. Зусману (на таблице марок — Айзик-Фишель Зельманович Зусман, на самой марке — A. F. Sussmann). С 1901 года здесь делали в основном санитарный фаянс: раковины, умывальники, унитазы. Продукцию сбывали через склады в Варшаве, Киеве и Одессе. В 1919 году, когда Полонное оказалось в зоне боёв, а рынки сбыта были потеряны, завод остановился.
+
+## Советский фарфоровый завод
+В 1922 году завод подчинили тресту «Фарфор-Фаянс-Скло», с марта 1923 года его восстанавливали. Сначала выпускали бытовой фаянс, в начале 1930-х — майолику, а в 1933 году производство перевели на фарфор: чашки, блюдца, кружки, чайные сервизы, чернильницы, вазы. На марках второй половины 1930-х завод назван именем Красного Профинтерна. К 1940 году годовой выпуск дошёл до 7 млн фарфоровых изделий. В войну завод то стоял, то работал по приказу оккупационных властей; после освобождения Полонного в 1944 году работа продолжилась, а довоенный уровень был достигнут в начале 1950-х.
+
+## Реконструкция и объединение «ФАРФОР»
+С 1964 года завод капитально перестроили: поточные линии, конвейерные и туннельные печи. Выпуск вырос с 28 млн изделий в 1971 году до 35 млн в 1975-м. С 1976 по 1987 год завод входил в Полонское производственное объединение «ФАРФОР» (Raritetus относит его создание к 1975 году). В 1980-е появился собственный шелкотрафаретный деколь, а чайно-кофейный сервиз «Серенада» З. Олексенко с чёрной поливой надолго стал визитной карточкой завода.
+
+## Последние годы
+В 1991 году на базе государственного завода создали арендное предприятие, с 1997 года — открытое акционерное общество (Raritetus называет 1995 год). В 2001 году производственные цеха выделили в ЗАО «Полонський фарфор», в 2003 году оба общества вошли в корпорацию «Укрпромфарфор», а в 2008 году прекратили работу. Летом 2018 года производственные здания снесли. Обзоры коллекционеров добавляют, что предприятие затем признали банкротом (Монетник — в 2010 году, Raritetus — в 2011-м).
+
+## Не путать с заводом художественной керамики
+В Полонном работал и другой завод — бывшая артель «Керамик», с 1956 года Полонский завод художественной керамики (ЗХК), известный фарфоровой скульптурой. Это отдельное предприятие со своими марками; оно закрылось в 2006 году.'
+where (select id from makers where slug = 'polonne') is not null on conflict (maker_id) do nothing
+returning maker_id)
+insert into maker_sources (maker_id, source_id, locator, supports)
+select ins.maker_id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-878311' order by created_at, id limit 1), 'основной текст, первый абзац; основной текст, второй абзац; основной текст, абзац о 1930-х; основной текст, абзац о 1970–1980-х; основной текст, последний абзац; иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), заголовок первого раздела', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://www.raritetus.ru/texts/polonskij-farforovyj-zavod-sssr-pfz/' order by created_at, id limit 1), 'раздел «Полонский фарфоровый завод до 1917 года»; раздел о советском и постсоветском периоде', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://www.monetnik.ru/obuchenie/brand/polonskij-farforovyj-zavod/' order by created_at, id limit 1), 'раздел об истории завода', array['history']::text[]),
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-878974' order by created_at, id limit 1), 'основной текст, абзац о 1950-х; основной текст, последний абзац', array['history']::text[])
+) as v (source_id, locator, supports)
+on conflict (maker_id, source_id) do nothing;
+
+-- Марка polonne/schapira-polonnoe-ottisk-1889-1896
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'polonne'), 'schapira-polonnoe-ottisk-1889-1896', 'Оттиск «M. SCHAPIRA / POLONNOE»', 'M. SCHAPIRA / POLONNOE', 'М. Шапиро / Полонное', 'M. Shapira / Polonnoe', 'impressed'::mark_type,
+  '{}'::text[], array['text_only']::text[], 1889, 1896, '1889–1896 (завод М. Шапиро)', false, 'medium'::confidence_level,
+  'Вдавлена в массу изделия до обжига; таблица ЭСУ не указывает, на какой части предмета.', 'Самая ранняя известная марка полонского завода — бесцветный оттиск, выдавленный в глине. В центре горизонтальная лента с фамилией владельца латиницей «M. SCHAPIRA», под ней дугой идёт название местечка «POLONNOE». Краски у марки нет: она читается только как рельеф, поэтому на глазурованном фаянсе её легко пропустить под слоем поливы. В отличие от печатной марки того же владельца со львами и гербом, здесь нет ни изображения, ни номера — только фамилия и место. Марка относится к фаянсовому периоду, когда завод ещё не выпускал фарфора.', 'Оттиск с фамилией Шапиро указывает на время, когда заводом владел М. Шапиро: по таблице ЭСУ — 1889–1896 годы. С 1897 года владельцем был А.-Ф. Зусман, и марки сменились.', null, null, 'Годы даёт одна таблица марок в статье ЭСУ (автор М. І. Козак). По тексту той же статьи владелец сменился в 1897 году, что согласуется с верхней границей 1896. Других источников по этой марке не найдено.', 10, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-878311' order by created_at, id limit 1), 'иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), раздел «Фаянсовий завод Мойсея Гершковича Шапіро», подпись под левой маркой; иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), заголовок раздела с годами; основной текст, первый абзац', array['description', 'years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), раздел «Фаянсовий завод Мойсея Гершковича Шапіро», подпись под левой маркой [description]: «Тиснена в глині марка»
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), заголовок раздела с годами [years]: «ФАЯНСОВИЙ ЗАВОД МОЙСЕЯ ГЕРШКОВИЧА ШАПІРО 1889- 1896»
+— Полонський фарфоровий завод, основной текст, первый абзац [years]: «Від 1897 — у власності купця-підприємця А.-Ф. Зусьмана.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1889–1896; источники проверяющего: esu.com.ua. Совпало; источник один (таблица марок ЭСУ).' from ins;
+
+-- Марка polonne/lvy-s-gerbom-polonnoe-1889-1896
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'polonne'), 'lvy-s-gerbom-polonnoe-1889-1896', 'Герб со львами и надписью «ПОЛОННОЕ»', 'ПОЛОННОЕ', null, 'Polonnoe', 'stamp'::mark_type,
+  array['brown']::text[], array['lion', 'crown', 'shield']::text[], 1889, 1896, '1889–1896 (завод М. Шапиро)', false, 'medium'::confidence_level,
+  'Печатная марка; на таблице ЭСУ показана коричневым. Место на предмете источник не указывает.', 'Печатная геральдическая марка фаянсового завода Шапиро. Два стоящих на задних лапах льва держат овальный щит, разделённый на четверти, над щитом — небольшая корона, под ним — лента, на которой крупно написано «ПОЛОННОЕ» кириллицей. Ниже стоит номер (на показанном образце — «№102»). На таблице ЭСУ марка воспроизведена коричневой краской. От оттиска того же владельца она отличается тем, что напечатана краской, несёт рисунок и русское название местечка вместо латинской фамилии. Марки Зусмана после 1897 года подписаны латиницей «A.F.SUSSMANN» и устроены иначе.', 'Герб со львами и словом «ПОЛОННОЕ» по таблице ЭСУ относится к периоду завода М. Шапиро, 1889–1896 годы, то есть к фаянсу XIX века.', null, null, 'Годы даёт одна таблица марок ЭСУ. Значение номера под лентой (например, «№102») источник не объясняет.', 20, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-878311' order by created_at, id limit 1), 'иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), раздел «Фаянсовий завод Мойсея Гершковича Шапіро», правая марка; иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), заголовок раздела с годами', array['inscription', 'description', 'years']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), раздел «Фаянсовий завод Мойсея Гершковича Шапіро», правая марка [inscription, description]: «ПОЛОННОЕ №102»
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), заголовок раздела с годами [years]: «ФАЯНСОВИЙ ЗАВОД МОЙСЕЯ ГЕРШКОВИЧА ШАПІРО 1889- 1896»
+
+Проверка: Независимая проверка годов (2026-12-08): 1889–1896; источники проверяющего: esu.com.ua. Совпало; источник один.' from ins;
+
+-- Марка polonne/a-f-sussmann-polonnoe-1897-1900
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'polonne'), 'a-f-sussmann-polonnoe-1897-1900', 'Корона и венок «POLONNOE / A.F.SUSSMANN»', 'POLONNOE / A.F.SUSSMANN', 'Полонное / А. Ф. Зусман', 'Polonnoe / A. F. Sussmann', 'stamp'::mark_type,
+  '{}'::text[], array['crown', 'wreath']::text[], 1897, 1900, '1897–1900 (завод А.-Ф. Зусмана)', false, 'medium'::confidence_level,
+  'Печатная марка; место на предмете и цвет источник не указывает.', 'Первая марка завода при новом владельце А.-Ф. Зусмане. Композиция собрана из короны наверху, лиственного венка, перевязанного лентой внизу, и полукруга с расходящимися лучами в центре. По дуге над лучами написано «POLONNOE», на ленте поперёк — «A.F.SUSSMANN» латиницей. В отличие от марок Шапиро здесь фамилия нового владельца, а название местечка дано латиницей. Марка относится к столовому фаянсу последних лет XIX века: с 1901 года завод перешёл на санитарный фаянс и стал ставить другую марку.', 'Фамилия «SUSSMANN» на марке указывает на владение А.-Ф. Зусмана (с 1897 года). Именно этот рисунок с короной и венком таблица ЭСУ относит к 1897–1900 годам.', null, null, 'Годы даёт одна таблица марок ЭСУ; начало согласуется с текстом той же статьи (Зусман — владелец с 1897 года), конец — с переходом на санитарный фаянс с 1901 года.', 30, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-878311' order by created_at, id limit 1), 'иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), раздел «Фаянсовий завод Айзіка-Фішеля Зельмановича Зусьмана», подпись под левой маркой; основной текст, первый абзац', array['years', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), раздел «Фаянсовий завод Айзіка-Фішеля Зельмановича Зусьмана», подпись под левой маркой [years, description]: «1897-1900»
+— Полонський фарфоровий завод, основной текст, первый абзац [years]: «Від 1897 — у власності купця-підприємця А.-Ф. Зусьмана. Від 1901 виготовляли переважно вироби санітарного фаянсу»
+
+Проверка: Независимая проверка годов (2026-12-08): 1897–1900; источники проверяющего: esu.com.ua. Совпало; источник один.' from ins;
+
+-- Марка polonne/sanitary-earthenware-manufactury-1901-1919
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'polonne'), 'sanitary-earthenware-manufactury-1901-1919', '«SANITARY EARTHENWARE MANUFACTURY» с шестернёй', 'SANITARY EARTHENWARE / MANUFACTURY', 'Фабрика санитарного фаянса', null, 'stamp'::mark_type,
+  '{}'::text[], array['monogram']::text[], 1901, 1919, '1901–1919 (санитарный фаянс Зусмана)', false, 'medium'::confidence_level,
+  'Печатная марка на санитарных изделиях; место и цвет источник не указывает.', 'Марка санитарного фаянса завода Зусмана. В центре — зубчатое колесо-шестерня, внутри которого вписана монограмма в треугольнике; по бокам от колеса — симметричные завитки. Сверху дугой идут слова «SANITARY EARTHENWARE», снизу — «MANUFACTURY», всё латиницей и по-английски. Названия местечка и фамилии владельца в марке нет, этим она отличается от более ранней марки с короной и надписью «A.F.SUSSMANN». Такую марку стоит искать на раковинах, умывальниках и другой санитарной керамике, а не на столовой посуде.', 'По таблице ЭСУ марка ставилась на санитарный фаянс с 1901 по 1919 год. Обе границы совпадают с текстом статьи: с 1901 года завод делал в основном санитарный фаянс, а в 1919 году остановился.', null, null, 'Годы даёт одна таблица марок ЭСУ (подпись «Санітарний фаянс (1901-1919)»), границы согласуются с текстом статьи. Монограмму в центре источник не расшифровывает.', 40, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-878311' order by created_at, id limit 1), 'иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), раздел о заводе Зусмана, подпись под средней маркой; основной текст, второй абзац', array['years', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), раздел о заводе Зусмана, подпись под средней маркой [years, description]: «САНІТАРНИЙ ФАЯНС (1901-1919)»
+— Полонський фарфоровий завод, основной текст, второй абзац [years]: «1919, коли Полонне перебувало в зоні запеклих боїв, а ринки збуту було втрачено, завод зупинився.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1901–1919; источники проверяющего: esu.com.ua. Совпало; источник один (в 1919 г. завод остановился).' from ins;
+
+-- Марка polonne/nkmp-ursr-polonskiy-zavod-1930-1934
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'polonne'), 'nkmp-ursr-polonskiy-zavod-1930-1934', 'Штамп «НКМП УРСР / ПОЛОНСЬКИЙ / З-Д»', 'НКМП УРСР / ПОЛОНСЬКИЙ / З-Д / О2', 'НКМП УССР / Полонский / завод', 'NKMP URSR / Polonskyi / z-d', 'stamp'::mark_type,
+  array['black']::text[], array['text_only']::text[], 1930, 1934, 'начало 1930-х', true, 'medium'::confidence_level,
+  'Чёрный текстовый штамп, по таблице ЭСУ; место на предмете источник не указывает.', 'Первая советская марка завода — простой текстовый штамп без рисунка в четыре строки: сверху «НКМП УРСР», ниже крупно «ПОЛОНСЬКИЙ», затем «З-Д» и строка с буквой и цифрой (на образце — «О2»). Надпись украинская, без названия «фарфоровий» и без имени Профинтерна, которые появятся на следующих марках. На таблице ЭСУ штамп чёрный, с неровными, как от резинового штемпеля, буквами. Время его применения приходится на переход завода от фаянса и майолики к фарфору, поэтому на одной таблице он подписан как марка фаянсового завода.', 'Украинский штамп «НКМП УРСР ПОЛОНСЬКИЙ З-Д» указывает на начало 1930-х годов: таблица ЭСУ даёт 1930–1934, другая таблица той же статьи — «начало 1930-х». С 1933 года завод уже выпускал фарфор.', null, null, 'Две таблицы ЭСУ подписывают марку по-разному: «1930-1934» (под заголовком «Полонський фарфоровий завод») и «поч. 1930-х рр.» (под заголовком «Полонський фаянсовий завод»). Значение строки «О2» не объяснено.', 50, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-878311' order by created_at, id limit 1), 'иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (первый ряд, левая марка); иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), раздел «Полонський фаянсовий завод»', array['years', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (первый ряд, левая марка) [years, description]: «1930-1934»
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), раздел «Полонський фаянсовий завод» [years]: «поч.1930-х рр.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1930–1934; источники проверяющего: esu.com.ua. Совпало: в ЭСУ «1930-1934» и «поч. 1930-х рр.»; второго сайта нет.' from ins;
+
+-- Марка polonne/farfor-zavod-profinterna-polonnoe-1930-e
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'polonne'), 'farfor-zavod-profinterna-polonnoe-1930-e', 'Прямоугольный штамп «ФАРФОР ЗАВОД Профинтерна Полонное»', 'Н МП УССР / ФАРФОР ЗАВОД / Профинтерна / Полонное / 4', null, 'N MP USSR / Farfor zavod / Profinterna / Polonnoe', 'stamp'::mark_type,
+  array['black']::text[], array['text_only']::text[], 1930, 1935, 'первая половина — середина 1930-х', true, 'low'::confidence_level,
+  'Чёрный штамп в прямоугольной рамке; место на предмете источник не указывает.', 'Текстовый штамп в прямоугольной рамке, в отличие от предыдущего — на русском языке. Сверху «Н МП УССР», затем «ФАРФОР ЗАВОД», ниже рукописным начертанием «Профинтерна» и «Полонное», внизу крупная цифра (на образце — «4»). Это первая марка, где завод прямо назван фарфоровым и носит имя Профинтерна, — то есть она относится ко времени после перехода на фарфор в 1933 году или около него. От круглой марки «ПОЗ» второй половины 1930-х её отличают рамка-прямоугольник и отсутствие аббревиатуры.', 'Прямоугольный штамп «ФАРФОР ЗАВОД Профинтерна Полонное» относится к середине 1930-х годов, но точные границы источник даёт по-разному (см. заметку). Надёжнее всего — время после перехода завода на фарфор в 1933 году.', null, null, 'Расхождение внутри ЭСУ: на одной таблице штамп сгруппирован с маркой «НКМП УРСР» под подписью «1930-1934», на другой подписан «із 1935 р.» без конечной даты. Поэтому годы условны, достоверность низкая.', 60, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-878311' order by created_at, id limit 1), 'иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (первый ряд, две левые марки под одной подписью); иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), раздел «Полонський фарфоровий завод», подпись под прямоугольной маркой; основной текст, второй абзац', array['years', 'description', 'dating']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (первый ряд, две левые марки под одной подписью) [years]: «1930-1934»
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), раздел «Полонський фарфоровий завод», подпись под прямоугольной маркой [years, description]: «із 1935 р.»
+— Полонський фарфоровий завод, основной текст, второй абзац [dating]: «1933 виробництво перепрофілювали на випуск фарфору»
+
+Проверка: Независимая проверка годов (2026-12-08): 1930–1935; источники проверяющего: esu.com.ua. Расхождения внутри ЭСУ: «1930-1934» на одной таблице и «із 1935 р.» на другой.' from ins;
+
+-- Марка polonne/poz-imeni-profinterna-1935-1941
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'polonne'), 'poz-imeni-profinterna-1935-1941', 'Круглая марка «ПОЗ» имени Червоного Профинтерна', 'ФАРФОРОВИЙ З-Д / НКМП УСРР / ПОЗ / м. ПОЛОНОЕ / ім. ЧЕРВОН. ПРОФІНТЕРНА', 'Фарфоровый завод / НКМП УССР / ПОЗ / г. Полонное / им. Красного Профинтерна', 'Farforovyi z-d / NKMP USRR / POZ / m. Polonoe / im. Chervon. Profinterna', 'stamp'::mark_type,
+  array['green']::text[], array['text_only']::text[], 1935, 1941, 'вторая половина 1930-х — 1941', true, 'medium'::confidence_level,
+  'Круглый штамп; на таблице ЭСУ образец зелёный, под ним обозначение сорта («3 Сорт»).', 'Круглая марка довоенного фарфора. В центре крупно — аббревиатура «ПОЗ» в широких буквах, над ней — «НКМП УСРР», по верхней дуге — «ФАРФОРОВИЙ З-Д», по нижней — «м. ПОЛОНОЕ» и «ім. ЧЕРВОН. ПРОФІНТЕРНА». Надписи украинские. От прямоугольного русского штампа середины 1930-х её отличает форма круга и аббревиатура «ПОЗ»; от послевоенных марок — отсутствие рисунка и картуша. Под маркой может стоять сорт («3 Сорт» на образце таблицы). Это последняя марка завода перед войной.', 'Круглая марка «ПОЗ» с именем Червоного Профинтерна указывает на вторую половину 1930-х годов и время до войны 1941 года. Нижнюю границу таблицы ЭСУ дают по-разному: 1935 год или конец 1930-х.', null, null, 'Две таблицы ЭСУ: «1935 - 1941» и «кін. 1930-х-1941 рр.». Верхняя граница совпадает (1941 — остановка завода в начале войны по тексту статьи). Raritetus подтверждает название завода «имени Профинтерна», но не датирует марку.', 70, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-878311' order by created_at, id limit 1), 'иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (первый ряд, средняя пара марок); иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), раздел «Полонський фарфоровий завод», подпись под круглыми марками', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.raritetus.ru/texts/polonskij-farforovyj-zavod-sssr-pfz/' order by created_at, id limit 1), 'раздел о советском и постсоветском периоде', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (первый ряд, средняя пара марок) [years, description]: «1935 - 1941»
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), раздел «Полонський фарфоровий завод», подпись под круглыми марками [years]: «кін. 1930-х-1941 рр.»
+— Полонский фарфоровый завод СССР (ПФЗ), раздел о советском и постсоветском периоде [description]: «Предприятие с новым наименованием Полонский фарфоровый завод имени Профинтерна вошел в состав треста «Фарфор-Фаянс-Стекло».»
+
+Проверка: Независимая проверка годов (2026-12-08): 1935–1941; источники проверяющего: esu.com.ua. Совпало: «1935 - 1941» и «кін. 1930-х-1941 рр.» в ЭСУ.' from ins;
+
+-- Марка polonne/uft-polonne-kartush-1946-1950
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'polonne'), 'uft-polonne-kartush-1946-1950', 'Картуш «ПОЛОННЕ» с монограммой «У ФТ»', 'ПОЛОННЕ / У ФТ', 'Полонное', 'Polonne / U FT', 'stamp'::mark_type,
+  array['green']::text[], array['monogram']::text[], 1946, 1950, 'вторая половина 1940-х', true, 'low'::confidence_level,
+  'Зелёный штамп; под ним — обозначение сорта («Р.1», «2 с» на образцах ЭСУ).', 'Первая послевоенная марка. В центре — круг с буквами «У» и «ФТ» одна над другой, круг обрамлён симметричным картушем из завитков, над картушем по дуге написано «ПОЛОННЕ» по-украински. Под маркой ставили сорт. Все образцы на таблицах зелёные. От звёздчатой марки 1950-х её отличает картуш вместо восьмиконечной звезды и буквы «У ФТ» вместо монограммы «ФФ». Raritetus называет аббревиатуру «УФТ» среди признаков ранних марок с названием города по-украински.', 'Картуш с «У ФТ» и словом «ПОЛОННЕ» относится к первым послевоенным годам. По ЭСУ — 1946–1950 (на другой таблице 1946–1949), по Монетнику — 1945–1953.', null, null, 'Расхождение: ЭСУ — «1946 - 1950» на одной таблице и «1946-1949 рр.» на другой; Монетник (вторичный источник) подписывает тот же рисунок «1945-1953 гг.». Расшифровку букв «У ФТ» источники не дают.', 80, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-878311' order by created_at, id limit 1), 'иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (первый ряд, правая пара марок); иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), подпись под нижней парой марок', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.monetnik.ru/obuchenie/brand/polonskij-farforovyj-zavod/' order by created_at, id limit 1), 'иллюстрации к разделу о клеймах, подпись под изображением (первое изображение)', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://www.raritetus.ru/texts/polonskij-farforovyj-zavod-sssr-pfz/' order by created_at, id limit 1), 'раздел «Клейма ПФЗ по годам»', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (первый ряд, правая пара марок) [years, description]: «1946 - 1950»
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Фаянсового заводу М. Шапіро та А. Зусьмана» (таблица «ТОВАРНІ ЗНАКИ (МАРКИ)»), подпись под нижней парой марок [years]: «1946-1949 рр.»
+— Полонский фарфоровый завод. Каталог клейм ПФЗ, иллюстрации к разделу о клеймах, подпись под изображением (первое изображение) [years]: «Клеймо Полонского фарфорового завода 1945-1953 гг.»
+— Полонский фарфоровый завод СССР (ПФЗ), раздел «Клейма ПФЗ по годам» [description]: «Ранние клейма содержали наименование города «Полонне» на украинском языке и аббревиатуру УФТ или УФФ.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1946–1950; источники проверяющего: esu.com.ua. Совпало: «1946 - 1950» и «1946-1949 рр.» в ЭСУ.' from ins;
+
+-- Марка polonne/zvezda-uff-polonne-1950-1963
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'polonne'), 'zvezda-uff-polonne-1950-1963', 'Восьмиконечная звезда «ПОЛОННЕ» с монограммой «УФФ»', 'ПОЛОННЕ', 'Полонное', 'Polonne', 'stamp'::mark_type,
+  array['red', 'blue', 'green', 'black']::text[], array['star', 'monogram']::text[], 1950, 1963, '1950-е — 1963', true, 'medium'::confidence_level,
+  'Штамп с обозначением сорта под звездой; цвет штампа на таблице ЭСУ зависит от сорта.', 'Основная марка завода 1950-х. Контур — восьмиконечная звезда, у верхнего луча небольшая звёздочка, внутри — буква «У» над вензелем из двух переплетённых «Ф», ниже прямым шрифтом «ПОЛОННЕ». Под звездой ставили сорт: на таблице ЭСУ «В. С.» красным, «1 с.» синим, «2 с.» зелёным, «3 с.» чёрным, рядом — номер в кружке. ЭСУ различает два варианта: в первой половине 1950-х буквы «ФФ» слиты в плотный вензель, в 1956–1963 годах они раздвинуты и читаются отдельно. От картуша 1940-х звезду отличает форма, от вензеля 1960-х — наличие слова «ПОЛОННЕ».', 'Звезда с «УФФ» и «ПОЛОННЕ» — 1950-е и начало 1960-х. Плотный слитный вензель «ФФ» указывает на первую половину 1950-х, раздвинутые буквы — на 1956–1963 годы (по ЭСУ). Монетник даёт образцу со звездой 1953–1957 годы.', null, null, 'ЭСУ: вариант «1 пол. 1950-х» и вариант «1956 - 1963». Монетник (вторичный) подписывает звезду «1953-1957 гг.» — внутри интервала ЭСУ. Нижняя граница 1950 условна («первая половина 1950-х»). Raritetus упоминает аббревиатуру «УФФ» в ранних марках без дат.', 90, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-878311' order by created_at, id limit 1), 'иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (второй ряд, левая группа); иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (второй ряд, правая группа)', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.monetnik.ru/obuchenie/brand/polonskij-farforovyj-zavod/' order by created_at, id limit 1), 'иллюстрации к разделу о клеймах, подпись под изображением (второе изображение)', array['years']::text[]),
+  ((select id from reference_sources where url = 'https://www.raritetus.ru/texts/polonskij-farforovyj-zavod-sssr-pfz/' order by created_at, id limit 1), 'раздел «Клейма ПФЗ по годам»', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (второй ряд, левая группа) [years, description]: «1 пол. 1950-х»
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (второй ряд, правая группа) [years, description]: «1956 - 1963»
+— Полонский фарфоровый завод. Каталог клейм ПФЗ, иллюстрации к разделу о клеймах, подпись под изображением (второе изображение) [years]: «Клеймо Полонского фарфорового завода 1953-1957 гг.»
+— Полонский фарфоровый завод СССР (ПФЗ), раздел «Клейма ПФЗ по годам» [description]: «Ранние клейма содержали наименование города «Полонне» на украинском языке и аббревиатуру УФТ или УФФ.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1950–1963; источники проверяющего: esu.com.ua, monetnik.ru. Совпало: ЭСУ — «1 пол. 1950-х» и «1956 - 1963»; у Монетника периоды без привязки к изображениям.' from ins;
+
+-- Марка polonne/krug-polonne-siniy-1955
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'polonne'), 'krug-polonne-siniy-1955', 'Круглая марка с надписью «Полонне» на ленте', 'Полонне', 'Полонное', 'Polonne', 'stamp'::mark_type,
+  array['blue']::text[], array['monogram', 'flower']::text[], 1955, 1960, 'середина — конец 1950-х', true, 'low'::confidence_level,
+  'Синий штамп; на таблице ЭСУ рядом — номер в кружке.', 'Круглая марка, через которую по диагонали проходит лента с рукописным словом «Полонне». В верхней части круга — буква «У» между двумя тюльпанами, в нижней — вензель. На таблице ЭСУ образец синий, рядом стоит номер в красном кружке. От звёздчатой марки тех же лет её отличают круглая форма и рукописная, а не печатная надпись «Полонне»; от картуша 1940-х — отсутствие завитков. Марка редкая: ЭСУ указывает для неё всего один год применения.', 'По ЭСУ марка применялась в 1955 году; Монетник подписывает тот же рисунок 1957–1960 годами. Безопасно относить её к середине — концу 1950-х.', null, null, 'Расхождение: ЭСУ — «використовувалась в 1955», Монетник (вторичный) — «1957-1960 гг.». Интервал в карточке (1955–1960) объединяет оба значения.', 100, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-878311' order by created_at, id limit 1), 'иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (третий ряд, верхняя левая марка)', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.monetnik.ru/obuchenie/brand/polonskij-farforovyj-zavod/' order by created_at, id limit 1), 'иллюстрации к разделу о клеймах, подпись под изображением (третье изображение)', array['years', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (третий ряд, верхняя левая марка) [years, description]: «використовувалась в 1955»
+— Полонский фарфоровый завод. Каталог клейм ПФЗ, иллюстрации к разделу о клеймах, подпись под изображением (третье изображение) [years, description]: «Клеймо Полонского фарфорового завода 1957-1960 гг.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1955; источники проверяющего: esu.com.ua. Частично: ЭСУ называет только 1955 год; продление до 1960 в карточке — по Монетнику.' from ins;
+
+-- Марка polonne/kolco-polonne-skulptura-konec-1950-h
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'polonne'), 'kolco-polonne-skulptura-konec-1950-h', 'Красное кольцо «ПОЛОННЕ» (скульптура и сувениры)', 'ПОЛОННЕ', 'Полонное', 'Polonne', 'stamp'::mark_type,
+  array['red']::text[], array['text_only']::text[], 1957, 1959, 'конец 1950-х', true, 'medium'::confidence_level,
+  'Красный штамп на скульптуре и сувенирных изделиях.', 'Маленькая круглая марка: двойное кольцо, внутри по дуге написано «ПОЛОННЕ» прямыми буквами, в центре — пустой кружок. Ни звезды, ни вензеля, ни сорта нет. На таблице ЭСУ она красная. По подписи ЭСУ её ставили не на посуду, а на скульптуру и сувенирные изделия конца 1950-х, поэтому на чашках и тарелках её ждать не стоит. ЭСУ помещает эту марку в таблицу Полонского фарфорового завода, а не соседнего завода художественной керамики, у которого были свои марки.', 'Красное кольцо «ПОЛОННЕ» на фигурке или сувенире по ЭСУ указывает на конец 1950-х годов.', null, null, 'Годы даёт одна таблица ЭСУ: «використовувалась для скульптури і сувенірних виробів у кінці 1950-х». Интервал 1957–1959 — условная запись «конца 1950-х».', 110, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-878311' order by created_at, id limit 1), 'иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (третий ряд, нижняя левая марка)', array['years', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (третий ряд, нижняя левая марка) [years, description]: «використовувалась для скульптури і сувенірних виробів у кінці 1950-х»
+
+Проверка: Независимая проверка годов (2026-12-08): конец 1950-х; источники проверяющего: esu.com.ua. Совпало; источник один.' from ins;
+
+-- Марка polonne/venzel-sort-1963-1974
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'polonne'), 'venzel-sort-1963-1974', 'Вензель с обозначением сорта (без названия города)', null, null, null, 'stamp'::mark_type,
+  array['red', 'blue', 'green']::text[], array['monogram']::text[], 1963, 1974, '1963 (1964) — 1974', true, 'low'::confidence_level,
+  'Штамп с сортом и номером по сторонам; цвет зависит от сорта, в 1970-е под ним добавлялась строка «Ц …».', 'Марка массового фарфора 1960-х — первой половины 1970-х: вензель из переплетённых букв — овал, рассечённый вертикальной осью, пересечённый горизонтальными чертами и с петлеобразной буквой справа. Слова «Полонне» в марке нет — Монетник отмечает это как отличие от марок 1950-х. Слева внизу — сорт («1С», «2С», «3С»), справа — номер. На таблице ЭСУ первый сорт красный, второй синий, третий зелёный. У поздних образцов под вензелем есть ещё строка с буквой «Ц» и числами, например «Ц 1-40».', 'Вензель без названия города по ЭСУ ставили с 1963 (или 1964) до 1974 года; Монетник даёт 1960–1970, Raritetus — «1960–70-е». Строка «Ц …» под вензелем встречается на поздних образцах таблицы ЭСУ.', null, null, 'Расхождение: ЭСУ — «1963 (1964) - 1974»; Монетник — «1960-1970 гг.»; Raritetus — «в 1960-70-х годах ... вензель из букв» без точных лет. Буквы вензеля источники не расшифровывают. Значение строки «Ц …» источник не поясняет.', 120, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-878311' order by created_at, id limit 1), 'иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (третий ряд, центральная группа)', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.monetnik.ru/obuchenie/brand/polonskij-farforovyj-zavod/' order by created_at, id limit 1), 'иллюстрации к разделу о клеймах, подпись под изображением (четвёртое изображение); раздел о клеймах, текст', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.raritetus.ru/texts/polonskij-farforovyj-zavod-sssr-pfz/' order by created_at, id limit 1), 'раздел «Клейма ПФЗ по годам»', array['years', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (третий ряд, центральная группа) [years, description]: «1963 (1964) - 1974»
+— Полонский фарфоровый завод. Каталог клейм ПФЗ, иллюстрации к разделу о клеймах, подпись под изображением (четвёртое изображение) [years]: «Клеймо Полонского фарфорового завода 1960-1970 гг.»
+— Полонский фарфоровый завод. Каталог клейм ПФЗ, раздел о клеймах, текст [description]: «На знаке 1960-1970 гг. надпись «Полонне» уже отсутствует.»
+— Полонский фарфоровый завод СССР (ПФЗ), раздел «Клейма ПФЗ по годам» [years, description]: «В 1960-70-х годах клеймо представляет собой вензель из букв.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1963 (1964)–1974; источники проверяющего: esu.com.ua, monetnik.ru. Расхождения в несколько лет: ЭСУ — 1963 (1964)–1974, Монетник — 1960–1970.' from ins;
+
+-- Марка polonne/venzel-made-in-ussr-1960-1971
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'polonne'), 'venzel-made-in-ussr-1960-1971', 'Вензель с надписью «MADE IN USSR»', 'MADE IN USSR', 'Сделано в СССР', null, 'stamp'::mark_type,
+  array['red']::text[], array['monogram']::text[], 1960, 1971, '1960-е — 1971', true, 'medium'::confidence_level,
+  'Красный штамп; надпись идёт дугой вокруг вензеля.', 'Экспортный вариант вензеля 1960-х. Тот же рисунок из переплетённых букв, что на внутренних марках, но вместо сорта и номера его огибает дугой надпись «MADE IN USSR» латиницей. На таблице ЭСУ образец красный. Сорта и номера, как на внутренних марках тех же лет, на ней нет. От вензеля со Знаком качества 1972–1974 годов её отличает английская надпись вместо пятиугольного знака над вензелем.', 'Вензель с «MADE IN USSR» по ЭСУ применялся с 1960-х по 1971 год.', null, null, 'Годы даёт одна таблица ЭСУ: «1960-ті - 1971». Нижняя граница не уточнена, поэтому условна.', 130, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-878311' order by created_at, id limit 1), 'иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (третий ряд, правая верхняя марка)', array['years', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (третий ряд, правая верхняя марка) [years, description]: «1960-ті - 1971»
+
+Проверка: Независимая проверка годов (2026-12-08): 1960-е — 1971; источники проверяющего: esu.com.ua. Совпало; источник один.' from ins;
+
+-- Марка polonne/venzel-znak-kachestva-1972-1974
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'polonne'), 'venzel-znak-kachestva-1972-1974', 'Вензель под государственным Знаком качества СССР', 'СССР', null, 'SSSR', 'stamp'::mark_type,
+  array['red']::text[], array['monogram']::text[], 1972, 1974, '1972–1974', false, 'medium'::confidence_level,
+  'Красный штамп: над вензелем — пятиугольный Знак качества.', 'Вариант вензеля начала 1970-х: над тем же рисунком из переплетённых букв стоит пятиугольный государственный Знак качества СССР с надписью «СССР» в верхней части. На таблице ЭСУ обе части красные. Вензель здесь без сорта и номера по сторонам, в отличие от внутренних марок 1963–1974 годов с «1С», «2С», «3С». От вензеля с «MADE IN USSR» её отличает пятиугольник, а от последующей каллиграфической «П» — сам вензель.', 'Вензель со Знаком качества по ЭСУ ставили в 1972–1974 годах, в последние годы вензеля перед переходом на каллиграфическую «П».', null, null, 'Годы даёт одна таблица ЭСУ: «1972 - 1974».', 140, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-878311' order by created_at, id limit 1), 'иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (третий ряд, правая нижняя марка)', array['years', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (третий ряд, правая нижняя марка) [years, description]: «1972 - 1974»
+
+Проверка: Независимая проверка годов (2026-12-08): 1972–1974; источники проверяющего: esu.com.ua. Совпало; источник один.' from ins;
+
+-- Марка polonne/kalligraficheskaya-p-1975-1999
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'polonne'), 'kalligraficheskaya-p-1975-1999', 'Каллиграфическая «П» с длинными росчерками', null, null, null, 'stamp'::mark_type,
+  array['black']::text[], array['monogram']::text[], 1975, 1999, '1975–1999', true, 'medium'::confidence_level,
+  'Штамп; на образце Монетника по сторонам стоят сорт и номер (например, «3» и «С»).', 'С середины 1970-х вензель сменила одна стилизованная буква «П», написанная каллиграфически: две наклонные стойки и широкая перекладина, переходящая в длинные горизонтальные росчерки, которые расходятся далеко в стороны и заканчиваются петлями. Монетник и Raritetus называют знак буквой «П» — обозначением города. На таблице ЭСУ образец чёрный. От варианта 1999–2008 годов эту «П» отличают длинные, почти прямые боковые росчерки; у позднего варианта они короче и завиты в тугие кольца.', 'Каллиграфическая «П» с длинными росчерками по ЭСУ ставилась с 1975 по 1999 год. Монетник показывает её как марку 1980–1991 годов, Raritetus — как знак десятилетий после вензеля.', null, null, 'ЭСУ: «1975 - 1999»; Монетник (вторичный) — «1980-1991 гг.», внутри интервала ЭСУ; Raritetus — «последующие десятилетия» без лет. На сайте theoldstuff.com «лебедеобразная» марка Полонного «с 1973 года» — это, судя по фото, знак завода художественной керамики, к этой марке не относится.', 150, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-878311' order by created_at, id limit 1), 'иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (четвёртый ряд, левая марка)', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.monetnik.ru/obuchenie/brand/polonskij-farforovyj-zavod/' order by created_at, id limit 1), 'иллюстрации к разделу о клеймах, подпись под изображением (пятое изображение); раздел о клеймах, текст', array['years', 'description']::text[]),
+  ((select id from reference_sources where url = 'https://www.raritetus.ru/texts/polonskij-farforovyj-zavod-sssr-pfz/' order by created_at, id limit 1), 'раздел «Клейма ПФЗ по годам»', array['description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (четвёртый ряд, левая марка) [years, description]: «1975 - 1999»
+— Полонский фарфоровый завод. Каталог клейм ПФЗ, иллюстрации к разделу о клеймах, подпись под изображением (пятое изображение) [years]: «Клеймо Полонского фарфорового завода 1980-1991 гг.»
+— Полонский фарфоровый завод. Каталог клейм ПФЗ, раздел о клеймах, текст [description]: «На клейме 1980-1991 гг. снова появляется обозначение города в виде буквы «П».»
+— Полонский фарфоровый завод СССР (ПФЗ), раздел «Клейма ПФЗ по годам» [description]: «Последующие десятилетия на клейме изображается стилизованная буква «П».»
+
+Проверка: Независимая проверка годов (2026-12-08): 1975–1999; источники проверяющего: esu.com.ua, monetnik.ru. Совпало с ЭСУ; Монетник (1980–1991) — внутри интервала.' from ins;
+
+-- Марка polonne/kalligraficheskaya-p-zavitki-1999-2008
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'polonne'), 'kalligraficheskaya-p-zavitki-1999-2008', 'Каллиграфическая «П» с короткими завитками', null, null, null, 'stamp'::mark_type,
+  array['black']::text[], array['monogram']::text[], 1999, 2008, '1999–2008', false, 'medium'::confidence_level,
+  'Штамп; место на предмете источник не указывает.', 'Поздний вариант каллиграфической «П». Рисунок буквы тот же — две наклонные стойки и перекладина с росчерками, — но росчерки короче и закручены в тугие петли-кольца, а знак в целом компактнее и плотнее. На таблице ЭСУ он чёрный. Рядом на таблице показан вариант буквы в окружении надписи «MADE IN UKRAINE» (красный), отдельной даты у него нет. Годы этой марки приходятся на время ОАО и ЗАО «Полонський фарфор», вплоть до остановки завода.', '«П» с короткими закрученными росчерками по ЭСУ ставилась с 1999 по 2008 год — до остановки завода. Надпись «MADE IN UKRAINE» рядом с буквой также указывает на постсоветское время.', null, null, 'Годы даёт одна таблица ЭСУ: «1999 - 2008»; верхняя граница совпадает с текстом статьи (2008 — прекращение деятельности). Вариант с «MADE IN UKRAINE» на таблице стоит между этой маркой и марками «КОРАЛЛ» 2006–2008 без своей подписи — к какому интервалу он относится, неясно.', 160, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-878311' order by created_at, id limit 1), 'иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (четвёртый ряд, вторая марка); основной текст, последний абзац', array['years', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (четвёртый ряд, вторая марка) [years, description]: «1999 - 2008»
+— Полонський фарфоровий завод, основной текст, последний абзац [years]: «У березні 2003 обидва підприємства зараховано до корпорації «Укрпромфарфор», а 2008 вони припинили діяльність.»
+
+Проверка: Независимая проверка годов (2026-12-08): 1999–2008; источники проверяющего: esu.com.ua. Совпало; источник один (завод закрыт в 2008 г.).' from ins;
+
+-- Марка polonne/korall-p-sdelano-v-ukraine-2006-2008
+
+with ins as (
+insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,
+  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,
+  fakes_ru, confusions_ru, notes_ru, sort_order, status)
+select (select id from makers where slug = 'polonne'), 'korall-p-sdelano-v-ukraine-2006-2008', '«П» над треугольниками «КОРАЛЛ» и марка «Новая линия»', 'КОРАЛЛ / Новая линия / Сделано в Украине', null, 'Korall / Novaya liniya / Sdelano v Ukraine', 'stamp'::mark_type,
+  array['red']::text[], array['monogram']::text[], 2006, 2008, '2006–2008', false, 'medium'::confidence_level,
+  'Красные штампы; место на предмете источник не указывает.', 'Марки последних лет работы завода. Первая — красная каллиграфическая «П», под которой три треугольника, похожие на крыши, и слово «КОРАЛЛ» прямыми буквами. Вторая — овал: сверху треугольники и «КОРАЛЛ», в центре крупно «Новая линия», по нижней дуге — «Сделано в Украине», надписи русские. На таблице ЭСУ обе красные. От обычной каллиграфической «П» тех же лет их отличает слово «КОРАЛЛ» и треугольники; источник не объясняет, что означает это название.', 'Марки со словом «КОРАЛЛ» по ЭСУ ставились в 2006–2008 годах, то есть на изделиях самых последних лет перед остановкой завода.', null, null, 'Годы даёт одна таблица ЭСУ: «2006 - 2008». Связь названия «КОРАЛЛ» с заводом статья не поясняет; на theoldstuff.com сказано, что завод был объединён с Добрышевским и «теперь действует как Koral» — это вторичное и непроверенное утверждение, в карточку не включено.', 170, 'review'::reference_status
+on conflict (maker_id, slug) do nothing
+returning id),
+l1 as (
+insert into mark_sources (mark_id, source_id, locator, supports)
+select ins.id, v.source_id, v.locator::text, v.supports::text[]
+from ins cross join (values
+  ((select id from reference_sources where url = 'https://esu.com.ua/article-878311' order by created_at, id limit 1), 'иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (четвёртый ряд, правая группа)', array['years', 'description']::text[])
+) as v (source_id, locator, supports)
+on conflict (mark_id, source_id) do nothing
+)
+insert into mark_private_notes (mark_id, note) select ins.id, 'Основания фактов (конвейер контента, план 3):
+— Полонський фарфоровий завод, иллюстрация «Товарні знаки Полонського фарфорового заводу» (таблица марок «ПОЛОНСЬКИЙ ФАРФОРОВИЙ ЗАВОД»), подпись под маркой (четвёртый ряд, правая группа) [years, description]: «2006 - 2008»
+
+Проверка: Независимая проверка годов (2026-12-08): 2006–2008; источники проверяющего: esu.com.ua. Совпало; источник один.' from ins;
 
 commit;
