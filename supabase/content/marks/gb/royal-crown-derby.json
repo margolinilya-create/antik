@@ -1,0 +1,1334 @@
+{
+  "maker": {
+    "slug": "royal-crown-derby",
+    "name_ru": "Дерби / Royal Crown Derby",
+    "name_original": "Royal Crown Derby Porcelain Company (ранее Derby Porcelain Works; Derby Crown Porcelain Co.)",
+    "kind": "factory",
+    "country_code": "GB",
+    "city": "Дерби",
+    "active_from": 1750,
+    "active_to": null
+  },
+  "history_ru": "## Начало фарфора в Дерби\nКогда именно в Дерби начали делать фарфор, источники говорят по-разному. Сама фирма Royal Crown Derby ведёт свою историю с 1750 года и называет первым мастером Андре Планше, который делал в городе фигурки. Уильям Бемроуз в книге 1898 года по документам Уильяма Дьюсбери пишет, что Планше работал в Дерби уже около 1745 года, а свою фабрику Дьюсбери, до того расписывавший фарфор в Лондоне, начал в Дерби в 1756 году. Фабрика стояла на Ноттингем-роуд.\n\n## Дьюсбери: Челси, Боу и корона в марке\nПо хронологии Бемроуза, в 1770 году он купил фабрику в Челси, в 1776 году — фабрику в Боу, а в 1784 году закрыл фабрику в Челси. Годы, когда Дьюсбери вёл одновременно Дерби и Челси, называют периодом Челси-Дерби; их марка — якорь Челси вместе с буквой «D». Корона появилась в марке в 1770-х годах; фирма связывает её с 1775 годом и милостью короля Георга III. Вскоре после 1782 года к короне и «D» добавили перекрещённые жезлы и точки — так сложилась марка, по которой фарфор стали называть Crown Derby. После смерти Дьюсбери в 1786 году дело продолжил его сын Уильям Дьюсбери II, с 1795 года — в товариществе с Майклом Кином.\n\n## Роберт Блур и закрытие старой фабрики\nВ 1811 году завод купил Роберт Блур. При нём продолжали рисовать прежнюю марку, а около 1825–1830 годов перешли на печатные красные марки с его именем. После смерти Блура фабрика закрылась в конце 1840-х годов: официальная страница фирмы и Чафферс называют 1848 год, Бемроуз — 1849 год, когда были распроданы модели и формы.\n\n## Фабрика на Кинг-стрит\nПреемником Блура стала фирма Locker & Co., которая, по Чафферсу, в 1849 году открыла небольшую фабрику на Кинг-стрит в Дерби. Затем ею владели Stevenson, Sharp & Co., Стивенсон и Хэнкок и Сэмпсон Хэнкок, позже — Уильям Ларкомб и Пэджет. Фабрика продолжала старые дербийские узоры и ставила марку с короной и «D», но с буквами «S H» по сторонам. В 1935 году её купила фирма Royal Crown Derby.\n\n## Осмастон-роуд: Derby Crown и Royal Crown Derby\nНовое большое предприятие — акционерное общество Derby Crown Porcelain Company — по Чафферсу и описи исторической среды Дербишира было основано в 1877 году в здании бывшего работного дома на Осмастон-роуд; фирма в своей истории называет 1875 год и предпринимателей Филлипса и Литерленда. В 1890 году королева Виктория разрешила обществу назваться королевским, и оно стало Royal Crown Derby Porcelain Company; над маркой появилась надпись «ROYAL CROWN DERBY». С 1880-х годов под маркой ставят годовой знак, а с 1938 года — римскую цифру года, поэтому изделия с Осмастон-роуд обычно датируются точно, до года.",
+  "history_sources": [
+    {
+      "source": "rcd_her",
+      "locator": "раздел «1750»",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1750 a remarkable artist Andrew Planche established the first china works in Derby."
+    },
+    {
+      "source": "bemrose_chron",
+      "locator": "с. 168, хронология",
+      "supports": [
+        "history"
+      ],
+      "quote": "Planchè was making figures at Derby about this date."
+    },
+    {
+      "source": "chaffers_829",
+      "locator": "с. 829, хронология по Бемроузу",
+      "supports": [
+        "history"
+      ],
+      "quote": "1756. Starting the Derby works."
+    },
+    {
+      "source": "bemrose_chron",
+      "locator": "с. 168, хронология",
+      "supports": [
+        "history"
+      ],
+      "quote": "Robert Bloor purchases the Derby works (not 1815 as stated by Jewitt)."
+    },
+    {
+      "source": "rcd_her",
+      "locator": "раздел о 1775 годе",
+      "supports": [
+        "history"
+      ],
+      "quote": "therefore in 1775, he granted the honour of incorporating the crown into the brand’s iconic backstamp."
+    },
+    {
+      "source": "rcd_her",
+      "locator": "раздел о 1786 годе",
+      "supports": [
+        "history"
+      ],
+      "quote": "As William Duesbury passed away in 1786, William Duesbury II inherited a thriving global business."
+    },
+    {
+      "source": "chaffers_835",
+      "locator": "с. 836",
+      "supports": [
+        "history"
+      ],
+      "quote": "The works in the Nottingham Road were closed in 1848"
+    },
+    {
+      "source": "rcd_bs",
+      "locator": "раздел «King Street Factory»",
+      "supports": [
+        "history"
+      ],
+      "quote": "c. 1933 – 1935 Paget"
+    },
+    {
+      "source": "her_derbys",
+      "locator": "Full Description",
+      "supports": [
+        "history"
+      ],
+      "quote": "Established as a new company in 1877 in the former 1837 Workhouse premises. Firstly known as Derby Crown Porcelain Co. Acquired the old King Street China Works (SMR32131) in 1935."
+    },
+    {
+      "source": "chaffers_837",
+      "locator": "с. 837",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1877 a new factory was started in premises erected upon the site of the old Workhouse, by a Limited Liability Company, entitled the “Crown Derby Porcelain Company,”"
+    },
+    {
+      "source": "rcd_her",
+      "locator": "раздел о 1875 годе",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1875, two entrepreneurs Phillips and Litherland identified a prosperous opportunity and opened the famous Osmaston Works factory."
+    },
+    {
+      "source": "rcd_her",
+      "locator": "раздел о 1890 годе",
+      "supports": [
+        "history"
+      ],
+      "quote": "Queen Victoria granted the use of ‘Royal’ in the title and the famous brand became ‘Royal Crown Derby Porcelain Company’."
+    }
+  ],
+  "sources": [
+    {
+      "key": "rcd_bs",
+      "title": "Historic Backstamps",
+      "author": null,
+      "year": null,
+      "publisher": "Royal Crown Derby Porcelain Company",
+      "url": "https://www.royalcrownderby.co.uk/historic-backstamps/",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "rcd_her",
+      "title": "Royal Crown Derby Heritage",
+      "author": null,
+      "year": null,
+      "publisher": "Royal Crown Derby Porcelain Company",
+      "url": "https://www.royalcrownderby.co.uk/royal-crown-derby-heritage/",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "her_derbys",
+      "title": "Royal Crown Derby Works, Osmaston Road, Derby (MDR10265)",
+      "author": null,
+      "year": null,
+      "publisher": "Derbyshire Historic Environment Record",
+      "url": "https://her.derbyshire.gov.uk/Monument/MDR10265",
+      "kind": "archive",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "chaffers_829",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain (14th ed.), с. 829–830",
+      "author": "W. Chaffers",
+      "year": 1912,
+      "publisher": "Reeves & Turner, London (скан Internet Archive)",
+      "url": "https://archive.org/details/marksmonogra00chaf/page/n864/",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "chaffers_833",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain (14th ed.), с. 833",
+      "author": "W. Chaffers",
+      "year": 1912,
+      "publisher": "Reeves & Turner, London (скан Internet Archive)",
+      "url": "https://archive.org/details/marksmonogra00chaf/page/n868/",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "chaffers_835",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain (14th ed.), с. 835–836",
+      "author": "W. Chaffers",
+      "year": 1912,
+      "publisher": "Reeves & Turner, London (скан Internet Archive)",
+      "url": "https://archive.org/details/marksmonogra00chaf/page/n870/",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "chaffers_837",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain (14th ed.), с. 836–837",
+      "author": "W. Chaffers",
+      "year": 1912,
+      "publisher": "Reeves & Turner, London (скан Internet Archive)",
+      "url": "https://archive.org/details/marksmonogra00chaf/page/n872/",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "bemrose",
+      "title": "Bow, Chelsea, and Derby Porcelain, таблица «Derby Marks» (с. 166)",
+      "author": "W. Bemrose",
+      "year": 1898,
+      "publisher": "Bemrose & Sons, London (скан Internet Archive)",
+      "url": "https://archive.org/details/bowchelseaderbyp00bemr/page/n267/",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "bemrose_chron",
+      "title": "Bow, Chelsea, and Derby Porcelain, хронология (с. 168)",
+      "author": "W. Bemrose",
+      "year": 1898,
+      "publisher": "Bemrose & Sons, London (скан Internet Archive)",
+      "url": "https://archive.org/details/bowchelseaderbyp00bemr/page/n269/",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "haslem_212",
+      "title": "The Old Derby China Factory: the Workmen and their Productions, гл. «Marks and Imitations», с. 212–214",
+      "author": "J. Haslem",
+      "year": 1876,
+      "publisher": "George Bell and Sons, London (скан Internet Archive)",
+      "url": "https://archive.org/details/oldderbychinafac0000john/page/n257/",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "haslem_215",
+      "title": "The Old Derby China Factory: the Workmen and their Productions, гл. «Marks and Imitations», с. 215–217",
+      "author": "J. Haslem",
+      "year": 1876,
+      "publisher": "George Bell and Sons, London (скан Internet Archive)",
+      "url": "https://archive.org/details/oldderbychinafac0000john/page/n260/",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "burton",
+      "title": "Handbook of Marks on Pottery & Porcelain, «British Porcelain — Derby», с. 96–98",
+      "author": "W. Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan and Co., London (скан Internet Archive)",
+      "url": "https://archive.org/details/handbookofmarkso00burt/page/n114/",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o165456",
+      "title": "Victoria and Albert Museum, O165456: Chelsea-Derby, ca. 1770–1780",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O165456/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o345194",
+      "title": "Victoria and Albert Museum, O345194: Derby, ca. 1770–1780",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O345194/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o165965",
+      "title": "Victoria and Albert Museum, O165965: Derby, 1777–1780",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O165965/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o165421",
+      "title": "Victoria and Albert Museum, O165421: Derby, 1778–1781",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O165421/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o1295320",
+      "title": "Victoria and Albert Museum, O1295320: Derby, 1784–1785",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1295320/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o89107",
+      "title": "Victoria and Albert Museum, O89107: Derby, 1815–1820",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O89107/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o112169",
+      "title": "Victoria and Albert Museum, O112169: Derby, 1800–1825",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O112169/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o121282",
+      "title": "Victoria and Albert Museum, O121282: Samson & Cie, Paris, ca. 1880 (копия Дерби)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O121282/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o1171033",
+      "title": "Victoria and Albert Museum, O1171033: Robert Bloor & Co., ca. 1830–1848",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1171033/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o334830",
+      "title": "Victoria and Albert Museum, O334830: Derby, ca. 1820",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334830/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o334829",
+      "title": "Victoria and Albert Museum, O334829: Derby, ca. 1840",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334829/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o175679",
+      "title": "Victoria and Albert Museum, O175679: Derby, ca. 1830",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O175679/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o68688",
+      "title": "Victoria and Albert Museum, O68688: Derby (Stevenson & Hancock), 1862",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O68688/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o1255093",
+      "title": "Victoria and Albert Museum, O1255093: Royal Crown Derby / Tiffany & Co., ca. 1909",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1255093/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o278737",
+      "title": "Victoria and Albert Museum, O278737: Royal Crown Derby, ca. 1908",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O278737/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o130752",
+      "title": "Victoria and Albert Museum, O130752: Royal Crown Derby, 1938–1939",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O130752/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o182274",
+      "title": "Victoria and Albert Museum, O182274: Derby, ca. 1780",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O182274/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "rannyaya-bukva-d",
+      "name_ru": "Ранний Дерби: процарапанная «D» или слово «Derby»",
+      "inscription_text": "D / Derby",
+      "inscription_translation_ru": "Дерби (название города)",
+      "inscription_translit": "Дерби",
+      "mark_type": "incised",
+      "colors": [],
+      "motifs": [
+        "monogram",
+        "text_only"
+      ],
+      "year_from": null,
+      "year_to": 1769,
+      "is_approximate": true,
+      "period_text": "ранний Дерби, до 1769 года",
+      "confidence": "low",
+      "placement_ru": "Процарапана острым инструментом в сырой массе на донце; слово «Derby» встречается и написанным краской.",
+      "description_ru": "Самая ранняя марка фарфора Дерби, о которой пишут справочники XIX — начала XX века: одиночная буква «D» (в старых книгах — рукописная, курсивная), грубо процарапанная в массе до обжига, или слово «Derby». Короны, перекрещённых жезлов и точек ещё нет — они появятся только в 1770–1780-х годах. Чафферс относит такие знаки к работам Уильяма Дьюсбери до 1769 года и упоминает сливочник с надписью «Derby». Его современник Хэслем, сам работавший на старой фабрике, в такую марку почти не верил: единственная известная ему «D» стояла на предмете, мало похожем на дербийский. Большинство ранних изделий Дерби, особенно фигуры, вообще не маркировали.",
+      "dating_ru": "Одна процарапанная «D» без короны указывает в лучшем случае на ранний период фабрики, до 1769 года. Поскольку знак простой и надёжных образцов мало, по одной этой марке предмет не датируют и даже не атрибутируют — нужна экспертиза массы, глазури и формы.",
+      "fakes_ru": null,
+      "confusions_ru": "Процарапанные буквы и номера на дербийских фигурах — обычно номера моделей и знаки мастеров, а не марка фабрики; Чафферс предупреждает не путать их с маркой.",
+      "notes_ru": "Источники расходятся: Чафферс (1912) называет «D» или «Derby» ранней маркой до 1769 года; Хэслем (1876) сомневается, что простая «D» вообще применялась в Дерби. Нижняя граница не установлена; на официальной странице фирмы таблица марок начинается с 1761 года, и знака «D» там нет.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "chaffers_829",
+          "locator": "с. 829, «Marks on Derby and Chelsea-Derby Porcelain»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The early mark used before 1769 was either a simple D or the word Derby"
+        },
+        {
+          "source": "chaffers_829",
+          "locator": "с. 829",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "This early mark of a D is generally somewhat roughly scratched in the paste, and is found on some of Duesbury’s earliest work."
+        },
+        {
+          "source": "haslem_212",
+          "locator": "с. 212",
+          "supports": [
+            "description"
+          ],
+          "quote": "The only instance of a simple D which the writer has ever met with, was on an old piece of china, which had few, if any, characteristics of Derby manufacture."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: Чафферс 1912 (с. 829) — «до 1769»; Хэслем 1876 (с. 212) ставит под сомнение саму марку; официальная таблица фирмы её не приводит. Подтверждения в музейных записях V&A не нашлось.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "yakor-i-d-chelsi-derbi",
+      "name_ru": "Якорь и «D» (Челси-Дерби)",
+      "inscription_text": "D",
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "overglaze_print",
+      "colors": [
+        "gold"
+      ],
+      "motifs": [
+        "anchor",
+        "monogram"
+      ],
+      "year_from": 1770,
+      "year_to": 1784,
+      "is_approximate": true,
+      "period_text": "период Челси-Дерби",
+      "confidence": "high",
+      "placement_ru": "На донце, золотом (реже красным или другой краской) поверх глазури, кистью.",
+      "description_ru": "Марка периода, когда Уильям Дьюсбери владел одновременно фабриками в Дерби и в лондонском Челси (с 1770 года до закрытия Челси в 1784 году). Это якорь — знак фабрики Челси — вместе с прописной курсивной буквой «D»: чаще якорь перечёркивает букву, иногда стоит рядом с ней. Марку обычно рисовали кистью золотом. На изделиях, сделанных в Челси в эти годы, мог стоять и один якорь без «D», иногда под короной. Предметы с этой маркой ближе к лондонскому фарфору по массе, а по росписи — к дербийскому неоклассицизму.",
+      "dating_ru": "Якорь вместе с «D» относит предмет к 1770–1784 годам, когда Дьюсбери вёл обе фабрики. Одиночный золотой якорь без «D» этих лет по фабрике Челси на этой странице не описан.",
+      "fakes_ru": null,
+      "confusions_ru": "Одиночный якорь — основная марка Челси до покупки фабрики Дьюсбери; без буквы «D» предмет относят к Челси, а не к Дерби.",
+      "notes_ru": "Официальная страница фирмы даёт c. 1770–1783 для марки «в Челси» и c. 1775 для марки «в Дерби»; Бёртон и Хобсон и Бемроуз — 1770–1784; V&A датирует предметы с этой маркой около 1770–1780.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "rcd_bs",
+          "locator": "раздел «Nottingham Road Factory — TradeMarks 1761 – 1848»",
+          "supports": [
+            "years"
+          ],
+          "quote": "c. 1770 – 1783 Chelsea – Derby in use at Chelsea"
+        },
+        {
+          "source": "burton",
+          "locator": "с. 96, Chelsea — Period V",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1770-84 Chelsea-Derby period, during which Duesbury of Derby owned the works"
+        },
+        {
+          "source": "chaffers_829",
+          "locator": "с. 830",
+          "supports": [
+            "description"
+          ],
+          "quote": "this union is denoted by the anchor of Chelsea crossing an italic capital D."
+        },
+        {
+          "source": "vam_o165456",
+          "locator": "поле «Marks and inscriptions»; датировка музея ca. 1770–1780",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "'D' beside an anchor"
+        },
+        {
+          "source": "vam_o345194",
+          "locator": "поле «Marks and inscriptions» («In gold»); датировка музея ca. 1770–1780",
+          "supports": [
+            "years"
+          ],
+          "quote": "'D' by the side of an anchor"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены: официальная таблица (c. 1770–1783), Бёртон и Хобсон 1909 (1770–84), V&A O165456 и O345194 (ca. 1770–1780) — согласны в пределах года-двух.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "korona-nad-d",
+      "name_ru": "Корона над «D»",
+      "inscription_text": "D",
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "handwritten",
+      "colors": [
+        "blue",
+        "purple"
+      ],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1770,
+      "year_to": 1784,
+      "is_approximate": true,
+      "period_text": "1770-е — начало 1780-х годов",
+      "confidence": "high",
+      "placement_ru": "На донце, кистью поверх глазури — обычно синей эмалью, иногда пурпурной.",
+      "description_ru": "Первая марка Дерби с короной: под небольшой короной с крестом нарисована прописная курсивная «D». Перекрещённых жезлов и точек между короной и буквой ещё нет — именно этим марка отличается от следующей, классической «Crown Derby». Знак рисовали от руки, чаще синей эмалью, иногда пурпуром (пюсом) или зелёным. Сама фирма связывает появление короны в марке с 1775 годом. Хэслем считал, что корона с «D» могла применяться и раньше, ещё до покупки Челси, и что её перестали ставить вскоре после 1782 года.",
+      "dating_ru": "Корона над «D» без жезлов и точек — 1770-е — начало 1780-х годов. Если между короной и «D» есть перекрещённые жезлы и шесть точек, предмет сделан не раньше 1782–1784 годов.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Бёртон и Хобсон датируют знак 1770–1784; официальная страница — c. 1775 («usually in blue, occasionally in puce»); V&A — сервиз 1777–1780 с этой маркой синей эмалью; Хэслем допускает применение и до 1770 года, а конец — вскоре после 1782 года.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "rcd_bs",
+          "locator": "раздел «Nottingham Road Factory — TradeMarks 1761 – 1848»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "c. 1775 Chelsea Derby in use at Derby; usually in blue, occasionally in puce."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 97",
+          "supports": [
+            "years"
+          ],
+          "quote": "Derby s.p. p. blue 1770-84"
+        },
+        {
+          "source": "vam_o165965",
+          "locator": "поле «Marks and inscriptions»; датировка музея 1777–1780",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Maker's mark painted (overglaze) in blue enamel on underside of both pieces"
+        },
+        {
+          "source": "haslem_212",
+          "locator": "с. 213",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Be that as it may, its use was not discontinued until shortly after 1782."
+        },
+        {
+          "source": "bemrose",
+          "locator": "№ 1–3",
+          "supports": [
+            "description"
+          ],
+          "quote": "Earliest Derby Marks, generally in blue"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: официальная таблица (c. 1775), Бёртон и Хобсон (1770–84), V&A O165965 (1777–1780), Хэслем (до вскоре после 1782) — согласны; нижняя граница у Хэслема, возможно, раньше 1770.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "procarapannaya-n",
+      "name_ru": "Процарапанная курсивная «N»",
+      "inscription_text": "N",
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "incised",
+      "colors": [],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1778,
+      "year_to": 1781,
+      "is_approximate": true,
+      "period_text": "конец 1770-х — начало 1780-х годов",
+      "confidence": "high",
+      "placement_ru": "Процарапана в массе на донце, часто вместе с нарисованной маркой фабрики.",
+      "description_ru": "Крупная рукописная буква «N» с завитками, процарапанная в массе до обжига. Это не номер модели (номера на фигурах Дерби пишут как «No» с цифрами), а отдельный знак, который встречается на посуде и вазах конца 1770-х — начала 1780-х годов. Обычно рядом есть и нарисованная марка — золотой якорь периода Челси-Дерби или корона с «D». Сама по себе «N» без других признаков редка, поэтому её смотрят вместе с росписью и основной маркой.",
+      "dating_ru": "Процарапанная «N» сужает время изготовления примерно до 1778–1781 годов; вместе с ней должна стоять марка Челси-Дерби или ранняя корона с «D».",
+      "fakes_ru": null,
+      "confusions_ru": "Чафферс предупреждает, что эту «N» нельзя путать с сокращением «No», которым на фигурах Дерби отмечали номер модели.",
+      "notes_ru": "Официальная страница фирмы — c. 1778–1780/1; V&A — предметы 1778–1781 с процарапанной «N» и золотым якорем или китайской «печатью».",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "rcd_bs",
+          "locator": "раздел «Nottingham Road Factory — TradeMarks 1761 – 1848»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "c. 1778 – 1780/1 Incised Mark"
+        },
+        {
+          "source": "vam_o165421",
+          "locator": "поле «Marks and inscriptions»: «'N'»; датировка музея 1778–1781",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Incised on underside of cup"
+        },
+        {
+          "source": "chaffers_829",
+          "locator": "с. 830",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "This cursive N, incised in the paste, is on a pair of cups and saucers painted in colours with festoons of flowers suspended from the beaded gilt edge."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: официальная таблица (c. 1778–1780/1) и V&A O165421 (1778–1781) — согласны; Чафферс описывает знак без дат.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "korona-zhezly-i-d",
+      "name_ru": "Корона, перекрещённые жезлы, шесть точек и «D» (Crown Derby)",
+      "inscription_text": "D",
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "handwritten",
+      "colors": [
+        "blue",
+        "purple",
+        "red",
+        "gold"
+      ],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1782,
+      "year_to": 1830,
+      "is_approximate": true,
+      "period_text": "Дьюсбери, Дьюсбери и Кин, ранний Блур",
+      "confidence": "high",
+      "placement_ru": "На донце, кистью поверх глазури; рядом часто номер узора тем же цветом.",
+      "description_ru": "Классическая марка «Crown Derby»: корона, под ней две перекрещённые линии (в английских книгах — жезлы, batons, иногда их называют мечами или кинжалами) с тремя точками с каждой стороны, а ниже — прописная курсивная «D». Марку рисовали от руки, поэтому её облик и цвет меняются. Ранние марки аккуратные, синие или пурпурные (пюс, лиловый); по официальной истории фирмы синий и пюс применяли до 1806 года, затем стандартным стал красный. После 1820 года рисунок становится всё небрежнее — именно поэтому Роберт Блур около 1825–1830 годов перешёл на печатные марки. Под маркой часто стоит номер узора по заводской книге образцов.",
+      "dating_ru": "Цвет помогает сузить время: тщательно нарисованная синяя или пурпурная марка — скорее 1780–1800-е годы, красная — после 1806 года; небрежная красная марка с «кривой» короной — 1820-е годы. В 1830-х годах её сменили печатные марки Блура.",
+      "fakes_ru": "Парижская фирма Самсона во второй половине XIX века копировала дербийский фарфор вместе с этой маркой: V&A хранит фигуры Samson & Cie около 1880 года с красной короной, перекрестьем и буквами — копией марки Crown Derby 1800–1825 годов. На копиях вместо одной «D» бывают другие буквы.",
+      "confusions_ru": "Тот же рисунок, но с буквами «S» и «H» по сторонам, — марка фабрики на Кинг-стрит (1861–1935), а не старой фабрики.",
+      "notes_ru": "Начало: Бёртон и Хобсон и Бемроуз — около 1782 года, Хэслем — «вскоре после 1782», официальная страница — c. 1784. Конец: официальная страница — c. 1825, Чафферс — Блур пользовался маркой до 1830 года; V&A датирует красные марки 1800–1825. Цвета: официальная страница — синий и пюс до 1806 года; Хэслем — красный в общем употреблении около 1810 года.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "rcd_bs",
+          "locator": "раздел «Nottingham Road Factory — TradeMarks 1761 – 1848»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "c. 1784 – 1825 After 1820 the previously precise back stamp became increasingly carelessly drawn. Blue and Puce were used until 1806, after which red became the standard colour."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 97",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Crown Derby mark painted in colours c. 1782 onwards, Early marks in blue, puce, or gold, later in red"
+        },
+        {
+          "source": "haslem_212",
+          "locator": "с. 214",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Shortly after 1782, the date of the Rodney jug, the cross and six spots were added to the crown and D."
+        },
+        {
+          "source": "chaffers_833",
+          "locator": "с. 833",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "a crown above a cross, and three dots in each side angle, below which is a capital D, used from about 1780 by the Duesburys, and continued by Mr. Robert Bloor as late as 1830"
+        },
+        {
+          "source": "vam_o1295320",
+          "locator": "поле «Marks and inscriptions»; датировка музея 1784–1785",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "factory mark painted in puce (see References)"
+        },
+        {
+          "source": "vam_o112169",
+          "locator": "поле «Marks and inscriptions»; датировка музея 1800–1825",
+          "supports": [
+            "years"
+          ],
+          "quote": "The Derby mark was painted in red c.1800-1825."
+        },
+        {
+          "source": "vam_o121282",
+          "locator": "поле «Marks and inscriptions»; фигура Samson & Cie, ca. 1880",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "This is a copy of a Crown Derby mark, ca.1800-1825."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено по пяти источникам: официальная таблица (c. 1784–1825), Бёртон и Хобсон (c. 1782 onwards), Хэслем (вскоре после 1782), Чафферс (около 1780 — 1830), V&A (1784–1785 пюс; 1800–1825 красный). Ядро периода совпадает, края расходятся на 2–5 лет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "bloor-derby-v-kolce",
+      "name_ru": "«BLOOR DERBY» вокруг короны (печатная)",
+      "inscription_text": "BLOOR DERBY",
+      "inscription_translation_ru": "Блур, Дерби",
+      "inscription_translit": "Блур Дерби",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "crown",
+        "text_only"
+      ],
+      "year_from": 1825,
+      "year_to": 1848,
+      "is_approximate": true,
+      "period_text": "поздний период Блура",
+      "confidence": "high",
+      "placement_ru": "На донце, печать красным поверх глазури; часто отпечаток неровный, смазанный.",
+      "description_ru": "Печатная марка поздней фабрики на Ноттингем-роуд при Роберте Блуре: корона в кольце или овале, по которому идут слова «BLOOR» сверху и «DERBY» снизу; бывает и овал с надписью без короны. В отличие от прежних рисованных марок, эту переносили с гравированной медной доски — сначала кожаным тампоном, затем просто большим пальцем, поэтому отпечатки часто неполные и перекошенные. Цвет почти всегда красный (киноварь). Марка введена, чтобы заменить небрежно нарисованные от руки «короны с D».",
+      "dating_ru": "Печатная красная марка с именем Блура — с конца 1820-х (около 1825–1830) до закрытия старой фабрики в 1848 году.",
+      "fakes_ru": null,
+      "confusions_ru": "Похожая круглая печать с надписью «LOCKER & Co LATE BLOOR» — марка преемника, фабрики на Кинг-стрит (1848–1859).",
+      "notes_ru": "Официальная страница — печатные марки Блура c. 1825–1848; Хэслем — «вскоре до 1830»; Чафферс — с 1830 года; V&A — один предмет датирован около 1820 (O334830), другой — около 1830–1848 (O1171033). Бёртон и Хобсон относят все печатные марки к «Bloor period 1811-44».",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "rcd_bs",
+          "locator": "раздел «Nottingham Road Factory — TradeMarks 1761 – 1848»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "c. 1825 – 1848 Robert Bloor printed gothic style marks were introduced to counteract the previous carelessly drawn marks."
+        },
+        {
+          "source": "vam_o1171033",
+          "locator": "поле «Marks and inscriptions» («Printed in red»); датировка музея ca. 1830–1848",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "A crown surrounded by a band with 'Bloor Derby'"
+        },
+        {
+          "source": "haslem_215",
+          "locator": "с. 216–217",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "This carelessness in marking having been the subject of complaint, several small copper plates were engraved, and the ware marked with impressions from them. This was shortly before 1830."
+        },
+        {
+          "source": "chaffers_835",
+          "locator": "с. 835",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "these were affixed to the paste by taking off the impression with the thumb from a copper-plate charged with vermilion."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 97",
+          "supports": [
+            "years"
+          ],
+          "quote": "pr. in red Bloor period 1811-44"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: официальная таблица (c. 1825–1848), V&A O1171033 (ca. 1830–1848), Хэслем (вскоре до 1830), Чафферс (около 1830) — согласны; V&A O334830 датирует такой же знак около 1820 — раньше остальных.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "korona-nad-goticheskoy-d",
+      "name_ru": "Корона над готической «D» (печатная, Блур)",
+      "inscription_text": "D",
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "overglaze_print",
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1825,
+      "year_to": 1848,
+      "is_approximate": true,
+      "period_text": "поздний период Блура",
+      "confidence": "medium",
+      "placement_ru": "На донце, печать красным поверх глазури.",
+      "description_ru": "Ещё одна печатная марка позднего Блура: крупная корона и под ней «D», набранная готическим (или старинным печатным) шрифтом, без перекрещённых жезлов и точек. Рядом с ней фирма показывает и вариант со словом «DERBY» на ленте под короной. Как и кольцевая марка «BLOOR DERBY», она переносилась с гравированной доски и красная. По рисунку она легко отличается от ранней рисованной «короны над D» 1770-х: там корона маленькая, а буква курсивная и написана кистью, обычно синим.",
+      "dating_ru": "Печатная красная корона с готической «D» — около 1830–1848 годов, последнее десятилетие старой фабрики.",
+      "fakes_ru": null,
+      "confusions_ru": "Рисованная кистью корона над курсивной «D» (обычно синяя) — гораздо более ранняя марка 1770-х годов.",
+      "notes_ru": "Чафферс относит этот знак к «около 1839 года», вариант с лентой «DERBY» — к «около 1835 года»; V&A датирует предметы с печатной красной короной и «D» около 1830 и около 1840; официальная страница — общий период печатных марок Блура c. 1825–1848.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "chaffers_835",
+          "locator": "с. 836",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "This was used by Bloor about 1839."
+        },
+        {
+          "source": "vam_o334829",
+          "locator": "поле «Marks and inscriptions» («Printed in red»); датировка музея ca. 1840",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'D' under a crown"
+        },
+        {
+          "source": "vam_o175679",
+          "locator": "поле «Marks and inscriptions»; датировка музея ca. 1830",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "printed in red"
+        },
+        {
+          "source": "rcd_bs",
+          "locator": "раздел «Nottingham Road Factory — TradeMarks 1761 – 1848»",
+          "supports": [
+            "years"
+          ],
+          "quote": "c. 1825 – 1848 Robert Bloor printed gothic style marks were introduced to counteract the previous carelessly drawn marks."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: Чафферс (около 1839), V&A O334829 (ca. 1840) и O175679 (ca. 1830), официальная таблица — общий период печатных марок Блура. Точные границы именно этого варианта ни один источник не даёт — поэтому средняя достоверность.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "locker-late-bloor",
+      "name_ru": "«LOCKER & Co LATE BLOOR — DERBY» (Кинг-стрит)",
+      "inscription_text": "LOCKER & Co LATE BLOOR / DERBY",
+      "inscription_translation_ru": "«Локер и К°, бывш. Блур» / Дерби",
+      "inscription_translit": "Локер энд Ко лейт Блур / Дерби",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1848,
+      "year_to": 1859,
+      "is_approximate": true,
+      "period_text": "Locker & Co., Кинг-стрит",
+      "confidence": "high",
+      "placement_ru": "На донце, печатная марка поверх глазури.",
+      "description_ru": "Марка небольшой фабрики на Кинг-стрит в Дерби, которую фирма Locker & Co. открыла после закрытия завода Блура на Ноттингем-роуд. Это круглая печать в виде подвязки или пояса: по кругу идут слова «LOCKER & Co LATE BLOOR», в центре — «DERBY». Слова «late Bloor» («бывший Блур») прямо подчёркивают преемственность со старым Дерби. Это первая из марок фабрики на Кинг-стрит, которая затем меняла владельцев и марки до 1935 года.",
+      "dating_ru": "Марка Локера относит предмет к 1848–1859 годам, первым годам фабрики на Кинг-стрит.",
+      "fakes_ru": null,
+      "confusions_ru": "Похожая по форме печать «BLOOR DERBY» вокруг короны — марка самого Блура до 1848 года.",
+      "notes_ru": "Официальная страница — c. 1848–1859; Чафферс — фабрика открыта в 1849 году; Бёртон и Хобсон — «King Street c. 1850».",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "rcd_bs",
+          "locator": "раздел «King Street Factory — Artist Marks 1848 – 1935»",
+          "supports": [
+            "years"
+          ],
+          "quote": "c. 1848 – 1859 Locker & Co"
+        },
+        {
+          "source": "chaffers_835",
+          "locator": "с. 836",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Messrs. Locker & Co. succeeded Bloor when his works were discontinued, and opened a manufactory in King Street, Derby, in 1849."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 97",
+          "supports": [
+            "years"
+          ],
+          "quote": "King Street c. 1850 after the closing of the old factory pr."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: официальная таблица (c. 1848–1859), Чафферс (открыта в 1849), Бёртон и Хобсон (c. 1850) — согласны; конец 1859 года — по официальной таблице и Чафферсу (смерть Локера в 1859).",
+      "outside_active_years": null
+    },
+    {
+      "slug": "stevenson-sharp-king-st",
+      "name_ru": "«STEVENSON SHARP & Co — KING St DERBY»",
+      "inscription_text": "STEVENSON SHARP & Co / KING St / DERBY",
+      "inscription_translation_ru": "«Стивенсон, Шарп и К°» / Кинг-стрит / Дерби",
+      "inscription_translit": "Стивенсон Шарп энд Ко / Кинг-стрит / Дерби",
+      "mark_type": "overglaze_print",
+      "colors": [],
+      "motifs": [
+        "crown",
+        "text_only"
+      ],
+      "year_from": 1859,
+      "year_to": 1861,
+      "is_approximate": true,
+      "period_text": "Stevenson, Sharp & Co., Кинг-стрит",
+      "confidence": "medium",
+      "placement_ru": "На донце, печатная марка поверх глазури.",
+      "description_ru": "Короткоживущая марка второго владельца фабрики на Кинг-стрит — фирмы Stevenson, Sharp & Co., пришедшей на смену Локеру. По рисунку на официальной странице это овальная или круглая печать, увенчанная короной: по ободу — «STEVENSON SHARP & Co», в центре — «KING St DERBY». Марка близка по форме к печати Локера, но вместо слов «late Bloor» в ней названа улица фабрики. Предметов с ней немного: фирма просуществовала всего несколько лет, после чего фабрику вели Стивенсон и Хэнкок со своей маркой «S H».",
+      "dating_ru": "Марка Stevenson, Sharp & Co. — около 1859–1861 годов.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы даёт только официальная страница фирмы (c. 1859–1861); Чафферс упоминает марку фирмы как преемника Локера, умершего в 1859 году, но без годов употребления. Цвет марки источники не называют.",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "rcd_bs",
+          "locator": "раздел «King Street Factory — Artist Marks 1848 – 1935»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "c. 1859 – 1861 Stephenson Sharp & Co"
+        },
+        {
+          "source": "chaffers_835",
+          "locator": "с. 836",
+          "supports": [
+            "description"
+          ],
+          "quote": "The mark of Messrs. Stevenson, Sharp & Co., successors to Locker in King Street, who died in 1859"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы — только официальная таблица (c. 1859–1861); Чафферс подтверждает преемство после 1859 года, но не годы самой марки.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "s-h-korona-zhezly-d",
+      "name_ru": "«S H» по сторонам короны, жезлов и «D» (Кинг-стрит)",
+      "inscription_text": "S H D",
+      "inscription_translation_ru": "инициалы Stevenson & Hancock, позже Sampson Hancock; «D» — Дерби",
+      "inscription_translit": null,
+      "mark_type": "handwritten",
+      "colors": [
+        "blue",
+        "red",
+        "purple"
+      ],
+      "motifs": [
+        "crown",
+        "crossed_swords",
+        "monogram"
+      ],
+      "year_from": 1861,
+      "year_to": 1935,
+      "is_approximate": true,
+      "period_text": "фабрика на Кинг-стрит",
+      "confidence": "high",
+      "placement_ru": "На донце, кистью поверх глазури.",
+      "description_ru": "Марка фабрики на Кинг-стрит, которая повторяет старую «Crown Derby» — корону, перекрестье с точками и курсивную «D», — но с буквами «S» и «H» по сторонам. Буквы означали фирму Stevenson & Hancock, а после смерти Стивенсона — Сэмпсона Хэнкока, который сохранил ту же марку как свои инициалы. По Чафферсу, буквы и «мечи» добавили, когда владельцам указали, что старая марка без изменений может ввести собирателей в заблуждение. Марку ставили до 1935 года и при следующих владельцах (Ларкомб, Пэджет).",
+      "dating_ru": "«S H» по сторонам короны — фабрика на Кинг-стрит, 1861–1935 годы, а не старый Дерби. Цвет помогает уточнить время: по официальной странице красный — c. 1861–1935, пюс — c. 1915–1935, синий — поздний XIX век.",
+      "fakes_ru": null,
+      "confusions_ru": "Без букв «S» и «H» тот же рисунок — марка старой фабрики 1780–1820-х годов; обратите внимание на буквы по сторонам перекрестья.",
+      "notes_ru": "Официальная страница — c. 1861–1935 (по цветам); V&A — предмет 1862 года с этой маркой пюсом; Бемроуз — Стивенсон и Хэнкок, 1862, марка «в употреблении и в 1897 году».",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "rcd_bs",
+          "locator": "раздел «King Street Factory — Artist Marks 1848 – 1935»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Blue: later nineteenth century Red: c. 1861 – 1935 Puce: c.1915 -1935 Stevenson & Hancock Sampson Hancock"
+        },
+        {
+          "source": "vam_o68688",
+          "locator": "поле «Marks and inscriptions»; датировка музея 1862",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "crown and crossed batons with six dots, flanked by S and H, painted in puce."
+        },
+        {
+          "source": "bemrose",
+          "locator": "№ 22",
+          "supports": [
+            "years"
+          ],
+          "quote": "Stephenson & Hancock, King Street Factory, 1862, same mark used afterwards by Sampson Hancock, and now in use, 1897."
+        },
+        {
+          "source": "chaffers_837",
+          "locator": "с. 837",
+          "supports": [
+            "description"
+          ],
+          "quote": "while the addition of the swords and initials of their names, sufficiently marks the difference of the epoch."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: официальная таблица (c. 1861–1935), V&A O68688 (1862), Бемроуз (1862, в употреблении в 1897) — согласны.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "derby-crown-porcelain-monogramma",
+      "name_ru": "Корона над переплетённым вензелем (Derby Crown Porcelain Co.)",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "overglaze_print",
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1877,
+      "year_to": 1890,
+      "is_approximate": false,
+      "period_text": "Derby Crown Porcelain Company",
+      "confidence": "high",
+      "placement_ru": "На донце, печатная марка поверх глазури; с 1880-х рядом часто годовой знак.",
+      "description_ru": "Марка новой фабрики на Осмастон-роуд, открытой акционерным обществом Derby Crown Porcelain Company в здании бывшего работного дома. Рисунок — корона, а под ней переплетённый вензель — на рисунках Бемроуза (1898) и Чафферса (1912) он выглядит как симметричный узел из петель. Надписи «ROYAL CROWN DERBY» над короной ещё нет — она появится только после 1890 года. Этот вензель под короной станет основой всех последующих марок фирмы, поэтому главное отличие раннего варианта — именно отсутствие слов над короной. Цвет на изделиях обычно красный.",
+      "dating_ru": "Корона над вензелем без надписи «ROYAL CROWN DERBY» — 1877–1890 годы. Начиная с 1880-х годов на фабрике на Осмастон-роуд рядом с маркой ставили ещё и годовой знак — маленький условный символ, свой для каждого года: черта, черта с засечками, волнистая линия, треугольники и т. п. Таблица этих знаков за 1880–1937 годы опубликована на сайте самой фирмы; с 1938 года годом служат римские цифры (I — 1938, II — 1939 и далее), в 2000 году — особый знак из двух переплетённых «M». Найденный под маркой годовой знак позволяет назвать год изготовления точно; знаки 1880-х годов надо сверять с таблицей фирмы.",
+      "fakes_ru": null,
+      "confusions_ru": "С 1890 года над той же короной с вензелем появляется надпись «ROYAL CROWN DERBY»; с 1891 года — ещё и «ENGLAND».",
+      "notes_ru": "Бемроуз — от основания в 1877 году до декабря 1889 года; Чафферс — 1877–1890; официальная страница — c. 1877–1890; Бёртон и Хобсон начинают фабрику на Осмастон-роуд с 1876 года. Цвет марки источники прямо не называют — красный указан по описаниям V&A для поздних вариантов той же марки.",
+      "sort_order": 110,
+      "sources": [
+        {
+          "source": "rcd_bs",
+          "locator": "раздел «Osmaston Road Factory — Trademarks 1877 – 2000»",
+          "supports": [
+            "years"
+          ],
+          "quote": "c. 1877 – 1890 Derby Crown Period"
+        },
+        {
+          "source": "bemrose",
+          "locator": "№ 23",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Mark used by the Derby Crown Porcelain Co., Osmaston Road, from its establishment in 1877 to Dec., 1889."
+        },
+        {
+          "source": "chaffers_837",
+          "locator": "с. 837, подпись к рисунку марки",
+          "supports": [
+            "years"
+          ],
+          "quote": "Mark of the Royal Crown Derby Porcelain Co. from 1877–90."
+        },
+        {
+          "source": "rcd_bs",
+          "locator": "раздел «Additional Date Marks»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Royal Crown Derby also carries a date mark to identify the year of manufacture. From 1938, roman numerals have been used"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: официальная таблица (c. 1877–1890), Бемроуз 1898 (1877 — декабрь 1889), Чафферс 1912 (1877–90) — согласны.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "royal-crown-derby-england",
+      "name_ru": "«ROYAL CROWN DERBY» над короной, «ENGLAND»",
+      "inscription_text": "ROYAL CROWN DERBY / ENGLAND",
+      "inscription_translation_ru": "Королевский фарфор «Корона Дерби» / Англия",
+      "inscription_translit": "Роял Краун Дерби / Ингленд",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "red",
+        "gold"
+      ],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1890,
+      "year_to": 1921,
+      "is_approximate": true,
+      "period_text": "Royal Crown Derby, «ENGLAND»",
+      "confidence": "high",
+      "placement_ru": "На донце, печатная марка поверх глазури (обычно красная, на дорогих заказах бывает золотом); под ней годовой знак.",
+      "description_ru": "В 1890 году королева Виктория разрешила фирме добавить к названию слово «Royal», и марка изменилась: над прежней короной с переплетённым вензелем появилась дугой надпись «ROYAL CROWN DERBY», а под вензелем у Бемроуза и Чафферса — слова «TRADE MARK». По официальной таблице фирмы для 1891–1921 годов характерно слово «ENGLAND», поставленное вертикально справа от знака. Под маркой обычно есть годовой знак — условный символ года. На заказах для розничных фирм марку дополняли знаками продавца.",
+      "dating_ru": "«ROYAL CROWN DERBY» над короной без слов «MADE IN» — 1890–1921 годы; «ENGLAND» указывает на 1891 год и позже. Начиная с 1880-х годов на фабрике на Осмастон-роуд рядом с маркой ставили ещё и годовой знак — маленький условный символ, свой для каждого года: черта, черта с засечками, волнистая линия, треугольники и т. п. Таблица этих знаков за 1880–1937 годы опубликована на сайте самой фирмы; с 1938 года годом служат римские цифры (I — 1938, II — 1939 и далее), в 2000 году — особый знак из двух переплетённых «M». Знаки «X» и «V» использовались дважды: в 1902 и 1905 годах их отличает слово «England», в 1942 и 1947 — «Made in England». Регистрационный номер дизайна (Rd No), если он есть, тоже помогает датировать предмет — см. справочник надписей.",
+      "fakes_ru": null,
+      "confusions_ru": "Та же марка с горизонтальной строкой «MADE IN ENGLAND» под знаком — после 1921 года.",
+      "notes_ru": "Бемроуз: марка принята после разрешения «Royal» 3 января 1890 года; Чафферс: «с 1890 года»; официальная страница: вариант с вертикальным «England» — c. 1891–1921. V&A: сервиз ca. 1909 с маркой «ROYAL CROWN DERBY / ENGLAND» золотом; ваза ca. 1908 с годовым знаком красным.",
+      "sort_order": 120,
+      "sources": [
+        {
+          "source": "rcd_bs",
+          "locator": "раздел «Osmaston Road Factory — Trademarks 1877 – 2000»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "c. 1891 – 1921 Royal Crown Derby The word England in a vertical position to the right hand side."
+        },
+        {
+          "source": "bemrose",
+          "locator": "№ 24",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "This Mark adopted by the above Co. when Her Majesty granted the use of the prefix “Royal” on Jan. 3, 1890."
+        },
+        {
+          "source": "chaffers_837",
+          "locator": "с. 837, подпись к рисунку марки",
+          "supports": [
+            "years"
+          ],
+          "quote": "Present mark of the Company since 1890."
+        },
+        {
+          "source": "vam_o1255093",
+          "locator": "поле «Marks and inscriptions»; датировка музея ca. 1909",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "'ROYAL CROWN DERBY / ENGLAND' over a crown and interlaced Royal Crown Derby mark"
+        },
+        {
+          "source": "vam_o278737",
+          "locator": "поле «Marks and inscriptions»; датировка музея ca. 1908",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Printed in red, the year cypher in use around 1909."
+        },
+        {
+          "source": "rcd_bs",
+          "locator": "раздел «Additional Date Marks»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "‘X’ and ‘V’ have been used twice as date marks – to avoid confusion, 1902 & 1905 are accompanied by ‘England’, while the roman numerals used for 1942 & 1947 are accompanied by ‘Made in England’"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: официальная таблица (c. 1891–1921), Бемроуз (с 3 января 1890), Чафферс (с 1890), V&A O1255093 (ca. 1909) и O278737 (ca. 1908) — согласны.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "royal-crown-derby-made-in-england",
+      "name_ru": "«ROYAL CROWN DERBY» с «MADE IN ENGLAND»",
+      "inscription_text": "ROYAL CROWN DERBY / MADE IN ENGLAND",
+      "inscription_translation_ru": "Королевский фарфор «Корона Дерби» / Сделано в Англии",
+      "inscription_translit": "Роял Краун Дерби / Мейд ин Ингленд",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1921,
+      "year_to": 1964,
+      "is_approximate": true,
+      "period_text": "«MADE IN ENGLAND» под знаком",
+      "confidence": "medium",
+      "placement_ru": "На донце, печатная марка; под ней годовой знак (с 1938 года — римская цифра).",
+      "description_ru": "Та же корона с переплетённым вензелем и дугой «ROYAL CROWN DERBY» над ней, но вместо вертикального «ENGLAND» под знаком идёт горизонтальная строка «MADE IN ENGLAND». Ниже ставили годовой знак: до 1937 года — условный символ, с 1938 года — римскую цифру (I — 1938, II — 1939 и т. д.). По такой связке «Made in England» плюс римская цифра предметы 1938–1964 годов датируются с точностью до года. Знаки «X» и «V» в эти годы отличают от тех же знаков 1902 и 1905 годов именно по строке «Made in England».",
+      "dating_ru": "Горизонтальная строка «MADE IN ENGLAND» — 1921–1964 годы. Годовой знак уточняет год: до 1937 года — символ по таблице фирмы, с 1938 года — римская цифра; «X» с «Made in England» — 1947, «V» — 1942. Слово «Made in England» на английском фарфоре вообще встречается и у других фирм и само по себе даёт лишь нижнюю границу; подробнее — в справочнике надписей.",
+      "fakes_ru": null,
+      "confusions_ru": "Вертикальное «ENGLAND» справа от знака без «MADE IN» — более ранний вариант 1891–1921 годов.",
+      "notes_ru": "Границы 1921–1964 даёт только официальная страница фирмы; V&A подтверждает употребление марки с «MADE IN ENGLAND» и римской цифрой «II» (1939) на посуде 1938–1939 годов. Цвет марки источники для этого варианта прямо не называют.",
+      "sort_order": 130,
+      "sources": [
+        {
+          "source": "rcd_bs",
+          "locator": "раздел «Osmaston Road Factory — Trademarks 1877 – 2000»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "c. 1921 – 1964 Made in England horizontally beneath the stamp."
+        },
+        {
+          "source": "vam_o130752",
+          "locator": "поле «Marks and inscriptions»; датировка музея 1938–1939",
+          "supports": [
+            "years",
+            "description",
+            "dating"
+          ],
+          "quote": "Printed factory mark comprising a crown and interlace design, surmounted by 'ROYAL CROWN DERBY', below which, 'MADE IN ENGLAND' and 'II', the latter the date code for 1939."
+        },
+        {
+          "source": "rcd_bs",
+          "locator": "раздел «Additional Date Marks»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Royal Crown Derby also carries a date mark to identify the year of manufacture. From 1938, roman numerals have been used"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы — по официальной таблице (c. 1921–1964); V&A O130752 подтверждает марку и римскую цифру в 1939 году, но не границы периода.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "voennaya-zelenaya",
+      "name_ru": "Военная марка тёмно-зелёным",
+      "inscription_text": "ROYAL CROWN DERBY / MADE IN ENGLAND",
+      "inscription_translation_ru": "Королевский фарфор «Корона Дерби» / Сделано в Англии",
+      "inscription_translit": "Роял Краун Дерби / Мейд ин Ингленд",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1940,
+      "year_to": 1945,
+      "is_approximate": true,
+      "period_text": "Вторая мировая война",
+      "confidence": "medium",
+      "placement_ru": "На донце, печать тёмно-зелёным; ставилась и на нерасписанную посуду.",
+      "description_ru": "Вариант марки военных лет: корона с переплетённым вензелем, под ней «ROYAL CROWN DERBY» и «MADE IN ENGLAND», но напечатано всё не привычным красным, а тёмно-зелёным. По официальной таблице фирмы эту марку ставили и на нерасписанную «утилитарную» посуду военного времени и, как правило, без годового знака — поэтому её легко принять за более позднюю марку, если не обратить внимание на цвет. На образце фирмы под маркой виден регистрационный номер «RD No».",
+      "dating_ru": "Тёмно-зелёная марка без годового знака — 1940–1945 годы. Поскольку года на ней обычно нет, точнее датировать предмет по марке нельзя; регистрационный номер дизайна (Rd No) даёт только нижнюю границу — год регистрации узора.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы и описание даёт только официальная страница фирмы; музейного подтверждения не найдено.",
+      "sort_order": 140,
+      "sources": [
+        {
+          "source": "rcd_bs",
+          "locator": "раздел «Osmaston Road Factory — Trademarks 1877 – 2000»",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "c. 1940 – 1945 Wartime mark in dark green Usually without the year code (also used on undecorated utility wares)"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы — только официальная таблица фирмы (c. 1940–1945).",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}
