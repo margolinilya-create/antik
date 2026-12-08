@@ -22,6 +22,14 @@ const MAKER = "a1000000-0000-4000-8000-000000000001";
 const calls = vi.hoisted(() => [] as [string, unknown[]][]);
 const queue = vi.hoisted(() => [] as { data?: unknown; error?: unknown; count?: number | null }[]);
 const removed = vi.hoisted(() => [] as string[][]);
+const uploaded = vi.hoisted(() => [] as { path: string; opts: unknown }[]);
+const uploadError = vi.hoisted(() => ({ value: null as unknown }));
+const commons = vi.hoisted(() => ({ file: null as unknown, download: null as unknown }));
+vi.mock("@/lib/reference/commons", async (orig) => ({
+  ...(await orig<typeof import("@/lib/reference/commons")>()),
+  fetchCommonsFile: vi.fn(async () => commons.file),
+  downloadCommonsImage: vi.fn(async () => commons.download),
+}));
 const logError = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/logger", () => ({ logError }));
 vi.mock("@/lib/supabase/server", () => {
@@ -45,13 +53,16 @@ vi.mock("@/lib/supabase/server", () => {
       storage: {
         from: () => ({
           remove: async (paths: string[]) => (removed.push(paths), { data: paths.map((name) => ({ name })), error: null }),
+          upload: async (path: string, _bytes: unknown, opts: unknown) => (
+            uploaded.push({ path, opts }), { data: uploadError.value ? null : { path }, error: uploadError.value }
+          ),
         }),
       },
     }),
   };
 });
 
-import { addMarkImage, deleteMark, publishMark, saveMark } from "@/app/(admin)/admin/marks/actions";
+import { addMarkImage, deleteMark, importCommonsImage, publishMark, saveMark } from "@/app/(admin)/admin/marks/actions";
 
 const form = (fields: Record<string, string | string[]>) => {
   const fd = new FormData();
@@ -68,6 +79,10 @@ beforeEach(() => {
   calls.length = 0;
   queue.length = 0;
   removed.length = 0;
+  uploaded.length = 0;
+  uploadError.value = null;
+  commons.file = null;
+  commons.download = null;
   auth.denied = false;
   logError.mockClear();
   revalidatePath.mockClear();
@@ -208,5 +223,87 @@ describe("addMarkImage (Review Focus 3)", () => {
       width: 800,
       height: 600,
     });
+  });
+});
+
+describe("importCommonsImage", () => {
+  const FILE = {
+    ok: true,
+    file: {
+      downloadUrl: "https://upload.wikimedia.org/wikipedia/commons/a/ab/X.jpg",
+      pageUrl: "https://commons.wikimedia.org/wiki/File:X.jpg",
+      width: 1920,
+      height: 1280,
+      author: "Jens Mohr / Hallwylska museet",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    },
+  };
+  const DOWNLOAD = { ok: true, bytes: new Uint8Array(5), contentType: "image/jpeg", ext: "jpg" };
+
+  it("ссылка не на файл Commons — ошибка у поля, без запросов", async () => {
+    const res = await importCommonsImage(ID, { url: "https://example.com/a.jpg", alt_ru: "" });
+    expect(res.fieldErrors).toEqual({ commons_url: "Ссылка: страница файла на commons.wikimedia.org" });
+    expect(calls).toEqual([]);
+    expect(uploaded).toEqual([]);
+  });
+
+  it("нет доступа и чужой id — отказ без загрузки", async () => {
+    expect(await importCommonsImage("x", { url: "File:X.jpg" })).toEqual({ error: "Марка не найдена — обновите страницу." });
+    auth.denied = true;
+    expect(await importCommonsImage(ID, { url: "File:X.jpg" })).toEqual({ error: "Нет доступа" });
+    expect(uploaded).toEqual([]);
+  });
+
+  it("ошибка Commons — её текст, без загрузки", async () => {
+    queue.push(BEFORE);
+    commons.file = { ok: false, error: "Файл на Commons не найден — проверьте ссылку" };
+    expect(await importCommonsImage(ID, { url: "File:X.jpg" })).toEqual({ error: "Файл на Commons не найден — проверьте ссылку" });
+    expect(uploaded).toEqual([]);
+    expect(called("insert")).toBe(false);
+  });
+
+  it("принятый файл — в папку марки, строка с автором и лицензией Commons, в конец списка", async () => {
+    queue.push(BEFORE, { count: 1 }, { data: { id: "img" } });
+    commons.file = FILE;
+    commons.download = DOWNLOAD;
+    const res = await importCommonsImage(ID, { url: "https://commons.wikimedia.org/wiki/File:X.jpg", alt_ru: "Мечи на донце" });
+    expect(res).toEqual({ ok: true });
+    expect(uploaded).toHaveLength(1);
+    expect(uploaded[0].path).toMatch(new RegExp(`^marks/${ID}/commons-[0-9a-f-]{36}\\.jpg$`));
+    expect(uploaded[0].opts).toMatchObject({ contentType: "image/jpeg", upsert: false });
+    expect(written("insert")).toMatchObject({
+      mark_id: ID,
+      storage_path: uploaded[0].path,
+      source: "commons",
+      alt_ru: "Мечи на донце",
+      author: "Jens Mohr / Hallwylska museet",
+      license: "CC BY-SA 3.0",
+      license_url: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source_page_url: "https://commons.wikimedia.org/wiki/File:X.jpg",
+      width: 1920,
+      height: 1280,
+      sort_order: 1,
+    });
+    expect(revalidatePath).toHaveBeenCalled();
+  });
+
+  it("строка не записалась — загруженный файл удаляется", async () => {
+    queue.push(BEFORE, { count: 0 }, { error: { code: "42501" } });
+    commons.file = FILE;
+    commons.download = DOWNLOAD;
+    const res = await importCommonsImage(ID, { url: "File:X.jpg" });
+    expect(res.error).toBeTruthy();
+    expect(removed).toEqual([[uploaded[0].path]]);
+  });
+
+  it("хранилище не приняло файл — ошибка, строки нет", async () => {
+    queue.push(BEFORE);
+    commons.file = FILE;
+    commons.download = DOWNLOAD;
+    uploadError.value = { statusCode: "403", message: "denied" };
+    const res = await importCommonsImage(ID, { url: "File:X.jpg" });
+    expect(res).toEqual({ error: "Не удалось сохранить файл в хранилище — попробуйте ещё раз" });
+    expect(called("insert")).toBe(false);
   });
 });

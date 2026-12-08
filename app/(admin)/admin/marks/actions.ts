@@ -15,6 +15,10 @@ import {
   type ServerClient,
 } from "@/lib/admin/reference-server";
 import { removeStorageFiles } from "@/lib/admin/storage";
+import { IMAGE_BUCKET } from "@/lib/images/storage-url";
+import { logError } from "@/lib/logger";
+import { errorCode } from "@/lib/log-code";
+import { commonsFileTitle, downloadCommonsImage, fetchCommonsFile } from "@/lib/reference/commons";
 import { markImageMetaSchema, markSchema, sourceLinkSchema } from "@/lib/validation/reference";
 import { slugFromTitle, SLUG_ERROR } from "@/lib/validation/slug";
 import type { ActionState } from "@/app/(admin)/admin/actions";
@@ -316,26 +320,92 @@ export async function addMarkImage(
   const { supabase } = session;
   const r = await markContext(supabase, markId, "addMarkImage");
   if (!r.ok) return r.state;
+  return insertMarkImage(supabase, markId, r.ctx, storagePath, parsed.data, size, "addMarkImage");
+}
+
+/** Строка фото в конец списка марки и ревалидация её страниц. */
+async function insertMarkImage(
+  supabase: ServerClient,
+  markId: string,
+  ctx: MarkContext,
+  storagePath: string,
+  meta: Record<string, unknown>,
+  size: { width?: number; height?: number } | undefined,
+  scope: string,
+): Promise<ActionState> {
   const { error: countError, count } = await supabase
     .from("mark_images")
     .select("id", { count: "exact", head: true })
     .eq("mark_id", markId);
-  if (countError) return readFailed("addMarkImage", countError);
+  if (countError) return readFailed(scope, countError);
   const { error } = await supabase
     .from("mark_images")
     .insert({
       mark_id: markId,
       storage_path: storagePath,
-      ...parsed.data,
+      ...meta,
       width: dim(size?.width),
       height: dim(size?.height),
       sort_order: count ?? 0,
     })
     .select("id")
     .single();
-  if (error) return failed("addMarkImage", error);
-  revalidateMark(r.ctx);
+  if (error) return failed(scope, error);
+  revalidateMark(ctx);
   return { ok: true };
+}
+
+/**
+ * Фото марки с Wikimedia Commons по ссылке: сервер сам берёт автора, лицензию и размеры со страницы
+ * файла, скачивает снимок (превью ≤ 1920 px, без обрезки) и кладёт его в marks/<id>/ от имени админа.
+ */
+export async function importCommonsImage(markId: string, input: { url?: unknown; alt_ru?: unknown }): Promise<ActionState> {
+  if (!isUuid(markId)) return NOT_FOUND;
+  const title = typeof input?.url === "string" ? commonsFileTitle(input.url) : null;
+  if (!title) {
+    const msg = "Ссылка: страница файла на commons.wikimedia.org";
+    return { error: msg, fieldErrors: { commons_url: msg } };
+  }
+  const session = await adminSession();
+  if (!session) return NO_ACCESS;
+  const { supabase } = session;
+  const r = await markContext(supabase, markId, "importCommonsImage");
+  if (!r.ok) return r.state;
+
+  const info = await fetchCommonsFile(title);
+  if (!info.ok) return { error: info.error };
+  const parsed = markImageMetaSchema.safeParse({
+    source: "commons",
+    alt_ru: typeof input.alt_ru === "string" ? input.alt_ru : "",
+    author: info.file.author,
+    license: info.file.license,
+    license_url: info.file.licenseUrl ?? "",
+    source_page_url: info.file.pageUrl,
+  });
+  if (!parsed.success) return invalid(parsed.error.issues);
+  const image = await downloadCommonsImage(info.file.downloadUrl);
+  if (!image.ok) return { error: image.error };
+
+  const path = `marks/${markId}/commons-${crypto.randomUUID()}.${image.ext}`;
+  const { error: uploadError } = await supabase.storage
+    .from(IMAGE_BUCKET)
+    .upload(path, image.bytes, { contentType: image.contentType, cacheControl: "31536000", upsert: false });
+  if (uploadError) {
+    logError("importCommonsImage upload failed", { scope: "importCommonsImage", code: errorCode(uploadError) });
+    return { error: "Не удалось сохранить файл в хранилище — попробуйте ещё раз" };
+  }
+  const res = await insertMarkImage(
+    supabase,
+    markId,
+    r.ctx,
+    path,
+    parsed.data,
+    { width: info.file.width, height: info.file.height },
+    "importCommonsImage",
+  );
+  // Строка не записалась — файл не оставляем сиротой (как registerUpload у своих фото).
+  if (!res.ok) await removeStorageFiles(supabase, [path], "importCommonsImage");
+  return res;
 }
 
 export async function updateMarkImage(id: string, meta: unknown): Promise<ActionState> {

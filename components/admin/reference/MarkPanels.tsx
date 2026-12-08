@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import {
   addMarkClue,
   addMarkImage,
+  importCommonsImage,
   addMarkNote,
   deleteMark,
   deleteMarkImage,
@@ -323,6 +324,7 @@ export function MarkImages({ mark }: { mark: AdminMark }) {
           ))}
         </ul>
       )}
+      <CommonsImport markId={mark.id} />
       <form key={formKey} onSubmit={onSubmit} noValidate className="space-y-3 rounded-md border border-dashed border-stone-300 p-3">
         <Field label="Новое фото" name="file" errors={state.fieldErrors}>
           <input type="file" name="file" accept="image/*" className="text-sm" {...invalidProps(state.fieldErrors, "file")} />
@@ -336,5 +338,59 @@ export function MarkImages({ mark }: { mark: AdminMark }) {
         </div>
       </form>
     </div>
+  );
+}
+
+/** Фото с Commons по ссылке: автор, лицензия и размеры — со страницы файла, файл скачивает сервер. */
+function CommonsImport({ markId }: { markId: string }) {
+  const router = useRouter();
+  const [state, setState] = useState<ActionState>({});
+  const [pending, start] = useTransition();
+  const [formKey, setFormKey] = useState(0);
+  return (
+    <form
+      key={formKey}
+      onSubmit={(e) => {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
+        const input = { url: String(fd.get("commons_url") ?? ""), alt_ru: String(fd.get("alt_ru") ?? "") };
+        start(async () => {
+          const res = await importCommonsImage(markId, input);
+          setState(res);
+          if (res.ok) {
+            setFormKey((k) => k + 1);
+            router.refresh();
+          }
+        });
+      }}
+      noValidate
+      className="space-y-3 rounded-md border border-dashed border-stone-300 p-3"
+    >
+      <p className="text-sm text-stone-600">
+        Фото с Wikimedia Commons: вставьте ссылку на страницу файла — автор, лицензия и размеры подставятся сами.
+        Подходят только PD, CC0, CC BY и CC BY-SA; на снимке должна быть видна именно эта марка.
+      </p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Field label="Ссылка на файл Commons" name="commons_url" errors={state.fieldErrors}>
+          <input
+            id="commons-url"
+            name="commons_url"
+            placeholder="https://commons.wikimedia.org/wiki/File:…"
+            className={inputCls}
+            {...invalidProps(state.fieldErrors, "commons_url")}
+          />
+        </Field>
+        <Field label="Описание фото (alt)" name="alt_ru" errors={state.fieldErrors}>
+          <input id="commons-alt" name="alt_ru" className={inputCls} {...invalidProps(state.fieldErrors, "alt_ru")} />
+        </Field>
+      </div>
+      <div className="flex items-center gap-3">
+        <button type="submit" disabled={pending} className={ghostCls}>
+          {pending ? "Импорт…" : "+ Импортировать с Commons"}
+        </button>
+        {state.ok && !pending && <span className="text-sm text-green-700" role="status">Фото добавлено</span>}
+        {state.error && <span className="text-sm text-red-700" role="alert">{state.error}</span>}
+      </div>
+    </form>
   );
 }
