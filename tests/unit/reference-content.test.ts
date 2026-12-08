@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-// @ts-expect-error — модуль .mjs без типов (скрипт конвейера контента, CLAUDE.md §12)
 import { buildSql, sqlLiteral, validateCluesFile, validateMakerFile } from "../../scripts/reference-content-lib.mjs";
 
 const src = (key: string, url: string, extra: Record<string, unknown> = {}) => ({

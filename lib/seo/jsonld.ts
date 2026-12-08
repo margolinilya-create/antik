@@ -6,6 +6,7 @@ import { messengerLinks } from "@/lib/messengers";
 import { itemMetaDescription } from "@/lib/seo/item-meta";
 import type { ItemDetail } from "@/types/database";
 import type { FactoryReference, MarkDetail, MarkImage } from "@/lib/reference/types";
+import { GLOSSARY_PATH, type GlossaryTermDetail } from "@/lib/reference/glossary";
 import { markDescription, markTitle } from "@/lib/seo/reference";
 
 /** Состояние предмета → schema.org itemCondition (на уровне Product: Offer у нас нет). */
@@ -309,5 +310,26 @@ export function buildLinkListJsonLd(entries: { url: string; name: string }[]) {
       name: e.name,
       url: new URL(e.url, site.url).href,
     })),
+  };
+}
+
+// --- Словарь (/slovar) ----------------------------------------------------------
+
+/** Термин словаря: DefinedTerm в наборе терминов словаря (DefinedTermSet — страница /slovar). */
+export function buildDefinedTermJsonLd(t: GlossaryTermDetail) {
+  const url = `${site.url}${GLOSSARY_PATH}/${t.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    name: t.term_ru,
+    ...(t.term_original ? { alternateName: t.term_original } : {}),
+    ...(t.short_def_ru?.trim() ? { description: t.short_def_ru.trim() } : {}),
+    url,
+    inLanguage: "ru",
+    inDefinedTermSet: {
+      "@type": "DefinedTermSet",
+      name: "Словарь фарфора RELIQUA",
+      url: `${site.url}${GLOSSARY_PATH}`,
+    },
   };
 }

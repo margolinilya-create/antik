@@ -4,6 +4,7 @@ import { getSitemapItems } from "@/lib/queries/items";
 import { getLandingStats, type LandingStat } from "@/lib/queries/taxonomy";
 import { getJournalSitemapEntries } from "@/lib/queries/content";
 import { getReferenceSitemapEntries } from "@/lib/queries/marks";
+import { getGlossarySitemapEntries } from "@/lib/queries/glossary";
 import { publicImageUrl } from "@/lib/supabase/storage";
 import { MIN_LANDING_ITEMS } from "@/lib/seo/landing";
 
@@ -19,11 +20,12 @@ const IMAGES_PER_ITEM = 5;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = env.siteUrl.replace(/\/$/, "");
 
-  const [items, landings, journal, reference] = await Promise.all([
+  const [items, landings, journal, reference, glossary] = await Promise.all([
     getSitemapItems(),
     getLandingStats(),
     getJournalSitemapEntries(),
     getReferenceSitemapEntries(),
+    getGlossarySitemapEntries(),
   ]);
 
   const staticPages: MetadataRoute.Sitemap = [
@@ -33,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/journal`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${base}/marki`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${base}/marki/priznaki`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${base}/slovar`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/about`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/guarantees`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/concierge`, changeFrequency: "monthly", priority: 0.6 },
@@ -101,5 +104,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...landingPages("maker", landings.maker, 0.7),
     ...journalPages,
     ...referencePages,
+    // Словарь: только индексируемые термины (isTermIndexable), отбор — в запросе.
+    ...glossary.map((g) => ({
+      url: `${base}${g.path}`,
+      lastModified: new Date(g.lastModified),
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
   ];
 }

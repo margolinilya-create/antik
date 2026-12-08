@@ -20,6 +20,9 @@ const FACTORY = "/(storefront)/marki/[maker]";
 const MARK = "/(storefront)/marki/[maker]/[mark]";
 const COUNTRY = "/(storefront)/marki/strana/[country]";
 const CLUE = "/(storefront)/marki/priznaki/[slug]";
+/** Словарь (/slovar): свой список и страница термина. */
+const GLOSSARY = ["/slovar", "/sitemap.xml"];
+const TERM = "/(storefront)/slovar/[term]";
 
 interface TableRule {
   /** Адрес страницы строки: prefix + slug; null — у строки нет своего адреса из одного slug. */
@@ -62,7 +65,10 @@ const RULES: Record<string, TableRule> = {
   maker_reference_texts: { prefix: null, paths: [...REFERENCE, FACTORY] },
   maker_sources: { prefix: null, paths: [...REFERENCE, FACTORY] },
   clue_sources: { prefix: null, paths: [...REFERENCE, CLUE] },
-  reference_sources: { prefix: null, paths: [...REFERENCE, MARK, FACTORY, CLUE] },
+  // Источник общий для справочника марок и словаря.
+  reference_sources: { prefix: null, paths: [...REFERENCE, MARK, FACTORY, CLUE, TERM] },
+  glossary_terms: { prefix: "/slovar/", paths: [...GLOSSARY, TERM] },
+  glossary_sources: { prefix: null, paths: [...GLOSSARY, TERM] },
 };
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
