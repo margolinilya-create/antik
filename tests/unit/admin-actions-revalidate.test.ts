@@ -65,6 +65,28 @@ describe("updateTaxonomyTerm — лендинг справочника", () => {
     expect(revalidated()).toContain("/catalog");
     expect(pinged()).toEqual(["/catalog"]);
   });
+
+  // Страница термина словаря показывает название материала или техники и ссылку /catalog?material=<slug>.
+  it.each(["materials", "techniques"] as const)("%s: правка сбрасывает страницы словаря", async (table) => {
+    db.result = { data: { slug: "farfor" }, error: null, count: 1 };
+    const { updateTaxonomyTerm } = await import("@/app/(admin)/admin/actions");
+    await updateTaxonomyTerm(table, X1, { name_ru: "Фарфор", slug: "farfor-2" });
+    expect(revalidatePath).toHaveBeenCalledWith("/(storefront)/slovar/[term]", "page");
+  });
+
+  it.each(["materials", "techniques"] as const)("%s: удаление сбрасывает страницы словаря", async (table) => {
+    db.result = { data: { slug: "farfor" }, error: null, count: 1 };
+    const { deleteTaxonomyTerm } = await import("@/app/(admin)/admin/actions");
+    await deleteTaxonomyTerm(table, X1);
+    expect(revalidatePath).toHaveBeenCalledWith("/(storefront)/slovar/[term]", "page");
+  });
+
+  it("раздел: страницы словаря не трогает", async () => {
+    db.result = { data: { slug: "farfor" }, error: null, count: 1 };
+    const { updateTaxonomyTerm } = await import("@/app/(admin)/admin/actions");
+    await updateTaxonomyTerm("categories", X1, { name_ru: "Фарфор", slug: "farfor" });
+    expect(revalidated()).not.toContain("/(storefront)/slovar/[term]");
+  });
 });
 
 describe("IndexNow после правки предмета", () => {

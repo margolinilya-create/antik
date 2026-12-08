@@ -219,10 +219,11 @@ describe("повторные ссылки и годы вне жизни фабр
     ];
     expect(validateMakerFile(f).errors).toEqual([]);
     const sql = buildSql({ makers: [{ file: "x.json", data: f }], clues: null });
-    const metLinks = sql.split("\n\n").filter((st) => st.startsWith("insert into mark_sources") && st.includes("metmuseum"));
-    expect(metLinks).toHaveLength(1);
-    expect(metLinks[0]).toContain("'стр. 1; стр. 2'");
-    expect(metLinks[0]).toContain("array['years', 'description']::text[]");
+    const markSt = linkStatements(sql).find((st) => st.includes("insert into mark_sources"))!;
+    const sourcesPart = markSt.slice(markSt.indexOf("insert into mark_sources"), markSt.indexOf("insert into mark_private_notes"));
+    expect(sourcesPart.match(/metmuseum/g)).toHaveLength(1);
+    expect(sourcesPart).toContain("'стр. 1; стр. 2'");
+    expect(sourcesPart).toContain("array['years', 'description']::text[]");
     expect(sql).toContain("цитата один");
     expect(sql).toContain("цитата два");
   });
@@ -303,7 +304,7 @@ describe("buildGlossarySql", () => {
   it("термин — со статусом review, без перезаписи правок владельца", () => {
     expect(sql).toContain("insert into glossary_terms");
     expect(sql).toContain("'review'::reference_status");
-    expect(sql).toMatch(/on conflict \(slug\) do nothing;/);
+    expect(sql).toMatch(/on conflict \(slug\) do nothing\s+returning id/);
     expect(sql).not.toMatch(/\bupdate\b|\bdelete\b/i);
   });
   it("материал и техника — по slug, источники — по url, без дублей", () => {
@@ -324,5 +325,42 @@ describe("контент в репозитории", () => {
     expect(() =>
       execFileSync(process.execPath, ["scripts/build-reference-content.mjs", "--check"], { stdio: "pipe" }),
     ).not.toThrow();
+  });
+});
+
+// Повторный прогон не должен возвращать связи, которые владелец убрал в админке: связи, надписи и заметка
+// пишутся в одном операторе со вставкой самой записи и только из её `returning` — если запись уже была,
+// ничего не пишется.
+const LINK_TABLES = ["mark_sources", "mark_dating_clues", "mark_private_notes", "maker_sources", "clue_sources", "glossary_sources"];
+function linkStatements(sql: string) {
+  return sql.split(/;\n/).filter((st) => LINK_TABLES.some((t) => st.includes(`insert into ${t}`)));
+}
+
+describe("повторный прогон не воскрешает убранные владельцем связи", () => {
+  const clues = {
+    sources: [src("a", "https://a.example/1"), src("b", "https://b.example/2")],
+    clues: [
+      { slug: "bavaria", phrase: "Bavaria", year_from: 1871, year_to: null, confidence: "high", explanation_ru: DESC, sort_order: 10, sources: [link("a", ["dating"]), link("b", ["dating"])], verification: null },
+    ],
+  };
+  const f = maker();
+  markOf(f).clues = ["bavaria"];
+  const sql = buildSql({ makers: [{ file: "de/meissen.json", data: f }], clues });
+  const gsql = buildGlossarySql(glossary());
+
+  it("каждая связь — в одном операторе со вставкой своей записи и читает только её returning", () => {
+    const links = [...linkStatements(sql), ...linkStatements(gsql)];
+    expect(links.length).toBeGreaterThan(0);
+    for (const st of links) {
+      expect(st.trimStart()).toMatch(/^(--[^\n]*\n+)*with ins as \(/);
+      expect(st).toMatch(/on conflict[^;]*do nothing\s+returning/);
+      expect(st).toMatch(/from ins\b/);
+    }
+  });
+
+  it("покрыты все виды связей: источники марки, надписи, источники и история фабрики", () => {
+    const all = [...linkStatements(sql), ...linkStatements(gsql)].join("\n");
+    for (const t of ["mark_sources", "mark_dating_clues", "mark_private_notes", "maker_sources", "clue_sources", "glossary_sources"])
+      expect(all).toContain(`insert into ${t}`);
   });
 });

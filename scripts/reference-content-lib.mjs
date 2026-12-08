@@ -259,6 +259,35 @@ function insertSources(sources) {
   });
 }
 
+/**
+ * Запись и её связи — одним оператором: связи читают только `returning` вставки. Если запись уже есть
+ * (on conflict do nothing ничего не вернул), связи не пишутся: источник, надпись или заметку, которые
+ * владелец убрал в админке, повторный прогон не вернёт. Новые связи у существующей записи добавляют в админке.
+ * @param {string} head вставка записи, кончается на «on conflict (…) do nothing»
+ * @param {string} returning что возвращает вставка (id или maker_id)
+ * @param {string[]} links вставки связей, читают `ins`
+ */
+function insertWithLinks(head, returning, links) {
+  if (!links.length) return `${head};`;
+  const ctes = [`ins as (\n${head}\nreturning ${returning})`, ...links.slice(0, -1).map((l, i) => `l${i + 1} as (\n${l}\n)`)];
+  return `with ${ctes.join(",\n")}\n${links.at(-1)};`;
+}
+
+/** Связи с источниками для только что вставленной записи (`ins`), одной вставкой. */
+function sourceLinks(table, fk, idCol, links, byKey) {
+  const merged = mergeLinks(links);
+  if (!merged.length) return [];
+  const rows = merged
+    .map((l) => `(${sourceIdExpr(byKey.get(l.source))}, ${L(l.locator ?? null)}, ${L(l.supports)})`)
+    .join(",\n  ");
+  return [
+    `insert into ${table} (${fk}, source_id, locator, supports)\n` +
+      `select ins.${idCol}, v.source_id, v.locator::text, v.supports::text[]\n` +
+      `from ins cross join (values\n  ${rows}\n) as v (source_id, locator, supports)\n` +
+      `on conflict (${fk}, source_id) do nothing`,
+  ];
+}
+
 /** Ссылки на один источник — одна строка связки: supports объединяются, места — через «; ». */
 export function mergeLinks(links) {
   const out = new Map();
@@ -307,50 +336,40 @@ function makerSql(data) {
   out.push(...insertSources(data.sources));
   if (data.history_ru) {
     out.push(
-      `insert into maker_reference_texts (maker_id, body_ru) select ${maker}, ${L(data.history_ru)}\n` +
-        `where ${maker} is not null on conflict (maker_id) do nothing;`,
+      insertWithLinks(
+        `insert into maker_reference_texts (maker_id, body_ru) select ${maker}, ${L(data.history_ru)}\n` +
+          `where ${maker} is not null on conflict (maker_id) do nothing`,
+        "maker_id",
+        sourceLinks("maker_sources", "maker_id", "maker_id", data.history_sources, byKey),
+      ),
     );
-    for (const l of mergeLinks(data.history_sources)) {
-      out.push(
-        `insert into maker_sources (maker_id, source_id, locator, supports)\n` +
-          `select ${maker}, ${sourceIdExpr(byKey.get(l.source))}, ${L(l.locator ?? null)}, ${L(l.supports)}\n` +
-          `on conflict (maker_id, source_id) do nothing;`,
-      );
-    }
   }
   for (const k of data.marks ?? []) {
-    const mark = `(select id from marks where maker_id = ${maker} and slug = ${L(k.slug)})`;
     out.push(`-- Марка ${m.slug}/${k.slug}`);
-    out.push(
-      `insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,\n` +
-        `  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,\n` +
-        `  fakes_ru, confusions_ru, notes_ru, sort_order, status)\n` +
-        `select ${maker}, ${L(k.slug)}, ${L(k.name_ru)}, ${L(k.inscription_text ?? null)}, ${L(k.inscription_translation_ru ?? null)}, ` +
-        `${L(k.inscription_translit ?? null)}, ${k.mark_type ? `${L(k.mark_type)}::mark_type` : "null"},\n` +
-        `  ${L(k.colors ?? [])}, ${L(k.motifs ?? [])}, ${L(k.year_from ?? null)}, ${L(k.year_to ?? null)}, ${L(k.period_text ?? null)}, ` +
-        `${L(k.is_approximate ?? false)}, ${L(k.confidence)}::confidence_level,\n` +
-        `  ${L(k.placement_ru ?? null)}, ${L(k.description_ru ?? null)}, ${L(k.dating_ru ?? null)}, ${L(k.fakes_ru ?? null)}, ` +
-        `${L(k.confusions_ru ?? null)}, ${L(k.notes_ru ?? null)}, ${L(k.sort_order ?? 0)}, 'review'::reference_status\n` +
-        `on conflict (maker_id, slug) do nothing;`,
-    );
-    for (const l of mergeLinks(k.sources)) {
-      out.push(
-        `insert into mark_sources (mark_id, source_id, locator, supports)\n` +
-          `select ${mark}, ${sourceIdExpr(byKey.get(l.source))}, ${L(l.locator ?? null)}, ${L(l.supports)}\n` +
-          `on conflict (mark_id, source_id) do nothing;`,
-      );
-    }
-    for (const c of k.clues ?? []) {
-      out.push(
+    const links = sourceLinks("mark_sources", "mark_id", "id", k.sources, byKey);
+    if (k.clues?.length) {
+      links.push(
         `insert into mark_dating_clues (mark_id, clue_id)\n` +
-          `select ${mark}, c.id from dating_clues c where c.slug = ${L(c)}\n` +
-          `on conflict (mark_id, clue_id) do nothing;`,
+          `select ins.id, c.id from ins cross join dating_clues c where c.slug = any(${L(k.clues)})\n` +
+          `on conflict (mark_id, clue_id) do nothing`,
       );
     }
-    const note = privateNote(k, byKey);
+    links.push(`insert into mark_private_notes (mark_id, note) select ins.id, ${L(privateNote(k, byKey))} from ins`);
     out.push(
-      `insert into mark_private_notes (mark_id, note) select ${mark}, ${L(note)}\n` +
-        `where not exists (select 1 from mark_private_notes where mark_id = ${mark} and note = ${L(note)});`,
+      insertWithLinks(
+        `insert into marks (maker_id, slug, name_ru, inscription_text, inscription_translation_ru, inscription_translit, mark_type,\n` +
+          `  colors, motifs, year_from, year_to, period_text, is_approximate, confidence, placement_ru, description_ru, dating_ru,\n` +
+          `  fakes_ru, confusions_ru, notes_ru, sort_order, status)\n` +
+          `select ${maker}, ${L(k.slug)}, ${L(k.name_ru)}, ${L(k.inscription_text ?? null)}, ${L(k.inscription_translation_ru ?? null)}, ` +
+          `${L(k.inscription_translit ?? null)}, ${k.mark_type ? `${L(k.mark_type)}::mark_type` : "null"},\n` +
+          `  ${L(k.colors ?? [])}, ${L(k.motifs ?? [])}, ${L(k.year_from ?? null)}, ${L(k.year_to ?? null)}, ${L(k.period_text ?? null)}, ` +
+          `${L(k.is_approximate ?? false)}, ${L(k.confidence)}::confidence_level,\n` +
+          `  ${L(k.placement_ru ?? null)}, ${L(k.description_ru ?? null)}, ${L(k.dating_ru ?? null)}, ${L(k.fakes_ru ?? null)}, ` +
+          `${L(k.confusions_ru ?? null)}, ${L(k.notes_ru ?? null)}, ${L(k.sort_order ?? 0)}, 'review'::reference_status\n` +
+          `on conflict (maker_id, slug) do nothing`,
+        "id",
+        links,
+      ),
     );
   }
   return out.join("\n\n");
@@ -361,19 +380,15 @@ function cluesSql(data) {
   const out = ["-- Датирующие надписи", ...insertSources(data.sources)];
   for (const c of data.clues ?? []) {
     out.push(
-      `insert into dating_clues (slug, phrase, year_from, year_to, explanation_ru, confidence, sort_order, status)\n` +
-        `values (${L(c.slug)}, ${L(c.phrase)}, ${L(c.year_from ?? null)}, ${L(c.year_to ?? null)}, ${L(c.explanation_ru ?? null)}, ` +
-        `${L(c.confidence)}::confidence_level, ${L(c.sort_order ?? 0)}, 'review'::reference_status)\n` +
-        `on conflict (slug) do nothing;`,
+      insertWithLinks(
+        `insert into dating_clues (slug, phrase, year_from, year_to, explanation_ru, confidence, sort_order, status)\n` +
+          `values (${L(c.slug)}, ${L(c.phrase)}, ${L(c.year_from ?? null)}, ${L(c.year_to ?? null)}, ${L(c.explanation_ru ?? null)}, ` +
+          `${L(c.confidence)}::confidence_level, ${L(c.sort_order ?? 0)}, 'review'::reference_status)\n` +
+          `on conflict (slug) do nothing`,
+        "id",
+        sourceLinks("clue_sources", "clue_id", "id", c.sources, byKey),
+      ),
     );
-    for (const l of mergeLinks(c.sources)) {
-      out.push(
-        `insert into clue_sources (clue_id, source_id, locator, supports)\n` +
-          `select (select id from dating_clues where slug = ${L(c.slug)}), ${sourceIdExpr(byKey.get(l.source))}, ` +
-          `${L(l.locator ?? null)}, ${L(l.supports)}\n` +
-          `on conflict (clue_id, source_id) do nothing;`,
-      );
-    }
   }
   return out.join("\n\n");
 }
@@ -430,7 +445,7 @@ export function validateGlossaryFile(data, { materials = new Set(), techniques =
   return { errors, warnings };
 }
 
-/** SQL словаря: только вставки со статусом review; правки владельца не перетираются. */
+/** SQL словаря: только вставки со статусом review; правки владельца (и убранные им источники) не перетираются. */
 export function buildGlossarySql(data) {
   const byKey = new Map((data.sources ?? []).map((s) => [s.key, s]));
   const out = ["begin;", "set local lock_timeout = '5s';", "-- Словарь", ...insertSources(data.sources)];
@@ -438,19 +453,15 @@ export function buildGlossarySql(data) {
     const material = t.material_slug ? `(select id from materials where slug = ${L(t.material_slug)})` : "null";
     const technique = t.technique_slug ? `(select id from techniques where slug = ${L(t.technique_slug)})` : "null";
     out.push(
-      `insert into glossary_terms (slug, term_ru, term_original, short_def_ru, body_ru, material_id, technique_id, sort_order, status)\n` +
-        `values (${L(t.slug)}, ${L(t.term_ru)}, ${L(t.term_original ?? null)}, ${L(t.short_def_ru ?? null)}, ${L(t.body_ru ?? null)}, ` +
-        `${material}, ${technique}, ${L(t.sort_order ?? 0)}, 'review'::reference_status)\n` +
-        `on conflict (slug) do nothing;`,
+      insertWithLinks(
+        `insert into glossary_terms (slug, term_ru, term_original, short_def_ru, body_ru, material_id, technique_id, sort_order, status)\n` +
+          `values (${L(t.slug)}, ${L(t.term_ru)}, ${L(t.term_original ?? null)}, ${L(t.short_def_ru ?? null)}, ${L(t.body_ru ?? null)}, ` +
+          `${material}, ${technique}, ${L(t.sort_order ?? 0)}, 'review'::reference_status)\n` +
+          `on conflict (slug) do nothing`,
+        "id",
+        sourceLinks("glossary_sources", "term_id", "id", t.sources, byKey),
+      ),
     );
-    for (const l of mergeLinks(t.sources)) {
-      out.push(
-        `insert into glossary_sources (term_id, source_id, locator, supports)\n` +
-          `select (select id from glossary_terms where slug = ${L(t.slug)}), ${sourceIdExpr(byKey.get(l.source))}, ` +
-          `${L(l.locator ?? null)}, ${L(l.supports)}\n` +
-          `on conflict (term_id, source_id) do nothing;`,
-      );
-    }
   }
   out.push("commit;");
   return out.join("\n\n") + "\n";
