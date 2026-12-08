@@ -1,0 +1,1161 @@
+{
+  "maker": {
+    "slug": "wedgwood",
+    "name_ru": "Веджвуд (Josiah Wedgwood & Sons)",
+    "name_original": "Josiah Wedgwood & Sons",
+    "kind": "factory",
+    "country_code": "GB",
+    "city": "Бёрслем, Этрурия, Барластон (Сток-он-Трент)",
+    "active_from": 1759,
+    "active_to": null
+  },
+  "history_ru": "## Начало в Бёрслеме\nДжозайя Веджвуд родился в 1730 году в Бёрслеме, в семье стаффордширских гончаров, и учился ремеслу у старшего брата Томаса на семейной мастерской Churchyard Works. После нескольких лет компаньонства — сначала с Джоном Харрисоном в Стоке, затем с известным мастером Томасом Уилдоном в Фентон-Лоу — в 1759 году он открыл собственное дело в родном Бёрслеме, вскоре взяв в аренду ещё и мастерскую Ivy House. Этот год фирма и музей Виктории и Альберта считают годом основания.\n\n## Сливочный фаянс и «королевский» сервиз\nГлавным товаром первых лет стал сливочный (кремовый) фаянс — светлая глазурованная глиняная масса, которая стоила намного дешевле фарфора. Веджвуд годами подбирал рецептуру массы и глазури и в 1765 году получил заказ на чайный сервиз для королевы Шарлотты; после этого сливочный фаянс стал называться Queen's ware, а сам мастер — «гончаром Её Величества». Queen's ware оставался основой производства и при жизни основателя, и после.\n\n## Этрурия и товарищество с Бентли\nВ 1768 году компаньоном Веджвуда по декоративным изделиям стал ливерпульский купец Томас Бентли, а в 1769 году открылась новая фабрика Этрурия, построенная у будущего канала Трент — Мерси. Здесь делали чёрный базальт — тонкую неглазурованную каменную массу, появившуюся около 1766–1768 годов, — вазы «под камень», медальоны и портреты. Около 1776 года появилась яшмовая масса (jasper): плотная каменная масса, окрашенная в толще окислами металлов, с белым рельефом на синем, зелёном, лиловом или чёрном фоне. Бентли умер в 1780 году, и общая марка Wedgwood & Bentley ушла вместе с ним. Последним большим трудом основателя стала копия античной Портлендской вазы в яшме, первые экземпляры которой показали в 1790 году; изображение этой вазы позже стало частью фирменной марки. Джозайя Веджвуд умер в 1795 году.\n\n## Фарфор — короткий эпизод и возвращение\nСам основатель фарфор как товар не выпускал. Костяной фарфор появился на Этрурии при Джозайе Веджвуде II около 1812 года, но производство остановили в 1822 году, хотя заказы принимали до 1829-го. К фарфору фабрика вернулась только в 1878 году, и с тех пор костяной фарфор стал её постоянной линией. Поэтому большая часть старых вещей с маркой Wedgwood — это не фарфор, а каменная масса (яшма, базальт) и фаянс.\n\n## XIX и XX век\nС 1842 года фирму возглавлял внук основателя Фрэнсис Веджвуд; чтобы спасти дело от разорения, он принимал компаньонов и продал Этрурия-холл с частью поместья. Во второй половине века фабрика работала с приглашёнными художниками — например, с 1859 по 1875 год вазы и плакетки для неё расписывал француз Эмиль Лессор. В 1930-е годы новое поколение семьи при Джозайе Веджвуде V решило уйти из задымлённой Этрурии, и в 1940 году открылась новая фабрика в Барластоне под Сток-он-Трентом, где компания работает и теперь.\n\n## Новейшее время\nВ 2009 году рухнула группа Waterford Wedgwood Royal Doulton, в которую входила фабрика; в 2015 году марку купила финская компания Fiskars. Яшму по-прежнему делает небольшая мастерская в Барластоне, а основная часть продукции изготавливается в Индонезии.",
+  "history_sources": [
+    {
+      "source": "chaffers",
+      "locator": "с. 665 (лист скана page/n694)",
+      "supports": [
+        "history"
+      ],
+      "quote": "The partnership expired in 1759, and Josiah Wedgwood immediately returned to his native town of Burslem, and at twenty-nine years of age commenced business entirely on his own account at the Churchyard Works"
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 665 (лист скана page/n694)",
+      "supports": [
+        "history"
+      ],
+      "quote": "he also shortly after took other premises in the middle of the town called “ The Ivy House Works.”"
+    },
+    {
+      "source": "va-intro",
+      "locator": "раздел Josiah Wedgwood I",
+      "supports": [
+        "history"
+      ],
+      "quote": "a young Josiah I witnessed this rapid change and established his own business in 1759."
+    },
+    {
+      "source": "va-intro",
+      "locator": "раздел Potter to Her Majesty",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1765 an order came from St James's Palace, London, for a creamware tea set 'with a gold ground & raised flowers upon it in green' for Queen Charlotte."
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 666–667 (листы скана page/n695–n696)",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1768 Josiah took Thomas Bentley into partnership to assist him in the ornamental branches of his extensive manufactures"
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 667 (лист скана page/n696)",
+      "supports": [
+        "history"
+      ],
+      "quote": "Etruria. In 1769 the new manufactory at Etruria was opened, and on the 13th of June Wedgwood’s first productions were thrown"
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 666 (лист скана page/n695)",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1766 he produced his celebrated basalts or black Egyptian ware."
+    },
+    {
+      "source": "va-o1790166",
+      "locator": "Summary description",
+      "supports": [
+        "history"
+      ],
+      "quote": "Black Basalt is a stoneware body that was developed by Josiah Wedgwood from the traditional local 'Black Egyptian' pottery in the 1760s and introduced to the market in 1768."
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 668 (лист скана page/n697)",
+      "supports": [
+        "history"
+      ],
+      "quote": "About the year 1776 the solid jasper ware was invented, which, however, attained its greatest perfection ten years later"
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 669 (лист скана page/n698)",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1780, on the 26th November, Thomas Bentley, the friend and partner of Josiah Wedgwood, died at his residence at Turnham Green"
+    },
+    {
+      "source": "va-intro",
+      "locator": "раздел о Портлендской вазе",
+      "supports": [
+        "history"
+      ],
+      "quote": "The creation of the first editions of the vase were marked by an exhibition in 1790, with Josiah I concluding that, \"My great work is the Portland Vase\". The image of the vase featured on the company's backstamp for many years."
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 677 (лист скана page/n708)",
+      "supports": [
+        "history"
+      ],
+      "quote": "On the 3rd of January 1795, Josiah Wedgwood died"
+    },
+    {
+      "source": "va-o1792211",
+      "locator": "Summary description",
+      "supports": [
+        "history"
+      ],
+      "quote": "Josiah Wedgwood II introduced bone china at the Wedgwood Etruria factory in 1812. Manufacture was discontinued in 1822, though orders were being accepted as late as 1829. The manufacture of bone china at Wedgwood was resumed in 1878."
+    },
+    {
+      "source": "va-intro",
+      "locator": "раздел The next generations",
+      "supports": [
+        "history"
+      ],
+      "quote": "From 1842, under the leadership of Josiah I's grandson Francis Wedgwood (1800 – 88), the company formed partnerships with John Boyle and later Robert Brown who helped raise capital for modernisation and product development."
+    },
+    {
+      "source": "va-o1788619",
+      "locator": "Summary description",
+      "supports": [
+        "history"
+      ],
+      "quote": "This trinket box commemorates the Wedgwood Barlaston factory, which was opened in 1940 and remains the current site of the Wedgwood production."
+    },
+    {
+      "source": "va-intro",
+      "locator": "раздел Wedgwood in the 21st century",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 2015, the Wedgwood company was purchased by the Finnish consumer goods company Fiskars"
+    },
+    {
+      "source": "va-intro",
+      "locator": "раздел Wedgwood in the 21st century",
+      "supports": [
+        "history"
+      ],
+      "quote": "Jasperware is still made by a small team of skilled workers at the Barlaston factory, while the rest of the company's output is produced in Indonesia."
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 676 (лист скана page/n707)",
+      "supports": [
+        "history"
+      ],
+      "quote": "The manufacture of porcelain, which was never attempted by Josiah Wedgwood, was commenced at Etruria by Thomas Byerley about 1808"
+    },
+    {
+      "source": "va-intro",
+      "locator": "раздел The next generations",
+      "supports": [
+        "history"
+      ],
+      "quote": "The disposal of assets, including Etruria Hall and a large part of the estate, saved the company from financial ruin and enabled Wedgwood to exhibit at the Great Exhibition of 1851."
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 679 (лист скана page/n710)",
+      "supports": [
+        "history"
+      ],
+      "quote": "The celebrated Émile Lessore, who painted some fine vases, plaques, &c., for Messrs. Josiah Wedgwood & Sons, from 1859 to 1875, signed his works in this form."
+    },
+    {
+      "source": "va-intro",
+      "locator": "раздел Wedgwood in the 21st century",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 2009, the high-profile collapse of the Waterford Wedgwood Royal Doulton Group (WWRD) threatened the future of the Wedgwood story."
+    },
+    {
+      "source": "va-intro",
+      "locator": "раздел The next generations",
+      "supports": [
+        "history"
+      ],
+      "quote": "Under the guidance of Josiah Wedgwood V (1899 – 1968), the company left the smoke-filled city of Stoke-on-Trent and the traditions of Etruria for a modern, purpose-built factory in rural Barlaston"
+    },
+    {
+      "source": "va-intro",
+      "locator": "раздел о Трент-Мерси",
+      "supports": [
+        "history"
+      ],
+      "quote": "Importantly, the newly built canal passed directly by Wedgwood's new purpose-built factory at Etruria"
+    }
+  ],
+  "sources": [
+    {
+      "key": "chaffers",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain",
+      "author": "William Chaffers (ред. Frederick Litchfield)",
+      "year": 1912,
+      "publisher": "Reeves & Turner, London",
+      "url": "https://archive.org/details/marksmonogra00chaf",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "burton",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "William Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan, London",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "va-intro",
+      "title": "Wedgwood: an introduction",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://www.vam.ac.uk/articles/wedgwood-an-introduction",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "tp-date",
+      "title": "Dating Wedgwood",
+      "author": "Steve Birks",
+      "year": null,
+      "publisher": "thepotteries.org",
+      "url": "https://thepotteries.org/mark/w/wedgwood-date.html",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "tp-marks",
+      "title": "Josiah Wedgwood (& Sons Ltd) — Ceramic Trade Marks",
+      "author": "Steve Birks",
+      "year": null,
+      "publisher": "thepotteries.org",
+      "url": "https://thepotteries.org/mark/w/wedgwoodj.html",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "va-o149270",
+      "title": "Portrait medallion of Admiral Augustus Keppel, jasperware, 1779",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O149270/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "va-o149145",
+      "title": "Bulb pot and cover, 'Rosso Antico', ca. 1775",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O149145/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "va-o148968",
+      "title": "Vase, earthenware with agate glaze and black basalt plinth, ca. 1769-1780",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O148968/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "va-o1790166",
+      "title": "Panther vase, black basalt, Josiah Wedgwood and Sons",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1790166/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "va-o1779102",
+      "title": "Plate, pearlware, Josiah Wedgwood and Sons, Etruria, ca. 1840 - 1845",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1779102/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "va-o149005",
+      "title": "Vase and cover, copy of the 'Pegasus Vase', black basalt, ca. 1840",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O149005/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "va-o1792211",
+      "title": "Teacup and saucer, bone china, Josiah Wedgwood and Sons, ca. 1812 - 1822",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1792211/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "va-o151010",
+      "title": "Vase and cover painted by Thomas Mellor, Josiah Wedgwood & Sons Ltd, ca. 1891",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O151010/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "va-o1819011",
+      "title": "Teacup, bone china, Josiah Wedgwood and Sons, Etruria, ca.1912 (ENGLAND)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1819011/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "va-o1819013",
+      "title": "Teacup, bone china, Josiah Wedgwood and Sons, Etruria, ca.1912 (MADE IN ENGLAND)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1819013/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "va-o1823651",
+      "title": "Three-handled mug or 'Tyg', bone china, painted by Star Wedgwood, April 1931",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1823651/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "va-o1313707",
+      "title": "Teapot and cover, lead-glazed earthenware, Wedgwood, dated 1872",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1313707/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "va-o151011",
+      "title": "Plate designed by Emile Lessore, Josiah Wedgwood & Sons, ca. 1867",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O151011/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "va-o1788619",
+      "title": "Trinket box and cover 'Barlaston Factory', bone china, ca. 1984",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1788619/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "wedgwood-nabornymi-bukvami",
+      "name_ru": "WEDGWOOD, оттиснутый отдельными литерами",
+      "inscription_text": "WEDGWOOD",
+      "inscription_translation_ru": "фамилия владельца фабрики",
+      "inscription_translit": "Веджвуд",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1759,
+      "year_to": 1769,
+      "is_approximate": true,
+      "period_text": "около 1759 — около 1769",
+      "confidence": "medium",
+      "placement_ru": "Вдавлена в сырую массу на дне изделия; буквы стоят неровно, строка часто изогнута.",
+      "description_ru": "Самая ранняя форма именной марки. Джозайя Веджвуд начал ставить на свои изделия фамилию — небывалое тогда для Стаффордшира дело — и поначалу набирал её из отдельных литер, как типографский набор. Поэтому буквы WEDGWOOD (или Wedgwood) стоят неровно: пляшут по высоте, расходятся, строка бывает дугой. Марка оттиснута в массе, без краски. Встречается на сливочном фаянсе и красной каменной массе первых бёрслемских лет. Около 1769 года её сменил оттиск цельным штампом с ровной строкой, и неровность букв — главный признак, по которому раннюю марку отличают от поздней.",
+      "dating_ru": "Неровные, отдельно поставленные буквы указывают на 1760-е годы, бёрслемский период до Этрурии. Но марку ставили далеко не на всё: в эти годы большая часть продукции оставалась вовсе без клейма. Ровный оттиск одним штампом — уже 1769 год и позже.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с подражаниями: в XVIII–XIX веках фамилию Веджвуда ставили и другие гончары (см. марки Wedgwood & Co. и Wedgewood), но у них оттиск обычно ровный, штамповый.",
+      "notes_ru": "Бёртон и Хобсон дают только «c. 1760» и пометку о неровных буквах; верхнюю границу 1769 называет лишь thepotteries.org (вторичный источник).",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "burton",
+          "locator": "с. 112 (лист скана page/n129), Etruria and Burslem",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "On cream ware c. 1760 (The letters irregular)"
+        },
+        {
+          "source": "tp-marks",
+          "locator": "раздел How to Date Wedgwood, первая марка",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Josiah started marking his wares about 1759 with impressions made with printers movable type. Each letter was impressed separately and and the mark is uneven and often in curved shape. Much of the production remained unmarked. These marks were used through 1769."
+        },
+        {
+          "source": "va-intro",
+          "locator": "раздел Potter to Her Majesty",
+          "supports": [
+            "description"
+          ],
+          "quote": "Staffordshire pots in this period were not typically marked by their maker, but Josiah I began stamping the base of his wares as a mark of authenticity and quality."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по Бёртону и Хобсону (c. 1760, неровные буквы) и thepotteries.org (около 1759 — 1769): начало совпадает, конец только во вторичном источнике — medium.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "wedgwood-and-bentley",
+      "name_ru": "Wedgwood & Bentley оттиском",
+      "inscription_text": "Wedgwood & Bentley",
+      "inscription_translation_ru": "«Веджвуд и Бентли» — имена компаньонов",
+      "inscription_translit": "Веджвуд энд Бентли",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1768,
+      "year_to": 1780,
+      "is_approximate": false,
+      "period_text": "1768–1780",
+      "confidence": "high",
+      "placement_ru": "Оттиск в массе на обороте медальонов, плакеток и портретов, на дне ваз и горшков; на мелких печатях и интальо — сокращённо «W. & B.» с номером по каталогу или только номер.",
+      "description_ru": "Марка товарищества Джозайи Веджвуда и Томаса Бентли по декоративным изделиям. Имена набраны в одну или две строки — прописными (WEDGWOOD & BENTLEY) или строчными буквами (Wedgwood & Bentley), разного размера; союз всегда сокращён до знака «&», и, кроме круговых марок, в ней нет ни точек, ни других знаков. Ставилась на яшмовые и базальтовые медальоны, портреты, плакетки, вазы и печати, а сокращение W. & B. с номером — на маленькие интальо. Обычная столовая посуда (Queen's ware) этой марки не несла: её выпускало другое товарищество, с Томасом Веджвудом, под маркой WEDGWOOD.",
+      "dating_ru": "Марка датирует вещь годами товарищества — с 1768 года до смерти Бентли в ноябре 1780 года. Чаффер отмечает, что ранняя яшма с этой маркой ещё не имеет той нежности цвета и полупрозрачности, которой масса достигла после 1780 года.",
+      "fakes_ru": "По thepotteries.org, круговую марку Wedgwood & Bentley добавляли на немаркированные вещи; такие поддельные оттиски мягкие и царапаются булавкой или ножом.",
+      "confusions_ru": "Не путать с маркой Wedgwood & Co.: её ставили посторонние фабрики (Ферибридж, Стоктон), к товариществу с Бентли она отношения не имеет.",
+      "notes_ru": "Начало: Чаффер (по Ратбону) и Бёртон — 1768; thepotteries.org — около 1769. Конец у всех — 1780.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "chaffers",
+          "locator": "с. 678 (лист скана page/n709), список марок Ратбона",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "It may be noted that the word ‘ and ’ in every Wedgwood & Bentley mark is always contracted ‘ &.’ That no punctuation or other points, excepting those in the two circular marks of ‘Wedgwood & Bentley’ given above, are ever used."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 678 (лист скана page/n709)",
+          "supports": [
+            "placement"
+          ],
+          "quote": "Marks upon the Wedgwood and Bentley intaglios, with the catalogue number, varying in size. Very small intaglios are sometimes marked W. & B. with the catalogue number, or simply with number only."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 112 (лист скана page/n129), Etruria and Burslem",
+          "supports": [
+            "years"
+          ],
+          "quote": "1768-80"
+        },
+        {
+          "source": "tp-date",
+          "locator": "раздел WEDGWOOD and BENTLEY",
+          "supports": [
+            "description"
+          ],
+          "quote": "Useful wares were produced with his cousin, Thomas Wedgwood and bear the WEDGWOOD mark."
+        },
+        {
+          "source": "va-o149270",
+          "locator": "Marks and inscriptions; дата 1779",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'WEDGWOOD & BENTLEY'"
+        },
+        {
+          "source": "va-o149145",
+          "locator": "Marks and inscriptions; дата ca. 1775",
+          "supports": [
+            "years"
+          ],
+          "quote": "'Wedgwood & Bentley'"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 668 (лист скана page/n697)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "the pieces signed “ Wedgwood and Bentley ”, have not that delicate colour and semi-transparency which after Bentley’s death they had acquired."
+        },
+        {
+          "source": "tp-marks",
+          "locator": "раздел WEDGWOOD & BENTLEY",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "NOTE: The circular mark has been added to unmarked objects; these fake marks are relatively soft and can be marked by a pin, knife etc."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы: Чаффер (1912, по Ратбону) — 1768–1780 для марок на базальтовых вазах; Бёртон и Хобсон — 1768–80; V&A — медальон 1779 и горшок около 1775 с этой маркой. Совпадает.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "wedgwood-bentley-etruria-krugovaya",
+      "name_ru": "Круговая марка WEDGWOOD & BENTLEY : ETRURIA",
+      "inscription_text": "WEDGWOOD & BENTLEY : ETRURIA",
+      "inscription_translation_ru": "«Веджвуд и Бентли, Этрурия» — компаньоны и название фабрики",
+      "inscription_translit": "Веджвуд энд Бентли, Этрурия",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1768,
+      "year_to": 1780,
+      "is_approximate": false,
+      "period_text": "1768–1780",
+      "confidence": "high",
+      "placement_ru": "На базальтовых вазах: кольцом вокруг винта под плинтом или на отдельном диске («пэде»), прилепленном в углу внутри плинта; изредка на постаменте бюста.",
+      "description_ru": "Надпись WEDGWOOD & BENTLEY : ETRURIA идёт по кругу, между внутренней и внешней линиями, буквы рельефные. Это главный знак декоративных ваз товарищества — из чёрного базальта и вазы «под камень» на базальтовых плинтах. Бывает в двух видах: кольцо, оттиснутое вокруг винта, которым ваза крепится к плинту, и круглая лепёшка с той же надписью, прилепленная внутри плинта. Рядом с прямолинейной маркой Wedgwood & Bentley это единственный вариант, где есть точки и двоеточие: в остальных марках товарищества знаков препинания нет.",
+      "dating_ru": "Датирует вазу годами товарищества с Бентли — 1768–1780, то есть первыми годами Этрурии. Осторожно с плинтом: в V&A есть базальтовая ваза XX века, поставленная на плинт XVIII века с этой маркой, так что марка на плинте ещё не доказывает возраст самой вазы.",
+      "fakes_ru": "По thepotteries.org, круговую марку товарищества добавляли на немаркированные вещи; поддельный оттиск мягкий и царапается булавкой или ножом.",
+      "confusions_ru": null,
+      "notes_ru": null,
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "chaffers",
+          "locator": "с. 677 (лист скана page/n708), список марок Ратбона",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "This mark with the word ‘ Etruria ’ impressed on a bat, and fixed in the corner inside the plinth of old basalt ware vases and on other large pieces, occasionally on the pedestal of a bust, the letters being in relief ; used between 1768 and 1780."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 677 (лист скана page/n708)",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "This is the most usual stamp on the basalt vases, with inner and outer lines always placed round the screw at the bottom, the letters in relief as before ; used during the same period."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 112 (лист скана page/n129), круговые марки",
+          "supports": [
+            "years"
+          ],
+          "quote": "1768-80"
+        },
+        {
+          "source": "va-o148968",
+          "locator": "Marks and inscriptions; дата ca. 1769-1780",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "WEDGWOOD & BENTLEY: ETRURIA' in a circle"
+        },
+        {
+          "source": "va-o1790166",
+          "locator": "Summary description",
+          "supports": [
+            "dating"
+          ],
+          "quote": "This vase is made from Black Basalt and is believed to date from the 20th century, paired with an 18th century plinth."
+        },
+        {
+          "source": "tp-marks",
+          "locator": "раздел WEDGWOOD & BENTLEY",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "NOTE: The circular mark has been added to unmarked objects; these fake marks are relatively soft and can be marked by a pin, knife etc."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы: Чаффер (по Ратбону) — 1768–1780, Бёртон и Хобсон — 1768–80, V&A — ваза ca. 1769–1780 с этой маркой. Совпадает.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "wedgwood-ottisk-shtampom",
+      "name_ru": "WEDGWOOD оттиском одним штампом, без названия страны",
+      "inscription_text": "WEDGWOOD",
+      "inscription_translation_ru": "фамилия владельца фабрики",
+      "inscription_translit": "Веджвуд",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1769,
+      "year_to": 1891,
+      "is_approximate": true,
+      "period_text": "около 1769 — 1891",
+      "confidence": "medium",
+      "placement_ru": "Оттиск в массе на дне или на обороте; размер штампа случайный — на маленькой вещи бывает крупный, на большой мелкий.",
+      "description_ru": "Основная марка фабрики больше чем на сто лет: фамилия, оттиснутая в массе цельным штампом, ровной строкой — прописными WEDGWOOD или, на рубеже 1780–1790-х, с одной заглавной (Wedgwood) и строчными. Сначала ею метили столовую посуду товарищества с Томасом Веджвудом, а после смерти Бентли в 1780 году — все изделия: яшму, базальт, сливочный фаянс. Краски нет. Рядом часто стоят процарапанные или оттиснутые буквы и цифры мастеров, а с 1860 года — трёхбуквенный код даты. Названия страны в этой марке ещё нет.",
+      "dating_ru": "Сама по себе марка охватывает больше века, поэтому датируют по дополнительным знакам. С 1860 года рядом оттиснут код из трёх букв, где последняя означает год: O — 1860, P — 1861 и далее по алфавиту; цикл повторялся, поэтому одна и та же буква года встречается дважды, и выбор между ними подсказывают буква месяца и стиль. Без кода вещь, вероятнее всего, сделана до 1860 года. Появление слова ENGLAND (1891) отделяет следующую марку; на британских изделиях рядом бывает регистрационный ромб (с 1842 года) или номер Rd No (с 1884 года) — они тоже датируют модель. Ранняя буква O у Чаффера описана «круглее», чем в поздних оттисках.",
+      "fakes_ru": "Фамилию Веджвуда ставили посторонние фабрики: «Wedgwood & Co.» (Ферибридж, а также Энок Веджвуд), «WEDGEWOOD» с лишней E (Уильям Смит из Стоктон-он-Тиса, около 1848 года — запрещено судом по иску фабрики), а около 1840 года некий Смит в Голландии метил свои изделия просто «Wedgwood». Чаффер называет такие подделки редкими и грубыми по качеству.",
+      "confusions_ru": null,
+      "notes_ru": "Расхождения. Начало: Бёртон и Хобсон — «from 1760 onwards», thepotteries.org — около 1769 (цельный штамп). Код даты: Чаффер (по Мейтьярд) — с 1860, первая буква — мастер, вторая — месяц; thepotteries.org — с 1860, первая — месяц, вторая — мастер; Бёртон и Хобсон — «три буквы … после 1868».",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "chaffers",
+          "locator": "с. 678 (лист скана page/n709), список марок Ратбона",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Marks, varying in size, attributed to the period after Bentley's death, and probably used for a time after Wedgwood died. These marks and others were used by chance—a small piece often bearing a large stamp, and a large one a minute stamp, not easily read."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 679 (лист скана page/n710)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "These marks, varying in size, are still used at Etruria for the modern jasper and useful ware of all varieties."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 112 (лист скана page/n129)",
+          "supports": [
+            "years"
+          ],
+          "quote": "In varying sizes from 1760 onwards"
+        },
+        {
+          "source": "tp-date",
+          "locator": "раздел The Potters Mark",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "In about 1769 he adopted the familiar mark with the name impressed from a single slug. the WEDGWOOD mark is found on useful wares between 1769 and 1781 and on all wares produced thereafter until the sans serif version of the mark was introduced in 1929"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 677 (лист скана page/n708)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "the three capital letters which occur as supplementary marks are evidence of the piece being modern, their use having only commenced in 1860 with the letter O, P denoting 1861, and so on, like the hall marks on plate."
+        },
+        {
+          "source": "tp-date",
+          "locator": "раздел The Letter/Number Codes",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The first letter of the code represents the month of manufacture, the second identified the potter who threw the shape and the last letter signifying the year the piece was made starting with 0 for 1860. The series was repeated 4 times."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 113 (лист скана page/n130)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Three letters combined at random occur after 1868"
+        },
+        {
+          "source": "va-o1313707",
+          "locator": "Marks and inscriptions; дата 1872",
+          "supports": [
+            "dating"
+          ],
+          "quote": "'THA (date letters)'"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 679 (лист скана page/n710)",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "About the year 1840, a man named Smith set up a factory in Holland, and stamped his ware ‘ Wedgwood.’"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 814 (лист скана page/n849), Stockton-on-Tees",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "About the year 1848, Messrs. Wedgwood of Etruria applied for an injunction against Messrs. W. Smith and others, of Stockton, for using their name stamped or printed on pottery made to imitate their productions ; the stamp used by them was Wedgewood instead of Wedgwood."
+        },
+        {
+          "source": "tp-date",
+          "locator": "примечание в начале страницы",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "NOTE: If the ware has a middle 'E' such as WEDGEWOOD or the mark 'W S & Co' as well as Wedgwood then it was manufactured by William Smith & Co. who tried to pass his ware off as manufactured by Josiah Wedgwood."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 806 (лист скана page/n841), Ferrybridge",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "During this time they imitated Josiah’s ornamental jasper and other wares, to which they were very inferior, and placed upon these articles the name of Wedgwood & Co. alone, omitting the names of the other partners."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 680 (лист скана page/n711)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "In the earlier specimens, the O in Wedgwood is generally found to be rounder than in later stampings."
+        }
+      ],
+      "clues": [],
+      "verification": "Начало сверено по Бёртону–Хобсону (с 1760) и thepotteries.org (цельный штамп около 1769) — расходятся на несколько лет; конец периода — 1891, когда добавлено ENGLAND (Чаффер, Бёртон). Код даты: Чаффер и thepotteries — с 1860, Бёртон — после 1868.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "wedgwood-etruria",
+      "name_ru": "WEDGWOOD ETRURIA оттиском",
+      "inscription_text": "WEDGWOOD ETRURIA",
+      "inscription_translation_ru": "«Веджвуд, Этрурия» — фамилия и название фабрики",
+      "inscription_translit": "Веджвуд Этрурия",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1840,
+      "year_to": 1845,
+      "is_approximate": true,
+      "period_text": "около 1840 — 1845",
+      "confidence": "high",
+      "placement_ru": "Оттиск в массе на дне, в две строки: фамилия сверху, ETRURIA снизу; прописными или строчными буквами.",
+      "description_ru": "Двухстрочная марка: WEDGWOOD над словом ETRURIA (бывают варианты строчными — Wedgwood / Etruria). Название фабрики добавили недолго и по конкретной причине: около 1840 года в Голландии появился подражатель по фамилии Смит, ставивший на свою посуду «Wedgwood». Однако иностранные покупатели не поняли добавки — по преданию, один торговец даже отправился искать стаффордширскую Этрурию в Италии, — и вскоре фабрика вернулась к простой фамилии. Встречается на тёмно-синих каменных вазах, глазурованной посуде и тарелках из жемчужного фаянса.",
+      "dating_ru": "Короткая марка, поэтому датирует довольно точно: около 1840–1845 годов. Трёхбуквенного кода даты (с 1860) рядом с ней ещё нет. Слово ETRURIA в печатных марках позднего времени (например, «WEDGWOOD / ETRURIA ENGLAND» или «of Etruria & Barlaston» в XX веке) к этой оттиснутой марке отношения не имеет.",
+      "fakes_ru": null,
+      "confusions_ru": "Печатные марки XX века со словом Etruria (например, «Wedgwood of Etruria & Barlaston») — другой, гораздо более поздний знак.",
+      "notes_ru": "Чаффер и Бёртон — «около 1840»; thepotteries.org и V&A (тарелки) — 1840–1845.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "chaffers",
+          "locator": "с. 678 (лист скана page/n709), список марок Ратбона",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "These marks, rarely found upon pieces of a very high character—usually upon dark blue stoneware vases and glazed ware—were adopted about 1840, but soon disused."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 679 (лист скана page/n710)",
+          "supports": [
+            "description"
+          ],
+          "quote": "The Staffordshire firm added Etruria to their mark, but it was soon abandoned, and the simple word Wedgwood used again ; foreign merchants and buyers not understanding the addition."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 113 (лист скана page/n130)",
+          "supports": [
+            "years"
+          ],
+          "quote": "In varying sizes c. 1840"
+        },
+        {
+          "source": "tp-marks",
+          "locator": "раздел How to Date Wedgwood",
+          "supports": [
+            "years"
+          ],
+          "quote": "Impressed mark with the place 'ETRURIA' added. c.1840-5"
+        },
+        {
+          "source": "va-o1779102",
+          "locator": "Marks and inscriptions; дата ca. 1840 - 1845",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "WEDGWOOD / ETRURIA / K' (impressed)"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы: Чаффер и Бёртон — около 1840, thepotteries.org — около 1840–1845, V&A — тарелка ca. 1840–1845 с этой маркой. Совпадает.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "wedgwood-na-rannem-farfore",
+      "name_ru": "WEDGWOOD печатью на раннем фарфоре",
+      "inscription_text": "WEDGWOOD",
+      "inscription_translation_ru": "фамилия владельца фабрики",
+      "inscription_translit": "Веджвуд",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "red",
+        "blue",
+        "gold"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1812,
+      "year_to": 1829,
+      "is_approximate": true,
+      "period_text": "около 1812 — 1822 (заказы до 1829)",
+      "confidence": "medium",
+      "placement_ru": "На дне чашек, блюдец и тарелок, небольшими прописными буквами через трафарет: красным, синим, иногда золотом.",
+      "description_ru": "Первая фарфоровая марка фабрики. На костяном фарфоре, который при Джозайе Веджвуде II делали всего около десяти лет, фамилию не оттискивали, а наносили краской через трафарет — мелкими ровными прописными буквами WEDGWOOD, красным или синим, изредка золотом. Объяснение даёт Чаффер: на мягком фарфоре оттиск в массе расплывается при обжиге. Изделия этого периода — чайные и десертные сервизы с печатным и расписным декором — редки. Отличие от фаянса и яшмы того же времени простое: там фамилия оттиснута в массе, здесь — нанесена краской и масса просвечивает.",
+      "dating_ru": "Цветная трафаретная фамилия на тонком полупрозрачном фарфоре без других знаков указывает на ранний фарфор 1810–1820-х годов. Фарфор с маркой в виде Портлендской вазы или со словом ENGLAND — это уже возобновлённое производство после 1878 года.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с печатными марками на фарфоре после 1878 года: у них над фамилией изображена Портлендская ваза, позднее добавлено ENGLAND или MADE IN ENGLAND.",
+      "notes_ru": "Годы расходятся. Чаффер (1912) — фарфор с этой маркой «from about 1805 to 1815», начат Томасом Байерли около 1808 года и прекращён через 9–10 лет; Бёртон и Хобсон — «1805-15». V&A — костяной фарфор введён в 1812 году, выпуск прекращён в 1822-м, заказы принимали до 1829-го; thepotteries.org — 1812–1822. Берём современную датировку V&A; ранние даты старых справочников не подтверждены музейными предметами.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "va-o1792211",
+          "locator": "Summary description; марка — Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Josiah Wedgwood II introduced bone china at the Wedgwood Etruria factory in 1812. Manufacture was discontinued in 1822, though orders were being accepted as late as 1829."
+        },
+        {
+          "source": "va-o1792211",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "WEDGWOOD' (printed in red on base of both)"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 679 (лист скана page/n710), список марок Ратбона",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The mark upon the porcelain made from about 1805 to 1815, always printed, either in red or blue, sometimes in gold. An impressed mark cannot be used with certainty upon soft-paste porcelain, being so apt to diffuse out in the firing."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 100 (лист скана page/n117), British Porcelain — Staffordshire",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Stencilled in red or blue, 1805-15"
+        },
+        {
+          "source": "tp-marks",
+          "locator": "раздел How to Date Wedgwood",
+          "supports": [
+            "years"
+          ],
+          "quote": "Printed in red, blue or gold name-marks on porcelain (rare). c.1812-22"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 676 (лист скана page/n707)",
+          "supports": [
+            "years"
+          ],
+          "quote": "The manufacture of porcelain, which was never attempted by Josiah Wedgwood, was commenced at Etruria by Thomas Byerley about 1808, and was carried on for nine or ten years"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены: V&A (1812–1822, заказы до 1829) и thepotteries.org (1812–22) согласны; Чаффер и Бёртон–Хобсон — 1805–15. Источники расходятся на несколько лет — medium, расхождение в notes.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "portlandskaya-vaza-wedgwood",
+      "name_ru": "Портлендская ваза над WEDGWOOD (костяной фарфор)",
+      "inscription_text": "WEDGWOOD",
+      "inscription_translation_ru": "фамилия владельца фабрики; рисунок — Портлендская ваза",
+      "inscription_translit": "Веджвуд",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "black",
+        "brown",
+        "green",
+        "gold"
+      ],
+      "motifs": [],
+      "year_from": 1878,
+      "year_to": null,
+      "is_approximate": false,
+      "period_text": "с 1878 года",
+      "confidence": "high",
+      "placement_ru": "Печатная марка на дне фарфоровых изделий: силуэт вазы с двумя ручками, под ним фамилия, ниже — с 1891 года ENGLAND, позже MADE IN ENGLAND и BONE CHINA.",
+      "description_ru": "Главная марка фарфора фабрики после того, как в 1878 году на Этрурии возобновили выпуск костяного фарфора. Над фамилией WEDGWOOD изображена Портлендская ваза — та самая античная ваза, копию которой Джозайя Веджвуд закончил в яшме в 1790 году. Печатается чёрной и другими красками, в XX веке чаще коричневой или зелёной, в поздних вариантах — золотом. К рисунку со временем добавлялись строки: ENGLAND (с 1891 года), MADE IN ENGLAND, BONE CHINA, знак ® и цифры. Важно: на яшме, базальте и фаянсе такой марки обычно нет — у них фамилия оттиснута в массе.",
+      "dating_ru": "Сама Портлендская ваза говорит «не раньше 1878 года». Дальше датируют по строкам под ней: только фамилия — 1878–1891; ENGLAND — после 1891 года; MADE IN ENGLAND — примерно с 1908–1910 годов; слова BONE CHINA, по предметам V&A, — XX век; знак ® после фамилии — поздние варианты (в V&A — после 1974 года). Цифры рядом с маркой могут обозначать год выпуска.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с ранним фарфором 1812–1822 годов: там фамилия нанесена красным, синим или золотом через трафарет, без рисунка вазы.",
+      "notes_ru": "Начало: Чаффер (по Ратбону) — 1878, thepotteries.org — около 1878, V&A — возобновление фарфора в 1878. Бёртон и Хобсон помещают Портлендскую вазу с ENGLAND «From 1891», а простую трафаретную фамилию на фарфоре — «again after 1879»; на изделиях фарфор 1878–1891 с одной вазой без ENGLAND этими источниками не описан подробно.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "chaffers",
+          "locator": "с. 679 (лист скана page/n710), список марок Ратбона; рисунок вазы рядом",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The manufacture of fine porcelain was revived at Etruria, 1878, and is still continued. This mark, printed in black and other colours, is used."
+        },
+        {
+          "source": "tp-marks",
+          "locator": "раздел о марках на костяном фарфоре",
+          "supports": [
+            "years"
+          ],
+          "quote": "Basic printed mark on porcelain, c.1878+ England added from 1891 Made in England added from 1910 The description 'BONE CHINA' was sometimes used."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 113 (лист скана page/n130), рисунок вазы с WEDGWOOD ENGLAND",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "From 1891. England added on porcelain exported to United States pr."
+        },
+        {
+          "source": "va-o1792211",
+          "locator": "Summary description",
+          "supports": [
+            "years"
+          ],
+          "quote": "The manufacture of bone china at Wedgwood was resumed in 1878."
+        },
+        {
+          "source": "va-intro",
+          "locator": "раздел о Портлендской вазе",
+          "supports": [
+            "description"
+          ],
+          "quote": "The image of the vase featured on the company's backstamp for many years."
+        },
+        {
+          "source": "va-o1823651",
+          "locator": "Marks and inscriptions; дата April 1931",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "[Portland Vase motif] / [line break] / WEDGWOOD / [line break] / MADE IN / ENGLAND' (printed on base in brown ink)"
+        },
+        {
+          "source": "va-o1788619",
+          "locator": "Marks and inscriptions; дата ca. 1984",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "(Portland Vase motif) / 'WEDGWOOD (R)' / 'Bone China' / 'MADE IN ENGLAND' (printed on base)"
+        }
+      ],
+      "clues": [
+        "england",
+        "made-in-england",
+        "bone-china"
+      ],
+      "verification": "Начало сверено: Чаффер — 1878, thepotteries.org — c.1878, V&A — фарфор возобновлён в 1878; совпадает. Бёртон–Хобсон показывают вазу уже с ENGLAND и пишут «From 1891» — это о добавке ENGLAND, не о начале марки.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "wedgwood-england",
+      "name_ru": "WEDGWOOD с ENGLAND",
+      "inscription_text": "WEDGWOOD ENGLAND",
+      "inscription_translation_ru": "«Веджвуд, Англия»",
+      "inscription_translit": "Веджвуд Ингленд",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1891,
+      "year_to": 1910,
+      "is_approximate": true,
+      "period_text": "1891 — около 1908–1910",
+      "confidence": "high",
+      "placement_ru": "Оттиск в массе на дне: WEDGWOOD, под ним ENGLAND; на фарфоре — печатью (см. марку с Портлендской вазой).",
+      "description_ru": "Та же оттиснутая фамилия WEDGWOOD, но со второй строкой ENGLAND. Слово появилось в 1891 году, чтобы выполнить требования нового американского таможенного закона — тарифа Мак-Кинли, по которому на ввозимых товарах указывали страну происхождения. Встречается на яшме, базальте и сливочном фаянсе; на фарфоре то же слово печатается под Портлендской вазой или под фамилией со звёздочкой. Около 1908–1910 годов на большинстве изделий ENGLAND сменилось на MADE IN ENGLAND, хотя на мелких вещах (например, напёрстках) короткая форма держалась и позже.",
+      "dating_ru": "ENGLAND без слов MADE IN — признак 1891 — примерно 1908–1910 годов. Рядом обычно стоит трёхбуквенный код даты: в эти годы идёт его второй цикл, и последняя буква указывает год. На британских изделиях рядом может стоять номер регистрации Rd No — он датирует модель, а не сам предмет.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Конец периода расходится: thepotteries.org на странице датировки — «until 1908», в таблице марок — MADE IN ENGLAND «from 1910». В V&A есть тарелка «ca. 1880» с оттиском ENGLAND — датировка предмета приблизительная.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "chaffers",
+          "locator": "с. 679 (лист скана page/n710), список марок Ратбона",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "This word was added to the mark wedgwood in 1891, to comply with the new American Customs Regulations, known as the McKinley Tariff Act."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 113 (лист скана page/n130)",
+          "supports": [
+            "years"
+          ],
+          "quote": "From 1891. England added"
+        },
+        {
+          "source": "tp-date",
+          "locator": "раздел Other pointers",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "After 1891 the word ENGLAND is added to the WEDGWOOD mark continuing until 1908 when the words MADE IN ENGLAND replace it in all cases."
+        },
+        {
+          "source": "tp-date",
+          "locator": "раздел Other pointers",
+          "supports": [
+            "description"
+          ],
+          "quote": "small items such as thimbles do not have the words MADE IN ENGLAND on them. In fact Christmas thimbles dated 1990 still use WEDGWOOD ENGLAND"
+        },
+        {
+          "source": "va-o1819011",
+          "locator": "Marks and inscriptions; дата 1912",
+          "supports": [
+            "description"
+          ],
+          "quote": "WEDGWOOD / * / ENGLAND' (printed in brown)"
+        }
+      ],
+      "clues": [
+        "england"
+      ],
+      "verification": "Начало: Чаффер, Бёртон–Хобсон и thepotteries.org — 1891, совпадает. Конец условный: thepotteries — 1908 и 1910 на разных страницах; в V&A чашка 1912 года ещё с печатным ENGLAND.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "wedgwood-made-in-england",
+      "name_ru": "WEDGWOOD с MADE IN ENGLAND",
+      "inscription_text": "WEDGWOOD MADE IN ENGLAND",
+      "inscription_translation_ru": "«Веджвуд, сделано в Англии»",
+      "inscription_translit": "Веджвуд мейд ин Ингленд",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1908,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "около 1908–1910 и позже",
+      "confidence": "low",
+      "placement_ru": "Оттиск в массе на дне яшмы и фаянса (фамилия, ниже MADE IN ENGLAND); на фарфоре — печатью, часто под Портлендской вазой.",
+      "description_ru": "Фамилия WEDGWOOD с полной формулой страны — MADE IN ENGLAND вместо короткого ENGLAND. На фаянсе и яшме она оттиснута в массе, на фарфоре напечатана — коричневой, зелёной или другой краской, нередко под изображением Портлендской вазы и со словами BONE CHINA. В XX веке к ней добавлялись цифры года, а на печатных марках встречаются и названия фабрик — «of Etruria & Barlaston». По thepotteries.org, в 1929 году оттиск фамилии перевели на рубленый шрифт без засечек, а в коде даты стали ставить две последние цифры года.",
+      "dating_ru": "MADE IN ENGLAND говорит «не раньше примерно 1908–1910 годов», отдельные вещи — с 1898 года. Точнее помогает код даты: с 1907 года первая буква кода заменена цифрой 3, с 1924 — цифрой 4, а с 1929–1930 годов год пишется двумя цифрами (30 — 1930). Шрифт без засечек в оттиске фамилии — после 1929 года.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Начало расходится внутри одного вторичного источника: thepotteries.org на странице датировки — «not in general use until 1908» (отдельные вещи с 1898), в таблице марок — «from 1910». Музейное подтверждение — только предметы V&A 1912 года с печатной маркой. Надёжного первоисточника с годом не нашёл, поэтому low.",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "tp-date",
+          "locator": "раздел Other pointers",
+          "supports": [
+            "years"
+          ],
+          "quote": "MADE IN ENGLAND commenced appearing on some wares as early as 1898 but is not in general use until 1908."
+        },
+        {
+          "source": "tp-marks",
+          "locator": "раздел How to Date Wedgwood",
+          "supports": [
+            "years"
+          ],
+          "quote": "wedgwood MADE IN ENGLAND Made in England added from 1910"
+        },
+        {
+          "source": "va-o1819013",
+          "locator": "Marks and inscriptions; дата ca.1912",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "WEDGWOOD / MADE IN ENGLAND' (printed)"
+        },
+        {
+          "source": "tp-date",
+          "locator": "раздел The Letter/Number Codes",
+          "supports": [
+            "dating"
+          ],
+          "quote": "From 1907 on in the third series the first letter for the month is replaced by a 3 and with the fourth series commencing with A in 1924 with the figure 4."
+        },
+        {
+          "source": "tp-date",
+          "locator": "раздел The Letter/Number Codes",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Commencing in 1929 the year mark is replaced by the last two digits of the year, 30 standing for 1930."
+        }
+      ],
+      "clues": [
+        "made-in-england"
+      ],
+      "verification": "Годы: thepotteries.org — 1908 (страница датировки) и 1910 (таблица марок), V&A — чашка 1912 года с печатной маркой. Надёжного источника с годом начала нет — low.",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}
