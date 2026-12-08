@@ -1,0 +1,793 @@
+{
+  "maker": {
+    "slug": "unterweissbach",
+    "name_ru": "Фарфоровая фабрика Унтервайсбах",
+    "name_original": "Unterweißbacher Werkstätten für Porzellankunst",
+    "kind": "factory",
+    "country_code": "DE",
+    "city": "Унтервайсбах",
+    "active_from": 1882,
+    "active_to": null
+  },
+  "history_ru": "## Основание и первые владельцы\nФарфоровую фабрику в тюрингенской деревне Унтервайсбах основал в 1882 году Герман Йост — эту дату и это имя называет и нынешний владелец марки. По сведениям справочника PM&M, сначала здесь делали только тарелки и кухонную посуду. В 1890 году фабрику купил Рудольф Манн, а в 1892 году к нему присоединился коммерсант Фриц Порцелиус; отсюда название Mann & Porzelius. В 1899 году предприятие стало акционерным обществом. Тот же справочник подчёркивает: изделий Йоста или Mann & Porzelius с марками не известно, и неясно, метили ли их вообще.\n\n## Союз с Фолькштедтом и Шварцбургские мастерские\nНа рубеже веков фабрика соединилась со Старейшей Фолькштедтской мануфактурой (Aelteste Volkstedter Porzellanmanufaktur). Когда именно — источники описывают по-разному: PM&M пишет и о слиянии вскоре после 1899 года, и об объединении 1909 года; в 1910 году правление перевели в Фолькштедт. Музей Хайдексбург называет Унтервайсбах филиалом фолькштедтского акционерного общества.\n\nВ 1909 году Макс Адольф Пфайфер создал при фабрике художественный отдел — Schwarzburger Werkstätten für Porzellankunst (Шварцбургские мастерские фарфорового искусства). Это не отдельный завод, а подразделение того же производства в Унтервайсбахе со своей маркой — оттиском крадущейся лисы. Пфайфер привлёк скульпторов: модели для мастерских делали Эрнст Барлах, Герхард Маркс, Пауль Шойрих. В апреле 1913 года Пфайфер ушёл в Мейсен. В середине 1920-х годов мастерские вместе с моделями и формами переехали в Фолькштедт, и лиса стала маркой фолькштедтского производства.\n\n## Шаубах и ГДР\nПо PM&M, после банкротства объединения в годы мирового кризиса фабрика в Унтервайсбахе была выделена из его имущества. С 1936 года ею владел Карл Заар, а после его смерти в 1940 году — Хайнц Шаубах, хозяин фабрики в Валлендорфе. Он сократил штат, отказался от массовой продукции и вернул фабрику к художественной пластике. 5 марта 1953 года предприятие национализировали (VEB Unterweißbacher Werkstätten für Porzellankunst), в 1970 году оно вошло в комбинат декоративного фарфора в Лихте.\n\n## После 1990 года\nПосле объединения Германии фабрика работала как GmbH, затем её приобрела фабрика в Теттау; в 2006 году юридическое лицо влилось в Porzellanfabrik Tettau GmbH и было исключено из торгового реестра. Марка при этом не исчезла: сегодня фарфор под именем Unterweissbach выпускает объединение «Die Porzellanmanufakturen» в Рудольштадте-Фолькштедте.\n\n## Марки\nРанние изделия, по-видимому, не маркированы. С 1899 года известна монограмма AVP в букве U под короной, с 1909 года — лиса Шварцбургских мастерских. При Шаубахе ставили букву U между инициалами H и S под короной, в годы ГДР — корону над щитком с надписью UNTERWEISSBACH, с 1990 года — U между цифрами 18 и 82.",
+  "history_sources": [
+    {
+      "source": "owner_uw",
+      "locator": "текст о мануфактуре",
+      "supports": [
+        "history"
+      ],
+      "quote": "wurden 1882 von Hermann Jost gegründet"
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [1] Porzellanfabrik Unterweißbach Hermann Jost (1882 until 1892)",
+      "supports": [
+        "history"
+      ],
+      "quote": "During 1890 the company was bought by"
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [1]",
+      "supports": [
+        "history"
+      ],
+      "quote": "joined the company as associate."
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [2] Mann & Porzelius (1892 until 1899)",
+      "supports": [
+        "history"
+      ],
+      "quote": "in 1899 the company was changed into a joint-stock company"
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел Comment(s)",
+      "supports": [
+        "history"
+      ],
+      "quote": "products exists and nobody can tell if they were marked at all"
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [4] Aelteste Volkstedter Porzellanmanufaktur, Unterweißbach (1909 until 1936)",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1910 the main office of the Unterweißbach factory was moved to Volkstedt and the name was changed to"
+    },
+    {
+      "source": "heidecksburg",
+      "locator": "описание объекта (текст Й. Лаутербах)",
+      "supports": [
+        "history"
+      ],
+      "quote": "Damit entstand eine eigene Kunstabteilung innerhalb des Unternehmens, einem Zweigbetrieb der Aeltesten Volkstedter"
+    },
+    {
+      "source": "owner_sw",
+      "locator": "текст о мастерских",
+      "supports": [
+        "history"
+      ],
+      "quote": "als eine Kunstabteilung der Unterweissbacher Werkstätten für Porzellankunst gegründet. Pfeiffer schied im April 1913 in Unterweissbach aus und wechselte in Erwartung größerer Möglichkeiten nach Meißen."
+    },
+    {
+      "source": "owner_sw",
+      "locator": "текст о мастерских",
+      "supports": [
+        "history"
+      ],
+      "quote": "mitsamt ihrer Modelle und Formen in das zeitweise mit Unterweissbach vereinte Volkstedt um."
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [4]",
+      "supports": [
+        "history"
+      ],
+      "quote": "was split out of the assets and the"
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [5] Porzellanfabrik Unterweißbach C. Saar (1936 until 1940)",
+      "supports": [
+        "history"
+      ],
+      "quote": "owned the factory from 1936 onwards, but he already passed away in 1940; the factory was quickly taken over by"
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [7] VEB Unterweißbacher Werkstätten für Porzellankunst (1953 until 1990)",
+      "supports": [
+        "history"
+      ],
+      "quote": "On 1953-03-05 the company was nationalized and in 1970, it was integrated into the"
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [8] Unterweißbacher Werkstätten für Porzellankunst GmbH (1990 until 2006)",
+      "supports": [
+        "history"
+      ],
+      "quote": "and was officially deleted from the trade register on 2006-11-08."
+    },
+    {
+      "source": "owner_uw",
+      "locator": "текст о мануфактуре",
+      "supports": [
+        "history"
+      ],
+      "quote": "zählen heute weltweit zu den berühmtesten Manufakturen für exquisite Porzellankunst"
+    }
+  ],
+  "sources": [
+    {
+      "key": "pmm",
+      "title": "Unterweißbach — PM&M (Porcelain Marks & More)",
+      "author": "C. S. Marshall",
+      "year": null,
+      "publisher": "PorcelainMarksAndMore.com",
+      "url": "https://www.porcelainmarksandmore.com/germany/thuringia/unterweissbach-01/",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "owner_sw",
+      "title": "Schwarzburger Werkstätten für Porzellankunst",
+      "author": null,
+      "year": null,
+      "publisher": "Die Porzellanmanufakturen (Rudolstadt-Volkstedt)",
+      "url": "https://www.die-porzellanmanufakturen.de/Manufakturen-Marken/Schwarzburger-Werkstaetten-fuer-Porzellankunst/",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "owner_uw",
+      "title": "Porzellanmanufaktur Unterweissbach",
+      "author": null,
+      "year": null,
+      "publisher": "Die Porzellanmanufakturen (Rudolstadt-Volkstedt)",
+      "url": "https://www.die-porzellanmanufakturen.de/Manufakturen-Marken/Porzellanmanufaktur-Unterweissbach/",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "heidecksburg",
+      "title": "Ernst Barlach: Blinder Bettler. 1906/um 1913 (TLMH K 3585)",
+      "author": "Jeanette Lauterbach",
+      "year": null,
+      "publisher": "Thüringer Landesmuseum Heidecksburg / museum-digital:thüringen",
+      "url": "https://thue.museum-digital.de/object/206",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "ilmenau",
+      "title": "Die Badende (Porzellanplastik, Schwarzburger Werkstätten)",
+      "author": null,
+      "year": null,
+      "publisher": "GoetheStadtMuseum Ilmenau / museum-digital",
+      "url": "https://global.museum-digital.org/object/21508",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "wernigerode",
+      "title": "Schott, Walter: Porzellanfigur des Herkulesknaben mit zwei Schlangen, Schwarzburger Werkstätten, 1910 oder später",
+      "author": null,
+      "year": null,
+      "publisher": "Schloß Wernigerode GmbH / museum-digital",
+      "url": "https://global.museum-digital.org/object/2122825",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "werdau",
+      "title": "Unterweissbacher Werstätten, Vase",
+      "author": null,
+      "year": null,
+      "publisher": "Stadt- und Dampfmaschinenmuseum Werdau / museum-digital",
+      "url": "https://global.museum-digital.org/object/3582387",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "halle",
+      "title": "Dame im Kasackkleid, Modellnummer U 59",
+      "author": null,
+      "year": null,
+      "publisher": "Kulturstiftung Sachsen-Anhalt — Kunstmuseum Moritzburg Halle (Saale) / museum-digital",
+      "url": "https://global.museum-digital.org/object/6661",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "theoldstuff",
+      "title": "Porcelain and pottery marks — Unterweissbach marks",
+      "author": null,
+      "year": null,
+      "publisher": "TheOldStuff.com",
+      "url": "https://www.theoldstuff.com/en/porcelain-marks/category/257-unterweissbach-marks",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "inscription_text": "AVP",
+      "inscription_translation_ru": "Aelteste Volkstedter Porzellanmanufaktur, Unterweißbach — Старейшая Фолькштедтская фарфоровая мануфактура, Унтервайсбах",
+      "inscription_translit": null,
+      "is_approximate": true,
+      "period_text": "конец 1899 — 1909",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы и расшифровка — только по справочнику PM&M (вторичный источник); музейного подтверждения не найдено. Способ нанесения источник не называет: «штамп» и зелёный цвет указаны по снимкам марки в справочнике, не по тексту. Справочник показывает и ещё одну раннюю марку этого периода (синюю, под короной) без описания — она сюда не включена.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "avp-v-bukve-u-pod-koronoy",
+      "name_ru": "Монограмма AVP в букве U под короной",
+      "mark_type": "stamp",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1899,
+      "year_to": 1909,
+      "confidence": "low",
+      "placement_ru": null,
+      "description_ru": "Самая ранняя марка, которую справочники связывают с Унтервайсбахом: сплетённые буквы AVP вписаны в широкую букву U, над ней — корона. Буквы расшифровываются как Aelteste Volkstedter Porzellanmanufaktur, Unterweißbach: марка появилась после того, как фабрика в 1899 году стала акционерным обществом и соединилась со Старейшей Фолькштедтской мануфактурой. По справочнику PM&M, знак вырос из марки «AeV», которой Фолькштедт пользовался с 1899 года. На известных снимках марка зелёная, рядом встречаются рукописное «handgemalt» (ручная роспись) и слово «Germany». Более ранних марок фабрики — времён Германа Йоста и Mann & Porzelius — не известно.",
+      "dating_ru": "Марка указывает на 1899–1909 годы — время до появления лисы Шварцбургских мастерских. Приписки «handgemalt» и «Germany» сами по себе срок не сужают: справочник показывает их как варианты той же марки.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-046-03-02",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Used between late 1899 and 1909, a stylized \"AVP\" in an \"U\"."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Comment(s)",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "The stylized \"AVP\" in an \"U\" was a development out of the \"AeV\" mark used from 1899 by the"
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-046-03-03",
+          "supports": [
+            "description"
+          ],
+          "quote": "and \"Germany\" addition."
+        }
+      ],
+      "verification": "Годы 1899–1909 — только PM&M (Image 0112-046-03-02); второго источника с годами не найдено. Цвет и вид марки сверены по снимкам PM&M."
+    },
+    {
+      "inscription_text": "Schwarzburger Werkstätten für Porzellankunst",
+      "inscription_translation_ru": "Шварцбургские мастерские фарфорового искусства",
+      "inscription_translit": null,
+      "is_approximate": true,
+      "period_text": "1909 — середина 1920-х (в Унтервайсбахе)",
+      "fakes_ru": null,
+      "confusions_ru": "Лису после переезда мастерских ставила и Старейшая Фолькштедтская мануфактура: справочник PM&M показывает лису с буквой U рядом с фолькштедтской маркой, которой пользовались после 1945 года. Такой предмет сделан уже не в Унтервайсбахе.",
+      "notes_ru": "Начало (1909) подтверждают сайт владельца марки, музей Хайдексбург и PM&M. Конец периода условен: 1925 год называет только PM&M, владелец марки пишет о переезде «в середине двадцатых годов», а сама лиса используется и позже. Музей Морицбург (Галле) описывает фигуру с оттиском названия мастерских и номером U 59 и датирует экземпляр 1925–1935 годами. По PM&M, лису также рисовали синим; показан пример без надписи с синей датой «1916» — отдельной маркой он здесь не заведён (один вторичный источник). Основание мастерских: 1909 год у владельца марки и в музее Хайдексбург, 1908 год — в PM&M.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "lisa-schwarzburger-werkstaetten-ottisk",
+      "name_ru": "Крадущаяся лиса с оттиском «Schwarzburger Werkstätten für Porzellankunst»",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [],
+      "year_from": 1909,
+      "year_to": 1925,
+      "confidence": "medium",
+      "placement_ru": "На нижней стороне основания фигуры: бесцветный оттиск в массе. Рядом — оттиснутый или процарапанный номер модели с буквой U (Унтервайсбах), например «U 61» или «U 178».",
+      "description_ru": "Марка художественного отдела фабрики — Шварцбургских мастерских, основанных Максом Адольфом Пфайфером в 1909 году. Это бесцветный оттиск в сыром фарфоре: силуэт идущей лисы (в немецких описаниях — «schnürender Fuchs», лиса, идущая след в след) и над ним надпись в две строки «Schwarzburger Werkstätten für Porzellankunst». Музейные описания называют её «Blindstempel Fuchsmarke» или «Blindmarke». Рядом стоит номер модели с буквой U — знаком Унтервайсбаха. В отличие от цветных печатных марок фабрики, лиса не содержит ни короны, ни названия деревни; её ставили на художественную пластику — фигуры по моделям Барлаха, Маркса, Шойриха и других скульпторов.",
+      "dating_ru": "Лису ставили с самого начала работы мастерских, то есть с 1909 года. В середине 1920-х годов мастерские с моделями и формами переехали в Фолькштедт, и марка продолжила жить там, поэтому сама по себе лиса верхнюю границу не даёт. Справочник PM&M относит лису с оттиском названия и буквой U при номере к 1909–1925 годам. Точнее датируют по модели: номера моделей и годы их создания известны по каталогу мастерских.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "owner_sw",
+          "locator": "текст о мастерских",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Die Marke der Werkstätten, der eingeprägte schnürende Fuchs wird von Anfang an verwendet."
+        },
+        {
+          "source": "owner_sw",
+          "locator": "текст о мастерских, первая фраза",
+          "supports": [
+            "years"
+          ],
+          "quote": "1909 von Max Adolf Pfeiffer als eine Kunstabteilung der Unterweissbacher Werkstätten für Porzellankunst gegründet."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-046-03/04-01",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Used between 1909 and 1925, a blue or impressed running fox combined with impressed \"Schwarzburger Werkstätten für Porzellankunst\"."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Comment(s)",
+          "supports": [
+            "placement"
+          ],
+          "quote": "were accompanied by an impressed \"U\" for"
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-046-06-02",
+          "supports": [
+            "description"
+          ],
+          "quote": "factory in Volkstedt (here a mark version used after 1945)."
+        },
+        {
+          "source": "heidecksburg",
+          "locator": "описание объекта TLMH K 3585, строка о марке",
+          "supports": [
+            "inscription",
+            "placement",
+            "description"
+          ],
+          "quote": "Blindstempel Fuchsmarke,"
+        },
+        {
+          "source": "heidecksburg",
+          "locator": "описание объекта (текст Й. Лаутербах)",
+          "supports": [
+            "years"
+          ],
+          "quote": "gründete 1909 einen der für die künstlerische Erneuerung der"
+        },
+        {
+          "source": "ilmenau",
+          "locator": "описание объекта",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "Blindmarke: schnürender Fuchs mit Schriftzug: Schwarzburger Werkstätten für Porzellankunst; Modellnummer geprägt: U440"
+        },
+        {
+          "source": "wernigerode",
+          "locator": "описание объекта",
+          "supports": [
+            "placement",
+            "inscription"
+          ],
+          "quote": "auf der Unterseite Prägestempel \"Schwarzburger Werkstätten für Porzellankunst\", Prägemarke \"Fuchs\" sowie geritzt \"U 178\""
+        },
+        {
+          "source": "halle",
+          "locator": "описание объекта, строка Signatur",
+          "supports": [
+            "description"
+          ],
+          "quote": "geprägt: Schwarzburger Werkstätten für Porzellankunst, U59, laufend"
+        }
+      ],
+      "verification": "Начало 1909: сайт владельца марки (die-porzellanmanufakturen.de), музей Хайдексбург и PM&M согласны. Конец 1925: только PM&M; владелец — «середина двадцатых годов» (переезд в Фолькштедт). Вид марки сверен по трём музейным описаниям (Хайдексбург, Ильменау, Вернигероде)."
+    },
+    {
+      "inscription_text": "H U S",
+      "inscription_translation_ru": "Heinz Schaubach, Unterweißbach — Хайнц Шаубах, Унтервайсбах",
+      "inscription_translit": null,
+      "is_approximate": false,
+      "period_text": "1940–1958",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы дают два справочника клейм — PM&M и TheOldStuff; оба вторичные, и второй, вероятно, зависит от первого, поэтому достоверность низкая. Способ нанесения источники не называют: «штамп» указан по снимкам. Зелёный цвет — по подписи PM&M к примеру; на снимке TheOldStuff марка тёмная.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "hs-i-u-pod-koronoy",
+      "name_ru": "Буква U между инициалами H и S под короной (Хайнц Шаубах)",
+      "mark_type": "stamp",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1940,
+      "year_to": 1958,
+      "confidence": "low",
+      "placement_ru": null,
+      "description_ru": "Марка времени, когда фабрикой владел Хайнц Шаубах, хозяин фабрики «Schaubach-Kunst» в Валлендорфе. В центре — высокая буква U с завитками по сторонам и хвостиком вниз, слева от неё буква H, справа S; над буквами — корона с крестом. Инициалы читаются как Heinz Schaubach, а U означает Унтервайсбах. Названия фабрики и страны в основном варианте нет — этим марка отличается и от более поздней марки ГДР с надписью UNTERWEISSBACH в щитке, и от своего же экспортного варианта со словом «Germany». Справочник PM&M показывает пример зелёного цвета.",
+      "dating_ru": "Справочники относят марку к 1940–1958 годам: от перехода фабрики к Шаубаху до первых лет после национализации 1953 года. Значит, инициалы HS встречаются и на изделиях народного предприятия. Если под маркой есть слово «Germany», это поздний вариант (см. соседнюю марку).",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-046-06/07-01",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Used between 1940 and 1958, the initials \"HS\" flanking an \"U\" stand for"
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-046-06/07-02",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Used between 1940 and 1958, here an example in green."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "список марок, «HS mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "HS Unterweissbach 1940 - 1958 mark"
+        }
+      ],
+      "verification": "Годы 1940–1958: PM&M и TheOldStuff совпадают, но оба вторичные; музейного подтверждения не найдено."
+    },
+    {
+      "inscription_text": "H U S Germany",
+      "inscription_translation_ru": "Хайнц Шаубах, Унтервайсбах; Германия",
+      "inscription_translit": null,
+      "is_approximate": false,
+      "period_text": "1956–1962",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы 1956–1962 называют PM&M и TheOldStuff; оба вторичные (второй, вероятно, зависит от первого). Синий цвет и способ нанесения указаны по снимкам, в текстах источников их нет.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "hs-i-u-pod-koronoy-germany",
+      "name_ru": "U между H и S под короной с надписью «Germany»",
+      "mark_type": "stamp",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1956,
+      "year_to": 1962,
+      "confidence": "low",
+      "placement_ru": null,
+      "description_ru": "Поздний вариант марки Шаубаха: та же буква U между инициалами H и S под короной, но ниже или сбоку добавлено слово «Germany». По рисунку знак не отличается от марки 1940–1958 годов — справочник PM&M прямо называет его «тем же самым, только с добавлением Germany». Надпись о стране отличает его и от внутренних марок ГДР с короной и названием UNTERWEISSBACH. На снимках в справочниках марка синяя, слово «Germany» написано отдельно от знака, по дуге или вертикально. Появилась марка уже после национализации фабрики, хотя инициалы прежнего владельца в ней сохранены.",
+      "dating_ru": "Слово «Germany» при инициалах HS сужает срок до 1956–1962 годов. Марка шла параллельно с марками народного предприятия — щитком UNTERWEISSBACH под короной.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-046-06/07-03",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Used between 1956 and 1962, actually same as before only with \"Germany\" addition."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "список марок, «HS Germany mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "HS Heinz Schaubach Germany 1956 - 1962 mark"
+        }
+      ],
+      "verification": "Годы 1956–1962: PM&M и TheOldStuff совпадают; оба вторичные."
+    },
+    {
+      "inscription_text": "UNTER WEISS BACH",
+      "inscription_translation_ru": "Унтервайсбах",
+      "inscription_translit": null,
+      "is_approximate": true,
+      "period_text": "после 1953 — около 1958",
+      "fakes_ru": null,
+      "confusions_ru": "Очень похожа марка 1977–1985 годов — тоже корона над щитком UNTERWEISSBACH без букв VEB.",
+      "notes_ru": "Источник один и вторичный (PM&M). Он даёт только начало — «после 1953 года»; верхняя граница около 1958 года выведена из того, что с 1958 года справочник датирует «окончательный вариант» с VEB, и потому условна. Цвет источник не называет.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "korona-i-shchitok-unterweissbach-rannyaya",
+      "name_ru": "Корона над щитком UNTERWEISSBACH, ранний вариант без «VEB»",
+      "mark_type": "stamp",
+      "colors": [],
+      "motifs": [
+        "crown",
+        "shield"
+      ],
+      "year_from": 1953,
+      "year_to": 1958,
+      "confidence": "low",
+      "placement_ru": null,
+      "description_ru": "Первая марка народного предприятия. Основа знака — та же высокая буква U с отогнутыми в стороны «рожками», что и в марке Шаубаха, но теперь она служит щитком: внутри в три строки написано UNTER / WEISS / BACH, а инициалы H и S исчезли. Над щитком — корона. От окончательного варианта, принятого в 1958 году, ранний отличается тем, что в короне нет мелких букв VEB (Volkseigener Betrieb — народное предприятие). Справочник PM&M показывает эту марку только рисунком и поясняет, что она появилась после 1953 года и применялась одновременно с марками HS.",
+      "dating_ru": "Марка без букв VEB в короне и без года 1882 под щитком относится к первым годам после национализации 5 марта 1953 года. С 1958 года её сменил вариант с VEB. Не путать с маркой 1977–1985 годов, где VEB в короне тоже нет: по рисунку справочник их различает, но надёжнее опираться на сам предмет и сопутствующие надписи.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-046-07-01",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Used after 1953 and parallel to the previous marks, here an early version without included"
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел [7]",
+          "supports": [
+            "years"
+          ],
+          "quote": "On 1953-03-05 the company was nationalized"
+        }
+      ],
+      "verification": "Начало «после 1953» — только PM&M; конец около 1958 выведен из датировки следующей марки (PM&M, Image 0112-046-07-02), прямого источника нет."
+    },
+    {
+      "inscription_text": "VEB UNTER WEISS BACH",
+      "inscription_translation_ru": "Народное предприятие Унтервайсбах",
+      "inscription_translit": null,
+      "is_approximate": false,
+      "period_text": "1958–1976",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы 1958–1976 называют PM&M и TheOldStuff; музей в Вердау так же датирует вазу с маркой «Unterweißbach, Echt Kobalt, Handmalerei, Made in GDR». Музейная датировка, скорее всего, опирается на те же справочники клейм, поэтому достоверность оставлена средней. Расхождение: TheOldStuff относит к 1958–1976 годам и марку с годом 1882 и «Made in GDR», которую PM&M датирует 1986–1990 годами. Цвет и способ нанесения — по снимкам.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "korona-s-veb-i-shchitok-unterweissbach",
+      "name_ru": "Корона с буквами VEB над щитком UNTERWEISSBACH",
+      "mark_type": "stamp",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "crown",
+        "shield"
+      ],
+      "year_from": 1958,
+      "year_to": 1976,
+      "confidence": "medium",
+      "placement_ru": "На дне предмета (музей Вердау описывает её как «Bodenmarke» — донную марку).",
+      "description_ru": "Основная марка фабрики времён ГДР. Корона стоит на щитке в виде буквы U с отогнутыми «рожками»; в щитке в три строки — UNTER / WEISS / BACH, а под короной, над первой строкой, мелко — VEB (народное предприятие). Именно эти три буквы отличают марку от раннего варианта 1953–1958 годов и от марки 1977–1985 годов, где их нет. Под знаком бывают дополнения: «Germany», «Made in GDR», а на расписанных кобальтом вещах — «Echt Kobalt» (настоящий кобальт) и «Handmalerei» (ручная роспись). На снимках в справочниках марка синяя, встречается и бледная серо-коричневая.",
+      "dating_ru": "Буквы VEB в короне дают 1958–1976 годы. Дополнения «Germany», «Made in GDR», «Echt Kobalt», «Handmalerei» справочник относит к тому же сроку, то есть внутри периода они не датируют. В 1970–1976 годах изредка встречалась и бумажная наклейка с буквами VEB над словом Unterweissbach.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-046-07-02",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Used between 1958 and 1976. Final version, note the small \"VEB\" in the crown."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-046-07-05",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Used between 1958 and 1976. Here with \"Echt Kobalt\","
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-046-07-06",
+          "supports": [
+            "description"
+          ],
+          "quote": "Sticker used between 1970 and 1976."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "список марок, «VEB Unterweissbach mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "VEB Unterweissbach 1958 - 1976 mark"
+        },
+        {
+          "source": "werdau",
+          "locator": "описание объекта",
+          "supports": [
+            "years",
+            "inscription",
+            "placement"
+          ],
+          "quote": "datiert zwischen den Jahren 1958 und 1976. Bodenmarke: Unterweißbach, Echt Kobalt, Handmalerei, Made in GDR"
+        }
+      ],
+      "verification": "Годы 1958–1976: PM&M, TheOldStuff и запись музея Вердау совпадают; независимость музейной датировки от справочников клейм не установлена."
+    },
+    {
+      "inscription_text": "UNTER WEISS BACH",
+      "inscription_translation_ru": "Унтервайсбах",
+      "inscription_translit": null,
+      "is_approximate": false,
+      "period_text": "1977–1985",
+      "fakes_ru": null,
+      "confusions_ru": "Ранний вариант марки народного предприятия (после 1953 года) тоже не имеет букв VEB в короне.",
+      "notes_ru": "Годы 1977–1985 — только PM&M (вторичный). TheOldStuff показывает бледную марку с короной, щитком и словом «Germany» и датирует её 1962–1990 годами — это не совпадает с делением PM&M на периоды 1958–1976, 1977–1985 и 1986–1990. Цвет источники не называют.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "korona-i-shchitok-unterweissbach-bez-veb",
+      "name_ru": "Корона над щитком UNTERWEISSBACH без «VEB»",
+      "mark_type": "stamp",
+      "colors": [],
+      "motifs": [
+        "crown",
+        "shield"
+      ],
+      "year_from": 1977,
+      "year_to": 1985,
+      "confidence": "low",
+      "placement_ru": null,
+      "description_ru": "Марка позднего периода ГДР: тот же щиток в виде буквы U с отогнутыми «рожками» и надписью UNTER / WEISS / BACH в три строки, над ним корона, но мелкие буквы VEB из короны убраны. По сравнению с маркой 1958–1976 годов рисунок стал плотнее и чётче: жирные буквы, корона со сплошным ободом. От следующей марки (1986–1990) эта отличается тем, что под щитком нет года основания «18 82». Справочник PM&M отмечает также, что в 1980-е годы фабрика продавала нерасписанный брак сторонним мастерским, и на таких вещах встречаются другие, «студийные» марки.",
+      "dating_ru": "Отсутствие букв VEB при отсутствии года 1882 под щитком даёт, по PM&M, 1977–1985 годы. Важно отличить марку от раннего варианта 1953–1958 годов, тоже без VEB: помогают форма и декор предмета и сопутствующие надписи.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-046-07-07",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Used between 1977 and 1985, note the missing \"VEB\" in the crown."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-046-07-08",
+          "supports": [
+            "description"
+          ],
+          "quote": "During the 1980s the company sold undecorated seconds to studios and this is one of the resulting marks."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "список марок, «Unterweissbach Germany mark»",
+          "supports": [
+            "description"
+          ],
+          "quote": "Unterweissbach Germany 1962 - 1990 mark"
+        }
+      ],
+      "verification": "Годы 1977–1985 — только PM&M; TheOldStuff даёт для похожей марки с «Germany» иной срок, 1962–1990 (расхождение)."
+    },
+    {
+      "inscription_text": "UNTER WEISS BACH 18 82",
+      "inscription_translation_ru": "Унтервайсбах, 1882 (год основания)",
+      "inscription_translit": null,
+      "is_approximate": false,
+      "period_text": "1986–1990",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Источники расходятся. PM&M: 1986–1990. TheOldStuff подписывает марку такого же рисунка без «Made in GDR» теми же годами 1986–1990, а вариант с «Made in GDR» — 1958–1976. Оба источника вторичные, музейного подтверждения нет. Цвет — по снимку PM&M.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "korona-i-shchitok-unterweissbach-s-godom-1882",
+      "name_ru": "Корона над щитком UNTERWEISSBACH с годом 1882",
+      "mark_type": "stamp",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "crown",
+        "shield"
+      ],
+      "year_from": 1986,
+      "year_to": 1990,
+      "confidence": "low",
+      "placement_ru": null,
+      "description_ru": "Последняя марка народного предприятия. Рисунок прежний — корона над щитком в виде буквы U с надписью UNTER / WEISS / BACH, — но под щитком, по сторонам от его нижнего хвостика, появились цифры «18» и «82»: год основания фабрики Германом Йостом. Букв VEB в короне нет. Год основания и отличает эту марку от двух предыдущих. На снимке в справочнике PM&M марка зелёная; TheOldStuff показывает тёмную марку такого же рисунка с подписью «Made in GDR» под цифрами. Цифры 1882 сохранились и в марке, принятой после 1990 года, но там они стоят по сторонам буквы U вместо названия.",
+      "dating_ru": "Щиток с названием и годом «18 82» под ним — 1986–1990 годы по PM&M. Число 1882 — не дата изделия, а год основания фабрики. Если цифры стоят по бокам пустой буквы U, а названия в щитке нет — это уже марка после 1990 года.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-046-07-09",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Used between 1986 and 1990, note the included small founding year of \"1882\"."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "список марок, «1882 mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Unterweissbach 1882 mark used 1986 - 1990"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "список марок, «Made in GDR mark»",
+          "supports": [
+            "description"
+          ],
+          "quote": "Unterweissbach 1882 Made in GDR 1958 - 1976 mark"
+        }
+      ],
+      "verification": "1986–1990: PM&M и TheOldStuff («1882 mark») совпадают; для варианта с «Made in GDR» TheOldStuff даёт 1958–1976 — расхождение. Оба вторичные."
+    },
+    {
+      "inscription_text": "18 U 82",
+      "inscription_translation_ru": "Унтервайсбах, 1882 (год основания)",
+      "inscription_translit": null,
+      "is_approximate": false,
+      "period_text": "с 1990 года",
+      "fakes_ru": null,
+      "confusions_ru": "По рисунку повторяет марку Хайнца Шаубаха 1940–1958 годов: отличие только в том, что вместо букв H и S стоят цифры 18 и 82.",
+      "notes_ru": "«С 1990 года» — по PM&M и TheOldStuff, оба вторичные. Верхней границы источники не дают; используется ли марка сегодня объединением в Рудольштадте-Фолькштедте, по открытым источникам проверить не удалось. Цвет и способ нанесения — по снимкам.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "u-mezhdu-18-i-82-pod-koronoy",
+      "name_ru": "Буква U между цифрами 18 и 82 под короной",
+      "mark_type": "stamp",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1990,
+      "year_to": null,
+      "confidence": "low",
+      "placement_ru": null,
+      "description_ru": "Марка, принятая после объединения Германии, когда фабрика стала обществом Unterweißbacher Werkstätten für Porzellankunst GmbH. Она возвращается к рисунку времён Шаубаха: высокая буква U с завитками и хвостиком вниз под короной с крестом, только вместо инициалов H и S по сторонам стоят цифры «18» и «82» — год основания. Названия UNTERWEISSBACH в самой марке нет; в фирменном знаке под ней помещали полное название общества. На снимках марка синяя. После перехода фабрики к Porzellanfabrik Tettau на особых выпусках (справочник показывает рождественские 1992 и 1993 годов) ставили сдвоенные марки двух фабрик.",
+      "dating_ru": "Цифры 18 и 82 по бокам буквы U — признак изделия, сделанного не раньше 1990 года. Число 1882 — год основания фабрики, а не дата предмета. Марку легко принять за старую из-за сходства с маркой HS 1940–1958 годов: проверяйте, буквы или цифры стоят по сторонам U.",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-046-08-01",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Used since 1990, similar to the 1940s/1950s marks but with \"1882\" instead of \"HS\" flanking the \"U\"."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-046-08-03",
+          "supports": [
+            "description"
+          ],
+          "quote": "the factory used combo marks on special editions, here Christmas 1992."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "список марок, «1882 mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "1882 crown mark used from 1990"
+        }
+      ],
+      "verification": "«С 1990»: PM&M и TheOldStuff совпадают; оба вторичные, музейного подтверждения нет."
+    }
+  ],
+  "commons_candidates": []
+}
