@@ -5,6 +5,7 @@ import { getFactoryForEdit, listFactoryOptions, listSourceOptions } from "@/lib/
 import { addFactorySource, removeFactorySource } from "@/app/(admin)/admin/factories/actions";
 import { FactoryForm, FactoryHistory, FactoryRelations } from "@/components/admin/reference/FactoryPanels";
 import { SourceLinks } from "@/components/admin/reference/SourceLinks";
+import { adminPageGuard } from "@/lib/supabase/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +19,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default async function EditFactoryPage({ params }: { params: Promise<{ id: string }> }) {
+  if (!(await adminPageGuard())) return null;
   const { id } = await params;
   const factory = isUuid(id) ? await getFactoryForEdit(id) : null;
   if (!factory) notFound();

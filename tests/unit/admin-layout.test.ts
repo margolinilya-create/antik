@@ -4,7 +4,13 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 vi.mock("@/lib/supabase/auth", () => {
   const admin = { id: "u1", email: "owner@reliqua.test", role: "owner", full_name: null };
-  return { requireAdmin: async () => admin, getAdminUser: async () => admin };
+  return {
+    adminPageGuard: async () => admin,
+    getAdminUser: async () => admin,
+    getAdminGate: async () => ({ kind: "admin", admin }),
+    adminRequestPath: async () => "/admin",
+    loginHref: (n: string) => `/login?next=${n}`,
+  };
 });
 vi.mock("@/components/admin/AdminNav", () => ({ AdminNav: () => null }));
 vi.mock("@/app/(admin)/admin/actions", () => ({ signOut: async () => {} }));
@@ -13,6 +19,7 @@ vi.mock("next/link", () => ({
   default: (p: { href: string; children?: unknown }) =>
     createElement("a", { href: p.href, "data-next-link": "" }, p.children as never),
 }));
+vi.mock("@/components/admin/GateRetry", () => ({ GateRetry: () => null }));
 vi.mock("@/components/admin/AnalyticsGuard", () => ({
   AnalyticsGuard: () => createElement("i", { "data-guard": "" }),
 }));

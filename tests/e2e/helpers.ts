@@ -52,6 +52,9 @@ export async function scrollPastItemCta(page: Page): Promise<void> {
 /** Локальный владелец из supabase/seed.fixtures.sql — существует только в локальном стеке. */
 export const OWNER = { email: "owner@reliqua.test", password: "reliqua-local-only" } as const;
 
+/** Вошедший без роли админа (роль viewer) из supabase/seed.fixtures.sql — только локальный стек. */
+export const VIEWER = { email: "viewer@reliqua.test", password: "reliqua-local-only" } as const;
+
 export async function loginAsOwner(page: Page): Promise<void> {
   await page.goto("/login?next=/admin");
   await page.locator('input[name="email"]').fill(OWNER.email);

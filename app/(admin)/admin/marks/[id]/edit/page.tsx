@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireAdmin } from "@/lib/supabase/auth";
+import { adminPageGuard } from "@/lib/supabase/auth";
 import { isUuid } from "@/lib/admin/ids";
 import { indexReasons } from "@/lib/admin/reference";
 import {
@@ -26,7 +26,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default async function EditMarkPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireAdmin();
+  if (!(await adminPageGuard())) return null;
   const { id } = await params;
   const mark = isUuid(id) ? await getMarkForEdit(id) : null;
   if (!mark) notFound();

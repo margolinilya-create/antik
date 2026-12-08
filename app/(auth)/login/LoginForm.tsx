@@ -65,12 +65,17 @@ export function LoginForm() {
   return (
     <form onSubmit={onSubmit} className="mt-5 space-y-3">
       <div>
-        <label className="mb-1 block text-sm text-stone-600">Email</label>
-        <input name="email" type="email" required className={input} autoComplete="username" />
+        <label htmlFor="login-email" className="mb-1 block text-sm text-stone-600">
+          Email
+        </label>
+        <input id="login-email" name="email" type="email" required className={input} autoComplete="username" />
       </div>
       <div>
-        <label className="mb-1 block text-sm text-stone-600">Пароль</label>
+        <label htmlFor="login-password" className="mb-1 block text-sm text-stone-600">
+          Пароль
+        </label>
         <input
+          id="login-password"
           name="password"
           type="password"
           required

@@ -9,7 +9,7 @@ const TONES = {
   admin: {
     nav: "flex items-center justify-center gap-2 text-sm",
     link: "rounded-md border border-stone-300 bg-white px-3 py-1.5 text-stone-600 hover:border-stone-400 hover:text-stone-900",
-    info: "px-2 text-stone-500",
+    info: "px-2 text-stone-600",
   },
 } as const;
 

@@ -3,10 +3,12 @@ import { listAdminClues } from "@/lib/queries/admin-reference";
 import { CONFIDENCE, REFERENCE_STATUSES } from "@/lib/reference/vocab";
 import { formatYears } from "@/lib/reference/years";
 import { indexReasons } from "@/lib/admin/reference";
+import { adminPageGuard } from "@/lib/supabase/auth";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminCluesPage() {
+  if (!(await adminPageGuard())) return null;
   const clues = await listAdminClues();
   return (
     <div className="space-y-5">

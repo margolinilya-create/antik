@@ -21,7 +21,7 @@ import { updateItemImageShowsMark } from "@/app/(admin)/admin/items/marks-action
  * Per-image alt-text field. Saves on blur when changed. Ошибка — красная рамка и текст под полем;
  * введённое остаётся, и следующий уход с поля сохраняет снова.
  */
-function AltField({ id, alt }: { id: string; alt: string | null }) {
+function AltField({ id, alt, n }: { id: string; alt: string | null; n: number }) {
   const [value, setValue] = useState(alt ?? "");
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -49,6 +49,7 @@ function AltField({ id, alt }: { id: string; alt: string | null }) {
           }
         }}
         placeholder="alt-текст"
+        aria-label={`Описание фото ${n} (alt)`}
         title="Описание изображения (alt) — для SEO и доступности"
         className={`w-full rounded border px-1.5 py-0.5 text-[11px] outline-none focus:border-stone-500 ${
           error ? "border-red-700" : saved ? "border-green-400" : "border-stone-200"
@@ -160,7 +161,7 @@ export function ImageUploader({
 
   return (
     <div className="space-y-3">
-      <p className="text-xs text-stone-500">
+      <p className="text-xs text-stone-600">
         Обложка — первое фото. Стрелками меняйте порядок: фото, поставленное первым, становится обложкой.
       </p>
       <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
@@ -193,6 +194,7 @@ export function ImageUploader({
                     router.refresh();
                   }}
                   title="Левее"
+                  aria-label={`Фото ${i + 1} левее`}
                   className="inline-flex size-7 items-center justify-center rounded bg-white/85 text-xs text-stone-700 hover:bg-white disabled:opacity-30"
                 >
                   ←
@@ -206,6 +208,7 @@ export function ImageUploader({
                     router.refresh();
                   }}
                   title="Правее"
+                  aria-label={`Фото ${i + 1} правее`}
                   className="inline-flex size-7 items-center justify-center rounded bg-white/85 text-xs text-stone-700 hover:bg-white disabled:opacity-30"
                 >
                   →
@@ -221,14 +224,18 @@ export function ImageUploader({
                     if (res.error) setError(res.error);
                     else router.refresh();
                   }}
-                  className="text-stone-500 hover:text-stone-900"
+                  aria-label={`Сделать фото ${i + 1} обложкой`}
+                  className="text-stone-600 hover:text-stone-900"
                 >
                   Сделать обложкой
                 </button>
               )}
               <button
                 type="button"
+                aria-label={`Удалить фото ${i + 1}`}
                 onClick={async () => {
+                  // Удаление необратимо: строка и файл в хранилище уходят сразу (C-10).
+                  if (!confirm(`Удалить фото ${i + 1}? Файл удаляется из хранилища безвозвратно.`)) return;
                   setError(null);
                   const res = await deleteItemImage(img.id);
                   if (res.error) setError(res.error);
@@ -239,13 +246,15 @@ export function ImageUploader({
                 Удалить
               </button>
             </div>
-            <AltField id={img.id} alt={img.alt_ru} />
+            <AltField id={img.id} alt={img.alt_ru} n={i + 1} />
             <ShowsMarkField id={img.id} checked={Boolean(img.shows_mark)} />
           </div>
         ))}
       </div>
 
-      <label className="inline-block cursor-pointer rounded-md border border-dashed border-stone-400 px-4 py-2 text-sm text-stone-600 hover:bg-stone-50">
+      {/* Поле файла — sr-only, а не display:none: до него доходит Tab, Enter/пробел открывают выбор
+          файла, кольцо фокуса — на подписи (C-09). */}
+      <label className="relative inline-block cursor-pointer rounded-md border border-dashed border-stone-400 px-4 py-2 text-sm text-stone-600 hover:bg-stone-50 focus-within:ring-2 focus-within:ring-stone-900 focus-within:ring-offset-2">
         {busy ? `Загрузка… ${progress ?? ""}` : "+ Добавить фото"}
         <input
           type="file"
@@ -253,10 +262,10 @@ export function ImageUploader({
           multiple
           disabled={busy}
           onChange={onFiles}
-          className="hidden"
+          className="sr-only"
         />
       </label>
-      <p className="text-xs text-stone-500">
+      <p className="text-xs text-stone-600">
         До 25 МБ. Фото уменьшаются до 2560 px и сохраняются в WebP целиком, без обрезки.
       </p>
       {error && (

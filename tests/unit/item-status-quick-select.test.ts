@@ -38,7 +38,7 @@ afterEach(() => {
 describe("ItemStatusQuickSelect", () => {
   it("ошибка — список возвращается к прежнему статусу, текст ошибки виден, refresh", async () => {
     setItemStatus.mockResolvedValue({ error: "Не удалось сменить статус. Попробуйте ещё раз." });
-    act(() => root.render(createElement(ItemStatusQuickSelect, { id: ID, slug: "vaza", status: "in_stock" })));
+    act(() => root.render(createElement(ItemStatusQuickSelect, { id: ID, slug: "vaza", title: "Ваза", status: "in_stock" })));
     await choose("sold");
     expect(setItemStatus).toHaveBeenCalledWith(ID, "vaza", "sold");
     expect(select().value).toBe("in_stock");
@@ -50,7 +50,7 @@ describe("ItemStatusQuickSelect", () => {
 
   it("успех — новое значение остаётся, ошибки нет, refresh", async () => {
     setItemStatus.mockResolvedValue({ ok: true });
-    act(() => root.render(createElement(ItemStatusQuickSelect, { id: ID, slug: "vaza", status: "in_stock" })));
+    act(() => root.render(createElement(ItemStatusQuickSelect, { id: ID, slug: "vaza", title: "Ваза", status: "in_stock" })));
     await choose("reserved");
     expect(select().value).toBe("reserved");
     expect(host.querySelector('[role="alert"]')).toBeNull();
@@ -61,7 +61,7 @@ describe("ItemStatusQuickSelect", () => {
     setItemStatus
       .mockResolvedValueOnce({ error: "Предмет не найден — обновите страницу." })
       .mockResolvedValueOnce({ ok: true });
-    act(() => root.render(createElement(ItemStatusQuickSelect, { id: ID, slug: "vaza", status: "draft" })));
+    act(() => root.render(createElement(ItemStatusQuickSelect, { id: ID, slug: "vaza", title: "Ваза", status: "draft" })));
     await choose("in_stock");
     expect(host.querySelector('[role="alert"]')).not.toBeNull();
     await choose("in_stock");

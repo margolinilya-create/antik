@@ -8,6 +8,7 @@ import { CONFIDENCE, REFERENCE_STATUSES } from "@/lib/reference/vocab";
 import { formatYears } from "@/lib/reference/years";
 import { indexReasons } from "@/lib/admin/reference";
 import { formatDateMsk } from "@/lib/format";
+import { adminPageGuard } from "@/lib/supabase/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +19,7 @@ export default async function AdminMarksPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  if (!(await adminPageGuard())) return null;
   const sp = await searchParams;
   const s = (k: string) => (typeof sp[k] === "string" && sp[k] !== "" ? (sp[k] as string) : undefined);
   const filters = { q: s("q"), maker: s("maker"), country: s("country"), status: s("status"), confidence: s("confidence") };

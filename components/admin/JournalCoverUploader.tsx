@@ -50,22 +50,23 @@ export function JournalCoverUploader({ postId, coverPath }: { postId: string; co
           <Image src={imageUrl(coverPath, { width: 800 })} alt="" fill sizes="448px" className="object-contain" />
         </div>
       ) : (
-        <p className="text-sm text-stone-500">
+        <p className="text-sm text-stone-600">
           Своей обложки нет — на сайте подобранная обложка темы или спокойная плашка.
         </p>
       )}
       <div className="flex items-center gap-3">
-        <label className="inline-block cursor-pointer rounded-md border border-dashed border-stone-400 px-4 py-2 text-sm text-stone-600 hover:bg-stone-50">
+        {/* sr-only, а не display:none: поле доступно с клавиатуры, фокус виден на подписи (C-09). */}
+        <label className="relative inline-block cursor-pointer rounded-md border border-dashed border-stone-400 px-4 py-2 text-sm text-stone-600 hover:bg-stone-50 focus-within:ring-2 focus-within:ring-stone-900 focus-within:ring-offset-2">
           {busy ? "Загрузка…" : coverPath ? "Заменить обложку" : "+ Загрузить обложку"}
-          <input type="file" accept="image/*" disabled={busy} onChange={onFile} className="hidden" />
+          <input type="file" accept="image/*" disabled={busy} onChange={onFile} className="sr-only" />
         </label>
         {coverPath && (
-          <button type="button" onClick={remove} className="text-sm text-red-500 hover:text-red-700">
+          <button type="button" onClick={remove} className="text-sm text-red-700 hover:text-red-900">
             Убрать
           </button>
         )}
       </div>
-      {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
+      {error && <p className="text-sm text-red-700" role="alert">{error}</p>}
     </div>
   );
 }

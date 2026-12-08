@@ -35,6 +35,7 @@ vi.mock("@/components/admin/InquiryReservation", () => ({
 vi.mock("@/components/admin/InquiryNote", () => ({ InquiryNote: () => null }));
 vi.mock("@/lib/supabase/auth", () => ({
   getAdminUser: async () => ({ id: "u1", email: null, role: "owner", full_name: null }),
+  adminPageGuard: async () => ({ id: "u1", email: null, role: "owner", full_name: null }),
 }));
 vi.mock("next/link", () => ({
   default: (p: { href: string; children?: unknown }) => createElement("a", { href: p.href }, p.children as never),
@@ -145,7 +146,7 @@ describe("предметы заявки", () => {
     const { rows } = await listInquiries();
     expect(rows.map((r) => r.linked_items)).toEqual([
       [],
-      [{ id: "i1", slug: "vaza", title_ru: "Ваза", status: "reserved", reserved_here: true }],
+      [{ id: "i1", slug: "vaza", title_ru: "Ваза", status: "reserved", reserved_here: true, sold_here: false }],
     ]);
   });
 

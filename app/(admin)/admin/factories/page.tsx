@@ -2,10 +2,12 @@ import Link from "next/link";
 import { listAdminFactories } from "@/lib/queries/admin-reference";
 import { countryByCode } from "@/lib/reference/countries";
 import { MAKER_KINDS, REFERENCE_STATUSES } from "@/lib/reference/vocab";
+import { adminPageGuard } from "@/lib/supabase/auth";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminFactoriesPage() {
+  if (!(await adminPageGuard())) return null;
   const factories = await listAdminFactories();
   return (
     <div className="space-y-5">

@@ -6,7 +6,7 @@ const styles: Record<ItemStatus, string> = {
   in_stock: "bg-green-100 text-green-700",
   reserved: "bg-amber-100 text-amber-700",
   sold: "bg-stone-800 text-white",
-  archived: "bg-stone-200 text-stone-500",
+  archived: "bg-stone-200 text-stone-600",
 };
 
 export function StatusBadge({ status }: { status: ItemStatus }) {

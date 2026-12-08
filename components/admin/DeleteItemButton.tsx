@@ -13,7 +13,7 @@ export function DeleteItemButton({ id }: { id: string }) {
       <button
         type="button"
         onClick={() => setConfirming(true)}
-        className="rounded-md border border-red-300 bg-white px-4 py-2 text-sm text-red-600 hover:bg-red-100"
+        className="rounded-md border border-red-300 bg-white px-4 py-2 text-sm text-red-700 hover:bg-red-100"
       >
         Удалить черновик
       </button>
@@ -44,7 +44,7 @@ export function DeleteItemButton({ id }: { id: string }) {
         <button
           type="button"
           onClick={() => setConfirming(false)}
-          className="text-sm text-stone-500 hover:text-stone-900"
+          className="text-sm text-stone-600 hover:text-stone-900"
         >
           Отмена
         </button>

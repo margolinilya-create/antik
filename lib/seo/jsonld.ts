@@ -79,8 +79,6 @@ export function buildBrandJsonLd(maker: {
   slug: string;
   name_ru: string;
   name_en: string | null;
-  country?: string | null;
-  founded?: string | null;
   bio_ru: string | null;
   seo_description: string | null;
 }) {

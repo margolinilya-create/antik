@@ -6,6 +6,7 @@ import { getClueForEdit, listSourceOptions } from "@/lib/queries/admin-reference
 import { addClueSource, removeClueSource } from "@/app/(admin)/admin/clues/actions";
 import { ClueForm, ClueStatus } from "@/components/admin/reference/ClueForm";
 import { SourceLinks } from "@/components/admin/reference/SourceLinks";
+import { adminPageGuard } from "@/lib/supabase/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +20,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default async function EditCluePage({ params }: { params: Promise<{ id: string }> }) {
+  if (!(await adminPageGuard())) return null;
   const { id } = await params;
   const clue = isUuid(id) ? await getClueForEdit(id) : null;
   if (!clue) notFound();

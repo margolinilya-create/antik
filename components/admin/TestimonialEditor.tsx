@@ -7,7 +7,7 @@ import type { AdminTestimonial } from "@/lib/queries/admin";
 
 const input =
   "w-full rounded-md border border-stone-300 px-2 py-1 text-sm outline-none focus:border-stone-500";
-const lbl = "block text-[11px] uppercase tracking-wide text-stone-400";
+const lbl = "block text-[11px] uppercase tracking-wide text-stone-600";
 
 function Row({ row }: { row: AdminTestimonial }) {
   const router = useRouter();
@@ -138,12 +138,12 @@ function Row({ row }: { row: AdminTestimonial }) {
           type="button"
           onClick={remove}
           disabled={pending}
-          className="rounded-md px-2 py-1 text-xs text-red-600 hover:text-red-800 disabled:opacity-50"
+          className="rounded-md px-2 py-1 text-xs text-red-700 hover:text-red-800 disabled:opacity-50"
         >
           Удалить
         </button>
         {err && (
-          <span role="alert" className="text-xs text-red-600">
+          <span role="alert" className="text-xs text-red-700">
             {err}
           </span>
         )}
@@ -155,7 +155,7 @@ function Row({ row }: { row: AdminTestimonial }) {
 
 export function TestimonialEditor({ rows }: { rows: AdminTestimonial[] }) {
   if (rows.length === 0) {
-    return <p className="text-sm text-stone-400">Отзывов пока нет.</p>;
+    return <p className="text-sm text-stone-600">Отзывов пока нет.</p>;
   }
   return (
     <ul className="space-y-3">

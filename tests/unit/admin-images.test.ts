@@ -277,7 +277,7 @@ describe("deleteItemImage — сначала строка, потом файл",
   it.each([
     ["ошибка Storage", { data: null, error: { message: "boom" } }],
     ["пустой ответ (файл не виден — нет SELECT-политики)", { data: [], error: null }],
-  ])("%s — в лог с путём, владельцу — «фото снято, файл не удалён»", async (_n, result) => {
+  ])("%s — в лог без пути, владельцу — «фото снято, файл не удалён»", async (_n, result) => {
     rowThen({ data: null, error: null, count: 1 } as never);
     db.result = { data: null, error: null };
     storage.remove = result;
@@ -287,7 +287,8 @@ describe("deleteItemImage — сначала строка, потом файл",
     expect(res.error).toMatch(/файл не удалось удалить из хранилища/);
     expect(logError).toHaveBeenCalledWith(
       expect.anything(),
-      expect.objectContaining({ scope: "deleteItemImage", paths: [PATH] }),
+      // Без путей и id (CLAUDE.md §9): scope, код и число файлов.
+      expect.objectContaining({ scope: "deleteItemImage", count: 1, removed: 0 }),
     );
   });
 });
@@ -318,15 +319,16 @@ describe("deleteDraftItem — файлы черновика", () => {
     expect(logError).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ scope: "deleteDraftItem" }));
   });
 
-  it("удаление вернуло пусто — в лог с путями", async () => {
+  it("удаление вернуло пусто — в лог без путей", async () => {
     draft();
     storage.list = { data: [{ name: "a.webp" }], error: null };
     storage.remove = { data: [], error: null };
     await deleteDraftItem(ID);
     expect(logError).toHaveBeenCalledWith(
       expect.anything(),
-      expect.objectContaining({ scope: "deleteDraftItem", paths: [`items/${ID}/a.webp`] }),
+      expect.objectContaining({ scope: "deleteDraftItem", count: 1, removed: 0 }),
     );
+    expect(JSON.stringify(logError.mock.calls)).not.toContain(ID);
   });
 });
 

@@ -4,6 +4,7 @@ import { countPages, pageHref, parsePage } from "@/lib/pagination";
 import { Pagination } from "@/components/ui/Pagination";
 import { SOURCE_KINDS, SOURCE_RELIABILITY } from "@/lib/reference/vocab";
 import { SourceEditor } from "@/components/admin/reference/SourceEditor";
+import { adminPageGuard } from "@/lib/supabase/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +13,7 @@ export default async function AdminSourcesPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  if (!(await adminPageGuard())) return null;
   const sp = await searchParams;
   const q = typeof sp.q === "string" && sp.q.trim() !== "" ? sp.q : undefined;
   const filters = { q };

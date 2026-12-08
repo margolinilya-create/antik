@@ -8,7 +8,7 @@ import { renderToStaticMarkup } from "react-dom/server";
  * публикации в будущем — на 404.
  */
 const data = vi.hoisted(() => ({ item: null as unknown, post: null as unknown }));
-vi.mock("@/lib/supabase/auth", () => ({ requireAdmin: async () => ({ id: "u1", role: "owner" }) }));
+vi.mock("@/lib/supabase/auth", () => ({ adminPageGuard: async () => ({ id: "u1", role: "owner" }) }));
 vi.mock("@/lib/queries/admin", () => ({
   getItemForEdit: async () => data.item,
   getTaxonomyOptions: async () => ({ categories: [], eras: [], makers: [], materials: [], techniques: [] }),

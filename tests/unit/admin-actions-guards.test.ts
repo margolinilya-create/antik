@@ -92,6 +92,8 @@ describe("updateInquiryStatus", () => {
   });
 
   it.each(["won", "lost"])("«%s» при активном резерве — отказ с подсказкой", async (status) => {
+    // «Отказ» сначала проверяет продажу по заявке (C-18): её нет; затем активный резерв — есть.
+    if (status === "lost") db.queue.item_reservations = [{ data: [], error: null }];
     db.byTable.item_reservations = { data: [{ id: "r1" }], error: null };
     const res = await updateInquiryStatus(ID, status);
     expect(res.error).toBe("У заявки активный резерв — нажмите «Продано» или «Снять резерв».");
@@ -105,10 +107,11 @@ describe("updateInquiryStatus", () => {
     expect(updated()).toEqual({ status: "won" });
   });
 
-  it("«В работе» не смотрит на резерв", async () => {
+  it("«В работе» не смотрит на активный резерв — только на продажу по заявке (C-18)", async () => {
+    db.byTable.item_reservations = { data: [], error: null };
     db.byTable.inquiries = { data: null, error: null, count: 1 };
     expect(await updateInquiryStatus(ID, "in_progress")).toEqual({ ok: true });
-    expect(tables).toEqual(["inquiries"]);
+    expect(tables).toEqual(["item_reservations", "inquiries"]);
   });
 });
 
@@ -437,10 +440,11 @@ describe("адрес (slug) справочника — общее правило
   it("создание: адрес нормализуется, пустой — из названия, название без букв — ошибка", async () => {
     db.byTable.techniques = { data: null, error: null };
     expect(await createTaxonomyTerm("techniques", { name_ru: "Чеканка", slug: "a/../b" })).toEqual({ ok: true });
-    expect(methodArgs("insert")?.[0]).toEqual({ name_ru: "Чеканка", slug: "a-b" });
+    // sort_order: новая запись — последней (C-11); справочник здесь пуст.
+    expect(methodArgs("insert")?.[0]).toEqual({ name_ru: "Чеканка", slug: "a-b", sort_order: 0 });
     calls.length = 0;
     expect(await createTaxonomyTerm("techniques", { name_ru: "Чеканка" })).toEqual({ ok: true });
-    expect(methodArgs("insert")?.[0]).toEqual({ name_ru: "Чеканка", slug: "chekanka" });
+    expect(methodArgs("insert")?.[0]).toEqual({ name_ru: "Чеканка", slug: "chekanka", sort_order: 0 });
     calls.length = 0;
     expect(await createTaxonomyTerm("techniques", { name_ru: "— —" })).toEqual({
       error: "Адрес (slug): только латинские буквы, цифры и дефисы",
@@ -450,11 +454,15 @@ describe("адрес (slug) справочника — общее правило
 });
 
 describe("createTaxonomyTerm — настоящая причина", () => {
-  const create = () => createTaxonomyTerm("techniques", { name_ru: "Чеканка" });
+  // Первый запрос — наибольший sort_order справочника (новая запись — последней), он удачен.
+  const create = () => {
+    db.queue.techniques = [{ data: [], error: null }];
+    return createTaxonomyTerm("techniques", { name_ru: "Чеканка" });
+  };
 
-  it("23505 — адрес занят, без лога", async () => {
+  it("23505 — такое значение уже есть (в форме добавления поля адреса нет), без лога", async () => {
     db.byTable.techniques = { data: null, error: { code: "23505" } };
-    expect(await create()).toEqual({ error: "Такой адрес (slug) уже занят — укажите другой." });
+    expect(await create()).toEqual({ error: "Такое значение уже есть: «Чеканка»." });
     expect(logError).not.toHaveBeenCalled();
   });
 

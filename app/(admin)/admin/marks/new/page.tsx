@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { requireAdmin } from "@/lib/supabase/auth";
+import { adminPageGuard } from "@/lib/supabase/auth";
 import { listFactoryOptions } from "@/lib/queries/admin-reference";
 import { MarkForm } from "@/components/admin/reference/MarkForm";
 
 export const dynamic = "force-dynamic";
 
 export default async function NewMarkPage() {
-  await requireAdmin();
+  if (!(await adminPageGuard())) return null;
   const factories = await listFactoryOptions();
   return (
     <div className="space-y-6">

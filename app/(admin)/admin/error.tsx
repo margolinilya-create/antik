@@ -1,5 +1,7 @@
 "use client";
 
+import { LoadErrorBox } from "@/components/admin/LoadErrorBox";
+
 /**
  * Экран ошибки админки: чтение из БД упало (`QueryError`, CLAUDE.md §8, §10). Граница стоит под
  * `admin/layout.tsx`, поэтому меню админки остаётся на месте. Ни сообщения ошибки, ни digest не
@@ -8,11 +10,7 @@
  */
 export default function AdminError({ retry }: { error: unknown; retry: () => void; reset?: () => void }) {
   return (
-    <div role="alert" className="mx-auto max-w-xl rounded-lg border border-red-200 bg-white p-6">
-      <h1 className="text-lg font-semibold text-stone-900">Не удалось загрузить данные</h1>
-      <p className="mt-2 text-sm text-stone-600">
-        Сервер базы данных не ответил. Данные не потеряны — попробуйте ещё раз.
-      </p>
+    <LoadErrorBox>
       <button
         type="button"
         onClick={() => retry()}
@@ -20,6 +18,6 @@ export default function AdminError({ retry }: { error: unknown; retry: () => voi
       >
         Повторить
       </button>
-    </div>
+    </LoadErrorBox>
   );
 }

@@ -138,7 +138,8 @@ describe("buildProductJsonLd", () => {
 
 describe("buildBrandJsonLd", () => {
   it("Brand с именем и адресом; без foundingDate и areaServed (их нет у Brand / неверная семантика)", () => {
-    const ld = buildBrandJsonLd({
+    // Строка мастера целиком (как на странице мастера): страна и год в ней есть, в Brand — нет.
+    const maker = {
       slug: "faberge",
       name_ru: "Фаберже",
       name_en: "Fabergé",
@@ -146,7 +147,8 @@ describe("buildBrandJsonLd", () => {
       founded: "1842",
       bio_ru: "история",
       seo_description: "описание",
-    }) as Record<string, any>;
+    };
+    const ld = buildBrandJsonLd(maker) as Record<string, any>;
     expect(ld["@type"]).toBe("Brand");
     expect(ld.name).toBe("Фаберже");
     expect(ld.url).toContain("/maker/faberge");

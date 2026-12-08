@@ -51,6 +51,8 @@ async function chooseFile() {
 }
 
 beforeEach(() => {
+  // Удаление фото спрашивает подтверждение (C-10): здесь владелец отвечает «ОК».
+  window.confirm = () => true;
   host = document.createElement("div");
   document.body.appendChild(host);
   root = createRoot(host);

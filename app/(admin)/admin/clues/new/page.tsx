@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { ClueForm } from "@/components/admin/reference/ClueForm";
+import { adminPageGuard } from "@/lib/supabase/auth";
 
 export const dynamic = "force-dynamic";
 
-export default function NewCluePage() {
+export default async function NewCluePage() {
+  if (!(await adminPageGuard())) return null;
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3">
