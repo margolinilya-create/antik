@@ -262,6 +262,16 @@
    "reliability": "authoritative"
   },
   {
+   "key": "rijks",
+   "title": "Koffiekan met bloemen (koffieservies), objectnummer BK-1981-13-B, Pirkenhammer, ca. 1935",
+   "author": null,
+   "year": null,
+   "publisher": "Rijksmuseum, Amsterdam",
+   "url": "https://id.rijksmuseum.nl/200413948",
+   "kind": "museum",
+   "reliability": "authoritative"
+  },
+  {
    "key": "pmm_epiag",
    "title": "PM&M: Related / Bohemia / Altrohlau (Stará Role) — ÖPIAG / EPIAG",
    "author": "C. S. Marshall",
@@ -773,14 +783,32 @@
    "is_approximate": false,
    "period_text": "межвоенные годы",
    "confidence": "medium",
-   "placement_ru": null,
-   "description_ru": "Марка завода в Бржезовой (нем. Пиркенхаммер), бывшей фабрики Fischer & Mieg. Под рукописным «Epiag» в овальном росчерке — два скрещённых горных молотка, над их перекрестием небольшая корона; слово «PIRKEN HAMMER» разделено эмблемой надвое, ниже в две строки «Made in Czechoslovakia». Скрещённые молотки — давний знак Пиркенхаммера, который завод ставил и до объединения; в EPIAG к нему добавили общее имя. Существует сокращённый вариант без названия завода: «Epiag», корона с молотками и «Czechoslovakia» дугой внизу. На опубликованных образцах печать зелёная. От марок других заводов EPIAG эту отличают молотки, от собственных марок Пиркенхаммера тех же лет — слово «Epiag».",
-   "dating_ru": "Марку с «Epiag», молотками и «Made in Czechoslovakia» относят к 1920–1938 годам. Те же молотки без слова «Epiag» завод ставил в 1918–1938 годах и на самостоятельных марках, поэтому решает наличие общего имени. После 1945 года знак «Epiag Pirkenhammer» продолжали регистрировать национализированные предприятия, так что слово «Epiag» само по себе довоенного происхождения не доказывает — смотреть нужно на написание страны.",
+   "placement_ru": "На нижней стороне предмета: так марка описана на кофейнике из собрания Рейксмюсеума.",
+   "description_ru": "Марка завода в Бржезовой (нем. Пиркенхаммер), бывшей фабрики Fischer & Mieg. Под рукописным «Epiag» в овальном росчерке — два скрещённых горных молотка, над их перекрестием небольшая корона; слово «PIRKEN HAMMER» разделено эмблемой надвое, ниже в две строки «Made in Czechoslovakia». Скрещённые молотки — давний знак Пиркенхаммера, который завод ставил и до объединения; в EPIAG к нему добавили общее имя. Существует сокращённый вариант без названия завода: «Epiag», корона с молотками и «Czechoslovakia» дугой внизу. Печать зелёная: зелёным штемпелем марка поставлена и на кофейном сервизе около 1935 года из собрания Рейксмюсеума, где рядом красной краской от руки написан номер декора. От марок других заводов EPIAG эту отличают молотки, от собственных марок Пиркенхаммера тех же лет — слово «Epiag».",
+   "dating_ru": "Марку с «Epiag», молотками и «Made in Czechoslovakia» относят к 1920–1938 годам; сервиз с такой маркой в Рейксмюсеуме датирован временем около 1935 года. Те же молотки без слова «Epiag» завод ставил в 1918–1938 годах и на самостоятельных марках, поэтому решает наличие общего имени. После 1945 года знак «Epiag Pirkenhammer» продолжали регистрировать национализированные предприятия, так что слово «Epiag» само по себе довоенного происхождения не доказывает — смотреть нужно на написание страны.",
    "fakes_ru": null,
    "confusions_ru": null,
-   "notes_ru": "TheOldStuff: 1920–1938 (оба варианта); Antik Praha: «Epiag 1918–1938». Конец периода совпадает; начало расходится на два года, но название EPIAG появилось только в 1920 году (PM&M, Kovels), поэтому взято 1920. О дате вхождения завода в объединение источники тоже расходятся: 1918 (PM&M, TheOldStuff) или 1919 (Antik Praha). Архив в Пльзени хранит дела о продлении знаков «Epiag Pirkenhammer, Epiag Pirken-Hammer» за 1958–1987 годы. Цвет — по фотографиям на TheOldStuff.",
+   "notes_ru": "TheOldStuff: 1920–1938 (оба варианта); Antik Praha: «Epiag 1918–1938». Конец периода совпадает; начало расходится на два года, но название EPIAG появилось только в 1920 году (PM&M, Kovels), поэтому взято 1920. О дате вхождения завода в объединение источники тоже расходятся: 1918 (PM&M, TheOldStuff) или 1919 (Antik Praha). Архив в Пльзени хранит дела о продлении знаков «Epiag Pirkenhammer, Epiag Pirken-Hammer» за 1958–1987 годы. Зелёный цвет и место марки подтверждает Рейксмюсеум (сервиз BK-1981-13, около 1935); в его описании страна прочитана как «CECHOSLOW», а название в одном из полей — как «(D)EPIAG», то есть музейный экземпляр может нести вариант надписи, отличный от «Made in Czechoslovakia». Годы марки музей не называет, поэтому достоверность остаётся средней.",
    "sort_order": 50,
    "sources": [
+    {
+     "source": "rijks",
+     "locator": "поле «Opschriften / Merken»",
+     "supports": [
+      "inscription",
+      "placement",
+      "description"
+     ],
+     "quote": "merk, onderzijde, gestempeld, geschilderd: ‘gekruiste hamers met kroon/ EPIAG PIRKENHAMMER CECHOSLOW/ 5857’ merk en tekst gestempeld in groen, 5857 geschilderd in rood"
+    },
+    {
+     "source": "rijks",
+     "locator": "поле «Datering»",
+     "supports": [
+      "dating"
+     ],
+     "quote": "ca. 1935"
+    },
     {
      "source": "tos_pirk",
      "locator": "галерея марок, подпись к «Epiag Pirkenhammer mark»",
@@ -849,7 +877,7 @@
     }
    ],
    "clues": [],
-   "verification": "Сборщик: TheOldStuff (1920–1938) и Antik Praha (1918–1938) — конец совпал, начало расходится; принято 1920 по дате появления названия EPIAG. Источники вторичные, но независимые.",
+   "verification": "Сборщик: TheOldStuff (1920–1938) и Antik Praha (1918–1938) — конец совпал, начало расходится; принято 1920 по дате появления названия EPIAG. Источники вторичные, но независимые; музейный экземпляр Рейксмюсеума (около 1935) укладывается в этот интервал.",
    "outside_active_years": null
   },
   {
@@ -1378,5 +1406,20 @@
    "outside_active_years": "Объединение EPIAG существовало в 1918–1945 годах и после войны было национализировано; имя Epiag как товарный знак продолжали использовать заводы-наследники (архивные дела о знаках Epiag DF, Epiag Loket, Epiag Pirkenhammer, Epiag Royal за 1946–1987 годы, предприятие EPIAG – Porcelán Dalovice с 1990 года, EPIAG Lofida с 2002 года). Эта марка — поздняя марка завода в Даловице."
   }
  ],
- "commons_candidates": []
+ "commons_candidates": [
+  {
+   "mark_slug": "epiag-ruka-s-mechom-loket",
+   "file_page_url": "https://commons.wikimedia.org/wiki/File:EPIAG-Marke.jpg",
+   "author": "SchiDD",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "mark_slug": "epiag-df-porcelaine-fine-de-boheme-carlsbad",
+   "file_page_url": "https://commons.wikimedia.org/wiki/File:2026.08.01_EPIAG_Porcelain_Mark_Flea_market_in_Minsk_Belarus.jpg",
+   "author": "Agbarto",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ]
 }

@@ -1,0 +1,1172 @@
+{
+  "maker": {
+    "slug": "haas-czjzek",
+    "name_ru": "Шлаггенвальд (Haas & Czjzek)",
+    "name_original": "Porzellanfabrik Schlaggenwald: Lippert & Haas; August Haas; с 1867 — Haas & Czjzek; после 1945 — Slavkovský porcelán",
+    "kind": "factory",
+    "country_code": "CZ",
+    "city": "Горни-Славков (Шлаггенвальд)",
+    "active_from": 1792,
+    "active_to": 2011
+  },
+  "history_ru": "## Первая фарфоровая мануфактура Богемии\nМануфактура в Шлаггенвальде (ныне Горни-Славков, Карловарский край Чехии) возникла в 1792 году; чешские источники называют её первой фарфоровой мануфактурой в чешских землях. У её истоков стояли местный торговец Иоганн Георг Паулус и технолог Иоганн Георг Ройман. Ранние изделия — посуда и головки курительных трубок — были невысокого качества, а разрешения на выпуск фарфора власти долго не давали: производство, способное соперничать с венским, монархии было не нужно. В 1800 году основатели продали предприятие Луизе Софии Грайнер.\n\n## Липперт и Хаас\nВ 1808 году дело перешло к зятю Грайнер, славковскому врачу Иоганну Георгу Липперту, который взял в компаньоны горного мастера Венцеля Хааса. В 1812 году Липперт получил личное разрешение на производство фарфора; тогда на мануфактуре работал 21 человек. Качество массы и росписи выросло настолько, что 1820–1840 годы считаются временем наибольшего расцвета Шлаггенвальда. В 1830 году место умершего Венцеля Хааса занял его сын Август Эвзебий Хаас. После смерти Липперта в 1843 году он руководил фабрикой один, если не считать четырёх лет, когда в управлении участвовал зять Липперта Й. Мёлинг. В 1840-х годах фабрика занимала уже десять строений, на ней работало около 200 человек; применялись печать с медных досок и кобальтовый декор.\n\n## Haas & Czjzek\nВ 1867 году фирму возглавили сын Августа Георг Хаас и его племянник Иоганн (Ганс) Чижек — отсюда название Haas & Czjzek. Новые владельцы сузили ассортимент и перешли к большим сериям. Вскоре они купили фарфоровую фабрику Портгейма в Ходове (Chodau): местный источник называет 1871 год, справочники марок — 1872-й. С этого времени у фирмы было две фабрики и около тысячи рабочих; изделия Ходова несут собственные марки с буквой C или словом Chodau, и в этом справочнике они к Шлаггенвальду не отнесены. В 1920-е годы правление фирмы переехало из Вены в Горни-Славков, выпуск доходил до 200 тонн изделий в месяц. В 1930-е годы фирма потеряла рынки сбыта, а затем пострадала от пожара.\n\n## После 1945 года\n24 октября 1945 года фабрика была национализирована; в социалистические годы она работала как национальное предприятие Slavkovský porcelán, а с 1958 года входила в объединение Karlovarský porcelán. В 1991 году была основана новая компания Haas a Czjzek, вернувшая историческое имя. В 2009 году её купил новый владелец, который в 2011 году из-за нехватки заказов закрыл производство в Горни-Славкове; аннотация Моравской галереи относит банкротство к 2012 году. Марка Haas & Czjzek после этого продолжает использоваться уже не в Славкове.",
+  "history_sources": [
+    {
+      "source": "sokolov_vychod",
+      "locator": "первый абзац",
+      "supports": [
+        "history"
+      ],
+      "quote": "Porcelánka Haas a Czjzek v Horním Slavkově je první manufakturou založenou v českých zemích. U jejího zrodu v roce 1792 stál slavkovský obchodník Johann Georg Paulus a technolog Johann Georg Reumann."
+    },
+    {
+      "source": "sokolov_vychod",
+      "locator": "первый абзац, о ранних изделиях",
+      "supports": [
+        "history"
+      ],
+      "quote": "První výrobky nebyly příliš kvalitní – jednalo se o nádobí a hlavičky dýmek."
+    },
+    {
+      "source": "antikpraha",
+      "locator": "первый абзац текста",
+      "supports": [
+        "history"
+      ],
+      "quote": "Její založení se datuje do roku 1792, přičemž privilegia k výrobě porcelánu se jí dostává až o dvacet let později"
+    },
+    {
+      "source": "antikpraha",
+      "locator": "второй абзац текста",
+      "supports": [
+        "history"
+      ],
+      "quote": "je odkoupena v roce 1800 Louisou Sophií Greinerovou a jejími dětmi Moritzem a Friederikou."
+    },
+    {
+      "source": "sokolov_vychod",
+      "locator": "первый абзац, 1808 год",
+      "supports": [
+        "history"
+      ],
+      "quote": "teprve po její smrti v roce 1808 podíl koupil její zeť, slavkovský lékař Johann Georg Lippert, jenž se spojil s důlním mistrem Wenzelem Haasem."
+    },
+    {
+      "source": "sokolov_vychod",
+      "locator": "первый абзац, 1812 год",
+      "supports": [
+        "history"
+      ],
+      "quote": "roku 1812 získal osobní oprávnění k výrobě porcelánu. V tomto roce výrobu zajišťovalo 21 zaměstnanců ve dvou dvoupatrových budovách."
+    },
+    {
+      "source": "sokolov_vychod",
+      "locator": "первый абзац, расцвет",
+      "supports": [
+        "history"
+      ],
+      "quote": "mezi lety 1820 – 1840 zažila manufaktura největší rozmach a slávu."
+    },
+    {
+      "source": "sokolov_vychod",
+      "locator": "первый абзац, 1830 и 1843 годы",
+      "supports": [
+        "history"
+      ],
+      "quote": "Po smrti Wenzela Haase se stal roku 1830 podílníkem firmy jeho syn August Eusebius Haas, po smrti J. G. Lipperta v r. 1843 vedl továrnu sám, kromě čtyřletého období, kdy se na řízení podílel jeho zeť J. Möhling."
+    },
+    {
+      "source": "sokolov_vychod",
+      "locator": "первый абзац, 1840-е годы",
+      "supports": [
+        "history"
+      ],
+      "quote": "Ve 40. letech 19. století již továrna vyrábí v deseti objektech za pomoci 200 zaměstnanců. Používají se měditiskové dekorace, tisk černých kontur, rozvíjí se zdobení kobaltem."
+    },
+    {
+      "source": "sokolov_vychod",
+      "locator": "второй абзац, 1867 и 1871 годы",
+      "supports": [
+        "history"
+      ],
+      "quote": "V roce 1867 se vedení firmy ujímají syn Augusta Eusebia Haase Georg a synovec Hans Cžjžek. Roku 1871 společníci kupují Portheimovu porcelánku v Chodově a firma Haas & Cžjžek se s 1000 zaměstnanců stává jednou z největších."
+    },
+    {
+      "source": "antikpraha",
+      "locator": "цитата из книги Зденека Кнапека",
+      "supports": [
+        "history"
+      ],
+      "quote": "Zúžil se sortiment a započala výroba velkých sérií stejného zboží."
+    },
+    {
+      "source": "steinmarks",
+      "locator": "исторический очерк, о покупке Ходова",
+      "supports": [
+        "history"
+      ],
+      "quote": "purchased the old Portheim und Sohne factory, at Chodau, Bohemia, Austro-Hungarian Empire."
+    },
+    {
+      "source": "graesse1919",
+      "locator": "с. 219, таблица «19.—20. Jahrhundert», Chodau, № 2 (марка C с подписью)",
+      "supports": [
+        "history"
+      ],
+      "quote": "Haas & Czizek"
+    },
+    {
+      "source": "sokolov_vychod",
+      "locator": "четвёртый абзац, 1920-е годы",
+      "supports": [
+        "history"
+      ],
+      "quote": "Centrála firmy je přemístěna z Vídně do Horního Slavkova, je postavena moderní železobetonová budova, jednotlivé části továrny jsou propojeny řetězovou dráhou. Produkce v té době dosahuje 200 tun výrobků měsíčně."
+    },
+    {
+      "source": "sokolov_vychod",
+      "locator": "четвёртый абзац, 1930-е годы",
+      "supports": [
+        "history"
+      ],
+      "quote": "Na začátku 30. let začíná úpadek firmy, způsobený mimo jiné ztrátou odbytišť."
+    },
+    {
+      "source": "steinmarks",
+      "locator": "исторический очерк, национализация",
+      "supports": [
+        "history"
+      ],
+      "quote": "On 24 October 1945 the factory was nationalized by means of the"
+    },
+    {
+      "source": "mbf",
+      "locator": "раздел «About the company»",
+      "supports": [
+        "history"
+      ],
+      "quote": "The national enterprise Slavkovský porcelán was founded as a result of the nationalization during the Communist era. From 1958, the porcelain factory was part of the Karlsbad Porcelain company."
+    },
+    {
+      "source": "sokolov_vychod",
+      "locator": "шестой абзац, 1991–2011 годы",
+      "supports": [
+        "history"
+      ],
+      "quote": "Nová společnost Haas a Czjzek byla založena roku 1991 s cílem obnovit slávu a postavení slavkovské porcelánky."
+    },
+    {
+      "source": "sokolov_vychod",
+      "locator": "шестой абзац, закрытие",
+      "supports": [
+        "history"
+      ],
+      "quote": "Firmu koupil roku 2009 ruský majitel Ruslan Sajfulin, avšak pro nedostatek zakázek továrnu v roce 2011 zavřel."
+    },
+    {
+      "source": "mbf",
+      "locator": "раздел «About the company», банкротство",
+      "supports": [
+        "history"
+      ],
+      "quote": "Unfortunately, the factory went bankrupt in 2012."
+    },
+    {
+      "source": "antikpraha",
+      "locator": "абзац о XXI веке",
+      "supports": [
+        "history"
+      ],
+      "quote": "od roku 2017 působí v Příchovicích v okrese Plzeň-jih místo původního Slavkova."
+    }
+  ],
+  "sources": [
+    {
+      "key": "antikpraha",
+      "title": "Horní Slavkov (Schlaggenwald) — porcelán, porcelánka (энциклопедия чешских фарфоровых заводов, таблица марок с датами)",
+      "author": null,
+      "year": null,
+      "publisher": "Antik Praha (INTERNET ART, s.r.o.)",
+      "url": "https://www.antikpraha.cz/horni-slavkov",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "antikpraha_rejstrik",
+      "title": "Značení českého porcelánu a keramiky — rejstřík značek",
+      "author": null,
+      "year": null,
+      "publisher": "Antik Praha (INTERNET ART, s.r.o.)",
+      "url": "https://www.antikpraha.cz/znaceni-porcelanu",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "sokolov_vychod",
+      "title": "Porcelánka Haas a Czjzek HS (проект «Průmyslové památky Sokolovska»)",
+      "author": null,
+      "year": null,
+      "publisher": "Mikroregion Sokolov-východ",
+      "url": "https://www.sokolov-vychod.cz/porcelanka-haas-a-czjzek-hs",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "mbf",
+      "title": "Made by Fire: Haas & Czjzek porcelain works (аннотация выставки)",
+      "author": null,
+      "year": 2023,
+      "publisher": "Moravská galerie v Brně",
+      "url": "https://madebyfire.eu/works/haas-czjzek-porcelain-works",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "steinmarks",
+      "title": "Haas & Czjzek (справочник марок на пивных кружках)",
+      "author": null,
+      "year": null,
+      "publisher": "steinmarks.co.uk",
+      "url": "https://www.steinmarks.co.uk/page?id=98",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "chaffers1912",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain",
+      "author": "William Chaffers",
+      "year": 1912,
+      "publisher": "London, Reeves & Turner (скан — Internet Archive)",
+      "url": "https://archive.org/details/marksmonogra00chaf",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "burton1909",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "William Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "London, Macmillan (скан — Internet Archive)",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "graesse1919",
+      "title": "Führer für Sammler von Porzellan und Fayence, Steinzeug, Steingut usw.",
+      "author": "J. G. Th. Graesse, E. Jaennicke",
+      "year": 1919,
+      "publisher": "Berlin, Richard Carl Schmidt (скан — Internet Archive)",
+      "url": "https://archive.org/details/fhrerfrsammlervo00grss",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "jaennicke1878",
+      "title": "Marken und Monogramme auf Fayence, Porzellan, Steinzeug und sonstigen keramischen Erzeugnissen",
+      "author": "Friedrich Jaennicke",
+      "year": 1878,
+      "publisher": "Stuttgart, Paul Neff (скан — Internet Archive)",
+      "url": "https://archive.org/details/markenundmonogra00jaen",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mak_8128",
+      "title": "Tasse mit Untertasse, Schlaggenwald Lippert & Haas, MAK Inv.nr. KE 7232",
+      "author": null,
+      "year": null,
+      "publisher": "MAK — Museum für angewandte Kunst, Wien",
+      "url": "https://sammlung.mak.at/en/collect/tasse-mit-untertasse_8128",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mak_8129",
+      "title": "Tasse mit Untertasse, Schlaggenwald Lippert & Haas (MAK Collection Online)",
+      "author": null,
+      "year": null,
+      "publisher": "MAK — Museum für angewandte Kunst, Wien",
+      "url": "https://sammlung.mak.at/en/collect/tasse-mit-untertasse_8129",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mak_2928",
+      "title": "Teller, Schlaggenwald August Haas, MAK Inv.nr. KE 10498-1",
+      "author": null,
+      "year": null,
+      "publisher": "MAK — Museum für angewandte Kunst, Wien",
+      "url": "https://sammlung.mak.at/en/collect/teller_2928",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mak_14644",
+      "title": "Tureen, Schlaggenwald Haas & Czjzek, MAK Inv.nr. KE 11005-1",
+      "author": null,
+      "year": null,
+      "publisher": "MAK — Museum für angewandte Kunst, Wien",
+      "url": "https://sammlung.mak.at/en/collect/tureen_14644",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "dam",
+      "title": "Standgefäß „Sal / mirabil / Gl.“ (Porzellanfabrik Schlaggenwald, 1825)",
+      "author": null,
+      "year": null,
+      "publisher": "Deutsches Apotheken-Museum im Heidelberger Schloss (museum-digital)",
+      "url": "https://global.museum-digital.org/object/4385260",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hansag",
+      "title": "Csésze aljjal (Schlaggenwald, 1817–1830), HAN_GYIp_95.207.7.1-2",
+      "author": null,
+      "year": null,
+      "publisher": "Hansági Múzeum, Mosonmagyaróvár (museum-digital)",
+      "url": "https://global.museum-digital.org/object/1483448",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "btm_trees",
+      "title": "Lapos kerek tál (Haas & Czjzek, 1920-е), KM_KÜÖ_77.25.1",
+      "author": null,
+      "year": null,
+      "publisher": "Budapesti Történeti Múzeum (museum-digital)",
+      "url": "https://global.museum-digital.org/object/2366490",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "btm_oval",
+      "title": "Mélytányér (Haas & Czjzek, 1918–1945), KM_KÜÖ_77.25.2",
+      "author": null,
+      "year": null,
+      "publisher": "Budapesti Történeti Múzeum (museum-digital)",
+      "url": "https://global.museum-digital.org/object/2366541",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "btm_kanna",
+      "title": "Kávéskanna (Haas & Czjzek), KM_KÜÖ_77.25.11",
+      "author": null,
+      "year": null,
+      "publisher": "Budapesti Történeti Múzeum (museum-digital)",
+      "url": "https://global.museum-digital.org/object/2366491",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "soic",
+      "title": "Porcelain — Blue & White Lippert & Haas (Inkipedia)",
+      "author": null,
+      "year": null,
+      "publisher": "The Society of Inkwell Collectors",
+      "url": "https://inkwellresearch.com/inkipedia/porcelain-blue-white-lippert-haas/",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "s-rannyaya-paulus-greiner",
+      "name_ru": "Ранняя буква «S» (Паулус и Грайнер)",
+      "inscription_text": "S",
+      "inscription_translation_ru": "S — первая буква немецкого названия города Schlaggenwald",
+      "mark_type": "handwritten",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1793,
+      "year_to": 1812,
+      "is_approximate": true,
+      "period_text": "1793–1812, до получения привилегии",
+      "confidence": "low",
+      "placement_ru": "На дне изделия. Цвет ранней буквы чешская таблица не называет; старый английский справочник, не разделяя периоды, упоминает для Шлаггенвальда букву S чёрной, красной надглазурной, синей подглазурной и золотой.",
+      "description_ru": "Самая ранняя марка мануфактуры — одиночная прописная буква S, первая буква немецкого названия города Schlaggenwald. Чешская таблица марок относит её ко времени основателя Паулуса и следующей владелицы Луизы Грайнер, то есть к годам, когда предприятие ещё не имело привилегии на выпуск фарфора. Буква написана от руки, без рамки, имени владельца и каких-либо дополнений; от более поздних марок Липперта и Хааса её отличает именно отсутствие точки, оттиска года и сопроводительных цифр. В справочниках начала XX века для Шлаггенвальда тоже первой показана буква S, а начало её употребления отнесено к 1792 году.",
+      "dating_ru": "Одиночная рукописная S без точки и без вдавленных цифр указывает на первые два десятилетия мануфактуры. Сама по себе буква — слабый признак: S ставили в Шлаггенвальде до середины XIX века, поэтому раннюю дату нужно подтверждать массой, формой и росписью предмета.",
+      "notes_ru": "Годы 1793–1812 даёт только таблица Antik Praha (со ссылкой на чешскую литературу: Кнапек, Браунова). Бёртон и Хобсон (1909) пишут «1792 onwards», без верхней границы. Чафферс (1912) относит основание примерно к 1800 году — это ошибка старого справочника: чешские источники согласны на 1792 годе.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "antikpraha",
+          "locator": "таблица марок, подпись к первому рисунку",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Porcelánová značka \"S\" (Slavkov/Schlaggenwald), J. J. Paulus - L. Greiner, 1793-1812."
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 39, таблица, строка Schlaggenwald (рисунки S. и рукописной S)",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "Schlaggenwald (Bohemia) 1792 onwards"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 490, статья Schlaggenwald",
+          "supports": [
+            "inscription",
+            "placement"
+          ],
+          "quote": "with the letter S in black and also the same letter incised. Sometimes the mark is in blue under glaze, and in red over glaze. Specimens occasionally have the S in gold."
+        }
+      ],
+      "verification": "Годы — только Antik Praha (вторичный); Бёртон и Хобсон подтверждают саму букву S и начало «с 1792», верхнюю границу 1812 второй источник не подтверждает. Достоверность низкая.",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "s-vdavlennaya",
+      "name_ru": "Вдавленная буква «S»",
+      "inscription_text": "S",
+      "inscription_translation_ru": "S — Schlaggenwald",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1810,
+      "year_to": 1820,
+      "is_approximate": true,
+      "period_text": "1810-е годы; по музейным записям встречается и позже",
+      "confidence": "low",
+      "placement_ru": "Оттиск в массе на дне изделия, без краски. Венгерский музей описывает чашку с блюдцем: на чашке марка синим под глазурью, на блюдце — вдавленная S.",
+      "description_ru": "Буква S, оттиснутая штампом в сырой массе: бесцветный углублённый знак, который виден под глазурью как рельеф. Чешская таблица относит такую марку к первым годам товарищества Липперта и Хааса. В отличие от рукописных S того же времени, оттиск не зависит от росписи: его ставили при формовке, поэтому он есть и на белье без декора. Старый английский справочник тоже отмечает, что на предмете из собрания Фрэнкса та же буква не только написана краской, но и процарапана или вдавлена. На одном предмете вдавленная S может соседствовать с рукописной маркой.",
+      "dating_ru": "Чешская таблица датирует вдавленную S 1810–1820 годами. Музейные записи показывают, что оттиск применяли и позже: чайная пара из Хансагского музея с вдавленной S датирована 1817–1830 годами. Поэтому вдавленная S без других признаков означает «первая треть XIX века», а не точное десятилетие.",
+      "notes_ru": "Расхождение: Antik Praha — 1810–1820; Хансагский музей (Мошонмадьяровар) датирует предмет с вдавленной S 1817–1830 годами. Верхняя граница условна.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "antikpraha",
+          "locator": "таблица марок, второй рисунок",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Vtlačená značka \"S\" porcelánky v Horním Slavkově, J. J. Lippert & V. Haas, 1810-1820"
+        },
+        {
+          "source": "hansag",
+          "locator": "поле «Felirat/szignó»; датировка записи 1817–1830",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Schlaggenwald, jegy: glazúr alatt kékkel (a csészén), aljon: S nyomva"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 490, статья Schlaggenwald",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "with the letter S in black and also the same letter incised. Sometimes the mark is in blue under glaze, and in red over glaze. Specimens occasionally have the S in gold."
+        }
+      ],
+      "verification": "Годы 1810–1820 — Antik Praha; музейная запись Хансагского музея (1817–1830) с той же маркой выходит за верхнюю границу. Источники расходятся — достоверность низкая.",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "s-zolotom",
+      "name_ru": "Буква «S» золотом",
+      "inscription_text": "S",
+      "inscription_translation_ru": "S — Schlaggenwald",
+      "mark_type": "handwritten",
+      "colors": [
+        "gold"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1810,
+      "year_to": 1826,
+      "is_approximate": true,
+      "period_text": "1810–1826",
+      "confidence": "low",
+      "placement_ru": "На дне изделия, поверх глазури, золотом.",
+      "description_ru": "Рукописная буква S, написанная золотом поверх глазури. Чешская таблица марок относит её ко времени Липперта и Венцеля Хааса и ограничивает 1810–1826 годами. Золотая марка — редкий вариант: её писал позолотчик той же краской, что и отводки, поэтому она встречается на вещах с богатым золочением. От синей подглазурной S следующего периода её отличают цвет и то, что знак лежит на глазури, а не под ней. Английский справочник 1912 года подтверждает сам вариант: по его словам, на образцах Шлаггенвальда S изредка бывает золотой.",
+      "dating_ru": "Золотая S указывает на второе и третье десятилетия XIX века, время подъёма мануфактуры после получения привилегии. Границы 1810–1826 даёт один вторичный источник; уточнять дату следует по форме и декору.",
+      "notes_ru": "Годы — только Antik Praha. Чафферс подтверждает существование золотой S, но дат не приводит.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "antikpraha",
+          "locator": "таблица марок, третий рисунок",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Zlatá značka \"S\" porcelánky Slavkov (Schlaggenwald), J. J. Lippert & V. Haas, 1810-1826"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 490, статья Schlaggenwald",
+          "supports": [
+            "inscription",
+            "placement"
+          ],
+          "quote": "with the letter S in black and also the same letter incised. Sometimes the mark is in blue under glaze, and in red over glaze. Specimens occasionally have the S in gold."
+        }
+      ],
+      "verification": "Годы — только Antik Praha; Чафферс (1912) подтверждает вариант «S in gold» без дат. Достоверность низкая.",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "s-sinyaya-podglazurnaya",
+      "name_ru": "Буква «S» синяя подглазурная",
+      "inscription_text": "S.",
+      "inscription_translation_ru": "S — Schlaggenwald",
+      "mark_type": "underglaze",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1830,
+      "year_to": 1846,
+      "is_approximate": true,
+      "period_text": "1830–1846 по чешской таблице; по музейным записям — с 1820-х до середины XIX века",
+      "confidence": "low",
+      "placement_ru": "На дне изделия, синей краской под глазурью. Рядом часто стоят вдавленные цифры: в записях венского MAK при марке S указаны штампы «832, 15» и «843, 22».",
+      "description_ru": "Самая известная марка Шлаггенвальда — синяя подглазурная буква S, печатная или прописная, часто с точкой. В таблицах старых справочников показаны оба начертания: жирная прямая «S.» и тонкая рукописная. Чешская таблица относит синюю S ко времени Липперта и Хаасов и датирует 1830–1846 годами, то есть лучшими годами мануфактуры. От ранних рукописных S её отличает подглазурный синий цвет, а от поздних марок — отсутствие имени владельца. Марка часто сопровождается вдавленными номерами, среди которых бывает трёхзначное число, совпадающее с годом без первой цифры.",
+      "dating_ru": "Смотрите на вдавленные цифры рядом с буквой. Венский MAK датирует пару с маркой S и штампом «832» около 1832 года, а пару со штампом «843» — около 1843 года: трёхзначный оттиск читается как год изготовления белья. Если такого оттиска нет, синяя S даёт лишь широкий интервал — вторая четверть и середина XIX века.",
+      "confusions_ru": "Буква S встречается и у других заводов; о принадлежности Шлаггенвальду говорит сочетание синей подглазурной S с вдавленными номерами и характерными формами бидермейера.",
+      "notes_ru": "Расхождения по границам. Antik Praha: 1830–1846. Немецкий аптечный музей (Гейдельберг) описывает синюю подглазурную S на сосуде, датированном 1825 годом; Хансагский музей — марку синим под глазурью на предметах 1817–1830 годов. MAK записывает марку S и у тарелок «Schlaggenwald August Haas» середины XIX века, то есть после 1846 года (цвет в записи не указан). Чафферс называет синюю подглазурную S без дат.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "antikpraha",
+          "locator": "таблица марок, синие марки",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Modrá značka \"S\" (Schlaggenwald, Slavkov), J. J. Lippert & V. Haas, 1830-1846"
+        },
+        {
+          "source": "mak_8128",
+          "locator": "поле Inscriptions; Production: about 1832",
+          "supports": [
+            "years",
+            "dating",
+            "placement"
+          ],
+          "quote": "about 1832"
+        },
+        {
+          "source": "mak_8129",
+          "locator": "поле Inscriptions; Production: about 1843",
+          "supports": [
+            "dating",
+            "placement"
+          ],
+          "quote": "about 1843"
+        },
+        {
+          "source": "dam",
+          "locator": "описание предмета; датировка записи 1825",
+          "supports": [
+            "inscription",
+            "placement"
+          ],
+          "quote": "Am Boden ist unter der Glasur ein blaues „S“ als Schlaggenwald-Marke angebracht."
+        },
+        {
+          "source": "mak_2928",
+          "locator": "поле Production (марка в записи: S, штампы 29, 616)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "mid 19th century"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 490, статья Schlaggenwald, рисунки «S.» и рукописной S",
+          "supports": [
+            "inscription",
+            "placement"
+          ],
+          "quote": "with the letter S in black and also the same letter incised. Sometimes the mark is in blue under glaze, and in red over glaze. Specimens occasionally have the S in gold."
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 219, таблица Schlaggenwald, № 1–2",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "Schlaggenwald"
+        }
+      ],
+      "verification": "Годы 1830–1846 — Antik Praha. MAK (предметы около 1832 и около 1843 года с маркой S) согласуется с этим интервалом, но аптечный музей в Гейдельберге (1825) и записи MAK о тарелках Августа Хааса середины XIX века выходят за обе границы. Достоверность низкая, границы условные.",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "l-h-v-shchite",
+      "name_ru": "«L & H» в щитке",
+      "inscription_text": "L & H",
+      "inscription_translation_ru": "Начальные буквы фамилий владельцев: Lippert и Haas",
+      "mark_type": "stamp",
+      "colors": [],
+      "motifs": [
+        "monogram",
+        "shield"
+      ],
+      "year_from": null,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "время товарищества Липперта и Хааса (точные годы марки источники не называют)",
+      "confidence": "low",
+      "placement_ru": "На дне изделия; по справочнику Бёртона и Хобсона марка бывает и написанной краской, и оттиснутой штампом.",
+      "description_ru": "Курсивные буквы L & H в небольшом фигурном щитке с заострённым низом и вогнутым верхним краем. Буквы означают фамилии совладельцев Липперта и Хааса; это сокращённый вариант полной надписи «Lippert & Haas in Schlaggenwald». Рисунок марки одинаково приведён в трёх справочниках начала XX века — у Чафферса, у Бёртона с Хобсоном и у Грессе, который ссылается на богемского исследователя Пазаурека. От буквенной марки S этот знак отличается тем, что называет не город, а владельцев, и потому не мог появиться раньше их товарищества.",
+      "dating_ru": "Марка относится ко времени, когда фирмой владели Липперт и Хаасы: товарищество сложилось в 1808 году, Липперт умер в 1843-м. Годы употребления именно щитка с L & H открытые источники не называют, поэтому в справочнике они не указаны; ориентируйтесь на форму и декор предмета.",
+      "notes_ru": "У Бёртона и Хобсона (1909) подпись к рисунку ошибочна: «Lippe and Hesse» вместо Lippert и Haas. Чешский указатель Antik Praha расшифровывает L&H как марку времени Липперта и Хааса, без дат.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "antikpraha_rejstrik",
+          "locator": "указатель марок, буква L",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "Porcelánka Horní Slavkov v období majitelů Lipperta a Haase."
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 39, таблица, строка Schlaggenwald, рисунок L&H в щитке",
+          "supports": [
+            "inscription",
+            "placement"
+          ],
+          "quote": "Lippe and Hesse. p. or stamped"
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 219, таблица Schlaggenwald, № 3; с. со списком источников рисунков: «219. Schlaggenwald. 1—4: Pazaurek.»",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "219. Schlaggenwald."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 491, первый рисунок в ряду дополнительных марок",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "additional marks, not hitherto published in any English book, on Schlaggenwald porcelain"
+        },
+        {
+          "source": "sokolov_vychod",
+          "locator": "первый абзац, 1808 и 1843 годы",
+          "supports": [
+            "dating"
+          ],
+          "quote": "teprve po její smrti v roce 1808 podíl koupil její zeť, slavkovský lékař Johann Georg Lippert, jenž se spojil s důlním mistrem Wenzelem Haasem."
+        }
+      ],
+      "verification": "Рисунок марки совпадает в трёх книгах (Чафферс 1912, Бёртон и Хобсон 1909, Грессе 1919). Годов марки ни один открытый источник не даёт — поля годов пустые, достоверность низкая.",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "lippert-haas-in-schlaggenwald",
+      "name_ru": "«Lippert & Haas in Schlaggenwald»",
+      "inscription_text": "LIPPERT & HAAS IN SCHLAGGENWALD",
+      "inscription_translation_ru": "Липперт и Хаас в Шлаггенвальде",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1830,
+      "year_to": 1846,
+      "is_approximate": true,
+      "period_text": "1830–1846",
+      "confidence": "low",
+      "placement_ru": "На дне изделия: вдавленный в массу трёхстрочный штамп либо печатная марка в орнаментальном картуше.",
+      "description_ru": "Полное имя фирмы с указанием города. Основной вариант — вдавленный штамп прописными буквами в три строки: «LIPPERT & HAAS / IN / SCHLAGGENWALD». Второй вариант — печатная марка: та же надпись рукописным шрифтом в овальном или фигурном картуше из завитков, жемчужника или гирлянд; у Чафферса показано не менее восьми таких картушей, в части из них стоит «et» вместо «&». Именная марка сменила безымянную букву S на изделиях лучшего периода мануфактуры и ставилась наряду с ней. От следующей марки её отличает имя Липперта: после перехода фабрики к одному Августу Хаасу в картушах того же типа стоит уже «August Haas in Schlaggenwald».",
+      "dating_ru": "Чешская таблица датирует и вдавленные, и печатные варианты 1830–1846 годами: от вступления в дело Августа Хааса до времени, когда он стал единственным владельцем. Печатные картуши связаны с распространением на фабрике печати с медных досок в 1840-х годах.",
+      "notes_ru": "Расхождение: Antik Praha — 1830–1846; сайт Общества коллекционеров чернильниц пишет, что марка применялась с 1808 по 1867 год (то есть всё время от образования товарищества до фирмы Haas & Czjzek). Чафферс сообщает лишь, что «некоторые изделия» помечены именами Липперта и Хааса.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "antikpraha",
+          "locator": "таблица марок, группа Lippert & Haas (вдавленные и печатные варианты)",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Vtlačená značka Lippert & Haas in Schlaggenwald, 1830-1846"
+        },
+        {
+          "source": "antikpraha",
+          "locator": "таблица марок, печатные варианты",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Tištěná značka Lippert & Haas in Schlaggenwald, 1830-1846"
+        },
+        {
+          "source": "soic",
+          "locator": "описание предмета",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "The Lippert & Hass In Schlaggenwald mark was used from 1808 – 1867."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 490, статья Schlaggenwald; рисунки — с. 491",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "some pieces are marked “Leppert und Haas.”"
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 219, таблица Schlaggenwald, № 4",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "Schlaggenwald"
+        },
+        {
+          "source": "sokolov_vychod",
+          "locator": "первый абзац, 1840-е годы",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Používají se měditiskové dekorace, tisk černých kontur, rozvíjí se zdobení kobaltem."
+        }
+      ],
+      "verification": "Годы 1830–1846 — Antik Praha; Общество коллекционеров чернильниц даёт 1808–1867. Оба источника вторичные и расходятся — достоверность низкая. Рисунки марки сверены по Чафферсу (с. 491) и Грессе (с. 219).",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "august-haas-in-schlaggenwald",
+      "name_ru": "«August Haas in Schlaggenwald»",
+      "inscription_text": "August Haas in Schlaggenwald",
+      "inscription_translation_ru": "Август Хаас в Шлаггенвальде",
+      "mark_type": "overglaze_print",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1847,
+      "year_to": 1867,
+      "is_approximate": false,
+      "period_text": "1847–1867",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, печатная марка. Цвет печати источники не называют.",
+      "description_ru": "Печатная марка с именем единственного владельца: «August Haas in Schlaggenwald» рукописным шрифтом в две-три строки. У Чафферса показаны три варианта: надпись в прямоугольной рамке со срезанными углами и две надписи в пышных картушах из рокайльных завитков и цветов, продолжающих тип картушей Липперта и Хааса. Марка появилась, когда Август Эвзебий Хаас после смерти Липперта и ухода его зятя остался один во главе фабрики. От предыдущей марки её отличает отсутствие имени Липперта, от следующей — отсутствие имени Чижека. Наряду с именной маркой на изделиях этого времени по-прежнему встречается буква S.",
+      "dating_ru": "Имя Августа Хааса без компаньона — это два десятилетия между 1847 и 1867 годами: в 1867 году фирму приняли Георг Хаас и Иоганн Чижек и марка сменилась. Немецкий справочник 1878 года уже числит марки «Haas, A., in Schlaggenwald» среди известных.",
+      "notes_ru": "Годы марки даёт Antik Praha; они согласуются с историей владения: по местному источнику после смерти Липперта (1843) Хаас четыре года делил управление с Мёлингом, а в 1867 году фирму приняли новые владельцы. Музей MAK у предметов «Schlaggenwald August Haas» середины XIX века записывает марку S — именная печатная марка была не единственной.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "antikpraha",
+          "locator": "таблица марок, три рисунка August Haas",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Tištěná značka \"August Haas in Schlaggenwald\" z Horního Slavkova z období let 1847-1867."
+        },
+        {
+          "source": "sokolov_vychod",
+          "locator": "первый абзац (1843 год и четырёхлетнее совместное управление); второй абзац (1867)",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "po smrti J. G. Lipperta v r. 1843 vedl továrnu sám, kromě čtyřletého období, kdy se na řízení podílel jeho zeť J. Möhling."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 491, рисунки трёх марок August Haas",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "additional marks, not hitherto published in any English book, on Schlaggenwald porcelain"
+        },
+        {
+          "source": "jaennicke1878",
+          "locator": "указатель фабрикантов, буква H",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "Haas, A., in Schlaggenwald, M. 2517—2518."
+        },
+        {
+          "source": "mak_2928",
+          "locator": "поля Production и Inscriptions",
+          "supports": [
+            "dating"
+          ],
+          "quote": "mid 19th century"
+        }
+      ],
+      "verification": "Годы 1847–1867 — Antik Praha; согласуются с датами владения по sokolov-vychod.cz (1843 + четыре года совместного управления; смена владельцев в 1867). Рисунки сверены по Чафферсу (с. 491). Оба источника годов вторичные — достоверность средняя, не высокая.",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "haas-czjzek-in-schlaggenwald",
+      "name_ru": "«Haas & Czjzek in Schlaggenwald»",
+      "inscription_text": "Haas & Cžjžek in Schlaggenwald",
+      "inscription_translation_ru": "Хаас и Чижек в Шлаггенвальде",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1867,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "с 1867 года; когда оттиск вышел из употребления, источники не сообщают",
+      "confidence": "medium",
+      "placement_ru": "Оттиск в массе на дне изделия.",
+      "description_ru": "Вдавленная надпись с новым названием фирмы в три строки: «Haas & Cžjžek / in / Schlaggenwald», набранная угловатым шрифтом с засечками. Она сменила марку Августа Хааса, когда в 1867 году фабрику возглавили его сын Георг и племянник Иоганн Чижек, и построена так же, как прежние именные марки: фамилии владельцев и город. Чешская таблица показывает рядом и простые надписи одного слова «SCHLAGGENWALD» прописными или строчными буквами, которые относит к тому же времени — около 1867 года и позже. От марок XX века этот оттиск отличается отсутствием даты «1792», деревьев и сокращения H&C.",
+      "dating_ru": "Нижняя граница надёжна: фирма Haas & Czjzek существует с 1867 года. Верхнюю границу источники не называют; с 1888 года таблица Antik Praha показывает уже рисованные печатные марки, а Чафферс в 1912 году публикует эту надпись среди прочих без дат. Практически оттиск указывает на последнюю треть XIX века.",
+      "notes_ru": "Написание фамилии в марке — Cžjžek (с гачеками), в названии фирмы обычно Czjzek. У Грессе (1919) марка «C» с подписью «Haas & Czizek» стоит под заголовком Chodau — это марка ходовской фабрики фирмы, к Шлаггенвальду она не относится. Отдельные надписи «Schlaggenwald» (вдавленную Antik Praha относит и к 1830–1846 годам) в справочник отдельными марками не включены.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "antikpraha",
+          "locator": "таблица марок, марки Haas & Cžjžek",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Vtlačená značka \"Haas&Cžjžek in Schlaggenwald\" z Horního Slavkova od roku 1867."
+        },
+        {
+          "source": "antikpraha",
+          "locator": "таблица марок, надписи Schlaggenwald",
+          "supports": [
+            "description"
+          ],
+          "quote": "Tištěná značka \"Schlaggenwald\" společnosti Haas & Cžjžek z Horního Slavkova kolem roku 1867"
+        },
+        {
+          "source": "soic",
+          "locator": "исторический абзац",
+          "supports": [
+            "years"
+          ],
+          "quote": "The name & mark changed in 1867 to “Hass & Czjzek”."
+        },
+        {
+          "source": "sokolov_vychod",
+          "locator": "второй абзац",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "V roce 1867 se vedení firmy ujímají syn Augusta Eusebia Haase Georg a synovec Hans Cžjžek."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 491, последний рисунок ряда",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "additional marks, not hitherto published in any English book, on Schlaggenwald porcelain"
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 219, таблица «19.—20. Jahrhundert», Chodau, № 2",
+          "supports": [
+            "description"
+          ],
+          "quote": "Haas & Czizek"
+        }
+      ],
+      "verification": "Начало в 1867 году подтверждают Antik Praha, сайт Общества коллекционеров чернильниц и история владения по sokolov-vychod.cz. Верхняя граница не найдена ни в одном источнике — поле пустое, достоверность средняя.",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "s-skreshchennye-strely",
+      "name_ru": "Скрещённые стрелы с буквой «S»",
+      "inscription_text": "S",
+      "inscription_translation_ru": "S — Schlaggenwald",
+      "mark_type": "overglaze_print",
+      "colors": [],
+      "motifs": [],
+      "year_from": 1888,
+      "year_to": 1896,
+      "is_approximate": false,
+      "period_text": "1888–1896",
+      "confidence": "low",
+      "placement_ru": "На дне изделия, печатная марка. Цвет печати источник не указывает.",
+      "description_ru": "Первая рисованная марка фирмы Haas & Czjzek: две скрещённые стрелы остриями вниз, с пышным оперением наверху, и буква S в нижнем углу перекрестья. Имени владельцев и названия города в марке нет — о Шлаггенвальде говорит только буква. Марка открывает ряд печатных фабричных знаков, которые в конце XIX века заменили вдавленные и рукописные надписи: такой знак наносили печатью сразу на большие серии посуды. Чешская таблица отводит ей восемь лет; от более поздних знаков её отличает отсутствие даты «1792», сокращения H&C и деревьев.",
+      "dating_ru": "По чешской таблице марка применялась с 1888 по 1896 год, так что предмет с ней относится к концу XIX века. Других датированных публикаций этой марки найти не удалось, поэтому дату стоит сверять со стилем предмета.",
+      "confusions_ru": "Скрещённые стрелы использовали и другие фарфоровые фабрики; для Шлаггенвальда обязательна буква S под перекрестьем.",
+      "notes_ru": "Единственный источник — таблица Antik Praha (составлена по чешской литературе: Кнапек, Браунова). Независимого подтверждения годов нет.",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "antikpraha",
+          "locator": "таблица марок, рисунок со стрелами",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Tištěná značka porcelánu s písmenem \"S\" jako Schlaggenwald a překříženými šípy, 1888-1896"
+        }
+      ],
+      "verification": "Годы 1888–1896 — только Antik Praha; второго источника нет. Рисунок описан по изображению на той же странице. Достоверность низкая.",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "1792-hc-shchit-s-derevom",
+      "name_ru": "Щит с елью, «H & C» и датой «1792»",
+      "inscription_text": "1792 H & C",
+      "inscription_translation_ru": "1792 — год основания мануфактуры; H & C — Haas & Czjzek",
+      "mark_type": "overglaze_print",
+      "colors": [],
+      "motifs": [
+        "shield",
+        "monogram"
+      ],
+      "year_from": 1888,
+      "year_to": 1906,
+      "is_approximate": false,
+      "period_text": "1888–1906",
+      "confidence": "low",
+      "placement_ru": "На дне изделия, печатная марка. Цвет печати источник не указывает.",
+      "description_ru": "Геральдический щит, в котором стоит ель; по сторонам ствола — буквы H и C со знаком & между ними, над щитом — дата «1792». Это первая марка, где появляются сразу три постоянных мотива поздних знаков Шлаггенвальда: сокращение фирмы H&C, хвойное дерево и год основания мануфактуры. Дата в марке — не год изготовления предмета, а напоминание о старшинстве фабрики среди богемских; чешский указатель марок отдельно отмечает, что год основания старейшей чешской фабрики время от времени ставили на её фарфоре. Названия города и страны в этой марке нет.",
+      "dating_ru": "Чешская таблица датирует марку 1888–1906 годами. Отсутствие слова «Czechoslovakia» отличает её от овальной марки 1918–1938 годов с теми же буквами и деревом. Венский MAK датирует сервиз с маркой «H & C» первой четвертью XX века, не уточняя вариант знака.",
+      "confusions_ru": "Сокращение H&C с буквами «CH» или словом «Chodau» — марка ходовской фабрики той же фирмы, а не Шлаггенвальда.",
+      "notes_ru": "Годы — только Antik Praha. Запись MAK (марка «H & C», первая четверть XX века) подтверждает употребление сокращения, но не границы.",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "antikpraha",
+          "locator": "таблица марок, рисунок щита",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Tištěná značka \"1792 H&C\", Horní Slavkov, firma Haas & Cžjžek, 1888-1906"
+        },
+        {
+          "source": "antikpraha_rejstrik",
+          "locator": "указатель марок, запись «1792»",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Datum založení nejstarší české porcelánky v Horním Slavkově se občas objevovalo na jejím porcelánu."
+        },
+        {
+          "source": "antikpraha_rejstrik",
+          "locator": "указатель марок, записи «H&C CH» и «H&C CHODAU»",
+          "supports": [
+            "description"
+          ],
+          "quote": "Porcelánka z Chodova v období, kdy spadala pod hornoslavkovskou společnost Haas & Cžjžek."
+        },
+        {
+          "source": "mak_14644",
+          "locator": "поля Production и Inscriptions (plate mark: H & C)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1st quarter of the 20th century"
+        }
+      ],
+      "verification": "Годы 1888–1906 — только Antik Praha. MAK подтверждает марку «H & C» на предмете первой четверти XX века без описания варианта. Достоверность низкая.",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "dve-eli-korona-s",
+      "name_ru": "Две ели на холмах, корона и буква «S»",
+      "inscription_text": "S",
+      "inscription_translation_ru": "S — Schlaggenwald",
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "crown"
+      ],
+      "year_from": 1900,
+      "year_to": 1945,
+      "is_approximate": true,
+      "period_text": "1900–1945",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия. Будапештский исторический музей описывает вариант марки как зелёный фабричный штамп под глазурью.",
+      "description_ru": "Две ели, стоящие на двух холмах, над ними небольшая корона, под ними крупная прописная буква S с петлёй. Это самая распространённая марка Шлаггенвальда первой половины XX века; чешский указатель описывает её как два дерева на холмах, корону и букву S. Существует вариант без короны и буквы: у блюда 1920-х годов из Будапештского исторического музея под елями стоят строчные «h & c», а вокруг — надпись SCHLAGGENWALD. Оба варианта отличаются от овальной марки с одним деревом и датой 1792 тем, что деревьев два, а названия страны нет.",
+      "dating_ru": "Чешская таблица отводит марке с двумя елями 1900–1945 годы, до национализации фабрики. Музейный предмет с вариантом «h & c» датирован 1920-ми годами. Точнее датировать помогает сопутствующая овальная марка со словом «Czechoslovakia» (не раньше 1918 года) и стиль декора.",
+      "confusions_ru": "Марки с двумя деревьями и буквами «CH» или словом «Chodau» относятся к ходовской фабрике той же фирмы.",
+      "notes_ru": "Годы 1900–1945 — Antik Praha. Будапештский исторический музей описывает зелёную подглазурную марку с двумя елями на предмете 1920-х годов; цвет и способ нанесения указаны по этой записи и для других экземпляров могут отличаться.",
+      "sort_order": 110,
+      "sources": [
+        {
+          "source": "antikpraha",
+          "locator": "таблица марок, рисунок с двумя деревьями",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Tištěná značka \"S\" se dvěma stromy, Slavkov (Schlaggenwald), Haas & Cžjžek, 1900-1945"
+        },
+        {
+          "source": "antikpraha_rejstrik",
+          "locator": "указатель марок, запись «Dva stromy»",
+          "supports": [
+            "description"
+          ],
+          "quote": "na kopcích, korunka a písmeno „S“. Porcelán z Horního Slavkova."
+        },
+        {
+          "source": "btm_trees",
+          "locator": "поле «Felirat/szignó»; датировка записи — 1920-е годы",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "máz alatt zöld színű gyári pecsét: két hegytetőn álló fenyőfa, alatta „h & c” körirat „SCHLAGGENWALD\"."
+        },
+        {
+          "source": "antikpraha_rejstrik",
+          "locator": "указатель марок, запись «H&C CHODAU»",
+          "supports": [
+            "description"
+          ],
+          "quote": "Porcelánka v Chodově během působení pod hlavičkou hornoslavkovské společnosti Haas & Cžjžek."
+        }
+      ],
+      "verification": "Годы 1900–1945 — Antik Praha; запись Будапештского исторического музея (вариант марки на предмете 1920-х годов) лежит внутри интервала и подтверждает зелёный подглазурный штамп. Границы подтверждает один вторичный источник — достоверность средняя.",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "clues": [],
+      "outside_active_years": null
+    },
+    {
+      "slug": "1792-schlaggenwald-hc-czechoslovakia",
+      "name_ru": "Овал «1792 Schlaggenwald H & C Czechoslovakia»",
+      "inscription_text": "1792 SCHLAGGENWALD H & C CZECHOSLOVAKIA",
+      "inscription_translation_ru": "1792 — год основания; Шлаггенвальд; H & C — Haas & Czjzek; Чехословакия",
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1918,
+      "year_to": 1938,
+      "is_approximate": true,
+      "period_text": "1918–1938; по музейной записи — до 1945 года",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, по центру; по описанию Будапештского исторического музея — овальный фабричный штамп зелёным под глазурью.",
+      "description_ru": "Овальная марка межвоенного времени. В центре одно дерево, по сторонам ствола буквы H и C, под ним знак &; по верхней дуге овала идёт надпись SCHLAGGENWALD, по нижней — CZECHOSLOVAKIA, дуги разделены звёздочками. Над овалом — корона, по сторонам от неё цифры «17» и «92», вместе дающие год основания мануфактуры. Марка соединяет мотивы прежних знаков — дерево, сокращение фирмы и дату 1792 — с обязательным для экспорта названием страны. На предметах одного сервиза в Будапеште название страны написано двумя способами: CZECHOSLOVAKIA и CZECKOSLOVAKIA.",
+      "dating_ru": "Слово «Czechoslovakia» означает, что предмет сделан не раньше образования Чехословакии в 1918 году. Чешская таблица ограничивает марку 1938 годом; Будапештский исторический музей датирует предметы с этой маркой шире — приблизительно 1918–1945 годами. Надёжный вывод: межвоенные десятилетия.",
+      "confusions_ru": "Овальные марки H&C со словом «Chodau» и двумя деревьями принадлежат ходовской фабрике фирмы; у Шлаггенвальда дерево одно и в надписи назван Schlaggenwald.",
+      "notes_ru": "Расхождение по верхней границе: Antik Praha — 1918–1938, Будапештский исторический музей — 1918–1945 (приблизительно). Нижняя граница совпадает. Цвет и подглазурное нанесение указаны по музейному описанию.",
+      "sort_order": 120,
+      "sources": [
+        {
+          "source": "antikpraha",
+          "locator": "таблица марок, два последних рисунка",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Tištěná porcelánová značka \"1792 Schlaggenwald H&C Czechoslovakia\" (Haas & Cžjžek) z let 1918-1938"
+        },
+        {
+          "source": "btm_oval",
+          "locator": "поле «Felirat/szignó»; датировка записи 1918–1945 (kb.)",
+          "supports": [
+            "years",
+            "inscription",
+            "description",
+            "placement"
+          ],
+          "quote": "Ovális máz alatti gyári pecsét zölddel: „H & C” betűk közt egy lombos fa, körirata: „SCHLAGGENWALD” „CZECHOSLOVAKIA” felette „1792\"."
+        },
+        {
+          "source": "btm_kanna",
+          "locator": "поле «Felirat/szignó»",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "körirata: „SCHLAGGENWALD” „CZECKOSLOVAKIA” felette „1792\"."
+        }
+      ],
+      "verification": "Нижняя граница 1918 совпадает у Antik Praha и Будапештского исторического музея; верхняя расходится (1938 против 1945). Описание марки сверено по музейной записи и рисунку Antik Praha. Достоверность средняя.",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "clues": [],
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}
