@@ -1,0 +1,665 @@
+{
+  "maker": {
+    "slug": "allach",
+    "name_ru": "Фарфоровая мануфактура Аллах",
+    "name_original": "Porzellan-Manufaktur Allach-München GmbH",
+    "kind": "factory",
+    "country_code": "DE",
+    "city": "Аллах (Мюнхен), Дахау",
+    "active_from": 1936,
+    "active_to": 1945
+  },
+  "history_ru": "## Основание и переход к СС\nВ 1935 году керамист Франц Надь открыл в Аллахе под Мюнхеном «Керамические мастерские Франца Надя». 3 января 1936 года на уставный капитал в 45 000 рейхсмарок, предоставленный СС, подставные лица по поручению Генриха Гиммлера учредили общество «Porzellan-Manufaktur Allach-München GmbH» — так частная мастерская вошла в хозяйство СС. Среди учредителей были скульптор Теодор Кернер, художник Карл Дибич, Бруно Гальке и сам Надь. Изделия с этого времени метили знаком СС — сдвоенной руной «зиг», хотя публично выступать основателем Гиммлер поначалу не хотел. Мануфактура задумывалась не ради прибыли: её продукция должна была служить воспитанию в духе национал-социализма.\n\n## Производство в Дахау\nВ 1937 году производство перенесли в здания бывшего порохового завода на территории учебного лагеря СС рядом с концлагерем Дахау; с конца 1940 года керамику снова делали в Аллахе, а фарфор — только в Дахау. В 1939 году СС получила ещё и фабрику «Богемия» в Нойролау. За 1936–1945 годы мануфактура выпустила около 240 моделей из фарфора и керамики, белых и расписных: фигуры животных, исторические и военные фигуры, вазы, подсвечники, посуду. В 1940 году около 65 % продукции уходило вермахту, полиции и СС. В войну к фигурам добавились столовая посуда и санитарные изделия для войск СС и Красного Креста.\n\n## Принудительный труд заключённых\nНе позднее 1940 года в производстве в Дахау стали использовать заключённых концлагеря: документ предприятия называет за этот год девять квалифицированных рабочих-заключённых и одного подсобного. Позже число росло, и около 1942–1943 годов в мануфактуре принудительно работали примерно 90 человек; ту же цифру — до 90 заключённых — приводит экспозиция мемориала Дахау. С января по март 1943 года лагерь был закрыт на карантин из-за эпидемии тифа, и мануфактура подала в управление СС сообщение об убытке из-за «выбытия заключённых». Работа в цехах не выводила людей из лагерной системы: долгий рабочий день без оплаты, болезни, угроза перевода в другие лагеря; один из заключённых мануфактуры, Карл Готлиб, был убит в Хартхайме. Последняя сводка от 25 апреля 1945 года называет 29 заключённых. Исследователи подчёркивают: без принудительного труда этих изделий с 1940 года не было бы.\n\n## Конец\nВ апреле 1945 года обе площадки, в Аллахе и в Дахау, заняли американские войска. В июле Франц Надь попытался возобновить работу, в сентябре предприятие перешло к керамисту Генриху Мюллеру, а в 1948 году производство прекратилось совсем. Здание мануфактуры в Дахау снесли в 1970-е годы.\n\n## Марки\nЗнак мануфактуры — две наложенные друг на друга руны «зиг», то есть эмблема СС; обычно под ними стоит слово «Allach». Знак не красили, а оттискивали в массе или отливали вместе с изделием, поэтому на белом фарфоре он малозаметен. Сегодня музеи и мемориалы показывают эти предметы как свидетельства эксплуатации заключённых и идеологии СС.",
+  "history_sources": [
+    {
+      "source": "bade",
+      "locator": "с. 8, раздел 3.1.1",
+      "supports": [
+        "history"
+      ],
+      "quote": "gründet der Porzellankünstler Franz Nagy im Jahr 1935 die Firma Keramische Werkstätten Franz Nagy in Allach."
+    },
+    {
+      "source": "bade",
+      "locator": "с. 8, раздел 3.1.1",
+      "supports": [
+        "history"
+      ],
+      "quote": "wird daraufhin am 03.01.1936 durch Strohmänner im Auftrag Himmlers die Porzellan-Manufaktur Allach-München GmbH gegründet"
+    },
+    {
+      "source": "bade",
+      "locator": "с. 8, раздел 3.1.1",
+      "supports": [
+        "history"
+      ],
+      "quote": "Zu den Gesellschaftern zählten neben dem Bildhauer Theodor Kärner auch der Kunstmaler Karl Diebitsch, der Gesellschafter Bruno Galke und Franz Nagy."
+    },
+    {
+      "source": "bade",
+      "locator": "с. 8–9, раздел 3.1.1",
+      "supports": [
+        "history"
+      ],
+      "quote": "Heinrich Himmler als Chef der SS trotz dieses auferlegten Anspruches in der Öffentlichkeit zunächst nicht als Gründer auftreten wollte."
+    },
+    {
+      "source": "rom",
+      "locator": "описание предмета",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1936, the factory was taken over by Heinrich Himmler and the SS."
+    },
+    {
+      "source": "bade",
+      "locator": "с. 11, раздел 3.1.1",
+      "supports": [
+        "history"
+      ],
+      "quote": "im Jahr 1937 ihre gesamte Produktion in die Räumlichkeiten einer ehemaligen Pulverfabrik im Konzentrationslager Dachau verlegte"
+    },
+    {
+      "source": "bade",
+      "locator": "с. 11, раздел 3.1.1",
+      "supports": [
+        "history"
+      ],
+      "quote": "Ende 1940 wird dann die Keramikproduktion nach Allach zurückverlegt, während die Porzellanproduktion ab diesem Zeitpunkt ausschließlich im Dachauer Werk stattfand."
+    },
+    {
+      "source": "bade",
+      "locator": "с. 11, раздел 3.1.1",
+      "supports": [
+        "history"
+      ],
+      "quote": "brachte die SS im Jahr 1939 zudem die Bohemia-A.G. Neurohlau"
+    },
+    {
+      "source": "bade",
+      "locator": "с. 12, раздел 3.1.1",
+      "supports": [
+        "history"
+      ],
+      "quote": "insgesamt um die 240 Porzellan- und Keramikmodelle in Weiß und in Farbe"
+    },
+    {
+      "source": "bade",
+      "locator": "с. 12, раздел 3.1.1",
+      "supports": [
+        "history"
+      ],
+      "quote": "während knapp 65% der Produkte an Wehrmacht, Polizei und SS gingen."
+    },
+    {
+      "source": "bade",
+      "locator": "с. 11, раздел 3.1.1",
+      "supports": [
+        "history"
+      ],
+      "quote": "Kantinengeschirr und Sanitätsbedarf für die Waffen-SS und das Rote Kreuz."
+    },
+    {
+      "source": "bade",
+      "locator": "с. 25, раздел 3.2.1",
+      "supports": [
+        "history"
+      ],
+      "quote": "belegt einen Einsatz von neun Häftlingsfacharbeitern und einem Häftlingshilfsarbeiter für das Jahr 1940"
+    },
+    {
+      "source": "bade",
+      "locator": "с. 25, раздел 3.2.1",
+      "supports": [
+        "history"
+      ],
+      "quote": "Daraus lässt sich schließen, dass spätestens ab 1940 Häftlinge zur Herstellung der Produkte der PMA im Dachauer Werk eingesetzt wurden."
+    },
+    {
+      "source": "bade",
+      "locator": "с. 28, раздел 3.2.2",
+      "supports": [
+        "history"
+      ],
+      "quote": "Einen Höhepunkt erreicht der Häftlingseinsatz dann um 1942/43, als um die 90 Häftlinge in der Manufaktur arbeiten mussten."
+    },
+    {
+      "source": "dachau_ausstellung",
+      "locator": "подпись к фото 2473 «Betriebsgebäude der Porzellanmanufaktur Allach im SS-Lager»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Bis zu 90 Häftlinge arbeiteten in den verschiedenen Abteilungen."
+    },
+    {
+      "source": "dachau_typhus",
+      "locator": "подпись к документу 2493",
+      "supports": [
+        "history"
+      ],
+      "quote": "Von Januar bis März 1943 stand das Lager wegen der Typhus-Epidemie unter Quarantäne."
+    },
+    {
+      "source": "bade",
+      "locator": "с. 58, заключение",
+      "supports": [
+        "history"
+      ],
+      "quote": "was der Fall des in Hartheim ermordeten Häftlings Karl Gottlieb deutlich werden lässt."
+    },
+    {
+      "source": "bade",
+      "locator": "с. 29, раздел 3.2.2",
+      "supports": [
+        "history"
+      ],
+      "quote": "Eine letzte Meldung der Häftlingsstärke in der Manufaktur wurde am 25. April 1945 getätigt und nennt zuletzt 29 Häftlingsarbeiter."
+    },
+    {
+      "source": "bade",
+      "locator": "с. 58, заключение",
+      "supports": [
+        "history"
+      ],
+      "quote": "hätte es die Objekte der Porzellanmanufaktur Allach spätestens ab dem Jahr 1940 nicht mehr gegeben."
+    },
+    {
+      "source": "bade",
+      "locator": "с. 12, раздел 3.1.1",
+      "supports": [
+        "history"
+      ],
+      "quote": "Im April 1945 werden die beiden Produktionsstandorte in Allach und Dachau von amerikanischen Truppen besetzt."
+    },
+    {
+      "source": "bade",
+      "locator": "с. 12, раздел 3.1.1",
+      "supports": [
+        "history"
+      ],
+      "quote": "Allerdings wird der Betrieb im September von dem Keramiker Heinrich Müller übernommen, bis die Produktion schließlich im Jahr 1948 ganz eingestellt wird."
+    },
+    {
+      "source": "bade",
+      "locator": "с. 24, раздел 3.2.1",
+      "supports": [
+        "history"
+      ],
+      "quote": "wird in den 1970er Jahren schließlich abgerissen"
+    },
+    {
+      "source": "ushmm_burgunder",
+      "locator": "Brief Narrative",
+      "supports": [
+        "history"
+      ],
+      "quote": "The Allach factory at Dachau continued to run until late April 1945."
+    }
+  ],
+  "sources": [
+    {
+      "key": "bade",
+      "title": "«Allacher Porzellan» – Produktionsbedingungen und Produkte eines SS-Betriebs im Spiegel des 21. Jahrhunderts (Masterarbeit)",
+      "author": "Ann Bade",
+      "year": 2025,
+      "publisher": "Ludwig-Maximilians-Universität München, Institut für Kunstgeschichte",
+      "url": "https://epub.ub.uni-muenchen.de/129847/1/Masterarbeit_Bade.pdf",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "dachau_ausstellung",
+      "title": "Konzentrationslager Dachau 1933 bis 1945. Text- und Bilddokumente zur Ausstellung: раздел «Arbeit» (8.3)",
+      "author": null,
+      "year": 2003,
+      "publisher": "KZ-Gedenkstätte Dachau / Haus der Bayerischen Geschichte",
+      "url": "https://hdbg.de/dachau/pdfs/08/08_03/08_03_05.PDF",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "dachau_typhus",
+      "title": "Konzentrationslager Dachau 1933 bis 1945. Text- und Bilddokumente zur Ausstellung: документ 2493, сообщение мануфактуры о выбытии заключённых",
+      "author": null,
+      "year": 2003,
+      "publisher": "KZ-Gedenkstätte Dachau / Haus der Bayerischen Geschichte",
+      "url": "https://hdbg.de/dachau/pdfs/08/08_03/08_03_07.PDF",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "ushmm_burgunder",
+      "title": "Allach porcelain figurine collected postwar by a Jewish member of the French resistance (2020.12.2)",
+      "author": null,
+      "year": null,
+      "publisher": "United States Holocaust Memorial Museum",
+      "url": "https://collections.ushmm.org/search/catalog/irn715737",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "ushmm_1939",
+      "title": "Allach porcelain figurine collected postwar by a Jewish member of the French resistance (irn715736)",
+      "author": null,
+      "year": null,
+      "publisher": "United States Holocaust Memorial Museum",
+      "url": "https://collections.ushmm.org/search/catalog/irn715736",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "ushmm_rickert",
+      "title": "Allach porcelain figurine found by a US Army nurse in Dachau concentration camp post-liberation (irn8636)",
+      "author": null,
+      "year": null,
+      "publisher": "United States Holocaust Memorial Museum",
+      "url": "https://collections.ushmm.org/search/catalog/irn8636",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "ushmm_witter",
+      "title": "Allach porcelain figure given to a US Army doctor by recently liberated prisoners of Dachau (irn519070)",
+      "author": null,
+      "year": null,
+      "publisher": "United States Holocaust Memorial Museum",
+      "url": "https://collections.ushmm.org/search/catalog/irn519070",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "ushmm_reichstag",
+      "title": "Allach gold-ringed porcelain vase with presentation box found in the Reichstag, Berlin (irn35878)",
+      "author": null,
+      "year": null,
+      "publisher": "United States Holocaust Memorial Museum",
+      "url": "https://collections.ushmm.org/search/catalog/irn35878",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "ushmm_halmi",
+      "title": "Small Allach porcelain vase found by a US Army nurse in Dachau concentration camp post-liberation (irn42327)",
+      "author": null,
+      "year": null,
+      "publisher": "United States Holocaust Memorial Museum",
+      "url": "https://collections.ushmm.org/search/catalog/irn42327",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "rom",
+      "title": "Vase, The Allach Porcelain Factory (S.S Factory), 999.119.64",
+      "author": null,
+      "year": null,
+      "publisher": "Royal Ontario Museum",
+      "url": "https://collections.rom.on.ca/objects/273662/vase",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "pmm",
+      "title": "Allach [1]: Porzellanmanufaktur Allach-München GmbH (1936 until 1945)",
+      "author": "C. S. Marshall",
+      "year": null,
+      "publisher": "Porcelain Marks & More",
+      "url": "https://www.porcelainmarksandmore.com/germany/bavaria/allach-01/",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "oldstuff",
+      "title": "Porcelain and pottery marks – Allach SS marks",
+      "author": null,
+      "year": null,
+      "publisher": "The Old Stuff",
+      "url": "https://www.theoldstuff.com/en/porcelain-marks/category/199-allach-ss-marks",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "runy-nad-nadpisyu-allach-ottisk",
+      "name_ru": "Сдвоенные руны над надписью «Allach», оттиск в массе",
+      "inscription_text": "Allach",
+      "inscription_translation_ru": "Аллах — название места под Мюнхеном, где была основана мануфактура",
+      "inscription_translit": "Аллах",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [],
+      "year_from": 1936,
+      "year_to": 1945,
+      "is_approximate": false,
+      "period_text": "1936–1945, всё время существования мануфактуры",
+      "confidence": "medium",
+      "placement_ru": "На нижней стороне основания фигуры; у фигур без подставки — снизу на самом изделии (у фигуры таксы знак стоит под животом).",
+      "description_ru": "Основной знак мануфактуры: две наложенные друг на друга руны «зиг» — эмблема СС — и под ними слово «Allach» готическим шрифтом (фрактурой). Знак вдавлен в сырую массу и покрыт той же глазурью, что и всё изделие, без краски, поэтому на белом фарфоре читается только в боковом свете. Рамки вокруг знака нет — этим вариант отличается от такого же знака в восьмиугольном поле. Знак сообщает не о мастере и не о сорте, а о владельце предприятия: мануфактура с января 1936 года принадлежала СС, и руны были выбраны её товарным знаком. На музейных предметах 1939–1942 годов, сделанных в цехах при концлагере Дахау, стоит именно этот оттиск.",
+      "dating_ru": "Сам знак не менялся и года не называет: он говорит только о том, что предмет сделан между 1936 и 1945 годами. Точнее датируют по модели — по номеру модели и каталогам мануфактуры: музей Холокоста в Вашингтоне относит фигуры с этим оттиском к 1939, 1940, 1941 и 1942 годам именно по времени выпуска моделей. Фарфор с 1937 года, а с конца 1940 года только в Дахау, делали на территории лагеря СС; не позднее 1940 года — трудом заключённых. Руны после войны иногда удаляли с изделия: в мюнхенском Центре документации показана фигура овчарки со стёртой маркой, так что отсутствие знака на аллахской модели ещё не значит, что его не было.",
+      "fakes_ru": null,
+      "confusions_ru": "Сдвоенные руны стоят и на изделиях фабрики «Богемия» в Нойролау (Нова-Роле), которую СС получила в 1939 году: справочник Porcelain Marks & More относит такие знаки к 1938–1945 годам. Это посуда другого предприятия, а не фигуры из Аллаха и Дахау. После войны фирма «Oscar Schaller & Co. Nachfolger» в Виндишэшенбахе, по тому же справочнику, получила право работать по аллахским формам без нацистской символики — форма предмета сама по себе происхождения не доказывает.",
+      "notes_ru": "Отдельной датировки вариантов знака в открытых музейных и научных источниках нет: годы 1936–1945 — это время существования мануфактуры под управлением СС. Начало мануфактуры источники описывают по-разному: по работе Баде (со ссылками на Хубер, Кнолля и Деммеля), мастерская Надя основана в 1935 году, общество СС — 3 января 1936 года; справочник PM&M пишет о мастерской Надя с 1925 года и о переходе к СС в 1939 году; музей Холокоста и Королевский музей Онтарио называют 1935 год основания и 1936 год перехода к СС. Музей Холокоста в описаниях марки называет руны «двойными молниями» (double lightning bolts).",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "bade",
+          "locator": "с. 8–9, раздел 3.1.1 (руны как товарный знак после учреждения общества в 1936 году)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "obwohl die Produkte der Manufaktur fortan die SS-Sigrune als Markenzeichen trugen"
+        },
+        {
+          "source": "bade",
+          "locator": "с. 12, раздел 3.1.1",
+          "supports": [
+            "years"
+          ],
+          "quote": "Während ihres Bestehens produzierte die Porzellanmanufaktur Allach zwischen 1936 und 1945"
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0102-001-01-08",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Used between 1936 and 1945, impressed version without the octagonal border but with \"Allach\"."
+        },
+        {
+          "source": "ushmm_burgunder",
+          "locator": "поле Markings; Physical Description; дата изготовления — 1942",
+          "supports": [
+            "inscription",
+            "description",
+            "placement",
+            "dating"
+          ],
+          "quote": "base, underside, impressed : [intertwined double lightning bolts] / Allach"
+        },
+        {
+          "source": "ushmm_burgunder",
+          "locator": "Physical Description",
+          "supports": [
+            "description"
+          ],
+          "quote": "which has a maker’s mark and fraktur-style font stamped into the hollow underside."
+        },
+        {
+          "source": "ushmm_1939",
+          "locator": "поле Markings; дата изготовления — 1939",
+          "supports": [
+            "inscription",
+            "dating",
+            "placement"
+          ],
+          "quote": "base, underside, impressed : [intertwined double lightning bolts] / Allach"
+        },
+        {
+          "source": "bade",
+          "locator": "с. 16, раздел 3.1.2 (фигура длинношёрстной таксы, модель 75)",
+          "supports": [
+            "placement",
+            "inscription"
+          ],
+          "quote": "Unter dem Bauch des Hundes befindet sich die Marke mit den SS-Runen sowie der Schriftzug „Allach“ (Abb. 13)."
+        },
+        {
+          "source": "bade",
+          "locator": "с. 56, раздел 4.3 (фигура овчарки в NS-Dokumentationszentrum München)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "nachträglich entfernte Runen-Porzellanmarke frei (Abb. 45)."
+        },
+        {
+          "source": "bade",
+          "locator": "с. 25, раздел 3.2.1",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Daraus lässt sich schließen, dass spätestens ab 1940 Häftlinge zur Herstellung der Produkte der PMA im Dachauer Werk eingesetzt wurden."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0102-001-01-11",
+          "supports": [
+            "description"
+          ],
+          "quote": "Used between 1938 and 1945, on items produced at the \"Bohemia\" Keramische Werke AG in Neurohlau (Nová Role)."
+        },
+        {
+          "source": "pmm",
+          "locator": "основной текст, последний абзац истории",
+          "supports": [
+            "description"
+          ],
+          "quote": "was allowed to use the normal (non-Nazi-related) Allach molds for ornamental plates and tableware to restart production"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы 1936–1945 сверены по Баде (LMU, 2025: руны — товарный знак с учреждения общества 3.01.1936; выпуск 1936–1945) и по PM&M (вариант «без восьмиугольника, с Allach» — 1936–1945): совпадают. Описание и место — по карточкам музея Холокоста (предметы 1939 и 1942 годов). Отдельной датировки варианта нет, поэтому достоверность средняя.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "runy-i-allach-v-vosmiugolnike",
+      "name_ru": "Сдвоенные руны и «Allach» в восьмиугольном поле",
+      "inscription_text": "Allach",
+      "inscription_translation_ru": "Аллах — название места под Мюнхеном, где была основана мануфактура",
+      "inscription_translit": "Аллах",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [],
+      "year_from": 1936,
+      "year_to": 1945,
+      "is_approximate": false,
+      "period_text": "1936–1945, всё время существования мануфактуры",
+      "confidence": "low",
+      "placement_ru": "В центре нижней стороны основания; на вазах рядом с знаком — номер модели.",
+      "description_ru": "Тот же знак — сдвоенные руны «зиг» над словом «Allach», — но помещённый в восьмиугольное поле с выступающим бортиком. Справочники клейм описывают его как бесцветный рельефный знак: либо оттиснутый, либо заложенный в форму и отлитый вместе с донцем. На вазе из собрания музея Холокоста в Вашингтоне, найденной в 1945 году в рейхстаге, знак в восьмиугольном углублении нанесён краской, а под ним оттиснут номер модели 500; на крышке её футляра знак повторён. От основного оттиска этот вариант отличается только рамкой: руны и надпись те же, смысл тот же — указание на предприятие СС.",
+      "dating_ru": "Датирующего значения у рамки нет: справочники относят знак в восьмиугольнике ко всему периоду 1936–1945 годов. Уточнять дату нужно по номеру модели. Ваза из собрания Королевского музея Онтарио датирована музеем так же широко — 1936–1945.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Отдельной датировки вариантов знака в открытых музейных и научных источниках нет: годы 1936–1945 — это время существования мануфактуры под управлением СС. Годы этого варианта приводят только вторичные справочники клейм (The Old Stuff — «incised», PM&M — «included in the mold»), поэтому достоверность низкая. Способ нанесения источники описывают по-разному: оттиск или отливка в форме у справочников, краска в восьмиугольном углублении — в карточке музея Холокоста.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "oldstuff",
+          "locator": "подпись к изображению «Allach octagonal mark»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Allach SS incised mark octagonal border 1936 - 1945."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0102-001-01-06",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Used between 1936 and 1945, this version was included in the mold."
+        },
+        {
+          "source": "ushmm_reichstag",
+          "locator": "поле Markings",
+          "supports": [
+            "description",
+            "placement",
+            "inscription"
+          ],
+          "quote": "a. maker’s mark, bottom of base, in center of octagon shaped inset, stamped in ink : (2 lightning bolts/ SS insignia) / Allach"
+        },
+        {
+          "source": "ushmm_reichstag",
+          "locator": "поле Markings",
+          "supports": [
+            "placement"
+          ],
+          "quote": "a. bottom of base, stamped beneath maker’s mark : Model No. : 500"
+        },
+        {
+          "source": "rom",
+          "locator": "поле Date",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1936-1945"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы 1936–1945 — по двум справочникам клейм (The Old Stuff, PM&M), оба вторичные и согласны; музейная карточка (USHMM, ваза модели 500) подтверждает восьмиугольное поле и надпись, но не годы. Способ нанесения в источниках расходится (оттиск, отливка, краска).",
+      "outside_active_years": null
+    },
+    {
+      "slug": "runy-s-nomerom-modeli-i-podpisyu-avtora",
+      "name_ru": "Сдвоенные руны с номером модели и подписью автора",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [],
+      "year_from": 1936,
+      "year_to": 1945,
+      "is_approximate": false,
+      "period_text": "1936–1945; музейные предметы — 1942–1945",
+      "confidence": "low",
+      "placement_ru": "Руны и номер модели — на нижней стороне основания; подпись автора модели — там же или на задней стороне основания.",
+      "description_ru": "Вариант без слова «Allach»: сдвоенные руны «зиг» и под ними номер модели, а рядом — оттиснутая подпись скульптора, создавшего модель. На фигурах из собрания музея Холокоста в Вашингтоне это «R. FÖRSTER» (Рихард Фёрстер) с номерами моделей 136, 139 и 171; справочник клейм приводит также подписи «T. Kärner», «TH. Kärner», «Prof. Th. Kärner» (Теодор Кернер), «C. Diebitsch» (Карл Дибич) и знак Франца Надя — буквы «FN» над «Y». Подпись называет автора модели, а не того, кто отливал и отделывал предмет: в цехах в Дахау это делали в том числе заключённые концлагеря. Номер модели отсылает к каталогу мануфактуры.",
+      "dating_ru": "Справочник клейм относит подписи авторов ко всему периоду 1936–1945 годов. Музей Холокоста датирует свои фигуры с рунами, номером и подписью Фёрстера временем около 1942–1945 и около 1943–1945 годов, фигуру модели 136 без подписи — 1942 годом; две фигуры получены от заключённых при освобождении Дахау 29–30 апреля 1945 года. Подпись «Prof. Th. Kärner» не может быть раньше 1938 года, когда Кернер, по справочнику, стал профессором.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Отдельной датировки вариантов знака в открытых музейных и научных источниках нет: годы 1936–1945 — это время существования мануфактуры под управлением СС. Годы 1936–1945 для подписей даёт только вторичный справочник PM&M; музейные карточки датируют конкретные предметы 1942–1945 годами. В карточках музея Холокоста одна и та же подпись записана как «R. FÖRSTER» и «R. FORSTER», а способ нанесения назван и «impressed», и «stamped».",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0102-001-01-05",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "Used between 1936 and 1945, designed by Richard Förster, marked \"R. Förster\" (here with a retail sticker)."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0102-001-01-04",
+          "supports": [
+            "inscription",
+            "dating"
+          ],
+          "quote": "Used between 1936 and 1945, designed by Theodor Kärner, marked \"Prof. Th. Kärner\"."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0102-001-01-01",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "His mark is the combination of the initials \"FN\" above the letter \"Y\" shown here."
+        },
+        {
+          "source": "pmm",
+          "locator": "основной текст, второй абзац",
+          "supports": [
+            "dating"
+          ],
+          "quote": "who since 1938 was professor at the Munich Academy of Arts"
+        },
+        {
+          "source": "ushmm_rickert",
+          "locator": "поля Markings и Signature; дата изготовления — approximately 1942-1945",
+          "supports": [
+            "inscription",
+            "description",
+            "placement",
+            "dating"
+          ],
+          "quote": "base, underside, impressed : [intertwined double lightning bolts] / 136"
+        },
+        {
+          "source": "ushmm_rickert",
+          "locator": "поле Signature",
+          "supports": [
+            "inscription",
+            "placement"
+          ],
+          "quote": "base, back, impressed : R.FÖRSTER"
+        },
+        {
+          "source": "ushmm_witter",
+          "locator": "поле Markings; дата изготовления — approximately 1943-1945",
+          "supports": [
+            "inscription",
+            "description",
+            "dating"
+          ],
+          "quote": "base, underside, maker's mark, stamped : R. FÖRSTER / SS [lightning bolt insignia] / 171"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы 1936–1945 — только по PM&M (вторичный). Состав знака (руны, номер модели, подпись) и место подтверждены тремя карточками музея Холокоста (irn8636, irn519070, irn715740), датированными 1942–1945 годами; противоречий с PM&M нет, но ранние годы музейными предметами не подтверждены.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "runy-chernoy-kraskoy",
+      "name_ru": "Сдвоенные руны чёрной краской",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "stamp",
+      "colors": [
+        "black"
+      ],
+      "motifs": [],
+      "year_from": null,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "не датирована; предмет с этой маркой найден в Дахау в июне 1945 года",
+      "confidence": "low",
+      "placement_ru": "В центре нижней стороны основания; по краю донца — оттиснутые надпись и номер модели.",
+      "description_ru": "Редко описанный вариант: сдвоенные руны «зиг» без слова «Allach», нанесённые на донце чёрной краской, а не оттиснутые в массе. Он известен по маленькой белой вазе из собрания музея Холокоста в Вашингтоне: в центре донца — руны чёрной краской, по краю оттиснуты «POHRING» и номер 519. Вазу нашла в июне 1945 года американская военная медсестра в освобождённом лагере Дахау, то есть там, где находились цеха мануфактуры. От основного знака вариант отличается и цветом, и отсутствием названия; справочники клейм, с которыми сверялся составитель, его не приводят, поэтому о времени и причинах такого способа маркировки судить нельзя.",
+      "dating_ru": "Собственной датировки у варианта нет. Музей указывает только время и место находки — июнь 1945 года, Дахау; предмет сделан не позже весны 1945 года, когда мануфактура в Дахау прекратила работу. Номер модели 519 позволяет искать предмет в каталогах мануфактуры.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Вариант описан по одной музейной карточке; годы не указаны, потому что источник их не даёт. В той же карточке знак назван и нарисованным краской («black paint»), и напечатанным («printed»). Цветной знак в восьмиугольном углублении («stamped in ink») есть ещё на вазе модели 500 из того же музея — см. марку в восьмиугольном поле.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "ushmm_halmi",
+          "locator": "поле Markings; дата находки — 1945 June",
+          "supports": [
+            "description",
+            "placement",
+            "inscription",
+            "dating"
+          ],
+          "quote": "base underside, stamped around edge : POHRING / 519 base, underside center, SS lightning bolt maker’s mark, black paint : SS"
+        },
+        {
+          "source": "ushmm_halmi",
+          "locator": "Physical Description",
+          "supports": [
+            "description"
+          ],
+          "quote": "It has the SS lightening bolt maker’s mark printed on the bottom."
+        },
+        {
+          "source": "ushmm_burgunder",
+          "locator": "Brief Narrative",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The Allach factory at Dachau continued to run until late April 1945."
+        }
+      ],
+      "clues": [],
+      "verification": "Один источник — карточка музея Холокоста (irn42327): описание, цвет и место подтверждены, годы источник не даёт, поэтому поля годов пустые. В справочниках PM&M и The Old Stuff такого варианта нет.",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}
