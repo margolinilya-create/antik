@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   clueSchema,
@@ -7,7 +9,7 @@ import {
   sourceLinkSchema,
   sourceSchema,
 } from "@/lib/validation/reference";
-import { cluePaths, factoryPaths, markPaths } from "@/lib/admin/reference";
+import { cluePaths, factoryPaths, makerTermPaths, markPaths } from "@/lib/admin/reference";
 import { isExpectedFailure, referenceSaveError, taxonomySaveErrorMessage } from "@/lib/admin/errors";
 import { isClueIndexable } from "@/lib/seo/reference";
 import { fieldErrorsOf } from "@/lib/validation/text";
@@ -184,6 +186,31 @@ describe("пути ревалидации (Review Focus 5)", () => {
 
   it("черновик: ревалидация есть, IndexNow — нет", () => {
     expect(markPaths({ makerSlug: "meissen", slug: "mechi", countrySlugs: [], published: false }).ping).toEqual([]);
+  });
+
+  it("марка сбрасывает карточки предметов и страницы брендов, где видно её название", () => {
+    const p = markPaths({ makerSlug: "meissen", slug: "mechi", countrySlugs: [], published: false });
+    expect(p.revalidate).toEqual(expect.arrayContaining(["/(storefront)/item/[slug]", "/(storefront)/maker/[slug]"]));
+  });
+
+  it("правка мастера в справочниках сбрасывает его страницы в /marki — старый и новый адрес", () => {
+    const p = makerTermPaths(["meissen-new", "meissen", undefined]);
+    expect(p.revalidate).toEqual(
+      expect.arrayContaining([
+        "/marki",
+        "/marki/meissen-new",
+        "/marki/meissen",
+        "/(storefront)/marki/[maker]/[mark]",
+        "/(storefront)/marki/strana/[country]",
+      ]),
+    );
+    expect(p.ping).toEqual([]);
+  });
+
+  it("updateTaxonomyTerm для мастеров сбрасывает справочник /marki", () => {
+    const src = readFileSync(path.resolve(__dirname, "../../app/(admin)/admin/actions.ts"), "utf8");
+    const fn = src.slice(src.indexOf("export async function updateTaxonomyTerm"), src.indexOf("export async function deleteTaxonomyTerm"));
+    expect(fn).toMatch(/applyPaths\(makerTermPaths\(/);
   });
 
   it("надпись и фабрика", () => {

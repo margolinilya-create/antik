@@ -2,6 +2,7 @@
 
 import { saveMark } from "@/app/(admin)/admin/marks/actions";
 import { COLORS, CONFIDENCE, MARK_TYPES, MOTIFS } from "@/lib/reference/vocab";
+import { MARK_FORM_FIELDS, formKey } from "@/lib/admin/form-key";
 import type { AdminMark, FactoryOption } from "@/lib/queries/admin-reference";
 import { CheckList, Field, FormStatus, inputCls, invalidProps, useAdminForm } from "./form-kit";
 
@@ -35,7 +36,7 @@ export function MarkForm({ mark, factories }: { mark?: AdminMark; factories: Fac
 
   return (
     // После сохранения форма монтируется заново из сохранённой строки (§10).
-    <form key={mark?.updated_at ?? "new"} ref={formRef} onSubmit={onSubmit} noValidate className="space-y-6">
+    <form key={mark ? formKey(mark, MARK_FORM_FIELDS) : "new"} ref={formRef} onSubmit={onSubmit} noValidate className="space-y-6">
       {mark && <input type="hidden" name="id" value={mark.id} />}
 
       <section className="grid gap-4 sm:grid-cols-2">

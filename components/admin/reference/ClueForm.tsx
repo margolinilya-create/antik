@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { deleteClue, saveClue, setClueStatus } from "@/app/(admin)/admin/clues/actions";
 import { CONFIDENCE, REFERENCE_STATUSES } from "@/lib/reference/vocab";
+import { CLUE_FORM_FIELDS, formKey } from "@/lib/admin/form-key";
 import type { AdminClue } from "@/lib/queries/admin-reference";
 import { ActionButton, Field, FormStatus, buttonCls, inputCls, invalidProps, useAdminForm } from "./form-kit";
 
@@ -21,7 +22,7 @@ export function ClueForm({ clue }: { clue?: AdminClue }) {
     </Field>
   );
   return (
-    <form key={clue?.updated_at ?? "new"} ref={formRef} onSubmit={onSubmit} noValidate className="space-y-6">
+    <form key={clue ? formKey(clue, CLUE_FORM_FIELDS) : "new"} ref={formRef} onSubmit={onSubmit} noValidate className="space-y-6">
       {clue && <input type="hidden" name="id" value={clue.id} />}
       <section className="grid gap-4 sm:grid-cols-2">
         {line("phrase", "Надпись", { placeholder: "Made in Germany" })}

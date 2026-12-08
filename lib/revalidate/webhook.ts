@@ -47,7 +47,8 @@ const RULES: Record<string, TableRule> = {
   makers: { prefix: "/maker/", paths: [...STOREFRONT, "/brands", "/marki", FACTORY, COUNTRY] },
   journal_posts: { prefix: "/journal/", paths: [...STOREFRONT, "/journal"] },
   // Адрес марки — /marki/<фабрика>/<марка>, а в строке только maker_id: сбрасываем шаблоны.
-  marks: { prefix: null, paths: [...REFERENCE, FACTORY, MARK, COUNTRY] },
+  // Название марки — ещё и в «Клейме» карточки предмета и в «Марках и клеймах» у бренда.
+  marks: { prefix: null, paths: [...REFERENCE, FACTORY, MARK, COUNTRY, "/(storefront)/item/[slug]", "/(storefront)/maker/[slug]"] },
   // Надпись показана на страницах марок, которые её несут.
   dating_clues: { prefix: "/marki/priznaki/", paths: [...REFERENCE, "/marki/priznaki", MARK] },
   // Связи справочника (план 2): своего slug у строк нет — сбрасываются шаблоны тех страниц,

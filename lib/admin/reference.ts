@@ -5,6 +5,9 @@ export const FACTORY_TEMPLATE = "/(storefront)/marki/[maker]";
 export const MARK_TEMPLATE = "/(storefront)/marki/[maker]/[mark]";
 export const COUNTRY_TEMPLATE = "/(storefront)/marki/strana/[country]";
 export const CLUE_TEMPLATE = "/(storefront)/marki/priznaki/[slug]";
+// Название марки видно и на витрине галереи: «Клеймо» в карточке предмета, «Марки и клейма» у бренда.
+export const ITEM_TEMPLATE = "/(storefront)/item/[slug]";
+export const MAKER_TEMPLATE = "/(storefront)/maker/[slug]";
 
 export interface ReferencePaths {
   /** Для revalidatePath: адреса и шаблоны страниц. */
@@ -41,6 +44,8 @@ export function markPaths(p: {
       moved && old,
       ...countries(p.countrySlugs),
       CLUE_TEMPLATE,
+      ITEM_TEMPLATE,
+      MAKER_TEMPLATE,
       "/admin/marks",
     ]),
     ping: p.published ? uniq([current, `/marki/${p.makerSlug}`, moved && old]) : [],
@@ -69,6 +74,17 @@ export function factoryPaths(p: { slug: string; countrySlugs: readonly string[];
       "/admin/factories",
     ]),
     ping: p.published ? uniq([`/marki/${p.slug}`]) : [],
+  };
+}
+
+/**
+ * Правка мастера в общих справочниках (/admin/taxonomy): имя и slug фабрики видны и в справочнике марок.
+ * Страну правка не меняет, но строка мастера её не несёт — сбрасываем шаблон страниц стран.
+ */
+export function makerTermPaths(slugs: readonly (string | null | undefined)[]): ReferencePaths {
+  return {
+    revalidate: uniq(["/marki", ...slugs.map((s) => s && `/marki/${s}`), MARK_TEMPLATE, COUNTRY_TEMPLATE]),
+    ping: [],
   };
 }
 

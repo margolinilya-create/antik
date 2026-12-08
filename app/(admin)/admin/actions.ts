@@ -6,6 +6,8 @@ import { after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { ensureAdmin } from "@/lib/supabase/auth";
 import { revalidateItem, type ItemBefore } from "@/lib/admin/revalidate";
+import { makerTermPaths } from "@/lib/admin/reference";
+import { applyPaths } from "@/lib/admin/reference-server";
 import { itemSchema } from "@/lib/validation/item";
 import { testimonialSchema, type TestimonialInput } from "@/lib/validation/testimonial";
 import { makerFieldsSchema, type MakerFieldsInput } from "@/lib/validation/taxonomy";
@@ -562,6 +564,8 @@ export async function updateTaxonomyTerm(
   if (table === "categories" || table === "makers") pages.push("/");
   if (table === "makers") pages.push("/brands");
   for (const p of pages) revalidatePath(p);
+  // Мастер — ещё и фабрика справочника марок: её страницы, марки и страны показывают имя и адрес.
+  if (table === "makers") applyPaths(makerTermPaths([slug, oldSlug]));
   revalidateFooterSections(table);
   after(() => pingIndexNow(pages.length ? pages : ["/catalog"]));
   return { ok: true };

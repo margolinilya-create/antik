@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { isUuid } from "@/lib/admin/ids";
-import { likePattern } from "@/lib/admin/search";
+import { likePattern, orIlike } from "@/lib/admin/search";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import {
   INQUIRY_STATUS_LABEL,
   INQUIRY_TYPE_LABEL,
@@ -28,6 +30,22 @@ describe("likePattern", () => {
   });
   it("длинный запрос режется до 100 символов", () => {
     expect(likePattern("а".repeat(300))).toBe(`%${"а".repeat(100)}%`);
+  });
+});
+
+describe("orIlike", () => {
+  it("значение в кавычках: запятая и скобки не ломают фильтр .or()", () => {
+    expect(orIlike(["a", "b"], "Kister, (Scheibe)")).toBe('a.ilike."%Kister, (Scheibe)%",b.ilike."%Kister, (Scheibe)%"');
+  });
+  it("кавычка и обратный слэш внутри кавычек экранируются", () => {
+    expect(orIlike(["a"], 'x"y\\')).toBe('a.ilike."%x\\"y\\\\\\\\%"');
+  });
+  it("пустой запрос → null", () => {
+    expect(orIlike(["a"], "  ")).toBeNull();
+  });
+  it("поиск справочника марок строит .or() только через orIlike", () => {
+    const src = readFileSync(path.resolve(__dirname, "../../lib/queries/admin-reference.ts"), "utf8");
+    expect(src).not.toMatch(/\.ilike\.\$\{/);
   });
 });
 

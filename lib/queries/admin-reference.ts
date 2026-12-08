@@ -1,7 +1,7 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
-import { likePattern } from "@/lib/admin/search";
+import { orIlike } from "@/lib/admin/search";
 import { pageRange, type PageResult } from "@/lib/pagination";
 import { must, mustMaybe, mustPage, type QueryResult } from "@/lib/queries/result";
 import type { Confidence, MakerKind, MarkType, ReferenceStatus } from "@/lib/reference/types";
@@ -66,8 +66,8 @@ export async function listAdminMarks(f: MarkListFilters = {}): Promise<PageResul
     )
     .order("updated_at", { ascending: false })
     .order("id");
-  const like = likePattern(f.q);
-  if (like) q = q.or(`name_ru.ilike.${like},inscription_text.ilike.${like},inscription_translit.ilike.${like}`);
+  const search = orIlike(["name_ru", "inscription_text", "inscription_translit"], f.q);
+  if (search) q = q.or(search);
   if (f.maker && /^[0-9a-f-]{36}$/i.test(f.maker)) q = q.eq("maker_id", f.maker);
   if (f.country && /^[A-Z]{2}$/.test(f.country)) q = q.eq("maker.country_code", f.country);
   if (f.status && STATUS.has(f.status)) q = q.eq("status", f.status);
@@ -299,8 +299,8 @@ export async function listAdminSources(f: { page?: number; q?: string } = {}): P
     )
     .order("title")
     .order("id");
-  const like = likePattern(f.q);
-  if (like) q = q.or(`title.ilike.${like},author.ilike.${like}`);
+  const search = orIlike(["title", "author"], f.q);
+  if (search) q = q.or(search);
   const page = mustPage("listAdminSources", (await q.range(from, to)) as QueryResult<Row[]>);
   const n = (v: unknown) => Number(one(v as { count: number }[] | null)?.count ?? 0);
   return {

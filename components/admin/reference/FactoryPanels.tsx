@@ -9,6 +9,7 @@ import {
   saveFactoryReference,
 } from "@/app/(admin)/admin/factories/actions";
 import { COUNTRIES } from "@/lib/reference/countries";
+import { FACTORY_FORM_FIELDS, formKey } from "@/lib/admin/form-key";
 import { MAKER_KINDS, MAKER_RELATIONS, REFERENCE_STATUSES } from "@/lib/reference/vocab";
 import type { AdminFactory, FactoryOption } from "@/lib/queries/admin-reference";
 import type { ActionState } from "@/app/(admin)/admin/actions";
@@ -42,7 +43,7 @@ export function FactoryForm({ factory }: { factory: AdminFactory }) {
   );
   return (
     <form
-      key={factory.reference_updated_at ?? "never"}
+      key={formKey(factory, FACTORY_FORM_FIELDS)}
       ref={formRef}
       onSubmit={onSubmit}
       noValidate
@@ -80,7 +81,7 @@ export function FactoryHistory({ factory }: { factory: AdminFactory }) {
   const errors = state.fieldErrors;
   return (
     <form
-      key={factory.updated_at ?? "none"}
+      key={factory.history ?? ""}
       noValidate
       className="space-y-3"
       onSubmit={(e) => {

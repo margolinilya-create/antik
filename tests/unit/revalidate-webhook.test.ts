@@ -83,6 +83,8 @@ describe("pathsForWebhook", () => {
       expect.arrayContaining([
         "/marki", "/sitemap.xml",
         "/(storefront)/marki/[maker]", "/(storefront)/marki/[maker]/[mark]", "/(storefront)/marki/strana/[country]",
+        // Название марки — в «Клейме» карточки предмета и в «Марках и клеймах» у бренда.
+        "/(storefront)/item/[slug]", "/(storefront)/maker/[slug]",
       ]),
     );
     // Марка не живёт по адресу /<slug> и не показывается в каталоге.
