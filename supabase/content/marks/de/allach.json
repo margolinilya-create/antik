@@ -129,7 +129,7 @@
       "supports": [
         "history"
       ],
-      "quote": "Bis zu 90 Häftlinge arbeiteten in den verschiedenen Abteilungen."
+      "quote": "Up to 90 prisoners worked in its various divisions."
     },
     {
       "source": "dachau_typhus",
@@ -343,12 +343,11 @@
       "sources": [
         {
           "source": "bade",
-          "locator": "с. 8–9, раздел 3.1.1 (руны как товарный знак после учреждения общества в 1936 году)",
+          "locator": "с. 58, заключение (руны СС выбраны маркой фарфора)",
           "supports": [
-            "years",
             "description"
           ],
-          "quote": "obwohl die Produkte der Manufaktur fortan die SS-Sigrune als Markenzeichen trugen"
+          "quote": "der Wahl der SS-Runen als Porzellanmarke"
         },
         {
           "source": "bade",
@@ -439,7 +438,7 @@
         }
       ],
       "clues": [],
-      "verification": "Годы 1936–1945 сверены по Баде (LMU, 2025: руны — товарный знак с учреждения общества 3.01.1936; выпуск 1936–1945) и по PM&M (вариант «без восьмиугольника, с Allach» — 1936–1945): совпадают. Описание и место — по карточкам музея Холокоста (предметы 1939 и 1942 годов). Отдельной датировки варианта нет, поэтому достоверность средняя.",
+      "verification": "Годы 1936–1945 сверены по Баде (LMU, 2025: общество СС учреждено 3.01.1936, руны — его марка; выпуск 1936–1945) и по PM&M (вариант «без восьмиугольника, с Allach» — 1936–1945): совпадают. Описание и место — по карточкам музея Холокоста (предметы 1939 и 1942 годов). Отдельной датировки варианта нет, поэтому достоверность средняя.",
       "outside_active_years": null
     },
     {
