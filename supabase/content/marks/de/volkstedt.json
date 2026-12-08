@@ -575,7 +575,7 @@
           "quote": "The crossed pitchforks were the factory mark from 1760."
         }
       ],
-      "verification": "Годы сверены по Шнорру (1912, с. 226: до 1787) и Бёртону—Хобсону (1909, с. 38: 1762–87) — оба на archive.org; независимо подтверждают датированные музейные предметы: Хайдексбург (1766; около 1785) и V&A (около 1770–1780). theoldstuff.com расходится в начале (1760)."
+      "verification": "Независимая проверка годов (2026-12-08): 1762–1787; источники проверяющего: archive.org (Шнорр, с. 226; Бёртон и Хобсон, с. 38), global.museum-digital.org (Тюрингский земельный музей Хайдексбург: сервиз 1766, ваза около 1785). Совпало."
     },
     {
       "inscription_text": null,
@@ -671,7 +671,7 @@
           "quote": "1 — 17: Graul u. Kurzwelly. 18: Eisenach, Thüringer Museum."
         }
       ],
-      "verification": "Годы — только по Шнорру (1912, с. 226). Бёртон—Хобсон (1909, с. 38) и запись V&A O333201 (одиночная вила на вазе около 1770 года) с ним расходятся, поэтому достоверность низкая."
+      "verification": "Независимая проверка годов (2026-12-08): 1787–1804; источник проверяющего: archive.org (Шнорр, с. 226). Совпало с файлом; второго источника по годам не нашёл."
     },
     {
       "inscription_text": "R",
@@ -753,7 +753,7 @@
           "quote": "1 — 17: Graul u. Kurzwelly. 18: Eisenach, Thüringer Museum."
         }
       ],
-      "verification": "Год 1804 — по Шнорру (1912, с. 226); theoldstuff.com даёт «около 1800». Чафферс (1912, с. 524) и Бёртон—Хобсон (1909, с. 38) относят R к Готе; записи V&A дают для R и начало XIX, и вторую половину XVIII века. Расхождение не снято — достоверность низкая."
+      "verification": "Независимая проверка годов (2026-12-08): с 1804; источники проверяющего: archive.org (Шнорр), theoldstuff.com (вторичный, «около 1800»). Совпало; конец периода не нашёл, вопрос об R Готы остаётся."
     },
     {
       "inscription_text": null,
@@ -823,7 +823,7 @@
           "quote": "Eckert & Co."
         }
       ],
-      "verification": "Годы — только по theoldstuff.com (вторичный). Адресная книга 1906 года (с. 694, 706) подтверждает рисунки и то, что к 1906 году марки вышли из употребления, но не годы."
+      "verification": "Независимая проверка годов (2026-12-08): 1877–1894 — только вторичный theoldstuff.com. Совпало с файлом."
     },
     {
       "inscription_text": null,
@@ -831,7 +831,7 @@
       "inscription_translit": null,
       "fakes_ru": null,
       "confusions_ru": "С марками фабрики Richard Eckert & Co. в том же Фолькштедте: в таблице Грессе 1919 года у неё вилы с венцом лучей над зубцами. У «Старейшей» лучи окружают кружок на середине черты.",
-      "notes_ru": "theoldstuff.com: «Triebner Ens & Co. 1894 - 1900 mark». Адресная книга 1906 года: тот же знак — текущая марка фирмы «vorm. Triebner» (АО), «Blau unter Glasur». Справочник PM&M утверждает, что марку «AeV» ввели уже в 1899 году, — с адресной книгой 1906 года это не согласуется. Верхняя граница 1906 — год последнего свидетельства, а не год отмены.",
+      "notes_ru": "theoldstuff.com: «Triebner Ens & Co. 1894 - 1900 mark». Адресная книга 1906 года: тот же знак — текущая марка фирмы «vorm. Triebner» (АО), «Blau unter Glasur». Справочник PM&M утверждает, что марку «AeV» ввели уже в 1899 году, — с адресной книгой 1906 года это не согласуется. Верхняя граница 1906 — год последнего свидетельства, а не год отмены. Проверка 2026-12-08: в открытых книгах и музейных карточках (Шнорр, Бёртон и Хобсон, Чафферс, museum-digital) лучистой звезды Фолькштедта найти не удалось; атрибуция держится на Адресной книге 1906 года и theoldstuff.com.",
       "clues": [],
       "outside_active_years": null,
       "slug": "luchistaya-zvezda-na-cherte",
@@ -906,7 +906,7 @@
           "quote": "The stylized \"AVP\" in an \"U\" was a development out of the \"AeV\" mark used from 1899 by the Aelteste Volkstedter after they became a limited company."
         }
       ],
-      "verification": "Нижняя граница — по theoldstuff.com (1894–1900), верхняя — по Адресной книге 1906 года (archive.org), где марка показана как действующая. Источники расходятся в конце периода; PM&M (AeV с 1899) противоречит адресной книге."
+      "verification": "Независимая проверка годов (2026-12-08): не нашёл ни годов, ни независимого подтверждения атрибуции (archive.org, global.museum-digital.org, theoldstuff.com). Оценка файла не проверена — достоверность низкая."
     },
     {
       "inscription_text": "AeV",
@@ -981,7 +981,7 @@
           "quote": "Die Großplastiken aus der Zeit um 1920, die in der Aeltesten Volkstedter Porzellanfabrik AG ausgeformt wurden, bilden einen Höhepunkt im Schaffen des Thüringer Porzellankünstlers Hugo Meisel."
         }
       ],
-      "verification": "Годы 1915–1936 — по theoldstuff.com; PM&M называет 1899 год. Оба источника вторичные и не согласны; Адресная книга 1906 года косвенно против 1899 года. Достоверность низкая."
+      "verification": "Независимая проверка годов (2026-12-08): 1915–1936 — только вторичный theoldstuff.com (там же «1915–1934» для близкого варианта). Совпало с файлом; расхождение с PM&M (1899) не снято."
     },
     {
       "inscription_text": "1762",
@@ -1092,9 +1092,17 @@
             "description"
           ],
           "quote": "At the beginning of the 20th century the mark were \"FG\" letters with crown."
+        },
+        {
+          "source": "tlmh_15346",
+          "locator": "Marke; Hugo Meisel, 1921",
+          "supports": [
+            "dating"
+          ],
+          "quote": "an der Sockelrückseite FG Spiegelmarke mit Krone, blau unter der Glasur"
         }
       ],
-      "verification": "Начало (после 1945) — theoldstuff.com и PM&M, оба вторичные; предмет 1966 года с этой маркой — музей Морицбург (museum-digital). Годы вариантов с «Made in GDR» — только theoldstuff.com."
+      "verification": "Независимая проверка годов (2026-12-08): после 1945 — 1990; источники проверяющего: global.museum-digital.org (Морицбург, Галле: «Krone, verschlungene Initialien FG und 1762» на выпуске 1966 года; Хайдексбург: вензель FG под короной без года уже в 1921), theoldstuff.com (вторичный). Совпало; начало варианта с «1762» не подтверждено музеем."
     }
   ],
   "commons_candidates": []

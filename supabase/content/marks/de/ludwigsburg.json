@@ -453,6 +453,36 @@
       "url": "https://www.theoldstuff.com/en/porcelain-marks/category/390-ludwigsburg-marks",
       "kind": "web",
       "reliability": "secondary"
+    },
+    {
+      "key": "fleischermuseum_3615255",
+      "title": "Genrefigur Stehender Metzger mit grünem Rock",
+      "author": null,
+      "year": null,
+      "publisher": "Deutsches Fleischermuseum (museum-digital)",
+      "url": "https://global.museum-digital.org/object/3615255",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "lmw_2737634",
+      "title": "Empire-Kanne mit Blumenmotiv und Goldbändern",
+      "author": null,
+      "year": null,
+      "publisher": "Landesmuseum Württemberg (museum-digital)",
+      "url": "https://global.museum-digital.org/object/2737634",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "lmw_620329",
+      "title": "Teekanne mit Ansicht der Ludwigsburger Manufaktur",
+      "author": null,
+      "year": null,
+      "publisher": "Landesmuseum Württemberg (museum-digital)",
+      "url": "https://global.museum-digital.org/object/620329",
+      "kind": "museum",
+      "reliability": "authoritative"
     }
   ],
   "marks": [
@@ -601,10 +631,18 @@
             "fakes"
           ],
           "quote": "Used since 1947, registered for special editions only."
+        },
+        {
+          "source": "fleischermuseum_3615255",
+          "locator": "Objektbeschreibung",
+          "supports": [
+            "years"
+          ],
+          "quote": "Die genannte Blaumarke war seit dem Jahr 1759/1760 in Gebrauch."
         }
       ],
       "clues": [],
-      "verification": "Годы сверены по Пфайфферу (1906), Чафферсу (1912) и Грессе (1919): все три дают «до 1806». PM&M и theoldstuff дают 1759/1764–1793 — расхождение по концу периода. Начало около 1759 — по датированным предметам V&A и PM&M. Все три книги лежат на archive.org, независимого подтверждения границы 1806 с другого сайта нет, поэтому достоверность средняя.",
+      "verification": "Независимая проверка годов (2026-12-08): 1759/1760–1793 (до 1806 — по книгам); источники проверяющего: global.museum-digital.org (Немецкий музей мясников, Вюртембергский земельный музей), archive.org (Шнорр, Чафферс, Грессе). Совпало начало (1759/1760); конец расходится — 1793 (смерть Карла Евгения) или 1806 (Чафферс, Грессе), достоверность остаётся средней.",
       "outside_active_years": null
     },
     {
@@ -719,7 +757,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сверено по Шнорру (1912), Пфайфферу (1906), Чафферсу (1912), записям V&A и LMW. Одновременность с маркой под короной подтверждают Шнорр и LMW; собственных границ у варианта без короны в книгах нет — взяты те же, что у вензеля «CC» (до 1806 по Чафферсу). PM&M даёт 1764–1793.",
+      "verification": "Независимая проверка годов (2026-12-08): тот же период, что у «CC» под короной (до 1793 или 1806); источники проверяющего: global.museum-digital.org (Вюртембергский земельный музей, чашки 1765–1775), archive.org (Шнорр). Совпало: обе марки шли одновременно; собственных границ у варианта без короны нет.",
       "outside_active_years": null
     },
     {
@@ -809,7 +847,7 @@
         }
       ],
       "clues": [],
-      "verification": "Годы 1793–1795 подтверждают Шнорр фон Карольсфельд (1912, archive.org), PM&M и theoldstuff — три разных сайта, расхождений нет. Вид марки — по записи V&A O307221 и таблицам PM&M.",
+      "verification": "Независимая проверка годов (2026-12-08): 1793–1795; источники проверяющего: archive.org (Шнорр, с. 192), Чафферс — только атрибуция. Совпало.",
       "outside_active_years": null
     },
     {
@@ -922,7 +960,7 @@
         }
       ],
       "clues": [],
-      "verification": "Годы есть только у вторичных справочников (PM&M, theoldstuff), они согласны между собой: около 1793–1815. Книги (Пфайффер, Чафферс, Бёртон) дат не дают, датировки предметов V&A расходятся — достоверность низкая.",
+      "verification": "Независимая проверка годов (2026-12-08): годов не нашёл; источники проверяющего: archive.org (Чафферс — «в более поздний период», Бёртон и Хобсон — только годы фабрики 1758–1824). Датировка 1793–1815 подтверждена лишь вторичными справочниками — достоверность низкая.",
       "outside_active_years": null
     },
     {
@@ -950,7 +988,7 @@
       "dating_ru": "Нижняя граница твёрдая — 1806 год, первый год королевства. Верхнюю дают по-разному: 1816 (смерть Фридриха) или 1818 (появление вензеля «WR»). В Земельном музее Вюртемберга есть блюдце с этой маркой при чашке, расписанной любительницей и датированной 19 марта 1818 года, — значит, белый фарфор с «FR» был в ходу и после смерти короля.",
       "fakes_ru": null,
       "confusions_ru": "С 1947 года новая мануфактура, по справочнику PM&M, зарегистрировала для особых выпусков и рисунки старых марок: «CC» под короной, «L» под короной, «L» над щитом, вензели «FR» и «WR» под короной. Поэтому сам рисунок марки ещё не доказывает XVIII или начало XIX века.",
-      "notes_ru": "Начало 1806 — Пфайффер (1906), Чафферс (1912), Грессе (1919), PM&M. Конец: Чафферс — до 1818; Пфайффер и Грессе — «WR» с 1818; запись V&A датирует чашку 1806–1816; PM&M — 1806–1816; theoldstuff — 1803–1816; Бёртон и Хобсон указывают годы правления (1805–16) и красный цвет. Цвет: LMW — красная надглазурная, V&A — синяя. В файле принят 1818 год как самая поздняя граница из книг.",
+      "notes_ru": "Начало 1806 — Пфайффер (1906), Чафферс (1912), Грессе (1919), PM&M. Конец: Чафферс — до 1818; Пфайффер и Грессе — «WR» с 1818; запись V&A датирует чашку 1806–1816; PM&M — 1806–1816; theoldstuff — 1803–1816; Бёртон и Хобсон указывают годы правления (1805–16) и красный цвет. Цвет: LMW — красная надглазурная, V&A — синяя. В файле принят 1818 год как самая поздняя граница из книг. Проверка 2026-12-08: Бёртон и Хобсон (1909) дают для «FR» 1805–1816, то есть до смерти короля; Чафферс читает вензель как «T.R.» и даёт 1806–1818 — вероятно, ошибка чтения. Красная «FR» на кувшине 1810 года (Вюртембергский земельный музей) подтверждает начало периода.",
       "sort_order": 50,
       "sources": [
         {
@@ -1056,10 +1094,26 @@
             "fakes"
           ],
           "quote": "Used since 1947, registered for special editions only."
+        },
+        {
+          "source": "burton1909",
+          "locator": "p. 37, Ludwigsburg",
+          "supports": [
+            "years"
+          ],
+          "quote": "F R, cypher of Frederick I. King of Wiirtemberg (1805-16). p. in red."
+        },
+        {
+          "source": "lmw_2737634",
+          "locator": "Objektbeschreibung, Datierung 1810",
+          "supports": [
+            "years"
+          ],
+          "quote": "Die Kanne trägt auf ihrem Boden eine rote, bekrönte Marke, die aus dem Monogramm König Friedrichs I. von Württemberg (FR) besteht."
         }
       ],
       "clues": [],
-      "verification": "Начало 1806 подтверждают Пфайффер, Чафферс, Грессе (archive.org), PM&M и запись V&A. Конец расходится: 1816 (V&A, PM&M, theoldstuff) или 1818 (Чафферс; у Пфайффера и Грессе «WR» с 1818). Блюдце LMW с маркой «FR» при росписи 1818 года говорит в пользу поздней границы. Достоверность средняя из-за расхождения в 2 года.",
+      "verification": "Независимая проверка годов (2026-12-08): 1806–1816; источники проверяющего: archive.org (Бёртон и Хобсон, Грессе), global.museum-digital.org (Вюртембергский земельный музей, кувшин 1810 года). Расхождения: конец — 1816 (Бёртон и Хобсон, по смерти короля) или 1818 (Чафферс, Грессе: «WR» с 1818); оставлено 1818 и средняя достоверность.",
       "outside_active_years": null
     },
     {
@@ -1151,7 +1205,7 @@
         }
       ],
       "clues": [],
-      "verification": "«С 1818 года» — Пфайффер, Чафферс, Грессе (все на archive.org); PM&M даёт 1816–1824. Конец 1824 — закрытие мануфактуры (Шнорр, Пфайффер). Золотой цвет — по записи LMW. Независимого подтверждения 1818 года с другого сайта нет — достоверность средняя.",
+      "verification": "Независимая проверка годов (2026-12-08): 1816/1818–1824; источники проверяющего: archive.org (Чафферс, Грессе — «с 1818»; Шнорр — закрытие 1824). Расхождения: начало 1816 (вторичные справочники, по вступлению Вильгельма I) или 1818 (книги).",
       "outside_active_years": null
     },
     {
@@ -1249,10 +1303,18 @@
             "fakes"
           ],
           "quote": "Used since 1947, registered for special editions only."
+        },
+        {
+          "source": "lmw_620329",
+          "locator": "Provenienz",
+          "supports": [
+            "years"
+          ],
+          "quote": "Katharina war die Frau von Otto Wanner-Brandt, der die Ludwigsburger Porzellanmanufaktur in ihrer letzten Form 1948 wiederbegründet hatte"
         }
       ],
       "clues": [],
-      "verification": "Сверено по PM&M (с 1947) и theoldstuff (с 1948) — оба вторичные, расходятся на год; годы работы мануфактуры — по сайту дворцового управления (1947–2016) и записи LMW (1948). Вид марки описан по изображениям в этих справочниках. Достоверность низкая.",
+      "verification": "Независимая проверка годов (2026-12-08): с 1947/1948; источники проверяющего: global.museum-digital.org (Вюртембергский земельный музей: возрождение в 1948 году), porcelainmarksandmore.com (вторичный: «Used since 1947»). Расхождения: год начала 1947 или 1948; конец по PM&M — 2009 (GmbH) и 2014 (Schlossmanufaktur), в файле 2016. Вариант марки по тексту источников не различить — достоверность низкая.",
       "outside_active_years": null
     },
     {
@@ -1316,10 +1378,18 @@
             "description"
           ],
           "quote": "Auf dem Porzellangeschirr befindet sich oft nur ein Wappenschild mit den drei Hirschhörnern, oder eine einzelne Hirschstange ohne Schild; doch kommt beides auch mit L darüber vor."
+        },
+        {
+          "source": "lmw_620329",
+          "locator": "Provenienz",
+          "supports": [
+            "years"
+          ],
+          "quote": "Katharina war die Frau von Otto Wanner-Brandt, der die Ludwigsburger Porzellanmanufaktur in ihrer letzten Form 1948 wiederbegründet hatte"
         }
       ],
       "clues": [],
-      "verification": "Сверено по PM&M (с 1947, особые выпуски) и theoldstuff (с 1948). Только вторичные источники, расхождение в год — достоверность низкая. Вид марки описан по изображениям этих справочников.",
+      "verification": "Независимая проверка годов (2026-12-08): с 1948; источники проверяющего: global.museum-digital.org (Вюртембергский земельный музей). Отдельной датировки варианта со щитом не нашёл; совпало только начало работы мануфактуры.",
       "outside_active_years": null
     }
   ],
