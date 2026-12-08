@@ -1,0 +1,772 @@
+{
+  "maker": {
+    "slug": "scheibe-alsbach",
+    "name_ru": "Фарфоровая мануфактура Шайбе-Альсбах (Кистер)",
+    "name_original": "Porzellanmanufaktur Scheibe-Alsbach (A. W. Fr. Kister)",
+    "kind": "factory",
+    "country_code": "DE",
+    "city": "Шайбе-Альсбах",
+    "active_from": 1835,
+    "active_to": 1991
+  },
+  "history_ru": "## Основание и первые владельцы\nПредприятие в тюрингенской деревне Шайбе (княжество Шварцбург-Рудольштадт) начиналось не с фарфора, а с росписи: в 1835 году бывший счетовод Людвиг Эльс открыл здесь мастерскую, где расписывали покупные заготовки трубочных головок и мундштуков. Ту же дату — 1835 год — называет и музей The Strong. В литературе о куклах встречаются другие годы: по Кромбхольц фабрика основана в 1834 году, а адресная книга Лейпцигской ярмарки 1897 года указывает 1838-й. Разрешения от князя Эльс не дождался, казённое лесничество не отпускало дрова, и в июле 1839 года он продал дело Даниэлю Кемпфе и Фридману Грайнеру. У новых хозяев трудности с топливом остались, и в 1844 году фабрика перешла к Дресселю из Айсфельда и Иоганну Фридриху Андреасу Кистеру из Гросбрайтенбаха.\n\n## Дрессель, Кистер и К°\nС 1844 по 1863 год фирма называлась Dressel, Kister & Co. Новые владельцы получили право на дрова и начали с мелочей — трубочных головок, набалдашников для тростей, кукольных головок. К 1857 году фабрику знали как первую в Тюрингии, где фигуры делали в больших количествах: сначала мадонн и надгробные украшения, затем статуэтки в духе рококо и бидермейера, а с 1860-х годов — бюсты поэтов и композиторов и фигуры животных. Одноимённую фирму Dressel, Kister & Co. в баварском Пассау не следует путать с тюрингенской: это отдельная фабрика семьи Кистер, сохранившая старое название.\n\n## А. В. Ф. Кистер\nВ 1863 году владельцем стал сын Кистера — Август Вильгельм Фридолин; с тех пор фабрика известна как A. W. Fr. Kister. В 1877 году модельную мастерскую возглавил Рейнхард Мёллер, преподаватель художественной школы в Зоннеберге; по его модели, например, выполнен бюст Гёте, который хранит Музей сепулькральной культуры в Касселе. С 1890-х годов делали танцовщиц, танцующие пары и настольные украшения, а с 1894 года — «кружевные» и исторические фигуры в старом мейсенском вкусе. Куклы и кукольные головки фабрика выпускала примерно с 1840 по 1960 год.\n\n## Общество с ограниченной ответственностью\nВ 1905 году Кистер продал фабрику зятю по фамилии Оффеней, который преобразовал её в общество с ограниченной ответственностью и ввёл новую марку — перечёркнутую букву S. В 1920 году предприятие купил барон фон Шиллинг; название A. W. F. Kister GmbH сохранялось до 1962 года.\n\n## ГДР и закрытие\nВ 1962 году фабрику перевели в смешанную форму с государственным участием, а в 1972 году национализировали: народное предприятие VEB Porzellanmanufaktur Scheibe-Alsbach входило в объединение декоративного фарфора в Лихте. После объединения Германии, в 1990 году, фабрику приняла Королевская привилегированная фарфоровая фабрика Теттау — дочернее предприятие группы Seltmann. Производство в Шайбе-Альсбахе новый владелец сохранять не стал: архив моделей и форм и исправное оборудование вывезли, товарные знаки остались в группе Seltmann, а большую часть корпусов снесли.\n\n## Марки\nДля первых трёх периодов — Эльса, Кемпфе и Грайнера, Дресселя и Кистера — марки неизвестны. При А. В. Ф. Кистере ставили буквы «K.P.F.», затем «K.P.M.» над косым крестом; с 1905 года знаком фабрики стала буква S, перечёркнутая двумя линиями. Обе последние марки есть в справочнике Грессе 1919 года.",
+  "history_sources": [
+    {
+      "source": "pmm",
+      "locator": "раздел [1] Porzellanmanufaktur und Pfeifenstummelmalerei Ludwig Oels (1835 until 1839)",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1835 the former accountant Ludwig Oels moved from Blankenhain (Thuringia) to the town of Scheibe and founded a small business for decorating pipe bowls and stems that he purchased as blanks from the town of Breitenbach."
+    },
+    {
+      "source": "strong",
+      "locator": "описание предмета (Doll head, 1850–1875)",
+      "supports": [
+        "history"
+      ],
+      "quote": "The A. W. Fr. Kister company, located in the neighboring villiages of Scheibe and Alsbach in the German province of Thuringia, started business in 1835, and it continued operations until the end of the 20th century."
+    },
+    {
+      "source": "strong",
+      "locator": "описание предмета (Doll head, 1850–1875)",
+      "supports": [
+        "history"
+      ],
+      "quote": "The company produced many ceramics products, but its doll-making years spanned from about 1840 to 1960."
+    },
+    {
+      "source": "ceramics",
+      "locator": "раздел об истории фабрики Кистер (со ссылкой на Кромбхольц)",
+      "supports": [
+        "history"
+      ],
+      "quote": "the 1897 Leipzig Trade Fair Address Book lists the start date as 1838"
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [1]",
+      "supports": [
+        "history"
+      ],
+      "quote": "Oels was forced to sell the business to Daniel Kämpfe and Friedmann Greiner in July 1839."
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [2] Porzellanmanufaktur Kämpfe & Greiner (1839 until 1844)",
+      "supports": [
+        "history"
+      ],
+      "quote": "the factory was sold to a Mr. Dressel (Eisfeld) and Johann Friedrich Andreas Kister (Großbreitenbach)."
+    },
+    {
+      "source": "tos",
+      "locator": "вводный текст, абзац 2",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1844 Porzellanmanufaktur Kämpfe & Greiner was sold to Dressel and Johann Friedrich Andreas Kister."
+    },
+    {
+      "source": "ceramics",
+      "locator": "раздел об истории фабрики Кистер",
+      "supports": [
+        "history"
+      ],
+      "quote": "the factory was known as Dressel, Kister & Co."
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [3] Porzellanmanufaktur Dressel, Kister & Co. (1844 until 1863)",
+      "supports": [
+        "history"
+      ],
+      "quote": "By 1857 the company was very well known as the first Thuringian factory which made figures on a larger scale, beginning with devotional items like madonnas and gravestone decorations and then figures in Rococo and Biedermeier styles."
+    },
+    {
+      "source": "ceramics",
+      "locator": "раздел об истории фабрики Кистер",
+      "supports": [
+        "history"
+      ],
+      "quote": "This factory in Passau, which also produced porcelain dolls, kept the name Dressel, Kister & Co."
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [4] Porzellanmanufaktur A.W.F. Kister (1863 until 1905)",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1863 the son of Johann Kister with the name of August Wilhelm Fridolin Kister became proprietor of the factory."
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [4]",
+      "supports": [
+        "history"
+      ],
+      "quote": "he employed a teacher of the arts school in Sonneberg, Professor Reinhard Möller as leader of the modelling department in 1877."
+    },
+    {
+      "source": "sepulkral",
+      "locator": "описание предмета",
+      "supports": [
+        "history"
+      ],
+      "quote": "Brustbüste von Johann Wolfgang von Goethe (1749-1832) aus Alabastergips nach dem Entwurf von Professor Reinhard Möller (1855-1912) für die Porzellanmanufaktur Scheibe-Alsbach."
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [4]",
+      "supports": [
+        "history"
+      ],
+      "quote": "during 1894 the factory also introduced figures in old Meissen styles, like lace figures as well as historical figures and groups."
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [5] Porzellanmanufaktur A.W.F. Kister GmbH (1905 until 1962)",
+      "supports": [
+        "history"
+      ],
+      "quote": "In the year 1905 August Kister sold the factory to his son-in-law Mr. Offeney who turned the business into a private liability company and introduced the crossed-through \"S\" mark."
+    },
+    {
+      "source": "ceramics",
+      "locator": "раздел об истории фабрики Кистер",
+      "supports": [
+        "history"
+      ],
+      "quote": "sold the Thuringian factory to his son-in-law, G. Offeney"
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [5]",
+      "supports": [
+        "history"
+      ],
+      "quote": "The year 1920 saw Kister sell the factory to Baron von Schilling who kept the name of A.W.F. Kister GmbH, which existed in that form until 1962."
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [6] Porzellanmanufaktur Kister KG Scheibe-Alsbach (1962 until 1972)",
+      "supports": [
+        "history"
+      ],
+      "quote": "The factory in Scheibe-Alsbach was put under this form of state supervision in the year 1962 and the status remained until the factory was totally nationalized in 1972."
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [7] VEB Porzellanmanufaktur Scheibe-Alsbach (1972 until 1990)",
+      "supports": [
+        "history"
+      ],
+      "quote": "Completely under state control, the factory was reorganized and grouped under the VEB Zierporzellanwerke Lichte."
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [8] Porzellanmanufaktur Scheibe-Alsbach GmbH (1990 until 1991)",
+      "supports": [
+        "history"
+      ],
+      "quote": "After German reunification in 1990 the factory was taken over by the Königlich privilegierte Porzellanfabrik Tettau GmbH, a subsidiary of the Porzellanfabrik Christian Seltmann GmbH group."
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел [8]",
+      "supports": [
+        "history"
+      ],
+      "quote": "Its item and mold archive as well as all still operational equipment was removed by the Tettau and Weiden factories; the brands and trademarks were included into the Seltmann group portfolio and kept active."
+    },
+    {
+      "source": "tos",
+      "locator": "вводный текст, абзац 5",
+      "supports": [
+        "history"
+      ],
+      "quote": "This year it was taken over by the Königlich privilegierte Porzellanfabrik Tettau G.m.b.H."
+    },
+    {
+      "source": "pmm",
+      "locator": "раздел Comment(s)",
+      "supports": [
+        "history"
+      ],
+      "quote": "Information provided by the Porzellanmanufaktur Scheibe-Alsbach GmbH clearly states that there are no known marks for the Oels, Kämpfe & Greiner and Dressel, Kister & Co. periods of the factory."
+    },
+    {
+      "source": "graesse1919",
+      "locator": "с. 215, таблица «Deutsches Porzellan. 19.—20. Jahrhundert», клетка «Scheibe», № 1 и 2",
+      "supports": [
+        "history"
+      ],
+      "quote": "A. W. F. Kister"
+    }
+  ],
+  "sources": [
+    {
+      "key": "pmm",
+      "title": "Scheibe-Alsbach — PM&M (Porcelain Marks & More)",
+      "author": "C. S. Marshall",
+      "year": null,
+      "publisher": "PorcelainMarksAndMore.com",
+      "url": "https://porcelainmarksandmore.com/germany/thuringia/scheibe-01",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "tos",
+      "title": "Porcelain and pottery marks — Scheibe-Alsbach marks",
+      "author": null,
+      "year": null,
+      "publisher": "The Old Stuff",
+      "url": "https://www.theoldstuff.com/en/porcelain-marks/category/472-scheibe-alsbach-marks",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "graesse1919",
+      "title": "Führer für Sammler von Porzellan und Fayence, Steinzeug, Steingut usw.",
+      "author": "J. G. Th. Graesse, E. Jaennicke; bearb. von E. Zimmermann",
+      "year": 1919,
+      "publisher": "Richard Carl Schmidt & Co., Berlin",
+      "url": "https://archive.org/details/fhrerfrsammlervo00grss",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "strong",
+      "title": "Doll head — A. W. Fr. Kister (The Strong National Museum of Play)",
+      "author": null,
+      "year": null,
+      "publisher": "The Strong National Museum of Play / Google Arts & Culture",
+      "url": "https://artsandculture.google.com/asset/doll-head-a-w-fr-kister/NQGG_cqAwI1u5w",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "ceramics",
+      "title": "Kister porcelain dolls: From plaything to collector’s item",
+      "author": "Laurel Sheppard",
+      "year": 2025,
+      "publisher": "The American Ceramic Society, Ceramic Tech Today",
+      "url": "https://ceramics.org/ceramic-tech-today/kister-porcelain-dolls-from-plaything-to-collectors-item/",
+      "kind": "article",
+      "reliability": "secondary"
+    },
+    {
+      "key": "sepulkral",
+      "title": "Büste: Johann Wolfgang von Goethe, Inv. M 1990/44",
+      "author": null,
+      "year": null,
+      "publisher": "Museum für Sepulkralkultur, Kassel (museum-digital)",
+      "url": "https://global.museum-digital.org/object/3453718",
+      "kind": "museum",
+      "reliability": "authoritative"
+    }
+  ],
+  "marks": [
+    {
+      "inscription_text": "K. P. F.",
+      "inscription_translation_ru": "Фарфоровая фабрика Кистера (Kister Porzellan-Fabrik)",
+      "inscription_translit": "КПФ",
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "cross"
+      ],
+      "is_approximate": false,
+      "period_text": null,
+      "placement_ru": null,
+      "fakes_ru": null,
+      "confusions_ru": "В ряде справочников эту марку ошибочно приписывают Лоренцу Райхелю из Ширндинга: по сведениям PM&M, ошибка идёт от публикаций Роберта Рёнтгена, а данные о регистрации знака показывают, что им пользовался и зарегистрировал его А. В. Ф. Кистер.",
+      "notes_ru": "Годы 1863–1887 приводит только PM&M (вторичный источник); на theoldstuff.com и у Грессе (1919) этой марки нет. Нижняя граница совпадает с переходом фабрики к А. В. Ф. Кистеру (1863). Цвет и способ нанесения не подтверждены.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "kpf-nad-krestom",
+      "name_ru": "«K.P.F.» над косым крестом",
+      "year_from": 1863,
+      "year_to": 1887,
+      "confidence": "low",
+      "description_ru": "Три буквы с точками — «K. P. F.», написанные наклонным рукописным шрифтом, а под ними две длинные прямые линии, перекрещённые косым крестом, почти во всю ширину надписи. Справочник PM&M расшифровывает буквы как Kister Porzellan-Fabrik — «фарфоровая фабрика Кистера». Это первая известная марка предприятия: для времени Эльса, Кемпфе и Грайнера и для фирмы «Дрессель, Кистер и К°» марки неизвестны, так что знак появляется только с переходом фабрики к Августу Вильгельму Фридолину Кистеру. От следующей марки отличается последней буквой (F, а не M) и длинными линиями креста вместо маленького «икса». Цвет и способ нанесения источник не называет — марка приведена в нём рисунком.",
+      "dating_ru": "Марку относят к первым десятилетиям при А. В. Ф. Кистере: от 1863 года, когда он стал владельцем, до 1887 года, когда «F» в надписи сменила «M». Обе границы даёт один вторичный справочник, поэтому датировку стоит подкреплять стилем и моделью предмета.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-038-04-01",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Used between 1863 and 1887, stands for Kister Porzellan-Fabrik."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Comment(s)",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "The first mark shown here is constantly incorrectly attributed to Lorenz Reichel (Schirnding) due to an error in various publications by Robert Röntgen; official registration info clearly proves that this mark was used and registered by A.W.F. Kister."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Comment(s)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Information provided by the Porzellanmanufaktur Scheibe-Alsbach GmbH clearly states that there are no known marks for the Oels, Kämpfe & Greiner and Dressel, Kister & Co. periods of the factory."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел [4] Porzellanmanufaktur A.W.F. Kister (1863 until 1905)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "In 1863 the son of Johann Kister with the name of August Wilhelm Fridolin Kister became proprietor of the factory."
+        }
+      ],
+      "verification": "Годы 1863–1887 — только по PM&M (Image 0112-038-04-01); второго источника с годами нет. Начало согласуется с датой перехода фабрики к А. В. Ф. Кистеру (PM&M, раздел [4]). Рисунок марки просмотрен на странице PM&M."
+    },
+    {
+      "inscription_text": "K. P. M.",
+      "inscription_translation_ru": "Фарфоровая мануфактура Кистера (Kister Porzellan-Manufaktur)",
+      "inscription_translit": "КПМ",
+      "mark_type": null,
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "cross"
+      ],
+      "is_approximate": false,
+      "period_text": null,
+      "placement_ru": null,
+      "fakes_ru": null,
+      "confusions_ru": "Те же три буквы — сокращение Королевской фарфоровой мануфактуры в Берлине (KPM), но берлинские марки сопровождает скипетр, держава или орёл, а не крестик. В той же таблице Грессе рядом показаны марки «KPM» фабрики К. Кристера в Вальденбурге — с вертикальной чертой или иным знаком над буквами; у Кистера крест стоит под буквами.",
+      "notes_ru": "Годы 1887–1905 дают PM&M и theoldstuff.com — оба вторичные, и второй, вероятно, зависит от первого. Грессе (1919, с. 215) подтверждает сам знак и его принадлежность А. В. Ф. Кистеру в Шайбе, но лет не называет. Способ нанесения (под глазурью или поверх) источники не указывают.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "kpm-nad-krestom",
+      "name_ru": "«K.P.M.» над косым крестом",
+      "year_from": 1887,
+      "year_to": 1905,
+      "confidence": "low",
+      "description_ru": "Прямые печатные буквы «K.P.M.» и под ними небольшой косой крест — две короткие перекрещённые чёрточки. На предметах марка встречается синей; размер креста меняется — от маленького «икса» до более крупного, с расходящимися концами. Буквы здесь означают не берлинскую Королевскую мануфактуру, а «Kister Porzellan-Manufaktur»: по сравнению с более ранней маркой «K.P.F.» слово «фабрика» в сокращении заменено словом «мануфактура». В справочнике Грессе 1919 года этот знак помещён в клетке «Scheibe» с подписью «A. W. F. Kister» — рядом с перечёркнутой S, которая его сменила.",
+      "dating_ru": "Марка последних лет при А. В. Ф. Кистере: два справочника клейм согласно дают 1887–1905 годы. Верхняя граница связана с продажей фабрики в 1905 году, когда новый владелец ввёл перечёркнутую S. Предмет с «K.P.M.» над крестиком, таким образом, сделан не позже середины 1900-х годов.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-038-04-02",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "Used between 1887 and 1905, stands for Kister Porzellan-Manufaktur."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-038-04-03",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Used between 1887 and 1905, example in blue."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-038-04-04",
+          "supports": [
+            "description"
+          ],
+          "quote": "Used between 1887 and 1905, example in blue with slightly larger \"x\"."
+        },
+        {
+          "source": "tos",
+          "locator": "подписи к маркам «K.P.M. mark» и «KPM mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "K.P.M. cross 1887 - 1905 mark"
+        },
+        {
+          "source": "tos",
+          "locator": "подписи к маркам «KPM mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "KPM Kister 1887 - 1905 mark"
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 215 (лист скана n230), таблица «Deutsches Porzellan. 19.—20. Jahrhundert», клетка «Scheibe», № 1",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "A. W. F. Kister"
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел [5] Porzellanmanufaktur A.W.F. Kister GmbH (1905 until 1962)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "In the year 1905 August Kister sold the factory to his son-in-law Mr. Offeney who turned the business into a private liability company and introduced the crossed-through \"S\" mark."
+        }
+      ],
+      "verification": "Годы сверены по PM&M (Images 0112-038-04-02…05) и theoldstuff.com («K.P.M. cross 1887 - 1905 mark»): совпадают, но оба источника вторичные. Рисунок марки сверен со сканом Грессе 1919, с. 215 (Scheibe, № 1: KPM над крестиком, подпись «A. W. F. Kister») — лет там нет."
+    },
+    {
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [],
+      "is_approximate": false,
+      "period_text": "зарегистрирована в 1895 году; срок применения источник не называет",
+      "placement_ru": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Единственный источник — PM&M (вторичный), со ссылкой на номер и дату регистрации в реестре товарных знаков (RWZR № 12 789, 20.06.1895). Саму запись реестра проверить не удалось. Срок применения неизвестен. Животное на рисунке определено по изображению на странице PM&M — в подписи источника оно не названо.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "yashcheritsa-pod-solntsem-igrushki",
+      "name_ru": "Ящерица под солнцем в овале (игрушки для купания)",
+      "year_from": 1895,
+      "year_to": null,
+      "confidence": "low",
+      "description_ru": "Изобразительный знак без букв: в лежачем овале — лучистое солнце, а под ним вытянутое животное с длинным хвостом, похожее на ящерицу или тритона. По справочнику PM&M, так метили не статуэтки, а особую группу товара — фарфоровых зверьков для купания; знак внесён в германский реестр товарных знаков 20 июня 1895 года под № 12 789. Из всех марок фабрики только у этой есть точная дата регистрации в XIX веке. На основной продукции — фигурах и бюстах — в те же годы стояли буквы «K.P.M.» с крестиком, так что эта марка была дополнительной, для одного вида изделий. Цвет и способ нанесения источник не указывает: марка приведена рисунком.",
+      "dating_ru": "Знак зарегистрирован 20 июня 1895 года, значит, предмет с ним сделан не раньше середины 1890-х годов. До какого времени марку ставили, источник не сообщает, поэтому верхняя граница не указана.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-038-04-06",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Used on bath toy animals, registered at the RWZR under №·12·789 on 1895-06-20."
+        }
+      ],
+      "verification": "Дата регистрации (1895-06-20, RWZR № 12 789) — только по PM&M; второго источника нет, запись реестра не проверена. Рисунок марки просмотрен на странице PM&M."
+    },
+    {
+      "inscription_text": "S",
+      "inscription_translation_ru": "начальная буква названия Scheibe (Шайбе)",
+      "inscription_translit": "С",
+      "mark_type": null,
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "is_approximate": false,
+      "period_text": null,
+      "placement_ru": null,
+      "fakes_ru": null,
+      "confusions_ru": "Две перекрещённые линии напоминают мейсенские скрещённые мечи; отличие — крупная буква S поверх перекрестья. Рядом в таблице Грессе стоит марка Фюрстенберга — рукописная F, которую с перечёркнутой S легко спутать при беглом взгляде.",
+      "notes_ru": "Начало расходится: PM&M в тексте пишет, что перечёркнутую S ввели в 1905 году, и два рисунка марки датирует 1905–1972; для большинства фотографий вариантов даёт 1925–1972 (1925 — год регистрации, RWZR № 332 619). На theoldstuff.com есть и «1905 - 1972 Scheibe Alsbach S mark», и «Crossed S 1925 - 1972 Kister mark». Грессе (1919, с. 215) показывает перечёркнутую S как марку Шайбе — значит, знак существовал до регистрации 1925 года, что поддерживает 1905 год. Способ нанесения (под глазурью) источники прямо не называют.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "s-perecherknutaya",
+      "name_ru": "Перечёркнутая S",
+      "year_from": 1905,
+      "year_to": 1972,
+      "confidence": "low",
+      "description_ru": "Латинская буква S, через середину которой проведены две длинные прямые линии, сходящиеся косым крестом, — как два скрещённых клинка, положенных почти горизонтально. Марку рисовали синей краской от руки, поэтому она сильно меняется: S бывает с петлёй или «флажком» наверху, линии — тонкими или жирными, у некоторых вариантов у одного конца добавлены две короткие параллельные чёрточки. По справочнику PM&M, знак ввёл в 1905 году новый владелец Оффеней, преобразовавший фабрику в общество с ограниченной ответственностью; в справочнике Грессе 1919 года перечёркнутая S уже показана как марка Шайбе. В германском реестре товарных знаков она зарегистрирована 25 апреля 1925 года под № 332 619. Это главная марка фабрики в XX веке.",
+      "dating_ru": "Перечёркнутая S без слов «Made in GDR» и «Germany» охватывает весь период фирмы A. W. F. Kister GmbH и Kister KG — с 1905 по 1972 год, и сама по себе даёт лишь эти широкие рамки. Сузить их помогают дополнения: синяя рельефная плакетка (около 1925–1945), приписка «Made in GDR» (1962–1972), «Germany» (после 1972). Часть вариантов рисунка PM&M относит к 1925–1972 годам, то есть ко времени после регистрации знака.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "pmm",
+          "locator": "раздел [5] Porzellanmanufaktur A.W.F. Kister GmbH (1905 until 1962)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "In the year 1905 August Kister sold the factory to his son-in-law Mr. Offeney who turned the business into a private liability company and introduced the crossed-through \"S\" mark."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-038-05/06-01",
+          "supports": [
+            "years"
+          ],
+          "quote": "Used between 1905 and 1972, registered at the RWZR under №·332·619 on 1925-04-25."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-038-05/06-02",
+          "supports": [
+            "years"
+          ],
+          "quote": "Used between 1905 and 1972."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-038-05/06-05 (так же -07, -08, -09)",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Used between 1925 and 1972."
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-038-05/06-10",
+          "supports": [
+            "dating"
+          ],
+          "quote": "One of the later versions used around 1962."
+        },
+        {
+          "source": "tos",
+          "locator": "подпись к марке «S mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "1905 - 1972 Scheibe Alsbach S mark"
+        },
+        {
+          "source": "tos",
+          "locator": "подпись к марке «Crossed S mark»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1925 - 1972 crossed S blue Kister mark"
+        },
+        {
+          "source": "graesse1919",
+          "locator": "с. 215 (лист скана n230), таблица «Deutsches Porzellan. 19.—20. Jahrhundert», клетка «Scheibe», № 2",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Scheibe"
+        }
+      ],
+      "verification": "Годы сверены по PM&M (текст раздела [5] и Images 0112-038-05/06-01, -02: 1905–1972) и theoldstuff.com («1905 - 1972 Scheibe Alsbach S mark»); оба вторичные. Расхождение: часть вариантов оба сайта датируют 1925–1972. Скан Грессе 1919, с. 215 (Scheibe, № 2) показывает перечёркнутую S — знак существовал до 1925 года."
+    },
+    {
+      "inscription_text": "S",
+      "inscription_translation_ru": null,
+      "inscription_translit": "С",
+      "mark_type": null,
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "is_approximate": true,
+      "period_text": "1925 — около 1945",
+      "placement_ru": "Налепная овальная плакетка на художественных изделиях.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Оба источника вторичные и согласны: PM&M — «1925 — около 1945», theoldstuff.com — «1925 - 1945». Второй, вероятно, зависит от первого. Конец периода приблизительный.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "s-relefnaya-sinyaya-plaketka",
+      "name_ru": "Перечёркнутая S на синей рельефной плакетке",
+      "year_from": 1925,
+      "year_to": 1945,
+      "confidence": "low",
+      "description_ru": "Не нарисованная, а вылепленная марка: на предмет налеплена овальная плакетка из голубовато-синей фарфоровой массы, и на ней рельефом оттиснута та же перечёркнутая S, что рисовали краской, — буква поверх двух перекрещённых линий, в овальной рамке. Справочник PM&M называет её синей фарфоровой накладкой и указывает, что так отмечали художественные изделия, то есть лучшую часть ассортимента, а не весь товар. Этим она отличается от остальных марок фабрики, плоских и рисованных; спутать её можно разве что с оттиском S в массе, но там знак вдавлен в сам черепок и не выделен цветом. Чёткость рельефа на разных предметах разная: на снимках в справочнике он местами заплыл глазурью.",
+      "dating_ru": "Плакетку применяли от 1925 года примерно до 1945-го — это межвоенные и военные годы фирмы A. W. F. Kister GmbH при бароне фон Шиллинге. Верхняя граница условна («около 1945»). Среди марок фабрики это самый узкий датирующий признак первой половины XX века.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-038-05/06-03 (так же -04)",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Used between 1925 and around 1945, blue porcelain addition used on art items."
+        },
+        {
+          "source": "tos",
+          "locator": "подпись к марке «Blue mark»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Blue porcelain addition Scheibe Alsbach 1925 - 1945 S mark"
+        }
+      ],
+      "verification": "Годы сверены по PM&M (Images 0112-038-05/06-03, -04: 1925 — около 1945) и theoldstuff.com («1925 - 1945»): совпадают, оба источника вторичные. Вид плакетки просмотрен на фото PM&M."
+    },
+    {
+      "inscription_text": "S",
+      "inscription_translation_ru": null,
+      "inscription_translit": "С",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "monogram"
+      ],
+      "is_approximate": false,
+      "period_text": null,
+      "placement_ru": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "PM&M: «Impressed version, used between 1925 and 1972»; theoldstuff.com: «Impressed S 1925 - 1972 mark». Оба источника вторичные, второй, вероятно, зависит от первого. Почему оттиск начинают с 1925, а не с 1905 года, как рисованную марку, источники не объясняют.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "s-perecherknutaya-ottisk",
+      "name_ru": "Перечёркнутая S, оттиск в массе",
+      "year_from": 1925,
+      "year_to": 1972,
+      "confidence": "low",
+      "description_ru": "Бесцветный вариант главной марки фабрики: буква S и две перекрещённые линии не нарисованы, а вдавлены в сырую массу до обжига, так что знак читается только по рельефу — тонкими углублёнными штрихами. Рисунок тот же, что у синей перечёркнутой S, но линии прямее и суше, без утолщений кисти. Такой оттиск удобен там, где краска неуместна или не держится, — например, на неглазурованном бисквите; источники, впрочем, не уточняют, на каких именно изделиях его ставили. От синей рельефной плакетки отличается тем, что вдавлен прямо в черепок предмета, а не вынесен на отдельную цветную накладку.",
+      "dating_ru": "Оба справочника клейм относят оттиск к 1925–1972 годам — от регистрации перечёркнутой S как товарного знака до национализации фабрики. Более узких признаков у бесцветного оттиска нет, поэтому предмет датируют по модели и по сопутствующим надписям.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-038-05/06-06",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Impressed version, used between 1925 and 1972."
+        },
+        {
+          "source": "tos",
+          "locator": "подпись к марке «Impressed S»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Impressed S 1925 - 1972 mark"
+        }
+      ],
+      "verification": "Годы сверены по PM&M (Image 0112-038-05/06-06) и theoldstuff.com («Impressed S 1925 - 1972 mark»): совпадают, оба источника вторичные. Фото оттиска просмотрено на странице PM&M."
+    },
+    {
+      "inscription_text": "S / Made in GDR",
+      "inscription_translation_ru": "Сделано в ГДР",
+      "inscription_translit": "С / Мэйд ин Джи-Ди-Ар",
+      "mark_type": null,
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "is_approximate": false,
+      "period_text": null,
+      "placement_ru": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "PM&M: «Used between 1962 and 1972» (фото марки с надписью «Made in GDR»); theoldstuff.com: «S made in GDR 1962 - 1972 mark». Оба источника вторичные и согласны.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "s-made-in-gdr",
+      "name_ru": "Перечёркнутая S с надписью «Made in GDR»",
+      "year_from": 1962,
+      "year_to": 1972,
+      "confidence": "low",
+      "description_ru": "Синяя перечёркнутая S — та же буква поверх двух скрещённых линий, с двумя короткими чёрточками у одного конца, — а под ней строка печатными буквами «Made in GDR». Английская надпись о стране происхождения обращена к покупателю за границей: в ГДР фарфоровые фабрики с известным именем работали прежде всего на экспорт за валюту. Справочники относят марку ко времени, когда фабрика называлась Kister KG и работала с государственным участием, — между переводом под государственный надзор и полной национализацией. От довоенной марки отличается этой припиской, от следующей, времён народного предприятия, — тем, что страна названа «GDR», а не «Germany».",
+      "dating_ru": "Приписка «Made in GDR» под перечёркнутой S указывает на 1962–1972 годы — десятилетие фирмы Kister KG. Это один из немногих вариантов марки с узкими рамками.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-038-05/06-11",
+          "supports": [
+            "years"
+          ],
+          "quote": "Used between 1962 and 1972."
+        },
+        {
+          "source": "tos",
+          "locator": "подпись к марке «GDR mark»",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "S made in GDR 1962 - 1972 mark"
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел [6] Porzellanmanufaktur Kister KG Scheibe-Alsbach (1962 until 1972)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The factory in Scheibe-Alsbach was put under this form of state supervision in the year 1962 and the status remained until the factory was totally nationalized in 1972."
+        }
+      ],
+      "verification": "Годы сверены по PM&M (Image 0112-038-05/06-11) и theoldstuff.com («S made in GDR 1962 - 1972 mark»): совпадают, оба источника вторичные. Надпись «Made in GDR» прочитана на фото PM&M."
+    },
+    {
+      "inscription_text": "Germany / S",
+      "inscription_translation_ru": "Германия",
+      "inscription_translit": "Джёмани / С",
+      "mark_type": null,
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "is_approximate": false,
+      "period_text": null,
+      "placement_ru": null,
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "PM&M: два изображения с подписью «Used between 1972 and 1990» (прорисовка и фото с надписью «Germany»); theoldstuff.com: «Germany S 1972 - 1990 mark». Оба источника вторичные и согласны. Зелёный цвет определён по единственному фото PM&M — у других экземпляров он может быть иным.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "s-veb-germany",
+      "name_ru": "Перечёркнутая S народного предприятия, с надписью «Germany»",
+      "year_from": 1972,
+      "year_to": 1990,
+      "confidence": "low",
+      "description_ru": "Марка последнего периода — народного предприятия VEB Porzellanmanufaktur Scheibe-Alsbach. Основа прежняя: буква S, перечёркнутая двумя линиями; в прорисовке этих лет S жирная, с засечками, а линии тонкие и ровные — знак выглядит напечатанным, а не написанным кистью. На предметах встречается вариант со словом «Germany» над маркой; на снимке в справочнике PM&M и надпись, и знак зеленоватые. Страна названа просто «Germany», без «GDR» и «Made in», — этим марка отличается от предыдущей, времён Kister KG. После 1990 года фабрику приняла фирма из Теттау, и производство в Шайбе-Альсбахе вскоре прекратилось.",
+      "dating_ru": "Знак относится к 1972–1990 годам: от национализации фабрики до её приватизации после объединения Германии. Перечёркнутая S со словом «Germany» без «Made in GDR» — признак именно этого времени.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "pmm",
+          "locator": "раздел Marks, Image 0112-038-07-01 (так же -02)",
+          "supports": [
+            "years"
+          ],
+          "quote": "Used between 1972 and 1990."
+        },
+        {
+          "source": "tos",
+          "locator": "подпись к марке «S Germany mark»",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "Germany S 1972 - 1990 mark"
+        },
+        {
+          "source": "pmm",
+          "locator": "раздел [7] VEB Porzellanmanufaktur Scheibe-Alsbach (1972 until 1990)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Completely under state control, the factory was reorganized and grouped under the VEB Zierporzellanwerke Lichte."
+        }
+      ],
+      "verification": "Годы сверены по PM&M (Images 0112-038-07-01, -02) и theoldstuff.com («Germany S 1972 - 1990 mark»): совпадают, оба источника вторичные. Надпись «Germany» и цвет прочитаны на фото PM&M."
+    }
+  ],
+  "commons_candidates": []
+}
