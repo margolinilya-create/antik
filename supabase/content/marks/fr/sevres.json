@@ -1,0 +1,1573 @@
+{
+  "maker": {
+    "slug": "sevres",
+    "name_ru": "Севрская фарфоровая мануфактура",
+    "name_original": "Manufacture nationale de Sèvres",
+    "kind": "factory",
+    "country_code": "FR",
+    "city": "Севр",
+    "active_from": 1740,
+    "active_to": null
+  },
+  "history_ru": "## Венсен\nМануфактура выросла из мастерской мягкого фарфора в Венсенском замке под Парижем. По Чафферу, работы начались в 1738 году при участии братьев Робера и Жиля Дюбуа, пришедших из Шантийи; Музей Виктории и Альберта называет годом основания 1740. Через три года Дюбуа уволили, а в 1745 году, с королевской привилегией, была создана новая компания. Мастерская делала мягкий фарфор — тонкий, но капризный в обжиге материал; ранние изделия расписывали в китайском вкусе, затем появились знаменитые фоны: неровный тёмно-синий «венсенский синий» и бирюзовый. Уже в это время изделия метили вензелем короля — двумя переплетёнными L.\n\n## Королевская мануфактура в Севре\nВ 1753 году Людовик XV вошёл в дело третьей долей, и тогда же указ обязал ставить вместе с вензелем букву года. В 1756 году производство перевели в новое здание в Севре, между Парижем и Версалем. По Чафферу, с 1 октября 1760 года мануфактура целиком перешла к королю и работала под названием «Королевская мануфактура фарфора Франции». Покровительство короля и маркизы де Помпадур дало мануфактуре лучших художников, скульпторов и химиков, а её изделия стали образцом для всей Европы.\n\n## Твёрдый фарфор\nСекрет твёрдого фарфора долго не давался: не было каолина. После находки каолина у Сен-Ирье под Лиможем химик Макер в 1769 году наладил производство твёрдой массы. Обе массы делали параллельно до начала XIX века; на твёрдом фарфоре королевский вензель обычно получал корону.\n\n## Революция, Консульство и Империя\nВо время Революции продажи предметов роскоши рухнули, мануфактура стала национальной. Письмом министра Гара от 17 июля 1793 года королевский вензель заменили надписью «Sèvres» с буквами R.F. При Наполеоне мануфактура получила государственные субсидии, с 1806 года — императорское покровительство и большие заказы для дворцов и дипломатических подарков. Директор Александр Броньяр (с 1800 года) отказался от мягкой массы; в 1813 году старый белый запас мягкого фарфора продали торговцам, и те расписали его как «старый Севр».\n\n## XIX век и после\nПокровительство сохранили вернувшиеся Бурбоны и Луи-Филипп, а с 1848 года мануфактура перешла в ведение министерства земледелия и торговли. Мягкий фарфор вернули при преемнике Броньяра Эбельмене в 1847 году, по другим данным — в 1854-м. Каждая смена власти отражалась в марке: орёл, лилия, вензели королей, коронованное N, монограмма RF. Мануфактура работает и сегодня как государственная, вместе с Национальным музеем керамики в Севре.",
+  "history_sources": [
+    {
+      "source": "chaffers",
+      "locator": "с. 558, раздел Vincennes",
+      "supports": [
+        "history"
+      ],
+      "quote": "by  permission  of  Louis  XV.  the  factory  was  allowed  to  carry  on  work  close  to  the  Chateau  of  Vincennes.  This  occurred  in  1738,  and  three  years  afterwards  the  brothers  Dubois  left  the  factory  owing  to  misconduct"
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 558",
+      "supports": [
+        "history"
+      ],
+      "quote": "Under  a special  grant  of  protection  from  the  King  a new  company  was  formed  in  1 74  5,  and  with  fresh  capital  the  manu-  factory was  considerably  developed."
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 562–563",
+      "supports": [
+        "history"
+      ],
+      "quote": "In  1753  the  privilege  of  Charles  Adam  was  purchased  by  Eloy  Richard.  Louis  XV.  took  a third  share,  and  it  became  a royal  establishment."
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 563",
+      "supports": [
+        "history"
+      ],
+      "quote": "in  1756  they  removed  to  a large  edifice  at  Sevres,  which  had  been  built  expressly  for  the  company.  In  1760  the  King  became  sole  proprietor"
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 564",
+      "supports": [
+        "history"
+      ],
+      "quote": "In  1769  the  chemist  Macquer,  after  repeated  experiments,  successfully  estab-  lished the  manufacture  of  hard  porcelain  at  Sevres"
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 575",
+      "supports": [
+        "history"
+      ],
+      "quote": "In  1813  three  dealers,  named Peres,  Ireland,  and  Jarman,  purchased  the  whole  stock  at  a merely nominal  price"
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 576, цитата из доклада Арну",
+      "supports": [
+        "history"
+      ],
+      "quote": "M.  Ebelman,  his  pupil  and  successor,  ■ in  1847  reproduced  the  fi&te  tetidre during  the  four  years  of  his  management"
+    },
+    {
+      "source": "vam_cup_empire",
+      "locator": "Summary",
+      "supports": [
+        "history"
+      ],
+      "quote": "The most important French porcelain factory was founded in 1740 in the royal chateau of Vincennes. In 1756 it was transferred to Sèvres, the other side of Paris, and shortly after was bought by Louis XV."
+    },
+    {
+      "source": "vam_cup_empire",
+      "locator": "Summary",
+      "supports": [
+        "history"
+      ],
+      "quote": "During the French Revolution, which brought about a disastrous drop in sales of luxury porcelain, the factory was Nationalised and began producing patriotic wares."
+    },
+    {
+      "source": "vam_plate_1846",
+      "locator": "Summary",
+      "supports": [
+        "history"
+      ],
+      "quote": "after the French Revolution Napoleon awarded it state subsidies and  from 1806 he took it under imperial patronage."
+    },
+    {
+      "source": "vam_plate_1846",
+      "locator": "Summary",
+      "supports": [
+        "history"
+      ],
+      "quote": "the support of the restored Bourbon monarchy continued until 1848, when the factory came under the control of the Ministry of Agriculture and Commerce."
+    },
+    {
+      "source": "lechevallier",
+      "locator": "глава о Революции",
+      "supports": [
+        "history"
+      ],
+      "quote": "c'est le 17 juillet 1793 seulement que Garat prescrivit de substituer dorénavant à l'emblème choisi par Louis XV, le mot « Sèvres » accompagné des lettres initiales R. F. « République Française »."
+    },
+    {
+      "source": "chavagnac",
+      "locator": "с. 242",
+      "supports": [
+        "history"
+      ],
+      "quote": "L'arrêt  du  19  août  1753  obligea  la  manufacture  à  marquer  des  deux  L"
+    }
+  ],
+  "sources": [
+    {
+      "key": "chaffers",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain",
+      "author": "William Chaffers (ред. Frederick Litchfield)",
+      "year": 1912,
+      "publisher": "Reeves & Turner, London",
+      "url": "https://archive.org/details/marksmonogra00chaf",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "burton",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "William Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan, London",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "chavagnac",
+      "title": "Histoire des manufactures françaises de porcelaine",
+      "author": "Comte X. de Chavagnac, Marquis de Grollier",
+      "year": 1906,
+      "publisher": "Alphonse Picard et fils, Paris",
+      "url": "https://archive.org/details/histoiredesmanuf00chav",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "lechevallier",
+      "title": "La manufacture de porcelaine de Sèvres : histoire, organisation, ateliers, musée céramique, répertoire des marques et monogrammes d'artistes",
+      "author": "Georges Lechevallier-Chevignard",
+      "year": 1908,
+      "publisher": "H. Laurens, Paris",
+      "url": "https://archive.org/details/lamanufacturedep00lechuoft",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_cup_empire",
+      "title": "Cup and saucer, Sèvres porcelain factory, 1813–1815 (V&A 3431 to A-1853)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O121911/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_plate_1846",
+      "title": "Plate, Sèvres porcelain factory, 1846 (V&A 464-1846)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O77626/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_basin_1763",
+      "title": "Basin, Sèvres porcelain factory, 1763, re-decorated in the 19th century (V&A 754-1882)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O100950/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_vase_1761",
+      "title": "Vase, Sèvres porcelain factory, 1761 (V&A 801A-1882)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1157806/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_plate_1792",
+      "title": "Soup plate, Sèvres porcelain factory, 1792 (V&A CIRC.751-1919)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O99728/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_cup_1785",
+      "title": "Cup, Sèvres porcelain factory, about 1785 (V&A C.759-1925)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O100155/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_cup_rf",
+      "title": "Cup with Republican devices, Sèvres porcelain factory, 1793–1800 (V&A 770-1877)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O99137/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_saucer_rf",
+      "title": "Saucer with Republican emblems, Sèvres porcelain factory, 1793–1800 (V&A C.383-1909)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O99424/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_basin_lp",
+      "title": "Sugar basin and cover, Sèvres porcelain factory, 1845–1847 (V&A C.508&A-1920)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O71540/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_saucer_1860",
+      "title": "Saucer, Sèvres porcelain factory, 1860 (V&A C.46-2007)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O297530/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_plate_1870",
+      "title": "Dinner plate, Sèvres porcelain factory, 1870 (V&A C.40-2007)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O251691/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_plate_1856",
+      "title": "Soup plate, Sèvres porcelain factory, 1856 (V&A C.42-2007)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O251689/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_vase_1875",
+      "title": "Vase, pâte-sur-pâte, Sèvres porcelain manufactory, 1875 (V&A 123-1877)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O122957/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_vase_1883",
+      "title": "Vase, Sèvres porcelain factory, made 1883, gilded 1884 (V&A C.691-1920)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O99948/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_cup_1874",
+      "title": "Tea cup, Sèvres porcelain, 1874 (V&A C.22-2007)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O297538/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_figure_1904",
+      "title": "Figure from the «Jeu de l'Echarpe» table setting, Sèvres, 1904 (V&A C.89A-1971)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O169990/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_cup_crown_19c",
+      "title": "Teacup and saucer, possibly Sèvres, probably made in the 19th century (V&A)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O99794/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_plate_london",
+      "title": "Plate, possibly Sèvres, probably repainted in London, ca. 1825 (V&A C.791-1935)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O278801/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "winterthur_saucer",
+      "title": "Saucer, Sèvres, 1804–1812 (Winterthur Museum, object 84215)",
+      "author": null,
+      "year": null,
+      "publisher": "Winterthur Museum",
+      "url": "https://museumcollection.winterthur.org/object/84215",
+      "kind": "museum",
+      "reliability": "authoritative"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "dve-l-vensen-bez-bukvy-goda",
+      "name_ru": "Две переплетённые L без буквы года (Венсен)",
+      "inscription_text": "LL",
+      "inscription_translation_ru": "вензель короля Людовика XV (Louis)",
+      "inscription_translit": null,
+      "mark_type": "handwritten",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1745,
+      "year_to": 1753,
+      "is_approximate": true,
+      "period_text": "около 1745 — 1753",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, кистью синей краской; часто с точкой между буквами, иногда со знаком живописца рядом.",
+      "description_ru": "Ранняя марка мануфактуры в Венсенском замке: две зеркально поставленные и переплетённые буквы L — вензель Людовика XV, нарисованный кистью синим. Внутри вензеля нет буквы года: обязательная буквенная датировка появилась только в 1753 году. Часто между буквами стоит точка; по давней традиции, которую приводит Шаваньяк, марку с точкой относят к 1745–1753 годам, а без точки — к более раннему времени, но сами авторы признают, что документального подтверждения этому нет и встречаются поздние вещи без точки. Венсенские L, по их наблюдению, вытянутее и чаще украшены, чем севрские. Такая марка стоит на мягком фарфоре с ранними фонами — неровным «венсенским синим» и бирюзовым.",
+      "dating_ru": "Вензель без буквы внутри указывает на Венсен до 1753 года, но не сам по себе: Чаффер и Шаваньяк предупреждают, что и позже живописцы иногда забывали поставить букву. Решают стиль росписи, масса (мягкий фарфор) и характер L; пустой вензель на изделии в стиле 1760–1780-х годов — повод для сомнения, а не для ранней даты.",
+      "fakes_ru": "Марка в виде двух L — самая подделываемая во французском фарфоре. Её рисовали эмалью поверх глазури, а такую марку, как предупреждают Бёртон и Хобсон, подделать проще, чем подглазурную или оттиснутую в массе. Чаффер описывает, как в 1813 году мануфактура продала торговцам запас старых белых изделий из мягкой массы, а те расписали их рядом с Севром при участии бывших живописцев: такой сервиз с вымышленными монограммами художников даже приняли за подлинный при дворе. В V&A есть подлинные изделия 1760-х, перерасписанные в XIX веке ради дорогого цветного фона, и тарелка с маркой «двух L» и буквой A, расписанная, вероятно, в Лондоне около 1825 года. Английские фабрики (Коулпорт, Дерби периода Блура, Вустер) ставили на изделия «под Севр» подражания этой марке. Проверка по Чафферу: знак живописца должен соответствовать его жанру, а буква года — стилю росписи.",
+      "confusions_ru": null,
+      "notes_ru": "Годы начала расходятся: Чаффер — вензель «traced in blue, from 1745-53»; Шаваньяк и Гролье — L применяли «même avant l'arrêt de 1745». Деление «с точкой / без точки» оба автора считают традицией без документа.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "chaffers",
+          "locator": "с. 560, раздел Vincennes",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The  double  L interlaced  and  traced  in  blue,  from  1745-53,  without  any  letters  indicating  the  date"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 559, раздел Vincennes",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "The  King  had  allowed  the  reversed  “ L ” to  be  used  as  a mark,  and  this  appears  on  specimens  previous  to  1753,  sometimes  with  a dot  between  the  letters  and  some-  times without."
+        },
+        {
+          "source": "chavagnac",
+          "locator": "с. 242, «Marques de Vincennes et de Sèvres»",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Les  L  croisés  furent  employés  même  avant  l'arrêt  de  1745,  et  l'on  prétend  que  c'est  seulement  à  partir  de  cette  date  que  le  point  fut  placé  au  milieu.  Rien  ne  nous  le  prouve"
+        },
+        {
+          "source": "chavagnac",
+          "locator": "с. 142",
+          "supports": [
+            "dating"
+          ],
+          "quote": "sans  le  point  ou  avec  le  point, les  deux  L.  ont  servi  à  marquer  jusqu'en  1753,  où  elles  ont  commencé  à porter  en  outre  la  série  des  lettres  de  l'alphabet."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 575, о подделках",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "In  1813  three  dealers,  named Peres,  Ireland,  and  Jarman,  purchased  the  whole  stock  at  a merely nominal  price,  and  immediately  took  rooms  close  to  the  Sevres  factory and  commenced  decorating  it"
+        },
+        {
+          "source": "burton",
+          "locator": "Introduction, с. vi–vii",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "The  marks which  are  most  difficult  to  imitate,  and  are  in  that  respect most  reliable,  are  those  which  occur  under  the  glaze"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по Чафферу (1912) и Шаваньяку–Гролье (1906), обе книги на archive.org: конец периода (1753, введение букв года) совпадает; начало у Чаффера 1745, у Шаваньяка — раньше 1745. Независимых музейных записей с датой не нашёл, поэтому medium.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "dve-l-s-bukvoy-goda",
+      "name_ru": "Две переплетённые L с буквой года",
+      "inscription_text": "LL + A…Z, AA…PP",
+      "inscription_translation_ru": "вензель Людовика XV и буква, обозначающая год росписи",
+      "inscription_translit": null,
+      "mark_type": "handwritten",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1753,
+      "year_to": 1793,
+      "is_approximate": false,
+      "period_text": "1753 — июль 1793",
+      "confidence": "high",
+      "placement_ru": "На дне, синей эмалью кистью поверх глазури; внутри или рядом с вензелем — буква года, рядом знак живописца, иногда знак позолотчика золотом.",
+      "description_ru": "Главная марка королевской мануфактуры: два переплетённых L, внутри которых (реже рядом) стоит строчная или прописная буква — год. Марку, букву и свой знак ставил живописец, поэтому буква означает год росписи, а не изготовления массы, как подчёркивают Шаваньяк и Гролье. Севрские L короче и проще венсенских. Рядом почти всегда есть знаки мастеров: точки, цветок, монограммы живописцев и позолотчиков, по которым по таблицам Чаффера или Шаваньяка устанавливают исполнителя. На мягком фарфоре марка почти всегда синяя; на твёрдом фарфоре после 1769 года вензель обычно получал корону (см. следующую марку). Королевский вензель отменили только 17 июля 1793 года, после чего мануфактура перешла на надпись Sèvres с R.F.",
+      "dating_ru": "Буквы считают так: A — 1753, B — 1754, C — 1755 (ещё Венсен), D — 1756 (уже Севр), далее по алфавиту; после одиночных букв идут удвоенные — AA, BB и т. д., последние стоят в 1792–1793 годах. Точная таблица в источниках расходится на год: Чаффер и Бёртон–Хобсон пропускают J и W (у них U — 1772, Z — 1776, AA — 1777, PP — 1791), а Шаваньяк и Гролье доказывают, что J был в ходу (U — 1773, Z — 1777, AA — 1778, PP — 1793 до 17 июля). Музейные описания V&A ближе ко второй схеме (I — 1761, K — 1763, pp — 1792). Поэтому датировку по букве стоит давать с допуском ±1 год и проверять по знаку живописца и годам его работы. Буквы года в 1793–1800 годах почти не ставили.",
+      "fakes_ru": "Марка в виде двух L — самая подделываемая во французском фарфоре. Её рисовали эмалью поверх глазури, а такую марку, как предупреждают Бёртон и Хобсон, подделать проще, чем подглазурную или оттиснутую в массе. Чаффер описывает, как в 1813 году мануфактура продала торговцам запас старых белых изделий из мягкой массы, а те расписали их рядом с Севром при участии бывших живописцев: такой сервиз с вымышленными монограммами художников даже приняли за подлинный при дворе. В V&A есть подлинные изделия 1760-х, перерасписанные в XIX веке ради дорогого цветного фона, и тарелка с маркой «двух L» и буквой A, расписанная, вероятно, в Лондоне около 1825 года. Английские фабрики (Коулпорт, Дерби периода Блура, Вустер) ставили на изделия «под Севр» подражания этой марке. Проверка по Чафферу: знак живописца должен соответствовать его жанру, а буква года — стилю росписи.",
+      "confusions_ru": null,
+      "notes_ru": "Расхождения таблицы букв: Бёртон–Хобсон (1909, с. 78) — AA 1777, PP 1791, RR 1793; Чаффер (1912, с. 577) — двойные буквы «used in 1778 and ended in 1795 with RR»; Шаваньяк–Гролье (1906, с. 243) — J считается, AA 1778, PP 1793 «jusqu'au 17 juillet». V&A в разных записях даёт G и как 1759, и как 1760; K — 1763, pp — 1792. Отмена вензеля — письмо министра Гара от 17 июля 1793 (Шаваньяк, с. 244–245; Лешевалье-Шевиньяр, 1908).",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "chaffers",
+          "locator": "с. 576, «Sevres marks»",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "The porcelain  was  not  marked  with  letters  to  denote  the  date  until  1753. On  the  19th  November  of  that  year  a decree  of  the  King  directed  their use,  in  conjunction  with  the  double  L."
+        },
+        {
+          "source": "chavagnac",
+          "locator": "с. 242",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Ces  lettres,  à  partir  de  1753,  indiquent  l'année  dans  laquelle  les  pièces  furent  décorées  et  non  fabriquées.  En  effet,  la  marque  et  la  lettre  étaient  appliquées  par  le  décorateur"
+        },
+        {
+          "source": "chavagnac",
+          "locator": "с. 243, о букве J",
+          "supports": [
+            "dating"
+          ],
+          "quote": "On  a prétendu  que  le  J  n'avait  pas  été  employé,  et  que  la  lettre  R  avait  été  remplacée  par  la  figure  de  la  comète  de  l'année  1769.  La  première  de  ces  assertions  est  certainement  erronée"
+        },
+        {
+          "source": "burton",
+          "locator": "с. 78, таблица букв года",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Letters,  marks,  and  numbers  indicating  the  year  in  which  Vincennes and  Sevres  porcelain  was  decorated."
+        },
+        {
+          "source": "chavagnac",
+          "locator": "с. 244–245, письмо министра Гара 17 июля 1793",
+          "supports": [
+            "years"
+          ],
+          "quote": "Je  crois  en  conséquence  nécessaire de  substituer  dorénavant  à  la  marque  ordinaire  le  mot  de  Sèvres  accompa- gné des  initiales  de  République  française,  R.  F."
+        },
+        {
+          "source": "vam_vase_1761",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Interlaced 'L's enclosing date letter 'I'"
+        },
+        {
+          "source": "vam_basin_1763",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Crossed Ls enclosing the letter K for 1763"
+        },
+        {
+          "source": "vam_plate_1792",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Interlaced 'L's in blue enamel with date letter 'pp'"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 575, о подделках",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "a reference,  therefore,  to  the  Tables,  observing where  the  signs  of  the  painters  agree  with  the  subjects  they  painted, and  if  the  dates  correspond  with  the  style  in  vogue  at  that  particular time,  will  suffice  to  detect  the  false  pieces."
+        },
+        {
+          "source": "vam_basin_1763",
+          "locator": "Summary",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "French porcelain specialists believe this decorative ewer and basin are genuine mid eighteenth-century Sèvres porcelain but re-decorated at some date in the nineteenth century"
+        },
+        {
+          "source": "vam_plate_london",
+          "locator": "Object history",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "The French decoration was probably removed and repainted in London in ca. 1825 by the painter of the Nantgarw plates."
+        },
+        {
+          "source": "burton",
+          "locator": "таблицы английских фабрик (Coalport, Derby, Worcester)",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Copies  of  Meissen Chelsea,  Sevres, and  Tournay marks"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы и правило букв сверены: Чаффер (1912), Бёртон–Хобсон (1909), Шаваньяк–Гролье (1906) на archive.org и записи V&A (вазa 1761 — I, таз 1763 — K, тарелка 1792 — pp). Начало 1753 и отмена в 1793 совпадают у всех; расходится сама таблица букв на год (пропуск J), это описано в notes.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "dve-l-pod-koronoy-tverdyy-farfor",
+      "name_ru": "Две L под королевской короной (твёрдый фарфор)",
+      "inscription_text": "LL под короной",
+      "inscription_translation_ru": "вензель короля под короной",
+      "inscription_translit": null,
+      "mark_type": "handwritten",
+      "colors": [
+        "red",
+        "blue"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1769,
+      "year_to": 1793,
+      "is_approximate": true,
+      "period_text": "1769 (чаще с 1770-х) — 1793",
+      "confidence": "high",
+      "placement_ru": "На дне, кистью поверх глазури — чаще красным, иногда синим или краской росписи; буква года и знаки мастеров — как у обычной марки.",
+      "description_ru": "Вариант королевской марки для твёрдого (каолинового) фарфора, который Севр освоил после находки каолина у Сен-Ирье под Лиможем: над переплетёнными L нарисована королевская корона. Шаваньяк и Гролье пишут, что такая марка чаще всего красная, но бывают и синие и даже без короны; Лешевалье-Шевиньяр тоже называет корону отличием твёрдой массы от мягкой. В V&A чашка около 1785 года помечена вензелем с короной синей эмалью. Внутри или рядом стоит та же буква года, что и на мягком фарфоре, а рядом — знаки живописца и позолотчика. Корона над вензелем, по Чафферу, в венсенское время могла означать предмет для королевского обихода или подарка, поэтому одна корона ещё не доказывает твёрдую массу — её проверяют по самому черепку.",
+      "dating_ru": "Корона над L указывает на твёрдый фарфор 1769–1793 годов; по Шаваньяку, массово его стали делать с 1772 года (буква t по их счёту), поэтому марки с короной и ранними буквами (Q, R) редки. Год уточняют по букве, с теми же расхождениями таблицы, что у основной марки.",
+      "fakes_ru": "Подделывается так же, как основная марка с двумя L: надглазурный рисунок легко повторить. В V&A чашка и блюдце с короной над вензелем и буквой nn (1790) описаны как «возможно Севр, вероятно сделано в XIX веке».",
+      "confusions_ru": null,
+      "notes_ru": "Шаваньяк–Гролье: марка «la plupart du temps en rouge», бывают синие и без короны; первая твёрдая масса — 1769, массово с 1772. Чаффер: твёрдую массу открыли в 1769 и делали вместе с мягкой до 1802 (в другом месте — до 1804).",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "chavagnac",
+          "locator": "с. 244",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Celles  qui  servent  pour  la  porcelaine  dure  sont  les  mêmes  quant  aux  L, mais  elles  sont  en  outre  surmontées  d'une  couronne  royale,  comme  ci-déssus, et  la  plupart  du  temps  en  rouge."
+        },
+        {
+          "source": "chavagnac",
+          "locator": "с. 244",
+          "supports": [
+            "dating"
+          ],
+          "quote": "c'est  surtout  à  partir  de  1772  (t)  que  l'on  fit  de  la  porce- laine dure  à  la  manufacture  royale."
+        },
+        {
+          "source": "lechevallier",
+          "locator": "сноска к главе о 1770-х годах",
+          "supports": [
+            "description"
+          ],
+          "quote": "Les pièces exécutées en pâte dure reçurent depuis cette époque une marque un peu différente de celle des pièces en pâte tendre; les deux L entrelacées surmontées de la couronne royale."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 577",
+          "supports": [
+            "years"
+          ],
+          "quote": "In  1769 hard  paste  was  discovered  ; from  this  time  until 1802  both  hard  and  soft  paste  were  made  simulta- neously."
+        },
+        {
+          "source": "vam_cup_1785",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Interlaced 'L's  and crown, all in blue enamel"
+        },
+        {
+          "source": "vam_cup_crown_19c",
+          "locator": "Marks and inscriptions; Brief description",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Interlaced 'L's surmounted by crown with date letter 'nn' for 1790"
+        },
+        {
+          "source": "vam_cup_crown_19c",
+          "locator": "Brief description",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Teacup and saucer of porcelain painted with enamels and gilded, possibly Sèvres porcelain factory, Sèvres, probably made in 19th century."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: Шаваньяк–Гролье (1906) и Лешевалье-Шевиньяр (1908) на archive.org — корона = твёрдая масса; V&A — чашка около 1785 с короной. Начало 1769 по Чафферу и Шаваньяку совпадает; цвет (красный/синий) источники описывают по-разному, оба варианта указаны.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "rf-sevres-pervaya-respublika",
+      "name_ru": "«R.F. Sèvres» — Первая республика",
+      "inscription_text": "R.F. / Sèvres",
+      "inscription_translation_ru": "Французская Республика, Севр",
+      "inscription_translit": "Эр-эф, Севр",
+      "mark_type": "handwritten",
+      "colors": [
+        "blue",
+        "red",
+        "green"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1793,
+      "year_to": 1800,
+      "is_approximate": false,
+      "period_text": "июль 1793 — 1800",
+      "confidence": "high",
+      "placement_ru": "На дне, от руки кистью: монограмма RF и под ней слово Sèvres; цвет — по выбору живописца.",
+      "description_ru": "После падения монархии королевский вензель заменили надписью: монограмма или буквы R.F. (République française) и слово Sèvres под ними. Её писали от руки, поэтому начертание сильно гуляет — от аккуратной монограммы до беглой надписи; Чаффер отмечает, что цвет выбирал сам живописец: зелёный, синий или красный, Шаваньяк приводит три варианта монограммы синим. Буквы года в эти годы ставили редко, хотя Шаваньяк видел и «R.F. de Sèvres» с буквами ss. Марку ввели по письму министра внутренних дел Гара от 17 июля 1793 года. В V&A чашка и блюдце с революционной эмблематикой 1793–1800 годов помечены «RF / Sevres» и «Sevres R.F.».",
+      "dating_ru": "Надпись R.F. с Sèvres без вензеля L указывает на 1793–1800 годы. Года обычно нет; если рядом стоит буква года, она относится к последним двойным буквам. С 1800 года осталась одна надпись Sèvres, а с 1801 года ввели новые знаки года (см. следующую марку).",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с республиканскими марками 1848–1852 годов (печатное RF с двумя цифрами года, красным) и с монограммой RF Третьей республики после 1871 года — те напечатаны, а не написаны от руки.",
+      "notes_ru": "Границы: Чаффер — «Republican period lasted from 1793 to 1800»; Бёртон–Хобсон — «1792-1804» для надписи Sèvres; Шаваньяк — 1793–1800 «indistinctement ces trois monogrammes, en bleu». Принято 1793–1800 по письму Гара.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "chavagnac",
+          "locator": "с. 245",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Première  république. 1793  à  1800.  On  a  employé  indistinctement  ces  trois  monogrammes,  en bleu,  de  1793  à  1800."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 578, First Republican epoch",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "“ Republique  Frangaise,”  accompanied  by  the word  “ Sevres.”  The  mark  traced  with  a brush in  green,  blue,  or  red,  according  to  the  fancy  of the  painter."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 578",
+          "supports": [
+            "years"
+          ],
+          "quote": "These  marks  of  the  Republican  period  lasted from  1793  to  1800."
+        },
+        {
+          "source": "lechevallier",
+          "locator": "глава о Революции",
+          "supports": [
+            "years"
+          ],
+          "quote": "c'est le 17 juillet 1793 seulement que Garat prescrivit de substituer dorénavant à l'emblème choisi par Louis XV, le mot « Sèvres » accompagné des lettres initiales R. F. « République Française »."
+        },
+        {
+          "source": "vam_cup_rf",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'RF / Sevres'"
+        },
+        {
+          "source": "vam_saucer_rf",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "'Sevres R.F.'"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: Шаваньяк–Гролье, Чаффер, Лешевалье-Шевиньяр (archive.org) — введение 17 июля 1793 и конец около 1800 совпадают; V&A — две вещи 1793–1800 с этой маркой. Бёртон–Хобсон дают для надписи Sèvres 1792–1804 (шире), это в notes.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "sevres-i-m-nle-konsulstvo",
+      "name_ru": "«Sèvres» и «M. Nle Sèvres» — Консульство",
+      "inscription_text": "Sèvres; M. Nle / Sèvres",
+      "inscription_translation_ru": "Севр; Национальная мануфактура, Севр",
+      "inscription_translit": null,
+      "mark_type": "stamp",
+      "colors": [
+        "gold",
+        "red"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1800,
+      "year_to": 1804,
+      "is_approximate": false,
+      "period_text": "1800 — май 1804",
+      "confidence": "medium",
+      "placement_ru": "На дне: в 1800–1802 годах слово Sèvres от руки золотом или краской; в 1803 — мае 1804 надпись «M. Nle Sèvres» красным по трафарету.",
+      "description_ru": "Короткий переходный период между Революцией и Империей. Сначала, по Шаваньяку и Бёртону–Хобсону, на изделиях писали одно слово Sèvres — золотом или краской росписи, без R.F. и без года. С 1803 года и до 8 мая 1804 года ставили новую марку: «M. Nle» (Manufacture nationale) над словом Sèvres, нанесённую красным по трафарету (à la vignette), иногда с чертой под надписью. В эти же годы вернулась датировка: с 1801 года вместо букв употребляли особые знаки — римские цифры республиканского календаря (IX — 1801, X — 1802, XI — 1803, XII — 1804) и условные значки. Марку Консульства легко отличить от имперской «M. Imp.le de Sèvres», которая появилась в мае 1804 года.",
+      "dating_ru": "Одно слово Sèvres без R.F. и без вензеля — 1800–1802; трафаретное красное «M. Nle Sèvres» — 1803 — май 1804. Знак года под надписью читают по таблице Шаваньяка или Бёртона–Хобсона (IX = 1801 … XII = 1804).",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Шаваньяк: «1800-1802 … le mot Sèvres, en or ou en couleur»; «M N de 1803 au 8 mai 1804 … en rouge à la vignette». Бёртон–Хобсон: 1800–2 «p. in gold and colours», 1803 — 8 мая 1804 «Consular period». Чаффер: марка Консульства «first used in 1803, generally stencilled in red». Все три — книги на archive.org, независимого музейного подтверждения не нашёл.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "chavagnac",
+          "locator": "с. 246",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1800- 1802.  La  marque  ne  consistait  plus  que  dans  le  mot  Sèvres,  en  or ou  en  couleur"
+        },
+        {
+          "source": "chavagnac",
+          "locator": "с. 246",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "M  N  de  1803  au  8  mai  1804,  sous  la  période  consulaire,  on imprima  cette  marque  en  rouge  à  la  vignette."
+        },
+        {
+          "source": "chavagnac",
+          "locator": "с. 246, таблица знаков года",
+          "supports": [
+            "dating"
+          ],
+          "quote": "En  1801,  l'usage  de  dater  avait  été  repris,  et  les  lettres  remplacées  par les  signes  suivants"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 578",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "This  mark  indicates  the  Consular  period, and  was  first  used  in  1803,  generally  stencilled in  [red."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 79",
+          "supports": [
+            "years"
+          ],
+          "quote": "1803  to May  8th  1804. Consular  period"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по трём книгам на archive.org (Шаваньяк 1906, Чаффер 1912, Бёртон–Хобсон 1909): 1800–1802 и 1803 — 8 мая 1804 совпадают. Музейной записи с датой не нашёл, поэтому medium.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "m-imple-de-sevres-imperiya",
+      "name_ru": "«M. Imp.le de Sèvres» — Первая империя",
+      "inscription_text": "M. Imp.le / de Sèvres",
+      "inscription_translation_ru": "Императорская мануфактура, Севр",
+      "inscription_translit": null,
+      "mark_type": "stamp",
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1804,
+      "year_to": 1809,
+      "is_approximate": true,
+      "period_text": "май 1804 — 1809 (по некоторым данным до 1812)",
+      "confidence": "medium",
+      "placement_ru": "На дне, красным по трафарету; под надписью — знак года (римская цифра, позднее цифра или условный значок).",
+      "description_ru": "Первая марка Империи: двухстрочная надпись «M. Imp.le» (Manufacture impériale) и «de Sèvres», нанесённая красным через трафарет. Под ней ставили знак года по новой системе: до 1806 года римские цифры республиканского календаря (XIII, XIV), с 1807 — арабские цифры 7, 8, 9 и далее условные пары букв. Надпись меняла знак внизу, а сама оставалась прежней. В собрании Винтертура блюдце с этой маркой, написанной красной эмалью над двумя горизонтальными чертами, датировано 1804–1812 годами со ссылкой на каталог Т. Прео. От консульской марки она отличается словом Imp.le вместо Nle, от следующей — отсутствием орла.",
+      "dating_ru": "Надпись «M. Imp.le de Sèvres» без орла — ранняя Империя: по книгам 1906–1912 годов 1804–1809, а с 1810 года вместо неё печатали орла. Год уточняют по знаку под надписью (таблицы Шаваньяка и Бёртона–Хобсона).",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Расхождение верхней границы: Шаваньяк, Чаффер и Бёртон–Хобсон — 1804–1809; Винтертур со ссылкой на Préaud 1997, с. 395 — «Mark illustrated and dated Empire, 1804-1812». Цвет и способ (красный, трафарет) совпадают.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "chavagnac",
+          "locator": "с. 246, «Premier empire»",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "1804- 1809.  Marque  en  rouge  appliquée  à  la  vignette."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 578, First Imperial epoch",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "This  mark  (1806),  varying  the  sign  placed under  the  words,  was  used  by  Napoleon  from 1804  to  1809,  usually  printed  or  stencilled  in red."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 79",
+          "supports": [
+            "years"
+          ],
+          "quote": "First  Empire 1804-9. st.  in  red"
+        },
+        {
+          "source": "winterthur_saucer",
+          "locator": "Mark/Signature/Inscription/Label",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Painted in red enamel: \"M. Imple/ de Sèvres\" over a pair of parallel, horizontal lines"
+        },
+        {
+          "source": "winterthur_saucer",
+          "locator": "Bibliography and Bibliographic Notes",
+          "supports": [
+            "years"
+          ],
+          "quote": "Préaud, Tamara. 1997 The Sèvres Porcelain Manufactory: Alexandre Brongniart and the Triumph of Art and Industry, 1800- 1847. • Mark illustrated and dated Empire, 1804- 1812: p. 395"
+        }
+      ],
+      "clues": [],
+      "verification": "Начало (май 1804) и вид марки совпадают у Шаваньяка, Чаффера, Бёртона–Хобсона (archive.org) и в записи Винтертура; конец расходится: книги — 1809, Винтертур со ссылкой на Прео — 1812. Поэтому medium и is_approximate.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "imperatorskiy-orel",
+      "name_ru": "Имперский орёл — Первая империя",
+      "inscription_text": "Manufacture Impériale / Sèvres",
+      "inscription_translation_ru": "Императорская мануфактура, Севр",
+      "inscription_translit": null,
+      "mark_type": "overglaze_print",
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "eagle",
+        "crown"
+      ],
+      "year_from": 1810,
+      "year_to": 1814,
+      "is_approximate": false,
+      "period_text": "1810 — 1814",
+      "confidence": "high",
+      "placement_ru": "На дне, печать красным: коронованный орёл, вокруг или под ним надпись о мануфактуре; рядом бывают знаки года и мастеров.",
+      "description_ru": "Последняя марка Наполеона I: печатный красный имперский орёл с распростёртыми крыльями под короной, в сопровождении надписи «Manufacture Impériale … Sèvres». В отличие от трафаретной надписи 1804–1809 годов, это именно печать с рисунком. В V&A чашка с блюдцем 1813–1815 годов описана как помеченная имперской короной и орлом, с надписью «Manufacture Imperiale. SEVRES». Изделия этого времени — неоклассические сервизы и подарки, которые Наполеон заказывал для дворцов и дипломатии. После отречения 1814 года орла сменил вензель Людовика XVIII.",
+      "dating_ru": "Красный печатный орёл — 1810–1814 годы. Если рядом есть цифра или знак года, его читают по таблицам 1801–1817 годов; поздняя граница в музейных датировках иногда сдвигается к 1815 году из-за Ста дней.",
+      "fakes_ru": null,
+      "confusions_ru": "Орла легко спутать с маркой Наполеона III после 1852 года: та — коронованная буква N, а не орёл.",
+      "notes_ru": "V&A датирует чашку с этой маркой 1813–1815; книги — 1810–1814.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "chavagnac",
+          "locator": "с. 246",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1810-1814.  Aigle  impériale  imprimée  en  rouge."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 578",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The  Imperial  Eagle,  painted  in  red,  was  used in  1810,  and  continued  until  the  abdication  of  the Emperor  in  1814."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 79",
+          "supports": [
+            "years"
+          ],
+          "quote": "1810-14. pr.  in  red"
+        },
+        {
+          "source": "vam_cup_empire",
+          "locator": "Physical description",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Hard-paste porcelain cup and saucer, enamelled and gilded, marked with the Imperial Crown and Eagle."
+        },
+        {
+          "source": "vam_cup_empire",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "'Manufacture Imperiale. SEVRES'"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: Шаваньяк, Чаффер, Бёртон–Хобсон (archive.org) — 1810–1814 совпадает; V&A — чашка 1813–1815 с орлом и короной. Мелкое расхождение: у Чаффера орёл «painted», у других «imprimée/pr.» — печать.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "dve-l-s-liliey-lyudovik-xviii",
+      "name_ru": "Две L с лилией — Людовик XVIII",
+      "inscription_text": "LL, Sèvres, 18",
+      "inscription_translation_ru": "вензель короля, Севр, две последние цифры года",
+      "inscription_translit": null,
+      "mark_type": "overglaze_print",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1814,
+      "year_to": 1824,
+      "is_approximate": false,
+      "period_text": "1814 — 1824",
+      "confidence": "medium",
+      "placement_ru": "На дне, печать синим: вензель, лилия, слово Sèvres и две цифры года.",
+      "description_ru": "После Реставрации Бурбонов вернулся королевский вензель из двух переплетённых L, теперь с лилией (fleur-de-lis) в центре; вместе с ним — слово Sèvres и две последние цифры года. Марку печатали синим. По рисунку у Чаффера и Бёртона–Хобсона вензель стоит под короной, а цифры — под словом Sèvres (у Чаффера пример с «21» — 1821 год). Внешне марка близка к королевской марке XVIII века, но отличается печатным, а не рисованным начертанием, лилией внутри и словом Sèvres с цифровым годом вместо буквы.",
+      "dating_ru": "Вензель с лилией и словом Sèvres — 1814–1824. Две цифры под ним — год: 18 — 1818, 21 — 1821 и т. д. По Шаваньяку, двумя цифрами год писали с 1818 по 1833, а с 1834 года — полностью.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с вензелем XVIII века: там внутри L буква года и нет слова Sèvres; здесь — лилия, Sèvres и цифры.",
+      "notes_ru": "Шаваньяк: «18 14-1824. On reprend la marque des deux L entrelacées en bleu, avec une fleur de lys au centre». Чаффер: «The royal cipher revived, printed in blue». Бёртон–Хобсон: «Louis XVIII. 1814-24 … pr. in blue». Все три книги — archive.org; музейного предмета с этой маркой и датой не нашёл.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "chavagnac",
+          "locator": "с. 246, «Règne de Louis XVIII»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "18 14-1824.  On  reprend  la  marque  des  deux  L entrelacées  en  bleu,  avec  une  fleur  de  lys  au  centre et  le  mot  Sèvres  accompagné  des  deux  derniers chiffres  de  l'année."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 578, Royal epoch",
+          "supports": [
+            "years",
+            "description",
+            "dating"
+          ],
+          "quote": "Louis  XVIII.,  1814  to  1824.  The  royal cipher  revived,  printed  in  blue  ; the  fleur-de-lis, Sevres,  and  ?l  being  the  last  two  figures  of  the year  1821,"
+        },
+        {
+          "source": "burton",
+          "locator": "с. 79",
+          "supports": [
+            "years"
+          ],
+          "quote": "Louis  XVIII. 1814-24 the  two  last numbers  of  the year  added  from 1814. pr.  in  blue"
+        },
+        {
+          "source": "chavagnac",
+          "locator": "с. 247",
+          "supports": [
+            "dating"
+          ],
+          "quote": "De  1818  à  1834,  où  le  millésime  commença  à  être  mis  en  son  entier,  l'an- née est  exprimée  par  les  deux  derniers  chiffres  seulement."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы 1814–1824, синий цвет и состав марки совпадают у Шаваньяка, Чаффера и Бёртона–Хобсона (все на archive.org); второго сайта нет, поэтому medium.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "vensel-cc-karl-x",
+      "name_ru": "Вензель из двух C — Карл X",
+      "inscription_text": "CC, Sèvres, 25",
+      "inscription_translation_ru": "вензель Карла X (Charles), Севр, две последние цифры года",
+      "inscription_translit": null,
+      "mark_type": "overglaze_print",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1824,
+      "year_to": 1830,
+      "is_approximate": false,
+      "period_text": "1824 — 1830",
+      "confidence": "medium",
+      "placement_ru": "На дне, печать синим: вензель, слово Sèvres, две цифры года.",
+      "description_ru": "При Карле X королевский вензель стал двойным C: две переплетённые буквы C под короной, внутри — по Чафферу, то римская цифра X, то лилия. Рядом слово Sèvres и две последние цифры года (24, 25, 27 и т. д.), всё печатью синего цвета. В 1829–1830 годах источники различают две разновидности: одна — для расписанных изделий, другая — для изделий, украшенных только золотыми ободками (у Шаваньяка «filets dorés»). С августа по конец 1830 года, уже после Июльской революции, на короткое время ставили отдельную синюю марку, после которой начинается период Луи-Филиппа.",
+      "dating_ru": "Двойное C с короной — 1824–1830. Две цифры года читаются как 18.. (например, 27 — 1827). Марка 1829–1830 для изделий только с золотыми ободками не говорит о росписи: такие вещи вышли с мануфактуры почти белыми.",
+      "fakes_ru": null,
+      "confusions_ru": "Двойное C легко принять за переплетённые L, если оттиск смазан; смотрят на форму букв и на цифровой год под надписью Sèvres.",
+      "notes_ru": "Шаваньяк: «1824-1828 … deux C en bleu, avec le mot Sèvres et les deux derniers chiffres de l'année»; отдельно 1829–1830 (декорированные и с золотыми ободками). Чаффер: «Reign of Charles X., 1824 to 1829 … painted in blue» и марки 1829–1830. Бёртон–Хобсон: «Charles X. 1824-28. pr. in blue», «1829-30». Расхождение лишь в том, «painted» или «printed».",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "chavagnac",
+          "locator": "с. 247, «Règne de Charles X»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1 824-1 828.  La  marque  était  composée  de deux  C  en -bleu,  avec  le  mot  Sèvres  et  les  deux derniers  chiffres  de  l'année."
+        },
+        {
+          "source": "chavagnac",
+          "locator": "с. 247",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1829  et  1830.  Marque  en  bleu  pour  les  pièces  avec  filets  dorés."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 579",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Reign  of  Charles  X.,  1824  to  1829.  The ciphers  CC  interlaced,  enclosing  sometimes  the numeral  X.,  sometimes  a fleur-de-lis,  are  painted in  blue."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 579",
+          "supports": [
+            "years"
+          ],
+          "quote": "This  mark,  printed  in  blue,  was  only  used from  the  beginning  of  August  1830  to  the  end of  the  year."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 79",
+          "supports": [
+            "years"
+          ],
+          "quote": "Charles  X. 1824-28. pr.  in  blue"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено по Шаваньяку, Чафферу и Бёртону–Хобсону (archive.org): 1824–1830 и синий цвет совпадают, деление 1824–1828 / 1829–1830 тоже. Музейного предмета с датой не нашёл, поэтому medium.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "vensel-lp-lui-filipp",
+      "name_ru": "Вензель LP — Луи-Филипп",
+      "inscription_text": "LP, Sèvres 1846",
+      "inscription_translation_ru": "Луи-Филипп, Севр, год",
+      "inscription_translit": null,
+      "mark_type": "overglaze_print",
+      "colors": [
+        "blue",
+        "green",
+        "red"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1830,
+      "year_to": 1848,
+      "is_approximate": false,
+      "period_text": "1830 — 1848",
+      "confidence": "high",
+      "placement_ru": "На дне, печать синим (иногда зелёным): коронованный вензель LP в круге и «Sèvres» с полным годом; на сервизах для дворцов — ещё красная надпись с названием замка.",
+      "description_ru": "При Июльской монархии марка прошла несколько стадий. В 1831 — ноябре 1834 года, по Чафферу, печатали синим слово Sèvres с годом; с ноября 1834 года — коронованный вензель из букв L и P (Louis-Philippe), обычно синий или зелёный; с 1845 по 1848 год — двойной зеркальный вензель LP. Год с 1834 года пишут полностью. На сервизах для королевских резиденций добавляли красную надпись с названием замка — «Château d'Eu», «Château de Fontainebleau», «Château de Compiègne» и др. В V&A сахарница 1845–1847 годов несёт синюю печать: двойной круг, корона над монограммой LP и «SEVRES 1845», а под короной красное «CHATEAU D'EU»; тарелка 1846 года — корону над LP с датой.",
+      "dating_ru": "Корона над LP — 1834–1848; полный год рядом с вензелем даёт год изготовления или росписи. Слово Sèvres с годом без вензеля — 1831–1834. Красная надпись замка указывает, для какой резиденции делали сервиз. Отдельно смотрят зелёную марку S с годом (марка белья) — она бывает на тех же вещах и датирует саму массу.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Чаффер: «Sevres» 1831 — ноябрь 1834; инициалы LP — ноябрь 1834 — июль 1845, синим или зелёным; двойной вензель — 1845–1848. Бёртон–Хобсон: «Louis Philippe 1831-34 pr. in blue», вензель, «marks on wares destined for the Royal Chateaux». Текст Шаваньяка об этом периоде в OCR повреждён и не цитируется.",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "chaffers",
+          "locator": "с. 579",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Louis  Philippe.  These  initials  were  used from  November  1834  until  July  1845.  The mark  is  generally  printed  in  blue  or  green  for decorated  pieces."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 579",
+          "supports": [
+            "years"
+          ],
+          "quote": "Louis  Philippe.  This  mark  was  used  from 1831  until  November  1834,  printed  in  blue."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 580",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The  double  cipher  of  Louis  Philippe,  princi- pally on  white  wares,  impressed  and  printed  in blue  or  green  ;  used  from  1845  to  1848."
+        },
+        {
+          "source": "vam_basin_lp",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "A double circle with a crown above 'LP' in monogram and 'SEVRES 1845'  printed in blue"
+        },
+        {
+          "source": "vam_basin_lp",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "placement"
+          ],
+          "quote": "'CHATEAU D'EU' below a crown printed in red"
+        },
+        {
+          "source": "vam_plate_1846",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Mark: a printed crown over LP (for Louis Philippe) dated 1846 (twice)"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: Чаффер (1912, archive.org) — 1831–1848 по стадиям; V&A — сахарница 1845–1847 и тарелка 1846 с коронованным LP и годом. Бёртон–Хобсон подтверждают 1831–1834 и вензель. Расхождений по годам нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "zelenaya-s-s-godom-marka-belya",
+      "name_ru": "Зелёная «S.» с годом в овале — марка белого изделия",
+      "inscription_text": "S. 59",
+      "inscription_translation_ru": "Sèvres и две последние цифры года изготовления",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1845,
+      "year_to": 1899,
+      "is_approximate": true,
+      "period_text": "1840-е — 1899",
+      "confidence": "medium",
+      "placement_ru": "На дне, под глазурью, зелёным оксидом хрома: в овале буква S, точка и две цифры года; ставилась на белое изделие до обжига.",
+      "description_ru": "Это не марка росписи, а марка самого изделия: её печатали зелёной хромовой краской под глазурью на каждую вещь ещё до обжига. В овале — буква S и две последние цифры года изготовления, например «S.59.» или «S.74.». На готовом предмете она стоит рядом с другой, надглазурной маркой — года росписи или позолоты (коронованное N, RF и т. п.), поэтому годы двух марок часто не совпадают: в V&A блюдце сделано в 1859 году («S.59.»), а позолочено в 1860-м. Шаваньяк описывает и тот же знак, перечёркнутый колесом, — так помечали изделия, которые мануфактура не считала годными; Чаффер толкует такую черту как знак изделия, проданного без росписи.",
+      "dating_ru": "Цифры в овале — год изготовления белого изделия (S.59 = 1859). Год росписи читают по второй, надглазурной марке; разница в несколько лет нормальна. Перечёркнутая (прорезанная) зелёная марка значит, что изделие ушло с мануфактуры без росписи или как брак.",
+      "fakes_ru": "Изделие с перечёркнутой зелёной маркой, но с богатой росписью и позолотой, по смыслу пометы расписано не на мануфактуре: Чаффер пишет, что черта означает выпуск без декора. Такие белые изделия расписывали на стороне и продавали как севрские.",
+      "confusions_ru": null,
+      "notes_ru": "Начало расходится: Чаффер — «After 1833 … in an oval printed in chrome green … for white porcelain»; Шаваньяк — 1845–1848 и 1848–1899; Бёртон–Хобсон — 1848. Толкование черты: Шаваньяк — «pour les pièces de rebut»; Чаффер — «issued without decoration». В V&A кофейник с годами 1832/1873 помечен «S.73».",
+      "sort_order": 110,
+      "sources": [
+        {
+          "source": "chavagnac",
+          "locator": "с. 249",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "1848- 1899.  Marque  en  vert  de  chrome,  sous  couverte,  imprimée  sous toutes  les  pièces  avant  leur  cuisson,"
+        },
+        {
+          "source": "chavagnac",
+          "locator": "с. 249",
+          "supports": [
+            "description",
+            "fakes"
+          ],
+          "quote": "Même  marque,  mais  oblitérée  par  un  trait  à  la  roue  pour les  pièces  de  rebut."
+        },
+        {
+          "source": "chavagnac",
+          "locator": "с. 247",
+          "supports": [
+            "years"
+          ],
+          "quote": "1 845-1848.  Marque  imprimée  en  vert  de  chrome  sous  couverte indiquant  l'année  de  fabrication."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 580",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "After  1833  the  last  two  numerals  of  date  in an  oval  printed  in  chrome  green  were  adopted  for white  porcelain."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 580",
+          "supports": [
+            "description",
+            "fakes"
+          ],
+          "quote": "This  mark  is  stencilled  in  green  on  ordinary white  pieces  for  1861;  when  scratched  through, it  denotes  that  the  piece  has  been  issued  without decoration."
+        },
+        {
+          "source": "vam_saucer_1860",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'S.59.' in an oval, for Sèvres 1859"
+        },
+        {
+          "source": "vam_cup_1874",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Oval enclosing 'S. 74.' for Sèvres 1874"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: Шаваньяк (1906) и Чаффер (1912) на archive.org, V&A — блюдце (S.59, 1859–1860) и чашка (S.74, 1874). Конец 1899 совпадает; начало расходится (Чаффер — после 1833, Шаваньяк — 1845), поэтому medium и is_approximate.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "rf-s-godom-vtoraya-respublika",
+      "name_ru": "«RF» с двумя цифрами года — Вторая республика",
+      "inscription_text": "RF 49, Sèvres",
+      "inscription_translation_ru": "Французская Республика, год 1849, Севр",
+      "inscription_translit": null,
+      "mark_type": "overglaze_print",
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1848,
+      "year_to": 1852,
+      "is_approximate": false,
+      "period_text": "1848 — 1852",
+      "confidence": "medium",
+      "placement_ru": "На дне, печать красным, поверх глазури; на том же предмете обычно есть зелёная подглазурная марка S с годом изготовления.",
+      "description_ru": "После революции 1848 года королевский вензель снова сменили республиканские буквы. Марка печаталась красным и обозначала год росписи: буквы RF и две цифры года (у Шаваньяка и Чаффера — «RF 49»), со словом Sèvres. Её ставили поверх глазури на расписанные изделия, а белое изделие по-прежнему несло зелёную подглазурную марку S с годом. Для министерств в 1848 году, по Шаваньяку и Бёртону–Хобсону, была своя марка. Период короткий: с провозглашением Империи в 1852 году марку сменили имперские.",
+      "dating_ru": "Красное печатное RF с двумя цифрами — 1848–1852, цифры — год росписи (49 = 1849). От рукописной надписи «R.F. Sèvres» 1793–1800 эта марка отличается печатью и цифровым годом, от монограммы RF Третьей республики — отсутствием слов «Décoré à Sèvres».",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с республиканскими марками 1793–1800 и после 1871 года (см. соседние марки).",
+      "notes_ru": "Конец периода: Чаффер — «from 1848 to 1851»; Шаваньяк — «1848 à 1852»; Бёртон–Хобсон — «Second Republic 1848-52». Принято 1852.",
+      "sort_order": 120,
+      "sources": [
+        {
+          "source": "chavagnac",
+          "locator": "с. 248, «Deuxième république»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1848  à  1852.  Marque  imprimée  en  rouge  pour  indiquer  l'année  de décoration."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 580",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "“ Republique  Francaise,”  1851.  The  marks printed  in  red,  used  for  decorated  pieces  from 1848  to  1851."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 80",
+          "supports": [
+            "years"
+          ],
+          "quote": "Second  Republic 1848-52 pr.  in  red"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено по Шаваньяку, Чафферу и Бёртону–Хобсону (archive.org): начало 1848, красный цвет, назначение для декора совпадают; конец 1851 у Чаффера против 1852 у двух других. Музейного предмета не нашёл, поэтому medium.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "koronovannoe-n-napoleon-iii",
+      "name_ru": "Коронованное «N» — Наполеон III",
+      "inscription_text": "N, Doré à Sèvres 58",
+      "inscription_translation_ru": "Наполеон; позолочено в Севре, год",
+      "inscription_translit": null,
+      "mark_type": "overglaze_print",
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1852,
+      "year_to": 1870,
+      "is_approximate": false,
+      "period_text": "1852 — 1870",
+      "confidence": "high",
+      "placement_ru": "На дне, печать красным поверх глазури: буква N под короной и надпись «Décoré à Sèvres» или «Doré à Sèvres» с двумя цифрами года; рядом — зелёная подглазурная S с годом изготовления.",
+      "description_ru": "Марка Второй империи — императорский вензель: прописная N под короной, напечатанная красным. С 1854 года вензель сопровождают слова, по которым видно, что было сделано на мануфактуре: «Décoré à Sèvres» (расписано) или «Doré à Sèvres» (только позолочено), и две цифры года этой работы. В 1852–1854 годах, по Шаваньяку, ставили переходные красные марки, отдельные для твёрдого и мягкого фарфора; в 1854 году мягкий фарфор вернулся в производство. В V&A блюдце с «S.59.» в овале несёт «Crowned 'N Doré à Sèvres 60'», тарелка 1870 года — «S.70.» и «Doré à Sèvres 70». Встречается и коронованное N на старом белье с вензелем Луи-Филиппа: мануфактура дорасписывала прежние запасы.",
+      "dating_ru": "Красное N под короной — 1852–1870. Год после слов «Décoré / Doré à Sèvres» — год росписи или позолоты; год в зелёном овале S — год изготовления массы, он может быть на годы раньше (в V&A тарелка 1847 года выпуска позолочена в 1856-м).",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с красным орлом Наполеона I (1810–1814): у Наполеона III — буква N, а не орёл.",
+      "notes_ru": "Шаваньяк: 1852–1854 переходные марки, «1854 à 1870. Chiffre impérial imprimé en rouge». Чаффер: «Monogram of the Emperor Napoleon III., used in 1854 and continued». Бёртон–Хобсон: «Second Empire 1852-4», «1854-70».",
+      "sort_order": 130,
+      "sources": [
+        {
+          "source": "chavagnac",
+          "locator": "с. 248, «Second empire»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "1854  à  1870.  Chiffre  impérial  imprimé  en  rouge"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 580",
+          "supports": [
+            "years"
+          ],
+          "quote": "Monogram  of  the  Emperor  Napoleon  III.,  used in  1854  and  continued.  In  1854  the  manufacture of  soft  paste,  which  had  been  abandoned  for  fifty years,  was  revived."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 80",
+          "supports": [
+            "years"
+          ],
+          "quote": "Second  Empire 1852-4. pr.  in  red"
+        },
+        {
+          "source": "vam_saucer_1860",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Crowned 'N Doré à Sèvres 60'"
+        },
+        {
+          "source": "vam_plate_1870",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Crowned 'N Doré à Sèvres 70'"
+        },
+        {
+          "source": "vam_plate_1856",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Crowned 'N Doré à Sèvres 56'"
+        },
+        {
+          "source": "vam_plate_1856",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Crowned mirrored LP's with 'SV' and '47'"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: Шаваньяк, Чаффер, Бёртон–Хобсон (archive.org) — 1852/1854–1870; V&A — блюдце 1860, тарелки 1856 и 1870 с коронованным N и годом. Расхождение только в начале вензеля (1852 переходные марки, вензель с 1854).",
+      "outside_active_years": null
+    },
+    {
+      "slug": "rf-decore-a-sevres-tretya-respublika",
+      "name_ru": "Монограмма «RF» и «Décoré à Sèvres» — Третья республика",
+      "inscription_text": "RF, Décoré à Sèvres 75",
+      "inscription_translation_ru": "Французская Республика, расписано в Севре, год",
+      "inscription_translit": null,
+      "mark_type": "overglaze_print",
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1871,
+      "year_to": 1904,
+      "is_approximate": false,
+      "period_text": "1871 — начало XX века",
+      "confidence": "high",
+      "placement_ru": "На дне, печать красным поверх глазури; рядом зелёная подглазурная S с годом изготовления, у позолоченных — «Doré à Sèvres».",
+      "description_ru": "После падения Второй империи на расписанные изделия ставят красную печать с монограммой RF (République française) и словами «Décoré à Sèvres» или «Doré à Sèvres» с двумя цифрами года. Шаваньяк различает в 1871–1904 годах несколько её рисунков: отдельная марка 1871 года, марки 1872–1899 и 1880–1889, марка 1890–1904 без года; для бисквита — оттиск SEVRES в массе. В V&A ваза в технике пат-сюр-пат помечена «S.75» и монограммой RF с «DECORE A SEVRES 75», ваза из мягкого фарфора — «S.83» и «RF … Doré à Sèvres 84»: изготовлена в 1883-м, позолочена в 1884-м.",
+      "dating_ru": "Красная монограмма RF со словами «Décoré / Doré à Sèvres» — с 1871 года. Две цифры после них — год росписи или позолоты; год массы — в зелёной марке S. Марка без цифр, по Шаваньяку, — 1890–1904. Позже мануфактура перешла на марки с треугольником (см. следующую).",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с рукописным «R.F. Sèvres» 1793–1800 и печатным «RF 49» 1848–1852.",
+      "notes_ru": "Верхняя граница взята по Шаваньяку (1906) — его перечень заканчивается 1904 годом; позднее употребление по найденным источникам не проверено.",
+      "sort_order": 140,
+      "sources": [
+        {
+          "source": "chavagnac",
+          "locator": "с. 248–249, «Troisième république»",
+          "supports": [
+            "years"
+          ],
+          "quote": "1871.  Marque  en  rouge."
+        },
+        {
+          "source": "chavagnac",
+          "locator": "с. 249",
+          "supports": [
+            "years"
+          ],
+          "quote": "1890-1904.  Marque  en  rouge  sans  millésime."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 581, Third Republican epoch",
+          "supports": [
+            "years"
+          ],
+          "quote": "1872-99.  Printed  in  red."
+        },
+        {
+          "source": "vam_vase_1875",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'RF' monogram with 'DECORE A SEVRES 75'"
+        },
+        {
+          "source": "vam_vase_1883",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "years",
+            "description",
+            "dating"
+          ],
+          "quote": "'RF [in monogram] Doré à Sèvres 84'"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: Шаваньяк (1906) и Чаффер (1912) на archive.org — красные марки с 1871; V&A — вазы 1875 и 1883/1884 с монограммой RF и годом. Расхождений нет; верхняя граница ограничена датой изданий.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "s-v-treugolnike-s-godom",
+      "name_ru": "«S» с годом в треугольнике",
+      "inscription_text": "S 1904",
+      "inscription_translation_ru": "Sèvres и год изготовления",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1900,
+      "year_to": 1904,
+      "is_approximate": true,
+      "period_text": "с 1900 года",
+      "confidence": "medium",
+      "placement_ru": "На дне, зелёным оксидом хрома под глазурью; на бисквите — оттиск в массе.",
+      "description_ru": "С 1900 года марку изготовления изменили: вместо овала с S и двумя цифрами — треугольник, в котором стоят буква S и полный год. Её, как и прежнюю, печатали зелёной хромовой краской под глазурью до обжига; на неглазурованном бисквите тот же рисунок оттискивали в массе. Рядом в 1900–1904 годах ставили красные марки года росписи и позолоты. В V&A фигура из бисквитного настольного украшения «Игра с шарфом» по модели Агатона Леонара (1898) помечена буквой S и годом 1904 в треугольнике.",
+      "dating_ru": "Полный год в треугольнике с S — год изготовления изделия, начиная с 1900. Источники, доступные в общественном достоянии, описывают эту марку только до 1904 года; для поздних лет год в треугольнике читается так же, но границы периода по ним не установлены.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Шаваньяк и Чаффер — «1900–1904» (их перечни заканчиваются 1904 годом); V&A — бисквит 1904 года с этой маркой. Употребление после 1904 года по найденным источникам не подтверждено, поэтому годы приблизительные.",
+      "sort_order": 150,
+      "sources": [
+        {
+          "source": "chavagnac",
+          "locator": "с. 249",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "1900-1904.  Marque  en  vert  de  chrome,  sous  couverte,  pour indiquer  l'année  de  fabrication."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 581",
+          "supports": [
+            "years"
+          ],
+          "quote": "1 900—4.  Mark  in  green  to  indicate  year  of  manufacture."
+        },
+        {
+          "source": "vam_figure_1904",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'S' and '1904' in triangle"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено: Шаваньяк (1906) и Чаффер (1912) на archive.org — 1900–1904, зелёная, под глазурью; V&A — бисквит 1904 с этой маркой. Позднее употребление не проверено (сайт мануфактуры на обслуживании), поэтому medium.",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}
