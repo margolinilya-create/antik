@@ -67,6 +67,9 @@ export const SUPPORTS: Record<string, string> = {
   placement: "Где ставилась",
   fakes: "Подделки",
   history: "История фабрики",
+  // Словарь (/slovar): определение термина и как узнать на предмете.
+  definition: "Определение",
+  identification: "Как узнать",
 };
 
 export const SOURCE_KINDS: Record<string, string> = {

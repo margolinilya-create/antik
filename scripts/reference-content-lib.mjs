@@ -391,3 +391,67 @@ export function buildSql({ makers, clues }) {
   parts.push("commit;");
   return parts.join("\n\n") + "\n";
 }
+
+// --- Словарь (/slovar, 0032) ------------------------------------------------------------------------
+
+const SHORT_DEF_MAX = 300;
+
+/**
+ * Файл терминов словаря: supabase/content/glossary.json. Материал и техника — slug справочников
+ * каталога (lookups), related — slug терминов этого же файла.
+ * @param {object} data
+ * @param {{ materials?: Set<string>, techniques?: Set<string> }} lookups
+ */
+export function validateGlossaryFile(data, { materials = new Set(), techniques = new Set() } = {}) {
+  const errors = [];
+  const warnings = [];
+  const byKey = checkSources(data?.sources, errors);
+  const terms = Array.isArray(data?.terms) ? data.terms : [];
+  if (!Array.isArray(data?.terms)) errors.push("terms: должен быть массив");
+  const all = new Set(terms.map((t) => t?.slug));
+  const slugs = new Set();
+  for (const [i, t] of terms.entries()) {
+    const at = `terms[${i}]${t?.slug ? ` (${t.slug})` : ""}`;
+    if (!isSlug(t?.slug)) errors.push(`${at}: slug — только латиница, цифры и дефисы`);
+    else if (slugs.has(t.slug)) errors.push(`${at}: slug повторяется`);
+    slugs.add(t?.slug);
+    if (typeof t?.term_ru !== "string" || !t.term_ru.trim()) errors.push(`${at}: нет term_ru`);
+    checkText(t ?? {}, ["term_ru", "term_original", "short_def_ru", "body_ru", "verification"], at, errors);
+    if (typeof t?.short_def_ru === "string" && t.short_def_ru.length > SHORT_DEF_MAX)
+      errors.push(`${at}: short_def_ru длиннее ${SHORT_DEF_MAX} символов`);
+    if (t?.material_slug != null && !materials.has(t.material_slug)) errors.push(`${at}: материал «${t.material_slug}» не из справочника`);
+    if (t?.technique_slug != null && !techniques.has(t.technique_slug)) errors.push(`${at}: техника «${t.technique_slug}» не из справочника`);
+    if (t?.sort_order !== undefined && !isInt(t.sort_order)) errors.push(`${at}: sort_order — целое`);
+    for (const r of Array.isArray(t?.related) ? t.related : []) if (!all.has(r)) errors.push(`${at}: related «${r}» — нет такого термина`);
+    checkLinks(t?.sources, byKey, at, errors);
+    const len = typeof t?.body_ru === "string" ? t.body_ru.trim().length : 0;
+    if (len < MIN_TEXT) warnings.push(`${at}: текст ${len} < ${MIN_TEXT} символов — термин будет закрыт от индекса`);
+  }
+  return { errors, warnings };
+}
+
+/** SQL словаря: только вставки со статусом review; правки владельца не перетираются. */
+export function buildGlossarySql(data) {
+  const byKey = new Map((data.sources ?? []).map((s) => [s.key, s]));
+  const out = ["begin;", "set local lock_timeout = '5s';", "-- Словарь", ...insertSources(data.sources)];
+  for (const t of data.terms ?? []) {
+    const material = t.material_slug ? `(select id from materials where slug = ${L(t.material_slug)})` : "null";
+    const technique = t.technique_slug ? `(select id from techniques where slug = ${L(t.technique_slug)})` : "null";
+    out.push(
+      `insert into glossary_terms (slug, term_ru, term_original, short_def_ru, body_ru, material_id, technique_id, sort_order, status)\n` +
+        `values (${L(t.slug)}, ${L(t.term_ru)}, ${L(t.term_original ?? null)}, ${L(t.short_def_ru ?? null)}, ${L(t.body_ru ?? null)}, ` +
+        `${material}, ${technique}, ${L(t.sort_order ?? 0)}, 'review'::reference_status)\n` +
+        `on conflict (slug) do nothing;`,
+    );
+    for (const l of mergeLinks(t.sources)) {
+      out.push(
+        `insert into glossary_sources (term_id, source_id, locator, supports)\n` +
+          `select (select id from glossary_terms where slug = ${L(t.slug)}), ${sourceIdExpr(byKey.get(l.source))}, ` +
+          `${L(l.locator ?? null)}, ${L(l.supports)}\n` +
+          `on conflict (term_id, source_id) do nothing;`,
+      );
+    }
+  }
+  out.push("commit;");
+  return out.join("\n\n") + "\n";
+}

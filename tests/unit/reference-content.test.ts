@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { buildSql, sqlLiteral, validateCluesFile, validateMakerFile } from "../../scripts/reference-content-lib.mjs";
+import {
+  buildGlossarySql,
+  buildSql,
+  sqlLiteral,
+  validateCluesFile,
+  validateGlossaryFile,
+  validateMakerFile,
+} from "../../scripts/reference-content-lib.mjs";
 
 const src = (key: string, url: string, extra: Record<string, unknown> = {}) => ({
   key,
@@ -228,6 +235,86 @@ describe("повторные ссылки и годы вне жизни фабр
     expect(validateMakerFile(f).errors).toEqual([]);
     markOf(f).outside_active_years = "  ";
     expect(validateMakerFile(f).errors.join("\n")).toMatch(/outside_active_years/);
+  });
+});
+
+
+const glossary = () => ({
+  sources: [src("bre", "https://bigenc.ru/c/biskvit"), src("vam", "https://www.vam.ac.uk/glossary")],
+  terms: [
+    {
+      slug: "biskvit",
+      term_ru: "Бисквит",
+      term_original: "biscuit",
+      short_def_ru: "Неглазурованный фарфор после обжига.",
+      body_ru: "Текст термина своими словами. ".repeat(12),
+      material_slug: "farfor",
+      technique_slug: null,
+      sort_order: 0,
+      sources: [
+        { source: "bre", locator: "статья", supports: ["definition"], quote: "Бисквит — неглазурованный фарфор." },
+        { source: "vam", locator: "Biscuit", supports: ["identification"], quote: "Unglazed porcelain." },
+      ],
+      related: [],
+    },
+  ],
+});
+const LOOKUPS = { materials: new Set(["farfor"]), techniques: new Set(["emal", "ruchnaya-rospis"]) };
+
+describe("validateGlossaryFile", () => {
+  it("правильный файл — без ошибок", () => {
+    expect(validateGlossaryFile(glossary(), LOOKUPS)).toEqual({ errors: [], warnings: [] });
+  });
+  it("slug, термин, краткое определение, материал и техника — по правилам", () => {
+    const g = glossary();
+    Object.assign(g.terms[0], {
+      slug: "Бисквит",
+      term_ru: " ",
+      short_def_ru: "о".repeat(301),
+      material_slug: "steklo",
+      technique_slug: "lityo",
+    });
+    const errors = validateGlossaryFile(g, LOOKUPS).errors.join("\n");
+    expect(errors).toMatch(/slug/);
+    expect(errors).toMatch(/term_ru/);
+    expect(errors).toMatch(/short_def_ru/);
+    expect(errors).toMatch(/материал «steklo»/);
+    expect(errors).toMatch(/техника «lityo»/);
+  });
+  it("без источников — ошибка; повтор slug — ошибка; неизвестная связь — ошибка", () => {
+    const g = glossary();
+    g.terms.push({ ...g.terms[0], sources: [], related: ["net-takogo"] });
+    const errors = validateGlossaryFile(g, LOOKUPS).errors.join("\n");
+    expect(errors).toMatch(/нет источников/);
+    expect(errors).toMatch(/slug повторяется/);
+    expect(errors).toMatch(/related «net-takogo»/);
+  });
+  it("короткий текст — предупреждение (термин закрыт от индекса), не ошибка", () => {
+    const g = glossary();
+    g.terms[0].body_ru = "Коротко.";
+    const r = validateGlossaryFile(g, LOOKUPS);
+    expect(r.errors).toEqual([]);
+    expect(r.warnings.join("\n")).toMatch(/закрыт от индекса/);
+  });
+});
+
+describe("buildGlossarySql", () => {
+  const sql = buildGlossarySql(glossary());
+  it("термин — со статусом review, без перезаписи правок владельца", () => {
+    expect(sql).toContain("insert into glossary_terms");
+    expect(sql).toContain("'review'::reference_status");
+    expect(sql).toMatch(/on conflict \(slug\) do nothing;/);
+    expect(sql).not.toMatch(/\bupdate\b|\bdelete\b/i);
+  });
+  it("материал и техника — по slug, источники — по url, без дублей", () => {
+    expect(sql).toContain("(select id from materials where slug = 'farfor')");
+    expect(sql).toContain("where not exists (select 1 from reference_sources where url = 'https://bigenc.ru/c/biskvit')");
+    expect(sql).toMatch(/insert into glossary_sources[\s\S]*on conflict \(term_id, source_id\) do nothing;/);
+  });
+  it("одной транзакцией с lock_timeout", () => {
+    expect(sql.startsWith("begin;")).toBe(true);
+    expect(sql).toContain("set local lock_timeout = '5s';");
+    expect(sql.trimEnd().endsWith("commit;")).toBe(true);
   });
 });
 

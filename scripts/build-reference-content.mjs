@@ -7,11 +7,18 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildSql, validateCluesFile, validateMakerFile } from "./reference-content-lib.mjs";
+import {
+  buildGlossarySql,
+  buildSql,
+  validateCluesFile,
+  validateGlossaryFile,
+  validateMakerFile,
+} from "./reference-content-lib.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT = join(ROOT, "supabase/content");
 const OUT = join(CONTENT, "build/reference-content.sql");
+const GLOSSARY_OUT = join(CONTENT, "build/glossary-content.sql");
 const checkOnly = process.argv.includes("--check");
 
 const jsonFiles = (dir) =>
@@ -57,14 +64,27 @@ for (const p of jsonFiles(join(CONTENT, "marks"))) {
   makers.push({ file, data });
 }
 
+// Словарь: материал и техника термина — slug справочников каталога из публичного снимка витрины.
+const seed = readFileSync(join(ROOT, "supabase/seed.test.sql"), "utf8");
+const slugsOf = (table) =>
+  new Set([...seed.matchAll(new RegExp(`insert into ${table} \\([^)]*\\) values \\('[^']*', '([a-z0-9-]+)'`, "g"))].map((m) => m[1]));
+const glossaryPath = join(CONTENT, "glossary.json");
+const glossary = existsSync(glossaryPath) ? read(glossaryPath) : null;
+if (glossary)
+  report("glossary.json", validateGlossaryFile(glossary, { materials: slugsOf("materials"), techniques: slugsOf("techniques") }));
+
 if (failed) {
   console.error("Контент не прошёл проверку — SQL не собран.");
   process.exit(1);
 }
 const marks = makers.reduce((n, m) => n + (m.data.marks?.length ?? 0), 0);
-console.log(`Проверено: фабрик ${makers.length}, марок ${marks}, надписей ${clueSlugs.size}.`);
+console.log(`Проверено: фабрик ${makers.length}, марок ${marks}, надписей ${clueSlugs.size}, терминов словаря ${glossary?.terms?.length ?? 0}.`);
 if (!checkOnly) {
   mkdirSync(dirname(OUT), { recursive: true });
   writeFileSync(OUT, `-- Сгенерировано scripts/build-reference-content.mjs — не править руками.\n${buildSql({ makers, clues })}`);
   console.log(`SQL: ${relative(ROOT, OUT)}`);
+  if (glossary) {
+    writeFileSync(GLOSSARY_OUT, `-- Сгенерировано scripts/build-reference-content.mjs — не править руками.\n${buildGlossarySql(glossary)}`);
+    console.log(`SQL словаря: ${relative(ROOT, GLOSSARY_OUT)}`);
+  }
 }

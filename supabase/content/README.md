@@ -109,3 +109,28 @@ node scripts/build-reference-content.mjs            проверить файл�
 node scripts/build-reference-content.mjs --check    только проверить (CI, юнит-тест)
 docker exec -i supabase_db_antik psql -U postgres -v ON_ERROR_STOP=1 < supabase/content/build/reference-content.sql
 ```
+
+## Словарь: `glossary.json` (план 4, `/slovar`)
+
+```jsonc
+{
+  "sources": [ /* как выше */ ],
+  "terms": [
+    {
+      "slug": "biskvit", "term_ru": "Бисквит", "term_original": "biscuit",
+      "short_def_ru": "одно предложение, до 300 символов",
+      "body_ru": "… ≥ 300 символов, своими словами, RichText …",   // короче — термин закрыт от индекса
+      "material_slug": "farfor",        // slug из materials (сверяется со снимком supabase/seed.test.sql) или null
+      "technique_slug": null,           // slug из techniques или null
+      "sort_order": 0,
+      "sources": [ { "source": "…", "locator": "…", "supports": ["definition", "identification"], "quote": "…" } ],
+      "related": ["glazur"],            // slug других терминов файла
+      "verification": "…"               // вывод проверяющего прохода
+    }
+  ]
+}
+```
+
+Собирается в отдельный `supabase/content/build/glossary-content.sql`: только вставки со статусом `review`
+(`on conflict do nothing`). Своей таблицы приватных заметок у словаря нет — цитаты-основания и вывод
+проверки остаются в этом файле репозитория.
