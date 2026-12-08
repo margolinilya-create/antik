@@ -134,11 +134,12 @@ const COMMONS_PAGE = /^https:\/\/commons\.wikimedia\.org\/\S+$/;
 
 /**
  * Атрибуция фото марки. Commons (спека): только PD / CC0 / CC BY / CC BY-SA, с автором и
- * страницей файла на Commons. Все проверки — в одном superRefine, чтобы владелец увидел их сразу.
+ * страницей файла на Commons. Рисунок из книги в общественном достоянии — автор с названием,
+ * годом и страницей, лицензия и ссылка на скан (Internet Archive, библиотека). Все проверки — в одном superRefine, чтобы владелец увидел их сразу.
  */
 export const markImageMetaSchema = z
   .object({
-    source: z.enum(["commons", "own_upload"], { error: "Источник фото: выберите из списка" }),
+    source: z.enum(["commons", "book", "own_upload"], { error: "Источник фото: выберите из списка" }),
     alt_ru: text(300, "Описание фото"),
     author: text(300, "Автор"),
     license: text(100, "Лицензия"),
@@ -154,6 +155,10 @@ export const markImageMetaSchema = z
       if (d.license == null) issue("license", "Commons: укажите лицензию");
       if (d.source_page_url == null || !COMMONS_PAGE.test(d.source_page_url))
         issue("source_page_url", "Страница файла: адрес https://commons.wikimedia.org/…");
+    } else if (d.source === "book") {
+      if (d.author == null) issue("author", "Книга: укажите автора, название, год и страницу");
+      if (d.license == null) issue("license", "Книга: укажите лицензию (для старых изданий — Public domain)");
+      if (d.source_page_url == null || !HTTP_URL.test(d.source_page_url)) issue("source_page_url", "Скан книги: адрес http(s)://…");
     } else if (d.source_page_url != null && !HTTP_URL.test(d.source_page_url)) {
       issue("source_page_url", "Страница файла: адрес http(s)://…");
     }

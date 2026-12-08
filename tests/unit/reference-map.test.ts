@@ -23,6 +23,17 @@ describe("mapSources", () => {
 });
 
 describe("mapMarkImages", () => {
+  it("рисунок из книги остаётся «book» и идёт после своих, рядом с Commons", () => {
+    const imgs = mapMarkImages(
+      [
+        { source: "book", storage_path: "marks/b.png", author: "W. Chaffers" },
+        { source: "own_upload", storage_path: "marks/o.webp" },
+      ],
+      [],
+    );
+    expect(imgs.map((i) => i.source)).toEqual(["own_upload", "book"]);
+  });
+
   it("свои фото раньше Commons, дубли убраны", () => {
     const imgs = mapMarkImages(
       [

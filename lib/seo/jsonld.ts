@@ -270,11 +270,24 @@ export function buildMarkJsonLd(m: MarkDetail) {
   };
 }
 
-/** Фото марки с Wikimedia Commons: автор и лицензия (CC BY / BY-SA требуют атрибуции). */
+/**
+ * Фото марки с Wikimedia Commons: автор и лицензия (CC BY / BY-SA требуют атрибуции). Рисунок из
+ * книги: подпись (автор, книга, страница) и ссылка на скан; creator нет — в поле автора не персона.
+ */
 export function buildImageObjectJsonLd(img: MarkImage) {
-  if (img.source !== "commons") return null;
+  if (img.source !== "commons" && img.source !== "book") return null;
   const contentUrl = publicImageUrl(img.storage_path, 1200);
   if (!contentUrl) return null;
+  if (img.source === "book") {
+    return {
+      "@context": "https://schema.org",
+      "@type": "ImageObject",
+      contentUrl,
+      ...(img.author ? { creditText: img.author } : {}),
+      ...(img.license_url ? { license: img.license_url } : {}),
+      ...(img.source_page_url ? { isBasedOn: img.source_page_url } : {}),
+    };
+  }
   return {
     "@context": "https://schema.org",
     "@type": "ImageObject",

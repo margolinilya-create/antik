@@ -103,7 +103,7 @@ export interface AdminSourceLink {
 
 export interface AdminMarkImage {
   id: string;
-  source: "commons" | "own_upload";
+  source: "commons" | "book" | "own_upload";
   storage_path: string;
   alt_ru: string | null;
   author: string | null;

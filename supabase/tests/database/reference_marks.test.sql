@@ -2,7 +2,7 @@
 -- фабрик; приватные заметки — только админу; search_marks не падает на мусорном вводе.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(21);
+select plan(22);
 
 insert into makers (id, slug, name_ru, reference_status, country_code, name_original)
 values
@@ -110,6 +110,12 @@ reset role;
 select is(
   (select count(*)::int from pg_tables where schemaname = 'public' and not rowsecurity),
   0, 'RLS включён на всех таблицах public, включая справочные');
+
+-- 0033: рисунок марки из книги — отдельный вид источника фото.
+select ok(
+  'book' = any(enum_range(null::public.mark_image_source)::text[]),
+  'mark_image_source: есть вид «book» (рисунок из книги)'
+);
 
 select * from finish();
 rollback;

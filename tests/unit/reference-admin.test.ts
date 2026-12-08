@@ -134,6 +134,21 @@ describe("markImageMetaSchema (Review Focus 3)", () => {
     expect(e.source_page_url).toBe("Страница файла: адрес https://commons.wikimedia.org/…");
   });
 
+  it("рисунок из книги: автор, лицензия и ссылка на скан обязательны (ссылка — любой http(s))", () => {
+    expect(
+      markImageMetaSchema.parse({
+        source: "book",
+        author: "W. Chaffers, Marks and Monograms, 1912, с. 544",
+        license: "Public domain",
+        source_page_url: "https://archive.org/details/x/page/544",
+      }),
+    ).toMatchObject({ source: "book", license: "Public domain" });
+    const e = errorsOf(markImageMetaSchema.safeParse({ source: "book", author: "", license: "", source_page_url: "ftp://x" }));
+    expect(e.author).toBe("Книга: укажите автора, название, год и страницу");
+    expect(e.license).toBe("Книга: укажите лицензию (для старых изданий — Public domain)");
+    expect(e.source_page_url).toBe("Скан книги: адрес http(s)://…");
+  });
+
   it("своё фото — атрибуция не нужна", () => {
     expect(markImageMetaSchema.parse({ source: "own_upload" })).toMatchObject({ source: "own_upload", author: null, license: null });
   });

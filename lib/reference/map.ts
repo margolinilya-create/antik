@@ -72,21 +72,22 @@ function toImage(r: Row, source: MarkImage["source"]): MarkImage | null {
 }
 
 /**
- * Фото марки: свои (загруженные и с предметов галереи) — раньше Commons. Дубли путей убраны;
+ * Фото марки: свои (загруженные и с предметов галереи) — раньше Commons и рисунков из книг. Дубли путей убраны;
  * при дубле остаётся строка `mark_images` — у неё автор и лицензия.
  */
 export function mapMarkImages(markImages: unknown, itemPhotos: unknown): MarkImage[] {
   const seen = new Set<string>();
   const own: MarkImage[] = [];
-  const commons: MarkImage[] = [];
+  const external: MarkImage[] = [];
   const add = (img: MarkImage | null) => {
     if (!img || seen.has(img.storage_path)) return;
     seen.add(img.storage_path);
-    (img.source === "commons" ? commons : own).push(img);
+    (img.source === "commons" || img.source === "book" ? external : own).push(img);
   };
-  for (const r of rows(markImages)) add(toImage(r, r.source === "commons" ? "commons" : "own_upload"));
+  const markSource = (s: unknown) => (s === "commons" || s === "book" ? s : "own_upload");
+  for (const r of rows(markImages)) add(toImage(r, markSource(r.source)));
   for (const r of rows(itemPhotos)) add(toImage(r, "item"));
-  return [...own, ...commons];
+  return [...own, ...external];
 }
 
 /** Предыдущая и следующая марка фабрики: по году начала (без года — в конце), затем по названию. */

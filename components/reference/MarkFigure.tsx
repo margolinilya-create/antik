@@ -4,7 +4,8 @@ import type { MarkImage } from "@/lib/reference/types";
 
 /**
  * Фото марки целиком (object-contain на паспарту, §2.3) с подписью: у Commons — автор и
- * лицензия (CC BY / BY-SA требуют атрибуции), у своих — «Фото из собрания RELIQUA».
+ * лицензия (CC BY / BY-SA требуют атрибуции), у рисунка из книги — книга, страница и ссылка
+ * на скан, у своих — «Фото из собрания RELIQUA».
  */
 export function MarkFigure({
   image,
@@ -28,9 +29,10 @@ export function MarkFigure({
         />
       </div>
       <figcaption className="mt-2 text-xs text-faint">
-        {image.source === "commons" ? (
+        {image.source === "commons" || image.source === "book" ? (
           <>
-            Фото: {image.author ?? "автор не указан"}
+            {image.source === "book" ? "Рисунок: " : "Фото: "}
+            {image.author ?? "автор не указан"}
             {image.license && (
               <>
                 {", "}
@@ -47,7 +49,7 @@ export function MarkFigure({
               <>
                 {", "}
                 <a href={image.source_page_url} target="_blank" rel="nofollow noopener noreferrer" className="underline">
-                  Wikimedia Commons
+                  {image.source === "book" ? "скан книги" : "Wikimedia Commons"}
                 </a>
               </>
             )}

@@ -155,6 +155,15 @@ describe("JSON-LD справочника", () => {
     expect(buildImageObjectJsonLd({ ...commons, storage_path: "" })).toBeNull();
   });
 
+  it("ImageObject рисунка из книги: подпись и скан, без creator и страницы лицензии", () => {
+    const book = { ...commons, source: "book" as const, author: "W. Chaffers, 1912, с. 544", source_page_url: "https://archive.org/details/x/page/544" };
+    const ld = buildImageObjectJsonLd(book) as Record<string, unknown>;
+    expect(ld.creditText).toBe("W. Chaffers, 1912, с. 544");
+    expect(ld.isBasedOn).toBe("https://archive.org/details/x/page/544");
+    expect(ld).not.toHaveProperty("creator");
+    expect(ld).not.toHaveProperty("acquireLicensePage");
+  });
+
   it("фабрика — Organization без даты закрытия, если она жива", () => {
     const ld = buildFactoryJsonLd(factory) as Record<string, unknown>;
     expect(ld["@type"]).toBe("Organization");
