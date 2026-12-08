@@ -90,7 +90,7 @@ test("мастер: девиз из справочника виден на ст�
   const setTagline = async (value: string) => {
     await row.getByTitle("Подробнее").click();
     await row.getByLabel("Девиз").fill(value);
-    await row.getByRole("button", { name: "Сохранить" }).click();
+    await row.getByRole("button", { name: "Сохранить", exact: true }).click();
     await expect(row.getByLabel("Девиз")).toBeHidden();
   };
   await row.getByTitle("Подробнее").click();
@@ -221,20 +221,20 @@ test("журнал: черновик не виден, публикация, пр
   await page.getByLabel("Адрес (slug)").fill(slug);
   await page.getByLabel("Текст").fill("Абзац с **жирным** словом.\n\n- пункт один\n- пункт два");
   await expect(page.locator("[data-journal-preview] strong")).toHaveText("жирным");
-  await page.getByRole("button", { name: "Сохранить" }).click();
+  await page.getByRole("button", { name: "Сохранить", exact: true }).click();
   await page.waitForURL(/\/admin\/journal\/[0-9a-f-]+\/edit$/);
 
   expect((await page.request.get(`/journal/${slug}`)).status()).toBe(404);
 
   await page.getByLabel("Опубликовать на сайте").check();
-  await page.getByRole("button", { name: "Сохранить" }).click();
+  await page.getByRole("button", { name: "Сохранить", exact: true }).click();
   await expect(page.getByRole("status")).toHaveText("Сохранено");
   const live = await page.request.get(`/journal/${slug}`);
   expect(live.status()).toBe(200);
   expect(await live.text()).toContain("<strong");
 
   await page.getByLabel("Опубликовать на сайте").uncheck();
-  await page.getByRole("button", { name: "Сохранить" }).click();
+  await page.getByRole("button", { name: "Сохранить", exact: true }).click();
   await expect(page.getByRole("status")).toHaveText("Сохранено");
   expect((await page.request.get(`/journal/${slug}`)).status()).toBe(404);
 });
@@ -400,7 +400,7 @@ test("отзывы: создание, правка, удаление; сохра
   // updateTestimonial: после перезагрузки новый текст на месте.
   const text = "Вторая версия текста отзыва, сохранённая e2e.";
   await row(page).locator("textarea").fill(text);
-  await row(page).getByRole("button", { name: "Сохранить" }).click();
+  await row(page).getByRole("button", { name: "Сохранить", exact: true }).click();
   await expect(row(page).getByText("Сохранено")).toBeVisible();
   await page.reload();
   await expect(row(page).locator("textarea")).toHaveValue(text);
@@ -418,7 +418,7 @@ test("отзывы: создание, правка, удаление; сохра
   await expect(row(page)).toHaveCount(0);
 
   // Устаревшая вкладка: update задел 0 строк — не «Сохранено», а «не найден».
-  await row(stale).getByRole("button", { name: "Сохранить" }).click();
+  await row(stale).getByRole("button", { name: "Сохранить", exact: true }).click();
   await expect(row(stale).getByRole("alert")).toHaveText("Отзыв не найден — обновите страницу.");
   await expect(row(stale).getByText("Сохранено")).toHaveCount(0);
   await stale.close();
@@ -431,7 +431,7 @@ test("журнал: обложка ставится и убирается", asyn
   await page.getByLabel("Заголовок", { exact: true }).fill("E2E обложка статьи");
   await page.getByLabel("Адрес (slug)").fill(slug);
   await page.getByLabel("Текст").fill("Текст статьи для проверки обложки.");
-  await page.getByRole("button", { name: "Сохранить" }).click();
+  await page.getByRole("button", { name: "Сохранить", exact: true }).click();
   await page.waitForURL(/\/admin\/journal\/[0-9a-f-]+\/edit$/);
 
   const png = await page.evaluate(() => {
@@ -482,7 +482,7 @@ async function removeDraft(page: import("@playwright/test").Page, editUrl: strin
   if ((await field(page, "status").inputValue()) !== "draft") {
     await field(page, "status").selectOption("draft");
     const done = actionDone(page);
-    await page.getByRole("button", { name: "Сохранить" }).click();
+    await page.getByRole("button", { name: "Сохранить", exact: true }).click();
     await done;
     await page.reload();
   }
@@ -503,7 +503,7 @@ test("предмет: после «Сохранено» списки показ�
     await field(page, "condition").selectOption("good");
     await field(page, "currency").selectOption("EUR");
     let done = actionDone(page);
-    await page.getByRole("button", { name: "Сохранить" }).click();
+    await page.getByRole("button", { name: "Сохранить", exact: true }).click();
     await done;
     await expect(page.getByText(/^Сохранено/)).toBeVisible();
     const expectSaved = async () => {
@@ -517,7 +517,7 @@ test("предмет: после «Сохранено» списки показ�
     // Опечатка в тексте и повторное «Сохранить» не возвращают старые значения списков.
     await field(page, "subtitle_ru").fill("Подзаголовок e2e");
     done = actionDone(page);
-    await page.getByRole("button", { name: "Сохранить" }).click();
+    await page.getByRole("button", { name: "Сохранить", exact: true }).click();
     await done;
     await expect(page.getByText(/^Сохранено/)).toBeVisible();
     await expectSaved();
@@ -593,7 +593,7 @@ test("адрес (slug): кириллица и пробелы становятс
     await expect(field(page, "slug")).toHaveValue(`vaza-meisen-${ts}`);
     await field(page, "slug").fill(`e2e/../${ts}`);
     const done = actionDone(page);
-    await page.getByRole("button", { name: "Сохранить" }).click();
+    await page.getByRole("button", { name: "Сохранить", exact: true }).click();
     await done;
     await expect(page.getByText(/^Сохранено/)).toBeVisible();
     await expect(field(page, "slug")).toHaveValue(`e2e-${ts}`);
@@ -615,7 +615,7 @@ test("адрес (slug): кириллица и пробелы становятс
   try {
     await term.getByTitle("Подробнее").click();
     await term.getByLabel("slug (ЧПУ)").fill(`Ваза Мейсен ${ts}`);
-    await term.getByRole("button", { name: "Сохранить" }).click();
+    await term.getByRole("button", { name: "Сохранить", exact: true }).click();
     const saved = eras.locator(`[data-term="eras:vaza-meisen-${ts}"]`);
     await expect(saved).toBeVisible();
     // data-term берётся из props; поле адреса — из состояния строки: после сохранения строка
@@ -638,7 +638,7 @@ test("журнал: смена обложки не стирает несохра
   await page.getByLabel("Заголовок", { exact: true }).fill(`E2E ввод и обложка ${ts}`);
   // Кириллица в адресе статьи становится латиницей (общее правило адреса).
   await page.getByLabel("Адрес (slug)").fill(`Статья Обложка ${ts}`);
-  await page.getByRole("button", { name: "Сохранить" }).click();
+  await page.getByRole("button", { name: "Сохранить", exact: true }).click();
   await page.waitForURL(/\/admin\/journal\/[0-9a-f-]+\/edit$/);
   await expect(page.getByLabel("Адрес (slug)")).toHaveValue(`statya-oblozhka-${ts}`);
 
@@ -667,7 +667,7 @@ test("журнал: смена обложки не стирает несохра
 
   // Настоящее сохранение: форма показывает сохранённое (адрес — уже латиницей) и без перезагрузки.
   await page.getByLabel("Адрес (slug)").fill(`Вторая Версия ${ts}`);
-  await page.getByRole("button", { name: "Сохранить" }).click();
+  await page.getByRole("button", { name: "Сохранить", exact: true }).click();
   await expect(page.getByRole("status")).toHaveText("Сохранено");
   await expect(page.getByLabel("Адрес (slug)")).toHaveValue(`vtoraya-versiya-${ts}`);
   await expect(title).toHaveValue(`Несохранённый заголовок ${ts}`);

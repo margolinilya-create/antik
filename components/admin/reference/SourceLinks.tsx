@@ -63,7 +63,7 @@ export function SourceLinks({
                 {l.year && <span className="text-stone-500"> · {l.year}</span>}
                 {l.locator && <span className="text-stone-500"> · {l.locator}</span>}
                 {l.supports.length > 0 && (
-                  <span className="text-stone-400"> — подтверждает: {l.supports.map((s) => SUPPORTS[s] ?? s).join(", ")}</span>
+                  <span className="text-stone-500"> — подтверждает: {l.supports.map((s) => SUPPORTS[s] ?? s).join(", ")}</span>
                 )}
               </span>
               <ActionButton run={() => remove(ownerId, l.source_id)} confirmText="Убрать источник?">

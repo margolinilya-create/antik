@@ -38,9 +38,9 @@ export default async function EditMarkPage({ params }: { params: Promise<{ id: s
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">
           {mark.name_ru}
-          {mark.maker && <span className="ml-2 text-base font-normal text-stone-500">· {mark.maker.name_ru}</span>}
+          {mark.maker && <span className="ml-2 text-base font-normal text-stone-600">· {mark.maker.name_ru}</span>}
         </h1>
-        <Link href="/admin/marks" className="text-sm text-stone-500 hover:text-stone-900">
+        <Link href="/admin/marks" className="text-sm text-stone-600 hover:text-stone-900">
           ← Все марки
         </Link>
       </div>

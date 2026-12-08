@@ -37,7 +37,7 @@ export default async function AdminLayout({
         <AdminNav orientation="side" />
         <div className="mt-auto border-t border-stone-200 pt-4 text-xs text-stone-500">
           <p className="truncate">{admin?.email}</p>
-          <p className="mb-2 text-stone-400">Роль: {admin?.role}</p>
+          <p className="mb-2 text-stone-500">Роль: {admin?.role}</p>
           <div className="flex gap-3">
             {/* Обычная ссылка, не <Link>: витрина открывается новым документом, и её
                 счётчики не попадают в документ, куда «Назад» вернёт админку. */}

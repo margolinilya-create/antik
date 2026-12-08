@@ -52,7 +52,7 @@ export function ItemMarks({ itemId, markIds, options }: { itemId: string; markId
                     "Марка удалена"
                   )}
                   {m && m.status !== "published" && (
-                    <span className="ml-2 text-xs text-stone-400">{REFERENCE_STATUSES[m.status]} — на сайте не видна</span>
+                    <span className="ml-2 text-xs text-stone-500">{REFERENCE_STATUSES[m.status]} — на сайте не видна</span>
                   )}
                 </span>
                 <button

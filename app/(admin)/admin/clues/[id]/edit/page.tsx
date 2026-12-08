@@ -29,7 +29,7 @@ export default async function EditCluePage({ params }: { params: Promise<{ id: s
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">{clue.phrase}</h1>
-        <Link href="/admin/clues" className="text-sm text-stone-500 hover:text-stone-900">
+        <Link href="/admin/clues" className="text-sm text-stone-600 hover:text-stone-900">
           ← Все надписи
         </Link>
       </div>

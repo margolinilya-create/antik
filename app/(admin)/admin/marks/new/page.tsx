@@ -12,11 +12,11 @@ export default async function NewMarkPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">Новая марка</h1>
-        <Link href="/admin/marks" className="text-sm text-stone-500 hover:text-stone-900">
+        <Link href="/admin/marks" className="text-sm text-stone-600 hover:text-stone-900">
           ← Все марки
         </Link>
       </div>
-      <p className="text-sm text-stone-500">
+      <p className="text-sm text-stone-600">
         Сначала поля марки; источники, фото, надписи и заметки — после создания. Новая марка — черновик, на сайте её нет.
       </p>
       <section className="rounded-lg border border-stone-200 bg-white p-5">

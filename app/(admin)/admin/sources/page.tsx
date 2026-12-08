@@ -22,9 +22,9 @@ export default async function AdminSourcesPage({
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold">
-        Источники <span className="ml-1 text-sm font-normal text-stone-400">{total}</span>
+        Источники <span className="ml-1 text-sm font-normal text-stone-600">{total}</span>
       </h1>
-      <p className="text-sm text-stone-500">
+      <p className="text-sm text-stone-600">
         Книги, музейные каталоги и статьи, на которые опираются марки, фабрики и надписи. Источник, на который есть ссылки,
         удалить нельзя — сначала уберите его из записей.
       </p>
@@ -35,7 +35,7 @@ export default async function AdminSourcesPage({
       </section>
 
       <form method="get" role="search" aria-label="Поиск источников" className="flex items-end gap-2">
-        <label className="text-xs text-stone-500">
+        <label className="text-xs text-stone-600">
           Поиск
           <input
             name="q"
@@ -50,7 +50,7 @@ export default async function AdminSourcesPage({
       </form>
 
       {rows.length === 0 ? (
-        <p className="rounded-lg border border-stone-200 bg-white px-4 py-10 text-center text-sm text-stone-500">
+        <p className="rounded-lg border border-stone-200 bg-white px-4 py-10 text-center text-sm text-stone-600">
           Источников не найдено.
         </p>
       ) : (
@@ -60,10 +60,10 @@ export default async function AdminSourcesPage({
               <details>
                 <summary className="flex cursor-pointer flex-wrap items-baseline gap-x-3 gap-y-1 px-4 py-3 text-sm">
                   <span className="font-medium">{s.title}</span>
-                  <span className="text-stone-500">
+                  <span className="text-stone-600">
                     {[s.author, s.year, SOURCE_KINDS[s.kind], SOURCE_RELIABILITY[s.reliability]].filter(Boolean).join(" · ")}
                   </span>
-                  <span className="ml-auto text-xs text-stone-400">ссылок: {s.uses}</span>
+                  <span className="ml-auto text-xs text-stone-600">ссылок: {s.uses}</span>
                 </summary>
                 <div className="border-t border-stone-100 p-4">
                   <SourceEditor key={JSON.stringify(s)} source={s} />

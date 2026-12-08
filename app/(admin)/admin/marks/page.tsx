@@ -29,7 +29,7 @@ export default async function AdminMarksPage({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">
-          Марки <span className="ml-1 text-sm font-normal text-stone-400">{total}</span>
+          Марки <span className="ml-1 text-sm font-normal text-stone-600">{total}</span>
         </h1>
         <div className="flex items-center gap-3 text-sm">
           <Link href="/admin/marks?status=review" className="text-stone-600 hover:text-stone-900">
@@ -42,11 +42,11 @@ export default async function AdminMarksPage({
       </div>
 
       <form method="get" role="search" aria-label="Фильтр марок" className="flex flex-wrap items-end gap-2">
-        <label className="text-xs text-stone-500">
+        <label className="text-xs text-stone-600">
           Поиск
           <input name="q" defaultValue={filters.q ?? ""} placeholder="название, надпись" className={`${sel} block w-56`} />
         </label>
-        <label className="text-xs text-stone-500">
+        <label className="text-xs text-stone-600">
           Фабрика
           <select name="maker" defaultValue={filters.maker ?? ""} className={`${sel} block`}>
             <option value="">все</option>
@@ -57,7 +57,7 @@ export default async function AdminMarksPage({
             ))}
           </select>
         </label>
-        <label className="text-xs text-stone-500">
+        <label className="text-xs text-stone-600">
           Страна
           <select name="country" defaultValue={filters.country ?? ""} className={`${sel} block`}>
             <option value="">все</option>
@@ -68,7 +68,7 @@ export default async function AdminMarksPage({
             ))}
           </select>
         </label>
-        <label className="text-xs text-stone-500">
+        <label className="text-xs text-stone-600">
           Статус
           <select name="status" defaultValue={filters.status ?? ""} className={`${sel} block`}>
             <option value="">все</option>
@@ -79,7 +79,7 @@ export default async function AdminMarksPage({
             ))}
           </select>
         </label>
-        <label className="text-xs text-stone-500">
+        <label className="text-xs text-stone-600">
           Достоверность
           <select name="confidence" defaultValue={filters.confidence ?? ""} className={`${sel} block`}>
             <option value="">любая</option>
@@ -97,7 +97,7 @@ export default async function AdminMarksPage({
 
       <div className="overflow-x-auto rounded-lg border border-stone-200 bg-white">
         <table className="w-full text-sm">
-          <thead className="border-b border-stone-200 bg-stone-50 text-left text-stone-500">
+          <thead className="border-b border-stone-200 bg-stone-50 text-left text-stone-600">
             <tr>
               <th className="px-4 py-2 font-medium">Марка</th>
               <th className="px-4 py-2 font-medium">Фабрика</th>
@@ -117,7 +117,7 @@ export default async function AdminMarksPage({
                     <Link href={`/admin/marks/${m.id}/edit`} className="font-medium hover:underline">
                       {m.name_ru}
                     </Link>
-                    <span className="ml-2 text-xs text-stone-400">/{m.slug}</span>
+                    <span className="ml-2 text-xs text-stone-600">/{m.slug}</span>
                   </td>
                   <td className="px-4 py-2.5 text-stone-600">{m.maker?.name_ru ?? "—"}</td>
                   <td className="px-4 py-2.5 text-stone-600">
@@ -128,13 +128,13 @@ export default async function AdminMarksPage({
                   <td className="px-4 py-2.5 text-stone-600">
                     {reasons.length === 0 ? "индексируется" : <span title={reasons.join("; ")}>закрыта ({reasons.length})</span>}
                   </td>
-                  <td className="px-4 py-2.5 text-stone-500">{formatDateMsk(m.updated_at)}</td>
+                  <td className="px-4 py-2.5 text-stone-600">{formatDateMsk(m.updated_at)}</td>
                 </tr>
               );
             })}
             {rows.length === 0 && (
               <tr>
-                <td colSpan={7} className="px-4 py-10 text-center text-stone-500">
+                <td colSpan={7} className="px-4 py-10 text-center text-stone-600">
                   Марок не найдено.
                 </td>
               </tr>
