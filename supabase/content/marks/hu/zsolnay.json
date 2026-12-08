@@ -1,0 +1,1049 @@
+{
+  "maker": {
+    "slug": "zsolnay",
+    "name_ru": "Фабрика Жолнаи",
+    "name_original": "Zsolnay Porcelánmanufaktúra",
+    "kind": "factory",
+    "country_code": "HU",
+    "city": "Печ",
+    "active_from": 1853,
+    "active_to": null
+  },
+  "history_ru": "## Основание: печная и трубная мастерская\nПечский купец Миклош Жолнаи (1800–1880) в 1853 году устроил на своём участке на окраине Печа гончарную фабрику для старшего сына Игнаца. Делали там обиходную посуду, каменную массу для хозяйства, терракотовый декор для фасадов и глазурованные водопроводные трубы. Дело шло в убыток. В 1863 году фабрику от банкротства спас младший брат Игнаца, Вильмош (1828–1900), а в 1865 году он стал её единственным владельцем. Сайт самой мануфактуры называет годом продажи 1864-й, выставочный центр Бард-колледжа ведёт историю от 1852 года и от Игнаца — даты основания и перехода к Вильмошу в источниках расходятся на год.\n\n## Вильмош Жолнаи и фарфоровый фаянс\nВильмош начал с проб местных глин и скупки лучших карьеров. В 1868 году он зарегистрировал фирму в торговом суде Печа, с 1872 года управлял производством сам. Успех на Всемирной выставке в Вене (1873) повернул фабрику к декоративным вещам. В 1874–1877 годах Вильмош разработал так называемый фарфоровый фаянс (porcelánfajansz) — плотную массу высокого обжига с рельефной многоцветной ручной росписью. Это не фарфор: в музейных описаниях такие вещи числятся как фарфоровый фаянс, тонкий белый фаянс или каменная масса. За фарфоровый фаянс фабрика получила золотую медаль на Всемирной выставке в Париже 1878 года, а Вильмош — орден Почётного легиона. Рисунки для историзма — персидские, турецкие, японские, венгерские народные — делали дочери Терез и Юлия, Армин Кляйн и другие художники; с 1876 года декоративные вещи регулярно поставлялись венскому торговцу Эрнсту Вальсу.\n\n## Пирогранит и эозин\nС 1885 года на фабрике искали морозостойкую керамику для фасадов; к 1893 году так появился пирогранит — неглазурованный, с соляной или цветной глазурью. Им облицованы церковь Матьяша, здание Парламента и Музей прикладного искусства в Будапеште. В 1891–1895 годах Вильмош вместе с будапештскими химиками Винце Вартой и Лайошем Петриком довёл до промышленного применения эозин — восстановительную металлизированную люстровую глазурь. Эозиновые вещи стали главным экспонатом фабрики на Миллениумской выставке 1896 года.\n\n## Миклош Жолнаи и модерн\nВ 1897 году Вильмош сделал сына Миклоша (1857–1922) равноправным руководителем; Вильмош умер 23 марта 1900 года, перед Всемирной выставкой в Париже. При Миклоше фабрика перешла к модерну (сецессиону): её вещи рисовали Шандор Апати Абт, Хенрик Даржилек, Лайош Мак, Геза Никельски, Йожеф Рипль-Ронаи. В 1917 году Миклош отошёл от дел, руководство приняли его племянники, внуки Вильмоша, — Тибор Матьяшовски-Жолнаи и Миклош Шикорски-Жолнаи.\n\n## После 1918 года и государственный завод\nПосле распада Австро-Венгрии фабрика лишилась сырья и рынков и перешла к массовой посуде и техническому фарфору, не бросая художественных вещей. В 1948 году её национализировали; несколько лет завод делал почти только технический фарфор, и на изделиях долго не было фамилии Жолнаи. По данным выставочного центра Бард-колледжа, имя вернулось на продукцию в 1973 году; сегодня фабрика — Zsolnay Porcelánmanufaktúra в Пече, где по-прежнему расписывают эозином и делают фарфоровую посуду.",
+  "history_sources": [
+    {
+      "source": "imm_history",
+      "locator": "вступительная статья, абз. 1",
+      "supports": [
+        "history"
+      ],
+      "quote": "The Pécs merchant Miklós Zsolnay (1800–1880) established an earthenware factory on his estate on the outskirts of his home city in 1853, to enable his eldest son Ignác to make his way in the world."
+    },
+    {
+      "source": "imm_history",
+      "locator": "вступительная статья, абз. 1–2",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1863, Ignác’s younger brother Vilmos stepped in to save the loss-making works from bankruptcy."
+    },
+    {
+      "source": "imm_history",
+      "locator": "вступительная статья, абз. 2",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1865, Vilmos became the sole owner of the works."
+    },
+    {
+      "source": "imm_history",
+      "locator": "вступительная статья, абз. 3",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1868, Vilmos Zsolnay registered a company at the Pécs companies court under the name “First Pécs Cement, Chamotte and Fireproof Clay Works”"
+    },
+    {
+      "source": "imm_history",
+      "locator": "вступительная статья, абз. 6",
+      "supports": [
+        "history"
+      ],
+      "quote": "Between 1874 and 1877, he developed “porcelain faience”, high-fired material with modelled polychromic hand painting."
+    },
+    {
+      "source": "imm_history",
+      "locator": "вступительная статья, о пирограните",
+      "supports": [
+        "history"
+      ],
+      "quote": "The same year, experiments began on building ceramics that could resist frost and the other elements."
+    },
+    {
+      "source": "imm_history",
+      "locator": "вступительная статья, об эозине",
+      "supports": [
+        "history"
+      ],
+      "quote": "Vilmos Zsolnay spent the years between 1891 and 1895 perfecting a reduction metallic lustre coating called"
+    },
+    {
+      "source": "imm_history",
+      "locator": "вступительная статья, об эозине",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1891, he made contact with the Budapest chemists Vince Wartha and Lajos Petrik, who were experimenting with reduction-fired ceramics."
+    },
+    {
+      "source": "imm_history",
+      "locator": "вступительная статья, 1897–1900",
+      "supports": [
+        "history"
+      ],
+      "quote": "He died of pneumonia on 23 March 1900, as his company was preparing for the Paris World’s Fair."
+    },
+    {
+      "source": "imm_history",
+      "locator": "вступительная статья, 1917",
+      "supports": [
+        "history"
+      ],
+      "quote": "he retired in 1917, leaving the running of the company to his nephew, chemical engineer Tibor Mattyasovszky-Zsolnay and architect Miklós Sikorski-Zsolnay."
+    },
+    {
+      "source": "zsolnay_family",
+      "locator": "раздел «The Beginnings»",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1864 he sold the factory to his brother Vilmos."
+    },
+    {
+      "source": "bgc_exh",
+      "locator": "текст о выставке, абз. 2",
+      "supports": [
+        "history"
+      ],
+      "quote": "The factory, still in operation today, was started by the merchant Ignác Zsolnay in 1852 in Pécs."
+    },
+    {
+      "source": "bgc_exh",
+      "locator": "текст о выставке, абз. 3",
+      "supports": [
+        "history"
+      ],
+      "quote": "When Hungary fell under communist control in 1948, the factory was nationalized. For the next five years it concentrated almost entirely on industrial porcelain. Finally, in 1973 the Zsolnay name reappeared on the factory’s output."
+    },
+    {
+      "source": "zsolnay_family",
+      "locator": "раздел «International Recognition»",
+      "supports": [
+        "history"
+      ],
+      "quote": "at the 1878 Paris Universal Exposition, pieces made by Zsolnay earn a gold medal and Vilmos Zsolnay is awarded the Cross of the French Legion of Honour."
+    }
+  ],
+  "sources": [
+    {
+      "key": "bgc2002",
+      "title": "Checklist of the Exhibition «Hungarian Ceramics from the Zsolnay Manufactory, 1853–2001» (July 17 — October 13, 2002)",
+      "author": "Éva Csenkey (куратор); checklist compiled in 2022 from the exhibition catalogue",
+      "year": 2002,
+      "publisher": "Bard Graduate Center, New York (каталог — Yale University Press, 2002); предметы из Iparművészeti Múzeum и Janus Pannonius Múzeum",
+      "url": "https://www.bgc.bard.edu/files/Checklist_-_Hungarian_Ceramics_from_the_Zsolnay_Manufactory,_1853-2001.pdf",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "bgc_exh",
+      "title": "Hungarian Ceramics from the Zsolnay Manufactory, 1853–2001 — страница выставки",
+      "author": null,
+      "year": 2002,
+      "publisher": "Bard Graduate Center Gallery",
+      "url": "https://www.bgc.bard.edu/gallery/exhibitions/47/hungarian-ceramics-from-the-zsolnay",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm_history",
+      "title": "Zsolnay factory, Pécs (тематическая коллекция «Art Nouveau on Paper»)",
+      "author": "Ildikó Kálosi",
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts, Budapest)",
+      "url": "https://collections.imm.hu/szecesszio-papiron/zsolnay-factory-pecs/107353",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm_53_3278",
+      "title": "Plate, inv. no. 53.3278.1 (Zsolnay factory, Pécs)",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts, Budapest), Ceramics and Glass Collection",
+      "url": "https://collections.imm.hu/pdfexport/20482-plate",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm_81_171",
+      "title": "Plate, inv. no. 81.171.1 (Zsolnay factory, Pécs), ca. 1880",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts, Budapest), Ceramics and Glass Collection",
+      "url": "https://collections.imm.hu/pdfexport/20692-plate",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm_78_36",
+      "title": "Ornamental plate, inv. no. 78.36.1 (Zsolnay factory, Pécs)",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts, Budapest), Ceramics and Glass Collection",
+      "url": "https://collections.imm.hu/pdfexport/21989-ornamental-plate",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm_79_18",
+      "title": "Dish, inv. no. 79.18.1 (Zsolnay factory, Pécs)",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts, Budapest), Ceramics and Glass Collection",
+      "url": "https://collections.imm.hu/pdfexport/20337-dish",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm_58_461",
+      "title": "Plate, inv. no. 58.461.1 (Zsolnay factory, Pécs)",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts, Budapest), Ceramics and Glass Collection",
+      "url": "https://collections.imm.hu/pdfexport/20572-plate",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "imm_72_198",
+      "title": "Plaque, inv. no. 72.198.1 (Zsolnay factory, Pécs), 1972",
+      "author": null,
+      "year": null,
+      "publisher": "Iparművészeti Múzeum (Museum of Applied Arts, Budapest), Ceramics and Glass Collection",
+      "url": "https://collections.imm.hu/pdfexport/18706-plaque",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_1951_1900",
+      "title": "Vase, Zsolnay, ca. 1900, museum no. 1951-1900",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O72945",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_1950_1900",
+      "title": "Vase, Zsolnay, ca. 1900, museum no. 1950-1900",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O88394",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_1952_1900",
+      "title": "Vase, Zsolnay, ca. 1900, museum no. 1952-1900",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O159824",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_c168_1988",
+      "title": "Bottle, designed by Eva Zeisel 1983, made by Zsolnay 1984, museum no. C.168-1988",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O170965",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "zsolnay_family",
+      "title": "The Zsolnay Family",
+      "author": null,
+      "year": null,
+      "publisher": "Zsolnay Porcelánmanufaktúra (сайт мануфактуры)",
+      "url": "https://www.zsolnay.hu/pages/the-zsolnay-family",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "chaffers1912",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain (14th ed.)",
+      "author": "William Chaffers",
+      "year": 1912,
+      "publisher": "London, Reeves & Turner (скан — Internet Archive)",
+      "url": "https://archive.org/details/marksmonogra00chaf",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "steinmarks",
+      "title": "Zsolnay Porcelain Manufacture",
+      "author": "Paul van Eck",
+      "year": null,
+      "publisher": "steinmarks.co.uk",
+      "url": "https://www.steinmarks.co.uk/page?id=307",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "proantic",
+      "title": "Vase from the Zsolnay factory, Pécs, Hungary, circa 1895–1905",
+      "author": null,
+      "year": null,
+      "publisher": "Proantic (антикварный дилер)",
+      "url": "https://www.proantic.com/en/1718245-vase-from-the-zsolnay-factory-pecs-hungary-circa-1895-1905-fine-earthenware-polychrome-.html",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "zw-pecs-ottisk",
+      "name_ru": "Оттиск «Z. W. PÉCS» (Zsolnay Vilmos)",
+      "inscription_text": "Z. W. PÉCS",
+      "inscription_translation_ru": "Ж[олнаи] В[ильмош], Печ",
+      "inscription_translit": "Z. W. Pech",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1873,
+      "year_to": 1882,
+      "is_approximate": true,
+      "period_text": "1870-е — начало 1880-х",
+      "confidence": "medium",
+      "placement_ru": "Вдавлен в массу на дне или обороте изделия, обычно вместе с номером формы; на ранних вещах — единственный знак фабрики.",
+      "description_ru": "Самый ранний фабричный знак Жолнаи — буквы Z и W (Zsolnay Vilmos, фамилия и имя владельца по венгерскому порядку) и название города PÉCS, вдавленные штампом в ещё сырую массу. Встречается и вариант «ZV Pécs», а на лампе 1880 года — тот же текст в круглом поле. Рядом обычно стоит номер формы. Знак ставили на каменную массу, тонкий фаянс и первые вещи из фарфорового фаянса: посуду сервиза Дегенфельда (1873–1874), вазы в технике барботина, тарелки по старым образцам. С 1878 года к нему добавляется синяя печать с пятью башнями, а в начале 1880-х оттиск сменяется полным «ZSOLNAY PÉCS».",
+      "dating_ru": "Оттиск «Z. W. PÉCS» без синей печати указывает на 1870-е годы; вместе с печатью пяти башен и литерами T. J. M. — на 1878 — начало 1880-х. В каталоге Бард-колледжа последние датированные вещи с этим оттиском относятся к 1881 году, первые с полным «ZSOLNAY PÉCS» — к 1882-му; это границы по датированным предметам, а не дата приказа о смене штампа.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Ни один из открытых источников не называет годы этого оттиска прямо: границы выведены по датированным предметам каталога выставки Bard Graduate Center 2002 года (1873–1881) и двум предметам Музея прикладного искусства в Будапеште (тарелка 1878/1879 года и тарелка около 1880 года). Поэтому достоверность средняя.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "bgc2002",
+          "locator": "кат. 1, Casserole from Degenfeld Service, 1873-74",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Mark: [impressed on base] Z. W.PÉCS 180."
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 2, Vase, 1874-75",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Mark: [impressed on rim of base] ZV Pécs."
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 20, Base for “Palissy” kerosene lamp, 1880",
+          "supports": [
+            "description"
+          ],
+          "quote": "Mark: [impressed on bottom, in circular field] Z V Pécs"
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 17, One of a pair of wall trays, 1881",
+          "supports": [
+            "years"
+          ],
+          "quote": "Marks: [impressed on reverse] Z.W. PÉCS 676 3;"
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 43a, Salad bowl with peacock decoration, 1882",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Marks: [impressed on base] ZSOLNAY PÉCS; [stamped under glaze in cobalt blue] ZSOLNAY PÉCS [“5 church-steeples” logo] TJM 38."
+        },
+        {
+          "source": "imm_81_171",
+          "locator": "Inscription; Date of production: ca. 1880",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "alján máz alatt kobaltkékkel bélyegzett márkajelzés: Zsolnay Pécs, öt templomtorony ábrája, T. J. M., masszába nyomott Z. W. PÉCS"
+        },
+        {
+          "source": "imm_53_3278",
+          "locator": "Inscription",
+          "supports": [
+            "years"
+          ],
+          "quote": "mázalatti kékkel és masszába nyomott Z. W. PÉCS"
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: годы выведены по датированным предметам BGC 2002 (Z. W. — 1873–1881, ZSOLNAY PÉCS — с 1882) и Музея прикладного искусства (53.3278.1 — 1878/1879, 81.171.1 — около 1880); прямого указания годов оттиска в источниках нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "pyat-bashen-tjm-kobaltom",
+      "name_ru": "Пять башен с литерами T. J. M., кобальтом",
+      "inscription_text": "Zsolnay Pécs T. J. M.",
+      "inscription_translation_ru": "Жолнаи, Печ; T. J. M. — инициалы",
+      "inscription_translit": "Zholnai Pech",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt",
+        "gold"
+      ],
+      "motifs": [],
+      "year_from": 1878,
+      "year_to": 1890,
+      "is_approximate": true,
+      "period_text": "с 1878 года — 1880-е",
+      "confidence": "high",
+      "placement_ru": "Печать под глазурью кобальтом на дне или обороте, рядом с оттиском «Z. W. PÉCS» или «ZSOLNAY PÉCS» и номером формы; на вещах с золотым декором — тот же знак золотом поверх глазури.",
+      "description_ru": "Первая печатная марка фабрики: схематичный силуэт пяти церковных башен — знак Печа, по-немецки Fünfkirchen, «Пять церквей». Слева или сверху надпись «Zsolnay», под рисунком «Pécs», справа литеры «T. J. M.». На первых вещах 1878 года под маркой стоит и сам год. Встречаются варианты с одной наклонённой башней, с веточками под рисунком, в узорной рамке. На вещах с золотым рельефом 1889 года та же марка нанесена золотом. Знак ставили на фарфоровый фаянс историзма — «персидские» вазы, тарелки Армина Кляйна, сервизы Юлии Жолнаи. Это не фарфор: материал музейные каталоги называют фарфоровым фаянсом или твёрдым фаянсом.",
+      "dating_ru": "Пять башен с «T. J. M.» кобальтом под глазурью — признак вещей с 1878 года до конца 1880-х. Начало подтверждают сразу несколько источников: эмблему нарисовала Юлия Жолнаи в 1878 году, марка стоит на тарелках 1878–1879 годов, а Чаффер описывает синий знак пяти церквей у вещей Парижской выставки 1878 года. Если рядом вдавлено «Z. W. PÉCS», вещь скорее 1878 — начала 1880-х; если «ZSOLNAY PÉCS» — 1880-х.",
+      "fakes_ru": null,
+      "confusions_ru": "Литеры T. J. M. продавцы обычно читают как инициалы детей Вильмоша — Терез, Юлии и Миклоша; музейные каталоги, которые мы открыли, их не расшифровывают. Позднее эмблема пяти башен стоит на всех марках фабрики, поэтому датирует не сам рисунок, а его оформление и способ нанесения.",
+      "notes_ru": "На тарелке 1884 года (BGC кат. 29) рядом с этой маркой стоит «MADE IN HUNGARY» — для 1884 года необычно; возможно, надпись нанесена позже. Конец периода (около 1890) выведен по датированным предметам каталога BGC: последний — тарелка 1890 года с оттиском пяти башен и T.J.M.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "zsolnay_family",
+          "locator": "раздел о Юлии Жолнаи",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "In 1878 she designed the emblem of the Zsolnay family, with schematic representation of five churches of the city of Pécs."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 294, «Funfkirchen (Hungary)»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "the mark in blue representing the facades of five churches (Funfkirchen)."
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 8, Wall plate, 1878",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Marks: [impressed on bottom] Z W PÉCS 431 1; [stamped under glaze in cobalt blue] Zsolnay [\"5 church-steeples\" logo] T J M; [below] Pécs 1878"
+        },
+        {
+          "source": "imm_53_3278",
+          "locator": "Inscription; Materials: porcelain-faience",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "alján az öttornyos jehy, balra Zsolnay / Pécs /1878, jobbra T. J. M. alatta 1879 évszám"
+        },
+        {
+          "source": "imm_81_171",
+          "locator": "Inscription; ca. 1880",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "alján máz alatt kobaltkékkel bélyegzett márkajelzés: Zsolnay Pécs, öt templomtorony ábrája, T. J. M."
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 17, 1881",
+          "supports": [
+            "description"
+          ],
+          "quote": "[stamped under glaze in cobalt blue] Zsolnay Pécs [“5 church-steeples\" logo, with one steeple slanting] T.J.M."
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 40, Footed, covered bowl, 1889",
+          "supports": [
+            "description"
+          ],
+          "quote": "[in gold] Zsolnay Pécs [“5 church-steeples” logo] T J M; [below] 9."
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 46, Wall plate, 1890",
+          "supports": [
+            "years"
+          ],
+          "quote": "Marks: [impressed on reverse, with branches below] ZSOLNAY PÉCS [“5 church-steeples” logo] T.J.M.; [impressed below] 470 15;"
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 29, Wall plate, 1884",
+          "supports": [
+            "description"
+          ],
+          "quote": "[in two oval rows] MADE IN HUNGARY;"
+        },
+        {
+          "source": "proantic",
+          "locator": "описание марок",
+          "supports": [
+            "description"
+          ],
+          "quote": "Zsolnay family (TJM: Teréz, Júlia and Miklós)"
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: 1878 год подтверждают сайт мануфактуры (эмблема Юлии Жолнаи, 1878), Чаффер 1912 (синий знак пяти церквей у вещей Парижа-1878), BGC 2002 (тарелка с «Pécs 1878») и Музей прикладного искусства (тарелка 53.3278.1, «1878» и «1879»); конец — по датированным предметам BGC, около 1890.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "zsolnay-pecs-ottisk-s-nomerom-formy",
+      "name_ru": "Оттиск «ZSOLNAY PÉCS» с номером формы",
+      "inscription_text": "ZSOLNAY PÉCS",
+      "inscription_translation_ru": "Жолнаи, Печ",
+      "inscription_translit": "Zholnai Pech",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1882,
+      "year_to": 1935,
+      "is_approximate": true,
+      "period_text": "с начала 1880-х до 1930-х",
+      "confidence": "medium",
+      "placement_ru": "Вдавлен на дне или обороте, часто вертикально, вместе с номером формы и служебными цифрами (номер мастера, буква M и др.); почти всегда сопровождает печатную марку.",
+      "description_ru": "Полное название фабрики и города, вдавленное в массу, — рабочий знак Жолнаи на десятилетия. Сменил оттиск «Z. W. PÉCS» в начале 1880-х. Рядом стоит номер формы: формы нумеровали подряд, поэтому номер — главный ключ к датировке. Кроме номера формы встречаются номера мастеров, буква M и другие служебные знаки. Иногда оттиск единственный (на толстой глазури печатная марка не видна или не ставилась), иногда слово PÉCS вдавлено отдельно. Встречается на фарфоровом фаянсе 1880-х, на эозиновых вещах из тонкого белого фаянса 1890-х — 1900-х и на вещах 1920–1930-х годов.",
+      "dating_ru": "Сам оттиск охватывает полвека и вещь не датирует: важен номер формы рядом с ним. Номера шли подряд: в каталоге выставки 1873–1874 года — форма 180, 1882 года — 785, 1889 года — 2580, 1898 года — 1024 (старая форма 1884 года), 1902 года — 6728, 1913 года — 8630. Номер показывает время создания модели, а не изготовления: старые формы повторяли и позже. Сводные таблицы номеров по годам есть у коллекционеров, но это вторичные данные.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Границы периода выведены по датированным предметам каталога BGC 2002 (первый — 1882, кат. 43a; поздние — 1924–1935, кат. 142, 147) и V&A (около 1900). Таблица номеров форм по годам приведена по steinmarks.co.uk (вторичный источник, ссылается на справочники коллекционеров).",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "bgc2002",
+          "locator": "кат. 43a, Salad bowl, 1882",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Marks: [impressed on base] ZSOLNAY PÉCS; [stamped under glaze in cobalt blue] ZSOLNAY PÉCS [“5 church-steeples” logo] TJM 38."
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 51, Vessel called “Attila Cup,” 1902",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Mark: [impressed on bottom] ZSOLNAY PÉCS 6728 36 3"
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 58, Vase, 1900",
+          "supports": [
+            "placement"
+          ],
+          "quote": "[impressed vertically on base] ZSOLNAY PÉCS 4718 1 M 27;"
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 147a, Vases, ca. 1935",
+          "supports": [
+            "years"
+          ],
+          "quote": "Marks: a) [impressed on base] ZSOLNAY PÉCS; [below] 7281;"
+        },
+        {
+          "source": "vam_1952_1900",
+          "locator": "Marks and inscriptions (Impressed); ca. 1900",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'Zsolnay Pecs 5719 36 66'"
+        },
+        {
+          "source": "steinmarks",
+          "locator": "таблица номеров форм",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Zsolnay marked their products with mold numbers. The mold numbers were consecutive, and can be dated roughly in the following table:"
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: по BGC 2002 оттиск встречается с 1882 по около 1935 года; V&A подтверждает его на вазе около 1900 года (поступила в 1900 году). Прямого указания годов в источниках нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "eozinovaya-kruglaya-marka",
+      "name_ru": "Круглая марка эозином: пять башен в кольце",
+      "inscription_text": "ZSOLNAY PÉCS",
+      "inscription_translation_ru": "Жолнаи, Печ",
+      "inscription_translit": "Zholnai Pech",
+      "mark_type": "handwritten",
+      "colors": [
+        "multicolor"
+      ],
+      "motifs": [],
+      "year_from": 1895,
+      "year_to": 1900,
+      "is_approximate": true,
+      "period_text": "эозиновые вещи 1895 — около 1900",
+      "confidence": "medium",
+      "placement_ru": "На дне, нарисована кистью той же эозиновой глазурью, что и декор: в двух-трёх концентрических кругах или в кольце из точек.",
+      "description_ru": "С появлением эозина марку стали писать кистью эозиновой глазурью: пять башен внутри двойного или тройного круга, а под ними полукругом надпись «ZSOLNAY PÉCS». Вариант того же времени — пять башен в кольце из крупных точек, красных, жёлтых, зелёных или коричневых, с буквами по кругу. В 1896 году под маркой встречается лента «MILLENNIUM» — вещи к Миллениумской выставке. Марка стоит на эозиновых изделиях из фарфорового фаянса и тонкого белого фаянса, а не на фарфоре. От более поздней рельефной круглой печати её отличает то, что знак нарисован или напечатан цветом, а не выдавлен.",
+      "dating_ru": "Круглая марка, нарисованная эозином, с кольцом из точек или концентрическими кругами указывает на годы освоения эозина — с 1895 до рубежа веков. Лента «MILLENNIUM» — 1896 год. Вазы с маркой в кольце из точек поступили в Музей Виктории и Альберта в 1900 году, то есть сделаны не позже. Около 1898–1900 годов эту марку вытесняет рельефная круглая печать.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Тип нанесения: в каталоге BGC — «painted in eosin glaze», «in eosin glaze in two concentric circles», «in non-reduced, red eosin-glazed circle of dots»; в V&A — «In yellow», «In green». Годы выведены по датированным предметам BGC (1895–1900) и по году поступления ваз в V&A (1900).",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "bgc2002",
+          "locator": "кат. 55, Plate, 1895",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "[in three concentric circles in eosin glaze, “5 church-steeples” logo, below, in semicircle] ZSOLNAY PÉCS; [handwritten, below] 1895."
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 54, Palmette-decorated vase, 1896",
+          "supports": [
+            "description"
+          ],
+          "quote": "[below, in semicircular ribbon] MILLENNIUM"
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 63, Footed, tulip-shaped cups, 1898",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Mark: [on base, in non-reduced, red eosin-glazed circle of dots, “5 church-steeples” logo] ZSOLNAY PÉCS."
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 47a, Miniature covered boxes, 1897-98",
+          "supports": [
+            "placement"
+          ],
+          "quote": "Mark: [on bottom, “5 church-steeples” logo, in red, circular, contoured field, at center of rosette, painted in eosin glaze] ZSOLNAY PÉCS."
+        },
+        {
+          "source": "vam_1951_1900",
+          "locator": "Marks and inscriptions (In yellow); museum no. 1951-1900, ca. 1900",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'ZSOLNEY PECS' and five church spires within a dotted circle"
+        },
+        {
+          "source": "vam_1950_1900",
+          "locator": "Marks and inscriptions (In green); museum no. 1950-1900, ca. 1900",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'ZSOLNAY PECS' and five church spires within a dotted circle"
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: BGC 2002 — датированные вещи 1895–1900 с этой маркой; V&A — две вазы около 1900 года (номера 1950-1900, 1951-1900, поступили в 1900) с маркой в кольце из точек. Годы начала (1895) — только по BGC.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "relefnaya-kruglaya-pechat",
+      "name_ru": "Рельефная круглая печать «ZSOLNAY PÉCS»",
+      "inscription_text": "ZSOLNAY PÉCS",
+      "inscription_translation_ru": "Жолнаи, Печ",
+      "inscription_translit": "Zholnai Pech",
+      "mark_type": "stamp",
+      "colors": [
+        "multicolor"
+      ],
+      "motifs": [],
+      "year_from": 1898,
+      "year_to": 1918,
+      "is_approximate": true,
+      "period_text": "модерн: около 1898 — 1918",
+      "confidence": "medium",
+      "placement_ru": "На дне: круглая печать выдавлена в массе и покрыта глазурью — обычно той же, что фон, иногда контрастной; рядом вдавлен номер формы.",
+      "description_ru": "Марка эпохи модерна: круглое поле, в нём пять башен, вокруг — буквы «ZSOLNAY PÉCS», часто с волнистым знаком в конце. В отличие от более ранней эозиновой марки знак не нарисован, а выдавлен рельефом и залит глазурью — чаще всего матовой зелёной, красной или белой, той же, что на дне. Знак стоит на вазах, кувшинах и фигурах модерна из тонкого белого фаянса и каменной массы «грес», на эозиновых вещах и на первых фарфоровых изделиях фабрики (кувшин 1909–1910 годов). На вещах 1920-х та же круглая марка уже сопровождается надписью «MADE IN HUNGARY».",
+      "dating_ru": "Рельефная круглая печать без «MADE IN HUNGARY» указывает на годы модерна — от последних лет XIX века до конца Первой мировой войны. В каталоге выставки Бард-колледжа самые ранние такие марки — на вазах 1898–1899 годов, самые поздние — на вазе 1917–1918 годов. Точнее датирует номер формы.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы выведены по датированным предметам каталога BGC 2002 (1898–1899 … 1917–1918). Отдельного музейного указания годов этой марки не нашлось.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "bgc2002",
+          "locator": "кат. 74a, Vases, 1898-99",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "[in matte, green glazes over red base, in circular field, in relief, “five church-steeples” logo, surrounded on each side by letters] ZSOLNAY PÉCS~"
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 128, Pitcher with dove-shaped handle, 1909-10",
+          "supports": [
+            "description"
+          ],
+          "quote": "Porcelain, cast, assembled; crystal glaze painted in enamel, gold relief Marks: [engraved on base] 32 22; [in red glaze in contrast to ground glaze, in circular field, in relief, “5 church-steeples” logo, surrounded by letters] ZSOLNAY PÉCS~"
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 136, Vase, 1917-18",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "[in red glaze, on red, gray, and yellow, spotted ground glaze, in circular field, in relief, “5 church-steeples” logo, surrounded by letters] ZSOLNAY PÉCS~"
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 130a, Vases from Grès series, 1904",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Marks: [impressed on base] 7134 6 20; [in colorless glaze identical to ground glaze, in circular field, in relief, “5 church-steeples” logo, surrounded by letters] ZSOLNAY PÉCS~"
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: только BGC 2002 — датированные предметы 1898–1899 … 1917–1918 (вазы, кувшины, фигуры, грес); в V&A у вазы C.960-1917 около 1900 года марка описана как «Impressed, possibly» — не взята.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "kruglaya-marka-made-in-hungary",
+      "name_ru": "Пять башен «ZSOLNAY PÉCS» с «MADE IN HUNGARY»",
+      "inscription_text": "ZSOLNAY PÉCS MADE IN HUNGARY",
+      "inscription_translation_ru": "Жолнаи, Печ. Сделано в Венгрии",
+      "inscription_translit": "Zholnai Pech",
+      "mark_type": null,
+      "colors": [
+        "multicolor"
+      ],
+      "motifs": [],
+      "year_from": 1922,
+      "year_to": 1935,
+      "is_approximate": true,
+      "period_text": "1920-е — 1930-е",
+      "confidence": "low",
+      "placement_ru": "На дне: пять башен в круге или над надписью «Zsolnay Pécs», ниже в одну-две строки «MADE IN HUNGARY»; эозином, кистью под глазурью или в белом кругу, свободном от эозина.",
+      "description_ru": "Межвоенная марка: те же пять башен и «ZSOLNAY PÉCS», но под кругом или рядом с ним — английское «MADE IN HUNGARY». Пометка о стране понадобилась для вывоза: после 1918 года фабрика работала уже в маленькой Венгрии и искала рынки за границей. Знак выполнен по-разному: эозином внутри круга (серия «Тутанхамон», 1924), красным эозином в блёклом кольце, кистью под глазурью в кольце точек на фарфоре 1926–1928 годов, в белом круге без эозина около 1935 года. Встречается на эозиновых вазах из тонкого белого фаянса и на фарфоре.",
+      "dating_ru": "Пять башен с «MADE IN HUNGARY» без щитков вокруг указывают в первую очередь на 1920-е — середину 1930-х годов. Самая ранняя такая вещь в каталоге выставки Бард-колледжа — ваза 1924 года, самая поздняя — около 1935 года. Сайты коллекционеров дают для «MADE IN HUNGARY» более широкие рамки, вплоть до 1970 года, а на одной тарелке 1884 года надпись тоже встречается — поэтому одна эта строка надёжно вещь не датирует.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Каталог BGC: 1924 (кат. 142), 1924–1926 (кат. 144), 1926–1928 (кат. 145), 1928 (кат. 146), около 1935 (кат. 147); но и тарелка 1884 года (кат. 29) несёт «MADE IN HUNGARY» в двух овальных строках. theoldstuff.com (вторичный, не взят источником) называет для марки 1924–1970 годы. Способ нанесения разный (эозин, подглазурная роспись), поэтому тип марки не указан. Нижняя граница 1922 — условная, по началу 1920-х. Достоверность низкая.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "bgc2002",
+          "locator": "кат. 142, Vase from “Tutankhamen” series, 1924",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "[in eosin glaze, in circular field, “5 church-steeples” logo, surrounded by letters] ZSOLNAY PÉCS [outside circular field] MADE IN HUNGARY"
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 145, Vase called “Large Japanese Vase,” 1926-28",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "[painted under glaze, in circle of dots, “5 church-steeples” logo, below, following circular pattern] ZSOLNAY PÉCS; [outside circle, somewhat lower, in horizontal rows] MADE IN HUNGARY"
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 147a, Vases, ca. 1935",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "[in center, in white circle free of eosin, “5 church-steeple” logo] ZSOLNAY PÉCS; [below circle] MADE IN HUNGARY;"
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 29, Wall plate, 1884",
+          "supports": [
+            "dating"
+          ],
+          "quote": "[stamped under glaze in cobalt blue, “5 church-steeples\" logo] T.J.M. 67; [in two oval rows] MADE IN HUNGARY;"
+        },
+        {
+          "source": "bgc_exh",
+          "locator": "текст о выставке, абз. 3",
+          "supports": [
+            "description"
+          ],
+          "quote": "the Zsolnay factory lost its sources of raw materials and then its international markets."
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: только BGC 2002 (1924 — около 1935), есть аномалия — тарелка 1884 года с той же надписью; вторичный сайт theoldstuff.com даёт 1924–1970. Источники расходятся — достоверность низкая.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "pyat-bashen-nad-krugom-s-tremya-shchitkami",
+      "name_ru": "Пять башен над кругом с тремя щитками",
+      "inscription_text": "ZSOLNAY PÉCS",
+      "inscription_translation_ru": "Жолнаи, Печ",
+      "inscription_translit": "Zholnai Pech",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "green",
+        "gold"
+      ],
+      "motifs": [
+        "shield"
+      ],
+      "year_from": 1928,
+      "year_to": 1975,
+      "is_approximate": true,
+      "period_text": "с конца 1920-х; на эозине — до 1970-х",
+      "confidence": "low",
+      "placement_ru": "На дне: печать зелёной, золотой или коричневой краской поверх глазури на фарфоре; на эозиновых вещах 1960–1970-х — под эозиновой глазурью. Иногда кобальтом под глазурью вместе с вдавленным «ZSOLNAY / PÉCS» и номером формы.",
+      "description_ru": "Пять башен стоят над кругом, по сторонам и снизу которого — три маленьких щитка, а в центре круга — «ZSOLNAY PÉCS»; иногда ниже «MADE IN HUNGARY» и буква-цифра декора. Марка появляется на фарфоре с надглазурной росписью и позолотой конца 1920-х — 1930-х годов: вазы с птицами Вильгельма Нимейера, коробочка Андраша Шинко 1936 года, фигурка Ласло Сомора 1937 года. Позже тот же рисунок встречается на эозиновых настенных рыбах, фигурах и вазе 1960–1970-х годов, причём каталог выставки сам сомневается, когда именно, и предполагает экспортное назначение.",
+      "dating_ru": "Зелёная или золотая надглазурная печать с тремя щитками на фарфоре указывает на конец 1920-х — 1930-е годы. На эозиновых вещах из тонкого белого фаянса тот же рисунок встречается и после войны, на вещах 1960–1970-х годов, поэтому без формы и стиля росписи марка датирует только широко.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Каталог BGC: 1928 (кат. 148, золотом), 1929–1930 (кат. 149, зелёным), 1936 (кат. 150, зелёным, «D.36»), 1937 (кат. 151, золотом); 1964 — около 1975 (кат. 161), 1966 — около 1975 (кат. 159b, с пометкой каталога «[used after 1974?]»), 1969 (кат. 133, «mark perhaps used for export»). Музей прикладного искусства описывает ту же марку кобальтом под глазурью на блюде 79.18.1 и тарелке 58.461.1 без даты. Каталог сам не уверен в послевоенных датах — достоверность низкая.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "bgc2002",
+          "locator": "кат. 148, Vase, 1928",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Marks: [stamped on base in gold over glaze, above, in circular field, “5 church-steeples”logo, two shields on either side and one below, and at center] ZSOLNAY PÉCS"
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 150, Lidded container with bird finial, 1936",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "[stamped in green over glaze, “5 church-steeples” logo, above, two shields on either side and one below, and at center] ZSOLNAY PÉCS; [under shield] D.36"
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 133, Vase, 1969 (after 1920 model)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "[stamped above glaze in brown, “5 church-steeples” logo, below, in circle adorned with three small shields (mark perhaps used for export)] ZSOLNAY PÉCS~"
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 159b, Pair of fish, 1966-ca. 1975",
+          "supports": [
+            "years"
+          ],
+          "quote": "[stamped on reverse under eosin glaze, “5 church-steeples” logo [used after 1974?], below, in circle adorned with three small shields] ZSOLNAY PÉCS;"
+        },
+        {
+          "source": "imm_79_18",
+          "locator": "Inscription; Materials: hard earthenware",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "alján máz alatt, kékkel bélyegzett márkajelzés: hárompajzsos körben ZSOLNAY PÉCS felirat, felette öttorony ábrája. Masszába nyomva ZSOLNAY / PÉCS 2976"
+        },
+        {
+          "source": "imm_58_461",
+          "locator": "Inscription; Materials: porcelain-faience",
+          "supports": [
+            "description"
+          ],
+          "quote": "alján máz alatt kékkel bélyegzett márkajelzés: hárompajzsos körben ZSOLNAY PÉCS felirat, felette öttorony ábrája"
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: BGC 2002 — фарфор 1928–1937 и эозин 1964–1975 с сомнением самого каталога; Музей прикладного искусства — два предмета без даты. Годы послевоенного применения не установлены — достоверность низкая.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "pecs-bez-imeni-gosudarstvennyy-zavod",
+      "name_ru": "Пять башен и «PÉCS» без имени Жолнаи",
+      "inscription_text": "PÉCS",
+      "inscription_translation_ru": "Печ",
+      "inscription_translit": "Pech",
+      "mark_type": "stamp",
+      "colors": [
+        "cobalt",
+        "green"
+      ],
+      "motifs": [
+        "shield"
+      ],
+      "year_from": 1960,
+      "year_to": 1973,
+      "is_approximate": true,
+      "period_text": "государственный завод: 1960-е — начало 1970-х",
+      "confidence": "medium",
+      "placement_ru": "На дне или обороте: штамп кобальтом под глазурью или зелёный резиновый штамп; иногда рядом знак будапештского Кёбаньского фарфорового завода.",
+      "description_ru": "После национализации 1948 года фамилию основателей с марки сняли. На изделиях государственного завода стоят те же пять башен, но под ними — только название города «PÉCS», иногда в щитке. На фарфоровой фигурке музыканта 1960–1961 года штамп нанесён кобальтом под глазурью, а рядом — знак Кёбаньского фарфорового завода в Будапеште, где тогда работали художники-проектировщики. На плакетке 1972 года из Музея прикладного искусства — зелёный резиновый штамп «öttornyos jegy és Pécs». Знак встречается и на фарфоре, и на твёрдом фаянсе.",
+      "dating_ru": "Пять башен с одним «PÉCS», без слова «Zsolnay», указывают на годы, когда имя основателей на заводе не употреблялось: после национализации 1948 года и до возвращения имени. Выставочный центр Бард-колледжа называет годом возвращения имени 1973-й; другие сайты пишут о 1974 и 1982 годах. Известные нам датированные вещи с этим знаком — 1960–1961 и 1972 годов.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Предметы: BGC кат. 155 (1960–1961) и Музей прикладного искусства 72.198.1 (1972). Дата возвращения имени расходится: BGC — 1973; theoldstuff.com и ряд англоязычных сайтов — 1974 или 1982 (вторичные, не взяты источниками). Марки 1948–1950-х годов в открытых источниках не нашлось.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "bgc2002",
+          "locator": "кат. 155, Figure of a musician, 1960-61",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "[stamped under glaze in cobalt blue, “5 church-steeples” logo, in shield below] PÉCS; [in square below, symbol, of Kőbánya Porcelain Factory, Budapest, the national center for designers of fine ceramics] d"
+        },
+        {
+          "source": "imm_72_198",
+          "locator": "Inscription; Date of production: 1972; Materials: hard earthenware",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "hátoldalán zöld gumibélyegzős öttornyos jegy és Pécs"
+        },
+        {
+          "source": "bgc_exh",
+          "locator": "текст о выставке, абз. 3",
+          "supports": [
+            "dating"
+          ],
+          "quote": "When Hungary fell under communist control in 1948, the factory was nationalized."
+        },
+        {
+          "source": "bgc_exh",
+          "locator": "текст о выставке, абз. 3",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Finally, in 1973 the Zsolnay name reappeared on the factory’s output."
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: два музейных предмета с разных сайтов (BGC 1960–1961, Музей прикладного искусства 1972) и дата возвращения имени 1973 по BGC; другие даты возвращения (1974, 1982) — только у вторичных сайтов.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "oval-zsolnay-hungary-hand-painted",
+      "name_ru": "Овал «ZSOLNAY HUNGARY · PÉCS · HAND PAINTED» со щитом",
+      "inscription_text": "ZSOLNAY HUNGARY 18 68 HAND PAINTED PÉCS",
+      "inscription_translation_ru": "Жолнаи, Венгрия, 1868, ручная роспись, Печ",
+      "inscription_translit": "Zholnai",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "green",
+        "gold"
+      ],
+      "motifs": [
+        "shield"
+      ],
+      "year_from": 1983,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "с 1983 года",
+      "confidence": "medium",
+      "placement_ru": "На дне или обороте: печать поверх глазури (зелёная, золотая, эозиновая), иногда под эозином или вдавленная в глазурь; рядом подпись художника, номер декора, год.",
+      "description_ru": "Современная марка: овал, в нём щит с пятью башнями, над щитом полукругом «ZSOLNAY HUNGARY», под щитом волнистая лента с числом «18 68», ниже лента «HAND PAINTED», внизу «PÉCS». На части вещей вместо «18 68» стоит «18 53» — год основания фабрики. Число 1868 совпадает с годом, когда Вильмош Жолнаи зарегистрировал фирму, но каталог выставки значения числа не объясняет. Вариант того же времени — пять башен и «ZSOLNAY HUNGARY» в две строки, без овала (вазы Евы Цайзель 1983–1984 годов). Марка стоит на эозиновых вещах из тонкого белого фаянса и на фарфоровых сервизах 1990-х.",
+      "dating_ru": "Овал со щитом и надписью «HAND PAINTED» указывает на изделия после 1983 года — на новые вещи и на повторения старых моделей. По этой марке современный повтор отличают от оригинала: эозиновый бокал 1899 года и его повтор 1999 года различаются именно маркой.",
+      "fakes_ru": null,
+      "confusions_ru": "Повторения исторических моделей (тюльпанные бокалы, вазы модерна) фабрика выпускает и сейчас; если на вещи «в стиле 1900 года» стоит овал «ZSOLNAY HUNGARY … HAND PAINTED», это поздняя вещь, а не модерн.",
+      "notes_ru": "Каталог BGC называет овал «used after 1983» (кат. 159a, 163); варианты: «18 68» (1983, 1995, 1998, 1999), «18 53» (1998, кат. 167), зелёный овал без числа (1994, кат. 168b). V&A: бутыль Евы Цайзель (рисунок 1983, изготовлена 1984) — «5-spired church and 'ZSOLNAY HUNGARY'», золотом. Год регистрации фирмы 1868 — по истории Музея прикладного искусства.",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "bgc2002",
+          "locator": "кат. 163, Vases, 1983 (Eva Zeisel)",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "[stamped in gold eosin glaze, in oval form used after 1983, above, in shield, “5 church-steeples” logo, above, in semicircle] ZSOLNAY HUNGARY; [below shield, center, in wavy ribbon] 18 68;"
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 159a, Fish, 1966-ca. 1985",
+          "supports": [
+            "years"
+          ],
+          "quote": "[stamped on reverse in eosin glaze, in oval from used after 1983, within shield, “5 church-steeples” logo [used after 1983], above, in semicircle] ZSOLNAY Hungary;"
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 167, Coffee service called “Blue-Gold,” 1998",
+          "supports": [
+            "description"
+          ],
+          "quote": "[under shield, center, in wavy ribbon] 18 53;"
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 162, Vase, 1983",
+          "supports": [
+            "description"
+          ],
+          "quote": "Mark: [transfer-printed on base, “5 church-steeples” logo, in two lines] ZSOLNAY HUNGARY"
+        },
+        {
+          "source": "bgc2002",
+          "locator": "кат. 164b, Tulip-shaped chalice, executed in 1999",
+          "supports": [
+            "dating"
+          ],
+          "quote": "[stamped on base, over eosin glaze, in oval, in shield, “5 church-steeples” logo, above, in semicircle] ZSOLNAY HUNGARY;"
+        },
+        {
+          "source": "vam_c168_1988",
+          "locator": "Marks and inscriptions (Printed in gold); designed 1983, manufactured 1984",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'5-spired church and 'ZSOLNAY HUNGARY'"
+        },
+        {
+          "source": "imm_history",
+          "locator": "вступительная статья, абз. 3",
+          "supports": [
+            "description"
+          ],
+          "quote": "In 1868, Vilmos Zsolnay registered a company at the Pécs companies court"
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: BGC 2002 прямо пишет «used after 1983»; V&A подтверждает «ZSOLNAY HUNGARY» с пятью башнями на вещи 1983–1984 годов (без описания овала).",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}
