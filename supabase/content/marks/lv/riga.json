@@ -1,0 +1,1074 @@
+{
+  "maker": {
+    "slug": "riga",
+    "name_ru": "Рижский фарфоровый завод (бывш. Кузнецова)",
+    "name_original": "Rīgas porcelāna rūpnīca",
+    "kind": "factory",
+    "country_code": "LV",
+    "city": "Рига",
+    "active_from": 1920,
+    "active_to": 1997
+  },
+  "history_ru": "## Истоки: рижская фабрика Кузнецовых\nФарфоровое производство в Риге начали Кузнецовы: в 1841 году на окраине города, у Дрейлинмуйжи, Сидор Терентьевич Кузнецов основал фабрику, которую рижские историки техники считают первой фарфоровой мануфактурой Латвии. До Первой мировой войны она входила в империю Товарищества М. С. Кузнецова; марки этого времени — с двуглавым орлом и надписью «в Риге» — описаны в статье о Товариществе.\n\n## Латвийская фирма «М. С. Кузнецов» (1920–1940)\nВо время войны корпуса фабрики были разрушены, оборудование вывезено. После мира между Латвией и Советской Россией часть семьи Кузнецовых вернулась в Ригу, и 1 октября 1920 года фабрика на Московской улице снова начала выпуск. В 1922 году оформили фирму «М. С. Кузнецов», руководили ею члены семьи. Кризис 1929–1933 годов ударил по сбыту; после убыточного 1933 года часть акций продали Мартиньшу Калниньшу, руководителю химического производства,, и предприятие стало акционерным обществом «M. S. Kuzņecovs. Porcelāna, fajansa un mālu izstrādājumu fabrika». К оформлению изделий привлекли латышских художников — Романа Суту, Яниса Кугу, Екаба Бине и других; стенд фабрики получил Гран-при на всемирных выставках в Брюсселе (1935) и Париже (1937). Марки этих лет — латиницей, с названием Риги или Латвии.\n\n## Национализация и война (1940–1945)\nПосле установления советской власти все фарфоровые фабрики национализировали; бывшее предприятие Кузнецовых получило название «Sarkanā zvaigzne» («Красная звезда»). Многих членов семьи Кузнецовых репрессировали. При немецкой оккупации 1941–1944 годов обе рижские фабрики — бывшая Кузнецова и бывшая Йессена — назывались «Rīgas keramikas fabrika».\n\n## Рижский фарфоро-фаянсовый завод (1946–1968)\nПосле войны производство на Московской улице, 257, восстановили, и в 1946 году предприятие назвали Рижским фарфоро-фаянсовым заводом. Отдельно работала бывшая фабрика Йессена в Милгрависе — Рижский фарфоровый завод; в 1953 году там создали художественную лабораторию во главе с Зиной Улсте. В сентябре 1963 года оба завода объединили в одно предприятие под именем фарфоро-фаянсового, и бывшая фабрика Йессена стала его вторым участком.\n\n## Рижский фарфоровый завод (1968–1997)\nВ 1968 году выпуск фаянса прекратили, и завод переименовали в Рижский фарфоровый завод (Rīgas porcelāna rūpnīca, RPR). В 1991 году его разделили: участок на Московской улице отошёл латвийско-швейцарскому совместному предприятию «Latvpotik», участок на улице Ледургас — акционерному обществу «Rīgas porcelāns». В 1997 году предприятие закрыли. Заводскую коллекцию удалось сохранить: на её основе в 2001 году открылся Рижский музей фарфора, где большая часть собрания — изделия завода 1950–1990-х годов.",
+  "history_sources": [
+    {
+      "source": "rtu_2016",
+      "locator": "аннотация (Kopsavilkums)",
+      "supports": [
+        "history"
+      ],
+      "quote": "1841. gadā Rīgas pievārtē Kuzņecovu dzimta uzcēla pirmo porcelāna manufaktūru Latvijā."
+    },
+    {
+      "source": "rtu_2016",
+      "locator": "раздел IV.A «Kuzņecovu Rīgas porcelāna un fajansa fabrika»",
+      "supports": [
+        "history"
+      ],
+      "quote": "1841. gadā Rīgas pievārtē, Dreiliņmuižas (Dreilingsbusch) teritorijā, Sidors Kuzņecovs nodibināja Rīgas porcelāna un fajansa fabriku."
+    },
+    {
+      "source": "rtu_2016",
+      "locator": "раздел V.A",
+      "supports": [
+        "history"
+      ],
+      "quote": "Kara laikā fabrikas korpusi un kantora ēkas tika sagrautas, iekārtas izvestas vai izlaupītas"
+    },
+    {
+      "source": "rtu_2016",
+      "locator": "раздел V.A",
+      "supports": [
+        "history"
+      ],
+      "quote": "Daļu sabiedrības akciju Kuzņecovi pārdeva spējīgajam Ķīmiskās ražotnes vadītājam Mārtiņam Kalniņam (1893–1986)"
+    },
+    {
+      "source": "rtu_2016",
+      "locator": "раздел V.A",
+      "supports": [
+        "history"
+      ],
+      "quote": "Izstrādājumu noformēšanai pieaicināja pazīstamus māksliniekus – Jāni Kugu, Romanu Sutu, Jūliju Madernieku, Vili Vasariņu, Herbertu Mangoldu, Jēkabu Bīni, Ansi Cīruli, Sigismundu Vidbergu u. c."
+    },
+    {
+      "source": "rtu_2016",
+      "locator": "раздел V.C",
+      "supports": [
+        "history"
+      ],
+      "quote": "Represēti, notiesāti vai nošauti tika arī citi Kuzņecovu dzimtas locekļi."
+    },
+    {
+      "source": "rtu_2016",
+      "locator": "раздел V.A",
+      "supports": [
+        "history"
+      ],
+      "quote": "1920. gada 1. oktobrī fabrika atsāka produkcijas ražošanu."
+    },
+    {
+      "source": "rtu_2016",
+      "locator": "раздел V.A",
+      "supports": [
+        "history"
+      ],
+      "quote": "1922. gadā izveidoja M. S. Kuzņecova firmu."
+    },
+    {
+      "source": "rtu_2016",
+      "locator": "раздел V.A",
+      "supports": [
+        "history"
+      ],
+      "quote": "Uzņēmumu pārveidoja par akciju sabiedrību “M. S. Kuzņecovs. Porcelāna, fajansa un mālu izstrādājumu fabrika”."
+    },
+    {
+      "source": "rtu_2016",
+      "locator": "раздел V.A, о выставках 1935 и 1937 гг.",
+      "supports": [
+        "history"
+      ],
+      "quote": "Parīzē, tāpat kā pirms diviem gadiem Briselē, Kuzņecova fabrikas stends saņēma Grand Prix, bet J. Bīne – zelta medaļu."
+    },
+    {
+      "source": "rtu_2016",
+      "locator": "раздел V.C",
+      "supports": [
+        "history"
+      ],
+      "quote": "Uzņēmumu pārdēvēja par “Sarkano zvaigzni”."
+    },
+    {
+      "source": "rtu_2016",
+      "locator": "раздел V.C",
+      "supports": [
+        "history"
+      ],
+      "quote": "Vācu okupācijas laikā (1941–1944) abas ražotnes ieguva jaunu nosaukumu – “Rīgas keramikas fabrika”."
+    },
+    {
+      "source": "rtu_2016",
+      "locator": "раздел VI, вступление",
+      "supports": [
+        "history"
+      ],
+      "quote": "Rīgas porcelāna slavenās tradīcijas pēc Otrā pasaules kara turpināja Rīgas porcelāna un fajansa (bijusī M. S. Kuzņecova) rūpnīca Maskavas ielā 257 un Rīgas porcelāna (bijusī Jesena) rūpnīca Mīlgrāvī, Lēdurgas ielā 3."
+    },
+    {
+      "source": "rtu_2016",
+      "locator": "раздел VI.A",
+      "supports": [
+        "history"
+      ],
+      "quote": "1946. gadā uzņēmumu nosauca par Rīgas porcelāna un fajansa rūpnīcu."
+    },
+    {
+      "source": "rtu_2010",
+      "locator": "раздел «Rīgas porcelāna (bij. Jesena) rūpnīcas (1945-1963)»",
+      "supports": [
+        "history"
+      ],
+      "quote": "1953. gadā rūpnīcā izveidoja māksliniecisko laboratoriju."
+    },
+    {
+      "source": "rtu_2016",
+      "locator": "раздел VI.C",
+      "supports": [
+        "history"
+      ],
+      "quote": "1963. gada septembrī Rīgas porcelāna rūpnīcu apvienoja vienā uzņēmumā ar Rīgas porcelāna un fajansa rūpnīcu."
+    },
+    {
+      "source": "rtu_2016",
+      "locator": "раздел VI.C, конец",
+      "supports": [
+        "history"
+      ],
+      "quote": "1968. gadā rūpnīca pārtrauca fajansa ražošanu un turpināja ražot tikai porcelāna izstrādājumus, un rūpnīcu pārdēvēja par Rīgas porcelāna rūpnīcu"
+    },
+    {
+      "source": "rtu_2016",
+      "locator": "раздел VI.D",
+      "supports": [
+        "history"
+      ],
+      "quote": "1991. gadā rūpnīcu sadalīja Latvijas un Šveices kopuzņēmumā “Latvpotik”, Maskavas ielā, un akciju sabiedrībā “Rīgas porcelāns”, Lēdurgas ielā."
+    },
+    {
+      "source": "rtu_2016",
+      "locator": "раздел VI.D, конец",
+      "supports": [
+        "history"
+      ],
+      "quote": "Uzņēmums tika slēgts 1997. gadā"
+    },
+    {
+      "source": "rtu_2010",
+      "locator": "раздел «Porcelāns»",
+      "supports": [
+        "history"
+      ],
+      "quote": "RĪGAS PORCELĀNA UN FAJANSA RŪPNĪCA (1946-1963) strādāja, pārvarot pēckara grūtības."
+    },
+    {
+      "source": "etdm",
+      "locator": "текст выставки",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1963, two large companies from the 19th century, the nationalized successors of the Kuznetsov Porcelain Factory, founded in 1841, and the Jessen Porcelain Factory, founded in 1886, were first merged to form the Riga Porcelain and Faience Factory"
+    },
+    {
+      "source": "rpm_avens",
+      "locator": "подпись к фото сервиза «Труд и отдых»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Joint-stock company M. S. Kuzņecovs Porcelain, Faience and Clay Objects Factory. 1938."
+    },
+    {
+      "source": "rpm_about",
+      "locator": "раздел о музее",
+      "supports": [
+        "history"
+      ],
+      "quote": "The Riga Porcelain Museum was founded on October 30, 2001."
+    },
+    {
+      "source": "rpm_about",
+      "locator": "раздел о коллекции",
+      "supports": [
+        "history"
+      ],
+      "quote": "A large part of the collection consists of articles manufactured at the Riga Porcelain Factory from the 1950s to 1990s"
+    }
+  ],
+  "sources": [
+    {
+      "key": "rtu_2016",
+      "title": "Rīgas porcelāns",
+      "author": "Ingunda Šperberga, Ilgars Grosvalds",
+      "year": 2016,
+      "publisher": "Rīgas Tehniskā universitāte, «Humanitārās un sociālās zinātnes» (The Humanities and Social Science. History of Science and Higher Education), 2016/26, с. 25–35",
+      "url": "https://ortus.rtu.lv/science/en/publications/23738",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "rtu_2010",
+      "title": "Smalkkeramikas ražošana Latvijā (1944–1990)",
+      "author": "Ilgars Grosvalds, Uldis Alksnis",
+      "year": 2010,
+      "publisher": "Rīgas Tehniskā universitāte, Scientific Journal of Riga Technical University, The Humanities and Social Science. History of Science and Higher Education, vol. 16",
+      "url": "https://ortus.rtu.lv/science/en/publications/8969",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "etdm",
+      "title": "White and painted Riga porcelain from 1950s–1960s (выставка 6.10.2023 – 11.02.2024)",
+      "author": null,
+      "year": 2023,
+      "publisher": "Eesti Tarbekunsti- ja Disainimuuseum (Эстонский музей прикладного искусства и дизайна)",
+      "url": "https://www.etdm.ee/en/naitused/white-and-painted-riga-porcelain-from-1950s-1960s",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "rpm_about",
+      "title": "Riga Porcelain Museum — About us",
+      "author": null,
+      "year": null,
+      "publisher": "Rīgas Porcelāna muzejs",
+      "url": "https://porcelanamuzejs.riga.lv/en/about-us/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "rpm_avens",
+      "title": "Unique china sets from Peter Avens’ private collection",
+      "author": null,
+      "year": null,
+      "publisher": "Rīgas Porcelāna muzejs",
+      "url": "https://porcelanamuzejs.riga.lv/en/news/unique-china-sets-from-peter-avens%e2%80%99-private-collection-/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "rigasporcelans",
+      "title": "Riga porcelain marks",
+      "author": "Mārtiņš Batrags",
+      "year": null,
+      "publisher": "rigasporcelans.lv — сайт коллекционера рижского фарфора",
+      "url": "https://www.rigasporcelans.lv/useful-information/porcelain-marks/",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "theoldstuff_1",
+      "title": "446 Riga marks (страница 1)",
+      "author": null,
+      "year": null,
+      "publisher": "The Old Stuff — справочник клейм",
+      "url": "https://www.theoldstuff.com/en/porcelain-marks/123-porcelain-and-pottery-marks/446-riga-marks",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "theoldstuff_2",
+      "title": "446 Riga marks (страница 2)",
+      "author": null,
+      "year": null,
+      "publisher": "The Old Stuff — справочник клейм",
+      "url": "https://www.theoldstuff.com/en/porcelain-marks/123-porcelain-and-pottery-marks/446-riga-marks?start=20",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "antonia",
+      "title": "Kuznetsov porcelain",
+      "author": null,
+      "year": null,
+      "publisher": "Antonia — антикварный магазин, Рига",
+      "url": "https://www.antonia.lv/en/porcelain/kuznetsov-porcelain/",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "sab-ms-kuznecov-riga-1920-1933",
+      "name_ru": "Овальная или круглая печать «Sab. M.S. Kuznecov Rigā»",
+      "inscription_text": "Sab. M.S. KUZNECOV RIGĀ",
+      "inscription_translation_ru": "«Sab. М. С. Кузнецов в Риге»; Rigā — латышская форма «в Риге», Sab., по-видимому, сокращение латышского sabiedrība («общество, компания»)",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "red",
+        "blue"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1920,
+      "year_to": 1933,
+      "is_approximate": true,
+      "period_text": "1920-е — начало 1930-х годов",
+      "confidence": "low",
+      "placement_ru": "На дне изделия; источники места нанесения отдельно не описывают, на снимках коллекционеров марка стоит в центре донца.",
+      "description_ru": "Чисто шрифтовая марка без герба: два вложенных овала (встречается и круглый вариант), во внутреннем — слово RIGĀ, по внешнему кольцу — «Sab.» сверху и «M.S. KUZNECOV» снизу, по бокам — маленькие звёздочки или точки. Надпись латиницей и по-латышски: Rigā — местный падеж, «в Риге». Это марка рижской фабрики, восстановленной Кузнецовыми после Первой мировой войны уже в независимой Латвии, когда российское Товарищество перестало существовать. От дореволюционных рижских марок Кузнецова её отличают отсутствие двуглавого орла и латышское написание; от марок середины 1930-х — отсутствие петли с числом 1812 и слова LATVIJĀ. Известна красной и синей.",
+      "dating_ru": "Марка указывает на межвоенную латвийскую фирму Кузнецовых: фабрика снова заработала 1 октября 1920 г., фирма «М. С. Кузнецов» оформлена в 1922 г., а после кризиса 1933 г. её преобразовали в акционерное общество с новым названием. Поэтому предмет с этой маркой относят к 1920-м — началу 1930-х годов; точные границы употребления известны только по справочникам коллекционеров.",
+      "fakes_ru": null,
+      "confusions_ru": "Близкая по рисунку марка с надписью «T-wo M.S. Kusnezow Riga» относится к тому же периоду, но написана иначе (см. соседнюю марку).",
+      "notes_ru": "Годы марки (1920–1933) даёт только справочник The Old Stuff; там же круглый синий вариант датирован осторожнее — «ca. 1920s – 1930s». Границы периода подтверждает статья И. Шперберги и И. Гросвалдса (РТУ, 2016): возобновление производства 1.10.1920, фирма 1922 г., преобразование в акционерное общество после убыточного 1933 г. Расшифровка «Sab.» как sabiedrība — наше прочтение, в источниках не дана. Antonia (антикварный магазин) пишет, что часть акций продана М. Калниньшу в 1932 г., статья РТУ — после 1933 г.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "theoldstuff_2",
+          "locator": "клеймо «Sab. mark», подпись к фото",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Sab. M.S. Kuznecov Riga 1920 - 1933 mark"
+        },
+        {
+          "source": "theoldstuff_2",
+          "locator": "клеймо «Kuznecov mark» (синий круглый вариант), подпись к фото",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Sab. M.S. Kuznecov Riga ca. 1920s - 1930s mark"
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел V.A «Kuzņecova porcelāna un fajansa fabrika» (1920–1944)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1920. gada 1. oktobrī fabrika atsāka produkcijas ražošanu."
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел V.A",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1922. gadā izveidoja M. S. Kuzņecova firmu."
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел V.A, о преобразовании фирмы",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Uzņēmumu pārveidoja par akciju sabiedrību “M. S. Kuzņecovs. Porcelāna, fajansa un mālu izstrādājumu fabrika”."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены: The Old Stuff — 1920–1933 (и ca. 1920s–1930s для круглого варианта); статья РТУ 2016 подтверждает рамки периода фирмы (1920 — возобновление, 1922 — фирма, после 1933 — акционерное общество), но саму марку не описывает. Второго независимого источника по марке нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "t-wo-ms-kusnezow-riga-1920-1933",
+      "name_ru": "Печать «T-wo M.S. Kusnezow Riga»",
+      "inscription_text": "T-wo M.S. KUSNEZOW Riga",
+      "inscription_translation_ru": "«Т-во М. С. Кузнецов, Рига»; T-wo — по-видимому, латинская передача русского сокращения «Т-во» (товарищество), фамилия в немецком написании Kusnezow",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1920,
+      "year_to": 1933,
+      "is_approximate": true,
+      "period_text": "1920-е — начало 1930-х годов",
+      "confidence": "low",
+      "placement_ru": "На дне изделия; отдельного описания места в источниках нет.",
+      "description_ru": "Шрифтовая марка того же устройства, что и «Sab. M.S. Kuznecov Rigā»: овал или круг из двух колец, в центре — Riga, по кольцу — «T-wo» сверху и «M.S. KUSNEZOW» снизу, по бокам — звёздочки или точки. Отличие — в языке надписи: вместо латышского «Sab.» и написания Kuznecov здесь сокращение T-wo и фамилия в немецкой транслитерации Kusnezow, а название города без латышского окончания. Двуглавого орла, как на дореволюционных рижских марках Товарищества, нет. На известных снимках марка красная или рыжевато-красная.",
+      "dating_ru": "Как и марка с «Sab.», указывает на латвийскую фирму Кузнецовых 1920-х — начала 1930-х годов: после 1933 г. фирма стала акционерным обществом «M. S. Kuzņecovs», и на марках появилось латышское «Kuzņecovs Latvijā». Какая из двух шрифтовых марок раньше, источники не говорят.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с дореволюционной маркой «Т-ва М. С. Кузнецова в Риге» (1889–1917): у той есть двуглавый орёл и кириллическая надпись.",
+      "notes_ru": "Годы (1920–1933, для круглого варианта — ca. 1920s–1930s) даёт только The Old Stuff. Расшифровка «T-wo» — наше прочтение. Рамки периода фирмы — по статье РТУ 2016.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "theoldstuff_2",
+          "locator": "клеймо «Kusnezow mark» (овальный вариант), подпись к фото",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "T-wo M.S. Kusnezow Riga 1920 - 1933 mark"
+        },
+        {
+          "source": "theoldstuff_2",
+          "locator": "клеймо «Kusnezow mark» (круглый вариант), подпись к фото",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "T-wo M.S. Kusnezow Riga ca. 1920s - 1930s mark"
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел V.A «Kuzņecova porcelāna un fajansa fabrika» (1920–1944)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1920. gada 1. oktobrī fabrika atsāka produkcijas ražošanu."
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел V.A, о преобразовании фирмы",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Uzņēmumu pārveidoja par akciju sabiedrību “M. S. Kuzņecovs. Porcelāna, fajansa un mālu izstrādājumu fabrika”."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы — только The Old Stuff (1920–1933); статья РТУ 2016 подтверждает период латвийской фирмы, но марку не описывает.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "kuznecovs-latvija-1812-1934-1940",
+      "name_ru": "Петля с числом 1812 и надпись «Kuzņecovs Latvijā»",
+      "inscription_text": "18 12 KUZŅECOVS LATVIJĀ",
+      "inscription_translation_ru": "«Кузнецов в Латвии» (латышское написание фамилии и местный падеж Latvijā — «в Латвии»)",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [],
+      "year_from": 1934,
+      "year_to": 1940,
+      "is_approximate": true,
+      "period_text": "середина 1930-х — 1940 год",
+      "confidence": "low",
+      "placement_ru": "На дне изделия; отдельного описания места в источниках нет.",
+      "description_ru": "Рисованная марка акционерного общества «M. S. Kuzņecovs»: вверху — петля из перекрещённой ленты (похожа на завязанный бант без узла), в развилке над перекрестьем — цифры «18» и «12», под петлёй в две строки — KUZŅECOVS и LATVIJĀ. Фамилия написана по правилам латышской орфографии (Ņ с седилью), страна названа прямо. От шрифтовых марок 1920-х годов отличается рисунком-петлёй и словом LATVIJĀ; от юбилейной марки 1937 года — отсутствием лент с датами и числа 125. На известном снимке справочника марка рыжевато-коричневая.",
+      "dating_ru": "Марка относится ко времени акционерного общества «M. S. Kuzņecovs. Porcelāna, fajansa un mālu izstrādājumu fabrika», созданного после кризисного 1933 г., и не могла ставиться после национализации 1940 г. Справочник The Old Stuff даёт 1934–1940. Число 1812 на марке — не дата изготовления предмета.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы 1934–1940 даёт только The Old Stuff. Что означает 1812, найденные источники не объясняют; у Кузнецовых в разных источниках называются разные годы начала семейного дела. Нижняя граница согласуется со статьёй РТУ 2016 (акционерное общество после 1933 г.), верхняя — с национализацией 1940 г. Цвет взят только по снимку в справочнике, поэтому в поле цветов не внесён.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "theoldstuff_1",
+          "locator": "клеймо «1812 mark», подпись к фото",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "1812 Kuznecovs Latvija (Kuznetsov Latvia) 1934 - 1940 mark"
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел V.A, о кризисе 1929–1933 гг.",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1933. gadu tā beidza ar zaudējumiem."
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел V.A, о преобразовании фирмы",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Uzņēmumu pārveidoja par akciju sabiedrību “M. S. Kuzņecovs. Porcelāna, fajansa un mālu izstrādājumu fabrika”."
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел V.C, конец",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Pēc padomju varas nodibināšanas visas porcelāna fabrikas nacionalizēja."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы — только The Old Stuff (1934–1940). Рамки подтверждаются косвенно статьёй РТУ 2016: акционерное общество «M. S. Kuzņecovs» после 1933 г. и национализация 1940 г.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "kuznecovs-latvija-125-1937",
+      "name_ru": "Юбилейная марка «125 · 1812 · 1937 · Kuzņecovs Latvija»",
+      "inscription_text": "1812 125 1937 KUZŅECOVS LATVIJA",
+      "inscription_translation_ru": "«125 · 1812 · 1937 · Кузнецов, Латвия»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "green"
+      ],
+      "motifs": [],
+      "year_from": 1937,
+      "year_to": 1937,
+      "is_approximate": false,
+      "period_text": "1937 год",
+      "confidence": "low",
+      "placement_ru": "На дне изделия; отдельного описания места в источниках нет.",
+      "description_ru": "Нарядная юбилейная марка 1937 года. Вверху — та же петля из перекрещённой ленты с цифрами «18» и «12», что и на обычной марке акционерного общества. Под ней — фигурная плашка в виде листа с крупным числом 125, по сторонам — две ленты с датами 1812 (слева) и 1937 (справа), ниже — KUZŅECOVS и LATVIJA. Справочник приводит два снимка: зелёный и рыжевато-коричневый. От обычной марки 1934–1940 годов отличается числом 125 и лентами с датами; год употребления написан на самой марке.",
+      "dating_ru": "Год прямо написан на марке — 1937, и справочник датирует её этим годом. Разница 1937 − 1812 = 125 объясняет юбилейное число. Предмет с такой маркой выпущен к юбилею 1937 года или около него.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Справочник The Old Stuff называет марку «125th anniversary 1937 mark», не уточняя, чей это юбилей. На сайте «Русские Латвии» (russkije.lv) есть подпись к фото тарелки фабрики Кузнецовых, сделанной «к 125-летию победы России в войне 1812 года», — была ли на ней эта марка, не видно. Значение даты 1812 источники не объясняют однозначно.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "theoldstuff_1",
+          "locator": "клеймо «Latvija mark», подпись к фото",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Kuznetsovs Latvija (Kuznetsov Latvia) 125th anniversary 1937 mark"
+        },
+        {
+          "source": "theoldstuff_1",
+          "locator": "клеймо «Kuznecovs mark» (зелёный вариант), подпись к фото",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Green Kuznetsovs Latvija (Kuznetsov Latvia) 125th anniversary 1937 mark"
+        }
+      ],
+      "clues": [],
+      "verification": "Год 1937 стоит на самой марке и совпадает с подписью The Old Stuff; второго источника, описывающего марку, нет. Подпись russkije.lv о тарелке к 125-летию войны 1812 г. к марке прямо не привязана.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "rigas-keramikas-fabrika-so-zvezdoy-1940-1941",
+      "name_ru": "«Rīgas keramikas fabrika» со звездой",
+      "inscription_text": "RĪGAS KERAMIKAS FABRIKA",
+      "inscription_translation_ru": "«Рижская керамическая фабрика»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "red",
+        "blue",
+        "green"
+      ],
+      "motifs": [
+        "star"
+      ],
+      "year_from": 1940,
+      "year_to": 1941,
+      "is_approximate": true,
+      "period_text": "1940–1941 годы (по справочнику коллекционера)",
+      "confidence": "low",
+      "placement_ru": "На дне изделия; отдельного описания места в источниках нет.",
+      "description_ru": "Первая марка национализированной фабрики. По дуге сверху — надпись RĪGAS KERAMIKAS FABRIKA, в центре — эмблема: кувшин и рядом с ним волнистые вертикальные линии (похожи на языки пламени), стоящие на горизонтальной черте; под эмблемой — пятиконечная звезда. Рядом могут стоять цифры или буквы — производственные пометы. Эмблема «кувшин и волны» потом перешла на марки PFF и RPR, поэтому марка — начало целой линии советских рижских клейм. От варианта 1941–1947 годов отличается только звездой.",
+      "dating_ru": "Коллекционер М. Батрагс относит вариант со звездой к 1940–1941 гг. и пишет, что это изделия бывшего АО «M. S. Kuzņecovs». Звезда согласуется с советским названием 1940 г. — «Sarkanā zvaigzne» («Красная звезда»), но по статье РТУ имя «Rīgas keramikas fabrika» фабрика получила при немецкой оккупации 1941–1944 гг., так что датировка марки спорна.",
+      "fakes_ru": null,
+      "confusions_ru": "Вариант без звезды — марка 1941–1947 годов.",
+      "notes_ru": "Расхождение. Справочник rigasporcelans.lv: марка со звездой — 1940–1941. Статья РТУ 2016 (Шперберга, Гросвалдс): в 1940 г. предприятие переименовали в «Sarkanā zvaigzne», а название «Rīgas keramikas fabrika» обе рижские фабрики получили при немецкой оккупации (1941–1944). Магазин Antonia: название «Rīgas keramikas fabrika» — с октября 1940 г. The Old Stuff называет 1940 г. «Red Star», а марку «Rīgas keramikas fabrika» датирует 1941–1947. Связь звезды с названием «Красная звезда» — наше предположение.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "rigasporcelans",
+          "locator": "первая марка на странице, подпись к фото",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "\"Rīgas keramikas fabrikas\" -bijušās A/S M.S.Kuzņecovs - porcelāna izstrādājumi. 1940.-1941. colors: red, blue, green"
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел V.C, о 1940 г.",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Uzņēmumu pārdēvēja par “Sarkano zvaigzni”."
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел V.C, о немецкой оккупации",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Vācu okupācijas laikā (1941–1944) abas ražotnes ieguva jaunu nosaukumu – “Rīgas keramikas fabrika”."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы 1940–1941 — только rigasporcelans.lv. Статья РТУ 2016 даёт другое время названия «Rīgas keramikas fabrika» (1941–1944), а для 1940 г. — «Sarkanā zvaigzne»; поэтому достоверность низкая.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "rigas-keramikas-fabrika-1941-1947",
+      "name_ru": "«Rīgas keramikas fabrika» без звезды",
+      "inscription_text": "RĪGAS KERAMIKAS FABRIKA",
+      "inscription_translation_ru": "«Рижская керамическая фабрика»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "red",
+        "blue",
+        "green"
+      ],
+      "motifs": [],
+      "year_from": 1941,
+      "year_to": 1947,
+      "is_approximate": true,
+      "period_text": "1941 — 1946/1947 годы",
+      "confidence": "low",
+      "placement_ru": "На дне изделия; отдельного описания места в источниках нет.",
+      "description_ru": "Та же композиция, что у марки 1940–1941 годов: дугой сверху — RĪGAS KERAMIKAS FABRIKA, в центре — кувшин и волнистые линии на черте, но без звезды внизу. Под эмблемой бывают отдельные буквы или цифры — производственные пометы (на снимке коллекционера — буква «P»). Встречается красной, синей и зелёной. Название «керамическая фабрика» — общее для военных лет и первых послевоенных лет; с переименованием в «фарфоро-фаянсовую» на марке появились буквы PFF, а эмблема осталась.",
+      "dating_ru": "Марка с названием «Rīgas keramikas fabrika» без звезды указывает на годы немецкой оккупации и первые послевоенные годы: по статье РТУ название фабрика получила в 1941–1944 гг., а в 1946 г. её переименовали в Рижский фарфоро-фаянсовый завод. Коллекционеры доводят употребление марки до 1947 г.",
+      "fakes_ru": null,
+      "confusions_ru": "Вариант со звездой внизу коллекционер относит к 1940–1941 гг.",
+      "notes_ru": "Годы 1941–1947 одинаково дают rigasporcelans.lv и The Old Stuff (оба — справочники коллекционеров). Статья РТУ 2016: название «Rīgas keramikas fabrika» — при немецкой оккупации 1941–1944, переименование в Rīgas porcelāna un fajansa rūpnīca — 1946. Верхняя граница поэтому 1946 или 1947.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "rigasporcelans",
+          "locator": "вторая марка на странице, подпись к фото",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "\"Rīgas keramikas fabrikas\" porcelāna izstrādājumi 1941.-1947. colors: red, blue, green"
+        },
+        {
+          "source": "theoldstuff_1",
+          "locator": "клеймо «Keramikas mark», подпись к фото",
+          "supports": [
+            "years"
+          ],
+          "quote": "Rīgas keramikas fabrika 1941 - 1947 mark"
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел V.C, о немецкой оккупации",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Vācu okupācijas laikā (1941–1944) abas ražotnes ieguva jaunu nosaukumu – “Rīgas keramikas fabrika”."
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел VI.A «Rīgas porcelāna un fajansa rūpnīca (1945–1963)»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1946. gadā uzņēmumu nosauca par Rīgas porcelāna un fajansa rūpnīcu."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены: rigasporcelans.lv — 1941–1947, The Old Stuff — 1941–1947 (совпадают, но оба вторичные); статья РТУ 2016 даёт название 1941–1944 и переименование в 1946 г.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "pff-riga-1947-1970",
+      "name_ru": "Кувшин в арке и «PFF RĪGĀ» с сортом",
+      "inscription_text": "PFF RĪGĀ 1.S. / 2.S. / 3.S.",
+      "inscription_translation_ru": "PFF — Porcelāna un fajansa fabrika («фарфоро-фаянсовая фабрика»), RĪGĀ — «в Риге»; 1.S., 2.S., 3.S. — первый, второй, третий сорт",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "red",
+        "blue",
+        "green",
+        "black"
+      ],
+      "motifs": [],
+      "year_from": 1947,
+      "year_to": 1970,
+      "is_approximate": true,
+      "period_text": "конец 1940-х — 1960-е годы",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия; сорт проставлен отдельно под маркой.",
+      "description_ru": "Главная марка Рижского фарфоро-фаянсового завода. Эмблема — кувшин и волнистые вертикальные линии, заключённые в высокую арку с полукруглым верхом; под аркой буквами — PFF, ниже — RĪGĀ, ещё ниже — сорт: 1.S., 2.S. или 3.S. От марок «Rīgas keramikas fabrika» отличается тем, что эмблема заключена в арку, а название сокращено до трёх букв; от поздней марки RPR — буквами PFF. Цвет на снимках разный — красный, синий, зелёный, чёрный — и жёстко с сортом не связан: красным бывает и первый, и второй сорт.",
+      "dating_ru": "Буквы PFF соответствуют официальному названию 1946–1968 гг. — Рижский фарфоро-фаянсовый завод. Оба справочника коллекционеров датируют марку 1947–1970 и отмечают, что её продолжали ставить и после слияния с бывшей фабрикой Йессена в 1963 г. Предмет с PFF, скорее всего, сделан между концом 1940-х и концом 1960-х; до 1968 г. под этой маркой выпускали и фаянс.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с марками RPF (Rīgas porcelāna fabrika — бывшая фабрика Йессена в Милгрависе, 1944–1962): у них монограмма RPF или надпись «Rigas porcelana fabrika», а не кувшин в арке.",
+      "notes_ru": "Годы марки 1947–1970 дают rigasporcelans.lv и The Old Stuff; название завода — по статье РТУ 2016: «Rīgas porcelāna un fajansa rūpnīca» с 1946 г., с 1968 г. — Rīgas porcelāna rūpnīca. Расхождение в нижней границе (1946 по названию, 1947 по маркам) и в верхней (1968 по названию, 1970 по маркам). The Old Stuff приводит синий вариант 2.s. и чёрный 3.s., rigasporcelans.lv — красный 1.S. и 2.S. и чёрный 3.S.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "rigasporcelans",
+          "locator": "третья марка на странице (три снимка с сортами), подпись",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "\"Rīgas Porcelāna un fajansa fabrikas\" (PFF RĪGĀ) izstrādājumi 1947.-1970. Lietoja arī pēc apvienošanas ar \"Rīgas porcelāna fabriku\" (RPF) 1963. gadā"
+        },
+        {
+          "source": "rigasporcelans",
+          "locator": "третья марка на странице, цвета",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "colors: red, blue, green, black šķiras norādītas atsevišķi zem zīmoga"
+        },
+        {
+          "source": "theoldstuff_1",
+          "locator": "клеймо «PFF Riga mark» (красный), подпись к фото",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Red PFF Riga, Rīgas Porcelāna un fajansa fabrika 1947 - 1970 mark (used also after 1963 merger)"
+        },
+        {
+          "source": "theoldstuff_1",
+          "locator": "клеймо «PFF Riga mark» (синий, 2.s.), подпись к фото",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Blue PFF Riga 2.s., Rīgas Porcelāna un fajansa fabrika 1947 - 1970 mark (used also after 1963 merger), second quality"
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел VI.A «Rīgas porcelāna un fajansa rūpnīca (1945–1963)»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1946. gadā uzņēmumu nosauca par Rīgas porcelāna un fajansa rūpnīcu."
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел VI.C «Rīgas porcelāna un fajansa rūpnīca (1963–1968)»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1963. gada septembrī Rīgas porcelāna rūpnīcu apvienoja vienā uzņēmumā ar Rīgas porcelāna un fajansa rūpnīcu."
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел VI.C, конец",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1968. gadā rūpnīca pārtrauca fajansa ražošanu un turpināja ražot tikai porcelāna izstrādājumus, un rūpnīcu pārdēvēja par Rīgas porcelāna rūpnīcu"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены: rigasporcelans.lv и The Old Stuff согласны — 1947–1970, использовалась и после слияния 1963 г.; надёжный источник (статья РТУ 2016) подтверждает период названия «фарфоро-фаянсовый завод» 1946–1968, но не описывает марку.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "pff-riga-made-in-ussr-eksport-1950-1960",
+      "name_ru": "Экспортная марка «PFF RĪGĀ MADE IN USSR»",
+      "inscription_text": "PFF RĪGĀ MADE IN USSR",
+      "inscription_translation_ru": "«Фарфоро-фаянсовая фабрика в Риге. Сделано в СССР»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "red",
+        "purple"
+      ],
+      "motifs": [],
+      "year_from": 1950,
+      "year_to": 1960,
+      "is_approximate": true,
+      "period_text": "1950-е годы",
+      "confidence": "low",
+      "placement_ru": "На дне изделия; отдельного описания места в источниках нет.",
+      "description_ru": "Вариант заводской марки PFF для изделий на экспорт: та же арка с кувшином и волнистыми линиями, под ней PFF и RĪGĀ, а ниже, широкой строкой во всю ширину марки, — английская надпись MADE IN USSR. Сорта под маркой на известном снимке нет. Цвет — красный или пурпурный. Это одна из немногих рижских марок с указанием страны по-английски; на марках для внутреннего рынка такой строки нет, вместо неё стоит обозначение сорта.",
+      "dating_ru": "По справочнику коллекционера марку ставили на экспортные изделия Рижского фарфоро-фаянсового завода в 1950–1960 гг. Строка MADE IN USSR вместе с PFF указывает на советский период до переименования завода в 1968 г.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы даёт только rigasporcelans.lv (1950–1960); в The Old Stuff этой марки нет. Название завода в 1946–1968 гг. — по статье РТУ 2016.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "rigasporcelans",
+          "locator": "четвёртая марка на странице, подпись к фото",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "\"Rīgas Porcelāna un fajansa fabrikas\" izstrādājumi eksportam 1950.-1960. colors: red, purple"
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел VI.A «Rīgas porcelāna un fajansa rūpnīca (1945–1963)»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1946. gadā uzņēmumu nosauca par Rīgas porcelāna un fajansa rūpnīcu."
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел VI.C, конец",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1968. gadā rūpnīca pārtrauca fajansa ražošanu un turpināja ražot tikai porcelāna izstrādājumus, un rūpnīcu pārdēvēja par Rīgas porcelāna rūpnīcu"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы — только rigasporcelans.lv (1950–1960); второго источника по марке нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "rpr-riga-1970-1990",
+      "name_ru": "Кувшин в арке и «RPR RĪGA» с сортом",
+      "inscription_text": "RPR RĪGA 1.S. / 2.S. / 3.S.",
+      "inscription_translation_ru": "RPR — Rīgas porcelāna rūpnīca («Рижский фарфоровый завод»); 1.S., 2.S., 3.S. — первый, второй, третий сорт",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "red",
+        "blue",
+        "green"
+      ],
+      "motifs": [],
+      "year_from": 1970,
+      "year_to": 1990,
+      "is_approximate": true,
+      "period_text": "1970-е — 1980-е годы",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия; под маркой — сорт.",
+      "description_ru": "Марка Рижского фарфорового завода позднесоветских лет. Эмблема та же, что у PFF: кувшин и волнистые линии в арке с полукруглым верхом, но под аркой стоят буквы RPR, ниже — RĪGA и сорт (1.S., 2.S., 3.S.). По справочнику коллекционера сорт обозначали и цветом: первый — красный, второй — синий, третий — зелёный. От марок 1990-х годов её отличают буквы RPR под аркой.",
+      "dating_ru": "Буквы RPR — название завода после 1968 г., когда прекратили выпуск фаянса и предприятие стало Рижским фарфоровым заводом. Справочники коллекционеров датируют марку 1970–1990. Если на предмете RPR, а не PFF, он сделан не раньше конца 1960-х; марки 1990-х годов выглядят иначе.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с RPF (Rīgas porcelāna fabrika, бывшая фабрика Йессена, 1944–1962): у той марки монограмма RPF без кувшина в арке.",
+      "notes_ru": "Цвет сорта расходится. rigasporcelans.lv: первый сорт — красный, второй — синий, третий — зелёный. The Old Stuff: первый — красный, второй и третий — зелёные, есть и синий вариант без указания сорта. Годы 1970–1990 у обоих справочников совпадают; по статье РТУ 2016 название «Rīgas porcelāna rūpnīca» — с 1968 г., завод закрыт в 1997 г.",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "rigasporcelans",
+          "locator": "пятая марка на странице (три снимка с цветами), подпись",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "\"Rīgas porcelāna rūpnīcas\" (RPR) izstrādājumi. 1970.-1990. 1 class - red; 2 class - blue; 3 class - green"
+        },
+        {
+          "source": "theoldstuff_1",
+          "locator": "клеймо «RPR» (красный, первый сорт), подпись к фото",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Rīgas porcelāna rūpnīcas RPR (Riga Porcelain Factory) 1970-1990 first quality red mark"
+        },
+        {
+          "source": "theoldstuff_1",
+          "locator": "клеймо «RPR mark» (зелёный, второй сорт), подпись к фото",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Rīgas porcelāna rūpnīcas RPR 2.s. 1970 - 1990 green, second quality mark"
+        },
+        {
+          "source": "theoldstuff_1",
+          "locator": "клеймо «Green RPR mark» (третий сорт), подпись к фото",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Rīgas porcelāna rūpnīcas RPR Riga 3.s. 1970 - 1990 green, third quality mark"
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел VI.C, конец",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1968. gadā rūpnīca pārtrauca fajansa ražošanu un turpināja ražot tikai porcelāna izstrādājumus, un rūpnīcu pārdēvēja par Rīgas porcelāna rūpnīcu"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены: rigasporcelans.lv и The Old Stuff — 1970–1990, совпадают (оба вторичные); статья РТУ 2016 подтверждает название RPR с 1968 г. Расходятся цвета второго сорта (синий / зелёный).",
+      "outside_active_years": null
+    },
+    {
+      "slug": "rpr-140-let-1841-1981",
+      "name_ru": "Юбилейная марка «140 лет · 1841–1981 · RPR»",
+      "inscription_text": "СССР 1841 1981 RPR 140",
+      "inscription_translation_ru": "«140 лет Рижскому фарфоровому заводу, 1841–1981»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "wreath"
+      ],
+      "year_from": 1981,
+      "year_to": 1981,
+      "is_approximate": false,
+      "period_text": "1981 год",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия; отдельного описания места в источниках нет.",
+      "description_ru": "Юбилейная марка к 140-летию завода. В центре — обычная эмблема RPR (кувшин и волнистые линии в арке с буквами RPR), но арка обведена толстой рамкой с зубцами, вдоль которой написаны годы 1841 и 1981. По сторонам — ветви с листьями, внизу — крупное число 140, сверху — пятиугольник с буквами СССР и знаком внутри (по рисунку — государственный Знак качества). Ни на одной другой рижской марке нет одновременно дат 1841 и 1981, поэтому марку легко узнать.",
+      "dating_ru": "Год употребления написан на самой марке: 1981 — 140 лет от 1841 г., года основания рижской фабрики Кузнецовых. Оба справочника коллекционеров называют её юбилейной маркой 1981 г.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Год 1981 дают rigasporcelans.lv и The Old Stuff; год основания 1841 — статья РТУ 2016 и Эстонский музей прикладного искусства и дизайна. Опознание пятиугольника как Знака качества — по рисунку, источники его не называют. Цвет на снимках оранжево-коричневый; в поле цветов не внесён.",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "rigasporcelans",
+          "locator": "шестая марка на странице, подпись к фото",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "\"Rīgas porcelāna rūpnīcas\" (RPR) 140 gadu jubilejas zīmogs 1981."
+        },
+        {
+          "source": "theoldstuff_2",
+          "locator": "клеймо «140 mark», подпись к фото",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Anniversary Riga Porcelain Factory RPR 1841 - 1981 mark used in 1981"
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "аннотация (Kopsavilkums)",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1841. gadā Rīgas pievārtē Kuzņecovu dzimta uzcēla pirmo porcelāna manufaktūru Latvijā."
+        }
+      ],
+      "clues": [],
+      "verification": "Год 1981 стоит на марке и совпадает у rigasporcelans.lv и The Old Stuff; 1841 как год основания подтверждает статья РТУ 2016. Независимого музейного описания самой марки нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "riga-1s-rigas-porcelans-1990-1996",
+      "name_ru": "Кувшин в арке и «RĪGA 1.S.» без букв RPR",
+      "inscription_text": "RĪGA 1.S.",
+      "inscription_translation_ru": "«Рига, первый сорт»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [],
+      "year_from": 1990,
+      "year_to": 1996,
+      "is_approximate": true,
+      "period_text": "1990–1996 годы",
+      "confidence": "low",
+      "placement_ru": "На дне изделия; под маркой — сорт.",
+      "description_ru": "Марка постсоветских лет: прежняя эмблема — кувшин и волнистые линии в арке с полукруглым верхом, но под аркой уже нет букв RPR, сразу стоит RĪGA, а ниже — сорт, например 1.S. По этому отсутствию аббревиатуры её и отличают от марки 1970–1980-х годов. Ставилась на изделия арендного предприятия «Rīgas porcelāns», а затем акционерного общества «Rīgas porcelāns», которое после раздела завода в 1991 г. работало на бывшем втором участке, на улице Ледургас.",
+      "dating_ru": "Эмблема без букв RPR указывает на 1990–1996 гг.: по справочнику коллекционера это марка арендного предприятия «Rīgas porcelāns» (1990–1991) и АО «Rīgas porcelāns» (1991–1996). По статье РТУ завод разделили в 1991 г., а в 1997 г. предприятие закрыли.",
+      "fakes_ru": null,
+      "confusions_ru": "Если под аркой есть буквы RPR — это марка 1970–1980-х годов; если PFF — конца 1940-х — 1960-х.",
+      "notes_ru": "Годы 1990–1996 одинаково дают rigasporcelans.lv (два периода: аренда 1990–1991 и АО 1991–1996, один снимок) и The Old Stuff; оба — справочники коллекционеров. Раздел завода в 1991 г. и закрытие в 1997 г. — по статье РТУ 2016.",
+      "sort_order": 110,
+      "sources": [
+        {
+          "source": "rigasporcelans",
+          "locator": "марка арендного предприятия и АО «Rīgas porcelāns», подпись к фото",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Nomas uzņēmuma \"Rīgas porcelāns\" zīmogs 1990.-1991. A/S \"Rīgas porcelāns\" zīmogs 1991.-1996."
+        },
+        {
+          "source": "theoldstuff_1",
+          "locator": "клеймо «Riga mark» (1.s.), подпись к фото",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Rīgas porcelāns 1990 - 1996, first quality mark"
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел VI.D «Rīgas porcelāna rūpnīca (1968–1997)»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1991. gadā rūpnīcu sadalīja Latvijas un Šveices kopuzņēmumā “Latvpotik”, Maskavas ielā, un akciju sabiedrībā “Rīgas porcelāns”, Lēdurgas ielā."
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел VI.D, конец",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Uzņēmums tika slēgts 1997. gadā"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены: rigasporcelans.lv и The Old Stuff — 1990–1996, совпадают, но оба вторичные; статья РТУ 2016 подтверждает раздел 1991 г. и закрытие 1997 г.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "porcelans-riga-rukopisnaya-p-1991-1997",
+      "name_ru": "Рукописная «P» и «PORCELĀNS · RĪGA»",
+      "inscription_text": "P PORCELĀNS RĪGA",
+      "inscription_translation_ru": "«Фарфор · Рига»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1991,
+      "year_to": 1997,
+      "is_approximate": true,
+      "period_text": "1990-е годы",
+      "confidence": "low",
+      "placement_ru": "На дне изделия; отдельного описания места в источниках нет.",
+      "description_ru": "Самая поздняя из марок завода и совсем не похожая на прежние: вместо кувшина в арке — крупная прописная буква P, написанная с росчерком, как в каллиграфии, а под ней по дуге — PORCELĀNS · RĪGA. Сорта и аббревиатуры RPR нет. На снимке коллекционера марка красная. Такая марка встречается на изделиях 1990-х годов, когда завод уже был разделён и вскоре закрыт; на предметах советского времени её быть не должно.",
+      "dating_ru": "По справочнику коллекционера так маркировали изделия RPR в 1991–1997 гг. Это последние годы предприятия: в 1991 г. завод разделили, в 1997 г. закрыли. Предмет с этой маркой — постсоветский.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы и привязку к RPR даёт только rigasporcelans.lv; в The Old Stuff этой марки нет. Какое именно из двух предприятий 1991 г. («Latvpotik» или АО «Rīgas porcelāns») её ставило, источник не уточняет.",
+      "sort_order": 120,
+      "sources": [
+        {
+          "source": "rigasporcelans",
+          "locator": "марка «RPR porcelāna izstrādājumi», подпись к фото",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "RPR porcelāna izstrādājumi 1991. - 1997."
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел VI.D «Rīgas porcelāna rūpnīca (1968–1997)»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "1991. gadā rūpnīcu sadalīja Latvijas un Šveices kopuzņēmumā “Latvpotik”, Maskavas ielā, un akciju sabiedrībā “Rīgas porcelāns”, Lēdurgas ielā."
+        },
+        {
+          "source": "rtu_2016",
+          "locator": "раздел VI.D, конец",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Uzņēmums tika slēgts 1997. gadā"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы — только rigasporcelans.lv (1991–1997); статья РТУ 2016 подтверждает раздел 1991 г. и закрытие 1997 г., но марку не описывает.",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}
