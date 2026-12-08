@@ -1,0 +1,734 @@
+{
+ "maker": {
+  "slug": "sitzendorf",
+  "name_ru": "Зитцендорфская фарфоровая мануфактура",
+  "name_original": "Sitzendorfer Porzellanmanufaktur (ранее Sitzendorfer Porzellanfabrik Gebrüder Voigt, Alfred Voigt AG)",
+  "kind": "factory",
+  "country_code": "DE",
+  "city": "Зитцендорф",
+  "active_from": 1850,
+  "active_to": null
+ },
+ "history_ru": "## Первая попытка и основание 1850 года\nФарфор в Зитцендорфе, деревне в долине Шварцы в Тюрингском Лесу, впервые начали делать ещё в XVIII веке: богослов Георг Генрих Махелейд в 1760 году получил от князя Шварцбург-Рудольштадтского разрешение на фабрику. Но уже через два года производство по воле князя перевели ближе к его резиденции, в Фолькштедт, и с позднейшим заводом это предприятие не связано; марок того времени не известно.\n\nНынешняя мануфактура ведёт счёт с 1850 года, когда разрешение открыть фарфоровое производство получил местный трактирщик Вильгельм Либман. Через несколько лет фабрика почти целиком сгорела — уцелели только печи. Восстановить её Либману помог компаньон Вильгельм Эртель, и с 1858 года фирма называлась Wilhelm Liebmann & Cie.; число работников выросло примерно до шестидесяти.\n\n## Братья Фойгт и кружевные фигурки\nВ 1884 году фабрику приняли братья Альфред и Карл Вильгельм Фойгт. При них сложилось то, чем Зитцендорф известен до сих пор: фигурки в «дрезденском» вкусе с фарфоровым кружевом. Для него хлопковую ткань пропитывают фарфоровой массой и крепят на ещё не обожжённую фигуру; в печи ткань выгорает, а ажурный фарфор остаётся. В 1890 году Фойгты открыли филиал в Унтервайсбахе, и на двух заводах работало около трёхсот человек. Марка этих лет — две параллельные синие черты, перечёркнутые третьей.\n\nВ 1896 году предприятие стало акционерным обществом; крупнейшим акционером был коммерции советник Альберт Шёнау, с именем которого справочники связывают смену марки в 1902 году — появление буквы S под короной. С 1908 года на фабрике работал модельер Макс Зигель, уроженец Зитцендорфа; одна из его работ получила золотую медаль на Всемирной выставке 1911 года в Турине, и, по словам нынешних владельцев, ему принадлежит большинство сохранившихся моделей мануфактуры.\n\n## Между войнами и в ГДР\nПервая мировая война и кризис конца 1920-х годов едва не разорили фирму: филиал в Унтервайсбахе закрыли в 1928 году. В 1932 году новыми владельцами стали бывшие прокуристы Рейнхольд Ребхан и Макс Краусе, а название сократилось до Sitzendorfer Porzellanmanufaktur AG. После войны заводом руководил сын Ребхана Рольф; с 1958 года в капитале участвовало государство, а в 1972 году фабрику национализировали полностью — она стала народным предприятием VEB Sitzendorfer Porzellanmanufaktur. Товарный знак — S под короной — в 1954 году был заявлен в ведомство ГДР и в 1955 году зарегистрирован для декоративного фарфора: фигур, групп, подсвечников, ваз.\n\n## После 1990 года\n1 июня 1990 года завод вернули в частные руки как коммандитное товарищество Sitzendorfer Porzellanmanufaktur vorm. Alfred Voigt KG; во главе встала дочь Рольфа Ребхана Карла Херман с мужем Уве Херманом. Продажи падали, и 15 ноября 2012 года производство остановилось после подачи заявления о несостоятельности; в марте 2013 года суд в Гере открыл процедуру. Фирма, однако, сохранилась как Sitzendorfer Porzellanmanufaktur GmbH: в 2025 году она отметила 175-летие, а после пандемии супруги Херман ведут её без наёмных работников и ищут, кому передать около десяти тысяч моделей.",
+ "history_sources": [
+  {
+   "source": "pmm",
+   "locator": "раздел [0] Georg Macheleidt (1760 until 1762)",
+   "supports": [
+    "history"
+   ],
+   "quote": "No marks were documented for this period; this business was also not affiliated with any of the later factories located in Sitzendorf."
+  },
+  {
+   "source": "ihk",
+   "locator": "раздел «Aus Ostthüringen zur Weltausstellung»",
+   "supports": [
+    "history"
+   ],
+   "quote": "Nach nur zwei Jahren kommt die Produktion in Sitzendorf für fast ein Jahrhundert zum Erliegen."
+  },
+  {
+   "source": "ihk",
+   "locator": "первый абзац статьи",
+   "supports": [
+    "history"
+   ],
+   "quote": "Als Wilhelm Liebmann 1850 die Erlaubnis des Fürsten erhielt, eine Porzellanmanufaktur in Sitzendorf zu errichten, hat er wohl noch nicht an das Jahr 2025 gedacht."
+  },
+  {
+   "source": "pmm",
+   "locator": "раздел [1] Wilhelm Liebmann (1850 until 1858)",
+   "supports": [
+    "history"
+   ],
+   "quote": "was honoured with the permission of re-establishing a porcelain factory in Sitzendorf on 1850-11-18."
+  },
+  {
+   "source": "pmm",
+   "locator": "раздел [1]",
+   "supports": [
+    "history"
+   ],
+   "quote": "it was nearly completely destroyed in a terrible blaze which left only the kilns operational."
+  },
+  {
+   "source": "pmm",
+   "locator": "раздел [2] Wilhelm Liebmann & Cie. (1858 until 1884)",
+   "supports": [
+    "history"
+   ],
+   "quote": "Together with the new partner Wilhelm Oertel as financial backer, Liebmann was able to quickly rebuild the factory, also acquiring a second mill in the process; at that time the number of employees also rose to around sixty."
+  },
+  {
+   "source": "pmm",
+   "locator": "раздел [3] Gebrüder Voigt (1884 until 1896)",
+   "supports": [
+    "history"
+   ],
+   "quote": "The factory was in 1884 taken over the brothers Alfred and Carl Wilhelm Voigt which changed the product range, starting with the introduction of lace figurines decorated in Meissen style."
+  },
+  {
+   "source": "vam",
+   "locator": "Summary",
+   "supports": [
+    "history"
+   ],
+   "quote": "probably at the Sitzendorf porcelain factory which began the production of lace 'Dresden style' figurines in 1884, under the chairmanship of Alfred and Carl Wilhelm Voigt."
+  },
+  {
+   "source": "ihk",
+   "locator": "раздел «Wirtschaftsfaktor, Wende und Krisen»",
+   "supports": [
+    "history"
+   ],
+   "quote": "Die Spezialität der Sitzendorfer ist die Technik des „Spitzenlegens“. Dabei werden Baumwollelemente in das Porzellan eingearbeitet."
+  },
+  {
+   "source": "pmm",
+   "locator": "раздел [3]",
+   "supports": [
+    "history"
+   ],
+   "quote": "in 1890 enabled them to open a subsidiary in the town of Unterweißbach; both factories together gave work to 300 employees."
+  },
+  {
+   "source": "pmm",
+   "locator": "раздел [4] Alfred Voigt AG (1896 until 1932)",
+   "supports": [
+    "history"
+   ],
+   "quote": "The major shareholder of the company at that time was the Kommerzienrat Albert Schönau who in 1902 also became responsible for the change in the company mark."
+  },
+  {
+   "source": "steinmarks",
+   "locator": "текст о производителе",
+   "supports": [
+    "history"
+   ],
+   "quote": "It is his initial \"S\" which in 1902 became part of the Sitzendorfer \"Crown over S\" mark."
+  },
+  {
+   "source": "ihk",
+   "locator": "раздел «Aus Ostthüringen zur Weltausstellung»",
+   "supports": [
+    "history"
+   ],
+   "quote": "Eine seiner Kreationen wird auf der Weltausstellung 1911 in Turin mit der Goldmedaille ausgezeichnet."
+  },
+  {
+   "source": "ihk",
+   "locator": "там же",
+   "supports": [
+    "history"
+   ],
+   "quote": "In Sitzendorf sind heute 90 Prozent der circa 10.000 vorhandenen Modelle Kreationen von Max Siegel."
+  },
+  {
+   "source": "pmm",
+   "locator": "раздел [4]",
+   "supports": [
+    "history"
+   ],
+   "quote": "nearly ruined the company and so the Unterweißbach branch was closed in 1928."
+  },
+  {
+   "source": "pmm",
+   "locator": "раздел [4]",
+   "supports": [
+    "history"
+   ],
+   "quote": "under the leadership of the former authorized representatives Reinhold Rebhan and Max Krauße which had become the new proprietors and that changed the name to a simple Sitzendorfer Porzellanmanufaktur AG."
+  },
+  {
+   "source": "pmm",
+   "locator": "раздел [5] Sitzendorfer Porzellanmanufaktur AG (1932 until 1972)",
+   "supports": [
+    "history"
+   ],
+   "quote": "In 1958 the company was managed with government engagement as were most larger East German companies during that time."
+  },
+  {
+   "source": "pmm",
+   "locator": "раздел [6] VEB Sitzendorfer Porzellanmanufaktur (1972 until 1990)",
+   "supports": [
+    "history"
+   ],
+   "quote": "The factory was completely nationalized in the year 1972"
+  },
+  {
+   "source": "ihk",
+   "locator": "раздел «Aus Ostthüringen zur Weltausstellung»",
+   "supports": [
+    "history"
+   ],
+   "quote": "Vier Jahre später erfolgt die Enteignung des Betriebs durch die DDR-Regierung."
+  },
+  {
+   "source": "dpma_605678",
+   "locator": "поле 510 «Waren/Dienstleistungen»",
+   "supports": [
+    "history"
+   ],
+   "quote": "Zierporzellan, Ziersteingut, wie Figuren, Gruppen, Leuchter, Aufsätze, Dosen, Tiere, Ziervasen"
+  },
+  {
+   "source": "pmm",
+   "locator": "раздел [7] vorm. Alfred Voigt KG (1990 until 2012)",
+   "supports": [
+    "history"
+   ],
+   "quote": "After German reunification the factory was reprivatized and refounded as limited partnership on 1990-06-01 with Rolf Rebhan's daughter Carla Hermann as the complementary"
+  },
+  {
+   "source": "pmm",
+   "locator": "раздел [7]",
+   "supports": [
+    "history"
+   ],
+   "quote": "Production stopped in 2012-11-15, following the filing of an insolvency appeal. On 2013-03-23 finally, proceedings were officially opened under order of the Gera court"
+  },
+  {
+   "source": "ihk",
+   "locator": "раздел «Wirtschaftsfaktor, Wende und Krisen»",
+   "supports": [
+    "history"
+   ],
+   "quote": "Schon 2013 endet das Insolvenzverfahren und die Manufaktur bleibt als GmbH bestehen."
+  },
+  {
+   "source": "ihk",
+   "locator": "раздел «Nachfolge gesucht»",
+   "supports": [
+    "history"
+   ],
+   "quote": "Seit der Corona-Pandemie führen die Hermanns die Manufaktur ohne Angestellte."
+  }
+ ],
+ "sources": [
+  {
+   "key": "pmm",
+   "title": "Sitzendorf (01): Sitzendorfer Porzellanmanufaktur — history and marks",
+   "author": "C. S. Marshall",
+   "year": null,
+   "publisher": "PM&M // PorcelainMarksAndMore.com",
+   "url": "https://www.porcelainmarksandmore.com/germany/thuringia/sitzendorf-01/",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "oldstuff",
+   "title": "Sitzendorf marks",
+   "author": null,
+   "year": null,
+   "publisher": "The Old Stuff",
+   "url": "https://www.theoldstuff.com/en/porcelain-marks/category/243-sitzendorf-marks",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "steinmarks",
+   "title": "Sitzendorfer Porzellanfabrik",
+   "author": null,
+   "year": null,
+   "publisher": "Stein Marks (steinmarks.co.uk)",
+   "url": "https://www.steinmarks.co.uk/page?id=222",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "figsculpt",
+   "title": "Double Crossed Lines on a an Urn — Can you tell me whose pottery mark this is?",
+   "author": null,
+   "year": null,
+   "publisher": "figurines-sculpture.com",
+   "url": "https://www.figurines-sculpture.com/double-crossed-lines-on-a-an-urn-can-you-tell-me-whose-pottery-mark-this-is.html",
+   "kind": "web",
+   "reliability": "secondary"
+  },
+  {
+   "key": "graesse",
+   "title": "Führer für Sammler von Porzellan und Fayence, Steinzeug, Steingut usw.",
+   "author": "J. G. Th. Grässe, F. Jaennicke, E. Zimmermann",
+   "year": 1919,
+   "publisher": "Berlin: R. C. Schmidt",
+   "url": "https://archive.org/details/fhrerfrsammlervo00grss/page/n229",
+   "kind": "book",
+   "reliability": "authoritative"
+  },
+  {
+   "key": "dpma_605678",
+   "title": "Registerauskunft: Marke DD605678 (Wort-/Bildmarke, Sitzendorfer Porzellanmanufaktur)",
+   "author": null,
+   "year": null,
+   "publisher": "Deutsches Patent- und Markenamt, DPMAregister",
+   "url": "https://register.dpma.de/DPMAregister/marke/register/DD605678/DE",
+   "kind": "archive",
+   "reliability": "primary"
+  },
+  {
+   "key": "dpma_39963063",
+   "title": "Registerauskunft: Marke 39963063 (Wort-/Bildmarke, Sitzendorfer Porzellanmanufaktur vorm. A. Voigt KG)",
+   "author": null,
+   "year": null,
+   "publisher": "Deutsches Patent- und Markenamt, DPMAregister",
+   "url": "https://register.dpma.de/DPMAregister/marke/register/399630635/DE",
+   "kind": "archive",
+   "reliability": "primary"
+  },
+  {
+   "key": "vam",
+   "title": "Ballerina (figurine), probably Sitzendorf Porcelain Manufactory, ca. 1920, S.316-1981",
+   "author": null,
+   "year": null,
+   "publisher": "Victoria and Albert Museum",
+   "url": "https://collections.vam.ac.uk/item/O116767/",
+   "kind": "museum",
+   "reliability": "authoritative"
+  },
+  {
+   "key": "ihk",
+   "title": "175 Jahre Sitzendorfer Porzellanmanufaktur: Seit jeher für die Seele",
+   "author": null,
+   "year": 2025,
+   "publisher": "IHK Ostthüringen zu Gera, Onlinemagazin «Ostthüringer Wirtschaft»",
+   "url": "https://www.ihk.de/gera/magazin/wirtschaft/seit-jeher-fuer-die-seele-6582058",
+   "kind": "article",
+   "reliability": "secondary"
+  }
+ ],
+ "marks": [
+  {
+   "slug": "skreshchennye-linii",
+   "name_ru": "Две параллельные черты, перечёркнутые третьей",
+   "inscription_text": null,
+   "inscription_translation_ru": null,
+   "inscription_translit": null,
+   "mark_type": "underglaze",
+   "colors": [
+    "blue"
+   ],
+   "motifs": [],
+   "year_from": 1884,
+   "year_to": 1902,
+   "is_approximate": false,
+   "period_text": "время братьев Фойгт и первые годы акционерного общества",
+   "confidence": "medium",
+   "placement_ru": null,
+   "description_ru": "Три синие черты под глазурью: две параллельные, наклонённые вправо, и одна длинная, пересекающая обе почти горизонтально. Знак рисовали кистью от руки, поэтому наклон и длина черт от предмета к предмету заметно меняются; под некоторыми углами он похож на прописную букву H, под другими — на небрежный косой крест. Ни короны, ни букв, ни названия места в марке нет. Это первая известная марка фабрики: для времени Либмана (1850–1884) справочники марок не показывают вовсе. В немецком справочнике Грессе 1919 года рисунок знака помещён в таблице немецкого фарфора XIX–XX веков под заголовком «Sitzendorf» с подписью владельцев — братьев Фойгт (фамилия напечатана с опечаткой, «Vogt»). Рядом с маркой встречаются вдавленные номера моделей и оттиск «DEP.».",
+   "dating_ru": "Черты без короны и без буквы S относят предмет ко времени с 1884 года, когда фабрику приняли братья Фойгт, до 1902 года, когда появилась марка с S под короной. Точнее по самому знаку датировать нельзя: он не менялся. Вариант, где одна из параллельных черт заметно короче, справочник PM&M относит к 1900–1902 годам. Отдельный вопрос — поздние повторения: рисунок трёх черт фабрика в 1999 году снова заявила как товарный знак (см. «С чем путают»).",
+   "fakes_ru": null,
+   "confusions_ru": "Похожий знак — две пары параллельных черт, перекрещённые между собой, — относится не к Зитцендорфу: коллекционерские справочники приписывают его фабрике Schierholz в Плауэ. У Зитцендорфа двойная черта пересечена одиночной. Кроме того, в 1999 году мануфактура заново заявила рисунок трёх черт как товарный знак для художественного фарфора, в том числе кружевных фигур и групп; регистрация действовала до 31 октября 2009 года. Поэтому знак из черт сам по себе не доказывает, что вещь сделана в XIX веке, — смотреть нужно на массу, роспись и модель.",
+   "notes_ru": "Годы 1884–1902 дают PM&M и theoldstuff.com (второй сайт, вероятно, зависит от первого). На figurines-sculpture.com в одном месте названы 1887–1900, в другом — 1884–1902; steinmarks.co.uk датирует кружку с этой маркой 1887–1900. Грессе (1919) подтверждает рисунок и принадлежность братьям Фойгт, но годов не даёт. Цвет (синий подглазурный) — по PM&M.",
+   "sort_order": 10,
+   "sources": [
+    {
+     "source": "pmm",
+     "locator": "раздел «Marks», Image 0112-041-03/04-01",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Used between 1884 and 1902, blue underglaze."
+    },
+    {
+     "source": "pmm",
+     "locator": "Image 0112-041-03/04-03",
+     "supports": [
+      "description"
+     ],
+     "quote": "Used between 1884 and 1902, here accompanied by an impressed (and by then obsolete) DEP.."
+    },
+    {
+     "source": "oldstuff",
+     "locator": "подпись к марке «Crossed lines mark»",
+     "supports": [
+      "years"
+     ],
+     "quote": "Crossed lines Sitzendorf 1884 - 1902 mark."
+    },
+    {
+     "source": "graesse",
+     "locator": "с. 214, таблица «Deutsches Porzellan, 19.—20. Jahrhundert», клетка «Sitzendorf»",
+     "supports": [
+      "description"
+     ],
+     "quote": "Gebr. Vogt"
+    },
+    {
+     "source": "figsculpt",
+     "locator": "ответ «The forum Help Elf says»",
+     "supports": [
+      "description",
+      "dating"
+     ],
+     "quote": "Your mark has two double lines crossing over each another, the Sitzendorf mark has a double line crossed with a single slash (looking something like the capital letter H from some angles)."
+    },
+    {
+     "source": "figsculpt",
+     "locator": "там же",
+     "supports": [
+      "years"
+     ],
+     "quote": "The actual crossed lines of the Sitzendorfer mark from the 1887 - 1900 are not quite the same as this mark."
+    },
+    {
+     "source": "dpma_39963063",
+     "locator": "поля 220 «Anmeldetag» и 180 «Schutzendedatum»: 11.10.1999 и 31.10.2009; поле 730 «Inhaber»",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Sitzendorfer Porzellanmanufaktur vorm. A. Voigt KG, 07429 Sitzendorf, DE"
+    },
+    {
+     "source": "pmm",
+     "locator": "Image 0112-041-07-01",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Re-registered at the DPMA as №·39963063 on 1999-10-11, deleted 2009-11-01."
+    }
+   ],
+   "clues": [],
+   "verification": "Сверено: PM&M (1884–1902, blue underglaze) и theoldstuff.com (1884–1902) — совпадают; figurines-sculpture.com и steinmarks.co.uk называют 1887–1900 — расхождение в заметке. Рисунок и владельцы — Грессе 1919, с. 214 (страница просмотрена). Повторная регистрация 1999–2009 — выписка DPMA 39963063 (изображение знака просмотрено).",
+   "outside_active_years": null
+  },
+  {
+   "slug": "skreshchennye-linii-s-korotkoy-chertoy",
+   "name_ru": "Перекрещённые черты с укороченной третьей",
+   "inscription_text": null,
+   "inscription_translation_ru": null,
+   "inscription_translit": null,
+   "mark_type": "underglaze",
+   "colors": [
+    "blue"
+   ],
+   "motifs": [],
+   "year_from": 1900,
+   "year_to": 1902,
+   "is_approximate": false,
+   "period_text": "последние годы марки из черт",
+   "confidence": "low",
+   "placement_ru": null,
+   "description_ru": "Поздний вариант марки из трёх черт. На рисунке в справочнике PM&M две длинные черты перекрещены, как стороны буквы X, а третья идёт параллельно одной из них и заметно короче — она начинается у середины знака и не доходит до верха. Обычная марка 1884–1902 годов выглядит иначе: там две параллельные черты равной длины и одна поперечная. Из-за перекрестья этот вариант сильнее прочих зитцендорфских знаков напоминает марки с перекрещёнными мечами, но ни рукоятей, ни гард, ни точек или звёзд между чертами у него нет. Марку писали от руки, как и основной вариант; цвет в подписи к этому рисунку источник не называет — синий подглазурный указан для марки из черт в целом.",
+   "dating_ru": "Если вариант определён верно, предмет сделан в 1900–1902 годах, непосредственно перед переходом на марку с буквой S под короной. Опирается эта узкая датировка на единственный справочник, поэтому пользоваться ею стоит осторожно: рукописный знак легко принять за небрежно написанный основной вариант, который ставили с 1884 года.",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "notes_ru": "Единственный источник — PM&M (вторичный). theoldstuff.com и Грессе этот вариант отдельно не показывают. Цвет и способ нанесения приняты по основной марке из черт (PM&M: «blue underglaze» — у Image 0112-041-03/04-01), для самого варианта источник их не оговаривает.",
+   "sort_order": 20,
+   "sources": [
+    {
+     "source": "pmm",
+     "locator": "раздел «Marks», Image 0112-041-04-01",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Used between 1900 and 1902, one of the parallel lines was significantly shorter than the other."
+    },
+    {
+     "source": "pmm",
+     "locator": "Image 0112-041-03/04-01",
+     "supports": [
+      "description"
+     ],
+     "quote": "Used between 1884 and 1902, blue underglaze."
+    }
+   ],
+   "clues": [],
+   "verification": "Годы 1900–1902 — только PM&M; второго источника нет, достоверность низкая. Рисунок варианта просмотрен на странице PM&M.",
+   "outside_active_years": null
+  },
+  {
+   "slug": "s-s-zasechkami-pod-pyshnoy-koronoy",
+   "name_ru": "Буква S с засечками под пышной короной",
+   "inscription_text": "S",
+   "inscription_translation_ru": null,
+   "inscription_translit": null,
+   "mark_type": null,
+   "colors": [],
+   "motifs": [
+    "crown",
+    "monogram"
+   ],
+   "year_from": 1902,
+   "year_to": 1918,
+   "is_approximate": false,
+   "period_text": "первая марка с буквой S",
+   "confidence": "low",
+   "placement_ru": null,
+   "description_ru": "Первая марка с буквой S. Наверху — подробно прорисованная закрытая корона: обруч, дуги, сходящиеся к державе с крестом, и по сторонам ряд жемчужин, нарисованных пустыми кружками. Под короной — крупная наклонная S антиквенного рисунка, с утолщениями и засечками на концах. Середину буквы пересекают три черты прежней марки фабрики: две параллельные и одна поперечная, — так новый знак сохранил старый. От более поздней и самой распространённой марки эта отличается именно буквой и короной: позднее S стало простым, без засечек, а корону рисовали проще. Справочник steinmarks.co.uk видит в S инициал главного акционера Альберта Шёнау; PM&M пишет лишь, что смена марки в 1902 году — его решение.",
+   "dating_ru": "Буква S с засечками под сложной короной с «пустыми» жемчужинами указывает на 1902–1918 годы — время акционерного общества Alfred Voigt AG до конца Первой мировой войны. Если S простое, без засечек, марка более поздняя (с 1918 года). По одним жемчужинам датировать не стоит: тут источники расходятся (см. примечания).",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "notes_ru": "PM&M: 1902–1918, «elaborate crown with hollow pearls above serifed S». steinmarks.co.uk подтверждает 1902 год как начало марки «Crown over S», но делит марки иначе: «hollow pearls» — 1902–1954, «filled pearls» — после 1954 года; о засечках не говорит. V&A (S.316-1981) пишет, что фабрика стала называться Sitzendorf Porcelain Manufactory после 1902 года, тогда как по PM&M это название принято в 1932 году. Цвет и способ нанесения именно этого варианта источники не называют — поля оставлены пустыми.",
+   "sort_order": 30,
+   "sources": [
+    {
+     "source": "pmm",
+     "locator": "раздел «Marks», Image 0112-041-04-02",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Used between 1902 and 1918, elaborate crown with hollow pearls above serifed \"S\"."
+    },
+    {
+     "source": "pmm",
+     "locator": "раздел [4] Alfred Voigt AG (1896 until 1932)",
+     "supports": [
+      "dating"
+     ],
+     "quote": "The major shareholder of the company at that time was the Kommerzienrat Albert Schönau who in 1902 also became responsible for the change in the company mark."
+    },
+    {
+     "source": "steinmarks",
+     "locator": "текст о производителе",
+     "supports": [
+      "description",
+      "dating"
+     ],
+     "quote": "It is his initial \"S\" which in 1902 became part of the Sitzendorfer \"Crown over S\" mark."
+    },
+    {
+     "source": "steinmarks",
+     "locator": "подпись к фото марки",
+     "supports": [
+      "dating"
+     ],
+     "quote": "hollow pearls were used between 1902 and 1954."
+    }
+   ],
+   "clues": [],
+   "verification": "Начало (1902) — PM&M и steinmarks.co.uk согласны. Конец (1918) — только PM&M; steinmarks.co.uk относит корону с пустыми жемчужинами к 1902–1954 годам — расхождение, достоверность низкая. Рисунок марки просмотрен на странице PM&M.",
+   "outside_active_years": null
+  },
+  {
+   "slug": "gerb-s-nadpisyu-sitzendorf",
+   "name_ru": "Герб с лентой «SITZENDORF»",
+   "inscription_text": "SITZENDORF",
+   "inscription_translation_ru": "Зитцендорф — название места",
+   "inscription_translit": "Зитцендорф",
+   "mark_type": null,
+   "colors": [],
+   "motifs": [
+    "shield",
+    "crown"
+   ],
+   "year_from": 1915,
+   "year_to": 1925,
+   "is_approximate": false,
+   "period_text": "годы Первой мировой войны и начало 1920-х",
+   "confidence": "low",
+   "placement_ru": null,
+   "description_ru": "Самая сложная по рисунку марка фабрики и единственная без буквы S и без черт. В прямоугольном поле со скруглённым низом помещён герб: фигурный щит, на нём человек с поднятым клинком; над щитом шлем с короной, по сторонам пышный намёт из листьев. Внизу, на ленте под щитом, написано «SITZENDORF». По сведениям справочника PM&M, знак был внесён в имперский реестр товарных знаков 17 мая 1916 года под номером 210321, а применялся с 1915 по 1925 год — то есть одновременно с марками, где S стоит под короной, а не вместо них. Как именно его наносили — печатью, краской под глазурью или поверх неё — и каким цветом, источник не сообщает; в других просмотренных справочниках этой марки нет.",
+   "dating_ru": "Герб с надписью «SITZENDORF» относит предмет к 1915–1925 годам. Марка действовала параллельно с буквой S под короной, поэтому отсутствие S на вещи с гербом не означает более ранней даты. Опора — один справочник.",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "notes_ru": "Единственный источник — PM&M (годы употребления и номер регистрации). Выписку по номеру 210321 в открытом реестре DPMA получить не удалось, дата регистрации приведена по PM&M. Цвет и способ нанесения неизвестны. Описание рисунка — по изображению на странице PM&M.",
+   "sort_order": 40,
+   "sources": [
+    {
+     "source": "pmm",
+     "locator": "раздел «Marks», Image 0112-041-04-03",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Used between 1915 and 1925. Registered at the RWZR under №·210·321 on 1916-05-17."
+    }
+   ],
+   "clues": [],
+   "verification": "Годы 1915–1925 и регистрация 17.05.1916 — только PM&M; по первичному реестру не проверено (запись не найдена), достоверность низкая.",
+   "outside_active_years": null
+  },
+  {
+   "slug": "s-v-shchite-s-nadpisyu-sitzendorf",
+   "name_ru": "S в щите с надписью «Sitzendorf»",
+   "inscription_text": "S Sitzendorf",
+   "inscription_translation_ru": "S и название места — Зитцендорф",
+   "inscription_translit": "Зитцендорф",
+   "mark_type": null,
+   "colors": [
+    "green"
+   ],
+   "motifs": [
+    "shield",
+    "monogram"
+   ],
+   "year_from": 1916,
+   "year_to": 1954,
+   "is_approximate": false,
+   "period_text": null,
+   "confidence": "low",
+   "placement_ru": null,
+   "description_ru": "Буква S, пересечённая тремя чертами старой марки, заключена в контур щита с прямым верхом и закруглённым низом; над щитом — маленькая корона. Вокруг нижней части щита по дуге идёт слово «Sitzendorf». Это единственная из марок с буквой S, где название места написано полностью, и этим она удобна для определения. На известных снимках марка зелёная; сайт theoldstuff.com так её и называет — зелёной маркой Зитцендорфа. Оба коллекционерских справочника дают одни и те же годы, 1916–1954, то есть знак существовал рядом с обычной маркой — S под короной без щита и надписи, — которая встречается намного чаще. На какие именно изделия ставили вариант со щитом, источники не объясняют.",
+   "dating_ru": "Щит с S и слово «Sitzendorf» указывают на промежуток 1916–1954 годов — от времени Первой мировой войны до года, когда фабрика заявила в ГДР новый товарный знак. Внутри этого промежутка сам знак уточнить дату не позволяет; помогают сопутствующие надписи о стране происхождения и стиль вещи.",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "notes_ru": "Годы 1916–1954: PM&M (Image 0112-041-04/05-01, без описания) и theoldstuff.com («Crown S Sitzendorf green 1916 - 1954 mark»); оба источника вторичные и, возможно, зависят друг от друга. Способ нанесения не указан. Зелёный цвет — по названию марки у theoldstuff.com и по снимкам; была ли марка и других цветов, источники не говорят.",
+   "sort_order": 50,
+   "sources": [
+    {
+     "source": "pmm",
+     "locator": "раздел «Marks», Image 0112-041-04/05-01",
+     "supports": [
+      "years"
+     ],
+     "quote": "Used between 1916 and 1954,"
+    },
+    {
+     "source": "oldstuff",
+     "locator": "подпись к марке «Sitzendorf green mark»",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Crown S Sitzendorf green 1916 - 1954 mark."
+    }
+   ],
+   "clues": [],
+   "verification": "Сверено: PM&M (1916–1954) и theoldstuff.com (1916–1954, green) — совпадают, но оба вторичные; надёжного источника нет, достоверность низкая. Рисунок просмотрен на обеих страницах.",
+   "outside_active_years": null
+  },
+  {
+   "slug": "s-pod-koronoy",
+   "name_ru": "S под короной, пересечённое чертами",
+   "inscription_text": "S",
+   "inscription_translation_ru": null,
+   "inscription_translit": null,
+   "mark_type": "underglaze",
+   "colors": [
+    "blue",
+    "green"
+   ],
+   "motifs": [
+    "crown",
+    "monogram"
+   ],
+   "year_from": 1918,
+   "year_to": null,
+   "is_approximate": false,
+   "period_text": "с 1918 года",
+   "confidence": "medium",
+   "placement_ru": null,
+   "description_ru": "Главная и самая частая марка Зитцендорфа. Корона из пяти выпуклых долей с крестом наверху и жемчужинами по краям; под ней простая буква S без засечек, середину которой пересекают три черты старой марки — две параллельные наклонные и одна поперечная. Обычно знак синий, под глазурью; известны редкий зелёный вариант и оттиск в массе без краски. Именно этот рисунок фабрика заявила как товарный знак в ведомстве ГДР 24 марта 1954 года; он зарегистрирован 30 апреля 1955 года под номером 605678 для декоративного фарфора — фигур, групп, подсвечников, ваз. На изображении в реестре видно то же, что на предметах: корона, S и черты. От марки 1902–1918 годов нынешняя отличается буквой: там S с засечками и корона нарисована подробнее.",
+   "dating_ru": "Сама марка даёт только нижнюю границу — 1918 год: с тех пор она почти не менялась. Сузить дату помогают дополнения. Отдельный штамп «Germany», по PM&M, ставили примерно до 1920 года; слово «Foreign» — вариант для стран, не принимавших товар с пометкой «Germany». С 1949 года страну происхождения на самом фарфоре обычно не штамповали: в 1949–1990 годах её указывала наклейка «Made in German Democratic Republic», а редкий штамп «GERMANY DR» относят примерно к 1972 году. Справочник steinmarks.co.uk различает ещё корону с «пустыми» (до 1954) и закрашенными (после 1954) жемчужинами, но PM&M этого деления не подтверждает.",
+   "fakes_ru": null,
+   "confusions_ru": null,
+   "notes_ru": "Начало употребления (1918) — PM&M и theoldstuff.com. Заявка 24.03.1954 и регистрация 30.04.1955 под № 605678 — первичный реестр DPMA; там же: охрана продлевалась в 2004 и 2014 годах, истекла 31.03.2024, знак погашен по заявлению владельца (запись от 05.12.2024). Прекратила ли фабрика ставить марку на изделия, источники не сообщают, поэтому год окончания не указан. steinmarks.co.uk относит появление «Crown over S» к 1902 году, не различая ранний вариант с засечками. V&A (S.316-1981) описывает на фигурке около 1920 года только красный штамп «FOREIGN».",
+   "sort_order": 60,
+   "sources": [
+    {
+     "source": "pmm",
+     "locator": "раздел «Marks», Image 0112-041-04/05/06-01",
+     "supports": [
+      "years"
+     ],
+     "quote": "Used since 1918. East German trademark application on 1954-03-24, registered under №·605678 on 1955-04-30 and renewed in 2004."
+    },
+    {
+     "source": "pmm",
+     "locator": "раздел «Comment(s)»",
+     "supports": [
+      "years",
+      "description"
+     ],
+     "quote": "Note that the crowned (sans-serif) \"S\" mark was used ever since 1918."
+    },
+    {
+     "source": "oldstuff",
+     "locator": "подпись к марке «Sitzendorf S mark»",
+     "supports": [
+      "years"
+     ],
+     "quote": "Sitzendorf S crown mark used from 1918."
+    },
+    {
+     "source": "dpma_605678",
+     "locator": "поле 220 «Anmeldetag» (24.03.1954), поле 151 «Tag der Eintragung im Register» (30.04.1955), поле 540 — изображение знака; поле 730 «Inhaber»",
+     "supports": [
+      "description",
+      "dating"
+     ],
+     "quote": "Sitzendorfer Porzellanmanufaktur GmbH 1850, 07429 Sitzendorf, DE"
+    },
+    {
+     "source": "dpma_605678",
+     "locator": "поле 510 «Waren/Dienstleistungen»",
+     "supports": [
+      "description"
+     ],
+     "quote": "Zierporzellan, Ziersteingut, wie Figuren, Gruppen, Leuchter, Aufsätze, Dosen, Tiere, Ziervasen"
+    },
+    {
+     "source": "pmm",
+     "locator": "Image 0112-041-04/05/06-02",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Used since 1918, additional \"Germany\" customs mark was used until around 1920."
+    },
+    {
+     "source": "pmm",
+     "locator": "Image 0112-041-04/05/06-03 и -04",
+     "supports": [
+      "description"
+     ],
+     "quote": "Used since 1918, example of a rarely found green version."
+    },
+    {
+     "source": "oldstuff",
+     "locator": "подпись к марке «Impressed S mark»",
+     "supports": [
+      "description"
+     ],
+     "quote": "Impressed Sitzendorf mark used from 1918."
+    },
+    {
+     "source": "pmm",
+     "locator": "Image 0112-041-04/05/06-05",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Used since 1918, here a special version for export to countries that turned down \"Germany\" marked items."
+    },
+    {
+     "source": "pmm",
+     "locator": "Image 0112-041-04/05/06-06",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Note that they normally did not include stamped East German country of origin designations from 1949 onwards."
+    },
+    {
+     "source": "pmm",
+     "locator": "Image 0112-041-05/06-01",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Used between 1949 and 1990, sticker with 'MADE IN GERMAN DEMOCRATIC REPUBLIC'."
+    },
+    {
+     "source": "pmm",
+     "locator": "Image 0112-041-06-01",
+     "supports": [
+      "dating"
+     ],
+     "quote": "Rarely used stamped country of origin mark only used around 1972, 'GERMANY DR' (German Democratic Rebublic) addition."
+    },
+    {
+     "source": "steinmarks",
+     "locator": "подписи к фото марок",
+     "supports": [
+      "dating"
+     ],
+     "quote": "\"filled pearls\" denotes 1954 onward."
+    }
+   ],
+   "clues": [],
+   "verification": "Сверено: PM&M и theoldstuff.com — «с 1918 года», совпадают (оба вторичные). Заявка 1954 и регистрация 1955 года, № 605678 — выписка DPMA (первичный источник, изображение знака просмотрено), совпадает с PM&M. Расхождение: steinmarks.co.uk ведёт «Crown over S» с 1902 года и делит марки по жемчужинам короны (до и после 1954).",
+   "outside_active_years": null
+  }
+ ],
+ "commons_candidates": []
+}
