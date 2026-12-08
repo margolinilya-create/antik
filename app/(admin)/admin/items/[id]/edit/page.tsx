@@ -32,7 +32,7 @@ export default async function EditItemPage({
         {itemHasPublicPage(item.status) && (
           <Link
             href={`/item/${item.slug}`}
-            target="_blank"
+            target="_blank" prefetch={false}
             className="text-sm text-stone-500 hover:text-stone-900"
           >
             Открыть на сайте ↗

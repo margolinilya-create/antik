@@ -33,17 +33,17 @@ export default async function EditFactoryPage({ params }: { params: Promise<{ id
             Марки фабрики ({factory.mark_count}) →
           </Link>
           {published && (
-            <Link href={`/marki/${factory.slug}`} target="_blank" className="text-stone-500 hover:text-stone-900">
+            <Link href={`/marki/${factory.slug}`} target="_blank" prefetch={false} className="text-stone-600 hover:text-stone-900">
               Открыть на сайте ↗
             </Link>
           )}
-          <Link href="/admin/factories" className="text-stone-500 hover:text-stone-900">
+          <Link href="/admin/factories" className="text-stone-600 hover:text-stone-900">
             ← Все фабрики
           </Link>
         </div>
       </div>
       {!published && (
-        <p className="text-sm text-stone-500">
+        <p className="text-sm text-stone-600">
           Справочник фабрики не опубликован: страницы /marki/{factory.slug} и её марок на сайте нет.
         </p>
       )}

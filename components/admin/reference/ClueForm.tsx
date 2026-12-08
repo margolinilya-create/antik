@@ -86,7 +86,7 @@ export function ClueStatus({ clue, reasons }: { clue: AdminClue; reasons: string
         {clue.status !== "review" && <ActionButton run={() => setClueStatus(clue.id, "review")}>На проверку</ActionButton>}
         {clue.status !== "draft" && <ActionButton run={() => setClueStatus(clue.id, "draft")}>В черновик</ActionButton>}
         {published && (
-          <Link href={`/marki/priznaki/${clue.slug}`} target="_blank" className="text-sm text-stone-500 hover:text-stone-900">
+          <Link href={`/marki/priznaki/${clue.slug}`} target="_blank" prefetch={false} className="text-sm text-stone-500 hover:text-stone-900">
             Открыть на сайте ↗
           </Link>
         )}

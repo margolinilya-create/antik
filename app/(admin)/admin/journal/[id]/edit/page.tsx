@@ -19,7 +19,7 @@ export default async function EditJournalPostPage({ params }: { params: Promise<
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">{post.title_ru}</h1>
         {journalIsPublished(post.published_at) && (
-          <Link href={`/journal/${post.slug}`} target="_blank" className="text-sm text-stone-500 hover:text-stone-900">
+          <Link href={`/journal/${post.slug}`} target="_blank" prefetch={false} className="text-sm text-stone-500 hover:text-stone-900">
             Открыть на сайте ↗
           </Link>
         )}

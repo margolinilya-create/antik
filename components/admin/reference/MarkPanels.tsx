@@ -55,7 +55,7 @@ export function MarkPublish({ mark, indexable, reasons }: { mark: AdminMark; ind
           <ActionButton run={() => setMarkStatus(mark.id, "draft")}>В черновик</ActionButton>
         )}
         {published && mark.maker?.reference_status === "published" && mark.maker && (
-          <Link href={`/marki/${mark.maker.slug}/${mark.slug}`} target="_blank" className="text-sm text-stone-500 hover:text-stone-900">
+          <Link href={`/marki/${mark.maker.slug}/${mark.slug}`} target="_blank" prefetch={false} className="text-sm text-stone-500 hover:text-stone-900">
             Открыть на сайте ↗
           </Link>
         )}
