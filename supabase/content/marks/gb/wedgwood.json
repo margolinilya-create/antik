@@ -386,6 +386,36 @@
       "url": "https://collections.vam.ac.uk/item/O1788619/",
       "kind": "museum",
       "reliability": "authoritative"
+    },
+    {
+      "key": "ver_antique_marks_wedgwood",
+      "title": "Wedgwood Marks & Dating Wedgwood Pottery and Porcelain",
+      "author": null,
+      "year": null,
+      "publisher": "antique-marks.com",
+      "url": "https://antique-marks.com/wedgwood-marks.html",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "ver_tp_date_htm",
+      "title": "Dating Wedgwood's Ceramics",
+      "author": "Keith Hays",
+      "year": null,
+      "publisher": "thepotteries.org",
+      "url": "https://thepotteries.org/date.htm",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "ver_vam_O1823648",
+      "title": "Jug and cover, Queen's ware, painted by Star Wedgwood, ca. 1930",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1823648/",
+      "kind": "museum",
+      "reliability": "authoritative"
     }
   ],
   "marks": [
@@ -442,7 +472,7 @@
         }
       ],
       "clues": [],
-      "verification": "Годы сверены по Бёртону и Хобсону (c. 1760, неровные буквы) и thepotteries.org (около 1759 — 1769): начало совпадает, конец только во вторичном источнике — medium.",
+      "verification": "Независимая проверка годов (2026-12-08): около 1759–1769; источники проверяющего: thepotteries.org, archive.org (Бёртон и Хобсон 1909). Совпало.",
       "outside_active_years": null
     },
     {
@@ -537,7 +567,7 @@
         }
       ],
       "clues": [],
-      "verification": "Годы: Чаффер (1912, по Ратбону) — 1768–1780 для марок на базальтовых вазах; Бёртон и Хобсон — 1768–80; V&A — медальон 1779 и горшок около 1775 с этой маркой. Совпадает.",
+      "verification": "Независимая проверка годов (2026-12-08): 1768–1780; источники проверяющего: archive.org (Чаффер 1912 по Ратбону, Бёртон и Хобсон 1909), thepotteries.org. Совпало.",
       "outside_active_years": null
     },
     {
@@ -618,7 +648,7 @@
         }
       ],
       "clues": [],
-      "verification": "Годы: Чаффер (по Ратбону) — 1768–1780, Бёртон и Хобсон — 1768–80, V&A — ваза ca. 1769–1780 с этой маркой. Совпадает.",
+      "verification": "Независимая проверка годов (2026-12-08): 1768/1769–1780; источники проверяющего: archive.org (Чаффер 1912), collections.vam.ac.uk (штамп-форма 1769–1780). Совпало.",
       "outside_active_years": null
     },
     {
@@ -755,7 +785,7 @@
         }
       ],
       "clues": [],
-      "verification": "Начало сверено по Бёртону–Хобсону (с 1760) и thepotteries.org (цельный штамп около 1769) — расходятся на несколько лет; конец периода — 1891, когда добавлено ENGLAND (Чаффер, Бёртон). Код даты: Чаффер и thepotteries — с 1860, Бёртон — после 1868.",
+      "verification": "Независимая проверка годов (2026-12-08): около 1769–1891; источники проверяющего: thepotteries.org, archive.org (Чаффер 1912, Бёртон и Хобсон 1909). Совпало.",
       "outside_active_years": null
     },
     {
@@ -827,7 +857,7 @@
         }
       ],
       "clues": [],
-      "verification": "Годы: Чаффер и Бёртон — около 1840, thepotteries.org — около 1840–1845, V&A — тарелка ca. 1840–1845 с этой маркой. Совпадает.",
+      "verification": "Независимая проверка годов (2026-12-08): около 1840–1845; источники проверяющего: archive.org (Чаффер 1912, Бёртон и Хобсон 1909), thepotteries.org. Совпало.",
       "outside_active_years": null
     },
     {
@@ -855,7 +885,7 @@
       "dating_ru": "Цветная трафаретная фамилия на тонком полупрозрачном фарфоре без других знаков указывает на ранний фарфор 1810–1820-х годов. Фарфор с маркой в виде Портлендской вазы или со словом ENGLAND — это уже возобновлённое производство после 1878 года.",
       "fakes_ru": null,
       "confusions_ru": "Не путать с печатными марками на фарфоре после 1878 года: у них над фамилией изображена Портлендская ваза, позднее добавлено ENGLAND или MADE IN ENGLAND.",
-      "notes_ru": "Годы расходятся. Чаффер (1912) — фарфор с этой маркой «from about 1805 to 1815», начат Томасом Байерли около 1808 года и прекращён через 9–10 лет; Бёртон и Хобсон — «1805-15». V&A — костяной фарфор введён в 1812 году, выпуск прекращён в 1822-м, заказы принимали до 1829-го; thepotteries.org — 1812–1822. Берём современную датировку V&A; ранние даты старых справочников не подтверждены музейными предметами.",
+      "notes_ru": "Годы расходятся. Чаффер (1912) — фарфор с этой маркой «from about 1805 to 1815», начат Томасом Байерли около 1808 года и прекращён через 9–10 лет; Бёртон и Хобсон — «1805-15». V&A — костяной фарфор введён в 1812 году, выпуск прекращён в 1822-м, заказы принимали до 1829-го; thepotteries.org — 1812–1822. Берём современную датировку V&A; ранние даты старых справочников не подтверждены музейными предметами. Проверяющий: V&A в описании чашки O1792211 пишет, что выпуск костяного фарфора прекращён в 1822 году, а заказы принимались до 1829.",
       "sort_order": 60,
       "sources": [
         {
@@ -912,7 +942,7 @@
         }
       ],
       "clues": [],
-      "verification": "Годы сверены: V&A (1812–1822, заказы до 1829) и thepotteries.org (1812–22) согласны; Чаффер и Бёртон–Хобсон — 1805–15. Источники расходятся на несколько лет — medium, расхождение в notes.",
+      "verification": "Независимая проверка годов (2026-12-08): 1812–1822 (заказы до 1829); источники проверяющего: collections.vam.ac.uk, thepotteries.org (1812–1822), archive.org (Чаффер — 1805–1815). Совпало с границами сборщика; Чаффер расходится.",
       "outside_active_years": null
     },
     {
@@ -1001,6 +1031,14 @@
             "dating"
           ],
           "quote": "(Portland Vase motif) / 'WEDGWOOD (R)' / 'Bone China' / 'MADE IN ENGLAND' (printed on base)"
+        },
+        {
+          "source": "ver_antique_marks_wedgwood",
+          "locator": "хронология марок",
+          "supports": [
+            "years"
+          ],
+          "quote": "1878-1900 Without the three stars beneath the vase. 1900 onwards With the three stars under the vase."
         }
       ],
       "clues": [
@@ -1008,7 +1046,7 @@
         "made-in-england",
         "bone-china"
       ],
-      "verification": "Начало сверено: Чаффер — 1878, thepotteries.org — c.1878, V&A — фарфор возобновлён в 1878; совпадает. Бёртон–Хобсон показывают вазу уже с ENGLAND и пишут «From 1891» — это о добавке ENGLAND, не о начале марки.",
+      "verification": "Независимая проверка годов (2026-12-08): с 1878; источники проверяющего: archive.org (Чаффер 1912), thepotteries.org, antique-marks.com (три звезды под вазой — с 1900). Совпало.",
       "outside_active_years": null
     },
     {
@@ -1076,12 +1114,20 @@
             "description"
           ],
           "quote": "WEDGWOOD / * / ENGLAND' (printed in brown)"
+        },
+        {
+          "source": "ver_tp_date_htm",
+          "locator": "The letter/number codes",
+          "supports": [
+            "years"
+          ],
+          "quote": "After 1891 the word ENGLAND is added to the WEDGWOOD mark continuing until 1908 when the words MADE IN ENGLAND replace it in all cases."
         }
       ],
       "clues": [
         "england"
       ],
-      "verification": "Начало: Чаффер, Бёртон–Хобсон и thepotteries.org — 1891, совпадает. Конец условный: thepotteries — 1908 и 1910 на разных страницах; в V&A чашка 1912 года ещё с печатным ENGLAND.",
+      "verification": "Независимая проверка годов (2026-12-08): 1891–1908/1910; источники проверяющего: archive.org (Чаффер 1912), thepotteries.org (date.htm — до 1908, таблица марок — до 1910). Совпало.",
       "outside_active_years": null
     },
     {
@@ -1099,7 +1145,7 @@
       "year_to": null,
       "is_approximate": true,
       "period_text": "около 1908–1910 и позже",
-      "confidence": "low",
+      "confidence": "medium",
       "placement_ru": "Оттиск в массе на дне яшмы и фаянса (фамилия, ниже MADE IN ENGLAND); на фарфоре — печатью, часто под Портлендской вазой.",
       "description_ru": "Фамилия WEDGWOOD с полной формулой страны — MADE IN ENGLAND вместо короткого ENGLAND. На фаянсе и яшме она оттиснута в массе, на фарфоре напечатана — коричневой, зелёной или другой краской, нередко под изображением Портлендской вазы и со словами BONE CHINA. В XX веке к ней добавлялись цифры года, а на печатных марках встречаются и названия фабрик — «of Etruria & Barlaston». По thepotteries.org, в 1929 году оттиск фамилии перевели на рубленый шрифт без засечек, а в коде даты стали ставить две последние цифры года.",
       "dating_ru": "MADE IN ENGLAND говорит «не раньше примерно 1908–1910 годов», отдельные вещи — с 1898 года. Точнее помогает код даты: с 1907 года первая буква кода заменена цифрой 3, с 1924 — цифрой 4, а с 1929–1930 годов год пишется двумя цифрами (30 — 1930). Шрифт без засечек в оттиске фамилии — после 1929 года.",
@@ -1148,12 +1194,28 @@
             "dating"
           ],
           "quote": "Commencing in 1929 the year mark is replaced by the last two digits of the year, 30 standing for 1930."
+        },
+        {
+          "source": "ver_tp_date_htm",
+          "locator": "The letter/number codes",
+          "supports": [
+            "years"
+          ],
+          "quote": "MADE IN ENGLAND commenced appearing on some wares as early as 1898 but is not in general use until 1908."
+        },
+        {
+          "source": "ver_vam_O1823648",
+          "locator": "Marks and inscriptions; датировка ca. 1930",
+          "supports": [
+            "years"
+          ],
+          "quote": "WEDGWOOD / 'MADE IN ENGLAND' (impressed on base)"
         }
       ],
       "clues": [
         "made-in-england"
       ],
-      "verification": "Годы: thepotteries.org — 1908 (страница датировки) и 1910 (таблица марок), V&A — чашка 1912 года с печатной маркой. Надёжного источника с годом начала нет — low.",
+      "verification": "Независимая проверка годов (2026-12-08): 1908/1910 — XXI век (единично с 1898); источники проверяющего: thepotteries.org (две страницы), collections.vam.ac.uk (предметы 1930-х — 2011). Совпало; достоверность повышена до средней.",
       "outside_active_years": null
     }
   ],

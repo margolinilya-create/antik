@@ -1,0 +1,1308 @@
+{
+  "maker": {
+    "slug": "cmielow",
+    "name_ru": "Фарфоровая фабрика в Цмелуве (Ćmielów)",
+    "name_original": "Fabryka Porcelany „Ćmielów” (Zakłady Porcelany „Ćmielów”; Polskie Fabryki Porcelany „Ćmielów” i „Chodzież” S.A.)",
+    "kind": "factory",
+    "country_code": "PL",
+    "city": "Цмелув",
+    "active_from": 1790,
+    "active_to": null
+  },
+  "history_ru": "## Основание и фаянс Малаховского\nСама фабрика ведёт свою историю от 1790 года, но исследователи эту дату оспаривают. По данным Национального музея в Кельце, в 1797 году бывший великий канцлер коронный Яцек Малаховский, владелец Цмелува, купил здешнее войтовство и отдал его хозяйственные постройки под фаянсовую фабрику. В 1808 году он заключил договор на её ведение с немцем Адольфом Фридрихом Ватке, а с конца 1809 года в приходских книгах появляются записи о директоре и мастерах — поэтому музей считает началом производства 1809 год. В статье ежегодника того же музея 2010 года основание завода отнесено к 1804 году. Первые изделия — тонкий желтоватый фаянс по образцу английского Веджвуда с накладным античным декором.\n\n## Первый фарфор\nМалаховский умер в 1821 году, имение перешло к наследникам, а в 1830 году — к Войцеху Пусловскому и Терезе Сципион дель Кампо, родственнице князей Друцких-Любецких. В конце 1837 года на место Ватке пришёл Франтишек Вайс из Фалькенау в Чехии, а после его скорой смерти фабрикой до 1866 года руководил его младший брат Габриэль. Ему музей приписывает запуск фарфорового производства в конце 1830-х годов; портал dzieje.pl называет 1838 год. Около 1850 года фаянс стали украшать гравюрной печатью — по словам музея, Цмелув первым в Польше применил этот способ.\n\n## Цыбульский\nС 1856 года единственным владельцем был князь Александр Друцкий-Любецкий; он построил для завода новое здание и сдал его в аренду. С 1863 года фабрикой вместе с Станиславом Погожельским занимался варшавский купец Казимеж Цыбульский, а не позднее 1873 года он её купил. При нём почти прекратили фаянс (полностью — в 1882 году), развили фарфор, каменную массу и ненадолго майолику. После смерти Цыбульского (1884) сыновья в июле 1887 года продали завод обратно Александру Друцкому-Любецкому.\n\n## Друцкие-Любецкие и акционерное общество\nПри князьях работали французские мастера из Лиможа, в 1910 году построили туннельную печь, фарфор стал тонким и просвечивающим. Первая мировая война остановила завод; в 1920 году князь продал его Польскому промышленному банку во Львове, и в 1921 году возникло акционерное общество «Fabryka Porcelany i Wyrobów Ceramicznych w Ćmielowie». В 1924 году оно купило фабрику в Ходзеже, а с 1926 года завод спасал краковский промышленник Станислав Буртан. В 1930-е годы Цмелув выпускал сервизы в стиле ар-деко и фигурки Богумила Марцинека. В 1937 году по почину работников завода рядом открыли отдельную фабрику «Świt» со своими марками.\n\n## После 1945 года\nОбщество национализировали 3 января 1946 года; с 1951 по 1997 год завод назывался Zakłady Porcelany «Ćmielów». С 1955 до примерно 1965 года по моделям Института промышленного дизайна (Хенрик Енджасяк, Любомир Томашевский, Мечислав Нарушевич, Ханна Ортвейн) здесь сделали более 130 моделей фигурок — самую известную продукцию завода. В 1960 году обе цмелувские фабрики объединили; бывший «Świt» в 1996 году продали частному владельцу, и он работает как отдельная фабрика AS Ćmielów. Основной завод в 1997 году приватизировали, а в 2013 году объединили с фабрикой в Ходзеже; сейчас это Polskie Fabryki Porcelany «Ćmielów» i «Chodzież» S.A.",
+  "history_sources": [
+    {
+      "source": "mnki1",
+      "locator": "вводный абзац",
+      "supports": [
+        "history"
+      ],
+      "quote": "Rozpoczęcie produkcji można datować na 1809 rok."
+    },
+    {
+      "source": "mnki1",
+      "locator": "вводный абзац, о Ватке",
+      "supports": [
+        "history"
+      ],
+      "quote": "11 maja 1808 roku hr. Małachowski zawarł kontrakt na prowadzenie fabryki fajansu z Niemcem Adolfem Fryderykiem Vatkem"
+    },
+    {
+      "source": "sniegulska2010",
+      "locator": "с. 263",
+      "supports": [
+        "history"
+      ],
+      "quote": "Wyjątek stanowił zakład ćmielowski, którego powstanie datuje się na rok 1804"
+    },
+    {
+      "source": "katalog2024",
+      "locator": "с. 6, «O marce Ćmielów», англ. текст",
+      "supports": [
+        "history"
+      ],
+      "quote": "Our history began in 1790, when"
+    },
+    {
+      "source": "mnki2",
+      "locator": "первый абзац",
+      "supports": [
+        "history"
+      ],
+      "quote": "W 1830 roku dobra ćmielowskie i bałtowskie kupili Wojciech Pusłowski i Teresa Scypio del Campo"
+    },
+    {
+      "source": "mnki3",
+      "locator": "первый абзац",
+      "supports": [
+        "history"
+      ],
+      "quote": "To właśnie Gabrielowi Weissowi należy przede wszystkim przypisać zasługę rozpoczęcia produkcji porcelany w Ćmielowie w końcu lat 30. XIX wieku."
+    },
+    {
+      "source": "dzieje",
+      "locator": "абзац о владельцах",
+      "supports": [
+        "history"
+      ],
+      "quote": "Od 1838 r. w zakładzie rozpoczęła się produkcja porcelany."
+    },
+    {
+      "source": "mnki2",
+      "locator": "второй абзац",
+      "supports": [
+        "history"
+      ],
+      "quote": "Ćmielów był pierwszą polską wytwórnią, w której zastosowano ten sposób dekorowania fajansu."
+    },
+    {
+      "source": "mnki4",
+      "locator": "о покупке фабрики",
+      "supports": [
+        "history"
+      ],
+      "quote": "Miało to miejsce nie później niż w 1873 roku"
+    },
+    {
+      "source": "kostuch2019",
+      "locator": "с. 270",
+      "supports": [
+        "history"
+      ],
+      "quote": "Po połowie roku zakład wrócił w ręce księcia Aleksandra Druckiego-Lubeckiego."
+    },
+    {
+      "source": "mnki5",
+      "locator": "первый абзац",
+      "supports": [
+        "history"
+      ],
+      "quote": "Stanisław i Władysław Cybulscy sprzedali fabrykę ćmielowską w lipcu tego samego roku Aleksandrowi ks. Druckiemu Lubeckiemu"
+    },
+    {
+      "source": "mnki7",
+      "locator": "первый абзац",
+      "supports": [
+        "history"
+      ],
+      "quote": "Na początku 1921 roku została utworzona spółka akcyjna „Fabryka Porcelany i Wyrobów Ceramicznych w Ćmielowie”"
+    },
+    {
+      "source": "mnki9",
+      "locator": "первый абзац",
+      "supports": [
+        "history"
+      ],
+      "quote": "już w połowie lutego 1937 roku wypalono pierwszą partię porcelany"
+    },
+    {
+      "source": "mnki11",
+      "locator": "первый абзац",
+      "supports": [
+        "history"
+      ],
+      "quote": "W 1951 fabryka otrzymała nazwę Zakłady Porcelany „Ćmielów”, pod którą funkcjonowała do 1997 roku."
+    },
+    {
+      "source": "mnki12",
+      "locator": "последний абзац",
+      "supports": [
+        "history"
+      ],
+      "quote": "Figurki projektowano od 1955 do około 1965 roku; w tym czasie przygotowano ponad 130 modeli."
+    },
+    {
+      "source": "dzieje",
+      "locator": "абзац о послевоенном времени",
+      "supports": [
+        "history"
+      ],
+      "quote": "W 2013 r. nastąpiła fuzja zakładu z Porcelaną „Chodzież” S.A."
+    }
+  ],
+  "sources": [
+    {
+      "key": "mnki1",
+      "title": "Część 1: Fabryka ćmielowska — początki działalności",
+      "author": null,
+      "year": null,
+      "publisher": "Muzeum Narodowe w Kielcach (цикл «Porcelana ćmielowska w pigułce»)",
+      "url": "https://mnki.pl/pl/czesc-1-fabryka-cmielowska-poczatki-dzialalnosci",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mnki2",
+      "title": "Część 2: Fajans z dekoracją drukowaną",
+      "author": null,
+      "year": null,
+      "publisher": "Muzeum Narodowe w Kielcach (цикл «Porcelana ćmielowska w pigułce»)",
+      "url": "https://mnki.pl/pl/czesc-2-fajans-z-dekoracja-drukowana",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mnki3",
+      "title": "Część 3: Pierwsza porcelana",
+      "author": null,
+      "year": null,
+      "publisher": "Muzeum Narodowe w Kielcach (цикл «Porcelana ćmielowska w pigułce»)",
+      "url": "https://mnki.pl/pl/czesc-3-pierwsza-porcelana",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mnki4",
+      "title": "Część 4: Kolejny właściciel — Kazimierz Cybulski",
+      "author": null,
+      "year": null,
+      "publisher": "Muzeum Narodowe w Kielcach (цикл «Porcelana ćmielowska w pigułce»)",
+      "url": "https://mnki.pl/pl/czesc-4-kolejny-wlasciciel-kazimierz-cybulski",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mnki5",
+      "title": "Część 5: Fabryka ćmielowska w drugim okresie Druckich Lubeckich",
+      "author": null,
+      "year": null,
+      "publisher": "Muzeum Narodowe w Kielcach (цикл «Porcelana ćmielowska w pigułce»)",
+      "url": "https://mnki.pl/pl/czesc-5-fabryka-cmielowska-w-drugim-okresie-druckich-lubeckich",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mnki6",
+      "title": "Część 6: Porcelana ćmielowska w drugim okresie Druckich Lubeckich",
+      "author": null,
+      "year": null,
+      "publisher": "Muzeum Narodowe w Kielcach (цикл «Porcelana ćmielowska w pigułce»)",
+      "url": "https://mnki.pl/pl/czesc-6-porcelana-cmielowska-w-drugim-okresie-druckich-lubeckich",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mnki7",
+      "title": "Część 7: Fabryka porcelany w Ćmielowie w dwudziestoleciu międzywojennym",
+      "author": null,
+      "year": null,
+      "publisher": "Muzeum Narodowe w Kielcach (цикл «Porcelana ćmielowska w pigułce»)",
+      "url": "https://mnki.pl/pl/czesc-7-fabryka-porcelany-w-cmielowie-w-dwudziestoleciu-miedzywojennym",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mnki9",
+      "title": "Część 9: Wytwórnia porcelany «Świt» Sp. z o.o. w Ćmielowie",
+      "author": null,
+      "year": null,
+      "publisher": "Muzeum Narodowe w Kielcach (цикл «Porcelana ćmielowska w pigułce»)",
+      "url": "https://mnki.pl/pl/czesc-9-wytwornia-porcelany-swit-sp-z-oo-w-cmielowie",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mnki10",
+      "title": "Część 10: Fabryka porcelany w Ćmielowie w czasie II wojny światowej",
+      "author": null,
+      "year": null,
+      "publisher": "Muzeum Narodowe w Kielcach (цикл «Porcelana ćmielowska w pigułce»)",
+      "url": "https://mnki.pl/pl/czesc-10-fabryka-porcelany-w-cmielowie-w-czasie-ii-wojny-swiatowej",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mnki11",
+      "title": "Część 11: Działalność fabryki ćmielowskiej po II wojnie światowej",
+      "author": null,
+      "year": null,
+      "publisher": "Muzeum Narodowe w Kielcach (цикл «Porcelana ćmielowska w pigułce»)",
+      "url": "https://mnki.pl/pl/czesc-11-dzialalnosc-fabryki-cmielowskiej-po-ii-wojnie-swiatowej",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mnki12",
+      "title": "Część 12: Figurki ćmielowskie",
+      "author": null,
+      "year": null,
+      "publisher": "Muzeum Narodowe w Kielcach (цикл «Porcelana ćmielowska w pigułce»)",
+      "url": "https://mnki.pl/pl/czesc-12-figurki-cmielowskie",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "kostuch2019",
+      "title": "Wyroby kamionkowe z Ćmielowa na wystawach przemysłowych w XIX wieku",
+      "author": "Bożena Kostuch (Muzeum Narodowe w Krakowie)",
+      "year": 2019,
+      "publisher": "Kwartalnik Historii Kultury Materialnej 67 (2), s. 259–272; IAE PAN",
+      "url": "https://journals.iaepan.pl/khkm/article/download/2318/2207/4634",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "sniegulska2010",
+      "title": "Ceramika szlachetna regionu świętokrzyskiego. Stan wiedzy i perspektywy badawcze",
+      "author": "Magdalena Śniegulska-Gomuła",
+      "year": 2010,
+      "publisher": "Rocznik Muzeum Narodowego w Kielcach, t. 25, s. 260–271",
+      "url": "https://bazhum.muzhp.pl/media/texts/rocznik-muzeum-narodowego-w-kielcach/2010-tom-25/rocznik_muzeum_narodowego_w_kielcach-r2010-t25-s260-271.pdf",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "graesse",
+      "title": "Führer für Sammler von Porzellan und Fayence, Steinzeug, Steingut usw. (15. Aufl.)",
+      "author": "J. G. Th. Graesse, F. Jaennicke",
+      "year": 1919,
+      "publisher": "Richard Carl Schmidt & Co., Berlin (скан: Internet Archive, fhrerfrsammlervo00grss)",
+      "url": "https://archive.org/details/fhrerfrsammlervo00grss/page/n205",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_vase",
+      "title": "Vase, Cmielow Porcelain Factory, 1950s",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O171730/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_dorota",
+      "title": "Dorota jug, design Lubomir Tomaszewski, 1962 (made 1964)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O10344/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "theoldstuff",
+      "title": "Porcelain and pottery marks — Cmielow marks",
+      "author": null,
+      "year": null,
+      "publisher": "theoldstuff.com",
+      "url": "https://www.theoldstuff.com/en/porcelain-marks/category/47-cmielow-marks",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "porcelanacmielow",
+      "title": "Jak rozpoznać oryginalną porcelanę Ćmielów? Sygnatury",
+      "author": null,
+      "year": null,
+      "publisher": "porcelanacmielow.pl (sklep z porcelaną Ćmielów)",
+      "url": "https://porcelanacmielow.pl/pl/n/Jak-rozpoznac-oryginalna-porcelane-Cmielow/23",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "dzieje",
+      "title": "225 lat fabryki porcelany w Ćmielowie",
+      "author": null,
+      "year": null,
+      "publisher": "dzieje.pl (Muzeum Historii Polski)",
+      "url": "https://dzieje.pl/node/40774",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "katalog2024",
+      "title": "Ćmielów. Katalog 2024",
+      "author": null,
+      "year": 2024,
+      "publisher": "Polskie Fabryki Porcelany „Ćmielów” i „Chodzież” S.A.",
+      "url": "https://porcelana.pl/CMIELOW_katalog2024_small.pdf",
+      "kind": "web",
+      "reliability": "primary"
+    }
+  ],
+  "marks": [
+    {
+      "inscription_text": "ĆMIELÓW (чаще читается CMIELOW)",
+      "inscription_translation_ru": "Цмелув — название местечка",
+      "inscription_translit": "Ćmielów",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Начало — по музею (производство с 1809 года); в статье ежегодника того же музея основание завода отнесено к 1804 году, а сама фабрика ведёт историю от 1790 года. Нижняя граница марки поэтому условна.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "ottisk-cmielow-malakhovskiy",
+      "name_ru": "Оттиск ĆMIELÓW мелкими буквами (фаянс Малаховского)",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1809,
+      "year_to": 1830,
+      "is_approximate": true,
+      "period_text": "1809 — около 1830 года",
+      "confidence": "medium",
+      "placement_ru": "Вдавлен в массу на дне или с оборота изделия, до глазури.",
+      "description_ru": "Самый ранний знак завода: название местечка, выдавленное в сырой фаянсовой массе прописными буквами мелкого кегля. Диакритические знаки при оттиске обычно пропадают, поэтому на предмете чаще читается не ĆMIELÓW, а CMIELOW. Этим знаком помечали тонкостенный желтоватый фаянс времён Яцека Малаховского — посуду в духе Веджвуда с накладными античными сюжетами. Рисунок такого оттиска — простое слово CMIELOW без рамки — приводит и немецкий справочник Грессе 1919 года в таблице польского фаянса. Рядом с оттиском нередко стоят вдавленные цифры или синие линии и цифры, нанесённые кистью.",
+      "dating_ru": "Мелкие, аккуратные буквы полного названия указывают на первые два десятилетия работы фаянсовой фабрики — примерно до 1830 года. Если буквы крупнее или название сокращено до CMIE / CM, предмет, скорее всего, позже. Сам по себе оттиск без формы и декора даёт только широкие рамки.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "mnki1",
+          "locator": "абзац о фаянсе Малаховского",
+          "supports": [
+            "years",
+            "description",
+            "inscription"
+          ],
+          "quote": "Najstarsze naczynia z manufaktury Jacka Małachowskiego sygnowane są napisem \"ĆMIELÓW\" wyciskanym w masie fajansowej"
+        },
+        {
+          "source": "mnki1",
+          "locator": "подпись к фото 2",
+          "supports": [
+            "years"
+          ],
+          "quote": "Znak wyciskany w masie na półmisku fajansowym z lat 1809–1830"
+        },
+        {
+          "source": "mnki1",
+          "locator": "абзац о фаянсе Малаховского, о цифрах",
+          "supports": [
+            "description"
+          ],
+          "quote": "Często marce towarzyszyły wyciskane w masie cyfry lub malowane na niebiesko linie i cyfry."
+        },
+        {
+          "source": "graesse",
+          "locator": "с. 192, «Russische u. polnische Fayencen», Cmielow № 1 (лист скана page/n205)",
+          "supports": [
+            "description"
+          ],
+          "quote": "Cmielow"
+        }
+      ],
+      "verification": "Годы — по одному надёжному источнику (Национальный музей в Кельце: «1809–1830»); у Грессе 1919 рисунок оттиска без дат. Независимого второго источника по годам не найдено."
+    },
+    {
+      "inscription_text": "ĆMIELÓW, ĆMIE, ĆM (на предмете — CMIELOW, CMIE, CM)",
+      "inscription_translation_ru": "Цмелув (полностью или сокращённо)",
+      "inscription_translit": "Ćmielów, Ćmie, Ćm",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Верхнюю границу музей прямо не называет: она следует из того, что оттиски CMIELOW / CMIE описаны в части о Цыбульском, а с 1887 года завод перешёл на гербовые знаки Друцких-Любецких.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "ottisk-cmie-krupnymi-bukvami",
+      "name_ru": "Оттиск крупными буквами, сокращения ĆMIE / ĆM",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1830,
+      "year_to": 1887,
+      "is_approximate": true,
+      "period_text": "около 1830 — 1880-е годы",
+      "confidence": "medium",
+      "placement_ru": "Вдавлен в массу на дне или с оборота; на фарфоре эпохи Цыбульского — рядом с буквами F.P.C.",
+      "description_ru": "Около 1830 года оттиск с названием местечка стал крупнее, а иногда его сокращали до первых букв — ĆMIE или ĆM. Такие оттиски держались долго: их ставили на фаянс с гравюрной печатью середины XIX века (иногда без всякого печатного знака), а при Казимеже Цыбульском — на фарфор вместе с буквами F.P.C. Полным оттиском ĆMIELÓW метили и посуду из каменной массы, которой завод славился в 1860–1880-е годы: в собрании Национального музея в Кракове большинство таких сосудов помечено именно так, иногда с дополнительными вдавленными цифрами.",
+      "dating_ru": "Крупный или сокращённый оттиск без других знаков указывает на время примерно с 1830 года до конца эпохи Цыбульских (1887). Точнее датируют по материалу: фаянс — до 1882 года, фарфор с оттиском — чаще 1863–1887, каменная масса — в основном 1850–1880-е.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "mnki1",
+          "locator": "абзац о фаянсе Малаховского, о 1830 годе",
+          "supports": [
+            "years",
+            "description",
+            "inscription"
+          ],
+          "quote": "Około roku 1830 wyciskane litery były większe, a czasem stosowano skróconą nazwę Ćmie („Cmie”) lub „Ćm” („Cm”)."
+        },
+        {
+          "source": "mnki2",
+          "locator": "абзац о знаках печатного фаянса",
+          "supports": [
+            "description"
+          ],
+          "quote": "Najwcześniej stosowano tylko wycisk z nazwą miejscowości, mniejszy lub większy, czy też tylko jej część „ĆMIE”."
+        },
+        {
+          "source": "mnki4",
+          "locator": "абзац о знаках эпохи Цыбульского",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Jednocześnie z nimi stosowano wyciskane w masie napisy CMIELOW lub CMIE."
+        },
+        {
+          "source": "kostuch2019",
+          "locator": "с. 264, примечание 37",
+          "supports": [
+            "description"
+          ],
+          "quote": "Większość naczyń z muzealnej kolekcji sygnowana jest wyciskiem ĆMIELÓW"
+        }
+      ],
+      "verification": "Годы — по одному музею (Кельце, части 1 и 4); статья Б. Костух подтверждает оттиск ĆMIELÓW на каменной массе XIX века, без точных лет марки."
+    },
+    {
+      "inscription_text": "ĆMIELÓW / CMIELÓW / CMIELOW",
+      "inscription_translation_ru": "Цмелув",
+      "inscription_translit": "Ćmielów",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Нижняя граница — по счёту 1849–1850 годов, на который ссылается музей как на дату введения печати; изделия с такими знаками музей датирует «около 1850» и «1850–1860».",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "pechatnye-znaki-fayansa-s-banderolyu",
+      "name_ru": "Печатные знаки фаянса: лента CMIELÓW в венке, картуше, с птицей или якорем",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "blue",
+        "black"
+      ],
+      "motifs": [
+        "wreath",
+        "flower",
+        "bird",
+        "anchor"
+      ],
+      "year_from": 1849,
+      "year_to": 1882,
+      "is_approximate": true,
+      "period_text": "около 1850 — 1882 год",
+      "confidence": "medium",
+      "placement_ru": "Напечатан на дне фаянсового изделия той же гравюрной доской, что и декор; иногда рядом оттиск названия.",
+      "description_ru": "Когда в Цмелуве около 1850 года начали украшать фаянс гравюрной печатью, появились и печатные марки, гравированные на тех же медных досках. Музей в Кельце выделяет пять типов, все синие или чёрные: название в полукруге из двух перекрещённых веточек; надпись на свёрнутой ленте на фоне букета; лента в рокайльном картуше из завитков; птица с распростёртыми крыльями и лентой на груди; лента на фоне скрещённых якоря и кадуцея с крылатой шапкой Меркурия. Вариант с лентой в рокайльном картуше нарисован у Грессе (1919) — это второй знак Цмелува в его таблице.",
+      "dating_ru": "Печатный знак с лентой означает фаянс с гравюрным декором — от введения печати (счёт 1849–1850 годов) до 1882 года, когда завод отказался от фаянса. Цыбульский эти знаки не менял, поэтому тип знака внутри этих рамок не уточняет дату.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "mnki2",
+          "locator": "второй абзац, о введении печати",
+          "supports": [
+            "years"
+          ],
+          "quote": "Datę jej wprowadzenia precyzuje rachunek z Archiwum Szczuczyńskiego z lat 1849–1850"
+        },
+        {
+          "source": "mnki2",
+          "locator": "список типов печатных знаков",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Sygnatury drukowane na fajansach wykonywano podobnie jak ich dekoracje – za pomocą rytych płytek."
+        },
+        {
+          "source": "mnki2",
+          "locator": "тип 4",
+          "supports": [
+            "description"
+          ],
+          "quote": "typ 4 – znak niebieski lub czarny: ptak o rozpostartych skrzydłach z banderolą na wysokości piersi, na której napis CMIELÓW"
+        },
+        {
+          "source": "mnki2",
+          "locator": "тип 5",
+          "supports": [
+            "description"
+          ],
+          "quote": "typ 5 – znak niebieski: na zwiniętej banderoli na tle skrzyżowanych kotwicy i kaduceusza oraz czapki Merkurego ze skrzydełkami – napis CMIELOW."
+        },
+        {
+          "source": "mnki4",
+          "locator": "абзац о знаках эпохи Цыбульского",
+          "supports": [
+            "years"
+          ],
+          "quote": "Cybulski utrzymał natomiast znaki stosowane na fajansach z dekoracją drukowaną, które nie zmieniły się do 1882 roku."
+        },
+        {
+          "source": "mnki5",
+          "locator": "первый абзац",
+          "supports": [
+            "years"
+          ],
+          "quote": "Za to w 1882 roku wytwórnia ćmielowska całkowicie zrezygnowała z produkcji naczyń fajansowych."
+        },
+        {
+          "source": "graesse",
+          "locator": "с. 192, Cmielow № 2 (лист скана page/n205)",
+          "supports": [
+            "description"
+          ],
+          "quote": "Russische u. polnische Fayencen"
+        }
+      ],
+      "verification": "Годы — по одному музею (Кельце, части 2, 4, 5); Грессе 1919 рисует вариант с картушем без дат."
+    },
+    {
+      "inscription_text": "CPM",
+      "inscription_translation_ru": "монограмма завода; музей связывает её с берлинскими марками",
+      "inscription_translit": null,
+      "fakes_ru": null,
+      "confusions_ru": "Музей подчёркивает, что знак подражает берлинским маркам, поэтому его стоит сверять с марками берлинских мануфактур, прежде всего с буквами KPM.",
+      "notes_ru": "Тот же период 1838–1863 приводит сайт porcelanacmielow.pl со ссылкой на «материалы производителя»; это, по-видимому, пересказ того же источника, а не независимое подтверждение.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "cpm-s-vertikalnoy-chertoy",
+      "name_ru": "CPM с вертикальной чертой кобальтом",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1838,
+      "year_to": 1863,
+      "is_approximate": false,
+      "period_text": "1838–1863",
+      "confidence": "medium",
+      "placement_ru": "На дне фарфорового изделия, кобальтом под глазурью.",
+      "description_ru": "Одна из двух марок первого цмелувского фарфора, сделанного при директоре Габриэле Вайсе. Это буквы CPM кобальтом с вертикальной чертой; по словам Национального музея в Кельце, знак сознательно отсылает к маркам берлинской мануфактуры. Ранний фарфор Цмелува толстостенный, масса не всегда хорошо очищена, формы ваз повторяют фаянсовые, а многодельные кабаре изображают раковины и листья; на тарелках встречается мелкий россыпной букет васильков, известный по другим европейским мануфактурам.",
+      "dating_ru": "Марка указывает на первую четверть века цмелувского фарфора — 1838–1863 годы, до прихода Цыбульского. Изделия с ней музей датирует 1839–1850 и 1839–1863 годами.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "mnki3",
+          "locator": "последний абзац",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Najstarsze naczynia porcelanowe z lat 1838–1863 znaczono kobaltową sygnaturą CPM z pionową kreską, nawiązującą do oznaczeń berlińskich"
+        },
+        {
+          "source": "mnki3",
+          "locator": "первый абзац",
+          "supports": [
+            "description"
+          ],
+          "quote": "Pierwsze naczynia były jeszcze niedoskonałe, grubościenne, wykonane z nie zawsze dobrze oczyszczonej masy."
+        },
+        {
+          "source": "porcelanacmielow",
+          "locator": "раздел о XIX веке",
+          "supports": [
+            "years"
+          ],
+          "quote": "W materiałach historycznych producenta opisano stosowanie w latach 1838–1863 kobaltowych oznaczeń CPM i FPC pod mitrą książęcą."
+        }
+      ],
+      "verification": "Годы 1838–1863 — Национальный музей в Кельце; porcelanacmielow.pl повторяет те же годы (вероятно, из того же источника)."
+    },
+    {
+      "inscription_text": "FPC",
+      "inscription_translation_ru": "Fabryka Porcelany Ćmielów — Фарфоровая фабрика Цмелув",
+      "inscription_translit": "Fabryka Porcelany Ćmielów",
+      "fakes_ru": null,
+      "confusions_ru": "Легко спутать с маркой F.P.C. времён Цыбульского — у той нет митры.",
+      "notes_ru": "Тот же период приводит porcelanacmielow.pl со ссылкой на «материалы производителя» — по-видимому, тот же источник, а не независимый.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "fpc-pod-knyazheskoy-mitroy",
+      "name_ru": "F P C под княжеской митрой кобальтом",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1838,
+      "year_to": 1863,
+      "is_approximate": false,
+      "period_text": "1838–1863",
+      "confidence": "medium",
+      "placement_ru": "На дне фарфорового изделия, кобальтом.",
+      "description_ru": "Вторая марка раннего фарфора: инициалы FPC — Fabryka Porcelany Ćmielów — кобальтом, над ними княжеская митра. В эти годы заводом владели Тереза Сципион дель Кампо, затем её дочь, княгиня Друцкая-Любецкая, а с 1856 года — князь Александр Друцкий-Любецкий. От поздней марки Цыбульского с теми же буквами эта отличается именно короной-митрой над инициалами.",
+      "dating_ru": "Инициалы под митрой — фарфор 1838–1863 годов. Те же буквы без митры, чёрные или синие, а также вдавленные F.P.C. — уже эпоха Цыбульского, 1863–1887.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "mnki3",
+          "locator": "последний абзац",
+          "supports": [
+            "years",
+            "description",
+            "inscription"
+          ],
+          "quote": "kobaltowymi literami FPC (Fabryka Porcelany Ćmielów) pod mitrą książęcą"
+        },
+        {
+          "source": "mnki4",
+          "locator": "абзац о знаках эпохи Цыбульского",
+          "supports": [
+            "description"
+          ],
+          "quote": "Te same litery stosowano w sygnaturach malowanych podszkliwnie tak jak w okresie wcześniejszym, lecz bez korony."
+        },
+        {
+          "source": "porcelanacmielow",
+          "locator": "раздел о XIX веке",
+          "supports": [
+            "years"
+          ],
+          "quote": "W materiałach historycznych producenta opisano stosowanie w latach 1838–1863 kobaltowych oznaczeń CPM i FPC pod mitrą książęcą."
+        }
+      ],
+      "verification": "Годы — Национальный музей в Кельце; porcelanacmielow.pl повторяет 1838–1863 (вероятно, по тому же источнику)."
+    },
+    {
+      "inscription_text": "F.P.C.",
+      "inscription_translation_ru": "Fabryka Porcelany Ćmielów — Фарфоровая фабрика Цмелув",
+      "inscription_translit": "Fabryka Porcelany Ćmielów",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Купля завода Цыбульским датирована музеем «не позднее 1873 года», а в 1863 году он стал компаньоном арендатора; нижняя граница марки поэтому условна. Верхняя — продажа завода Друцкому-Любецкому в июле 1887 года.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "fpc-ottisk-cybulski",
+      "name_ru": "Оттиск F.P.C. (эпоха Цыбульского)",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1863,
+      "year_to": 1887,
+      "is_approximate": true,
+      "period_text": "1863–1887",
+      "confidence": "medium",
+      "placement_ru": "Вдавлен в массу на дне фарфорового изделия; бывает рядом с оттиском CMIELOW или CMIE.",
+      "description_ru": "При Казимеже Цыбульском, который с 1863 года вёл завод вместе с Погожельским, а затем купил его, фарфор метили буквами F.P.C., вдавленными в массу до обжига. Рядом нередко стоит оттиск названия CMIELOW или CMIE. На аптечных фарфоровых банках 1870–1880-х годов к вдавленным буквам F.P.C. добавлялся оттиск орла. Это время расцвета неорококо: сервизы с рельефными картушами, гербами и инициалами, бисквитные вазы с портретами.",
+      "dating_ru": "Вдавленные F.P.C. — фарфор 1863–1887 годов. Если рядом оттиск орла, это, скорее всего, аптечная посуда 1870–1887 годов. Расписные буквы F.P.C. под митрой означают более ранний период (до 1863).",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "mnki4",
+          "locator": "абзац о знаках эпохи Цыбульского",
+          "supports": [
+            "years",
+            "description",
+            "inscription"
+          ],
+          "quote": "Porcelana z czasów Cybulskiego była znaczona wyciskanymi w masie literami F.P.C. (Fabryka Porcelany Ćmielów)."
+        },
+        {
+          "source": "mnki4",
+          "locator": "абзац о знаках, аптечные банки",
+          "supports": [
+            "description"
+          ],
+          "quote": "Na puszkach aptecznych z lat 1870–1887 pojawiają się wyciski F.P.C i orzeł."
+        },
+        {
+          "source": "mnki5",
+          "locator": "первый абзац",
+          "supports": [
+            "years"
+          ],
+          "quote": "sprzedali fabrykę ćmielowską w lipcu tego samego roku Aleksandrowi ks. Druckiemu Lubeckiemu"
+        }
+      ],
+      "verification": "Годы — по Национальному музею в Кельце (части 4 и 5: изделия 1863–1887, продажа завода в 1887 году); второго независимого источника не найдено."
+    },
+    {
+      "inscription_text": "F.P.C.",
+      "inscription_translation_ru": "Fabryka Porcelany Ćmielów — Фарфоровая фабрика Цмелув",
+      "inscription_translit": "Fabryka Porcelany Ćmielów",
+      "fakes_ru": null,
+      "confusions_ru": "Ранняя марка FPC под митрой (1838–1863).",
+      "notes_ru": null,
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "fpc-bez-mitry-cybulski",
+      "name_ru": "F.P.C. без митры, чёрным или синим (эпоха Цыбульского)",
+      "mark_type": "underglaze",
+      "colors": [
+        "black",
+        "blue"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1863,
+      "year_to": 1887,
+      "is_approximate": true,
+      "period_text": "1863–1887",
+      "confidence": "medium",
+      "placement_ru": "На дне, расписан под глазурью.",
+      "description_ru": "Расписной вариант марки Цыбульского: те же инициалы F.P.C., что и в ранний период, но уже без княжеской митры над ними. Цвет — чёрный или синий; наносили его под глазурь, как и раньше. Нередко на том же предмете есть и оттиск названия CMIELOW или CMIE. Отличие от ранней марки 1838–1863 годов только в отсутствии короны-митры, поэтому смотреть нужно внимательно: стёртая или слабо прописанная митра может создать ложное впечатление.",
+      "dating_ru": "Буквы F.P.C. без митры — фарфор 1863–1887 годов, когда заводом владел (сначала как арендатор-компаньон) Казимеж Цыбульский и его сыновья.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "mnki4",
+          "locator": "абзац о знаках эпохи Цыбульского",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Te same litery stosowano w sygnaturach malowanych podszkliwnie tak jak w okresie wcześniejszym, lecz bez korony. Litery występowały w kolorze czarnym i niebieskim."
+        }
+      ],
+      "verification": "Годы и цвет — по одному музею (Кельце, часть 4); вторым источником не подтверждено."
+    },
+    {
+      "inscription_text": "CMIELOW (не всегда)",
+      "inscription_translation_ru": "Цмелув",
+      "inscription_translit": "Ćmielów",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Музей в Кельце даёт 1887–1900; theoldstuff.com относит гербовые марки Друцких-Любецких к 1888–1920 годам, не разделяя упрощённый меч и печатный герб. Музей точнее (датированные предметы собрания), поэтому годы взяты по нему, а достоверность понижена из-за расхождения.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "mech-s-chetyrmya-polumesyacami",
+      "name_ru": "Меч с четырьмя полумесяцами (упрощённый герб Друцк)",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt",
+        "brown",
+        "red"
+      ],
+      "motifs": [],
+      "year_from": 1887,
+      "year_to": 1900,
+      "is_approximate": false,
+      "period_text": "1887–1900",
+      "confidence": "low",
+      "placement_ru": "На дне; чаще расписан кобальтом, реже вдавлен в массу.",
+      "description_ru": "Когда в 1887 году завод вернулся к князьям Друцким-Любецким, марками стал их родовой герб Друцк. До 1900 года его давали в упрощённом виде: меч, у рукояти которого четыре полумесяца. Знак чаще всего расписан кобальтом, бывает коричневым и киноварно-красным, изредка вдавлен в массу. Иногда под синим мечом полукругом идёт киноварная надпись CMIELOW; другой вариант — схематичный киноварный меч с надписью CMIELOW в полукруге. В собрании Кельце есть предметы с этой маркой, уже украшенные деколью.",
+      "dating_ru": "Меч с полумесяцами без митры и без букв DL — фарфор 1887–1900 годов. Печатный герб под митрой с буквами D и L по сторонам — после 1900 года.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "mnki5",
+          "locator": "абзац о знаках второго периода Друцких-Любецких",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "W latach 1887–1900 był to uproszczony znak miecza z czterema półksiężycami przy rękojeści – brązowy, cynobrowy, częściej malowany kobaltem, rzadziej wyciskany w masie"
+        },
+        {
+          "source": "mnki5",
+          "locator": "тот же абзац, вариант с надписью",
+          "supports": [
+            "description"
+          ],
+          "quote": "Kolejnym stosowanym w tym czasie znakiem był schematycznie ujęty cynobrowy miecz z napisem CMIELOW w półkolu."
+        },
+        {
+          "source": "mnki6",
+          "locator": "абзац о деколи",
+          "supports": [
+            "description"
+          ],
+          "quote": "sygnowane kobaltowym uproszczonym herbem Druckich Lubeckich w postaci miecza z czterema półksiężycami przy rękojeści, stosowanym w latach 1887–1900"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "подпись «Drucki-Lubecki family Cmielow mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "1888 - 1920 Cmielow mark."
+        }
+      ],
+      "verification": "Музей в Кельце: 1887–1900 (две части цикла); theoldstuff.com: 1888–1920 для гербовых марок в целом — расхождение по верхней границе."
+    },
+    {
+      "inscription_text": "D L; CMIELOW",
+      "inscription_translation_ru": "Druccy-Lubeccy (Друцкие-Любецкие); Цмелув",
+      "inscription_translit": "Druccy-Lubeccy; Ćmielów",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Верхняя граница условна: музей датирует предметы 1900–1914 и пишет, что война прервала работу, а производство возобновили только в 1920 году уже новые владельцы. theoldstuff.com и PIFOUS (nia.org) говорят о гербовой марке до продажи 1920 года.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "gerb-druck-pod-mitroy-dl",
+      "name_ru": "Герб Друцк под княжеской митрой с буквами D L",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "blue",
+        "brown",
+        "green",
+        "red",
+        "gold"
+      ],
+      "motifs": [
+        "shield",
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1900,
+      "year_to": 1914,
+      "is_approximate": true,
+      "period_text": "после 1900 года — до Первой мировой войны",
+      "confidence": "low",
+      "placement_ru": "Напечатан на дне.",
+      "description_ru": "После 1900 года упрощённый меч сменился печатным гербом: щит Друцк под княжеской митрой, по сторонам — буквы D и L (Друцкие-Любецкие), под гербом полукругом часто подписано CMIELOW. Печатали синим разных оттенков, коричневым, зелёным и красным. Есть и парадный вариант — герб красной краской на золотом щите под митрой с буквами D и L. Это время, когда завод под руководством французских мастеров выпускал тонкий просвечивающий фарфор с пастельной деколью, сервизы «Рококо», «Фестон», а также немногочисленные модели в духе модерна.",
+      "dating_ru": "Печатный герб с буквами DL указывает на фарфор после 1900 года. Музей датирует такие предметы 1900–1914 годами; во время Первой мировой войны завод стоял, а в 1920 году перешёл к новому владельцу, и марка сменилась треугольником с буквой Ć.",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "mnki5",
+          "locator": "абзац о знаках после 1900 года",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Po 1900 roku wprowadzono znak drukowany w różnych odcieniach niebieskiego, brązowego, zielonego i czerwonego skomponowany z herbu Druck pod mitrą książęcą z literami DL po bokach"
+        },
+        {
+          "source": "mnki5",
+          "locator": "тот же абзац, вариант на золотом щите",
+          "supports": [
+            "description"
+          ],
+          "quote": "Stosowano również drukowany czerwoną farbą na złotej tarczy herb Druck pod mitrą książęcą z literami D i L po bokach."
+        },
+        {
+          "source": "mnki5",
+          "locator": "подпись к фото знака",
+          "supports": [
+            "years"
+          ],
+          "quote": "Znak na talerzu z serwisu obiadowego książąt Druckich Lubeckich z lat 1900-1914"
+        },
+        {
+          "source": "mnki7",
+          "locator": "первый абзац",
+          "supports": [
+            "years"
+          ],
+          "quote": "I wojna światowa przerwała działalność zakładu, fabryka ruszyła ponownie dopiero w 1920 roku."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "подпись «Drucki-Lubecki family Cmielow mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "1888 - 1920 Cmielow mark."
+        }
+      ],
+      "verification": "Начало (после 1900) — музей в Кельце; конец: музей — предметы 1900–1914, theoldstuff.com — до 1920 года. Источники расходятся в верхней границе."
+    },
+    {
+      "inscription_text": "POLSKA FABRYKA PORCELANY / W ĆMIELOWIE",
+      "inscription_translation_ru": "Польская фарфоровая фабрика в Цмелуве",
+      "inscription_translit": "Polska Fabryka Porcelany w Ćmielowie",
+      "fakes_ru": null,
+      "confusions_ru": "С 1924 года синий треугольник с Ć ставили и на фабрике в Ходзеже, которая принадлежала тому же обществу: треугольник сам по себе не доказывает, что предмет сделан в Цмелуве.",
+      "notes_ru": "Музей: межвоенный знак без лет для отдельных типов; theoldstuff.com: «used after 1930». Нижняя граница 1920 — по возобновлению производства новыми владельцами.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "treugolnik-polska-fabryka-porcelany",
+      "name_ru": "Ć в треугольнике с надписью POLSKA FABRYKA PORCELANY W ĆMIELOWIE",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "blue",
+        "black"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1920,
+      "year_to": 1939,
+      "is_approximate": true,
+      "period_text": "межвоенные годы",
+      "confidence": "low",
+      "placement_ru": "Напечатан поверх глазури на дне; рядом часто красный номер рисунка.",
+      "description_ru": "В межвоенные годы новый владелец завода, акционерное общество, ввёл товарный знак — треугольник с буквой Ć посередине. По словам Национального музея в Кельце, это отсылка к знаменитому корецкому фарфору, который метили Оком Провидения в треугольнике. В этом варианте над треугольником дугой идёт надпись POLSKA FABRYKA PORCELANY, а под ним — W ĆMIELOWIE. Цвет синий или чёрный. Рядом часто стоят написанные от руки киноварные номера рисунка и отдельные цифры на предметах сервиза.",
+      "dating_ru": "Знак указывает на 1920–1939 годы. Сайт theoldstuff.com относит именно этот вариант ко времени после 1930 года; музей точных лет для отдельных типов треугольника не даёт.",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "mnki7",
+          "locator": "абзац о межвоенных знаках",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "W dwudziestoleciu międzywojennym wprowadzono nowy znak towarowy, a był nim trójkąt z literą Ć pośrodku, stanowiący nawiązanie do świetnych tradycji porcelany koreckiej, znaczonej symbolem Oka Opatrzności."
+        },
+        {
+          "source": "mnki7",
+          "locator": "тип 1",
+          "supports": [
+            "description",
+            "inscription"
+          ],
+          "quote": "typ 1 – znak niebieski lub czarny: Ć w trójkącie, nad nim po łuku napis: POLSKA FABRYKA PORCELANY, poniżej: W / ĆMIELOWIE;"
+        },
+        {
+          "source": "mnki7",
+          "locator": "о знаке в Ходзеже",
+          "supports": [
+            "description"
+          ],
+          "quote": "W Chodzieży, od roku 1924, wprowadzono również znak trójkąta z literą Ć w środku w kolorze niebieskim."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "подпись «Polska Fabryka Porcelany mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Polska Fabryka Porcelany w Ćmielowie mark used after 1930"
+        }
+      ],
+      "verification": "Музей в Кельце — межвоенный период без лет по типам; theoldstuff.com — после 1930 года. Источники не противоречат, но и не совпадают по началу."
+    },
+    {
+      "inscription_text": "ĆMIELÓW; SPECJALNY GATUNEK; RĘCZNIE MALOWANE",
+      "inscription_translation_ru": "Цмелув; особый сорт; расписано вручную",
+      "inscription_translit": "Ćmielów; specjalny gatunek; ręcznie malowane",
+      "fakes_ru": null,
+      "confusions_ru": "Синий треугольник с Ć с 1924 года ставили и в Ходзеже; послевоенный знак того же рисунка (с 1945 года) отличается надписью MADE IN POLAND.",
+      "notes_ru": "Музей не даёт лет для отдельных типов; theoldstuff.com — «used after 1930» для варианта SPECJALNY GATUNEK и «used from 1930» для F. w Ćmielowie.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "treugolnik-cmielow-specjalny-gatunek",
+      "name_ru": "Ć в треугольнике и ĆMIELÓW (с пометками SPECJALNY GATUNEK, RĘCZNIE MALOWANE)",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "blue",
+        "black",
+        "green"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1920,
+      "year_to": 1939,
+      "is_approximate": true,
+      "period_text": "межвоенные годы",
+      "confidence": "low",
+      "placement_ru": "Напечатан поверх глазури на дне.",
+      "description_ru": "Самый простой межвоенный вариант: треугольник с буквой Ć, под ним одно слово ĆMIELÓW. Печатали синим, чёрным или зелёным. Именно с этим типом музей связывает дополнительные пометки SPECJALNY GATUNEK («особый сорт») и RĘCZNIE MALOWANE («расписано вручную»). Музей перечисляет и несколько редких разновидностей того же времени: WYTWÓRNIA / ĆMIELÓW по сторонам треугольника (чёрный), F. w ĆMIELOWIE под треугольником (зелёный), w ĆMIELOWIE (киноварь).",
+      "dating_ru": "Межвоенный фарфор, 1920–1939 годы. theoldstuff.com датирует пометку SPECJALNY GATUNEK временем после 1930 года. Послевоенный знак отличается добавкой MADE IN POLAND под названием.",
+      "sort_order": 110,
+      "sources": [
+        {
+          "source": "mnki7",
+          "locator": "тип 2",
+          "supports": [
+            "description",
+            "inscription"
+          ],
+          "quote": "typ 2 – znak niebieski, czarny lub zielony: Ć w trójkącie, poniżej: ĆMIELÓW;"
+        },
+        {
+          "source": "mnki7",
+          "locator": "о дополнительных надписях",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "SPECJALNY GATUNEK (przy typie 2), RĘCZNIE MALOWANE (przy typie 2)"
+        },
+        {
+          "source": "mnki7",
+          "locator": "тип 5",
+          "supports": [
+            "description"
+          ],
+          "quote": "typ 5 – znak zielony: Ć w trójkącie, poniżej: F. w ĆMIELOWIE"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "подпись «Specjalny gatunek Cmielow mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Specjalny Gatunek Cmielow mark used after 1930"
+        }
+      ],
+      "verification": "Музей в Кельце — межвоенный период; theoldstuff.com — после 1930 года для варианта с SPECJALNY GATUNEK."
+    },
+    {
+      "inscription_text": "FABRYKA PORCELANY / i / WYROB. CERAM. / S.A. w ĆMIELOWIE; MADE IN POLAND",
+      "inscription_translation_ru": "Фабрика фарфора и керамических изделий, акционерное общество, в Цмелуве; сделано в Польше",
+      "inscription_translit": "Fabryka Porcelany i Wyrobów Ceramicznych S.A. w Ćmielowie",
+      "fakes_ru": null,
+      "confusions_ru": "Послевоенный треугольник с MADE IN POLAND — без названия акционерного общества и без S.A.",
+      "notes_ru": "Нижняя граница выведена из даты создания общества (начало 1921 года, по музею); прямой даты введения этого типа знака музей не даёт.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "treugolnik-fabryka-porcelany-i-wyrob-ceram-sa",
+      "name_ru": "Ć в треугольнике: FABRYKA PORCELANY I WYROB. CERAM. S.A. W ĆMIELOWIE",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "black",
+        "red"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1921,
+      "year_to": 1939,
+      "is_approximate": true,
+      "period_text": "1921–1939",
+      "confidence": "medium",
+      "placement_ru": "Напечатан поверх глазури на дне; на экспортном фарфоре с добавкой MADE IN POLAND.",
+      "description_ru": "Вариант треугольника с полным названием акционерного общества: по сторонам треугольника с буквой Ć написано FABRYKA PORCELANY / i / WYROB. CERAM., под ним — S.A. w ĆMIELOWIE. Цвет чёрный или киноварный. Только с этим типом музей отмечает надпись MADE IN POLAND — в 1930-е годы завод много вывозил, в том числе в Нидерланды, Турцию, Египет, Палестину и США. Название общества «Fabryka Porcelany i Wyrobów Ceramicznych w Ćmielowie» существовало с 1921 года и сохранилось после реорганизации при Станиславе Буртане.",
+      "dating_ru": "Надпись S.A. (spółka akcyjna) и полное название общества указывают на 1921–1939 годы. Если рядом MADE IN POLAND, это, вероятнее всего, экспортная партия 1930-х.",
+      "sort_order": 120,
+      "sources": [
+        {
+          "source": "mnki7",
+          "locator": "тип 3",
+          "supports": [
+            "description",
+            "inscription"
+          ],
+          "quote": "typ 3 – znak czarny lub cynobrowy: Ć w trójkącie, na jego bokach: FABRYKA PORCELANY / i / WYROB. CERAM., poniżej: S.A. w ĆMIELOWIE;"
+        },
+        {
+          "source": "mnki7",
+          "locator": "о дополнительных надписях",
+          "supports": [
+            "description"
+          ],
+          "quote": "MADE IN POLAND (przy typie 3)"
+        },
+        {
+          "source": "mnki7",
+          "locator": "первый абзац",
+          "supports": [
+            "years"
+          ],
+          "quote": "Na początku 1921 roku została utworzona spółka akcyjna „Fabryka Porcelany i Wyrobów Ceramicznych w Ćmielowie”"
+        },
+        {
+          "source": "mnki7",
+          "locator": "о новой спółке Буртана",
+          "supports": [
+            "years"
+          ],
+          "quote": "Po utworzeniu nowej spółki utrzymano dotychczasową nazwę zakładu i znaki produkcyjne"
+        }
+      ],
+      "verification": "Годы — по одному музею (Кельце, часть 7): название общества с 1921 года, знак — межвоенный."
+    },
+    {
+      "inscription_text": "Ć; иногда ĆMIELÓW",
+      "inscription_translation_ru": "Цмелув",
+      "inscription_translit": "Ćmielów",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Музей: «на изделиях 1930-х годов»; theoldstuff.com: «Cmielow impressed 1920s, 1930s mark» — расширяет на 1920-е. Взяты годы музея, достоверность понижена.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "treugolnik-ottisk-v-masse",
+      "name_ru": "Вдавленный треугольник с Ć (тонкостенный фарфор 1930-х)",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1930,
+      "year_to": 1939,
+      "is_approximate": true,
+      "period_text": "1930-е годы",
+      "confidence": "low",
+      "placement_ru": "Вдавлен в массу на дне; на тонкостенной посуде просвечивает.",
+      "description_ru": "Кроме печатных марок, на межвоенном фарфоре встречается треугольник с буквой Ć, вдавленный в массу, — один или с надписью ĆMIELÓW под ним. На тонкостенных изделиях такой оттиск виден на просвет. Рядом могут быть вдавленные линии с точками, стрелки и зигзаги — технические отметки. Национальный музей в Кельце связывает такие оттиски с изделиями 1930-х годов, временем лучших ар-деко-сервизов завода («Кула», «Плоский», «Каприз» по проектам Богдана Вендорфа).",
+      "dating_ru": "Вдавленный треугольник с Ć указывает прежде всего на 1930-е годы; на послевоенных изделиях источники такой оттиск не описывают.",
+      "sort_order": 130,
+      "sources": [
+        {
+          "source": "mnki7",
+          "locator": "абзац о вдавленных знаках",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Na wyrobach z lat trzydziestych często występuje wyciśnięte w masie Ć w trójkącie lub Ć w trójkącie i pod nim napis ĆMIELÓW."
+        },
+        {
+          "source": "mnki7",
+          "locator": "тот же абзац",
+          "supports": [
+            "description"
+          ],
+          "quote": "Na cienkościennych naczyniach są one zupełnie przeświecające."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "подпись «Cmielow impressed mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Cmielow impressed 1920s, 1930s mark."
+        }
+      ],
+      "verification": "Музей в Кельце — 1930-е; theoldstuff.com — 1920–1930-е. Расхождение по началу."
+    },
+    {
+      "inscription_text": "ĆMIELÓW / MADE IN POLAND",
+      "inscription_translation_ru": "Цмелув / сделано в Польше",
+      "inscription_translit": "Ćmielów",
+      "fakes_ru": null,
+      "confusions_ru": "Межвоенные треугольники без MADE IN POLAND (кроме экспортного варианта с S.A. w ĆMIELOWIE); марка Ходзежа с тем же треугольником.",
+      "notes_ru": "Музей в Кельце — «с 1945 года»; theoldstuff.com — «used after 1947» для зелёного варианта; V&A — предметы 1950-х и 1964 года. Конец употребления источники не называют.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "treugolnik-cmielow-made-in-poland",
+      "name_ru": "Ć в треугольнике и ĆMIELÓW MADE IN POLAND (после 1945 года)",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "blue",
+        "green",
+        "brown",
+        "gray"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "year_from": 1945,
+      "year_to": null,
+      "is_approximate": true,
+      "period_text": "с 1945 года (ПНР)",
+      "confidence": "high",
+      "placement_ru": "Напечатан на дне; на фигурках — на нижней стороне, рядом рукописный чёрный номер модели и росписи.",
+      "description_ru": "После войны завод сохранил старый знак — треугольник с буквой Ć — и печатал его синим, зелёным или коричневым; под ним идут слова ĆMIELÓW и MADE IN POLAND. Именно такой знак стоит на вазах 1950-х годов и на сервизе «Дорота» Любомира Томашевского (проект 1962 года) в собрании Музея Виктории и Альберта: там он описан как зелёный или серый. На знаменитых фигурках 1955–1965 годов по моделям Института промышленного дизайна рядом с маркой завода часто стоит написанный от руки чёрный номер модели и росписи.",
+      "dating_ru": "Треугольник с ĆMIELÓW и MADE IN POLAND — послевоенная продукция, с 1945 года; для 1950–1960-х годов это основной знак. Точнее датируют по модели: фигурки проектировали в 1955–1965 годах, у сервизов известен год проекта.",
+      "sort_order": 140,
+      "sources": [
+        {
+          "source": "mnki11",
+          "locator": "предпоследний абзац",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Od roku 1945 fabryka sygnowała swoje wyroby dawnym znakiem trójkąta z literą Ć w środku, drukowanym w kolorach niebieskim, zielonym i brązowym."
+        },
+        {
+          "source": "vam_vase",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'CMIELOW....POLAND'"
+        },
+        {
+          "source": "vam_dorota",
+          "locator": "Marks and inscriptions (изготовлено 1964)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'C' within a triangle and 'Cmielow Made in Poland'"
+        },
+        {
+          "source": "mnki12",
+          "locator": "подпись к фото марки",
+          "supports": [
+            "description"
+          ],
+          "quote": "Ręcznie pisanym czarnym numerem oznaczono numer wzoru oraz dekoracji"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "подпись «Sygnatura Cmielow Made in Poland»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Used after 1947"
+        }
+      ],
+      "verification": "Музей в Кельце (с 1945) и V&A (предметы 1950-х и 1964 года с этой маркой) согласны; theoldstuff.com — «после 1947»."
+    },
+    {
+      "inscription_text": "1790; ĆMIELÓW",
+      "inscription_translation_ru": "1790 — год, от которого завод ведёт историю; Цмелув",
+      "inscription_translit": "Ćmielów",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Год введения совпадает у музея в Кельце и theoldstuff.com («used from 1979»).",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "gerb-s-treugolnikom-i-datoy-1790",
+      "name_ru": "Трёхцветный герб с треугольником Ć и датой 1790 (знак стилевых изделий)",
+      "mark_type": "overglaze_print",
+      "colors": [
+        "cobalt",
+        "purple",
+        "green"
+      ],
+      "motifs": [
+        "shield",
+        "crown"
+      ],
+      "year_from": 1979,
+      "year_to": null,
+      "is_approximate": false,
+      "period_text": "с 1979 года",
+      "confidence": "high",
+      "placement_ru": "Напечатан на дне изделий «стилевой» линии.",
+      "description_ru": "В 1979 году для стилевых (исторических) серий ввели новый фирменный знак, разработанный Збигневом Стадницким, соавтором монографии о заводе. Он трёхцветный — кобальт, пурпур и хромовая зелень: гербовый щит под короной, вдоль щита свисают листья аканта, на щите треугольник с буквой Ć и под ним дата 1790, ниже полукругом надпись ĆMIELÓW. Дата 1790 — заявленный год основания, который сами исследователи считают спорным; к возрасту конкретного предмета она отношения не имеет.",
+      "dating_ru": "Цветной герб с датой 1790 — изделие не ранее 1979 года. Дата на знаке — не дата изготовления.",
+      "sort_order": 150,
+      "sources": [
+        {
+          "source": "mnki11",
+          "locator": "предпоследний абзац",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Od roku 1979 wprowadzono nowy znak firmowy dla wyrobów stylowych, opracowany przez Zbigniewa Stadnickiego, drukowany, trójkolorowy (kobalt, purpura, chrom)"
+        },
+        {
+          "source": "mnki11",
+          "locator": "тот же абзац",
+          "supports": [
+            "description",
+            "inscription"
+          ],
+          "quote": "na której umieszczono trójkąt z literą Ć w środku i datą 1790 pod nim; poniżej półkolem napis ĆMIELÓW."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "подпись «Cmielow 1790 mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Cmielow 1790 colorful mark used from 1979."
+        }
+      ],
+      "verification": "Год введения 1979 — Национальный музей в Кельце и theoldstuff.com согласны."
+    }
+  ],
+  "commons_candidates": []
+}
