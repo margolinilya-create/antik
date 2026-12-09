@@ -1,0 +1,968 @@
+{
+  "maker": {
+    "slug": "capodimonte",
+    "name_ru": "Королевская фарфоровая мануфактура Каподимонте и Real Fabbrica Ferdinandea (Неаполь)",
+    "name_original": "Real Fabbrica di Capodimonte; Real Fabbrica Ferdinandea",
+    "kind": "factory",
+    "country_code": "IT",
+    "city": "Неаполь",
+    "active_from": 1743,
+    "active_to": 1806
+  },
+  "history_ru": "## Основание в Каподимонте\nКоролевскую фарфоровую мануфактуру в Неаполе основал Карл Бурбон, король Неаполя (впоследствии Карл III Испанский). Музеи называют годом основания 1743-й: Музей Виктории и Альберта пишет, что фабрику устроили при королевском дворце Каподимонте и что к этому, вероятно, подтолкнула королева Мария Амалия — дочь саксонского курфюрста Августа III, покровителя Мейсена. Метрополитен-музей указывает для мануфактуры «1740/43–1759»: опыты начались раньше, а работа в полную силу — с 1743 года. Исследовательница Сильвана Мусселла Гуида описывает, как лаборатории перенесли из королевского дворца в Неаполе в здание в лесу Каподимонте и как производство начали с небольшой артели, где с 1743 года работал модельер Джузеппе Гриччи.\n\n## Мягкий фарфор и мастера\nКаподимонте делал мягкий (фриттовый) фарфор, а не твёрдый мейсенский; Чафферс ещё в XIX веке отмечал, что ни масса, ни лепка, ни роспись не похожи на дрезденские. Стокгольмский Национальный музей называет главным модельером на всём протяжении работы фабрики Джузеппе Гриччи, а главными живописцами — сначала Иоганна Зигмунда Фишера, затем Луиджи Рестиле. Фабрика выпускала посуду, табакерки, вазы и много фигурок — уличных торговцев, персонажей комедии дель арте, пасторальные пары.\n\n## Переезд в Испанию: Буэн-Ретиро\nВ 1759 году Карл унаследовал испанский престол и увёз мануфактуру с собой: Чафферс приводит распоряжение того же года погрузить мастеров и инструменты фабрики Каподимонте на корабли до Аликанте. Под Мадридом, в парке Буэн-Ретиро, с 1760 года работала новая королевская фабрика (её закрыли в 1808 году). Марки Буэн-Ретиро в этот справочник не внесены отдельно: лилию ставили и в Неаполе, и в Мадриде, и старые справочники расходятся, чьи именно экземпляры перед ними.\n\n## Королевская фабрика Фердинанда (1771–1806)\nСын Карла, Фердинанд IV, в 1771 году открыл в Неаполе новую королевскую мануфактуру — её называют Real Fabbrica Ferdinandea. Национальный музей Стокгольма считает, что она работала до 1806 года, Метрополитен-музей ограничивает «период Фердинанда IV» примерно 1771–1807 годами. В собрании Музея Виктории и Альберта от неё — сервизы с видами окрестностей Неаполя и Сицилии, тарелки с росписями по находкам из Геркуланума и с камеями собрания Фарнезе, бюсты и фигуры. Её марка — буква N под короной; ставили также монограммы короля.\n\n## Имя «Каподимонте» после 1806 года\nПосле закрытия королевских фабрик имя стало названием стиля. По Чафферсу, старые модели Каподимонте попали к маркизам Джинори во Флоренцию, и Дочча долго выпускала по ним рельефный фарфор с той же N под короной. Ещё больше под этим именем делали немецкие, французские и итальянские фабрики XIX–XX веков; поэтому «Capodimonte» и корона с N на дне сами по себе не говорят ни о Неаполе, ни о XVIII веке.",
+  "history_sources": [
+    {
+      "source": "vam_vase_1750",
+      "locator": "Summary description (ваза ок. 1750)",
+      "supports": [
+        "history"
+      ],
+      "quote": "The King had founded the factory in 1743 within the royal palace of Capodimonte, probably encouraged by his wife Maria Amalia."
+    },
+    {
+      "source": "met_capodimonte",
+      "locator": "карточка предмета: Artist / Maker, даты мануфактуры",
+      "supports": [
+        "history"
+      ],
+      "quote": "Italian, 1740/43–1759"
+    },
+    {
+      "source": "musella",
+      "locator": "с. 7, раздел о начале производства",
+      "supports": [
+        "history"
+      ],
+      "quote": "Testing started after the laboratories were transferred from the Royal Palace in Naples to the Casina di Capodimonte in the woods"
+    },
+    {
+      "source": "nationalmuseum",
+      "locator": "Biography",
+      "supports": [
+        "history"
+      ],
+      "quote": "Ware was produced there in large quantity and wide variety until 1759, when the concern was dismantled and removed to Buen Retiro, near Madrid, when Charles became king of Spain."
+    },
+    {
+      "source": "nationalmuseum",
+      "locator": "Biography",
+      "supports": [
+        "history"
+      ],
+      "quote": "Capodimonte is to be distinguished from the products of the royal factory at Naples that Charles’s son, Ferdinand IV, founded in 1771 and that was active until 1806."
+    },
+    {
+      "source": "nationalmuseum",
+      "locator": "Biography",
+      "supports": [
+        "history"
+      ],
+      "quote": "Giuseppe Gricci was chief modeler during the life of the Capodimonte factory, and J.S. Fischer and Luigi Restile were, successively, chief painters."
+    },
+    {
+      "source": "nationalmuseum",
+      "locator": "поля записи: Founded / Year of dissolution (даты Буэн-Ретиро)",
+      "supports": [
+        "history"
+      ],
+      "quote": "Founded: founded 1760"
+    },
+    {
+      "source": "met_naples",
+      "locator": "карточка предмета: даты мануфактуры",
+      "supports": [
+        "history"
+      ],
+      "quote": "Ferdinand IV period, ca. 1771–ca. 1807"
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 451, начало главы о Буэн-Ретиро (лист скана page/n482)",
+      "supports": [
+        "history"
+      ],
+      "quote": "the workmen and the utensils used at the royal manufactory of porcelain of Capo di Monte are to be embarked from Naples direct to Alicant"
+    },
+    {
+      "source": "chaffers",
+      "locator": "с. 1039, Imitations of Capo di Monte (лист скана page/n1080)",
+      "supports": [
+        "history",
+        "fakes"
+      ],
+      "quote": "having purchased the old Capo di Monte models, established a factory in the neighbourhood of Florence"
+    },
+    {
+      "source": "burton",
+      "locator": "с. 89, вступление к Испании и Португалии (лист скана page/n106)",
+      "supports": [
+        "history"
+      ],
+      "quote": "Buen Retiro, near Madrid, founded in 1760 by the help of workmen and moulds removed from Capo-di-Monte, Naples."
+    },
+    {
+      "source": "firstdibs",
+      "locator": "раздел о марках",
+      "supports": [
+        "history"
+      ],
+      "quote": "Although secondary manufacturers have built upon the aesthetic and kept the name alive, some connoisseurs of the royal product feel these pieces should be labeled “in the style of” Capodimonte."
+    }
+  ],
+  "sources": [
+    {
+      "key": "vam_vase_1750",
+      "title": "Vase, Capodimonte porcelain factory, ca. 1750 (C.18-1959)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum, London",
+      "url": "https://collections.vam.ac.uk/item/O209548",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_coffeepot_gold",
+      "title": "Coffee pot and cover, Capodimonte porcelain factory, ca. 1745-1750",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum, London",
+      "url": "https://collections.vam.ac.uk/item/O307154",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_jug_gold",
+      "title": "Milk jug, Capodimonte porcelain factory, ca. 1745-1750",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum, London",
+      "url": "https://collections.vam.ac.uk/item/O334152",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_cup_1755",
+      "title": "Coffee cup and saucer, Capodimonte porcelain factory, ca. 1755",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum, London",
+      "url": "https://collections.vam.ac.uk/item/O334171",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_figure_impressed",
+      "title": "Figure of a hot drink seller, Capodimonte porcelain factory, ca. 1750",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum, London",
+      "url": "https://collections.vam.ac.uk/item/O333884",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_figure_circle",
+      "title": "Figure of Autumn, Capodimonte porcelain factory, ca. 1750",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum, London",
+      "url": "https://collections.vam.ac.uk/item/O333899",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_plate_later",
+      "title": "Plate, Capodimonte porcelain factory, ca. 1750-1759, decoration added in the 19th century",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum, London",
+      "url": "https://collections.vam.ac.uk/item/O278513",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_plate_frf",
+      "title": "Plate, Naples Royal Porcelain Factory, ca. 1775",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum, London",
+      "url": "https://collections.vam.ac.uk/item/O278524",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_cup_frf_1790",
+      "title": "Cup and saucer, Naples Royal Porcelain Factory, ca. 1790",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum, London",
+      "url": "https://collections.vam.ac.uk/item/O334178",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_plate_rf",
+      "title": "Plate with 'Museo Farnesiano' border, Naples Royal Porcelain Factory, ca. 1780",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum, London",
+      "url": "https://collections.vam.ac.uk/item/O280352",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_saucer_rf_1800",
+      "title": "Saucer, Naples Royal Porcelain Factory, ca. 1800",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum, London",
+      "url": "https://collections.vam.ac.uk/item/O334184",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_coffeepot_n",
+      "title": "Coffee pot, Naples Royal Porcelain Factory, ca. 1773-1807",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum, London",
+      "url": "https://collections.vam.ac.uk/item/O307159",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_cup_n_1780",
+      "title": "Coffee cup, Naples Royal Porcelain Factory, ca. 1780",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum, London",
+      "url": "https://collections.vam.ac.uk/item/O334188",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_coffeepot_n_1800",
+      "title": "Coffee pot and cover, Naples Royal Porcelain Factory, ca. 1800",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum, London",
+      "url": "https://collections.vam.ac.uk/item/O307158",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_saucer_red_n",
+      "title": "Saucer with the Temple of Juno at Agrigento, second half of the 18th century",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum, London",
+      "url": "https://collections.vam.ac.uk/item/O333109",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_dish_impressed",
+      "title": "Dish, Naples Royal Porcelain Factory, early 19th century",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum, London",
+      "url": "https://collections.vam.ac.uk/item/O334179",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_cup_impressed",
+      "title": "Cup and saucer, Naples Royal Porcelain Factory, late 18th century",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum, London",
+      "url": "https://collections.vam.ac.uk/item/O334191",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_dish_incised",
+      "title": "Dish, Naples Royal Porcelain Factory, ca. 1790",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum, London",
+      "url": "https://collections.vam.ac.uk/item/O334193",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_plate_swords",
+      "title": "Plate, Naples Royal Porcelain Factory, ca. 1800 (crossed swords mark)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum, London",
+      "url": "https://collections.vam.ac.uk/item/O280354",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_bust_19c",
+      "title": "Bust, probably Lucius Junius Brutus, Naples, 19th century",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum, London",
+      "url": "https://collections.vam.ac.uk/item/O123096",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "met_capodimonte",
+      "title": "Teapot (part of a set), Capodimonte Porcelain Manufactory, 1743–59 (1995.268.326)",
+      "author": null,
+      "year": null,
+      "publisher": "The Metropolitan Museum of Art, New York",
+      "url": "https://www.metmuseum.org/art/collection/search/208496",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "met_naples",
+      "title": "Saucer (part of a service), Royal Porcelain Manufactory, Naples, ca. 1790–ca. 1800",
+      "author": null,
+      "year": null,
+      "publisher": "The Metropolitan Museum of Art, New York",
+      "url": "https://www.metmuseum.org/art/collection/search/187763",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "nationalmuseum",
+      "title": "Capodimonte, Buen Retiro — запись о мануфактуре в собрании",
+      "author": null,
+      "year": null,
+      "publisher": "Nationalmuseum, Stockholm",
+      "url": "https://collection.nationalmuseum.se/en/artists/artist/1804/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "musella",
+      "title": "The Business Organization of the Bourbon Factories: Mastercraftsmen, Crafts, and Families in the Capodimonte Porcelain Works and the Royal Factory at San Leucio",
+      "author": "Silvana Musella Guida",
+      "year": null,
+      "publisher": "California Italian Studies (eScholarship)",
+      "url": "https://journalpub.escholarship.org/cisj/article/41158/galley/30783/download",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "chaffers",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain (13th ed.)",
+      "author": "W. Chaffers; ed. F. Litchfield",
+      "year": 1912,
+      "publisher": "Reeves & Turner, London (скан: Internet Archive, marksmonogra00chaf)",
+      "url": "https://archive.org/details/marksmonogra00chaf",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "burton",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "W. Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan, London (скан: Internet Archive, handbookofmarkso00burt)",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "firstdibs",
+      "title": "How to Identify Real Capodimonte Porcelain",
+      "author": "Lisa Santandrea",
+      "year": 2020,
+      "publisher": "1stDibs, The Study",
+      "url": "https://www.1stdibs.com/blogs/the-study/collecting-capodimonte-porcelain",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "liliya-podglazurnaya-sinyaya",
+      "name_ru": "Лилия Бурбонов синим под глазурью",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "flower"
+      ],
+      "year_from": 1743,
+      "year_to": 1759,
+      "is_approximate": false,
+      "period_text": "1743–1759, период Карла Бурбона",
+      "confidence": "medium",
+      "placement_ru": "На дне посуды и ваз, синим под глазурью; иногда рядом процарапана цифра.",
+      "description_ru": "Геральдическая лилия — знак дома Бурбонов — нарисована кистью кобальтом под глазурью. Рисунок обычно небрежный: три лепестка и перехват, иногда лилия читается с трудом, а на части вещей сохранились лишь её следы. Это основная фабричная марка мануфактуры Каподимонте времён Карла Бурбона; ни короны, ни букв при ней нет. В собрании Музея Виктории и Альберта её несут чашки, блюдца, тарелки, вазы и фигурки, датированные от 1745 до 1759 года. Ставили её далеко не на все изделия: многие вещи фабрики не маркированы вовсе. После 1771 года неаполитанская королевская фабрика сменила лилию на N под короной.",
+      "dating_ru": "Синяя подглазурная лилия на мягком фарфоре указывает на 1743–1759 годы, если вещь сделана в Неаполе. Та же лилия могла стоять на ранних изделиях Буэн-Ретиро (с 1760 года), поэтому место изготовления определяют по массе и росписи. Если поверх старой массы роспись XIX века, датируют отдельно белый предмет и декор.",
+      "fakes_ru": "Музей Виктории и Альберта хранит тарелки Каподимонте с подлинной синей лилией, роспись которых добавлена в XIX веке: белый фарфор фабрики позже расписывали, и марка тогда подлинная, а декор нет. Чафферс предупреждает, что «старый Каподимонте» подделывали немецкие и французские фирмы, а на берлинский фарфор с цветным рельефом клали золотой листок поверх фабричной марки, чтобы выдать его за неаполитанский. Подлинная лилия встречается редко: рельефные сервизы около 1760 года, по Чафферсу, обычно вовсе без марки.",
+      "confusions_ru": "Лилию Бурбонов ставили и в Неаполе, и на фабрике Буэн-Ретиро под Мадридом, куда в 1759 году переехали мастера Каподимонте. Чафферс относит грубо нарисованную синюю лилию к обеим фабрикам, а Бёртон и Хобсон считают такие лилии, скорее, мадридскими. Отличить их по одной марке нельзя — нужна атрибуция предмета по массе, форме и росписи.",
+      "notes_ru": "Музей Виктории и Альберта и Метрополитен-музей относят синюю лилию к Каподимонте 1743–1759 годов. Чафферс (1912) пишет, что лилию ставили и в Каподимонте, и в Мадриде; Бёртон и Хобсон (1909) называют её «предположительно ранней маркой Каподимонте, но, вероятно, мадридской». Чафферс к тому же датирует основание фабрики 1736 годом и закрытие 1821 годом — это расходится с современными музейными датами.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "vam_vase_1750",
+          "locator": "Marks and inscriptions; ваза ок. 1750",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "fleur de lys mark in blue"
+        },
+        {
+          "source": "vam_cup_1755",
+          "locator": "Marks and inscriptions (In underglaze blue); дата ca. 1755",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "A fleur-de-lys"
+        },
+        {
+          "source": "firstdibs",
+          "locator": "раздел о марках",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Beginning in the mid-18th century, porcelain made by Charles’s factory was stamped with a fleur-de-lis, usually in underglaze blue."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 435, раздел Capo di Monte (лист скана page/n466)",
+          "supports": [
+            "description"
+          ],
+          "quote": "The earliest mark is a fleur-de-lis, generally roughly painted in blue, as in the margin."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 435, раздел Capo di Monte (лист скана page/n466)",
+          "supports": [
+            "description"
+          ],
+          "quote": "These marks have been hitherto considered as denoting the ware made at Madrid only, but the fleur-de-lis was used both at Capo di Monte and Madrid."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 435, раздел Capo di Monte (лист скана page/n466)",
+          "supports": [
+            "fakes",
+            "dating"
+          ],
+          "quote": "These are generally unmarked, but a peculiarity which distinguishes the old from the more recent reproductions"
+        },
+        {
+          "source": "burton",
+          "locator": "с. 24, таблица Capo di Monte (лист скана page/n41)",
+          "supports": [
+            "description"
+          ],
+          "quote": "supposed to be early Capo di Monte marks, but probably Madrid"
+        },
+        {
+          "source": "vam_plate_later",
+          "locator": "Brief description; Marks: A fleur-de-lys (In underglaze blue)",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Plate of soft-paste porcelain, Capodimonte porcelain factory, Capo di Monte, ca. 1750-1759, and the decoration added in the 19th century."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 1040 (лист скана page/n1081)",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "A leaf in gold is sometimes placed on pieces of china, generally tankards and plaques, with figure subjects in relief, highly coloured, to cover"
+        }
+      ],
+      "clues": [],
+      "verification": "V&A: десятки предметов с синей лилией, ок. 1745–1759; 1stDibs: «с середины XVIII века» у фабрики Карла; Чафферс — Каподимонте и Мадрид; Бёртон — скорее Мадрид. По Неаполю годы согласны, атрибуция марки спорна — средняя.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "liliya-zolotom",
+      "name_ru": "Лилия Бурбонов золотом",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "overglaze_print",
+      "colors": [
+        "gold"
+      ],
+      "motifs": [
+        "flower"
+      ],
+      "year_from": 1743,
+      "year_to": 1759,
+      "is_approximate": true,
+      "period_text": "известные образцы — около 1745–1750",
+      "confidence": "medium",
+      "placement_ru": "На дне, золотом поверх глазури, на тонко расписанной и позолоченной посуде.",
+      "description_ru": "Та же бурбонская лилия, но написанная золотом поверх глазури, а не кобальтом под ней. Золото ложилось вместе с позолотой изделия при последнем, муфельном обжиге, поэтому знак блестит и со временем может стираться. В Музее Виктории и Альберта такая лилия стоит на кофейнике с батальными сценами и кружевными золотыми бордюрами и на молочнике — оба отнесены к 1745–1750 годам, то есть к раннему периоду фабрики. Золотая лилия встречается заметно реже синей и, судя по этим образцам, ставилась на дорогую посуду с богатой позолотой. Технически это надглазурная роспись кистью: в словаре справочника она отнесена к надглазурным маркам.",
+      "dating_ru": "Золотая лилия на мягком фарфоре с позолоченными бордюрами указывает на период Карла Бурбона, а известные музейные образцы — на 1745–1750 годы. Поскольку золото наносили поверх глазури, такую марку легко добавить позже — проверяйте, не стёрта ли под ней другая марка.",
+      "fakes_ru": "Чафферс описывает приём фальсификаторов: на рельефный фарфор других фабрик (чаще берлинский) клали золотой листок поверх подлинной марки, иногда стравив её кислотой, и выдавали вещь за Каподимонте. Золотой знак поверх глазури поэтому требует особой проверки — под ним может оказаться чужая марка.",
+      "confusions_ru": "Золотом поверх глазури ставили и поддельные короны с N на подражаниях Каподимонте XIX века (по Чафферсу, иногда золотом, чаще синим) — у них нет ничего общего с лилией.",
+      "notes_ru": "Годы опираются на два предмета Музея Виктории и Альберта (ок. 1745–1750); других источников с датировкой именно золотой лилии не найдено, поэтому границы марки взяты по периоду фабрики и помечены как условные.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "vam_coffeepot_gold",
+          "locator": "Marks and inscriptions (In gold); дата ca. 1745-1750",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "A fleur-de-lys"
+        },
+        {
+          "source": "vam_jug_gold",
+          "locator": "Marks and inscriptions (In gold); дата ca. 1745-1750",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Fleur de lys"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 1040 (лист скана page/n1081)",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "the gold leaf, being over the glaze, is easily scratched off, when the blue mark of the sceptre becomes visible."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 1040 (лист скана page/n1081)",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "they generally bear the mark given in the margin, sometimes in gold, but more frequently in blue."
+        }
+      ],
+      "clues": [],
+      "verification": "Только V&A: два предмета ок. 1745–1750 с золотой лилией; второго независимого источника по годам нет — средняя.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "liliya-ottisk",
+      "name_ru": "Лилия, оттиснутая в массе (в том числе в круге)",
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "flower"
+      ],
+      "year_from": 1743,
+      "year_to": 1759,
+      "is_approximate": true,
+      "period_text": "середина XVIII века, около 1750",
+      "confidence": "medium",
+      "placement_ru": "Вдавлена штампом в сырую массу до обжига, на фигурках и группах; краски нет.",
+      "description_ru": "Бурбонская лилия, вдавленная маленьким штампом в сырую массу до обжига. Цвета у марки нет — она видна как рельефное углубление под глазурью, поэтому её легко пропустить. Вариант — лилия в круглой рамке: в Музее Виктории и Альберта он стоит на фигуре «Осень» и ещё одной фигурке середины XVIII века. Простая оттиснутая лилия без рамки отмечена у фигурки продавца горячих напитков около 1750 года и у других фигур. Судя по собраниям, оттиск характерен именно для фигурной пластики Каподимонте, а нарисованная синяя лилия — для посуды и ваз. Как и синюю лилию, оттиск ставили не на все фигуры: многие группы фабрики без марки.",
+      "dating_ru": "Оттиснутая лилия на фигурке из мягкого фарфора — признак середины XVIII века, при Карле Бурбоне. Музейные образцы датированы около 1750 года. Похожую оттиснутую лилию Чафферс видел и на фигурке Буэн-Ретиро, так что одной марки для атрибуции мало.",
+      "fakes_ru": null,
+      "confusions_ru": "Чафферс описывает пару крестьянских фигурок Буэн-Ретиро, у одной из которых лилия нарисована синим, а у другой — оттиснута в массе, и называет такой оттиск очень редким. Значит, оттиснутая лилия встречается и на мадридских фигурах; отличают их по массе, лепке и росписи.",
+      "notes_ru": "Годы опираются на предметы Музея Виктории и Альберта (около 1750, середина XVIII века). Чафферс знает оттиснутую лилию только на фигуре Буэн-Ретиро и о неаполитанском варианте не пишет.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "vam_figure_impressed",
+          "locator": "Marks and inscriptions (Impressed); дата ca. 1750",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "A fleur-de-lys"
+        },
+        {
+          "source": "vam_figure_circle",
+          "locator": "Marks and inscriptions (In a circle, impressed); дата ca. 1750",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "A fleur-de-lys"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 463, Buen Retiro (лист скана page/n494)",
+          "supports": [
+            "description"
+          ],
+          "quote": "the other (the male figure) with the fleur-de-lis as in the margin, but stamped in the paste. The mark is very scarce."
+        }
+      ],
+      "clues": [],
+      "verification": "V&A: несколько фигур около 1750 с оттиснутой лилией, в т. ч. в круге; Чафферс — такой же оттиск на фигуре Буэн-Ретиро. Годы — по одному музею, средняя.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "monogramma-frf-pod-koronoy",
+      "name_ru": "Монограмма FRF или RF под короной",
+      "inscription_text": "FRF / RF",
+      "inscription_translation_ru": "Монограмма короля Фердинанда (Ferdinandus Rex) или королевской фабрики (Fabbrica Reale) — источники читают по-разному",
+      "inscription_translit": null,
+      "mark_type": "handwritten",
+      "colors": [
+        "blue",
+        "red",
+        "black"
+      ],
+      "motifs": [
+        "monogram",
+        "crown"
+      ],
+      "year_from": 1771,
+      "year_to": 1806,
+      "is_approximate": true,
+      "period_text": "известные образцы — около 1775–1800",
+      "confidence": "medium",
+      "placement_ru": "На дне посуды или на обороте тарелки, синим (в том числе под глазурью), красным или чёрным; на поздних блюдцах — по трафарету синей эмалью.",
+      "description_ru": "Буквы F, R, F или R, F, сплетённые в вензель и увенчанные королевской короной. Это не фабричная марка в обычном смысле, а королевский вензель на изделиях Real Fabbrica Ferdinandea. Цвет разный: в Музее Виктории и Альберта есть FRF синим на тарелке и сахарнице около 1775 года, синим под глазурью на чашке около 1790 года, красным на тарелке с подписью местности; RF под короной — красным на тарелках с камеями «Museo Farnesiano» около 1780 года, чёрным на фигуре-герме, синей эмалью по трафарету на блюдце около 1800 года. Вензель чаще стоит на парадных сервизах, где на обороте краской подписан сюжет — пейзаж, античная роспись из Геркуланума.",
+      "dating_ru": "Вензель FRF или RF под короной относится к неаполитанской фабрике Фердинанда IV — после 1771 года; известные образцы — 1775–1800 годы. Чафферс датирует вензель «Ferdinandus Rex» на «этрусских» сервизах около 1780 года. Подписи сюжета на обороте помогают уточнить серию.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с N под короной той же фабрики — ею метили основную массу изделий. Чафферс отмечает, что вензель встречается и без короны.",
+      "notes_ru": "Чтение букв расходится: Чафферс расшифровывает одну монограмму как «Ferdinandus Rex» и датирует её около 1780 года, а другую — как «Fabbrica Reale»; Бёртон называет вензель «Cypher of King Ferdinand», написанный красным. Музей Виктории и Альберта букв не расшифровывает. Годы — по датам музейных предметов (около 1775 — около 1800) и периоду фабрики; верхняя граница 1806 — год закрытия по Национальному музею Стокгольма.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "vam_plate_frf",
+          "locator": "Marks and inscriptions (In blue); дата ca. 1775",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'FRF' under a crown"
+        },
+        {
+          "source": "vam_cup_frf_1790",
+          "locator": "Marks and inscriptions (In underglaze blue); дата ca. 1790",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'FRF' under a crown"
+        },
+        {
+          "source": "vam_plate_rf",
+          "locator": "Marks and inscriptions (In red); дата ca. 1780",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'RF' under a crown"
+        },
+        {
+          "source": "vam_saucer_rf_1800",
+          "locator": "Marks and inscriptions; дата ca. 1800",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Stencilled in blue enamel"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 436, Naples (лист скана page/n467)",
+          "supports": [
+            "inscription",
+            "years"
+          ],
+          "quote": "the initials stand for Ferdinandus Rex; used about 1780."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 436, Naples (лист скана page/n467)",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "the mark in blue (for Fabbrica Reale)."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 436, там же",
+          "supports": [
+            "description"
+          ],
+          "quote": "Sometimes the cipher is found without the crown."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 24, таблица Capo di Monte (Naples) (лист скана page/n41)",
+          "supports": [
+            "description",
+            "inscription"
+          ],
+          "quote": "Cypher of King Ferdinand p. in red"
+        }
+      ],
+      "clues": [],
+      "verification": "V&A: FRF и RF под короной на предметах ок. 1775–1800; Чафферс: «Ferdinandus Rex», около 1780; оба источника на разных сайтах согласны о периоде Фердинанда, но расшифровка букв расходится — средняя.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "n-pod-koronoy-sinyaya",
+      "name_ru": "Буква N под короной синим под глазурью",
+      "inscription_text": "N",
+      "inscription_translation_ru": "N — Napoli (Неаполь)",
+      "inscription_translit": null,
+      "mark_type": "underglaze",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1771,
+      "year_to": 1806,
+      "is_approximate": false,
+      "period_text": "Real Fabbrica Ferdinandea, 1771–1806",
+      "confidence": "high",
+      "placement_ru": "На дне посуды, кобальтом под глазурью; иногда рядом процарапана цифра или стоит точка.",
+      "description_ru": "Прописная N, над которой нарисована небольшая корона, — кобальтом под глазурью. Буква означает Неаполь, корона — королевскую фабрику. Это основная марка Real Fabbrica Ferdinandea, которую Фердинанд IV открыл в 1771 году; при Карле Бурбоне её не было. В Музее Виктории и Альберта синяя N под короной стоит на кофейниках, чашках, тарелках и блюдах с 1780 по 1800 год — с медальонами-пейзажами, видами Неаполя и окрестностей, гирляндами цветов. На кофейнике из того же собрания после буквы поставлена точка. Рисунок кистью, поэтому форма короны и буквы заметно меняется от вещи к вещи.",
+      "dating_ru": "Подглазурная синяя N под короной на мягком фарфоре с неоклассической росписью — королевская фабрика Неаполя, 1771–1806 годы. Однако сама марка ничего не гарантирует: её копировали в XIX–XX веках, так что датировать нужно по массе, росписи и форме, а не по клейму.",
+      "fakes_ru": "Корона над N — одна из самых копируемых марок. По Чафферсу, после закрытия неаполитанских фабрик маркизы Джинори купили старые модели Каподимонте и делали по ним в Дочча рельефный фарфор с N под короной синим или процарапанной (см. марку «N под короной» у Джинори). Немецкие и французские фирмы XIX века ставили ту же корону с N, чаще синим, иногда золотом, на грубые кружки, вазы и чаши. Марку продолжали и неаполитанские мастерские XIX века: Музей Виктории и Альберта хранит туристические бюсты и фигурки XIX века с синей N под короной. Каталог 1stDibs подчёркивает, что вещи XIX–XX веков с этой маркой оценивают по качеству, а не по клейму.",
+      "confusions_ru": "Корона с N на изделиях с рельефными мифологическими сценами и ручками из переплетённых побегов — почти всегда Дочча или более поздний «стиль Каподимонте», а не королевская фабрика. Синие N под короной Фердинандеи стоят на мягком фарфоре конца XVIII века с неоклассической росписью — видами, античными сюжетами, цветами.",
+      "notes_ru": "Чафферс относит N под короной к «второму периоду, под покровительством Фердинанда IV, 1759» — год взят от смены короля, а не от открытия новой фабрики. Бёртон и Хобсон пишут, что фабрика переехала в Неаполь около 1771 года и эти марки — после этой даты. Конец работы: 1806 (Национальный музей Стокгольма), около 1807 (Метрополитен-музей), а Чафферс пишет о закрытии в 1821 году.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "vam_coffeepot_n",
+          "locator": "Marks and inscriptions (In underglaze blue); дата ca. 1773-1807",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'N' under a crown followed by a dot"
+        },
+        {
+          "source": "vam_cup_n_1780",
+          "locator": "Marks and inscriptions (In underglaze blue); дата ca. 1780",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'N' under a crown"
+        },
+        {
+          "source": "vam_coffeepot_n_1800",
+          "locator": "Marks and inscriptions (In underglaze blue); дата ca. 1800",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'N' under a crown"
+        },
+        {
+          "source": "burton",
+          "locator": "с. 24, таблица Capo di Monte (Naples) (лист скана page/n41)",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "The factory was removed to Naples about 1 77 1. These marks are after that date."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 435, раздел Capo di Monte (лист скана page/n466)",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "These marks stand for Naples, surmounted by a crown ; they are in red or blue, and sometimes only impressed in the moist clay."
+        },
+        {
+          "source": "firstdibs",
+          "locator": "раздел о марках",
+          "supports": [
+            "description",
+            "fakes"
+          ],
+          "quote": "Pieces from Ferdinand’s were stamped with a Neapolitan N topped by a crown. When secondary manufacturers began production, they retained this mark, in multiple variations."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 1039, Imitations of Capo di Monte (лист скана page/n1080)",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "porcelain, which he marked with the letter N surmounted by a coronet. This latter porcelain was made from the old Capo di Monte models"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 1040 (лист скана page/n1081)",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "These are coarse, badly finished productions of French and German firms, generally tankards, vases, bowls of an ambitious and pretentious character"
+        },
+        {
+          "source": "vam_bust_19c",
+          "locator": "Marks and inscriptions; бюст XIX века",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Stylised crown over a blue capital 'N'"
+        }
+      ],
+      "clues": [],
+      "verification": "V&A: предметы ок. 1773–1807, ок. 1780, ок. 1800 с синей N под короной; Бёртон: марки после переезда около 1771 года — согласны; Чафферс даёт 1759 по смене короля. Высокая.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "n-pod-koronoy-krasnaya",
+      "name_ru": "Буква N под короной красным",
+      "inscription_text": "N",
+      "inscription_translation_ru": "N — Napoli (Неаполь)",
+      "inscription_translit": null,
+      "mark_type": "handwritten",
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1771,
+      "year_to": 1806,
+      "is_approximate": true,
+      "period_text": "последняя треть XVIII века",
+      "confidence": "medium",
+      "placement_ru": "На дне, красной краской поверх глазури; рядом тем же красным подписан сюжет росписи.",
+      "description_ru": "Та же N под короной, но написанная красной надглазурной краской, а не кобальтом под глазурью. Красный цвет обычно связан с поздней, надглазурной отделкой: марку ставил живописец вместе с подписью сюжета. В Музее Виктории и Альберта красная N под короной стоит на двух блюдцах с видами храмов в Агридженто на Сицилии; на обороте тем же красным написано название вида. Такие «видовые» сервизы — характерная продукция неаполитанской королевской фабрики. Чафферс прямо пишет, что неаполитанская N под короной бывает красной или синей.",
+      "dating_ru": "Красная N под короной с подписью вида на обороте — неаполитанская королевская фабрика последней трети XVIII века. Подпись местности помогает связать вещь с конкретным сервизом. Как и синюю N, красную копировали, поэтому одной марки для датировки мало.",
+      "fakes_ru": "Красную N под короной надглазурной краской легко нанести на готовый предмет, поэтому её, как и синюю, могли ставить на поздние подражания. Чафферс описывает подражания Каподимонте с короной и N, чаще синей, иногда золотой.",
+      "confusions_ru": "Не путать с красным вензелем FRF или RF под короной: на парадных сервизах той же фабрики красным писали и монограмму короля.",
+      "notes_ru": "Музей Виктории и Альберта приписывает оба блюдца «Capodimonte porcelain factory» и датирует второй половиной XVIII века; виды Сицилии и марка N указывают на фабрику Фердинанда (после 1771). Годы марки взяты по периоду этой фабрики и помечены как условные.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "vam_saucer_red_n",
+          "locator": "Marks and inscriptions (Painted in red); дата: second half of 18th century",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'N' surmounted by a crown"
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 435, раздел Capo di Monte (лист скана page/n466)",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "Naples. Second period, under the patronage of Ferdinand IV., 1759. These marks stand for Naples, surmounted by a crown ; they are in red or blue"
+        }
+      ],
+      "clues": [],
+      "verification": "V&A: два блюдца второй половины XVIII века с красной N; Чафферс: N под короной красным или синим, «второй период» Фердинанда — годы согласны лишь в общих чертах, средняя.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "n-pod-koronoy-ottisk",
+      "name_ru": "Буква N под короной, оттиснутая или процарапанная в массе",
+      "inscription_text": "N",
+      "inscription_translation_ru": "N — Napoli (Неаполь)",
+      "inscription_translit": null,
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "crown",
+        "monogram"
+      ],
+      "year_from": 1771,
+      "year_to": 1806,
+      "is_approximate": true,
+      "period_text": "конец XVIII — начало XIX века",
+      "confidence": "high",
+      "placement_ru": "Вдавлена штампом или процарапана в сырой массе на дне; краски нет, иногда рядом процарапаны крест или цифра.",
+      "description_ru": "N под короной без краски: штампом вдавлена в сырую массу до обжига или процарапана острым инструментом. Под глазурью знак виден только как рельеф или борозда. В Музее Виктории и Альберта оттиснутая N под короной стоит на кувшине с крышкой и чашке с блюдцем конца XVIII века и на блюде начала XIX века; процарапанная N под короной вместе с крестом и цифрой «3» — на блюде около 1790 года. Чафферс пишет, что неаполитанскую N «иногда только оттискивали в сырой глине», а Бёртон и Хобсон указывают для марок фабрики после 1771 года два способа — роспись синим и процарапывание. Оттиск часто сочетается с росписью без нарисованной марки.",
+      "dating_ru": "Оттиснутая или процарапанная N под короной на мягком фарфоре — неаполитанская королевская фабрика после 1771 года, вплоть до начала XIX века. Процарапанную N ставила и Дочча на подражаниях Каподимонте, так что вещь с рельефом в «стиле Каподимонте» и процарапанной N скорее флорентийская.",
+      "fakes_ru": "Чафферс отмечает, что Джинори метили фарфор по старым моделям Каподимонте N под короной синим или процарапанной N, причём процарапанная обычно стоит на лучших и более ранних вещах Дочча. Процарапанная корона с N поэтому не доказывает неаполитанского происхождения.",
+      "confusions_ru": "Корона с N на изделиях с рельефными мифологическими сценами и ручками из переплетённых побегов — почти всегда Дочча или более поздний «стиль Каподимонте», а не королевская фабрика. Синие N под короной Фердинандеи стоят на мягком фарфоре конца XVIII века с неоклассической росписью — видами, античными сюжетами, цветами.",
+      "notes_ru": "Годы — по предметам Музея Виктории и Альберта (конец XVIII — начало XIX века, блюдо около 1790) и Бёртону (марки после 1771 года). Чафферс относит эти марки к «второму периоду» с 1759 года.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "vam_cup_impressed",
+          "locator": "Marks and inscriptions (Impressed); дата: late 18th century",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'N' under a crown"
+        },
+        {
+          "source": "vam_dish_impressed",
+          "locator": "Marks and inscriptions (Impressed); дата: early 19th century",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'N' under a crown"
+        },
+        {
+          "source": "vam_dish_incised",
+          "locator": "Marks and inscriptions (Incised); дата ca. 1790",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'N' under a crown, a cross and '3'"
+        },
+        {
+          "source": "burton",
+          "locator": "с. 24, таблица Capo di Monte (Naples) (лист скана page/n41)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Marks p. in blue and inc."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 24, там же",
+          "supports": [
+            "years"
+          ],
+          "quote": "The factory was removed to Naples about 1 77 1. These marks are after that date."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 435, раздел Capo di Monte (лист скана page/n466)",
+          "supports": [
+            "description"
+          ],
+          "quote": "they are in red or blue, and sometimes only impressed in the moist clay."
+        },
+        {
+          "source": "chaffers",
+          "locator": "с. 1040 (лист скана page/n1081)",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "The scratched or incised “ N,” as a rule, marks better and older work than that which bears the blue mark."
+        }
+      ],
+      "clues": [],
+      "verification": "V&A: оттиснутая N на вещах конца XVIII — начала XIX века, процарапанная — около 1790; Бёртон: марки «p. in blue and inc.» после 1771 года — согласны. Высокая.",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}

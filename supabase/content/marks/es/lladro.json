@@ -1,0 +1,712 @@
+{
+  "maker": {
+    "slug": "lladro",
+    "name_ru": "Фарфоровая мануфактура Lladró (Льядро)",
+    "name_original": "Lladró",
+    "kind": "factory",
+    "country_code": "ES",
+    "city": "Таверне-Бланкес",
+    "active_from": 1953,
+    "active_to": null
+  },
+  "history_ru": "## Братья из Альмассеры\nФирму основали три брата Льядро — Хуан (1926), Хосе (1928) и Висенте (1933), выходцы из крестьянской семьи из Альмассеры под Валенсией. Подростками они расписывали посуду на плиточной фабрике в соседней Мелиане и вечерами учились в валенсийской Школе искусств и ремёсел: Хосе — скульптуре, Висенте — рисунку. С 1949 года все трое работали на фабрике художественного фарфора Nalda: собирали фигуры из отливок, потом стали декораторами.\n\n## Мастерская дома, 1953–1958\nВ 1953 году братья ушли из Nalda и начали работать на себя — дома, во дворе в Альмассере. Первые печи они сложили сами и долго добивались температуры, нужной для твёрдого фарфора; сначала делали фарфоровые цветы для светильников, затем небольшие фигуры, вазы и центры стола. Ранние фигуры — в «дрезденском» вкусе, с кружевом из фарфорового тюля. Скульптором, задавшим стиль ранней фирмы, стал Фульхенсио Гарсия; рядом работали Ампаро Амадор, Хосе Раусель, Антонио Арналь и сам Висенте Льядро. Ранние вещи помечены надписью, процарапанной от руки.\n\n## Таверне-Бланкес и выход на экспорт\nВ 1958 году мастерскую перенесли в соседний Таверне-Бланкес, где построили новую печь на жидком топливе; в Валенсии открылся первый магазин фирмы. В 1960 году начался экспорт — тогда в марке появилось слово «Spain». Эмблему фирмы, цветок-колокольчик, нарисовал керамист Энрике Местре. Братья упростили производство: детали, которые не нужно долго собирать, роспись солями металлов и один обжиг дали знаменитые пастельные тона и низкую цену. В 1962 году при фабрике открылась школа для скульпторов, живописцев и технологов.\n\n## Город фарфора\n13 октября 1969 года между Таверне-Бланкес и Альборайей открылся Город фарфора — большой заводской комплекс, где со временем работали тысячи человек. К этому времени сложился вытянутый «стиль Lladró»: серийный выпуск «Грустного арлекина» относят примерно к 1969 году. В 1975 году братья выкупили бывшую фабрику Cerámicas Hispania и сделали её дочерней маркой.\n\n## Вторые марки и поздняя история\nЧтобы конкурировать с дешёвыми подражателями, фирма завела в Хиривелье отдельное производство: по исследованию Антонио Тена Роса, сначала с маркой «Rosal», затем Nao, а около 1974 года — Zaphir для американского рынка; Nao стала главной второй маркой Lladró. В 1970–1990-е годы фирма стала крупнейшим в мире производителем фарфоровых фигур, но в начале XXI века начались убытки и разногласия между братьями. В 2017 году Lladró продали инвестиционной группе; производство продолжается.",
+  "history_sources": [
+    {
+      "source": "ten_pesetas",
+      "locator": "раздел «Lladro», начало",
+      "supports": [
+        "history"
+      ],
+      "quote": "Juan, the soul of the team formed by the three Lladró brothers, was born on June 6, 1926."
+    },
+    {
+      "source": "ten_pesetas",
+      "locator": "раздел «Lladro»",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1953, all the three left Nalda and, at home, they worked to improve their kilns, firing their first ceramic flowers with the help of the first workers they hired."
+    },
+    {
+      "source": "ten_pesetas",
+      "locator": "раздел «Lladro»",
+      "supports": [
+        "history"
+      ],
+      "quote": "So, in 1958, they moved the workshop to the house of José's wife, in Tavernes Blanques"
+    },
+    {
+      "source": "ten_pesetas",
+      "locator": "раздел «Lladro», абзац перед ил. 36",
+      "supports": [
+        "history"
+      ],
+      "quote": "They start exporting in 1960 and add \"Spain\" to their first signature."
+    },
+    {
+      "source": "ten_pesetas",
+      "locator": "раздел «Lladro», абзац перед ил. 36",
+      "supports": [
+        "history"
+      ],
+      "quote": "The chosen one is the ceramist from Alboraya Enrique Mestre. Yes, the famous Enrique Mestre, together with another employee of Canut, creates the universal Lladró logo."
+    },
+    {
+      "source": "ten_pesetas",
+      "locator": "раздел «Lladro», после ил. 39",
+      "supports": [
+        "history"
+      ],
+      "quote": "They set out to build the City of Porcelain, between Tavernes Blanques and Alboraya, inaugurated on October 13, 1969."
+    },
+    {
+      "source": "ten_pesetas",
+      "locator": "раздел «Lladro», после ил. 39",
+      "supports": [
+        "history"
+      ],
+      "quote": "the first of their training schools for sculptors, painters and ceramic technicians, in 1962."
+    },
+    {
+      "source": "ten_pesetas",
+      "locator": "раздел «Lladro», конец",
+      "supports": [
+        "history"
+      ],
+      "quote": "until its sale to an investment group in 2017."
+    },
+    {
+      "source": "ten_nalda",
+      "locator": "раздел о Cerámicas Hispania",
+      "supports": [
+        "history"
+      ],
+      "quote": "seguiría independiente hasta que los hermanos Lladró compraron todas las acciones en 1975."
+    },
+    {
+      "source": "ten_fgarcia",
+      "locator": "раздел о T'ANG, перед ил. 45",
+      "supports": [
+        "history"
+      ],
+      "quote": "La primera marca en esta nueva fábrica de los Lladró fue “Rosal”, que pronto cambió su nombre por “Nao”, dando origen así a la conocida segunda marca de Lladró."
+    },
+    {
+      "source": "ten_fgarcia",
+      "locator": "раздел о T'ANG, перед ил. 45",
+      "supports": [
+        "history"
+      ],
+      "quote": "hacia 1974, edificaron otra fábrica, también en Xirivella, y crearon una nueva marca, Zaphir, para introducirse en el mercado americano"
+    },
+    {
+      "source": "ten_pesetas",
+      "locator": "раздел «Lladro», о Nao",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1982 the name Nao is recovered as a great second brand by Lladró for the USA. and for everywhere."
+    }
+  ],
+  "sources": [
+    {
+      "key": "ten_pesetas",
+      "title": "A Hundred Pesetas. The History of Valencian Porcelain after the War (extended English version of a paper published in DAUALDEU, nº 24, 2023)",
+      "author": "Antonio Ten Ros",
+      "year": 2023,
+      "publisher": "Universitat de València (сайт автора)",
+      "url": "https://www.uv.es/ten/pve/porcelain/TEN%20Porcelain%2020.pdf",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "ten_fgarcia",
+      "title": "Fulgencio García López y la porcelana artística valenciana (2.ª ed.)",
+      "author": "Antonio Ten Ros",
+      "year": 2024,
+      "publisher": "Universitat de València (сайт автора)",
+      "url": "https://www.uv.es/ten/fg/fgl.pdf",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "ten_nalda",
+      "title": "El esplendor de los engobes en la porcelana Víctor de Nalda. I. El contexto europeo",
+      "author": "Antonio Ten Ros",
+      "year": null,
+      "publisher": "Universitat de València (сайт автора)",
+      "url": "https://www.uv.es/ten/es/1es.pdf",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "ahq",
+      "title": "Lladro Identification Marks – A History of Lladro Markings",
+      "author": null,
+      "year": null,
+      "publisher": "Antique HQ",
+      "url": "https://www.antique-hq.com/lladro-identification-marks-a-history-of-lladro-markings-2303/",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "biggs",
+      "title": "Lladro porcelain backstamps",
+      "author": null,
+      "year": null,
+      "publisher": "Biggs Ltd",
+      "url": "https://www.biggsltd.com/pages/lladro-porcelain-backstamps",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "drloriv",
+      "title": "Lladro mark",
+      "author": "Lori Verderame",
+      "year": null,
+      "publisher": "drloriv.com",
+      "url": "https://www.drloriv.com/?p=1299",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "ninja",
+      "title": "Lladró figurines",
+      "author": "Pamela Siegel",
+      "year": null,
+      "publisher": "AuctionNinja",
+      "url": "https://www.auctionninja.com/blog/lladro-figurines",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "procarapannaya-nadpis-lladro",
+      "name_ru": "Процарапанная от руки надпись «Lladró» (до официальной марки)",
+      "inscription_text": "Lladro",
+      "inscription_translation_ru": "фамилия братьев-основателей",
+      "inscription_translit": "Льядро",
+      "mark_type": "incised",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1953,
+      "year_to": 1959,
+      "is_approximate": true,
+      "period_text": "1950-е годы, до 1960",
+      "confidence": "low",
+      "placement_ru": "На основании фигуры, процарапана по сырой массе до обжига.",
+      "description_ru": "Самые ранние фигуры мастерской братьев Льядро в Альмассере и первых лет в Таверне-Бланкес не имели единой фабричной марки. Имя писали от руки, процарапывая его по сырой массе, поэтому надпись выглядит неровной и у разных предметов заметно отличается по почерку. Справочник коллекционеров отмечает у таких надписей общую черту: первая «L» длинным хвостом подчёркивает всё слово, рядом встречаются слова «Valencia» и «España». Цветка-колокольчика ещё нет, печатной синей краски тоже. На ранних фигурах бывает и подпись скульптора. Валенсийский историк фарфора Антонио Тен Рос публикует такую надпись как «первую ручную процарапанную марку Lladró».",
+      "dating_ru": "Процарапанная от руки надпись без печатного знака указывает на 1950-е годы — время до появления официальной марки в 1960 году. Сама по себе она не доказывает подлинность: ранние вещи редки и плохо описаны, поэтому такую фигуру стоит сверять со стилем и материалом ранних моделей (например, с фигурами в тюле конца 1950-х).",
+      "fakes_ru": null,
+      "confusions_ru": "Похожие процарапанные и оттиснутые надписи ставили и другие валенсийские фабрики 1950–1960-х годов, у которых Льядро учились и с которыми соперничали (Nalda, Cerámicas Hispania). Решает само имя в надписи.",
+      "notes_ru": "Годы даны условно: верхняя граница — 1960 год, когда, по Antique HQ, появилась первая официальная марка; нижняя — 1953 год, начало работы братьев на себя (Тен Рос). Тен Рос публикует фото ранней ручной марки без даты; AuctionNinja называет ручную процарапанную надпись самой старой. Antique HQ пишет, что принадлежность части ранних надписей фирме — предмет догадок.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "ten_fgarcia",
+          "locator": "подпись к ил. 33",
+          "supports": [
+            "description"
+          ],
+          "quote": "33. Primera marca manual grabada de Lladró"
+        },
+        {
+          "source": "ahq",
+          "locator": "раздел «Lladro Identification Marks Prior to 1960»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Prior to 1960, the Lladro company did not have an official identification mark."
+        },
+        {
+          "source": "ahq",
+          "locator": "раздел «Lladro Identification Marks Prior to 1960»",
+          "supports": [
+            "description",
+            "inscription"
+          ],
+          "quote": "All the marks in question have an extending ‘L’ that underlines the rest of the Lladro name."
+        },
+        {
+          "source": "ninja",
+          "locator": "раздел «Looking for genuine marks»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The oldest marks on Lladró pieces have the name incised by hand. From 1960 through 1970, the name was stamped into the ceramic material."
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: ручная процарапанная надпись как самая ранняя — Тен Рос (ил. 33, без даты) и AuctionNinja; граница 1960 — Antique HQ и AuctionNinja. Точных лет нет ни в одном источнике.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "ottisk-lladro-espana-made-in-spain",
+      "name_ru": "Оттиск «Lladro / España / Made in Spain» — первая официальная марка",
+      "inscription_text": "Lladro España Made in Spain",
+      "inscription_translation_ru": "Льядро, Испания, сделано в Испании",
+      "inscription_translit": "Льядро Эспанья",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1960,
+      "year_to": 1963,
+      "is_approximate": false,
+      "period_text": "1960–1963",
+      "confidence": "medium",
+      "placement_ru": "Оттиснута в массе на дне фигуры.",
+      "description_ru": "Первая официальная марка фирмы — не печать, а оттиск, вдавленный в массу основания, поэтому она того же белого цвета, что и фарфор, и читается только при косом свете. Наверху — имя Lladro, первая «L» которого, как и в ранних ручных надписях, подчёркивает остальные буквы; ниже — «España» и английское «Made in Spain». Английская строка появилась потому, что в 1960 году братья начали продавать фигуры за границу. Ударения над «o» ещё нет, цветка-колокольчика тоже. От следующего оттиска (с 1964 года) эту марку отличает слово «España».",
+      "dating_ru": "Оттиск с именем и двумя строками — испанской «España» и английской «Made in Spain» — относит фигуру к 1960–1963 годам. Если на оттиске только «Made in Spain» без «España», это уже следующая марка, 1964–1970 годов.",
+      "fakes_ru": null,
+      "confusions_ru": "Легко спутать с оттиском 1964–1970 годов: надо найти строку «España». Оттиснутые надписи «Made in Spain» без имени фирмы ставили и другие испанские фабрики — без слова Lladro это не марка Lladró.",
+      "notes_ru": "Начало, 1960 год, согласно трём источникам: Тен Рос (экспорт с 1960 года и слово «Spain» в первой подписи), Biggs Ltd и Antique HQ. Конец, 1963 год, и разделение на два оттиска — только у Antique HQ (вторичный источник); AuctionNinja пишет просто об оттиске с 1960 по 1970 год. Antique HQ передаёт испанское слово как «Espanna».",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "ten_pesetas",
+          "locator": "раздел «Lladro», абзац перед ил. 36",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "They start exporting in 1960 and add \"Spain\" to their first signature."
+        },
+        {
+          "source": "biggs",
+          "locator": "раздел о 1960 годе",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "In 1960 the incorporation of the word \"Spain\" was a clear indicator of the birth of Lladro's Porcelain export business."
+        },
+        {
+          "source": "ahq",
+          "locator": "раздел «The First Official Lladro Identification Mark – 1960 until 1963»",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "This mark was impressed into the bottom of the figurines and was used up until 1963."
+        },
+        {
+          "source": "ahq",
+          "locator": "раздел «The First Official Lladro Identification Mark – 1960 until 1963»",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "Beneath the word ‘Lladro’, the identification read: ‘Espanna’ and ‘Made in Spain’."
+        },
+        {
+          "source": "ninja",
+          "locator": "раздел «Looking for genuine marks»",
+          "supports": [
+            "years"
+          ],
+          "quote": "The oldest marks on Lladró pieces have the name incised by hand. From 1960 through 1970, the name was stamped into the ceramic material."
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: начало 1960 — Тен Рос, Biggs и Antique HQ согласны; конец 1963 — только Antique HQ.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "ottisk-lladro-made-in-spain",
+      "name_ru": "Оттиск «Lladro / Made in Spain» без «España»",
+      "inscription_text": "Lladro Made in Spain",
+      "inscription_translation_ru": "Льядро, сделано в Испании",
+      "inscription_translit": "Льядро",
+      "mark_type": "impressed",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1964,
+      "year_to": 1970,
+      "is_approximate": false,
+      "period_text": "1964–1970",
+      "confidence": "low",
+      "placement_ru": "Оттиснута в массе на дне фигуры.",
+      "description_ru": "Вторая оттиснутая марка повторяет первую по устройству: имя Lladro вдавлено в массу основания, без краски, и тоже видно лучше всего при боковом свете. Отличие в нижних строках — испанского слова «España» под именем больше нет, остаётся английская строка о стране изготовления. Это последние годы, когда фирма обходилась без печатного знака: именно на этот период приходится рост производства в Таверне-Бланкес и открытие в 1969 году Города фарфора, а вытянутые «Арлекины» конца 1960-х могут нести как раз этот оттиск.",
+      "dating_ru": "Оттиск имени без цветка и без «España» указывает на 1964–1970 годы. С 1971 года оттиск сменила печатная марка с колокольчиком, поэтому фигура только с оттиском, скорее всего, сделана до 1971 года.",
+      "fakes_ru": null,
+      "confusions_ru": "Главная путаница — с оттиском 1960–1963 годов, у которого есть строка «España».",
+      "notes_ru": "Годы и отличие от первой марки даёт только Antique HQ (вторичный источник). AuctionNinja подтверждает лишь общую рамку: имя оттискивали в массе с 1960 по 1970 год. Надёжного источника на границу 1963/1964 не найдено.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "ahq",
+          "locator": "раздел «The Second Lladro Identification Mark – 1964 until 1970»",
+          "supports": [
+            "years",
+            "inscription",
+            "placement"
+          ],
+          "quote": "Lladro introduced a new company identification in 1964. This identification was impressed into the bottom of Lladro figurines although does not read ‘Espanna’ below the ‘Lladro’ name."
+        },
+        {
+          "source": "ninja",
+          "locator": "раздел «Looking for genuine marks»",
+          "supports": [
+            "years"
+          ],
+          "quote": "The oldest marks on Lladró pieces have the name incised by hand. From 1960 through 1970, the name was stamped into the ceramic material."
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: 1964–1970 — Antique HQ; рамка 1960–1970 для оттиска — AuctionNinja. Других источников нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "kolokolchik-pervaya-pechatnaya",
+      "name_ru": "Первая печатная марка с цветком-колокольчиком, тёмно-синяя",
+      "inscription_text": "LLADRO",
+      "inscription_translation_ru": "фамилия основателей",
+      "inscription_translit": "Льядро",
+      "mark_type": "stamp",
+      "colors": [
+        "blue",
+        "black"
+      ],
+      "motifs": [
+        "flower",
+        "text_only"
+      ],
+      "year_from": 1971,
+      "year_to": 1974,
+      "is_approximate": false,
+      "period_text": "1971–1974",
+      "confidence": "medium",
+      "placement_ru": "На дне фигуры, напечатана краской.",
+      "description_ru": "В 1971 году оттиск сменил печатный знак: стилизованный цветок-колокольчик, соединённый со старинным алхимическим символом, а под ним — имя фирмы. Знак, по словам компании, соединяет науку и искусство, а колокольчик — распространённый в окрестностях Валенсии цветок. Эмблему по заказу рекламного агентства Мариано Канута нарисовал керамист из Альборайи Энрике Местре. У первых отпечатков краска очень тёмная, сине-чёрная, а над «O» в имени ещё нет ударения — это главное отличие от марки, появившейся в 1974 году.",
+      "dating_ru": "Сине-чёрный знак с колокольчиком и имя LLADRO без ударения относят фигуру к 1971–1974 годам. Ярко-синий знак с ударением над «Ó» — уже 1974 год и позже.",
+      "fakes_ru": null,
+      "confusions_ru": "Вторая марка той же компании — Nao — тоже ставится на основание и тоже выглядит как печать с надписью «Made in Spain», но вместо колокольчика у неё кораблик и имя NAO; на фигурах Nao бывает приписка «by Lladró». По А. Тен Росу, эта линия начиналась в Хиривелье под знаком «Rosal», а около 1974 года там же появилась марка Zaphir для американского рынка. Ни Nao, ни Zaphir, ни Rosal не являются марками Lladró, и продавать такие фигуры как Lladró неправильно.",
+      "notes_ru": "Год 1971 называют три вторичных сайта: Antique HQ, Biggs Ltd и drloriv.com; формулировки Biggs и drloriv почти совпадают с текстом самой компании о логотипе. Английская Википедия (не источник) датирует первую синюю эмблему 1974 годом — вероятно, по смене цвета на ярко-синий, которую Biggs относит к 1974 году. Тен Рос (надёжный источник) называет автора эмблемы, но года не даёт.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "ahq",
+          "locator": "раздел «The Third Lladro Identification Mark – 1971 until 1974»",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "In 1971, the old impressed markings were replaced with a blue-black stamp. This particular stamp was used from 1971 until 1974 and appeared at the bottom of Lladro pieces."
+        },
+        {
+          "source": "ahq",
+          "locator": "раздел «The Third Lladro Identification Mark – 1971 until 1974»",
+          "supports": [
+            "description"
+          ],
+          "quote": "This identification mark is the first time the Bell-flower was used which remained a staple Lladro logo until the present."
+        },
+        {
+          "source": "biggs",
+          "locator": "раздел о 1971 годе",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "In 1971, a back stamp was created to link science to art, the basis for creation in porcelain,"
+        },
+        {
+          "source": "drloriv",
+          "locator": "основной текст",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "In 1971, a logo was created that represented the link both art and science, the basis of all porcelain creations made by Lladró."
+        },
+        {
+          "source": "ninja",
+          "locator": "раздел «Looking for genuine marks»",
+          "supports": [
+            "description"
+          ],
+          "quote": "In the 1970s, the more familiar mark with the brand’s bellflower logo took shape in very dark blue ink. The color eventually became a brighter blue."
+        },
+        {
+          "source": "ten_pesetas",
+          "locator": "раздел «Lladro», абзац перед ил. 36",
+          "supports": [
+            "description"
+          ],
+          "quote": "The chosen one is the ceramist from Alboraya Enrique Mestre. Yes, the famous Enrique Mestre, together with another employee of Canut, creates the universal Lladró logo."
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: 1971 — Antique HQ, Biggs, drloriv (все вторичные) согласны; конец 1974 — Antique HQ, косвенно Biggs (ярко-синий знак с 1974). Википедия даёт 1974 для первой синей эмблемы.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "kolokolchik-s-udareniem",
+      "name_ru": "Ярко-синий колокольчик, «LLADRÓ» с ударением и знаком ™",
+      "inscription_text": "LLADRÓ ™",
+      "inscription_translation_ru": "фамилия основателей и знак товарного знака",
+      "inscription_translit": "Льядро",
+      "mark_type": "stamp",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "flower",
+        "text_only"
+      ],
+      "year_from": 1974,
+      "year_to": 1977,
+      "is_approximate": false,
+      "period_text": "1974–1977",
+      "confidence": "low",
+      "placement_ru": "На дне фигуры, напечатана краской.",
+      "description_ru": "Вторая печатная марка сохраняет колокольчик над именем, но меняет два заметных признака. Во-первых, над последней буквой появляется ударение — LLADRÓ, как пишется фамилия по-валенсийски и по-испански. Во-вторых, рядом с именем стоит знак товарного знака. Краска становится заметно ярче, синей, а не почти чёрной: по сведениям продавца Biggs Ltd, с 1974 года знак наносили при росписи через небольшой трафарет, наложенный на основание. Слова «DAISA» в этой марке ещё нет.",
+      "dating_ru": "Ярко-синий колокольчик с ударением над «Ó» и знаком ™, но без «DAISA» — признак 1974–1977 годов. Появление под знаком аббревиатуры DAISA сдвигает датировку к 1977 году и позже.",
+      "fakes_ru": null,
+      "confusions_ru": "Вторая марка той же компании — Nao — тоже ставится на основание и тоже выглядит как печать с надписью «Made in Spain», но вместо колокольчика у неё кораблик и имя NAO; на фигурах Nao бывает приписка «by Lladró». По А. Тен Росу, эта линия начиналась в Хиривелье под знаком «Rosal», а около 1974 года там же появилась марка Zaphir для американского рынка. Ни Nao, ни Zaphir, ни Rosal не являются марками Lladró, и продавать такие фигуры как Lladró неправильно.",
+      "notes_ru": "Начало 1974 года согласно Antique HQ и Biggs Ltd (оба вторичные); конец 1977 года и знак ™ — только Antique HQ. На той же странице Antique HQ администратор в комментарии пишет, что знак ® ставится после 1977 года, — это расходится с описанием знака в самой статье.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "ahq",
+          "locator": "раздел «The Fourth Lladro Identification Mark – 1974 until 1977»",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "The fourth marking that appeared on Lladro pieces between 1974 and 1977 came in blue and black."
+        },
+        {
+          "source": "ahq",
+          "locator": "раздел «The Fourth Lladro Identification Mark – 1974 until 1977»",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "This fourth edition features an accent over the ‘O’ in Lladro and a trademark symbol."
+        },
+        {
+          "source": "biggs",
+          "locator": "раздел о 1974 годе",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "As of 1974, the bright blue logo, the back stamp that certified the porcelain as true Lladro figurine, began to be applied"
+        },
+        {
+          "source": "ninja",
+          "locator": "раздел «Looking for genuine marks»",
+          "supports": [
+            "description"
+          ],
+          "quote": "In the 1970s, the more familiar mark with the brand’s bellflower logo took shape in very dark blue ink. The color eventually became a brighter blue."
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: начало 1974 — Antique HQ и Biggs; конец 1977 — только Antique HQ. Надёжного источника нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "kolokolchik-daisa",
+      "name_ru": "Колокольчик и «DAISA» под маркой",
+      "inscription_text": "LLADRÓ DAISA",
+      "inscription_translation_ru": "DAISA — Diseños Artísticos e Industriales, S.A. («Художественные и промышленные образцы», акционерное общество)",
+      "inscription_translit": "Льядро Даиса",
+      "mark_type": "stamp",
+      "colors": [
+        "blue",
+        "black"
+      ],
+      "motifs": [
+        "flower",
+        "text_only"
+      ],
+      "year_from": 1977,
+      "year_to": 1984,
+      "is_approximate": false,
+      "period_text": "1977–1984",
+      "confidence": "low",
+      "placement_ru": "На дне фигуры, напечатана краской.",
+      "description_ru": "С конца 1970-х под маркой с колокольчиком появляется слово DAISA — сокращение названия фирмы Diseños Artísticos e Industriales, S.A., которая входила в группу Льядро и держала права на модели и рисунки. Её имя ставили не только на фигуры Lladró: по наблюдению Антонио Тена Роса, вещи купленной Льядро фабрики Cerámicas Hispania узнают по марке «CH» с той же припиской DAISA. В самом раннем варианте рядом с DAISA ещё нет ни знака ©, ни года.",
+      "dating_ru": "Знак с колокольчиком и словом DAISA без года и без знака © относят к 1977–1984 годам. Если рядом с DAISA стоит © и год — это вариант с 1984 года и позже.",
+      "fakes_ru": null,
+      "confusions_ru": "Слово DAISA само по себе не означает Lladró: его ставили и на другие линии группы — Nao и Hispania («CH»). Принадлежность определяет главный знак: колокольчик с именем LLADRÓ, кораблик NAO или буквы CH.",
+      "notes_ru": "Годы 1977–1984 — только Antique HQ (вторичный источник); там цвет печати назван чёрным. Расшифровка DAISA и то, что это «ещё одна марка империи Льядро», — у Тена Роса (надёжный источник), но без года. Kovels тоже называет 1977 год, однако страница сайту сборщика была недоступна, цитата не получена.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "ahq",
+          "locator": "раздел «The Fifth Lladro Identification Mark – 1977 until 1984»",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Used from 1977 until 1984, the fifth Lladro factory marking again appeared in a black stamp. An acronym ‘DAISA’ appeared at the bottom of the marking"
+        },
+        {
+          "source": "ten_nalda",
+          "locator": "раздел о Cerámicas Hispania, перед ил. 24",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "al llevar la marca “CH” más la mención “DAISA”, de “Diseños Artísticos e Industriales”, otra marca del emporio los Lladró."
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: годы — только Antique HQ; расшифровку DAISA подтверждает Тен Рос. Второго доступного источника по годам нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "kolokolchik-daisa-s-godom",
+      "name_ru": "Колокольчик и «© DAISA» с годом",
+      "inscription_text": "LLADRÓ © DAISA",
+      "inscription_translation_ru": "© DAISA — авторское право фирмы Diseños Artísticos e Industriales, S.A., с годом",
+      "inscription_translit": "Льядро Даиса",
+      "mark_type": "stamp",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "flower",
+        "text_only"
+      ],
+      "year_from": 1984,
+      "year_to": 1989,
+      "is_approximate": false,
+      "period_text": "1984–1989",
+      "confidence": "low",
+      "placement_ru": "На дне фигуры, напечатана краской.",
+      "description_ru": "Вариант предыдущей марки: тот же колокольчик над именем LLADRÓ, но строка внизу теперь выглядит как «© DAISA» и год. Год относится к авторскому праву на модель, то есть к году, когда модель была зарегистрирована, а не к году, когда сделан именно этот экземпляр, — фигура могла выпускаться ещё много лет с тем же годом в марке. В те же годы, с 1986-го, фирма стала вдавливать в основание четырёхзначный номер модели, который раньше писали только на коробке.",
+      "dating_ru": "Строка «© DAISA» с годом показывает, что фигура сделана не раньше этого года и, по справочнику коллекционеров, в рамке 1984–1989 годов, если колокольчик ещё прежнего, детального рисунка. Вдавленный четырёхзначный номер модели на основании говорит о выпуске с 1986 года.",
+      "fakes_ru": null,
+      "confusions_ru": "Строку «© DAISA» с годом ставили и под маркой нового рисунка после 1990 года, и под маркой NAO, поэтому сама строка без рисунка колокольчика и шрифта не датирует предмет точнее, чем «не раньше указанного года».",
+      "notes_ru": "Годы 1984–1989 — только Antique HQ. Конец периода спорен: на свободном снимке Commons «Lladro Figurine Girl with Cat-3-underside» (автор Tangerineduel) марка нового образца несёт строку «© DAISA 1997», а на снимке «Lladro Nao Clown-2-underside» — «DAISA 1997» под маркой NAO; значит, строка с годом продолжала ставиться и после 1989 года, а 1989 — граница смены рисунка колокольчика, а не самой строки.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "ahq",
+          "locator": "раздел «The Sixth Lladro Identification Mark – 1984 until 1989»",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "the sixth Lladro marking was used from 1984 until 1989. This marking includes the copyright date next to the DAISA acronym."
+        },
+        {
+          "source": "ahq",
+          "locator": "вводная часть «Identifying the Age of a Lladro Ornament»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "During 1986, Lladro also embossed a 4 digit ID on the bottom of each of their figurines whereas before these I.D’s were on the original box."
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: 1984–1989 — только Antique HQ; снимки Commons показывают «© DAISA 1997» на марке после 1990 года — конец периода относится к рисунку знака, не к строке.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "sovremennaya-marka-kolokolchik",
+      "name_ru": "Марка нового образца: упрощённый колокольчик, «LLADRÓ ®», «Hand Made in Spain»",
+      "inscription_text": "LLADRÓ ® HAND MADE IN SPAIN",
+      "inscription_translation_ru": "Льядро, сделано вручную в Испании",
+      "inscription_translit": "Льядро",
+      "mark_type": "stamp",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "flower",
+        "text_only"
+      ],
+      "year_from": 1990,
+      "year_to": null,
+      "is_approximate": false,
+      "period_text": "с 1990 года",
+      "confidence": "low",
+      "placement_ru": "На дне фигуры, напечатана синей краской; рядом бывает вдавленный номер модели.",
+      "description_ru": "С 1990 года фирма ставит марку нового рисунка. Колокольчик упрощён и похож на тюльпан над завитком, буквы имени LLADRÓ другого, более широкого начертания, а знак ® стоит у правого верхнего угла имени. Под именем — строка «HAND MADE IN SPAIN», подчёркнутая линией, ниже нередко «© DAISA» с годом модели; между именем и этой строкой бывают служебные буквы и цифры. Справочники отмечают, что после 1990 года основной рисунок менялся мало, поэтому внутри этого периода датировать по одной марке трудно.",
+      "dating_ru": "Упрощённый колокольчик с новым шрифтом имени — 1990 год и позже. Точнее датируют год рядом с «© DAISA» (не раньше этого года), вдавленный номер модели и каталог фирмы: по номеру можно узнать годы выпуска модели. Особые варианты знака (например, для общества коллекционеров) указывают на конкретные серии.",
+      "fakes_ru": "Подделки и «похожие на Lladró» фигуры 1980–1990-х годов часто подражают именно синему знаку; по словам справочников, их выдаёт качество фарфора и росписи. Фигура известной модели вовсе без марки или с вытертым колокольчиком — чаще всего не подделка, а «второй сорт» фабрики, который стоит дешевле.",
+      "confusions_ru": "Вторая марка той же компании — Nao — тоже ставится на основание и тоже выглядит как печать с надписью «Made in Spain», но вместо колокольчика у неё кораблик и имя NAO; на фигурах Nao бывает приписка «by Lladró». По А. Тен Росу, эта линия начиналась в Хиривелье под знаком «Rosal», а около 1974 года там же появилась марка Zaphir для американского рынка. Ни Nao, ни Zaphir, ни Rosal не являются марками Lladró, и продавать такие фигуры как Lladró неправильно.",
+      "notes_ru": "1990 год — Antique HQ и AuctionNinja (оба вторичные), надёжного подтверждения нет. Описание строк «HAND MADE IN SPAIN» и «© DAISA 1997» сверено со свободным снимком Commons «Lladro Figurine Girl with Cat-3-underside». Antique HQ отдельно упоминает синюю марку «Collectors Society 1998» для членов общества коллекционеров Lladró — в справочник как отдельная марка не включена.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "ahq",
+          "locator": "раздел «The Seventh and Current Lladro Identification Mark – 1990 until present»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "This stamp originated in 1990 and is still used on Lladro figurines today. This is a blue-black stamp that has a simplified version of the Bell-flower."
+        },
+        {
+          "source": "ahq",
+          "locator": "раздел «The Seventh and Current Lladro Identification Mark – 1990 until present»",
+          "supports": [
+            "description"
+          ],
+          "quote": "The font of the word Lladro was also changed in this new identification mark."
+        },
+        {
+          "source": "ahq",
+          "locator": "раздел «The Third Lladro Identification Mark – 1971 until 1974»",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "the wording ‘Made in Spain’ was replaced with ‘Hand Made in Spain’."
+        },
+        {
+          "source": "ninja",
+          "locator": "раздел «Looking for genuine marks»",
+          "supports": [
+            "years"
+          ],
+          "quote": "The marks changed subtly until 1990 but have kept the same basic attributes since then."
+        },
+        {
+          "source": "ninja",
+          "locator": "раздел «Looking for genuine marks»",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "there were many lookalikes produced during the 1980s and ‘90s. They have the familiar blue collectors recognize as Lladró, but upon closer inspection, the quality is not up to par."
+        },
+        {
+          "source": "ninja",
+          "locator": "раздел «Looking for genuine marks»",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "If you run across what you know to be a genuine Lladró design and it is not marked on the bottom, it is likely a “second.”"
+        }
+      ],
+      "clues": [],
+      "verification": "Сборщик: 1990 — Antique HQ и AuctionNinja согласны, оба вторичные; вид марки сверен со снимком Commons (© DAISA 1997).",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": [
+    {
+      "mark_slug": "sovremennaya-marka-kolokolchik",
+      "file_page_url": "https://commons.wikimedia.org/wiki/File:Lladro_Figurine_Girl_with_Cat-3-underside.jpg",
+      "author": "Tangerineduel",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ]
+}
