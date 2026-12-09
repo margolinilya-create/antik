@@ -1,0 +1,1360 @@
+{
+  "maker": {
+    "slug": "kutani",
+    "name_ru": "Кутани",
+    "name_original": "九谷焼 (Kutani-yaki)",
+    "kind": "factory",
+    "country_code": "JP",
+    "city": "Кага",
+    "active_from": 1655,
+    "active_to": null
+  },
+  "history_ru": "## Ко-Кутани\nНазвание «Кутани» (九谷, «девять долин») дала деревня в горах на юге нынешней префектуры Исикава, во владениях княжества Дайсёдзи — младшей ветви дома Маэда. Здесь нашли фарфоровый камень, и около 1655 года под покровительством князя Маэда Тосихару заработала печь. Мастера учились приёмам Ариты на Кюсю: книга Чафферса называет имя Гото Сайдзиро, посланного туда за секретами производства. Посуду расписывали густыми надглазурными эмалями — зелёной, жёлтой, фиолетовой, синей и красной; позже эту гамму стали звать «пятью цветами Кутани». Различают две манеры: «ироэ», где остаётся видна белая основа, и «аодэ» — без красного, с узором, сплошь покрывающим предмет. Печь проработала около полувека и угасла около 1700 года; JAANUS называет 1694 год, Чафферс в 1912 году — около 1750-го.\n\n## Спор об Арите\nМногие предметы, которые музеи прежде называли «старым Кутани», сейчас относят к Арите: Музей Виктории и Альберта прямо пишет, что его блюдо группы «Ао-Кутани» сделано в Арите в 1650-е годы. Японская ассоциация традиционных ремёсел признаёт, что спор о месте рождения Ко-Кутани не закрыт. Поэтому слово «Кутани» на старых вещах обозначает прежде всего стиль, а не доказанное место изготовления.\n\n## Возрождение\nЧерез сто лет перерыва в Канадзаве в 1807 году открыли печь Касугаяма; её наставником был киотский мастер Аоки Мокубэй (JAANUS даёт 1804 год). В 1824 году торговец Ёсидая Дэнъэмон построил печь у старого места Кутани, чтобы вернуть стиль «аодэ»; позже он перенёс производство в Ямасиро, а в 1831 году дело закрылось. Его преемник открыл печь Миямотоя (1832), где главный живописец Иидая Хатироэмон прославил тонкую роспись красным с золотом — «акаэ». В 1865–1870 годах на княжеской печи «Кутани Хонъё» работал киотский мастер Эйраку Вадзэн, принёсший в Кагу золото по красному фону («кинрандэ»).\n\n## Мэйдзи и вывоз\nПосле реставрации Мэйдзи печи лишились княжеской опоры и перешли на заказ для Европы и Америки. Самой заметной фигурой стал Кутани Сёдза: его мастерская соединяла приёмы прежних стилей с обильной позолотой, а работа шла с разделением труда. По данным исследования Университета Кокугакуин, около 1887 года Кутани вышло на первое место среди японского фарфора по стоимости вывоза, и до 80 % продукции шло за границу; расцвет оборвало Великое землетрясение Канто 1923 года, разрушившее торговые дома Иокогамы. В то же время массовый выпуск вызывал упрёки в небрежности, а под именем Сёдза продавали работы подражателей.\n\n## Марки\nПо Чафферсу, до середины XIX века на изделиях Кага почти не ставили ничего, кроме слова «Кутани» или знака «фуку» («счастье»); позже появились имена мастеров и полная формула «Дай Ниппон Кутани цукуру» — «сделано в Кутани, Великая Япония». Кутани — не одна фабрика, а округ со множеством печей и мастерских росписи, поэтому одна и та же надпись встречается на вещах разных мастеров и разных десятилетий.",
+  "history_sources": [
+    {
+      "source": "kaga_museum",
+      "locator": "раздел о раннем периоде Эдо",
+      "supports": [
+        "history"
+      ],
+      "quote": "Kutani ware is porcelain ware established in 1655 under the supervision of MAEDA Toshiharu, the first local load governing Daishoji clan."
+    },
+    {
+      "source": "kaga_museum",
+      "locator": "раздел о раннем периоде Эдо",
+      "supports": [
+        "history"
+      ],
+      "quote": "It ceased roughly 50 years after they started."
+    },
+    {
+      "source": "kaga_museum",
+      "locator": "раздел о позднем периоде Эдо, печь Ёсидая",
+      "supports": [
+        "history"
+      ],
+      "quote": "Despite this, 7 years later in 1831 the business was forced to close down."
+    },
+    {
+      "source": "kaga_museum",
+      "locator": "раздел о позднем периоде Эдо, печь Миямотоя",
+      "supports": [
+        "history"
+      ],
+      "quote": "As IIDAYA Hachirouemon, the chief decorator, was preeminent in the detailed figures drawn in fine red patterns"
+    },
+    {
+      "source": "kaga_museum",
+      "locator": "раздел об эпохах Мэйдзи — ранней Сёва",
+      "supports": [
+        "history"
+      ],
+      "quote": "KUTANI Shoza was well known for red detailed drawings and gold ornaments, and therefore was a pivotal figure of the movement."
+    },
+    {
+      "source": "jta_kokutani",
+      "locator": "основной текст, абзац о стилях",
+      "supports": [
+        "history"
+      ],
+      "quote": "In contrast, the “blue style” ( aote ) excludes red and uses just two or three of the other colors in designs that often completely cover the surface of the porcelain."
+    },
+    {
+      "source": "jta_kokutani",
+      "locator": "основной текст, последний абзац",
+      "supports": [
+        "history"
+      ],
+      "quote": "Production seemingly ceased around 1700, ending the ko-kutani period."
+    },
+    {
+      "source": "jta_kokutani2",
+      "locator": "основной текст, второй абзац",
+      "supports": [
+        "history"
+      ],
+      "quote": "Ko-kutani (“old Kutani”) refers to porcelain produced from approximately 1655 to the end of the seventeenth century."
+    },
+    {
+      "source": "jaanus",
+      "locator": "статья kutani-yaki",
+      "supports": [
+        "history"
+      ],
+      "quote": "Around 1694 the Kutani kilns fell into disuse until 1804 when Aoki Mokubē 青木木米 (1767-1833) came to Kutani and fired a kiln in Kasugayama 春日山."
+    },
+    {
+      "source": "ishibi_2005",
+      "locator": "обзор выставки, абзац о печах Канадзавы",
+      "supports": [
+        "history"
+      ],
+      "quote": "古九谷窯廃絶後、加賀の地で窯業再興の先駈けとなった一つが、文化4年に開窯した金沢の春日山窯です。"
+    },
+    {
+      "source": "ishibi_2005",
+      "locator": "обзор выставки, абзац о печах Эну",
+      "supports": [
+        "history"
+      ],
+      "quote": "古九谷の再興をめざして、文政七年に開窯したのが吉田屋窯です。"
+    },
+    {
+      "source": "ishibi_2005",
+      "locator": "обзор выставки, абзац о печах Эну",
+      "supports": [
+        "history"
+      ],
+      "quote": "天保三年開窯の宮本屋窯"
+    },
+    {
+      "source": "ishikawa_eiraku",
+      "locator": "обзор выставки",
+      "supports": [
+        "history"
+      ],
+      "quote": "5年間の滞在期間(慶応元～明治3)"
+    },
+    {
+      "source": "chaffers1912",
+      "locator": "с. 411–412, раздел KAGA",
+      "supports": [
+        "history"
+      ],
+      "quote": "About 1750 the Kutani factories ceased their activity"
+    },
+    {
+      "source": "chaffers1912",
+      "locator": "с. 411, раздел KAGA",
+      "supports": [
+        "history"
+      ],
+      "quote": "but the manufacture was not carried to success until the return of Goto Saijiro in 1664 from Arita"
+    },
+    {
+      "source": "vam_309_1877",
+      "locator": "Summary",
+      "supports": [
+        "history"
+      ],
+      "quote": "This boldly decorated dish is an example of so-called Kutani ware, a type of enamelled porcelain made at Arita in the mid-seventeenth century."
+    },
+    {
+      "source": "kougeihin",
+      "locator": "раздел о происхождении Ко-Кутани",
+      "supports": [
+        "history"
+      ],
+      "quote": "This debate is still unresolved."
+    },
+    {
+      "source": "konno_2025",
+      "locator": "реферат, первый абзац",
+      "supports": [
+        "history"
+      ],
+      "quote": "明治 20 年には、生産量の多い瀬戸や美濃を抜いて陶磁器としての輸出額が日本一位となり、また九谷焼の生産量の約 80％が輸出に充てられていたという。"
+    },
+    {
+      "source": "konno_2025",
+      "locator": "реферат, первый абзац",
+      "supports": [
+        "history"
+      ],
+      "quote": "大正 12（1923）年の関東大震災によって"
+    },
+    {
+      "source": "konno_2025",
+      "locator": "реферат, третий абзац",
+      "supports": [
+        "history"
+      ],
+      "quote": "自身の工房では分業制を取り入れるなど生産の効率を向上させ"
+    },
+    {
+      "source": "chaffers1912",
+      "locator": "с. 412, марки KUTANI",
+      "supports": [
+        "history"
+      ],
+      "quote": "Up to 1850 practically the only marks used on Kaga wares were the name of Kutani or the word fuku"
+    }
+  ],
+  "sources": [
+    {
+      "key": "kaga_museum",
+      "title": "Kutani Ware (история девяти веков Кутани для иностранных посетителей)",
+      "author": null,
+      "year": null,
+      "publisher": "Музей керамики Кутани города Кага (Ishikawa Prefectural Kutani Ceramic Museum)",
+      "url": "https://www.city.kaga.ishikawa.jp/kutani-mus/forforeigners/13508.html",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "jta_kokutani",
+      "title": "Ko-kutani Ware (R4-00017)",
+      "author": null,
+      "year": null,
+      "publisher": "Агентство по туризму Японии (Japan Tourism Agency), многоязычная база текстов",
+      "url": "https://www.mlit.go.jp/tagengo-db/en/R4-00017.html",
+      "kind": "web",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "jta_kokutani2",
+      "title": "Ko-kutani Ware (R4-00018)",
+      "author": null,
+      "year": null,
+      "publisher": "Агентство по туризму Японии (Japan Tourism Agency), многоязычная база текстов",
+      "url": "https://www.mlit.go.jp/tagengo-db/en/R4-00018.html",
+      "kind": "web",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "ishibi_2005",
+      "title": "古九谷・再興九谷名品展【前期】 (выставка «Шедевры Ко-Кутани и возрождённого Кутани»)",
+      "author": null,
+      "year": 2005,
+      "publisher": "Префектуральный художественный музей Исикавы; запись в базе выставок Национального центра искусств, Токио",
+      "url": "https://www.nact.jp/artcommons/user/detail/9372",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "ishikawa_eiraku",
+      "title": "永樂和全と加賀のひとびと展 (выставка «Эйраку Вадзэн и люди Кага»)",
+      "author": null,
+      "year": null,
+      "publisher": "Музей керамики Кутани префектуры Исикава; запись в базе выставок Национального центра искусств, Токио",
+      "url": "https://www.nact.jp/artcommons/user/detail/25665",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "jaanus",
+      "title": "kutani-yaki 九谷焼",
+      "author": null,
+      "year": null,
+      "publisher": "JAANUS — словарь японского искусства (Media Center for Art History, Columbia University)",
+      "url": "https://projects.mcah.columbia.edu/jaanus/node/2709",
+      "kind": "web",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "konno_2025",
+      "title": "九谷庄三と明治期の九谷焼 (Кутани Сёдза и Кутани эпохи Мэйдзи), реферат магистерской диссертации",
+      "author": "今野美怜 (Конно Мирэй)",
+      "year": 2025,
+      "publisher": "Университет Кокугакуин, репозиторий K-RAIN",
+      "url": "https://k-rain.repo.nii.ac.jp/record/2001666/files/shushi_3051.pdf",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "kougeihin",
+      "title": "KUTANI Yaki (Porcelain)",
+      "author": null,
+      "year": null,
+      "publisher": "Ассоциация содействия традиционным ремёслам Японии (kougeihin.jp)",
+      "url": "https://kougeihin.jp/en/craft/0405/",
+      "kind": "web",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "chaffers1912",
+      "title": "Marks and Monograms on European and Oriental Pottery and Porcelain (14-е изд.)",
+      "author": "W. Chaffers",
+      "year": 1912,
+      "publisher": "Reeves and Turner, London; скан Internet Archive",
+      "url": "https://archive.org/details/marksmonogra00chaf",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "burton1909",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "W. Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan and Co., London; скан Internet Archive",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "met_52376",
+      "title": "Dish with Phoenix and Flowering Branch Design, 66.118.8",
+      "author": null,
+      "year": null,
+      "publisher": "The Metropolitan Museum of Art (данные открытого API музея)",
+      "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/52376",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_309_1877",
+      "title": "Dish, 309-1877",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O12746/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_310_1877",
+      "title": "Dish, 310-1877",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O77543/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_c1484_1924",
+      "title": "Dish, C.1484-1924",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O493680/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_672_1901",
+      "title": "Bottle, 672-1901",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O493704/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_886_1869",
+      "title": "Bowl, 886-1869",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O436842/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_c298_1919",
+      "title": "Cup, C.298-1919",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O436719/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_c262_1910",
+      "title": "Bowl, C.262-1910",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O437875/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_1122_1875",
+      "title": "Figure, 1122-1875",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O493708/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_c40_1964",
+      "title": "Dish, C.40-1964",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O496522/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_c248_1910",
+      "title": "Vase, C.248-1910",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O493104/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_313_1877",
+      "title": "Vase, 313-1877",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O495148/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_616_1877",
+      "title": "Dish, 616-1877 (Shimizu Seikan)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O493500/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_314_1877",
+      "title": "Vase, 314-1877",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O496697/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_c86_1929",
+      "title": "Bowl, C.86-1929",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O436820/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mak_ke8097",
+      "title": "Bowl with base mark ,dai nihon kutani ...’, KE 8097",
+      "author": null,
+      "year": null,
+      "publisher": "MAK — Музей прикладного искусства, Вена",
+      "url": "https://sammlung.mak.at/en/collect/bowl-with-base-mark-dai-nihon-kutani_47319",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mak_ke2069",
+      "title": "Cup with saucer, marked ,dai nihon kaga kutani take ...’, KE 2069",
+      "author": null,
+      "year": null,
+      "publisher": "MAK — Музей прикладного искусства, Вена",
+      "url": "https://sammlung.mak.at/en/collect/cup-with-saucer-marked-dai-nihon-kaga-kutani-take_47647",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mak_or1001",
+      "title": "Lidded pot with two handels (Kizaki Manki), OR 1001",
+      "author": null,
+      "year": null,
+      "publisher": "MAK — Музей прикладного искусства, Вена",
+      "url": "https://sammlung.mak.at/en/collect/lidded-pot-with-two-handels-base-mark-dai-nihon-kashu-kaga-kutani-great-japan-kashu-kutani_47045",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mak_ke8579",
+      "title": "Dish with base mark ,kutani seikan zo’, KE 8579",
+      "author": null,
+      "year": null,
+      "publisher": "MAK — Музей прикладного искусства, Вена",
+      "url": "https://sammlung.mak.at/en/collect/dish-with-base-mark-kutani-seikan-zo-made-by-seikan-in-kutani_47144",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mak_ke8463",
+      "title": "Vase with base mark ‘fuku’ (happiness), KE 8463",
+      "author": null,
+      "year": null,
+      "publisher": "MAK — Музей прикладного искусства, Вена",
+      "url": "https://sammlung.mak.at/en/collect/vase-with-base-mark-fuku-happiness_47579",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mak_ke8429",
+      "title": "Bowl with base mark ,kutani ..., KE 8429",
+      "author": null,
+      "year": null,
+      "publisher": "MAK — Музей прикладного искусства, Вена",
+      "url": "https://sammlung.mak.at/en/collect/bowl-with-base-mark-kutani_47112",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mak_ke8326",
+      "title": "Box with lid, with base mark ,kutani’, KE 8326",
+      "author": null,
+      "year": null,
+      "publisher": "MAK — Музей прикладного искусства, Вена",
+      "url": "https://sammlung.mak.at/en/collect/box-with-lid-with-base-mark-kutani_46835",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "tnm_g5157",
+      "title": "赤地金襴手龍鳳文鉢 (чаша с драконом и фениксом), G-5157",
+      "author": null,
+      "year": null,
+      "publisher": "Токийский национальный музей; запись в Art Platform Japan (Агентство по делам культуры)",
+      "url": "https://artplatform.go.jp/collections/W140259",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "tnm_g211",
+      "title": "赤地金襴手飛鳳文鉢 (чаша с летящими фениксами), G-211",
+      "author": null,
+      "year": null,
+      "publisher": "Токийский национальный музей; запись в Art Platform Japan (Агентство по делам культуры)",
+      "url": "https://artplatform.go.jp/collections/W137856",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "bunka_439797",
+      "title": "色絵雲龍花鳥図盃洗 (чаша для ополаскивания чарок), Токийский национальный музей",
+      "author": null,
+      "year": null,
+      "publisher": "Bunka Isan Online (Агентство по делам культуры Японии)",
+      "url": "https://online.bunka.go.jp/heritages/detail/439797",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "bunka_433903",
+      "title": "龍花卉文農耕図盤 (блюдо, Кутани Сёдза), культурное достояние префектуры Исикава",
+      "author": null,
+      "year": null,
+      "publisher": "Bunka Isan Online (Агентство по делам культуры Японии)",
+      "url": "https://online.bunka.go.jp/heritages/detail/433903",
+      "kind": "museum",
+      "reliability": "authoritative"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "fuku-v-kvadrate-ko-kutani",
+      "name_ru": "«Фуку» в квадрате (Ко-Кутани)",
+      "inscription_text": "福",
+      "inscription_translation_ru": "счастье",
+      "inscription_translit": "fuku",
+      "mark_type": "handwritten",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1655,
+      "year_to": 1700,
+      "is_approximate": true,
+      "period_text": "вторая половина XVII века (период Ко-Кутани)",
+      "confidence": "medium",
+      "placement_ru": "На дне, внутри кольца ножки; знак написан кистью, обычно в квадратной рамке.",
+      "description_ru": "Иероглиф 福 — «счастье», «благополучие» — самая частая марка на ранней расписной посуде, которую принято называть Ко-Кутани («старое Кутани»). Это не имя мастера и не название печи, а благопожелание, перенятое из китайской традиции, поэтому оно ничего не сообщает о конкретной мастерской. Знак пишут кистью на дне, внутри кольца ножки, часто в квадратной рамке. На вещах XVII века он соседствует с густой росписью «пятью цветами» или с жёлто-зелёным фоном группы «Ао-Кутани». От знака «фуку» возрождённого Кутани XIX века ранний отличается не самим иероглифом, а предметом: черепком, манерой росписи, следами обжига; музеи датируют такие вещи по совокупности признаков, а не по марке.",
+      "dating_ru": "Сам знак «фуку» не датирует предмет: им отмечали посуду и в XVII, и в XIX веке, и не только в Кага. К 1655–1700 годам вещь относят тогда, когда черепок, эмали и роспись соответствуют группе Ко-Кутани; Музей Виктории и Альберта датирует своё блюдо 1650-ми годами, Метрополитен-музей — XVII–XVIII веком.",
+      "fakes_ru": null,
+      "confusions_ru": "Тот же знак ставили в Арите: Чафферс приводит «фуку» на аритских чашах около 1700 года, а многие вещи «Ко-Кутани» исследователи теперь считают аритскими. В XIX веке мастера возрождённого Кутани сознательно повторяли старые образцы вместе со знаком «фуку» (см. следующую марку).",
+      "notes_ru": "Место изготовления спорно: Музей Виктории и Альберта относит блюдо 309-1877 группы «Ао-Кутани» с «фуку» к Арите, 1650-е годы (по заключению проф. Кодзи Охаси); Метрополитен-музей называет своё блюдо с «фуку» изделием Ко-Кутани XVII–XVIII веков; Чафферс (1912) описывает то же блюдо 309 как кутанское XVII века. Нижняя граница 1655 — год основания печи по Музею керамики Кутани.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "vam_309_1877",
+          "locator": "Summary и Marks and inscriptions («Fuku», On base); датировка 1650-1660",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "this dish dates to the 1650s, prior to the phase when enamels were applied more lavishly to the reverse of dishes."
+        },
+        {
+          "source": "vam_309_1877",
+          "locator": "Summary",
+          "supports": [
+            "description"
+          ],
+          "quote": "this particular piece belongs to what is known as the 'Green Kutani' ('Ao-Kutani' in Japanese) group."
+        },
+        {
+          "source": "met_52376",
+          "locator": "поле medium; objectDate «17th–18th century»",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Porcelain with polychrome overglaze enamels; fuku mark inside footring (Ko Kutani ware)"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 423, Kutani-Yaki, блюдо Japanese Historical Collection № 309",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "frequently found on this ware ; the date ascribed to it is seventeenth century."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 423, марка Fuku на аритских чашах",
+          "supports": [
+            "description"
+          ],
+          "quote": "Fuku — happiness. On a pair of shallow porcelain bowls painted in colours with gilding"
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 183, Commendation marks",
+          "supports": [
+            "description"
+          ],
+          "quote": "Fuku = happiness (common on Kaga porcelain)"
+        },
+        {
+          "source": "kaga_museum",
+          "locator": "раздел о раннем периоде Эдо",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Kutani ware is porcelain ware established in 1655 under the supervision of MAEDA Toshiharu, the first local load governing Daishoji clan."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по V&A (блюдо 309-1877: 1650-е, Арита), Метрополитен-музею (66.118.8: XVII–XVIII вв., «Ko Kutani ware») и Чафферсу 1912 (то же блюдо 309: XVII век). По векам источники согласны, по месту изготовления расходятся; Чафферс и V&A описывают один предмет, поэтому независимыми их считать нельзя.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "fuku-chernym-pod-zelenoy-emalyu",
+      "name_ru": "«Фуку» чёрным под зелёной эмалью (возрождённое Кутани)",
+      "inscription_text": "福",
+      "inscription_translation_ru": "счастье",
+      "inscription_translit": "fuku",
+      "mark_type": "handwritten",
+      "colors": [
+        "black",
+        "green"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1807,
+      "year_to": 1900,
+      "is_approximate": true,
+      "period_text": "XIX век (возрождённое Кутани)",
+      "confidence": "medium",
+      "placement_ru": "На дне: иероглиф написан чёрным и залит прозрачной зелёной эмалью, обычно в квадратной плашке; поле дна бывает покрыто жёлтым.",
+      "description_ru": "Тот же иероглиф 福, но в характерном оформлении возрождённого Кутани XIX века: знак выведен чёрной краской и покрыт полупрозрачной зелёной эмалью, так что выглядит как чёрный рисунок под зелёным стеклом, нередко в квадратной плашке на жёлтом или зелёном поле. Такое оформление повторяет палитру стиля «аодэ» — зелёный, жёлтый, фиолетовый и синий без красного, — который возрождали печи XIX века вслед за образцами XVII века. Музейные описания этой марки встречаются на фарфоре и на каменной массе и фаянсе: Музей Виктории и Альберта отмечает её на блюдах 1800–1850 и около 1830–1850 годов и на паре бутылок второй половины XIX века, Венский музей прикладного искусства — на вазе «зелёного Кутани» XIX века.",
+      "dating_ru": "Знак указывает на XIX век, но не на десятилетие. Блюдо, купленное Музеем Виктории и Альберта после выставки 1876 года, музей называет почти новым, хотя датирует его 1800–1850 годами: стиль повторялся десятилетиями. Нижняя граница — открытие первых печей возрождения (1807), верхняя — конец XIX века по музейным датировкам.",
+      "fakes_ru": null,
+      "confusions_ru": "Легко принять за марку Ко-Кутани XVII века: возрождённые печи копировали и старую роспись, и старый знак. Отличают по черепку и качеству эмалей; Музей Виктории и Альберта подчёркивает, что стили Кутани XIX века основаны на аритских образцах XVII века.",
+      "notes_ru": "V&A датирует блюдо 310-1877 1800–1850 годами — нижняя граница раньше 1807 года, когда, по Префектуральному художественному музею Исикавы, открылась первая печь возрождения (Касугаяма). Здесь взята граница 1807. Чафферс относит одиночные марки «Кутани» и «фуку» ко времени до 1850 года, но V&A и MAK фиксируют чёрное «фуку» на зелёном и позже.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "vam_310_1877",
+          "locator": "Marks and inscriptions; датировка 1800-1850",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Mark 'fuku' ('happiness') in black under green on the base"
+        },
+        {
+          "source": "vam_310_1877",
+          "locator": "Summary, Object Type",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "made at the Kutani kilns from the early 19th century onwards."
+        },
+        {
+          "source": "vam_310_1877",
+          "locator": "Summary, Historical Associations",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Some were old, but the majority, like this piece, were new or nearly new."
+        },
+        {
+          "source": "vam_c1484_1924",
+          "locator": "Marks and inscriptions и описание; датировка ca. 1830-1850",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Base yellow with the mark in a green square."
+        },
+        {
+          "source": "vam_672_1901",
+          "locator": "Marks and inscriptions; датировка second half of 19th century",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'fuku' in black on a dark green ground"
+        },
+        {
+          "source": "mak_ke8463",
+          "locator": "Production и Material | Technique",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "execution: anonymous , Kutani , 19th century"
+        },
+        {
+          "source": "mak_ke8463",
+          "locator": "Material | Technique",
+          "supports": [
+            "description"
+          ],
+          "quote": "sog. grüne Kutani-Ware (ao-Kutani)"
+        },
+        {
+          "source": "ishibi_2005",
+          "locator": "обзор выставки, печь Касугаяма",
+          "supports": [
+            "dating"
+          ],
+          "quote": "文化4年に開窯した金沢の春日山窯です。"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по V&A (310-1877: 1800–1850; C.1484-1924: ок. 1830–1850; 672-1901: вторая половина XIX в.) и MAK (KE 8463: XIX в., ао-Кутани) — согласны на XIX веке. Расходится нижняя граница V&A (1800) с годом начала возрождения (1807, музей Исикавы).",
+      "outside_active_years": null
+    },
+    {
+      "slug": "kutani-nadpis",
+      "name_ru": "«Кутани» — название округа",
+      "inscription_text": "九谷",
+      "inscription_translation_ru": "Кутани («девять долин»)",
+      "inscription_translit": "Kutani",
+      "mark_type": "handwritten",
+      "colors": [
+        "red",
+        "blue",
+        "gold"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1807,
+      "year_to": 1910,
+      "is_approximate": true,
+      "period_text": "XIX — начало XX века",
+      "confidence": "medium",
+      "placement_ru": "На дне; два иероглифа кистью — красной эмалью, подглазурным синим или золотом по красной плашке.",
+      "description_ru": "Два иероглифа 九谷 — просто название места, без имени мастера и без слов «сделано». Это самая общая марка округа: её ставили десятки печей и мастерских росписи, поэтому она говорит только о том, что вещь выдаётся за кутанскую. Музейные описания показывают разные способы нанесения: красной надглазурной краской (чаша около 1860 года в Музее Виктории и Альберта), подглазурным кобальтом (чашка 1825–1875 годов), золотом на красной плашке (чаша 1900–1910 годов). Венский музей прикладного искусства отмечает надпись «кутани» на чаше начала XIX века и на шкатулке середины XIX века. По Чафферсу, до 1850 года, кроме этой надписи и знака «фуку», на изделиях Кага почти ничего не писали.",
+      "dating_ru": "Одна надпись «Кутани» без других слов датирует плохо: от начала возрождения до начала XX века. Подглазурный синий и простое письмо красным чаще встречаются на вещах XIX века, золотая надпись на красной плашке — на экспортной посуде рубежа XIX–XX веков, но это наблюдения по отдельным музейным предметам, а не правило.",
+      "fakes_ru": null,
+      "confusions_ru": "Чаша 886-1869 с красной надписью «Кутани» была куплена Музеем Виктории и Альберта на Парижской выставке 1867 года у правительства Сацумы — надпись не гарантирует, что вещь расписана именно в Кага.",
+      "notes_ru": "Верхняя граница 1910 — самая поздняя музейная датировка среди найденных предметов (V&A C.262-1910), а не конец употребления: надпись «Кутани» ставят и сейчас. Чафферс (1912) относит одиночную надпись ко времени до 1850 года, музейные датировки V&A — до 1910 года.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "chaffers1912",
+          "locator": "с. 412, марки KUTANI",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Up to 1850 practically the only marks used on Kaga wares were the name of Kutani or the word fuku"
+        },
+        {
+          "source": "mak_ke8429",
+          "locator": "Production",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "execution: anonymous , Kutani , beginning of the 19th century"
+        },
+        {
+          "source": "mak_ke8326",
+          "locator": "заголовок и Production (mid 19th century)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Box with lid, with base mark ,kutani’"
+        },
+        {
+          "source": "vam_c298_1919",
+          "locator": "Marks and inscriptions; датировка ca. 1825-1875",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "'Kutani' in underglaze blue on base"
+        },
+        {
+          "source": "vam_886_1869",
+          "locator": "Marks and inscriptions; датировка ca. 1860",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Mark: 'Kutani' in red"
+        },
+        {
+          "source": "vam_886_1869",
+          "locator": "Object history",
+          "supports": [
+            "description"
+          ],
+          "quote": "Purchased from the Paris Exhibition, 1867 (Satsuma Government), accessioned in 1869."
+        },
+        {
+          "source": "vam_c262_1910",
+          "locator": "Marks and inscriptions; датировка ca. 1900-1910",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'Kutani' in gold on a red panel"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по Чафферсу 1912 (до 1850), MAK (KE 8429 — начало XIX в., KE 8326 — середина XIX в.) и V&A (ок. 1825–1875, ок. 1860, ок. 1900–1910). Источники согласны, что надпись употреблялась весь XIX век; Чафферс ограничивает одиночную надпись 1850 годом, V&A показывает её и позже.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "kutani-tsukuru",
+      "name_ru": "«Кутани цукуру» — «сделано в Кутани»",
+      "inscription_text": "九谷造",
+      "inscription_translation_ru": "сделано в Кутани",
+      "inscription_translit": "Kutani tsukuru",
+      "mark_type": "handwritten",
+      "colors": [
+        "black",
+        "green"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1850,
+      "year_to": 1900,
+      "is_approximate": true,
+      "period_text": "середина — вторая половина XIX века",
+      "confidence": "low",
+      "placement_ru": "На дне; бывает написана чёрной эмалью под зелёной глазурью в прямоугольной плашке.",
+      "description_ru": "Три иероглифа 九谷造: к названию места добавлен знак 造 («сделано», читается «цукуру» или «дзо»). Это промежуточная форма между голой надписью «Кутани» и полными формулами эпохи Мэйдзи с именем мастера или со словами «Дай Ниппон». Музей Виктории и Альберта описывает её на фигуре ястреба на скале третьей четверти XIX века, купленной у парижского торговца Зигфрида Бинга в 1875 году, и на блюде XIX века, где надпись выведена чёрной эмалью под зелёной глазурью в прямоугольной плашке — так же, как поздний знак «фуку». Имени мастерской марка не содержит.",
+      "dating_ru": "Датированные музейные примеры относятся к середине и второй половине XIX века. Без имени мастера и без «Дай Ниппон» марка позволяет говорить лишь о XIX веке; оформление чёрным под зелёным указывает на круг возрождённого стиля «аодэ».",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Подтверждающих предметов немного: V&A 1122-1875 (третья четверть XIX в., иероглифы 九谷造 указаны музеем) и V&A C.40-1964 (XIX в.); MAK KE 8092 с маркой «made in Kutani» датирован XVIII–XIX веком. Годы 1850–1900 — по датировке фигуры 1122-1875, поэтому достоверность низкая.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "vam_1122_1875",
+          "locator": "Marks and inscriptions; датировка third quarter of 19th century",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "Mark: 九谷造"
+        },
+        {
+          "source": "vam_1122_1875",
+          "locator": "Object history",
+          "supports": [
+            "years"
+          ],
+          "quote": "Purchased from Siegfried Bing (Paris), accessioned in 1875."
+        },
+        {
+          "source": "vam_c40_1964",
+          "locator": "Physical description; датировка 19th century",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "'Kutani tsukuru' written in black enamel under green glaze within a rectangular panel"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы — по одному датированному предмету V&A (1122-1875, 1850–1875, куплен в 1875 г.); второй предмет V&A (C.40-1964) датирован только XIX веком. Независимого второго источника с годами нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "kutani-shoza",
+      "name_ru": "«Кутани Сёдза» — мастерская Кутани Сёдза",
+      "inscription_text": "九谷庄三",
+      "inscription_translation_ru": "Кутани Сёдза (имя мастера)",
+      "inscription_translit": "Kutani Shōza",
+      "mark_type": "handwritten",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1850,
+      "year_to": 1900,
+      "is_approximate": true,
+      "period_text": "последние годы Эдо — первые десятилетия Мэйдзи",
+      "confidence": "low",
+      "placement_ru": "На дне; имя мастера кистью.",
+      "description_ru": "Четыре иероглифа 九谷庄三 — имя самого известного живописца Кутани эпохи перемен, Кутани Сёдза. Музей керамики Кутани называет его ключевой фигурой экспорта, прославленной тонкой росписью красным и золотом; Префектуральный художественный музей Исикавы — мастером «цветного кинрандэ», гремевшим с конца Эдо до начала Мэйдзи. Марку с его именем фиксирует Токийский национальный музей на чаше для ополаскивания чарок с драконом в облаках и цветами и птицами (XIX век), её же приводят Бёртон и Хобсон в 1909 году как марку конца XIX века. Мастерская Сёдза работала с разделением труда, поэтому подпись означает скорее марку мастерской, чем руку одного художника.",
+      "dating_ru": "Подпись указывает на последние годы Эдо и первые десятилетия Мэйдзи; датированное блюдо Сёдза из собрания префектуры Исикава отнесено к 1877 году. В 1885 году мастер был посмертно награждён министерством земледелия и торговли. Предметы с этим именем, сделанные позже, — работы учеников и подражателей.",
+      "fakes_ru": "Подделки и подражания были массовыми уже при жизни мастера и сразу после неё: по исследованию Университета Кокугакуин, на вывоз шёл поток вещей «в манере Сёдза», сделанных другими мастерами, и критика его работ в книге Одсли и Боуза «Keramic Art of Japan» относится во многом к ним. Имя на дне без качества росписи, соответствующего музейным образцам, авторство не подтверждает.",
+      "confusions_ru": null,
+      "notes_ru": "Годы приблизительные: музеи датируют вещи с этой подписью лишь эпохами (ТНМ — «Эдо — Мэйдзи, XIX век»; Бёртон и Хобсон — «конец XIX века»; музей Исикавы — «конец Эдо — начало Мэйдзи»). Точная дата — только у блюда 1877 года (без указания марки в записи). Годы жизни мастера в найденных надёжных источниках не названы; посмертная награда 1885 (Мэйдзи 18) — по реферату Конно.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "bunka_439797",
+          "locator": "поля записи: датировка и надпись",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "銘文：九谷庄三"
+        },
+        {
+          "source": "bunka_439797",
+          "locator": "поле датировки",
+          "supports": [
+            "years"
+          ],
+          "quote": "江戸～明治時代・19世紀"
+        },
+        {
+          "source": "bunka_433903",
+          "locator": "поле датировки (блюдо Кутани Сёдза)",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "明治／１８７７"
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 186, марки Kaga (OCR скана: «Ktrfani Shiozo»)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Shiozo. late 19th cent."
+        },
+        {
+          "source": "ishibi_2005",
+          "locator": "обзор выставки, абзац о печах Номи и Комацу",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "幕末から明治初頭にかけて、華麗な彩色金襴手の技法で一世を風靡した九谷庄三などが活躍しています。"
+        },
+        {
+          "source": "kaga_museum",
+          "locator": "раздел об эпохах Мэйдзи — ранней Сёва",
+          "supports": [
+            "description"
+          ],
+          "quote": "KUTANI Shoza was well known for red detailed drawings and gold ornaments, and therefore was a pivotal figure of the movement."
+        },
+        {
+          "source": "konno_2025",
+          "locator": "реферат, четвёртый абзац",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "庄三の真作ではなく、いわゆる「庄三風」と呼ばれる、他の職人による庄三の手に似せた作品が氾濫し、輸出されたためである。"
+        },
+        {
+          "source": "konno_2025",
+          "locator": "реферат, третий абзац",
+          "supports": [
+            "dating"
+          ],
+          "quote": "明治 18 年には、設立されて間もない農商務省から死後表彰を受けたことからも"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по Bunka Isan Online (ТНМ: Эдо — Мэйдзи, XIX в.; блюдо 1877 г.), Бёртону и Хобсону 1909 (конец XIX в.) и музею Исикавы (конец Эдо — начало Мэйдзи). Источники согласны в эпохе, но ни один не даёт годов самой марки.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "dai-nippon-kutani",
+      "name_ru": "«Дай Ниппон Кутани» — «сделано в Кутани, Великая Япония»",
+      "inscription_text": "大日本九谷造",
+      "inscription_translation_ru": "сделано в Кутани, Великая Япония",
+      "inscription_translit": "Dai Nippon Kutani tsukuru",
+      "mark_type": "handwritten",
+      "colors": [
+        "red",
+        "black",
+        "gold"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1850,
+      "year_to": 1912,
+      "is_approximate": true,
+      "period_text": "вторая половина XIX — начало XX века (главным образом эпоха Мэйдзи)",
+      "confidence": "medium",
+      "placement_ru": "На дне; кистью красной или чёрной эмалью, иногда в квадратной золочёной плашке; в вариантах между «Кутани» и знаком «сделано» стоит имя мастерской.",
+      "description_ru": "Полная формула 大日本九谷造 (вариант с 製 — «Дай Ниппон Кутани сэй») — «сделано в Кутани, Великая Япония». Слова «Дай Ниппон», «Великая Япония», — признак вещей, рассчитанных на вывоз и на выставки: страна здесь названа наравне с местом. Формула служила каркасом для множества вариантов: в неё вставляли название провинции («Дай Ниппон Кага Кутани», «Дай Ниппон Касю Кага Кутани») и имя мастерской или живописца — так подписаны вещи Сэйкана, Юдзандо, Такэ…, Танигути и Кидзаки Манки. Венский музей прикладного искусства хранит предметы с такими марками, привезённые на Всемирную выставку 1873 года; Музей Виктории и Альберта — вазы около 1875 года и пару ваз 1900–1910 годов с надписью в золочёной плашке.",
+      "dating_ru": "По Чафферсу, формулу стали писать после 1850 года; Бёртон и Хобсон считали марки со словами «Дай Ниппон» надёжно относящимися к XIX веку. Музейные датировки найденных предметов — от выставки 1873 года до 1900–1910 годов, то есть эпоха Мэйдзи (1868–1912). Имя мастерской в формуле позволяет датировать точнее.",
+      "fakes_ru": null,
+      "confusions_ru": "Слова «Дай Ниппон» писали не только в Кутани — они стоят на фарфоре многих центров Японии XIX века; Бёртон и Хобсон приводят их как общеяпонский признак времени. Решает слово 九谷 в марке, а не начало формулы.",
+      "notes_ru": "Чафферс (1912) — формула после 1850 года; Бёртон и Хобсон (1909) — XIX век; MAK — предметы до 1873 года (Всемирная выставка в Вене) и третьей трети XIX века; V&A — ваза Танигути ок. 1900–1910 годов. Верхняя граница 1912 — конец эпохи Мэйдзи; самый поздний найденный датированный предмет — 1900–1910 годы, после 1912 года употребление формулы не проверено.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "chaffers1912",
+          "locator": "с. 412, марки KUTANI",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "since that date the names of potters and the full mark Dai Nippon Kutani tsukuru ( = Made at Kutani in Great Japan) have been placed on the wares."
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 182, общий текст о японском фарфоре",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "may be safely regarded as of nineteenth-century date."
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 186, марки Kaga (подпись «19th cent.»)",
+          "supports": [
+            "inscription",
+            "years"
+          ],
+          "quote": "Kutani sei = made at Kutani in Great Japan"
+        },
+        {
+          "source": "mak_ke2069",
+          "locator": "заголовок и Production",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "execution: anonymous , Kutani , before 1873"
+        },
+        {
+          "source": "mak_ke2069",
+          "locator": "заголовок записи",
+          "supports": [
+            "description"
+          ],
+          "quote": "Cup with saucer, marked ,dai nihon kaga kutani take ...’"
+        },
+        {
+          "source": "mak_or1001",
+          "locator": "заголовок записи",
+          "supports": [
+            "description"
+          ],
+          "quote": "base mark ’dai nihon kashu kaga kutani ...’ (“Great Japan, Kashu, Kutani …”)"
+        },
+        {
+          "source": "mak_or1001",
+          "locator": "Production и Subject (Weltausstellung Wien 1873)",
+          "supports": [
+            "years"
+          ],
+          "quote": "execution: KIZAKI Manki , Kutani , before 1873"
+        },
+        {
+          "source": "mak_ke8097",
+          "locator": "Production",
+          "supports": [
+            "years"
+          ],
+          "quote": "execution: anonymous , Kutani , 3rd third of the 19th century"
+        },
+        {
+          "source": "vam_313_1877",
+          "locator": "Marks and inscriptions; датировка ca. 1875",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "'Dai Nihon Kutani Yuzando sei' in red on base"
+        },
+        {
+          "source": "vam_c248_1910",
+          "locator": "Marks and inscriptions; датировка ca. 1900-1910",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "'Dai Nihon Kaga No Kuni Kutani Taniguchi Tsukuru' in a square gilt panel"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по Чафферсу 1912 (после 1850), Бёртону и Хобсону 1909 (XIX в.), MAK (до 1873; третья треть XIX в.) и V&A (ок. 1875; ок. 1900–1910). Нижние границы согласны, верхняя различается: книги 1909–1912 говорят о XIX веке, V&A датирует вазу Танигути 1900–1910 годами.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "eiraku-v-kutani",
+      "name_ru": "«Эйраку в Кутани» — марка Эйраку Вадзэна на печи Кутани Хонъё",
+      "inscription_text": "於九谷永楽造",
+      "inscription_translation_ru": "сделано Эйраку в Кутани",
+      "inscription_translit": "Kutani ni oite Eiraku tsukuru",
+      "mark_type": "handwritten",
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1865,
+      "year_to": 1870,
+      "is_approximate": false,
+      "period_text": "1865–1870 (годы Кэйо 1 — Мэйдзи 3)",
+      "confidence": "medium",
+      "placement_ru": "На дне; надпись красной надглазурной краской.",
+      "description_ru": "Пять иероглифов 於九谷永楽造 — «сделано Эйраку в Кутани». Так подписывал вещи киотский мастер Эйраку Вадзэн (1823–1896), которого князь Дайсёдзи пригласил наставником на княжескую печь «Кутани Хонъё». Слово 於 («в») подчёркивает, что работа сделана не в Киото, а на месте, в Кага. Токийский национальный музей хранит под этой маркой чашу «акадзи кинрандэ» — золото по красному фону с драконом и фениксом; надпись выполнена красной краской. С именем Вадзэна в Кутани пришёл стиль «Эйраку» — сплошной красный фон с золотом, — и это имя до сих пор называют одним из традиционных стилей Кутани.",
+      "dating_ru": "Марка ограничена пребыванием Вадзэна в Кага: по Музею керамики Кутани префектуры Исикава — пять лет, с Кэйо 1 по Мэйдзи 3 (1865–1870), после чего мастер вернулся в Киото. Вещь с такой надписью, сделанная самим Вадзэном или под его руководством, относится к этим годам.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с марками самой семьи Эйраку в Киото: например, «Дай Ниппон Эйраку цукуру» (大日本永楽造) на чаше Эйраку Токудзэна эпохи Мэйдзи в Токийском национальном музее — без слова «Кутани». Ученики Вадзэна в Кага (Кидзаки Манки и др.) продолжали стиль «Эйраку» уже под своими марками. Музей Виктории и Альберта описывает и вдавленную марку «Eiraku» на кутанской чаше — это другой, оттиснутый вариант.",
+      "notes_ru": "Годы расходятся: музей Исикавы — 1865–1870 (Кэйо 1 — Мэйдзи 3); Чафферс (1912) — Вадзэн приехал в Кутани в 1858 году и работал шесть лет. ТНМ датирует чашу G-5157 периодом Эдо, XIX век, что согласуется с музеем Исикавы. Слово «Хонъё» в Art Platform передано как «Kutani hon kiln».",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "tnm_g5157",
+          "locator": "поле Inscriptions/marks",
+          "supports": [
+            "inscription",
+            "description",
+            "placement"
+          ],
+          "quote": "「於九谷永樂造」 「於九谷永楽造」赤絵銘"
+        },
+        {
+          "source": "tnm_g5157",
+          "locator": "поле Year",
+          "supports": [
+            "years"
+          ],
+          "quote": "Edo period, 19th century"
+        },
+        {
+          "source": "ishikawa_eiraku",
+          "locator": "обзор выставки",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "5年間の滞在期間(慶応元～明治3)"
+        },
+        {
+          "source": "ishikawa_eiraku",
+          "locator": "обзор выставки",
+          "supports": [
+            "description"
+          ],
+          "quote": "大聖寺藩窯「九谷本窯」の指導者として、京焼の名工永樂和全(1823～1896)を招聘した。"
+        },
+        {
+          "source": "ishikawa_eiraku",
+          "locator": "обзор выставки",
+          "supports": [
+            "dating"
+          ],
+          "quote": "和全は明治3年に帰京するが"
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 412, раздел KAGA",
+          "supports": [
+            "years"
+          ],
+          "quote": "In 1858 Zengoro Wazen, son of the celebrated Eiraku, came to Kutani, and worked there for six years."
+        },
+        {
+          "source": "tnm_g211",
+          "locator": "заголовок записи (Эйраку Токудзэн, Мэйдзи)",
+          "supports": [
+            "description"
+          ],
+          "quote": "赤地金襴手飛鳳文鉢 ｢大日本永楽造」染付銘"
+        },
+        {
+          "source": "vam_c86_1929",
+          "locator": "Marks and inscriptions; Kutani, 19th century",
+          "supports": [
+            "description"
+          ],
+          "quote": "'Eiraku' impressed in biscuit above the foot"
+        },
+        {
+          "source": "kougeihin",
+          "locator": "раздел о стилях росписи",
+          "supports": [
+            "description"
+          ],
+          "quote": "Eiraku ware is painted entirely with red undercoat and then colored with gold."
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по музею Исикавы (1865–1870), ТНМ (Эдо, XIX в. — согласуется) и Чафферсу 1912 (1858 + шесть лет — расходится). Принята датировка японского музея.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "seikan-dai-nippon-kutani",
+      "name_ru": "«Дай Ниппон Кутани Сэйкан дзо» — марка Симидзу Сэйкана",
+      "inscription_text": "大日本九谷清閑造",
+      "inscription_translation_ru": "сделано Сэйканом, Кутани, Великая Япония",
+      "inscription_translit": "Dai Nihon Kutani Seikan zō",
+      "mark_type": "handwritten",
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1870,
+      "year_to": 1880,
+      "is_approximate": true,
+      "period_text": "1870-е годы",
+      "confidence": "medium",
+      "placement_ru": "Кистью красной надглазурной краской; на блюде в виде двух лодок в Музее Виктории и Альберта — не на дне, а на корме лодки.",
+      "description_ru": "Марка мастера Симидзу Сэйкана (清水清閑) построена по формуле «Дай Ниппон Кутани … дзо»: «Великая Япония», место, имя и знак «сделано». Музей Виктории и Альберта приводит полный текст 大日本九谷清閑造 на фигурном блюде в виде двух соединённых лодок с сидящим человеком, расписанном рыбами и растениями; надпись сделана красной эмалью прямо на корме лодки, то есть вписана в изображение. Венский музей прикладного искусства хранит блюдо с короткой маркой «Кутани Сэйкан дзо» — без «Дай Ниппон». Оба варианта называют одного мастера и подтверждают, что формулу с именем свободно сокращали.",
+      "dating_ru": "Блюдо Музея Виктории и Альберта датировано около 1876 года и поступило в музей в 1877 году; венское блюдо — третьей третью XIX века. Вещи с этой маркой относятся к 1870-м годам.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "V&A 616-1877: ок. 1876 (интервал 1871–1880), куплено у Londos & Co. в 1877 г.; MAK KE 8579: третья треть XIX в. Годы мастера в источниках не указаны.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "vam_616_1877",
+          "locator": "Marks and inscriptions (текст и перевод); датировка ca. 1876",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "大日本九谷清閑造"
+        },
+        {
+          "source": "vam_616_1877",
+          "locator": "Marks and inscriptions, примечание",
+          "supports": [
+            "placement"
+          ],
+          "quote": "Painted in overglaze red on stern of boat"
+        },
+        {
+          "source": "vam_616_1877",
+          "locator": "Physical description",
+          "supports": [
+            "description"
+          ],
+          "quote": "Dish in the shape of two boats joined together with a man seated at the junction; painted with fishes and plants."
+        },
+        {
+          "source": "mak_ke8579",
+          "locator": "Production",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "execution: Shimizu Seikan 清水清閑 , Kutani , 3rd third of the 19th century"
+        },
+        {
+          "source": "mak_ke8579",
+          "locator": "заголовок записи",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "Dish with base mark ,kutani seikan zo’ (made by Seikan in Kutani)"
+        }
+      ],
+      "clues": [],
+      "verification": "Годы сверены по V&A (ок. 1876, поступление 1877) и MAK (третья треть XIX в.) — согласны; MAK даёт более широкий интервал.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "naikai-kichizo-tozan",
+      "name_ru": "«Дай Ниппон Кутани Найкай Китидзо сэй» и печать «Тодзан»",
+      "inscription_text": null,
+      "inscription_translation_ru": "сделано Найкаем (Утиуми) Китидзо, Кутани, Великая Япония; печать Тодзана",
+      "inscription_translit": "Dai Nihon Kutani Naikai Kichizō sei; Tōzan no in",
+      "mark_type": null,
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1870,
+      "year_to": 1879,
+      "is_approximate": true,
+      "period_text": "около 1875 года",
+      "confidence": "medium",
+      "placement_ru": "Надпись на дне и печать «Тодзан» красным — на дне у края или на нижней части стенки.",
+      "description_ru": "Двойная марка мастера Найкая (в другом чтении — Утиуми) Китидзо: формула «Дай Ниппон Кутани … сэй» с его именем и отдельная печать «Тодзан» — его художественное имя («печать Тодзана»). Музей Виктории и Альберта описывает её на вазе с драконом, облаками и листвой по кракелированной глазури, купленной у японских комиссаров после выставки в Филадельфии 1876 года; Чафферс в 1912 году описал те же вазы из «Японской исторической коллекции» (№ 314) и указал год изготовления — 1875. Бёртон и Хобсон приводят печать «Тодзан но ин» среди кутанских марок XIX века. Это пример того, как к 1870-м годам на кутанском фарфоре появились личные имена мастеров.",
+      "dating_ru": "Датированный экземпляр — 1875 год (по Чафферсу), Музей Виктории и Альберта датирует его около 1875 года. Печать «Тодзан» с формулой «Дай Ниппон Кутани» указывает на 1870-е годы.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Иероглифическое написание марки в найденных источниках не приведено (только латиницей), поэтому поле надписи пустое. Чафферс и V&A описывают один и тот же предмет (Japanese Historical Collection № 314 = V&A 314-1877), поэтому их нельзя считать независимыми; Бёртон и Хобсон дают только «XIX век». Чтения имени в источниках разные: V&A — Naikai Kichizo, Чафферс — Kichizo Uchiumi.",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "vam_314_1877",
+          "locator": "Marks and inscriptions; датировка ca. 1875",
+          "supports": [
+            "years",
+            "inscription",
+            "placement"
+          ],
+          "quote": "Marks: 'Tozan' and 'Dai Nihon Kutani Naikai Kichizo sei' on base and lower side"
+        },
+        {
+          "source": "vam_314_1877",
+          "locator": "Object history",
+          "supports": [
+            "years"
+          ],
+          "quote": "Purchased from the Japanese Commissioners for the Philadelphia Exposition of 1876, accessioned in 1877."
+        },
+        {
+          "source": "chaffers1912",
+          "locator": "с. 412, Kaga-Yaki, Tozan no in",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "made by Kichizo Uchiumi at Kutani, and bearing the seal in the margin in red on the bottom: made in 1875."
+        },
+        {
+          "source": "burton1909",
+          "locator": "с. 186, марки Kaga",
+          "supports": [
+            "description"
+          ],
+          "quote": "Tozan no in = seal of Tozan. Kutani 19th cent."
+        }
+      ],
+      "clues": [],
+      "verification": "Год сверен по V&A (ок. 1875) и Чафферсу 1912 (1875) — совпадают, но это один и тот же предмет; Бёртон и Хобсон — XIX век.",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}

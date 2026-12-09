@@ -1,0 +1,1461 @@
+{
+  "maker": {
+    "slug": "qing",
+    "name_ru": "Марки правления династии Цин",
+    "name_original": "大清 — 年號款 (марки правления), Цзиндэчжэнь",
+    "kind": "reign",
+    "country_code": "CN",
+    "city": "Цзиндэчжэнь",
+    "active_from": 1644,
+    "active_to": 1916
+  },
+  "history_ru": "## Что такое марка правления\nМарка правления (няньхао) — надпись на дне фарфора с девизом, под которым правил император. Девиз выбирали после вступления на престол, и он действовал с начала следующего года. Обычная цинская марка состоит из шести знаков в два или три столбца: два знака — название династии «Да Цин» («Великая Цин»), два — девиз, и «нянь чжи» — «изготовлено в годы». Бывают и четырёхзнаковые марки — без названия династии. Знаки пишут обычным письмом кайшу или архаичным печатным письмом чжуаньшу; по Хобсону, печатные марки до XVIII века редки, а с правления Юнчжэна встречаются всё чаще.\n\n## Императорские мастерские Цзиндэчжэня\nПочти весь фарфор с марками цинских правлений сделан в Цзиндэчжэне (провинция Цзянси), где работала императорская мастерская и множество частных печей. Хобсон пишет, что при Шуньчжи мастерская вновь была открыта, но известия о ней сводятся к неудачным заказам, а подлинных предметов с маркой этого правления практически нет. Марки на дворцовом фарфоре писали специально отобранные каллиграфы, и хорошо написанная марка, по Хобсону, почти такой же признак императорской вещи, как пятипалый дракон.\n\n## Запрет 1677 года\nПо сведениям, которые Хобсон приводит из «Тао лу» и местной хроники, в 1677 году (шестнадцатый год Канси) уездный начальник запретил гончарам Цзиндэчжэня писать на фарфоре девиз императора и священные тексты, чтобы их не оскверняли при битье посуды. Запрет, по его словам, действовал недолго, но с ним он связывает обычай ставить в двойное кольцо вместо марки символы или оставлять кольцо пустым. Поэтому подлинная марка Канси встречается в основном на вещах поздних лет правления.\n\n## XIX век и конец империи\nФарфор Цзяцина почти не отличается от цяньлунского, Даогуан Хобсон называет последним периодом, интересным собирателям. В третий год правления Сяньфэна тайпины взяли Цзиндэчжэнь и сожгли императорскую мастерскую; её восстановили в 1864 году, уже при Тунчжи. При Гуансюе мастерские делали много подражаний фарфору Канси и Цяньлуна. Правление Сюаньтуна (1909–1911) Хобсон считает пустым местом в истории фарфора; с падением династии в 1912 году императорская мастерская прекратила работу. Последняя марка правления — «Хунсянь»: этот девиз принял Юань Шикай, объявивший себя императором 13 декабря 1915 года и удержавшийся 83 дня.\n\n## Поздние и «апокрифические» марки\nКитайские гончары из почтения к старине ставили марки классических правлений на новые изделия. Хобсон предупреждает: марки нельзя принимать за чистую монету. Марки Мин часты на фарфоре Канси, а большая часть предметов с маркой Канси — новодел XIX — начала XX века; марки Юнчжэна и Цяньлуна тоже ставили на поздние подражания, хотя основная масса вещей с ними подлинная. Марки следующих правлений заимствовали редко. Марка — вторичный признак: судить нужно по массе, глазури и росписи.",
+  "history_sources": [
+    {
+      "source": "bushell_1905",
+      "locator": "Appendix. Marks and Seals, I. Marks of Date, с. 44",
+      "supports": [
+        "history"
+      ],
+      "quote": "The nien-hao is selected for the regnal title after the emperor has ascended the throne and dates from the beginning of the first new year after his accession."
+    },
+    {
+      "source": "hobson_v1",
+      "locator": "гл. XVII, с. 208",
+      "supports": [
+        "history"
+      ],
+      "quote": "Similarly the ordinary script is usual in marks, and seal characters are quite exceptional on porcelain earlier than the eighteenth century."
+    },
+    {
+      "source": "hobson_v1",
+      "locator": "гл. XVII, с. 210",
+      "supports": [
+        "history"
+      ],
+      "quote": "The Imperial marks were the work of calligraphers who were selected for the purpose, and the writing is careful and in good style."
+    },
+    {
+      "source": "hobson_v2",
+      "locator": "гл. VIII, с. 117",
+      "supports": [
+        "history"
+      ],
+      "quote": "It is clear, however, that the Imperial factory at Ching-té Chén had again been opened"
+    },
+    {
+      "source": "hobson_v1",
+      "locator": "гл. XVII, с. 208",
+      "supports": [
+        "history"
+      ],
+      "quote": "In the year 1677 the potters at Ching-té Chén were forbidden by an order of the district prefect to inscribe the period-name of the Emperor or any sacred writing on their porcelain, lest the names should be profaned in the breaking of the ware."
+    },
+    {
+      "source": "hobson_v1",
+      "locator": "гл. XVII, с. 208",
+      "supports": [
+        "history"
+      ],
+      "quote": "It is certain that this prohibition was not effective for long ; but probably the current date-mark was suppressed for a time at least"
+    },
+    {
+      "source": "hobson_v2",
+      "locator": "гл. XV, с. 267",
+      "supports": [
+        "history"
+      ],
+      "quote": "In the third year of Hsien Féng the T‘ai p‘ing rebels captured Ching-té Chén and burnt down the Imperial factory, which was not rebuilt till 1864."
+    },
+    {
+      "source": "hobson_v2",
+      "locator": "гл. XV, с. 271",
+      "supports": [
+        "history"
+      ],
+      "quote": "The brief reign of Hsüan T‘ung (1909-1911) is a blank so far as ceramic history is concerned; and with the fall of the Ch‘ing dynasty in 1912 the Imperial works ceased its activity"
+    },
+    {
+      "source": "vam_o24425",
+      "locator": "Summary description",
+      "supports": [
+        "history"
+      ],
+      "quote": "Yuan Shikai, the first president of the Chinese Republic, declared himself emperor on 13 December 1915."
+    },
+    {
+      "source": "hobson_v1",
+      "locator": "гл. XVII, с. 208",
+      "supports": [
+        "history"
+      ],
+      "quote": "It is not safe to take the older date-marks on porcelain at their face value."
+    },
+    {
+      "source": "hobson_v1",
+      "locator": "гл. XVII, с. 209",
+      "supports": [
+        "history"
+      ],
+      "quote": "The temptation to borrow the reign marks of the subsequent periods is so slight that we may safely accept the later marks as correct indications of date."
+    }
+  ],
+  "sources": [
+    {
+      "key": "hobson_v1",
+      "title": "Chinese Pottery and Porcelain: An Account of the Potter's Art in China from Primitive Times to the Present Day. Vol. I: Pottery and Early Wares",
+      "author": "R. L. Hobson",
+      "year": 1915,
+      "publisher": "Cassell and Company, London (скан Internet Archive)",
+      "url": "https://archive.org/details/chinesepotteryp1hobs",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hobson_v2",
+      "title": "Chinese Pottery and Porcelain: An Account of the Potter's Art in China from Primitive Times to the Present Day. Vol. II: Ming and Ch'ing Porcelain",
+      "author": "R. L. Hobson",
+      "year": 1915,
+      "publisher": "Cassell and Company, London (скан Internet Archive)",
+      "url": "https://archive.org/details/chinesepotteryp2hobs",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "bushell_1905",
+      "title": "Chinese Art. Vol. II",
+      "author": "S. W. Bushell",
+      "year": 1905,
+      "publisher": "Victoria and Albert Museum; H.M. Stationery Office, London (скан Internet Archive)",
+      "url": "https://archive.org/details/chineseart02bush",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o75664",
+      "title": "Bowl, mark of Jiajing but dating to the Shunzhi period (1644-1661)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O75664/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o76739",
+      "title": "Vase, mark and reign period of Kangxi (1662-1722)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O76739/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o143966",
+      "title": "Porcelain vase painted in underglaze red with a dragon design, Kangxi period, 1700-1720",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O143966/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o77908",
+      "title": "Jar and lid, porcelain painted with coloured enamels, 1662-1722 (artemisia leaf mark)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O77908/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o494950",
+      "title": "Bottle, porcelain with pale celadon glaze, apocryphal Kangxi mark, 1800-1850",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O494950/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o493261",
+      "title": "Vase, Jingdezhen, 1970-1980 (Kangxi mark)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O493261/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o165237",
+      "title": "Bowl with green and yellow glazes, Yongzheng reign period and mark (1723-35)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O165237/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o166272",
+      "title": "Bottle with 'tea-dust' glaze, Yongzheng mark and period (1723-35)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O166272/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o166284",
+      "title": "Porcelain bowl painted in polychrome enamels over a ruby ground, Yongzheng reign (1723-35)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O166284/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o177002",
+      "title": "Ewer with lid, painted in underglaze blue, Qianlong mark and period (1736-1795)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O177002/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o181157",
+      "title": "Flask, porcelain painted in overglaze enamel and gilding with European figures, Qianlong mark and period",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O181157/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o183136",
+      "title": "Bowl and lid, porcelain, mid 19th century (with Qianlong mark)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O183136/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o9040",
+      "title": "Chinese snuff bottle, porcelain, 1920-30 (Qianlong mark)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O9040/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o493938",
+      "title": "Vase, porcelain painted in underglaze blue and overglaze enamel colours, Qianlong mark and period (1736-1795)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O493938/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o75667",
+      "title": "Altar vessel of porcelain simulating inland pewter, mark and period of Qianlong (1736-1795)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O75667/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o143996",
+      "title": "Vase with turquoise glaze, China, Jiaqing period, 1796-1820",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O143996/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o182579",
+      "title": "Dish, porcelain decorated in polychrome enamels, Jiaqing mark and period (1796-1820)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O182579/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o76014",
+      "title": "Dish, porcelain decorated in underglaze cobalt blue, reign period mark of Daoguang (1821-1850)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O76014/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o185524",
+      "title": "Cup, lid and stand, porcelain, Daoguang mark and period (1821-1850)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O185524/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o144472",
+      "title": "Bowl, one of a pair, porcelain painted in coloured enamels, Xianfeng period (1851-1861)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O144472/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o144478",
+      "title": "Porcelain cup with overglaze colours on a yellow ground and gilt, Jingdezhen, 1862-1874",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O144478/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o494235",
+      "title": "Paintholder and lid, porcelain, Tongzhi mark and period (1862-1874)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O494235/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o152122",
+      "title": "Bowl, porcelain, made 1875-1908, Jingdezhen (Guangxu mark)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O152122/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o437047",
+      "title": "Bowl, porcelain painted in overglaze enamels, Guangxu mark and period (1875-1908)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O437047/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o437046",
+      "title": "Bowl, porcelain decorated in overglaze enamels, Guangxu mark and period (1875-1908)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O437046/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o494808",
+      "title": "Dish, porcelain with incised decoration under coloured glazes, Xuantong mark and period (1909-1911)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O494808/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o24424",
+      "title": "Vase, porcelain painted in overglaze enamels with boys at play, mark and reign of Hongxian, 1916",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O24424/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o24425",
+      "title": "Vase, porcelain painted in coloured enamels, 1916 (Ju ren tang zhi mark)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O24425/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o24347",
+      "title": "Vase, porcelain, painted in overglaze enamels, China (Jingdezhen), 1916-1935 (Hongxian mark)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O24347/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "met_653046",
+      "title": "Pair of vases with crickets (Open Access API, объект 653046)",
+      "author": null,
+      "year": null,
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/653046",
+      "kind": "museum",
+      "reliability": "authoritative"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "shunzhi",
+      "name_ru": "Марка Шуньчжи",
+      "inscription_text": "大清順治年製",
+      "inscription_translit": "Da Qing Shunzhi nian zhi",
+      "inscription_translation_ru": "«Изготовлено в годы правления Шуньчжи Великой Цин»",
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1644,
+      "year_to": 1661,
+      "is_approximate": false,
+      "period_text": "правление Шуньчжи, 1644–1661",
+      "confidence": "medium",
+      "placement_ru": null,
+      "description_ru": "Шестизначная марка первого императора Цин, правившего в Пекине: два знака названия династии «Да Цин» (Великая Цин), два знака девиза правления «Шуньчжи» и два знака «нянь чжи» — «изготовлено в годы». Знаки читаются столбцами сверху вниз и справа налево. Бушелл в 1905 году открывает этой маркой список цинских девизов правления, но Хобсон в 1915 году пишет, что подлинные предметы с маркой Шуньчжи практически неизвестны: императорская мастерская в Цзиндэчжэне в эти годы почти ничего не дала, а частные печи продолжали манеру поздней Мин. Поэтому марка Шуньчжи — редкость, и в музейных собраниях фарфор этого времени чаще несёт чужие, минские марки.",
+      "dating_ru": "Подлинная марка Шуньчжи относит предмет к 1644–1661 годам, но из-за её редкости каждую такую марку нужно проверять по материалу, глазури и росписи. Гораздо чаще фарфор этих лет узнаётся без собственной марки — по сходству с позднеминским и раннеканси.",
+      "fakes_ru": null,
+      "confusions_ru": "Фарфор времени Шуньчжи часто помечен марками минских императоров: в Музее Виктории и Альберта есть чаша с маркой Цзяцзина (1522–1566), датированная периодом Шуньчжи. Такая марка говорит о подражании классике, а не о времени изготовления.",
+      "notes_ru": "Годы правления у Бушелла (1905) — 1644–1661; Хобсон (1915) считает от 1644 года и называет 17 лет правления. Хобсон: подлинных предметов с этой маркой практически нет, поэтому достоверность средняя. Тип и цвет марки в источниках для Шуньчжи отдельно не описаны — поля пустые. Цитаты из книг Хобсона и Бушелла — по распознанному тексту сканов Internet Archive (_djvu.txt); пробелы и явные ошибки распознавания в латинской транскрипции выправлены по скану.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "bushell_1905",
+          "locator": "Appendix. Marks and Seals, I. Marks of Date, II. Manchu, or Ch'ing, Dynasty, с. 47",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "Shun Chih (1644-1661)."
+        },
+        {
+          "source": "bushell_1905",
+          "locator": "Appendix. Marks and Seals, I. Marks of Date, с. 45",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "The \"six-character mark\" is usually written in two columns, composed as follows : — Two characters signifying the dynasty, two the nien-hao, and two more meaning \"period\" and \"made.\""
+        },
+        {
+          "source": "hobson_v2",
+          "locator": "гл. VIII «The Ch'ing Dynasty, 1644-1910», с. 117",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "the porcelain itself is scarcely more illuminating, for authentic marked examples of this period are virtually unknown."
+        },
+        {
+          "source": "hobson_v2",
+          "locator": "гл. VIII, с. 117",
+          "supports": [
+            "years",
+            "history"
+          ],
+          "quote": "Little is known of the ceramic history of the seventeen years during which Shun Chih occupied the throne."
+        },
+        {
+          "source": "vam_o75664",
+          "locator": "краткое описание и марка (Marks and inscriptions)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Porcelain bowl, mark of Jiajing (1522-1566) but dating to the Shunzhi period (1644-1661), Chinese."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): годы правления — Бушелл 1905 (archive.org) и V&A O75664 (1644–1661) совпадают; Хобсон 1915 подтверждает, что подлинные предметы с этой маркой почти неизвестны. Музейного предмета с самой маркой Шуньчжи найти не удалось (V&A, Met) — поэтому medium.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "kangxi",
+      "name_ru": "Марка Канси",
+      "inscription_text": "大清康熙年製",
+      "inscription_translit": "Da Qing Kangxi nian zhi",
+      "inscription_translation_ru": "«Изготовлено в годы правления Канси Великой Цин»",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1662,
+      "year_to": 1722,
+      "is_approximate": false,
+      "period_text": "правление Канси, 1662–1722",
+      "confidence": "high",
+      "placement_ru": "На дне, обычно синим кобальтом под глазурью, часто в двойном кольце; шесть знаков в два столбца по три.",
+      "description_ru": "Шестизначная марка второго цинского императора: «Да Цин Канси нянь чжи». Подлинная марка периода написана синим кобальтом под глазурью обычным (уставным) письмом, как правило в двойном синем кольце на дне. Хобсон подчёркивает, что подлинная марка Канси встречается сравнительно редко и в основном на предметах последних лет правления: в 1677 году местные власти Цзиндэчжэня запретили писать на фарфоре девиз правления, и на месте марки в двойном кольце стали ставить символы — лист полыни, гриб линчжи, треножник — или оставлять кольцо пустым. Марки печатным письмом (чжуаньшу) до XVIII века необычны и, по Хобсону, должны вызывать подозрение.",
+      "dating_ru": "Сама по себе марка Канси почти ничего не доказывает: по Хобсону, большинство предметов с ней сделано много позже, в XIX — начале XX века. Датировать нужно по массе, глазури, оттенку кобальта и манере росписи, а марку считать лишь вторичным признаком. Хорошо написанная марка на тонком, плотном фарфоре с чистым синим цветом поддерживает датировку 1662–1722 годами; грубая масса, «мутная» глазурь и механическая роспись указывают на позднюю копию.",
+      "fakes_ru": "Это самая массово повторяемая цинская марка. Хобсон пишет прямо: если большинство фарфора высокого качества с маркой Чэнхуа сделано при Канси, то большая часть предметов с маркой Канси — новодел. В конце XIX века мастерские Цзиндэчжэня делали подражания сине-белому и расписному фарфору Канси и почти всегда ставили на них марку Канси; так же метили массовый экспортный фарфор «в стиле Канси». В Музее Виктории и Альберта есть бутыль 1800–1850 годов с «апокрифической» маркой Канси и ваза 1970–1980-х годов с той же маркой. Копиисты подражают и пустому двойному кольцу, характерному для времени Канси.",
+      "confusions_ru": "При Канси на фарфор часто ставили марки минских императоров — Сюаньдэ, Чэнхуа, Цзяцзина: это подражание классике, а не время изготовления. Пустое двойное кольцо или символ в кольце (лист полыни и др.) — частая примета времени Канси, но не надёжная: такое бывало и в другие правления.",
+      "notes_ru": "Запрет 1677 года известен по Хобсону (т. I, с. 208), который ссылается на «Тао лу» и местную хронику: уездный начальник Чжан Цичжун запретил гончарам писать девиз правления и священные тексты, чтобы их не оскверняли при битье посуды; Хобсон оговаривает, что запрет действовал недолго. В сети встречаются и другие даты (1667, 1682) без ссылок на первоисточник — их не брали. Цитаты из книг Хобсона и Бушелла — по распознанному тексту сканов Internet Archive (_djvu.txt); пробелы и явные ошибки распознавания в латинской транскрипции выправлены по скану.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "hobson_v2",
+          "locator": "список иллюстраций, подпись к сосуду для воды T‘ai-po tsun",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Mark in blue of the K‘ang Hsi period (1662-1722) in six characters."
+        },
+        {
+          "source": "vam_o76739",
+          "locator": "краткое описание",
+          "supports": [
+            "years"
+          ],
+          "quote": "Vase, mark and reign period of Kangxi (1662-1722), Chinese."
+        },
+        {
+          "source": "vam_o143966",
+          "locator": "Marks and inscriptions; даты изготовления 1700-1720",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "'Da qing kang xi nian zhi' on base"
+        },
+        {
+          "source": "hobson_v1",
+          "locator": "гл. XVII «Marks on Chinese Pottery and Porcelain», с. 208",
+          "supports": [
+            "dating",
+            "history"
+          ],
+          "quote": "In the year 1677 the potters at Ching-té Chén were forbidden by an order of the district prefect to inscribe the period-name of the Emperor or any sacred writing on their porcelain, lest the names should be profaned in the breaking of the ware."
+        },
+        {
+          "source": "hobson_v1",
+          "locator": "гл. XVII, с. 208, сноска 1",
+          "supports": [
+            "dating",
+            "history"
+          ],
+          "quote": "In the sixteenth year of K‘ang Hsi the district magistrate, Chang Ch‘i-chung, a man of Yang-ch‘éng, forbade the workmen of Ching-té Chén to inscribe on the porcelain vessels the nien hao of the Emperor"
+        },
+        {
+          "source": "hobson_v1",
+          "locator": "гл. XVII, с. 209",
+          "supports": [
+            "dating",
+            "description"
+          ],
+          "quote": "the K‘ang Hsi mark itself is comparatively rare except on the specimens which must belong to the later years of the reign."
+        },
+        {
+          "source": "hobson_v1",
+          "locator": "гл. XVII, с. 209",
+          "supports": [
+            "fakes",
+            "dating"
+          ],
+          "quote": "if a specimen of fine quality is marked Ch‘éng Hua, it may generally be assumed that it was made in the K‘ang Hsi period, while the bulk of the pieces which bear the K‘ang Hsi mark are of modern date."
+        },
+        {
+          "source": "hobson_v1",
+          "locator": "гл. XVII, с. 209",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "It was, however, such a frequent occurrence on the K‘ang Hsi wares that the modern imitators make a common practice of leaving the rings blank on their copies of the K‘ang Hsi blue and white."
+        },
+        {
+          "source": "hobson_v1",
+          "locator": "гл. XVII, с. 209",
+          "supports": [
+            "description",
+            "fakes"
+          ],
+          "quote": "Date marks in seal form before the eighteenth century are very unusual, and should be regarded with suspicion."
+        },
+        {
+          "source": "hobson_v2",
+          "locator": "гл. XV «Nineteenth Century Porcelains», Kuang Hsü, с. 271",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "When marked most of these imitations have the nien hao of K‘ang Hsi, and this is almost invariable on the modern blue and white."
+        },
+        {
+          "source": "hobson_v2",
+          "locator": "гл. XVIII «Forgeries and Imitations», с. 306",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "The ordinary modern specimen with a spurious K‘ang Hsi mark is, as a rule, feeble and harmless"
+        },
+        {
+          "source": "vam_o494950",
+          "locator": "краткое описание",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Bottle, porcelain with pale celadon glaze, China, Jingdezhen, apocryphal Kangxi mark, 1800-1850"
+        },
+        {
+          "source": "vam_o493261",
+          "locator": "Marks and inscriptions; даты изготовления 1970-1980",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Da Qing Kangxi nian zhi"
+        },
+        {
+          "source": "vam_o77908",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "Mark: an artemisia leaf in a circular medallion"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): годы 1662–1722 — Хобсон 1915 (archive.org) и V&A O76739 совпадают. Запрет 1677 года — один источник (Хобсон со ссылкой на «Тао лу»), в тексте подан как его сведение. Поздние копии — Хобсон (т. I, с. 209; т. II, с. 271, 306) и предметы V&A O494950 (1800–1850), O493261 (1970–1980).",
+      "outside_active_years": null
+    },
+    {
+      "slug": "yongzheng",
+      "name_ru": "Марка Юнчжэн",
+      "inscription_text": "大清雍正年製",
+      "inscription_translit": "Da Qing Yongzheng nian zhi",
+      "inscription_translation_ru": "«Изготовлено в годы правления Юнчжэн Великой Цин»",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1723,
+      "year_to": 1735,
+      "is_approximate": false,
+      "period_text": "правление Юнчжэн, 1723–1735",
+      "confidence": "high",
+      "placement_ru": "На дне; шестизначная марка обычным письмом нередко в двойном кольце, синим кобальтом под глазурью.",
+      "description_ru": "Марка императора Юнчжэна, чей короткий период считается одной из вершин императорского фарфора. Основной вариант — шесть знаков «Да Цин Юнчжэн нянь чжи» обычным письмом на дне, часто в двойном кольце. Именно с этого правления, по Хобсону, в марках всё чаще появляется печатное письмо (чжуаньшу) вместо уставного, а надписи эмалями и даже золотом становятся обычнее на фарфоре «розового семейства». Музей Виктории и Альберта хранит предметы этого правления и с шестизначной маркой в двойном кольце, и с четырёхзнаковой маркой печатным письмом «Юнчжэн нянь чжи», и с маркой «Юнчжэн юй чжи» («изготовлено по повелению императора Юнчжэна») синим в двойном квадрате.",
+      "dating_ru": "Марка Юнчжэн указывает на 1723–1735 годы. По Хобсону, основная масса предметов с маркой этого правления действительно им и датируется, а поздние подражания обычно настолько грубы, что их нетрудно распознать. Учитывайте, что при Юнчжэне императорская мастерская сама делала точные копии минского и сунского фарфора — с марками тех эпох.",
+      "fakes_ru": "Фарфор Юнчжэна высоко ценится, поэтому его марку ставят и на поздние подражания (Хобсон). Такие копии, по его словам, как правило грубы: масса, глазурь и роспись выдают более позднее время.",
+      "confusions_ru": "Не путать шестизначную марку с четырёхзнаковой печатной и с маркой «юй чжи» («по повелению императора») — это варианты того же правления. При Юнчжэне делали и копии минского фарфора с минскими марками: такая марка не означает минское время.",
+      "notes_ru": "Цитаты из книг Хобсона и Бушелла — по распознанному тексту сканов Internet Archive (_djvu.txt); пробелы и явные ошибки распознавания в латинской транскрипции выправлены по скану.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "hobson_v2",
+          "locator": "колонтитул гл. XII, с. 201",
+          "supports": [
+            "years"
+          ],
+          "quote": "Yung Chéng Period (1723-1735)"
+        },
+        {
+          "source": "vam_o165237",
+          "locator": "Marks and inscriptions; краткое описание",
+          "supports": [
+            "years",
+            "inscription",
+            "placement"
+          ],
+          "quote": "'Da Qing Yong zheng nian zhi' in a double circle on the base"
+        },
+        {
+          "source": "vam_o166272",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "'Yong zheng nian zhi' in seal script on the base"
+        },
+        {
+          "source": "vam_o166284",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "'Yongzheng yu zhi' in a double square in underglaze blue on the base"
+        },
+        {
+          "source": "hobson_v1",
+          "locator": "гл. XVII, с. 209",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "seal characters frequently replace the ordinary script in the reign marks of the Yung Chéng and subsequent periods."
+        },
+        {
+          "source": "hobson_v1",
+          "locator": "гл. XVII, с. 209",
+          "supports": [
+            "fakes",
+            "dating"
+          ],
+          "quote": "on the whole the bulk of the specimens bearing these marks will be found to belong to the period indicated, and the imitations are generally so coarse as to be unmistakable."
+        },
+        {
+          "source": "hobson_v2",
+          "locator": "гл. XVIII «Forgeries and Imitations», с. 305",
+          "supports": [
+            "description"
+          ],
+          "quote": "The fine imitations made from the Yung Chéng period onwards, both in pottery and porcelain, fortunately are often marked"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): годы 1723–1735 — Хобсон 1915 (archive.org) и V&A O165237 совпадают; варианты марки (печать, «юй чжи») — по описаниям V&A O166272, O166284.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "qianlong-kaishu",
+      "name_ru": "Марка Цяньлун обычным письмом",
+      "inscription_text": "大清乾隆年製",
+      "inscription_translit": "Da Qing Qianlong nian zhi",
+      "inscription_translation_ru": "«Изготовлено в годы правления Цяньлун Великой Цин»",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt",
+        "blue"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1736,
+      "year_to": 1795,
+      "is_approximate": false,
+      "period_text": "правление Цяньлун, 1736–1795",
+      "confidence": "high",
+      "placement_ru": "На дне; синим кобальтом под глазурью, на расписном фарфоре бывает синей эмалью в двойном квадрате.",
+      "description_ru": "Шестизначная марка императора Цяньлуна, написанная обычным (уставным) письмом кайшу: «Да Цин Цяньлун нянь чжи». Знаки ровные, с ясными чертами, как в рукописном тексте; этим марка отличается от варианта печатным письмом, где знаки вписаны в квадратную сетку и стилизованы под древнюю печать. В собрании Музея Виктории и Альберта такая марка стоит, например, на кувшине с крышкой, расписанном синим под глазурью, и на фляге с европейскими фигурами, где шесть знаков написаны синей эмалью в двойном квадрате. Цяньлун правил 60 лет, и его марка — одна из самых распространённых на цинском фарфоре.",
+      "dating_ru": "Подлинная марка относит предмет к 1736–1795 годам. По Хобсону, большая часть фарфора с марками Юнчжэна и Цяньлуна действительно сделана в эти правления, но марку Цяньлун ставили и на поздние подражания и массовый экспортный фарфор — поэтому сначала оценивают массу, глазурь и роспись, а марку используют как вторичный признак.",
+      "fakes_ru": "Марка Цяньлун — вторая после Канси по числу поздних повторений. Хобсон пишет, что массовый экспортный фарфор конца XIX — начала XX века делали в стиле Канси и Цяньлуна и «метили соответственно». В Музее Виктории и Альберта есть чаша с крышкой середины XIX века и фарфоровая табакерка 1920–1930-х годов с маркой Цяньлуна; Хобсон упоминает и поздние копии блюд с драконами с этой маркой, заметно уступающие по качеству.",
+      "confusions_ru": "Не путать с маркой того же правления печатным письмом (чжуаньшу) — см. соседнюю марку.",
+      "notes_ru": "Хобсон: печатное письмо в марках часто заменяет обычное начиная с Юнчжэна; какой вариант преобладал при Цяньлуне, источники, которые удалось открыть, не говорят. В описаниях V&A у фарфора с этой маркой вид письма не всегда указан. Цитаты из книг Хобсона и Бушелла — по распознанному тексту сканов Internet Archive (_djvu.txt); пробелы и явные ошибки распознавания в латинской транскрипции выправлены по скану.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "hobson_v2",
+          "locator": "колонтитул гл. XIII, с. 245",
+          "supports": [
+            "years"
+          ],
+          "quote": "Ch‘ien Lung (1736-1795)"
+        },
+        {
+          "source": "vam_o177002",
+          "locator": "Marks and inscriptions; краткое описание",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "Ewer with lid, painted in underglaze blue, China, Qing dynasty, Qianlong mark and period (1736-1795)."
+        },
+        {
+          "source": "vam_o181157",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "'da qing Qianlong nian zhi' in a double square, in blue enamel"
+        },
+        {
+          "source": "hobson_v1",
+          "locator": "гл. XVII, с. 209",
+          "supports": [
+            "dating",
+            "fakes"
+          ],
+          "quote": "The Yung Chéng and Ch‘ien Lung porcelains are highly esteemed to-day, and consequently the marks of these periods are considered worthy of a place on modern imitations"
+        },
+        {
+          "source": "hobson_v2",
+          "locator": "гл. XV, Kuang Hsü, с. 271",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "It is chiefly in the style of the K‘ang Hsi and Ch‘ien Lung wares, and is marked accordingly"
+        },
+        {
+          "source": "hobson_v2",
+          "locator": "гл. III, с. 33",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "copies of the same design with the Ch‘ien Lung mark (1736-1795), which display unmistakable difference in quality."
+        },
+        {
+          "source": "vam_o183136",
+          "locator": "краткое описание",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Bowl and lid, porcelain with painted decoration, China, Qing dynasty, mid 19th century (with Qianlong mark)"
+        },
+        {
+          "source": "vam_o9040",
+          "locator": "краткое описание; Marks and inscriptions: Qianlong",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Chinese snuff bottle, 1920-30, Qing dynasty; porcelain with painted decoration depicting peach sprays."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): годы 1736–1795 — Хобсон 1915 (archive.org) и V&A O177002 совпадают. Поздние предметы с маркой — V&A O183136 (сер. XIX в.), O9040 (1920–1930). Вид письма у кувшина O177002 в описании музея не указан.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "qianlong-zhuanshu",
+      "name_ru": "Марка Цяньлун печатным письмом",
+      "inscription_text": "大清乾隆年製",
+      "inscription_translit": "Da Qing Qianlong nian zhi",
+      "inscription_translation_ru": "«Изготовлено в годы правления Цяньлун Великой Цин» (печатным письмом чжуаньшу)",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt",
+        "gold",
+        "red"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1736,
+      "year_to": 1795,
+      "is_approximate": false,
+      "period_text": "правление Цяньлун, 1736–1795",
+      "confidence": "high",
+      "placement_ru": "На дне: синим кобальтом под глазурью, на расписных и «металлических» по виду изделиях — красной эмалью или золотом.",
+      "description_ru": "Тот же текст «Да Цин Цяньлун нянь чжи», но написанный печатным письмом чжуаньшу — архаичным, угловатым почерком древних печатей. Шесть знаков обычно складываются в почти квадратный блок из трёх столбцов по два знака. Бушелл объясняет, что «печати» — те же сочетания знаков, только выписанные архаичным письмом, а Хобсон — что с Юнчжэна такое письмо всё чаще вытесняет обычное, тогда как до XVIII века печатные марки необычны. В Музее Виктории и Альберта есть ваза с этой маркой синим под глазурью и алтарный сосуд, имитирующий олово, с шестизначной печатной маркой золотом.",
+      "dating_ru": "Подлинная печатная марка Цяньлун относит предмет к 1736–1795 годам. Сам вид письма подсказывает: печатные марки — примета XVIII века и позже. Красная надглазурная марка, по Хобсону, чаще встречается на новом фарфоре, чем синяя; поэтому решающими остаются масса, глазурь и качество росписи.",
+      "fakes_ru": "Как и марку Цяньлун обычным письмом, печатную марку повторяли на поздних подражаниях и массовом экспортном фарфоре конца XIX — XX века (Хобсон). Поздняя марка часто небрежна: знаки упрощены, толщина черт неровная.",
+      "confusions_ru": "Не путать с маркой Цяньлун обычным письмом (соседняя марка) и с печатными марками следующих правлений — Цзяцин и Даогуан, где тот же квадратный блок отличается только двумя знаками девиза.",
+      "notes_ru": "Слова о небрежности поздних печатных марок — обобщение Хобсона о грубости поздних подражаний (т. I, с. 209), а не отдельное утверждение о печатных марках. Цитаты из книг Хобсона и Бушелла — по распознанному тексту сканов Internet Archive (_djvu.txt); пробелы и явные ошибки распознавания в латинской транскрипции выправлены по скану.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "hobson_v2",
+          "locator": "колонтитул гл. XIII, с. 245",
+          "supports": [
+            "years"
+          ],
+          "quote": "Ch‘ien Lung (1736-1795)"
+        },
+        {
+          "source": "vam_o493938",
+          "locator": "Marks and inscriptions; краткое описание",
+          "supports": [
+            "years",
+            "inscription",
+            "placement"
+          ],
+          "quote": "'da qing Qianlong nian zhi' in seal characters, in underglaze blue"
+        },
+        {
+          "source": "vam_o75667",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Qianlong 6-character seal mark inscribed in gold on the base."
+        },
+        {
+          "source": "bushell_1905",
+          "locator": "Appendix. Marks and Seals, с. 45",
+          "supports": [
+            "description"
+          ],
+          "quote": "The seals are similar combinations of characters, but pencilled in an archaic script, commonly known as the seal character."
+        },
+        {
+          "source": "hobson_v1",
+          "locator": "гл. XVII, с. 209",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "seal characters frequently replace the ordinary script in the reign marks of the Yung Chéng and subsequent periods."
+        },
+        {
+          "source": "hobson_v1",
+          "locator": "гл. XVII, с. 209",
+          "supports": [
+            "dating",
+            "placement"
+          ],
+          "quote": "Marks written in enamel colours and even in gold become increasingly common on the famille rose porcelains from the Yung Chéng period onwards, the red mark being more familiar on the modern wares than the blue"
+        },
+        {
+          "source": "hobson_v1",
+          "locator": "гл. XVII, с. 209",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "The Yung Chéng and Ch‘ien Lung porcelains are highly esteemed to-day, and consequently the marks of these periods are considered worthy of a place on modern imitations"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): годы 1736–1795 — Хобсон 1915 (archive.org) и V&A O493938 (печатная марка синим, 1736–1795) совпадают; золотая печатная марка — V&A O75667.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "jiaqing",
+      "name_ru": "Марка Цзяцин",
+      "inscription_text": "大清嘉慶年製",
+      "inscription_translit": "Da Qing Jiaqing nian zhi",
+      "inscription_translation_ru": "«Изготовлено в годы правления Цзяцин Великой Цин»",
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1796,
+      "year_to": 1820,
+      "is_approximate": false,
+      "period_text": "правление Цзяцин, 1796–1820",
+      "confidence": "high",
+      "placement_ru": "На дне изделия.",
+      "description_ru": "Марка императора Цзяцина, сына Цяньлуна: «Да Цин Цзяцин нянь чжи». В Музее Виктории и Альберта есть и шестизначная марка этого правления (на вазе с бирюзовой глазурью), и печатная марка (на блюде с росписью эмалями). Хобсон и Бушелл приводят оба вида — обычным письмом и «тем же печатными знаками». Фарфор Цзяцина, по Хобсону, мало отличается от цяньлунского: сохранялись прежние формы и техника, и в общей классификации эти группы почти не разделяют. Хобсон отмечает марку Цзяцин на многих лучших фарфоровых табакерках.",
+      "dating_ru": "Марка Цзяцин указывает на 1796–1820 годы. По Хобсону, марки правлений после Цяньлуна подделывали мало — соблазна заимствовать их почти не было, поэтому такую марку обычно можно принимать как верное указание на время. Однако фарфор Цзяцина очень похож на цяньлунский, и без марки их трудно различить.",
+      "fakes_ru": null,
+      "confusions_ru": "Легко спутать с печатными марками Цяньлун и Даогуан: квадратный блок из шести знаков отличается только двумя знаками девиза правления.",
+      "notes_ru": "Тип и цвет марки в найденных описаниях V&A для этого правления не указаны, поэтому поля пустые. Цитаты из книг Хобсона и Бушелла — по распознанному тексту сканов Internet Archive (_djvu.txt); пробелы и явные ошибки распознавания в латинской транскрипции выправлены по скану.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "bushell_1905",
+          "locator": "Appendix. Marks and Seals, II. Manchu, or Ch'ing, Dynasty, с. 47",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "Chia Ch'ing (1796-1820)."
+        },
+        {
+          "source": "vam_o143996",
+          "locator": "Marks and inscriptions; дата изготовления 1796-1820",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "'Da qing jia qing nian zhi' on base"
+        },
+        {
+          "source": "vam_o182579",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "Seal mark of Jiaqing period"
+        },
+        {
+          "source": "hobson_v2",
+          "locator": "гл. XV «Nineteenth Century Porcelains», с. 262",
+          "supports": [
+            "description"
+          ],
+          "quote": "There is little to distinguish the porcelain of this reign from that of Ch‘ien Lung."
+        },
+        {
+          "source": "hobson_v2",
+          "locator": "гл. XV, с. 262",
+          "supports": [
+            "description"
+          ],
+          "quote": "the mark of this reign will be found on many of the choicer snuff bottles"
+        },
+        {
+          "source": "hobson_v1",
+          "locator": "гл. XVII, с. 209",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The temptation to borrow the reign marks of the subsequent periods is so slight that we may safely accept the later marks as correct indications of date."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): годы 1796–1820 — Бушелл 1905 (archive.org) и V&A O143996 совпадают; Хобсон 1915 даёт те же годы в заголовке раздела (гл. XV).",
+      "outside_active_years": null
+    },
+    {
+      "slug": "daoguang",
+      "name_ru": "Марка Даогуан",
+      "inscription_text": "大清道光年製",
+      "inscription_translit": "Da Qing Daoguang nian zhi",
+      "inscription_translation_ru": "«Изготовлено в годы правления Даогуан Великой Цин»",
+      "mark_type": null,
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1821,
+      "year_to": 1850,
+      "is_approximate": false,
+      "period_text": "правление Даогуан, 1821–1850",
+      "confidence": "high",
+      "placement_ru": "На дне; на расписном фарфоре — печатными знаками красной эмалью.",
+      "description_ru": "Марка императора Даогуана: «Да Цин Даогуан нянь чжи». В собрании Музея Виктории и Альберта она есть на блюде высокого качества, расписанном кобальтом, на чаше с эмалевой росписью и на чашке с крышкой и подставкой, где шесть знаков написаны красной эмалью печатным письмом. Хобсон называет Даогуан последним периодом, который принимают во внимание собиратели: упадок уже заметен, но многие вещи ещё сохраняют достоинство XVIII века. Кроме марки правления, при Даогуане на дворцовом фарфоре встречаются «зальные» марки, например «Шэньдэ тан чжи» — для резиденции императора в Юаньминъюане.",
+      "dating_ru": "Марка указывает на 1821–1850 годы. По Хобсону, марки правлений после Цяньлуна поздние мастера почти не заимствовали, поэтому марку Даогуан обычно можно принимать за верное указание на время; масса и глазурь середины XIX века — сероватые, с «кисейной», неровной поверхностью у рядовых вещей.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с зальной маркой «Шэньдэ тан чжи» (慎德堂製) того же правления — это знак дворцового заказа, а не девиз правления. Печатный блок легко спутать с печатными марками Цзяцин и Цяньлун.",
+      "notes_ru": "Тип марки не задан: в найденных описаниях V&A встречается и подглазурная синяя роспись предмета, и красная надглазурная марка. Цитаты из книг Хобсона и Бушелла — по распознанному тексту сканов Internet Archive (_djvu.txt); пробелы и явные ошибки распознавания в латинской транскрипции выправлены по скану.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "hobson_v2",
+          "locator": "гл. XV «Nineteenth Century Porcelains», с. 263",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The reign of Tao Kuang is the last period of which collectors of Chinese ceramics take any account."
+        },
+        {
+          "source": "bushell_1905",
+          "locator": "Appendix. Marks and Seals, II. Manchu, or Ch'ing, Dynasty, с. 47",
+          "supports": [
+            "years"
+          ],
+          "quote": "Tao Kuang (1821-1850)."
+        },
+        {
+          "source": "vam_o76014",
+          "locator": "Marks and inscriptions; краткое описание",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "Dish, porcelain decorated in underglaze cobalt blue, China, Qing Dynasty (1644-1911) with the reign period mark of Daoguang (1821-1850)"
+        },
+        {
+          "source": "vam_o185524",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "'da qing Daoguang nian zhi' in red seal characters"
+        },
+        {
+          "source": "hobson_v1",
+          "locator": "гл. XVII, с. 209",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The temptation to borrow the reign marks of the subsequent periods is so slight that we may safely accept the later marks as correct indications of date."
+        },
+        {
+          "source": "hobson_v2",
+          "locator": "гл. V «Wan Li (1573-1619) and other reigns», с. 81",
+          "supports": [
+            "description"
+          ],
+          "quote": "a palace mark of the Tao Kuang period (1821-1850)."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): годы 1821–1850 — Бушелл 1905 (archive.org; в OCR «1821-185C», по скану 1850) и V&A O76014 совпадают; красная печатная марка — V&A O185524.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "xianfeng",
+      "name_ru": "Марка Сяньфэн",
+      "inscription_text": "大清咸豐年製",
+      "inscription_translit": "Da Qing Xianfeng nian zhi",
+      "inscription_translation_ru": "«Изготовлено в годы правления Сяньфэн Великой Цин»",
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1851,
+      "year_to": 1861,
+      "is_approximate": false,
+      "period_text": "правление Сяньфэн, 1851–1861",
+      "confidence": "high",
+      "placement_ru": "На дне изделия.",
+      "description_ru": "Шестизначная марка императора Сяньфэна: «Да Цин Сяньфэн нянь чжи». Это одна из самых редких цинских марок XIX века: на третьем году правления восставшие тайпины взяли Цзиндэчжэнь и сожгли императорскую мастерскую, восстановленную только в 1864 году, а гончары были убиты или разбежались. Бушелл описывает чашу из музея Южного Кенсингтона с росписью эмалями — восемнадцать архатов (лоханей) — и этой маркой; такая же пара чаш с лоханями и маркой Сяньфэн хранится в Музее Виктории и Альберта. По Хобсону, немногие известные вещи этого правления продолжают фарфор Даогуана.",
+      "dating_ru": "Марка указывает на 1851–1861 годы. Из-за разрушения мастерской в 1853 году подлинные вещи с ней немногочисленны; по стилю они почти не отличаются от даогуанских, и марка здесь — главный признак правления.",
+      "fakes_ru": null,
+      "confusions_ru": "По Хобсону, фарфор Сяньфэна почти не отличается от даогуанского; без марки их легко спутать. Не путать с зальной маркой «Люйсинь тан чжи» того же правления.",
+      "notes_ru": "Хобсон (1915) и V&A — 1851–1861; Бушелл (1905) пишет «Hsien Feng (1851-60)» в тексте и «1851-1861» в списке марок. Зальная марка «Люйсинь тан чжи» упомянута по блюду V&A O22854 (в источники не вынесена: на ней нет девиза правления). Цитаты из книг Хобсона и Бушелла — по распознанному тексту сканов Internet Archive (_djvu.txt); пробелы и явные ошибки распознавания в латинской транскрипции выправлены по скану.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "hobson_v2",
+          "locator": "гл. XV «Nineteenth Century Porcelains», Hsien Fêng (1851-1861), с. 267",
+          "supports": [
+            "years",
+            "history"
+          ],
+          "quote": "In the third year of Hsien Féng the T‘ai p‘ing rebels captured Ching-té Chén and burnt down the Imperial factory, which was not rebuilt till 1864."
+        },
+        {
+          "source": "hobson_v2",
+          "locator": "гл. XV, с. 267",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "The potters themselves were killed or scattered ; and, naturally, marked examples of this reign are scarce."
+        },
+        {
+          "source": "bushell_1905",
+          "locator": "раздел PORCELAIN, Modern Period, from 1796, с. 43",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "inscribed below with the six-character mark Ta Ch'ing Hsien Feng nien chih. \"Made in the reign of Hsien Feng (1851-60) of the Great Ch'ing (dynasty).\""
+        },
+        {
+          "source": "vam_o144472",
+          "locator": "Marks and inscriptions; дата изготовления 1851-1861",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "'da qing Xianfeng nian zhi' on base"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): годы 1851–1861 — Хобсон 1915 (archive.org) и V&A O144472 совпадают; Бушелл даёт в тексте 1851–60 (расхождение в конце правления описано в notes_ru).",
+      "outside_active_years": null
+    },
+    {
+      "slug": "tongzhi",
+      "name_ru": "Марка Тунчжи",
+      "inscription_text": "大清同治年製",
+      "inscription_translit": "Da Qing Tongzhi nian zhi",
+      "inscription_translation_ru": "«Изготовлено в годы правления Тунчжи Великой Цин»",
+      "mark_type": null,
+      "colors": [
+        "red",
+        "brown"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1862,
+      "year_to": 1874,
+      "is_approximate": false,
+      "period_text": "правление Тунчжи, 1862–1874",
+      "confidence": "high",
+      "placement_ru": "На дне; встречается печатная марка красной эмалью и марка обычным письмом коричневой краской.",
+      "description_ru": "Марка императора Тунчжи: «Да Цин Тунчжи нянь чжи». Правление пришлось на восстановление: в 1864 году, после изгнания тайпинов из Цзянси, императорскую мастерскую в Цзиндэчжэне отстроили заново, и в том же году был составлен список фарфора, отправленного ко двору. В Музее Виктории и Альберта марка этого правления есть на чашке с росписью по жёлтому фону, на тушечнице с крышкой — печатными знаками красной эмалью, и на блюдце, где шесть знаков написаны коричневой краской. Хобсон оценивает фарфор Тунчжи невысоко: формы и сюжеты повторяют прежние образцы.",
+      "dating_ru": "Марка указывает на 1862–1874 годы. Как и другие марки после Цяньлуна, её, по Хобсону, почти не заимствовали, и её можно считать верным указанием на время изготовления.",
+      "fakes_ru": null,
+      "confusions_ru": "Печатный блок Тунчжи легко спутать с печатными марками Гуансюй и Даогуан — читайте третий и четвёртый знаки (девиз правления).",
+      "notes_ru": "Конец правления в источниках расходится: Бушелл (1905) и V&A — 1862–1874; Хобсон (1915) в заголовке раздела — 1862–1873, в таблице марок — 1862–1874; у блюдца V&A O494965 — 1862–1873. Принято 1874. Цитаты из книг Хобсона и Бушелла — по распознанному тексту сканов Internet Archive (_djvu.txt); пробелы и явные ошибки распознавания в латинской транскрипции выправлены по скану.",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "bushell_1905",
+          "locator": "Appendix. Marks and Seals, II. Manchu, or Ch'ing, Dynasty, с. 48",
+          "supports": [
+            "years"
+          ],
+          "quote": "T'ung Chih (1862-1874)."
+        },
+        {
+          "source": "vam_o144478",
+          "locator": "Marks and inscriptions; дата изготовления 1862-1874",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "'Da qing tong zhi nian zhi' on base"
+        },
+        {
+          "source": "vam_o494235",
+          "locator": "Marks and inscriptions; краткое описание",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Tongzhi seal mark in red on the base"
+        },
+        {
+          "source": "hobson_v2",
+          "locator": "гл. XV, T‘ung Chih (1862-1873), с. 267",
+          "supports": [
+            "history",
+            "description"
+          ],
+          "quote": "the Imperial factory was rebuilt on the old lines by the new director, Ts‘ai Chin-ch‘ing."
+        },
+        {
+          "source": "hobson_v1",
+          "locator": "гл. XVII, с. 209",
+          "supports": [
+            "dating"
+          ],
+          "quote": "The temptation to borrow the reign marks of the subsequent periods is so slight that we may safely accept the later marks as correct indications of date."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): годы 1862–1874 — Бушелл 1905 (archive.org) и V&A O144478, O494235 совпадают; Хобсон в заголовке раздела — 1862–1873 (см. notes_ru). Коричневая марка — по V&A O494965 (в источники не вынесена отдельно).",
+      "outside_active_years": null
+    },
+    {
+      "slug": "guangxu",
+      "name_ru": "Марка Гуансюй",
+      "inscription_text": "大清光緒年製",
+      "inscription_translit": "Da Qing Guangxu nian zhi",
+      "inscription_translation_ru": "«Изготовлено в годы правления Гуансюй Великой Цин»",
+      "mark_type": "handwritten",
+      "colors": [
+        "red"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1875,
+      "year_to": 1908,
+      "is_approximate": false,
+      "period_text": "правление Гуансюй, 1875–1908",
+      "confidence": "medium",
+      "placement_ru": "На дне; часто красной надглазурной эмалью — шесть знаков или четыре знака обычным письмом.",
+      "description_ru": "Марка императора Гуансюя: «Да Цин Гуансюй нянь чжи», а в четырёхзнаковом варианте — «Гуансюй нянь чжи». В Музее Виктории и Альберта есть чаши этого правления с шестизначной маркой красной эмалью и с четырёхзнаковой маркой обычным письмом (кайшу) тоже красной эмалью. Бушелл, писавший при жизни императора, переводит девиз «Гуансюй» как «унаследованный блеск». Хобсон описывает рядовой фарфор с этой маркой как грубозернистый, с механической росписью, но отмечает, что к концу века мастерские Цзиндэчжэня вновь научились делать хорошие монохромы и подражания старому фарфору.",
+      "dating_ru": "Марка Гуансюй указывает на последнюю четверть XIX — начало XX века. Важно: те же мастерские в эти годы делали массу подражаний фарфору Канси и Цяньлуна и ставили на них марки тех правлений, так что многие предметы «с маркой Канси» на деле — гуансюйские.",
+      "fakes_ru": "Саму марку Гуансюй подделывали мало, но фарфор этого времени — главный источник поздних «апокрифических» марок Канси и Цяньлуна: Хобсон пишет, что подражания сине-белому Канси при Гуансюе почти всегда несут марку Канси.",
+      "confusions_ru": "Печатный блок Гуансюй легко спутать с печатными марками Тунчжи и Сюаньтун. На вещах этого времени встречаются и зальные марки дворцового заказа для вдовствующей императрицы (Хобсон).",
+      "notes_ru": "Конец правления в источниках расходится: V&A — 1875–1908 (император умер в 1908 году, девиз Сюаньтун действует с 1909); Хобсон (1915) — «Kuang Hsü (1875-1909)». Поэтому достоверность средняя. Цитаты из книг Хобсона и Бушелла — по распознанному тексту сканов Internet Archive (_djvu.txt); пробелы и явные ошибки распознавания в латинской транскрипции выправлены по скану.",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "vam_o152122",
+          "locator": "Marks and inscriptions; дата изготовления 1875-1908",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "'Da qing guang xu nian zhi' on base"
+        },
+        {
+          "source": "vam_o437047",
+          "locator": "Marks and inscriptions; краткое описание",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "Six-character Guangxu mark in red enamel on the base"
+        },
+        {
+          "source": "vam_o437046",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "Four-character <i>Kaishu</i> mark of Guangxu in red enamel on the foot"
+        },
+        {
+          "source": "hobson_v2",
+          "locator": "гл. XV, Kuang Hsü (1875-1909), с. 270",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "In every case the ware is coarse-grained and rough to the touch"
+        },
+        {
+          "source": "bushell_1905",
+          "locator": "Appendix. Marks and Seals, I. Marks of Date, с. 44",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "like the title of the reigning emperor Kuang Hsü, which means \"Inherited Lustre.\""
+        },
+        {
+          "source": "hobson_v2",
+          "locator": "гл. XV, с. 271",
+          "supports": [
+            "fakes",
+            "dating"
+          ],
+          "quote": "When marked most of these imitations have the nien hao of K‘ang Hsi, and this is almost invariable on the modern blue and white."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): начало 1875 — V&A и Хобсон совпадают; конец — V&A 1908, Хобсон 1909 (расходятся, поэтому medium).",
+      "outside_active_years": null
+    },
+    {
+      "slug": "xuantong",
+      "name_ru": "Марка Сюаньтун",
+      "inscription_text": "大清宣統年製",
+      "inscription_translit": "Da Qing Xuantong nian zhi",
+      "inscription_translation_ru": "«Изготовлено в годы правления Сюаньтун Великой Цин»",
+      "mark_type": null,
+      "colors": [
+        "purple"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1909,
+      "year_to": 1911,
+      "is_approximate": false,
+      "period_text": "правление Сюаньтун, 1909–1911",
+      "confidence": "high",
+      "placement_ru": "На дне изделия.",
+      "description_ru": "Марка последнего цинского императора Пу И, правившего под девизом Сюаньтун: «Да Цин Сюаньтун нянь чжи». Правление продлилось меньше трёх лет, и Хобсон называет его «пустым местом» в истории фарфора; с падением династии в 1912 году императорская мастерская в Цзиндэчжэне прекратила работу. Тем не менее марка существует: в Музее Виктории и Альберта есть блюдо с гравированным узором под цветными глазурями и шестизначной маркой Сюаньтун, написанной марганцевой (лиловатой) краской. В том же собрании — чаша 1910 года с восьмизнаковой маркой: годом гэн-сюй правления Сюаньтун и названием зала.",
+      "dating_ru": "Марка указывает на 1909–1911 годы — последние годы императорского фарфора. Вещи с ней немногочисленны.",
+      "fakes_ru": null,
+      "confusions_ru": "Печатный блок Сюаньтун можно спутать с печатной маркой Гуансюй; марку с циклическим годом и названием зала не путать с обычной шестизначной.",
+      "notes_ru": "Цвет «purple» выбран для марганцевой краски у блюда V&A O494808 — это один пример, а не общее правило. Чаша 1910 года — V&A O22906 (в источники не вынесена). Цитаты из книг Хобсона и Бушелла — по распознанному тексту сканов Internet Archive (_djvu.txt); пробелы и явные ошибки распознавания в латинской транскрипции выправлены по скану.",
+      "sort_order": 110,
+      "sources": [
+        {
+          "source": "hobson_v2",
+          "locator": "гл. XV «Nineteenth Century Porcelains», с. 271",
+          "supports": [
+            "years",
+            "history",
+            "description"
+          ],
+          "quote": "The brief reign of Hsüan T‘ung (1909-1911) is a blank so far as ceramic history is concerned; and with the fall of the Ch‘ing dynasty in 1912 the Imperial works ceased its activity"
+        },
+        {
+          "source": "vam_o494808",
+          "locator": "Marks and inscriptions; краткое описание",
+          "supports": [
+            "years",
+            "inscription",
+            "description"
+          ],
+          "quote": "'da qing Xuantong nian zhi' in manganese"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): годы 1909–1911 — Хобсон 1915 (archive.org) и V&A O494808 (Xuantong mark and period 1909–1911) совпадают.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "hongxian",
+      "name_ru": "Марка Хунсянь (Юань Шикай)",
+      "inscription_text": "洪憲年製",
+      "inscription_translit": "Hongxian nian zhi",
+      "inscription_translation_ru": "«Изготовлено в годы Хунсянь»",
+      "mark_type": "handwritten",
+      "colors": [
+        "blue"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1915,
+      "year_to": 1916,
+      "is_approximate": false,
+      "period_text": "«правление» Хунсянь, конец 1915 — 1916",
+      "confidence": "medium",
+      "placement_ru": "На дне; четыре знака синей надглазурной эмалью в двойном квадрате.",
+      "description_ru": "Четырёхзнаковая марка «Хунсянь нянь чжи» — девиз, который принял Юань Шикай, первый президент Китайской республики, объявив себя императором 13 декабря 1915 года. Его «правление» продлилось лишь 83 дня, поэтому это последняя и самая короткая марка правления на китайском фарфоре. В Музее Виктории и Альберта есть ваза 1916 года с этой маркой синей эмалью в двойном квадрате, расписанная эмалями по белому фону, и ваза, сделанная к восшествию Юань Шикая, с маркой зала «Цзюйжэнь тан чжи». В отличие от цинских марок, здесь нет названия династии — только девиз.",
+      "dating_ru": "Если марка подлинная, она относит предмет к концу 1915 — 1916 году. Но сама марка датирует ненадёжно: в Музее Виктории и Альберта ваза, купленная как подлинная вещь Хунсянь, позже передатирована 1916–1935 годами. Фарфор с этой маркой нужно датировать по массе, росписи и качеству эмалей, а марку считать лишь заявкой.",
+      "fakes_ru": "Марку Хунсянь массово ставили на фарфор республиканского времени, уже после смерти Юань Шикая: пример — ваза V&A, переатрибутированная Роуз Керр в 1988 году с «подлинной Хунсянь» на 1916–1935 годы. Подлинных вещей самого короткого «правления» немного.",
+      "confusions_ru": "Не путать с маркой зала «Цзюйжэнь тан чжи» (居仁堂製): её ставили на фарфор того же времени для Юань Шикая, но это знак резиденции, а не девиз правления.",
+      "notes_ru": "Годы: Met — «Hongxian mark and period (1915–16)», V&A — 1916 (объявление 13 декабря 1915 года, «правление» 83 дня). Достоверность средняя: годы подлинной марки ясны, но большая часть предметов с ней, видимо, позднее — V&A приводит переатрибуцию одной вазы, общей статистики в открытых источниках нет. Марка Хунсянь выходит за рамки династии Цин, но относится к той же традиции марок правления Цзиндэчжэня. Цитаты из книг Хобсона и Бушелла — по распознанному тексту сканов Internet Archive (_djvu.txt); пробелы и явные ошибки распознавания в латинской транскрипции выправлены по скану.",
+      "sort_order": 120,
+      "sources": [
+        {
+          "source": "met_653046",
+          "locator": "поле period (данные Open Access API)",
+          "supports": [
+            "years"
+          ],
+          "quote": "Republic period (1912–49), Hongxian mark and period (1915–16)"
+        },
+        {
+          "source": "vam_o24425",
+          "locator": "Summary description",
+          "supports": [
+            "years",
+            "history",
+            "description"
+          ],
+          "quote": "Yuan Shikai, the first president of the Chinese Republic, declared himself emperor on 13 December 1915. This porcelain vase was produced to commemorate the occasion, though his reign, under the title 'Hongxian', lasted a mere 83 days."
+        },
+        {
+          "source": "vam_o24424",
+          "locator": "Marks and inscriptions; дата изготовления 1916",
+          "supports": [
+            "years",
+            "inscription",
+            "placement"
+          ],
+          "quote": "'Hongxian nian zhi' in blue enamel within a double square on base"
+        },
+        {
+          "source": "vam_o24425",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "description"
+          ],
+          "quote": "'Ju ren tang zhi' in enamel on base"
+        },
+        {
+          "source": "vam_o24347",
+          "locator": "Production note (Notes on significance)",
+          "supports": [
+            "fakes",
+            "dating"
+          ],
+          "quote": "Acquired as a genuine Hongxian piece, but subsequently reattributed to period 1916 - 1935 by Rose Kerr, 5.1988"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): годы — Met 653046 (1915–16) и V&A O24424, O24425 (1916, объявление 13.12.1915) согласны; поздняя марка — V&A O24347 (1916–1935). Сайт gotheborg.com при проверке не отвечал (503).",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}
