@@ -178,6 +178,16 @@
       "url": "https://www.auctionninja.com/blog/lladro-figurines",
       "kind": "web",
       "reliability": "secondary"
+    },
+    {
+      "key": "lionunicorn",
+      "title": "Lladro Figurines: Complete Value and Identification Guide",
+      "author": null,
+      "year": null,
+      "publisher": "Lion and Unicorn",
+      "url": "https://lionandunicorn.com/lladro-figurines-value-identification-guide/",
+      "kind": "web",
+      "reliability": "secondary"
     }
   ],
   "marks": [
@@ -239,10 +249,18 @@
             "description"
           ],
           "quote": "The oldest marks on Lladró pieces have the name incised by hand. From 1960 through 1970, the name was stamped into the ceramic material."
+        },
+        {
+          "source": "lionunicorn",
+          "locator": "раздел «Pre-1960»",
+          "supports": [
+            "years"
+          ],
+          "quote": "The very first Lladro pieces from the 1950s often carried no formal stamp at all, or they featured a simple handwritten signature."
         }
       ],
       "clues": [],
-      "verification": "Сборщик: ручная процарапанная надпись как самая ранняя — Тен Рос (ил. 33, без даты) и AuctionNinja; граница 1960 — Antique HQ и AuctionNinja. Точных лет нет ни в одном источнике.",
+      "verification": "Независимая проверка годов (2026-12-09): до 1960; источники проверяющего: antique-hq.com, lionandunicorn.com. Совпало: до 1960 официальной марки не было, ранние вещи 1950-х — без марки или с рукописной подписью; оба источника вторичные.",
       "outside_active_years": null
     },
     {
@@ -266,7 +284,7 @@
       "dating_ru": "Оттиск с именем и двумя строками — испанской «España» и английской «Made in Spain» — относит фигуру к 1960–1963 годам. Если на оттиске только «Made in Spain» без «España», это уже следующая марка, 1964–1970 годов.",
       "fakes_ru": null,
       "confusions_ru": "Легко спутать с оттиском 1964–1970 годов: надо найти строку «España». Оттиснутые надписи «Made in Spain» без имени фирмы ставили и другие испанские фабрики — без слова Lladro это не марка Lladró.",
-      "notes_ru": "Начало, 1960 год, согласно трём источникам: Тен Рос (экспорт с 1960 года и слово «Spain» в первой подписи), Biggs Ltd и Antique HQ. Конец, 1963 год, и разделение на два оттиска — только у Antique HQ (вторичный источник); AuctionNinja пишет просто об оттиске с 1960 по 1970 год. Antique HQ передаёт испанское слово как «Espanna».",
+      "notes_ru": "Начало, 1960 год, согласно трём источникам: Тен Рос (экспорт с 1960 года и слово «Spain» в первой подписи), Biggs Ltd и Antique HQ. Конец, 1963 год, и разделение на два оттиска — только у Antique HQ (вторичный источник); AuctionNinja пишет просто об оттиске с 1960 по 1970 год. Antique HQ передаёт испанское слово как «Espanna». Lion and Unicorn объединяет оттиски 1960-х в один период 1960–1970 годов, не разделяя варианты с España и без.",
       "sort_order": 20,
       "sources": [
         {
@@ -312,10 +330,18 @@
             "years"
           ],
           "quote": "The oldest marks on Lladró pieces have the name incised by hand. From 1960 through 1970, the name was stamped into the ceramic material."
+        },
+        {
+          "source": "lionunicorn",
+          "locator": "раздел «1960–1970»",
+          "supports": [
+            "years"
+          ],
+          "quote": "In 1960, Lladro introduced its first official logotype."
         }
       ],
       "clues": [],
-      "verification": "Сборщик: начало 1960 — Тен Рос, Biggs и Antique HQ согласны; конец 1963 — только Antique HQ.",
+      "verification": "Независимая проверка годов (2026-12-09): 1960–1963; источники проверяющего: antique-hq.com, lionandunicorn.com. Расхождения: начало 1960 совпало, но Lion and Unicorn даёт один период 1960–1970 без деления на два оттиска.",
       "outside_active_years": null
     },
     {
@@ -362,7 +388,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сборщик: 1964–1970 — Antique HQ; рамка 1960–1970 для оттиска — AuctionNinja. Других источников нет.",
+      "verification": "Независимая проверка годов (2026-12-09): 1964–1970; источники проверяющего: antique-hq.com (тот же сайт, что у сборщика). Совпало; другого источника не нашёл.",
       "outside_active_years": null
     },
     {
@@ -443,10 +469,18 @@
             "description"
           ],
           "quote": "The chosen one is the ceramist from Alboraya Enrique Mestre. Yes, the famous Enrique Mestre, together with another employee of Canut, creates the universal Lladró logo."
+        },
+        {
+          "source": "lionunicorn",
+          "locator": "раздел «1971–1974»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Beginning in 1971, Lladro introduced the now-iconic blue stamp featuring a bellflower (often described as resembling a tulip)."
         }
       ],
       "clues": [],
-      "verification": "Сборщик: 1971 — Antique HQ, Biggs, drloriv (все вторичные) согласны; конец 1974 — Antique HQ, косвенно Biggs (ярко-синий знак с 1974). Википедия даёт 1974 для первой синей эмблемы.",
+      "verification": "Независимая проверка годов (2026-12-09): 1971–1974; источники проверяющего: antique-hq.com, lionandunicorn.com. Совпало; оба вторичные, достоверность прежняя.",
       "outside_active_years": null
     },
     {
@@ -513,7 +547,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сборщик: начало 1974 — Antique HQ и Biggs; конец 1977 — только Antique HQ. Надёжного источника нет.",
+      "verification": "Независимая проверка годов (2026-12-09): 1974–1977; источники проверяющего: antique-hq.com. Расхождения: Lion and Unicorn считает 1974 год началом «современной» синей марки, действующей до сих пор, без деления на 1974–1977 и следующие варианты.",
       "outside_active_years": null
     },
     {
@@ -565,7 +599,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сборщик: годы — только Antique HQ; расшифровку DAISA подтверждает Тен Рос. Второго доступного источника по годам нет.",
+      "verification": "Независимая проверка годов (2026-12-09): 1977–1984; источники проверяющего: antique-hq.com (тот же сайт, что у сборщика). Совпало; другого источника не нашёл.",
       "outside_active_years": null
     },
     {
@@ -615,7 +649,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сборщик: 1984–1989 — только Antique HQ; снимки Commons показывают «© DAISA 1997» на марке после 1990 года — конец периода относится к рисунку знака, не к строке.",
+      "verification": "Независимая проверка годов (2026-12-09): 1984–1989; источники проверяющего: antique-hq.com (тот же сайт, что у сборщика). Совпало; другого источника не нашёл.",
       "outside_active_years": null
     },
     {
@@ -696,7 +730,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сборщик: 1990 — Antique HQ и AuctionNinja согласны, оба вторичные; вид марки сверен со снимком Commons (© DAISA 1997).",
+      "verification": "Независимая проверка годов (2026-12-09): с 1990; источники проверяющего: antique-hq.com (тот же сайт, что у сборщика). Совпало.",
       "outside_active_years": null
     }
   ],

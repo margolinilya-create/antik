@@ -379,6 +379,26 @@
       "url": "https://www.1stdibs.com/blogs/the-study/collecting-capodimonte-porcelain",
       "kind": "web",
       "reliability": "secondary"
+    },
+    {
+      "key": "realcasadiborbone",
+      "title": "Porcelain — история мануфактуры Каподимонте и Real Fabbrica Ferdinandea",
+      "author": null,
+      "year": null,
+      "publisher": "Real Casa di Borbone delle Due Sicilie",
+      "url": "https://realcasadiborbone.it/en/porcelain/",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "vam_jar_1743_1759",
+      "title": "Jar, Capodimonte porcelain factory, 1743–1759 (O333886)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O333886/",
+      "kind": "museum",
+      "reliability": "authoritative"
     }
   ],
   "marks": [
@@ -399,7 +419,7 @@
       "year_to": 1759,
       "is_approximate": false,
       "period_text": "1743–1759, период Карла Бурбона",
-      "confidence": "medium",
+      "confidence": "high",
       "placement_ru": "На дне посуды и ваз, синим под глазурью; иногда рядом процарапана цифра.",
       "description_ru": "Геральдическая лилия — знак дома Бурбонов — нарисована кистью кобальтом под глазурью. Рисунок обычно небрежный: три лепестка и перехват, иногда лилия читается с трудом, а на части вещей сохранились лишь её следы. Это основная фабричная марка мануфактуры Каподимонте времён Карла Бурбона; ни короны, ни букв при ней нет. В собрании Музея Виктории и Альберта её несут чашки, блюдца, тарелки, вазы и фигурки, датированные от 1745 до 1759 года. Ставили её далеко не на все изделия: многие вещи фабрики не маркированы вовсе. После 1771 года неаполитанская королевская фабрика сменила лилию на N под короной.",
       "dating_ru": "Синяя подглазурная лилия на мягком фарфоре указывает на 1743–1759 годы, если вещь сделана в Неаполе. Та же лилия могла стоять на ранних изделиях Буэн-Ретиро (с 1760 года), поэтому место изготовления определяют по массе и росписи. Если поверх старой массы роспись XIX века, датируют отдельно белый предмет и декор.",
@@ -483,10 +503,26 @@
             "fakes"
           ],
           "quote": "A leaf in gold is sometimes placed on pieces of china, generally tankards and plaques, with figure subjects in relief, highly coloured, to cover"
+        },
+        {
+          "source": "vam_jar_1743_1759",
+          "locator": "Marks and inscriptions; дата «1743-1759»",
+          "supports": [
+            "years"
+          ],
+          "quote": "A fleur-de-lys"
+        },
+        {
+          "source": "realcasadiborbone",
+          "locator": "раздел о производстве при Карле Бурбоне",
+          "supports": [
+            "years"
+          ],
+          "quote": "All these productions were marked with the blue fleur-de-lis."
         }
       ],
       "clues": [],
-      "verification": "V&A: десятки предметов с синей лилией, ок. 1745–1759; 1stDibs: «с середины XVIII века» у фабрики Карла; Чафферс — Каподимонте и Мадрид; Бёртон — скорее Мадрид. По Неаполю годы согласны, атрибуция марки спорна — средняя.",
+      "verification": "Независимая проверка годов (2026-12-09): 1743–1759; источники проверяющего: collections.vam.ac.uk (O333886 — «1743-1759», O308469), realcasadiborbone.it, archive.org (Чафферс 1912, с. 435). Совпало: музей и сайт Королевского дома Бурбонов дают ту же рамку — повышено до высокой; сомнение в атрибуции части лилий (Мадрид) остаётся.",
       "outside_active_years": null
     },
     {
@@ -551,7 +587,7 @@
         }
       ],
       "clues": [],
-      "verification": "Только V&A: два предмета ок. 1745–1750 с золотой лилией; второго независимого источника по годам нет — средняя.",
+      "verification": "Независимая проверка годов (2026-12-09): не нашёл ни одного источника с золотой лилией; годы держатся только на двух предметах V&A.",
       "outside_active_years": null
     },
     {
@@ -606,7 +642,7 @@
         }
       ],
       "clues": [],
-      "verification": "V&A: несколько фигур около 1750 с оттиснутой лилией, в т. ч. в круге; Чафферс — такой же оттиск на фигуре Буэн-Ретиро. Годы — по одному музею, средняя.",
+      "verification": "Независимая проверка годов (2026-12-09): не нашёл источника, отдельно описывающего вдавленную лилию с годами; годы держатся на фигурах V&A.",
       "outside_active_years": null
     },
     {
@@ -710,7 +746,7 @@
         }
       ],
       "clues": [],
-      "verification": "V&A: FRF и RF под короной на предметах ок. 1775–1800; Чафферс: «Ferdinandus Rex», около 1780; оба источника на разных сайтах согласны о периоде Фердинанда, но расшифровка букв расходится — средняя.",
+      "verification": "Независимая проверка годов (2026-12-09): около 1775 — около 1800, рамка 1771–1806; источники проверяющего: collections.vam.ac.uk (O278524, O278526 — 1785–1788, O334184), archive.org (Чафферс 1912, с. 436; Бёртон и Хобсон 1909, с. 24). Совпало, но сайты те же, что у сборщика — достоверность прежняя.",
       "outside_active_years": null
     },
     {
@@ -817,10 +853,19 @@
             "fakes"
           ],
           "quote": "Stylised crown over a blue capital 'N'"
+        },
+        {
+          "source": "realcasadiborbone",
+          "locator": "раздел о Real Fabbrica Ferdinandea",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The porcelains of the Royal Ferdinandea Factory were born, marked with a crowned blue letter “N”."
         }
       ],
       "clues": [],
-      "verification": "V&A: предметы ок. 1773–1807, ок. 1780, ок. 1800 с синей N под короной; Бёртон: марки после переезда около 1771 года — согласны; Чафферс даёт 1759 по смене короля. Высокая.",
+      "verification": "Независимая проверка годов (2026-12-09): 1771–1806; источники проверяющего: archive.org (Бёртон и Хобсон 1909, с. 24), collections.vam.ac.uk (O307159 — около 1773–1807, O334190 — около 1780), realcasadiborbone.it (синяя N под короной, закрытие в 1806). Совпало.",
       "outside_active_years": null
     },
     {
@@ -870,7 +915,7 @@
         }
       ],
       "clues": [],
-      "verification": "V&A: два блюдца второй половины XVIII века с красной N; Чафферс: N под короной красным или синим, «второй период» Фердинанда — годы согласны лишь в общих чертах, средняя.",
+      "verification": "Независимая проверка годов (2026-12-09): рамка 1771–1806; источники проверяющего: archive.org (Чафферс 1912, с. 435: N «in red or blue»). Совпало в общих чертах; отдельных лет для красной N нет.",
       "outside_active_years": null
     },
     {
@@ -960,7 +1005,7 @@
         }
       ],
       "clues": [],
-      "verification": "V&A: оттиснутая N на вещах конца XVIII — начала XIX века, процарапанная — около 1790; Бёртон: марки «p. in blue and inc.» после 1771 года — согласны. Высокая.",
+      "verification": "Независимая проверка годов (2026-12-09): рамка 1771–1806; источники проверяющего: archive.org (Чафферс 1912, с. 435; Бёртон и Хобсон 1909, с. 24 — «p. in blue and inc.»). Совпало.",
       "outside_active_years": null
     }
   ],

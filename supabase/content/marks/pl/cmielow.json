@@ -340,6 +340,16 @@
       "url": "https://porcelana.pl/CMIELOW_katalog2024_small.pdf",
       "kind": "web",
       "reliability": "primary"
+    },
+    {
+      "key": "nia_cmielow",
+      "title": "Ćmielów: Poland",
+      "author": null,
+      "year": null,
+      "publisher": "National Insulator Association",
+      "url": "https://nia.org/general/pifous/logos/makers/cmielow.htm",
+      "kind": "web",
+      "reliability": "secondary"
     }
   ],
   "marks": [
@@ -404,7 +414,7 @@
           "quote": "Cmielow"
         }
       ],
-      "verification": "Годы — по одному надёжному источнику (Национальный музей в Кельце: «1809–1830»); у Грессе 1919 рисунок оттиска без дат. Независимого второго источника по годам не найдено."
+      "verification": "Независимая проверка годов (2026-12-09): 1809–1830 не проверено; источники проверяющего: archive.org (Грессе 1919, с. 192) — рисунок без дат. Лет марки сам не нашёл (статья в Opuscula Musealia и монография Колодзеёвой и Стадницкого 1986 недоступны); годы держатся на Национальном музее в Кельце."
     },
     {
       "inscription_text": "ĆMIELÓW, ĆMIE, ĆM (на предмете — CMIELOW, CMIE, CM)",
@@ -468,7 +478,7 @@
           "quote": "Większość naczyń z muzealnej kolekcji sygnowana jest wyciskiem ĆMIELÓW"
         }
       ],
-      "verification": "Годы — по одному музею (Кельце, части 1 и 4); статья Б. Костух подтверждает оттиск ĆMIELÓW на каменной массе XIX века, без точных лет марки."
+      "verification": "Независимая проверка годов (2026-12-09): 1830–1887 не проверено; источников с годами этой марки не нашёл; годы держатся на Национальном музее в Кельце."
     },
     {
       "inscription_text": "ĆMIELÓW / CMIELÓW / CMIELOW",
@@ -560,7 +570,7 @@
           "quote": "Russische u. polnische Fayencen"
         }
       ],
-      "verification": "Годы — по одному музею (Кельце, части 2, 4, 5); Грессе 1919 рисует вариант с картушем без дат."
+      "verification": "Независимая проверка годов (2026-12-09): 1849–1882 не проверено; источники проверяющего: archive.org (Грессе 1919, с. 192) — рисунок без дат. Лет марки сам не нашёл (статья в Opuscula Musealia и монография Колодзеёвой и Стадницкого 1986 недоступны); годы держатся на Национальном музее в Кельце."
     },
     {
       "inscription_text": "CPM",
@@ -616,7 +626,7 @@
           "quote": "W materiałach historycznych producenta opisano stosowanie w latach 1838–1863 kobaltowych oznaczeń CPM i FPC pod mitrą książęcą."
         }
       ],
-      "verification": "Годы 1838–1863 — Национальный музей в Кельце; porcelanacmielow.pl повторяет те же годы (вероятно, из того же источника)."
+      "verification": "Независимая проверка годов (2026-12-09): 1838–1863 не проверено; источников с годами этой марки не нашёл."
     },
     {
       "inscription_text": "FPC",
@@ -674,7 +684,7 @@
           "quote": "W materiałach historycznych producenta opisano stosowanie w latach 1838–1863 kobaltowych oznaczeń CPM i FPC pod mitrą książęcą."
         }
       ],
-      "verification": "Годы — Национальный музей в Кельце; porcelanacmielow.pl повторяет 1838–1863 (вероятно, по тому же источнику)."
+      "verification": "Независимая проверка годов (2026-12-09): 1838–1863 не проверено; источников с годами этой марки не нашёл."
     },
     {
       "inscription_text": "F.P.C.",
@@ -729,7 +739,7 @@
           "quote": "sprzedali fabrykę ćmielowską w lipcu tego samego roku Aleksandrowi ks. Druckiemu Lubeckiemu"
         }
       ],
-      "verification": "Годы — по Национальному музею в Кельце (части 4 и 5: изделия 1863–1887, продажа завода в 1887 году); второго независимого источника не найдено."
+      "verification": "Независимая проверка годов (2026-12-09): 1863–1887 не проверено; источников с годами этой марки не нашёл."
     },
     {
       "inscription_text": "F.P.C.",
@@ -770,7 +780,7 @@
           "quote": "Te same litery stosowano w sygnaturach malowanych podszkliwnie tak jak w okresie wcześniejszym, lecz bez korony. Litery występowały w kolorze czarnym i niebieskim."
         }
       ],
-      "verification": "Годы и цвет — по одному музею (Кельце, часть 4); вторым источником не подтверждено."
+      "verification": "Независимая проверка годов (2026-12-09): 1863–1887 не проверено; источников с годами этой марки не нашёл."
     },
     {
       "inscription_text": "CMIELOW (не всегда)",
@@ -834,7 +844,7 @@
           "quote": "1888 - 1920 Cmielow mark."
         }
       ],
-      "verification": "Музей в Кельце: 1887–1900 (две части цикла); theoldstuff.com: 1888–1920 для гербовых марок в целом — расхождение по верхней границе."
+      "verification": "Независимая проверка годов (2026-12-09): не нашёл отдельного источника по этой марке; источники проверяющего: nia.org, theoldstuff.com — говорят о знаке DL Друцких-Любецких с 1887–1888 года вообще. Расхождение по верхней границе (1900 у музея) остаётся."
     },
     {
       "inscription_text": "D L; CMIELOW",
@@ -842,7 +852,7 @@
       "inscription_translit": "Druccy-Lubeccy; Ćmielów",
       "fakes_ru": null,
       "confusions_ru": null,
-      "notes_ru": "Верхняя граница условна: музей датирует предметы 1900–1914 и пишет, что война прервала работу, а производство возобновили только в 1920 году уже новые владельцы. theoldstuff.com и PIFOUS (nia.org) говорят о гербовой марке до продажи 1920 года.",
+      "notes_ru": "Верхняя граница условна: музей датирует предметы 1900–1914 и пишет, что война прервала работу, а производство возобновили только в 1920 году уже новые владельцы. theoldstuff.com и PIFOUS (nia.org) говорят о гербовой марке до продажи 1920 года. Вторичный сайт NIA связывает знак DL с владением Друцких-Любецких сразу после пожара 1887 года — раньше, чем 1900 год по музею в Кельце.",
       "clues": [],
       "outside_active_years": null,
       "slug": "gerb-druck-pod-mitroy-dl",
@@ -910,9 +920,17 @@
             "years"
           ],
           "quote": "1888 - 1920 Cmielow mark."
+        },
+        {
+          "source": "nia_cmielow",
+          "locator": "текст страницы",
+          "supports": [
+            "years"
+          ],
+          "quote": "In 1887 the porcelain factory was rebuilt after a fire and was then owned by the Drucki-Lubecki family who used the DL logo."
         }
       ],
-      "verification": "Начало (после 1900) — музей в Кельце; конец: музей — предметы 1900–1914, theoldstuff.com — до 1920 года. Источники расходятся в верхней границе."
+      "verification": "Независимая проверка годов (2026-12-09): 1887/1888–1920 по вторичным; источники проверяющего: nia.org, theoldstuff.com. Расхождения: NIA связывает знак DL с владением Друцких-Любецких сразу после пожара 1887 года, theoldstuff — 1888–1920; музей в Кельце — с 1900 по 1914."
     },
     {
       "inscription_text": "POLSKA FABRYKA PORCELANY / W ĆMIELOWIE",
@@ -978,7 +996,7 @@
           "quote": "Polska Fabryka Porcelany w Ćmielowie mark used after 1930"
         }
       ],
-      "verification": "Музей в Кельце — межвоенный период без лет по типам; theoldstuff.com — после 1930 года. Источники не противоречат, но и не совпадают по началу."
+      "verification": "Независимая проверка годов (2026-12-09): после 1930; источники проверяющего: theoldstuff.com (тот же сайт, что у сборщика). Совпало; другого источника не нашёл."
     },
     {
       "inscription_text": "ĆMIELÓW; SPECJALNY GATUNEK; RĘCZNIE MALOWANE",
@@ -1045,7 +1063,7 @@
           "quote": "Specjalny Gatunek Cmielow mark used after 1930"
         }
       ],
-      "verification": "Музей в Кельце — межвоенный период; theoldstuff.com — после 1930 года для варианта с SPECJALNY GATUNEK."
+      "verification": "Независимая проверка годов (2026-12-09): после 1930; источники проверяющего: theoldstuff.com (тот же сайт, что у сборщика). Совпало; другого источника не нашёл."
     },
     {
       "inscription_text": "FABRYKA PORCELANY / i / WYROB. CERAM. / S.A. w ĆMIELOWIE; MADE IN POLAND",
@@ -1070,7 +1088,7 @@
       "year_to": 1939,
       "is_approximate": true,
       "period_text": "1921–1939",
-      "confidence": "medium",
+      "confidence": "high",
       "placement_ru": "Напечатан поверх глазури на дне; на экспортном фарфоре с добавкой MADE IN POLAND.",
       "description_ru": "Вариант треугольника с полным названием акционерного общества: по сторонам треугольника с буквой Ć написано FABRYKA PORCELANY / i / WYROB. CERAM., под ним — S.A. w ĆMIELOWIE. Цвет чёрный или киноварный. Только с этим типом музей отмечает надпись MADE IN POLAND — в 1930-е годы завод много вывозил, в том числе в Нидерланды, Турцию, Египет, Палестину и США. Название общества «Fabryka Porcelany i Wyrobów Ceramicznych w Ćmielowie» существовало с 1921 года и сохранилось после реорганизации при Станиславе Буртане.",
       "dating_ru": "Надпись S.A. (spółka akcyjna) и полное название общества указывают на 1921–1939 годы. Если рядом MADE IN POLAND, это, вероятнее всего, экспортная партия 1930-х.",
@@ -1108,9 +1126,17 @@
             "years"
           ],
           "quote": "Po utworzeniu nowej spółki utrzymano dotychczasową nazwę zakładu i znaki produkcyjne"
+        },
+        {
+          "source": "nia_cmielow",
+          "locator": "текст страницы",
+          "supports": [
+            "years"
+          ],
+          "quote": "In 1920 Duke Drucki-Lubecki sold the factory to the Industrial Bank in Lwow and it was renamed to \"The Factory of Porcelain and Ceramic Goods in Ćmielów\" and they used the Ć in a triangle marking."
         }
       ],
-      "verification": "Годы — по одному музею (Кельце, часть 7): название общества с 1921 года, знак — межвоенный."
+      "verification": "Независимая проверка годов (2026-12-09): 1920/1921–1939; источники проверяющего: nia.org, theoldstuff.com. Совпало: в 1920 году завод продан банку и переименован в «Фабрику фарфора и керамических изделий», с тех пор знак — Ć в треугольнике; вместе с музеем в Кельце повышено до высокой."
     },
     {
       "inscription_text": "Ć; иногда ĆMIELÓW",
@@ -1164,7 +1190,7 @@
           "quote": "Cmielow impressed 1920s, 1930s mark."
         }
       ],
-      "verification": "Музей в Кельце — 1930-е; theoldstuff.com — 1920–1930-е. Расхождение по началу."
+      "verification": "Независимая проверка годов (2026-12-09): 1920–1930-е; источники проверяющего: theoldstuff.com (тот же сайт, что у сборщика). Совпало в пределах десятилетия."
     },
     {
       "inscription_text": "ĆMIELÓW / MADE IN POLAND",
@@ -1241,7 +1267,7 @@
           "quote": "Used after 1947"
         }
       ],
-      "verification": "Музей в Кельце (с 1945) и V&A (предметы 1950-х и 1964 года с этой маркой) согласны; theoldstuff.com — «после 1947»."
+      "verification": "Независимая проверка годов (2026-12-09): после 1945/1947; источники проверяющего: collections.vam.ac.uk (O10344 — 1962, O171730 — 1950-е), theoldstuff.com. Совпало."
     },
     {
       "inscription_text": "1790; ĆMIELÓW",
@@ -1301,7 +1327,7 @@
           "quote": "Cmielow 1790 colorful mark used from 1979."
         }
       ],
-      "verification": "Год введения 1979 — Национальный музей в Кельце и theoldstuff.com согласны."
+      "verification": "Независимая проверка годов (2026-12-09): с 1979; источники проверяющего: theoldstuff.com. Совпало с музеем в Кельце."
     }
   ],
   "commons_candidates": []
