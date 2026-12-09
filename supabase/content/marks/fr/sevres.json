@@ -386,6 +386,66 @@
       "url": "https://museumcollection.winterthur.org/object/84215",
       "kind": "museum",
       "reliability": "authoritative"
+    },
+    {
+      "key": "vam_vase_parseval",
+      "title": "Vase Parseval, Vincennes, ca. 1749–1750 (V&A)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O100382/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_cup_1800",
+      "title": "Cup, Sèvres porcelain factory, 1800–1802 (V&A)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O99425/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_cup_cc_1828",
+      "title": "Tasse 'A.B.', Sèvres porcelain factory, 1828 (V&A)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O98925/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_cup_lp_1834",
+      "title": "Cup and saucer, Sèvres porcelain factory, 1834 (V&A)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O98927/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_vase_1880",
+      "title": "Vase, Sèvres porcelain factory, 1880 (V&A)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O99145/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "fritzsche",
+      "title": "The Story of Painters & Gilders & Their Marks (Fritzsche Porcelain Collection, online exhibit)",
+      "author": null,
+      "year": null,
+      "publisher": "Fritzsche Porcelain Collection exhibit",
+      "url": "https://samlibraries.omeka.net/exhibits/show/fritzsche-porcelain-collection/marks/story",
+      "kind": "web",
+      "reliability": "secondary"
     }
   ],
   "marks": [
@@ -465,10 +525,18 @@
             "fakes"
           ],
           "quote": "The  marks which  are  most  difficult  to  imitate,  and  are  in  that  respect most  reliable,  are  those  which  occur  under  the  glaze"
+        },
+        {
+          "source": "vam_vase_parseval",
+          "locator": "Marks",
+          "supports": [
+            "years"
+          ],
+          "quote": "Interlaced 'L's enclosing a dot in blue enamel"
         }
       ],
       "clues": [],
-      "verification": "Годы сверены по Чафферу (1912) и Шаваньяку–Гролье (1906), обе книги на archive.org: конец периода (1753, введение букв года) совпадает; начало у Чаффера 1745, у Шаваньяка — раньше 1745. Независимых музейных записей с датой не нашёл, поэтому medium.",
+      "verification": "Независимая проверка годов (2026-12-08): 1745–1753; источники проверяющего: archive.org (Чаффер 1912, с. 559), collections.vam.ac.uk (ваза Parseval ок. 1749–1750 с LL и точкой). Совпало: конец 1753; начало у Чаффера 1745, у Шаваньяка раньше, и вензель без буквы встречается позже — medium оставлен.",
       "outside_active_years": null
     },
     {
@@ -598,10 +666,18 @@
             "fakes"
           ],
           "quote": "Copies  of  Meissen Chelsea,  Sevres, and  Tournay marks"
+        },
+        {
+          "source": "fritzsche",
+          "locator": "Date letters",
+          "supports": [
+            "years"
+          ],
+          "quote": "This system continued until 1778, when the factory began using double letters."
         }
       ],
       "clues": [],
-      "verification": "Годы и правило букв сверены: Чаффер (1912), Бёртон–Хобсон (1909), Шаваньяк–Гролье (1906) на archive.org и записи V&A (вазa 1761 — I, таз 1763 — K, тарелка 1792 — pp). Начало 1753 и отмена в 1793 совпадают у всех; расходится сама таблица букв на год (пропуск J), это описано в notes.",
+      "verification": "Независимая проверка годов (2026-12-08): 1753–1793; источники проверяющего: archive.org (Чаффер, Бёртон–Хобсон), collections.vam.ac.uk (сахарница 1754 с буквой A), samlibraries.omeka.net (выставка Fritzsche). Совпало; расхождение таблицы двойных букв (AA 1777 или 1778, PP 1791 или 1793) уже описано в примечаниях.",
       "outside_active_years": null
     },
     {
@@ -690,10 +766,18 @@
             "fakes"
           ],
           "quote": "Teacup and saucer of porcelain painted with enamels and gilded, possibly Sèvres porcelain factory, Sèvres, probably made in 19th century."
+        },
+        {
+          "source": "fritzsche",
+          "locator": "Crown",
+          "supports": [
+            "years"
+          ],
+          "quote": "Starting in approximately 1770, if a crown was placed atop the monogram, that indicated the porcelain was hard-paste."
         }
       ],
       "clues": [],
-      "verification": "Сверено: Шаваньяк–Гролье (1906) и Лешевалье-Шевиньяр (1908) на archive.org — корона = твёрдая масса; V&A — чашка около 1785 с короной. Начало 1769 по Чафферу и Шаваньяку совпадает; цвет (красный/синий) источники описывают по-разному, оба варианта указаны.",
+      "verification": "Независимая проверка годов (2026-12-08): 1769–1793; источники проверяющего: archive.org (Чаффер: твёрдый фарфор с 1769), samlibraries.omeka.net (корона — «approximately 1770»), collections.vam.ac.uk (чашка 1781 с короной). Совпало, начало ±1 год.",
       "outside_active_years": null
     },
     {
@@ -777,7 +861,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сверено: Шаваньяк–Гролье, Чаффер, Лешевалье-Шевиньяр (archive.org) — введение 17 июля 1793 и конец около 1800 совпадают; V&A — две вещи 1793–1800 с этой маркой. Бёртон–Хобсон дают для надписи Sèvres 1792–1804 (шире), это в notes.",
+      "verification": "Независимая проверка годов (2026-12-08): 1793–1800; источники проверяющего: archive.org (Чаффер, с. 578), collections.vam.ac.uk (блюдце 1793–1800 «Sevres R.F.»). Совпало; у Бёртона–Хобсона рукописная марка отнесена к 1792–1804.",
       "outside_active_years": null
     },
     {
@@ -798,7 +882,7 @@
       "year_to": 1804,
       "is_approximate": false,
       "period_text": "1800 — май 1804",
-      "confidence": "medium",
+      "confidence": "high",
       "placement_ru": "На дне: в 1800–1802 годах слово Sèvres от руки золотом или краской; в 1803 — мае 1804 надпись «M. Nle Sèvres» красным по трафарету.",
       "description_ru": "Короткий переходный период между Революцией и Империей. Сначала, по Шаваньяку и Бёртону–Хобсону, на изделиях писали одно слово Sèvres — золотом или краской росписи, без R.F. и без года. С 1803 года и до 8 мая 1804 года ставили новую марку: «M. Nle» (Manufacture nationale) над словом Sèvres, нанесённую красным по трафарету (à la vignette), иногда с чертой под надписью. В эти же годы вернулась датировка: с 1801 года вместо букв употребляли особые знаки — римские цифры республиканского календаря (IX — 1801, X — 1802, XI — 1803, XII — 1804) и условные значки. Марку Консульства легко отличить от имперской «M. Imp.le de Sèvres», которая появилась в мае 1804 года.",
       "dating_ru": "Одно слово Sèvres без R.F. и без вензеля — 1800–1802; трафаретное красное «M. Nle Sèvres» — 1803 — май 1804. Знак года под надписью читают по таблице Шаваньяка или Бёртона–Хобсона (IX = 1801 … XII = 1804).",
@@ -850,10 +934,18 @@
             "years"
           ],
           "quote": "1803  to May  8th  1804. Consular  period"
+        },
+        {
+          "source": "vam_cup_1800",
+          "locator": "Marks",
+          "supports": [
+            "years"
+          ],
+          "quote": "'Sevres' above a cross"
         }
       ],
       "clues": [],
-      "verification": "Годы сверены по трём книгам на archive.org (Шаваньяк 1906, Чаффер 1912, Бёртон–Хобсон 1909): 1800–1802 и 1803 — 8 мая 1804 совпадают. Музейной записи с датой не нашёл, поэтому medium.",
+      "verification": "Независимая проверка годов (2026-12-08): 1800–1804; источники проверяющего: archive.org (Чаффер, Бёртон–Хобсон), collections.vam.ac.uk (чашка и блюдце 1800–1802 с надписью «Sevres»). Совпало; музейный предмет подтверждает книги — повышено до high.",
       "outside_active_years": null
     },
     {
@@ -927,7 +1019,7 @@
         }
       ],
       "clues": [],
-      "verification": "Начало (май 1804) и вид марки совпадают у Шаваньяка, Чаффера, Бёртона–Хобсона (archive.org) и в записи Винтертура; конец расходится: книги — 1809, Винтертур со ссылкой на Прео — 1812. Поэтому medium и is_approximate.",
+      "verification": "Независимая проверка годов (2026-12-08): 1804–1809; источники проверяющего: archive.org (Чаффер: «from 1804 to 1809», Бёртон–Хобсон: «First Empire 1804-9. st. in red»). Совпало; новых сайтов у проверяющего нет, medium оставлен.",
       "outside_active_years": null
     },
     {
@@ -1002,7 +1094,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сверено: Шаваньяк, Чаффер, Бёртон–Хобсон (archive.org) — 1810–1814 совпадает; V&A — чашка 1813–1815 с орлом и короной. Мелкое расхождение: у Чаффера орёл «painted», у других «imprimée/pr.» — печать.",
+      "verification": "Независимая проверка годов (2026-12-08): 1810–1814; источники проверяющего: archive.org (Чаффер, Бёртон–Хобсон), collections.vam.ac.uk (чашка 1813–1815 «Manufacture Imperiale. SEVRES»). Совпало.",
       "outside_active_years": null
     },
     {
@@ -1069,7 +1161,7 @@
         }
       ],
       "clues": [],
-      "verification": "Годы 1814–1824, синий цвет и состав марки совпадают у Шаваньяка, Чаффера и Бёртона–Хобсона (все на archive.org); второго сайта нет, поэтому medium.",
+      "verification": "Независимая проверка годов (2026-12-08): 1814–1824; источники проверяющего: archive.org (Чаффер, Бёртон–Хобсон). Совпало; музейного предмета с датой проверяющий не нашёл, medium оставлен.",
       "outside_active_years": null
     },
     {
@@ -1090,7 +1182,7 @@
       "year_to": 1830,
       "is_approximate": false,
       "period_text": "1824 — 1830",
-      "confidence": "medium",
+      "confidence": "high",
       "placement_ru": "На дне, печать синим: вензель, слово Sèvres, две цифры года.",
       "description_ru": "При Карле X королевский вензель стал двойным C: две переплетённые буквы C под короной, внутри — по Чафферу, то римская цифра X, то лилия. Рядом слово Sèvres и две последние цифры года (24, 25, 27 и т. д.), всё печатью синего цвета. В 1829–1830 годах источники различают две разновидности: одна — для расписанных изделий, другая — для изделий, украшенных только золотыми ободками (у Шаваньяка «filets dorés»). С августа по конец 1830 года, уже после Июльской революции, на короткое время ставили отдельную синюю марку, после которой начинается период Луи-Филиппа.",
       "dating_ru": "Двойное C с короной — 1824–1830. Две цифры года читаются как 18.. (например, 27 — 1827). Марка 1829–1830 для изделий только с золотыми ободками не говорит о росписи: такие вещи вышли с мануфактуры почти белыми.",
@@ -1141,10 +1233,18 @@
             "years"
           ],
           "quote": "Charles  X. 1824-28. pr.  in  blue"
+        },
+        {
+          "source": "vam_cup_cc_1828",
+          "locator": "Marks",
+          "supports": [
+            "years"
+          ],
+          "quote": "Interlaced 'C's enclosing a fleur-de-lys above 'Sevres 28' printed in blue"
         }
       ],
       "clues": [],
-      "verification": "Сверено по Шаваньяку, Чафферу и Бёртону–Хобсону (archive.org): 1824–1830 и синий цвет совпадают, деление 1824–1828 / 1829–1830 тоже. Музейного предмета с датой не нашёл, поэтому medium.",
+      "verification": "Независимая проверка годов (2026-12-08): 1824–1830; источники проверяющего: archive.org (Чаффер, Бёртон–Хобсон), collections.vam.ac.uk (чашка 1828: вензель CC с лилией и «Sevres 28»). Совпало; музейный предмет подтверждает книги — повышено до high.",
       "outside_active_years": null
     },
     {
@@ -1163,17 +1263,17 @@
         "monogram",
         "crown"
       ],
-      "year_from": 1830,
+      "year_from": 1834,
       "year_to": 1848,
       "is_approximate": false,
-      "period_text": "1830 — 1848",
+      "period_text": "ноябрь 1834 — 1848",
       "confidence": "high",
       "placement_ru": "На дне, печать синим (иногда зелёным): коронованный вензель LP в круге и «Sèvres» с полным годом; на сервизах для дворцов — ещё красная надпись с названием замка.",
       "description_ru": "При Июльской монархии марка прошла несколько стадий. В 1831 — ноябре 1834 года, по Чафферу, печатали синим слово Sèvres с годом; с ноября 1834 года — коронованный вензель из букв L и P (Louis-Philippe), обычно синий или зелёный; с 1845 по 1848 год — двойной зеркальный вензель LP. Год с 1834 года пишут полностью. На сервизах для королевских резиденций добавляли красную надпись с названием замка — «Château d'Eu», «Château de Fontainebleau», «Château de Compiègne» и др. В V&A сахарница 1845–1847 годов несёт синюю печать: двойной круг, корона над монограммой LP и «SEVRES 1845», а под короной красное «CHATEAU D'EU»; тарелка 1846 года — корону над LP с датой.",
       "dating_ru": "Корона над LP — 1834–1848; полный год рядом с вензелем даёт год изготовления или росписи. Слово Sèvres с годом без вензеля — 1831–1834. Красная надпись замка указывает, для какой резиденции делали сервиз. Отдельно смотрят зелёную марку S с годом (марка белья) — она бывает на тех же вещах и датирует саму массу.",
       "fakes_ru": null,
       "confusions_ru": null,
-      "notes_ru": "Чаффер: «Sevres» 1831 — ноябрь 1834; инициалы LP — ноябрь 1834 — июль 1845, синим или зелёным; двойной вензель — 1845–1848. Бёртон–Хобсон: «Louis Philippe 1831-34 pr. in blue», вензель, «marks on wares destined for the Royal Chateaux». Текст Шаваньяка об этом периоде в OCR повреждён и не цитируется.",
+      "notes_ru": "Чаффер: «Sevres» 1831 — ноябрь 1834; инициалы LP — ноябрь 1834 — июль 1845, синим или зелёным; двойной вензель — 1845–1848. Бёртон–Хобсон: «Louis Philippe 1831-34 pr. in blue», вензель, «marks on wares destined for the Royal Chateaux». Текст Шаваньяка об этом периоде в OCR повреждён и не цитируется. Проверка 2026-12-08: нижняя граница исправлена с 1830 на 1834 — вензель LP по Чафферу введён в ноябре 1834 года, а в 1830–1834 годах ставили другие марки (Sèvres с годом без вензеля).",
       "sort_order": 100,
       "sources": [
         {
@@ -1228,10 +1328,18 @@
             "description"
           ],
           "quote": "Mark: a printed crown over LP (for Louis Philippe) dated 1846 (twice)"
+        },
+        {
+          "source": "vam_cup_lp_1834",
+          "locator": "Marks",
+          "supports": [
+            "years"
+          ],
+          "quote": "A crown over 'LP' in monogram and 'SEVRES 1834' within a double circle, printed in blue"
         }
       ],
       "clues": [],
-      "verification": "Сверено: Чаффер (1912, archive.org) — 1831–1848 по стадиям; V&A — сахарница 1845–1847 и тарелка 1846 с коронованным LP и годом. Бёртон–Хобсон подтверждают 1831–1834 и вензель. Расхождений по годам нет.",
+      "verification": "Независимая проверка годов (2026-12-08): 1834–1848; источники проверяющего: archive.org (Чаффер: инициалы LP «from November 1834 until July 1845», двойной вензель 1845–1848), collections.vam.ac.uk (чашка 1834 и тарелка 1846 с коронованным LP). Расхождение: у сборщика начало 1830 — исправлено на 1834 по Чафферу и V&A.",
       "outside_active_years": null
     },
     {
@@ -1325,7 +1433,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сверено: Шаваньяк (1906) и Чаффер (1912) на archive.org, V&A — блюдце (S.59, 1859–1860) и чашка (S.74, 1874). Конец 1899 совпадает; начало расходится (Чаффер — после 1833, Шаваньяк — 1845), поэтому medium и is_approximate.",
+      "verification": "Независимая проверка годов (2026-12-08): 1848–1899; источники проверяющего: archive.org (Чаффер, с. 581: «1848—99. Mark printed in green on pieces before firing»; с. 580 — «after 1833»), collections.vam.ac.uk (ваза «S.49», блюдце «S.59»). Расхождение по началу (1833, 1845 или 1848) — medium и приблизительная дата оставлены.",
       "outside_active_years": null
     },
     {
@@ -1382,7 +1490,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сверено по Шаваньяку, Чафферу и Бёртону–Хобсону (archive.org): начало 1848, красный цвет, назначение для декора совпадают; конец 1851 у Чаффера против 1852 у двух других. Музейного предмета не нашёл, поэтому medium.",
+      "verification": "Независимая проверка годов (2026-12-08): 1848–1851/1852; источники проверяющего: archive.org (Чаффер: 1848–1851; Бёртон–Хобсон: «Second Republic 1848-52»). Совпало; новых сайтов нет, medium оставлен.",
       "outside_active_years": null
     },
     {
@@ -1473,7 +1581,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сверено: Шаваньяк, Чаффер, Бёртон–Хобсон (archive.org) — 1852/1854–1870; V&A — блюдце 1860, тарелки 1856 и 1870 с коронованным N и годом. Расхождение только в начале вензеля (1852 переходные марки, вензель с 1854).",
+      "verification": "Независимая проверка годов (2026-12-08): 1852–1870; источники проверяющего: archive.org (Чаффер, Бёртон–Хобсон: 1852-4 и 1854-70), collections.vam.ac.uk (чашка 1858 и тарелка 1870 с коронованным N «Doré à Sèvres»). Совпало.",
       "outside_active_years": null
     },
     {
@@ -1544,10 +1652,18 @@
             "dating"
           ],
           "quote": "'RF [in monogram] Doré à Sèvres 84'"
+        },
+        {
+          "source": "vam_vase_1880",
+          "locator": "Marks",
+          "supports": [
+            "years"
+          ],
+          "quote": "'Décoré a Sèvres 80 / RF'"
         }
       ],
       "clues": [],
-      "verification": "Сверено: Шаваньяк (1906) и Чаффер (1912) на archive.org — красные марки с 1871; V&A — вазы 1875 и 1883/1884 с монограммой RF и годом. Расхождений нет; верхняя граница ограничена датой изданий.",
+      "verification": "Независимая проверка годов (2026-12-08): 1871–1899 с годом, без года — 1890–1904; источники проверяющего: archive.org (Чаффер, с. 581), collections.vam.ac.uk (ваза 1880 «Décoré a Sèvres 80 / RF»). Совпало с 1871–1904 сборщика.",
       "outside_active_years": null
     },
     {
@@ -1605,7 +1721,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сверено: Шаваньяк (1906) и Чаффер (1912) на archive.org — 1900–1904, зелёная, под глазурью; V&A — бисквит 1904 с этой маркой. Позднее употребление не проверено (сайт мануфактуры на обслуживании), поэтому medium.",
+      "verification": "Независимая проверка годов (2026-12-08): 1900–1904; источники проверяющего: archive.org (Чаффер: «1900—4. Mark in green to indicate year of manufacture», Бёртон–Хобсон: «1900 in green»). Совпало; верхняя граница ограничена датой книг, medium оставлен.",
       "outside_active_years": null
     }
   ],
