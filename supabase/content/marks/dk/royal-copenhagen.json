@@ -362,6 +362,46 @@
       "url": "https://dphtrading.com/customer-service/quality/age-determine-of-royal-copenhagen",
       "kind": "web",
       "reliability": "secondary"
+    },
+    {
+      "key": "oldstuff_rc",
+      "title": "Royal Copenhagen marks",
+      "author": null,
+      "year": null,
+      "publisher": "theoldstuff.com",
+      "url": "https://www.theoldstuff.com/en/porcelain-marks/category/65-royal-copenhagen-marks",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "vam_o167297",
+      "title": "Vase «Strandtidsel», Royal Copenhagen, 1896 (O167297)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O167297/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o167419",
+      "title": "Vase with crystalline glaze, Royal Copenhagen, ca. 1907 (O167419)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O167419/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o167718",
+      "title": "Figure of a sitting girl, Arno Malinowski, Royal Copenhagen, 1931 (O167718)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O167718/",
+      "kind": "museum",
+      "reliability": "authoritative"
     }
   ],
   "marks": [
@@ -460,7 +500,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сверено: Хейден 1918 (Gutenberg) и Lex — знак с 1775 года; Чафферс 1912 и Бёртон 1909 (archive.org) — синие три волны, твёрдый фарфор с 1772; V&A O307150 (ок. 1780) и O278507 (ок. 1820) — волны под глазурью. Начало совпадает (1775, с оговоркой Чафферса/Бёртона о 1772), конец периода — вывод из таблицы фабрики о зелёных коронах с 1889 года.",
+      "verification": "Независимая проверка годов (2026-12-08): 1775 — без верхней границы; источники проверяющего: archive.org (Хейден 1918, Чафферс 1912), collections.vam.ac.uk, dphtrading.com. Совпало начало 1775; конец 1889 — условный (волны от руки ставятся и позже), достоверность оставлена средней.",
       "outside_active_years": null
     },
     {
@@ -508,7 +548,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сверено: таблица фабрики (royalcopenhagen.com) — 1870–1890; DPH — «Approximately 1870-1890», та же формулировка, вероятно по таблице фабрики. Музейного подтверждения не найдено.",
+      "verification": "Независимая проверка годов (2026-12-08): около 1870–1890; источники проверяющего: dphtrading.com. Совпало, но второго независимого источника нет (DPH повторяет таблицу фабрики).",
       "outside_active_years": null
     },
     {
@@ -559,7 +599,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сверено: таблица фабрики — 1887–1892, фиолетовый или красный поверх глазури; DPH — то же. Музейного предмета с этой маркой не найдено.",
+      "verification": "Независимая проверка годов (2026-12-08): 1887–1892; источники проверяющего: dphtrading.com. Совпало; другого источника не нашёл.",
       "outside_active_years": null
     },
     {
@@ -610,7 +650,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сверено: таблица фабрики и DPH — 1892, экспорт по просьбе из США; независимого (музейного) подтверждения нет.",
+      "verification": "Независимая проверка годов (2026-12-08): с 1892 (конец не указан); источники проверяющего: dphtrading.com. Совпало начало; другого источника не нашёл.",
       "outside_active_years": null
     },
     {
@@ -691,10 +731,18 @@
             "years"
           ],
           "quote": "Crown and ROYAL COPENHAGEN stamp in green under the glazing together with a blue waves trademark."
+        },
+        {
+          "source": "hayden1918",
+          "locator": "с. 262, «The Modern Renaissance», марки фабрики (то же — скан archive.org chatsonroyalcope00haydrich, page/n269)",
+          "supports": [
+            "years"
+          ],
+          "quote": "The use of this mark is from the year 1889, on many examples for the English and American markets."
         }
       ],
       "clues": [],
-      "verification": "Сверено: таблица фабрики (1889–1922) и предметы V&A с этой маркой, датированные ок. 1900, ок. 1902 и ок. 1920 — совпадают; Грессе 1919 рисует знак в группе с 1885 года. Начало 1889 подтверждает только фабрика (и DPH вслед за ней).",
+      "verification": "Независимая проверка годов (2026-12-08): 1889–около 1922; источники проверяющего: archive.org (Хейден 1918, с. 262), collections.vam.ac.uk, dphtrading.com. Совпало: Хейден прямо называет 1889 год.",
       "outside_active_years": null
     },
     {
@@ -721,7 +769,7 @@
       "dating_ru": "Корона с «DANMARK» по-датски указывает на 1894–1900 годы. В эти же годы шла и марка с «ROYAL COPENHAGEN», поэтому датская надпись сужает датировку точнее: такой предмет сделан в последние годы XIX века.",
       "fakes_ru": null,
       "confusions_ru": "Не путать с маркой 1923 года, где под короной — «DENMARK» по-английски.",
-      "notes_ru": "Таблица фабрики: «1894-1900 Krone og DANMARK stempel i grøn under glaseringen, blåt bølgemærke»; DPH — то же. V&A O167282 (тарелка ок. 1894–1895): «'DANMARK' and a crown», «Printed in green»; V&A O167292 (ваза, форма 1896, изготовление 1898–1900): «A crown / 'DANMARK'», зелёным. Грессе (1919) — № 33 в группе «1885 bis jetzt».",
+      "notes_ru": "Таблица фабрики: «1894-1900 Krone og DANMARK stempel i grøn under glaseringen, blåt bølgemærke»; DPH — то же. V&A O167282 (тарелка ок. 1894–1895): «'DANMARK' and a crown», «Printed in green»; V&A O167292 (ваза, форма 1896, изготовление 1898–1900): «A crown / 'DANMARK'», зелёным. Грессе (1919) — № 33 в группе «1885 bis jetzt». V&A датирует вазу с короной и «DANMARK» (O167419) около 1907 года — марка, по-видимому, применялась и после 1900-го.",
       "sort_order": 60,
       "sources": [
         {
@@ -774,10 +822,34 @@
             "years"
           ],
           "quote": "Stamp in green under the glazing. Crown and DANMARK together with blue waves."
+        },
+        {
+          "source": "oldstuff_rc",
+          "locator": "марка «Danmark mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "1894 - 1900 DANMARK Royal Copenhagen mark."
+        },
+        {
+          "source": "vam_o167297",
+          "locator": "Marks and inscriptions (ваза 1896)",
+          "supports": [
+            "years"
+          ],
+          "quote": "A crown / 'DANMARK'"
+        },
+        {
+          "source": "vam_o167419",
+          "locator": "Marks and inscriptions (ваза около 1907)",
+          "supports": [
+            "years"
+          ],
+          "quote": "'DANMARK' and a crown"
         }
       ],
       "clues": [],
-      "verification": "Сверено: таблица фабрики (1894–1900) и два предмета V&A, датированные ок. 1894–1895 и 1898–1900, — совпадают; DPH повторяет таблицу фабрики.",
+      "verification": "Независимая проверка годов (2026-12-08): 1894–1900; источники проверяющего: dphtrading.com, theoldstuff.com, collections.vam.ac.uk. Совпало; но V&A датирует вазу O167419 с этой маркой около 1907 — марка, видимо, встречается и после 1900.",
       "outside_active_years": null
     },
     {
@@ -831,10 +903,18 @@
             "years"
           ],
           "quote": "Handpainted trademark in blue under the glazing. Used for Juliane Marie porcelain (original on re-productions of 1800's-models)."
+        },
+        {
+          "source": "hayden1918",
+          "locator": "с. 262, «The Modern Renaissance», марки фабрики (то же — скан archive.org chatsonroyalcope00haydrich, page/n269)",
+          "supports": [
+            "years"
+          ],
+          "quote": "These marks of the crown and the three lines, in blue, are used on all copies of the old models of the overglaze Müller period."
         }
       ],
       "clues": [],
-      "verification": "Сверено: таблица фабрики — с 1905, повторения моделей XVIII века; DPH — тот же год, но «1800's-models» (расхождение в веке); Грессе 1919 — знак существовал до 1919 года.",
+      "verification": "Независимая проверка годов (2026-12-08): с 1905; источники проверяющего: dphtrading.com, archive.org (Хейден 1918, с. 262). Совпало: Хейден в 1918 году описывает корону с волнами синим на повторениях моделей Мюллера как действующую марку; год 1905 — только у DPH и фабрики.",
       "outside_active_years": null
     },
     {
@@ -885,7 +965,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сверено: таблица фабрики и DPH — 1923; конечная дата нигде не названа, музейного подтверждения не найдено.",
+      "verification": "Независимая проверка годов (2026-12-08): с 1923; источники проверяющего: dphtrading.com. Совпало; другого источника не нашёл.",
       "outside_active_years": null
     },
     {
@@ -940,10 +1020,18 @@
             "years"
           ],
           "quote": "Figure 'Suzannah', porcelain, the original modelled by Arno Malinowski, manufactured by Royal Copenhagen, Denmark, 1924."
+        },
+        {
+          "source": "vam_o167718",
+          "locator": "Marks and inscriptions (фигура 1931)",
+          "supports": [
+            "years"
+          ],
+          "quote": "‘ROYAL COPENHAGEN DENMARK’ around a crown"
         }
       ],
       "clues": [],
-      "verification": "Сверено: таблица фабрики (1923–1934) и V&A O167641 (1924, тот же штамп зелёным) — совпадают.",
+      "verification": "Независимая проверка годов (2026-12-08): 1923–1934; источники проверяющего: dphtrading.com, collections.vam.ac.uk (O167641 — 1924, O167718 — 1931). Совпало.",
       "outside_active_years": null
     },
     {
@@ -964,7 +1052,7 @@
       "year_to": 1949,
       "is_approximate": false,
       "period_text": "1935 — 1949",
-      "confidence": "medium",
+      "confidence": "high",
       "placement_ru": "На дне: зелёный печатный штамп под глазурью с маленькой отметкой над одной из букв; ниже — синие волны.",
       "description_ru": "Тот же зелёный штамп с короной и надписью «ROYAL COPENHAGEN DENMARK», но над одной буквой стоит маленькая точка или чёрточка — год изготовления. По таблице фабрики отметка идёт по буквам слова «ROYAL»: над «R» — 1935, над «O» — 1936, над «Y» — 1937, над «A» — 1938, над «L» — 1939; затем по буквам «COPENHAGEN»: над «C» — 1940 и далее до «N» — 1949. Так каждая буква верхней части надписи означает один год. Отметка крошечная и печатается тем же зелёным, поэтому её легко принять за дефект штампа.",
       "dating_ru": "Найдите букву, над которой стоит точка, и сверьте с таблицей фабрики: R–O–Y–A–L — 1935–1939, C–O–P–E–N–H–A–G–E–N — 1940–1949. Если точка под буквой, это уже следующий период (1950–1984).",
@@ -999,10 +1087,18 @@
             "description"
           ],
           "quote": "Since 1935 Royal Copenhagen have added a small line in the trademark on almost every single piece of porcelain."
+        },
+        {
+          "source": "oldstuff_rc",
+          "locator": "марка «1944 Royal Copenhagen mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "1944 Royal Copenhagen Denmark mark (a bar above N in COPENHAGEN)."
         }
       ],
       "clues": [],
-      "verification": "Сверено: таблица фабрики — 1935–1949, точка над буквой; DPH — с 1935 года, «small line», к 1949 году отметка дошла до «N». Музейного подтверждения ключа не найдено.",
+      "verification": "Независимая проверка годов (2026-12-08): 1935–1949; источники проверяющего: dphtrading.com, theoldstuff.com (марка 1944 с чертой над «N»). Совпало: таблица фабрики и два вторичных сайта согласны — достоверность повышена до высокой.",
       "outside_active_years": null
     },
     {
@@ -1023,13 +1119,13 @@
       "year_to": 1984,
       "is_approximate": false,
       "period_text": "1950 — 1984",
-      "confidence": "medium",
+      "confidence": "high",
       "placement_ru": "На дне: зелёный печатный штамп под глазурью с маленькой отметкой под одной из букв; ниже — синие волны с номером живописца.",
       "description_ru": "Зелёный штамп с короной и надписью «ROYAL COPENHAGEN DENMARK», у которого годовая отметка — точка или чёрточка — стоит под буквой. Ключ по таблице фабрики: под буквами «ROYAL» — 1950–1954, под буквами «DENMARK» — 1955–1961, под буквами «COPENHAGEN» — 1962–1983; с конца 1960-х одна буква означает уже несколько лет (под «G» — 1969–1973, под «E» — 1974–1978, под последним «N» — 1979–1983). В остальном рисунок штампа тот же, что и в 1923–1949 годах.",
       "dating_ru": "Найдите букву с точкой снизу: R–O–Y–A–L — 1950–1954, D–E–N–M–A–R–K — 1955–1961, C–O–P–E–N–H–A — 1962–1968, затем G — 1969–1973, E — 1974–1978, N — 1979–1983. После 1984 года система снова меняется.",
       "fakes_ru": null,
       "confusions_ru": "У одной и той же буквы отметка сверху и снизу даёт разные годы (R сверху — 1935, снизу — 1950).",
-      "notes_ru": "Таблица фабрики: «1950-1984 Prik under et udvalgt bogstav i ROYAL, COPENHAGEN eller DENMARK» с ключом; последняя строка ключа — 1979–1983, а заголовок периода — до 1984. DPH: с 1950 года отметка ставится под буквами: под «N» в DENMARK — 1957, под «G» в COPENHAGEN — 1969–1974. У DPH период под «G» — 1969–1974, у фабрики — 1969–1973. Снимок с Commons (рождественская тарелка 1958 года) описан как штамп с подчёркнутой «M» — это совпадает с ключом фабрики (M в DENMARK — 1958).",
+      "notes_ru": "Таблица фабрики: «1950-1984 Prik under et udvalgt bogstav i ROYAL, COPENHAGEN eller DENMARK» с ключом; последняя строка ключа — 1979–1983, а заголовок периода — до 1984. DPH: с 1950 года отметка ставится под буквами: под «N» в DENMARK — 1957, под «G» в COPENHAGEN — 1969–1974. У DPH период под «G» — 1969–1974, у фабрики — 1969–1973. Снимок с Commons (рождественская тарелка 1958 года) описан как штамп с подчёркнутой «M» — это совпадает с ключом фабрики (M в DENMARK — 1958). В ключе букв источники расходятся: отметка 1950 года у DPH — под «R», у theoldstuff — под второй «E» в COPENHAGEN.",
       "sort_order": 110,
       "sources": [
         {
@@ -1066,10 +1162,18 @@
             "dating"
           ],
           "quote": "When the line is below the G in COPENHAGEN we have the period 1969-1974."
+        },
+        {
+          "source": "oldstuff_rc",
+          "locator": "марка «1980s Royal Copenhagen mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "1980 - 1984 Royal Copenhagen Denmark mark (a bar below second N in COPENHAGEN)."
         }
       ],
       "clues": [],
-      "verification": "Сверено: таблица фабрики (1950–1984, ключ букв) и DPH (с 1950 под буквами) — совпадают, кроме границы под «G» (1969–1973 у фабрики, 1969–1974 у DPH).",
+      "verification": "Независимая проверка годов (2026-12-08): 1950–1984; источники проверяющего: dphtrading.com, theoldstuff.com (марки 1950, 1957, 1962, 1980–1984 с отметкой под буквой). Совпало по годам — повышено до высокой; в ключе букв источники расходятся (1950 — под «R» у DPH, под второй «E» у theoldstuff).",
       "outside_active_years": null
     },
     {
@@ -1090,7 +1194,7 @@
       "year_to": null,
       "is_approximate": false,
       "period_text": "с 1985 года",
-      "confidence": "medium",
+      "confidence": "high",
       "placement_ru": "На дне: зелёный печатный штамп с короной, ниже — синие волны.",
       "description_ru": "С 1985 года — в год, когда фабрика официально приняла датское имя Royal Copenhagen, — годовая отметка ставится уже над парой букв, а сами отметки обозначают пятилетние или семилетние периоды. По таблице фабрики: «RO» — 1985–1991, «RY» — 1992–1999, «RA» — 2000–2004, «RL» — 2005–2009, «RC» — 2010–2014, затем снова «RO» — 2015–2019, «RP» — 2020–2024, «RE» — 2025–2029. Рисунок штампа с короной и волнами остаётся прежним; меняется только число и положение крошечных отметок. Такие вещи относятся к современному производству.",
       "dating_ru": "Две отметки над буквами указывают на производство после 1985 года; пару букв сверяют с таблицей фабрики. Пара «RO» встречается дважды (1985–1991 и 2015–2019), поэтому её различают по другим признакам — форме штампа, модели, номерам.",
@@ -1133,10 +1237,18 @@
             "years"
           ],
           "quote": "I 1985 ændrede fabrikken sit danske navn til Royal Copenhagen."
+        },
+        {
+          "source": "oldstuff_rc",
+          "locator": "марка «1985 - 1991 Royal Copenhagen mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Royal Copenhagen 1985 - 1991 mark (bars over R and O in ROYAL)."
         }
       ],
       "clues": [],
-      "verification": "Сверено: таблица фабрики и DPH — с 1985 года две отметки; Lex — переименование в 1985 году.",
+      "verification": "Независимая проверка годов (2026-12-08): с 1985; источники проверяющего: dphtrading.com, theoldstuff.com (1985–1991 — черты над «R» и «O»). Совпало — повышено до высокой.",
       "outside_active_years": null
     }
   ],

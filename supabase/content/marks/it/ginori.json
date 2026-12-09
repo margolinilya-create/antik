@@ -270,6 +270,16 @@
       "url": "https://www.theoldstuff.com/en/porcelain-marks/category/466-ginori-marks",
       "kind": "web",
       "reliability": "secondary"
+    },
+    {
+      "key": "bbcc_er_230391",
+      "title": "Brocca, manifattura Ginori, Doccia, 1890–1920 (scheda catalogo n. 230391)",
+      "author": null,
+      "year": null,
+      "publisher": "Regione Emilia-Romagna, Catalogo del patrimonio culturale",
+      "url": "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/230391",
+      "kind": "archive",
+      "reliability": "authoritative"
     }
   ],
   "marks": [
@@ -395,9 +405,17 @@
             "years"
           ],
           "quote": "A six-pointed star"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "марка «Star mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Ginori Doccia star mark used 1737 - 1860"
         }
       ],
-      "verification": "Годы — только у Музея Джинори (1800–1860); V&A и Уффици дают датированные вещи 1808–1830 внутри интервала, но V&A есть и вещи late 18th c. и ca. 1862 со звездой — границы условные, средняя."
+      "verification": "Независимая проверка годов (2026-12-08): около 1800–1860; источники проверяющего: collections.vam.ac.uk (1808–1815, около 1862), theoldstuff.com (1737–1860), archive.org (Чафферс, с. 433). Совпал конец 1860; начало у theoldstuff раньше (1737) — средняя."
     },
     {
       "inscription_text": null,
@@ -453,7 +471,7 @@
           "quote": "These marks, a mullet and double triangle, or a modification of the preceding, are in blue or gold on superior quality of porcelain."
         }
       ],
-      "verification": "Годы — по одному источнику (Музей Джинори, «first half of the 19th century»); Чафферс описывает варианты звезды без годов."
+      "verification": "Независимая проверка годов (2026-12-08): не нашёл отдельного источника для звезды со штриховкой."
     },
     {
       "inscription_text": "GINORI",
@@ -517,7 +535,7 @@
           "quote": "s.p. at first h.p. afterwards"
         }
       ],
-      "verification": "Музей: первая половина XIX в.; V&A: ваза 1862 г. с тем же оттиском — источники расходятся по верхней границе; низкая."
+      "verification": "Независимая проверка годов (2026-12-08): XIX век; источники проверяющего: archive.org (Чафферс, с. 434 — «сравнительно поздняя продукция»), collections.vam.ac.uk (ваза 1862). Совпало с верхней границей сборщика; точных границ нет."
     },
     {
       "inscription_text": "Manifattura / Ginori",
@@ -558,7 +576,7 @@
           "quote": "Red stamp 'Manifattura/Ginori' within an oval with a star in the center, circa 1865-1880, Manifattura di Doccia"
         }
       ],
-      "verification": "Годы — только у Музея Джинори (около 1865–1880); второго источника с датами не найдено."
+      "verification": "Независимая проверка годов (2026-12-08): не нашёл источника вне сайта Музея Джинори."
     },
     {
       "inscription_text": "MANIF.RA GINORI / a DOCCIA / PRESSO FIRENZE",
@@ -606,7 +624,7 @@
           "quote": "Paolo Lorenzini"
         }
       ],
-      "verification": "Годы — только у Музея Джинори (около 1870–1890); второго источника с датами не найдено."
+      "verification": "Независимая проверка годов (2026-12-08): не нашёл источника вне сайта Музея Джинори (у V&A надпись «Ginori manufactory at Doccia» около 1870 года — без описания овала)."
     },
     {
       "inscription_text": "N",
@@ -648,7 +666,7 @@
         },
         {
           "source": "chaffers",
-          "locator": "с. 1039, раздел «Imitations of Capo di Monte» (лист скана page/n1078)",
+          "locator": "с. 1039, раздел «Imitations of Capo di Monte» (лист скана page/n1080)",
           "supports": [
             "description",
             "fakes"
@@ -657,7 +675,7 @@
         },
         {
           "source": "chaffers",
-          "locator": "с. 1040 (лист скана page/n1079)",
+          "locator": "с. 1040 (лист скана page/n1081)",
           "supports": [
             "description",
             "dating"
@@ -699,7 +717,7 @@
           "quote": "N crown Ginori Doccia 1850 - 1903 mark"
         }
       ],
-      "verification": "Музей: около 1867–1950; theoldstuff: 1850–1903; V&A: вещь 1880–1890 (марка, возможно, поздняя); Чафферс без годов — расходятся, низкая."
+      "verification": "Независимая проверка годов (2026-12-08): около 1850–1903 (theoldstuff), предмет около 1880–1890 (V&A), Чафферс 1912 — как действующая; источники проверяющего: theoldstuff.com, collections.vam.ac.uk, archive.org. Расхождения по границам — оставлено низкой. Ссылки на листы Чафферса исправлены: с. 1039–1040 — page/n1080 и n1081."
     },
     {
       "inscription_text": "G",
@@ -740,7 +758,7 @@
           "quote": "G' surmounted by a crown, painted in blue under glaze, 1880-1900, Manifattura di Doccia"
         }
       ],
-      "verification": "Годы — только у Музея Джинори (1880–1900); вторичные сайты дают иные, более ранние даты без источников."
+      "verification": "Независимая проверка годов (2026-12-08): не нашёл источника вне сайта Музея Джинори."
     },
     {
       "inscription_text": "G",
@@ -778,7 +796,7 @@
           "quote": "'G' inside a diamond, impressed in the paste, 1870-1890, Manifattura di Doccia"
         }
       ],
-      "verification": "Годы — только у Музея Джинори (1870–1890); второго источника не найдено."
+      "verification": "Независимая проверка годов (2026-12-08): не нашёл источника вне сайта Музея Джинори."
     },
     {
       "inscription_text": "Ginori",
@@ -852,9 +870,17 @@
             "description"
           ],
           "quote": "GINORI"
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "марка «Ginori mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Ginori crown mark used after 1860"
         }
       ],
-      "verification": "Музей: около 1875–1930; V&A: вещи с короной и кодом 1870–1877 — согласуются с небольшим сдвигом начала; одна авторитетная датировка диапазона — средняя."
+      "verification": "Независимая проверка годов (2026-12-08): после 1860 (theoldstuff), V&A — 1870–1877; источники проверяющего: theoldstuff.com, collections.vam.ac.uk. Совпало по началу; конец 1930 — только у музея."
     },
     {
       "inscription_text": "GINORI",
@@ -862,7 +888,7 @@
       "inscription_translit": "Джинори",
       "fakes_ru": null,
       "confusions_ru": null,
-      "notes_ru": null,
+      "notes_ru": "Каталог культурных ценностей Эмилии-Романьи (карточка 230391) датирует кувшин с зелёным линейным штампом «GINORI» 1890–1920 годами и ссылается на прейскуранты начала XX века из архива Музея Джинори.",
       "clues": [],
       "outside_active_years": null,
       "slug": "ginori-zelenyy-ili-chernyy-shtamp",
@@ -879,7 +905,7 @@
       "year_to": 1923,
       "is_approximate": true,
       "period_text": "около 1890–1923",
-      "confidence": "medium",
+      "confidence": "high",
       "placement_ru": "На дне, печатным штампом поверх глазури; иногда рядом прописная буква.",
       "description_ru": "Слово «GINORI» прописными буквами, отпечатанное зелёной или чёрной краской; иногда рядом стоит отдельная прописная буква. Это простая печатная марка рубежа XIX–XX веков: ни звезды, ни короны, ни названия места. Она переживает слияние 1896 года — имя «Ginori» осталось торговой маркой новой компании Richard-Ginori — и уходит в начале 1920-х, когда фабрика вводит зелёный штамп «RICHARD-GINORI» с тремя звёздами. По цвету этот знак легко отличить от красных овалов 1865–1890 годов.",
       "dating_ru": "Зелёное или чёрное «GINORI» без короны и без слова «Richard» указывает на 1890-е — начало 1920-х годов.",
@@ -893,9 +919,17 @@
             "description"
           ],
           "quote": "Stamp in green or black 'GINORI' sometimes accompanied by a capital letter, circa 1890-1923, Manifattura di Doccia"
+        },
+        {
+          "source": "bbcc_er_230391",
+          "locator": "поля DTSI–DTSF (1890–1920) и STMD",
+          "supports": [
+            "years"
+          ],
+          "quote": "timbro lineare in verde \"GINORI\""
         }
       ],
-      "verification": "Годы — только у Музея Джинори (около 1890–1923)."
+      "verification": "Независимая проверка годов (2026-12-08): 1890–1920; источники проверяющего: bbcc.regione.emilia-romagna.it (каталог культурных ценностей, кувшин 1890–1920 с зелёным штампом «GINORI»). Совпало с музеем — повышено до высокой."
     },
     {
       "inscription_text": "Richard-Ginori",
@@ -944,7 +978,7 @@
           "quote": "The mark “ Richard Ginori,” in gold, is only applied to the porcelain decorated at the works."
         }
       ],
-      "verification": "Годы — только у Музея Джинори (около 1900–1950); Чафферс (1912) подтверждает существование надписи «Richard Ginori», без годов."
+      "verification": "Независимая проверка годов (2026-12-08): не нашёл источника вне сайта Музея Джинори."
     },
     {
       "inscription_text": "SCRG",
@@ -993,7 +1027,7 @@
           "quote": "From an artistic point of view, the merger with Richard meant the advent of"
         }
       ],
-      "verification": "Дата — только у Музея Джинори (около 1902)."
+      "verification": "Независимая проверка годов (2026-12-08): не нашёл источника вне сайта Музея Джинори."
     },
     {
       "inscription_text": "RICHARD-GINORI",
@@ -1058,7 +1092,7 @@
           "quote": "quartered with the Ginori arms (three stars argent on a bend or)"
         }
       ],
-      "verification": "Годы — только у Музея Джинори (около 1924–1950)."
+      "verification": "Независимая проверка годов (2026-12-08): около 1930–1950 — только косвенно: каталог Эмилии-Романьи (чашка 1930–1950 с зелёной надписью «Richard-Ginori», без описания звёзд); достоверность прежняя."
     },
     {
       "inscription_text": "Richard-Ginori / Pittoria di Doccia; Gio Ponti",
@@ -1084,7 +1118,7 @@
       "year_to": 1935,
       "is_approximate": true,
       "period_text": "около 1924–1935",
-      "confidence": "medium",
+      "confidence": "high",
       "placement_ru": "На дне: зелёный штамп с тремя звёздами, рядом золотой картуш мастерской и подпись «Gio Ponti»; часто год росписи.",
       "description_ru": "Комбинация знаков на фарфоре, сделанном по рисункам архитектора Джо Понти, художественного руководителя Richard-Ginori в 1923–1933 годах, и расписанном в живописной мастерской фабрики в Дочча (Pittoria di Doccia). На дне — зелёный штамп «RICHARD-GINORI» с тремя звёздами, золотой картуш с надписью «Richard-Ginori / Pittoria di Doccia» и подпись «Gio Ponti»; часто стоит и год. На вазе 1927 года в V&A надписи читаются как «Richard Ginori / Pittoria / Doccia / 1927», «Ginori / 27» и «Gio Ponti / 1927». Это знак художественной, а не серийной продукции; период Понти музей называет одним из самых славных в истории фабрики.",
       "dating_ru": "Картуш «Pittoria di Doccia» с подписью Понти указывает на 1924–1935 годы; год росписи обычно написан рядом и даёт точную дату.",
@@ -1116,9 +1150,17 @@
             "years"
           ],
           "quote": "Stylistically, the Ponti decade (1923-1933) is one of the most glorious periods for Richard-Ginori."
+        },
+        {
+          "source": "theoldstuff",
+          "locator": "марка «Doccia mark»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Richard - Ginori Pittoria di Doccia ca. 1920s - 1930s mark"
         }
       ],
-      "verification": "Диапазон — у Музея Джинори (около 1924–1935); ваза V&A 1927 г. с теми же надписями лежит внутри; одна датировка диапазона — средняя."
+      "verification": "Независимая проверка годов (2026-12-08): 1923–1930-е; источники проверяющего: collections.vam.ac.uk (ваза 1927), theoldstuff.com («ca. 1920s - 1930s»). Совпало — повышено до высокой."
     },
     {
       "inscription_text": "Richard-Ginori",
@@ -1168,7 +1210,7 @@
           "quote": "A new, ultra-modern plant was also established in 1950 in the Sesto Fiorentino plain"
         }
       ],
-      "verification": "Годы — только у Музея Джинори (около 1950–2000)."
+      "verification": "Независимая проверка годов (2026-12-08): вторая половина XX века (theoldstuff, для марки «Richard Ginori Italy»); источники проверяющего: theoldstuff.com. В целом совпало, точных границ нет."
     }
   ],
   "commons_candidates": []
