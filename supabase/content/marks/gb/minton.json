@@ -494,6 +494,56 @@
       "url": "https://collections.vam.ac.uk/item/O169135/",
       "kind": "museum",
       "reliability": "authoritative"
+    },
+    {
+      "key": "burton_hobson",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "W. Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan, London (скан Internet Archive)",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "va_O278085",
+      "title": "Tile, Minton, ca. 1880 (V&A O278085)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O278085/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "va_O151161",
+      "title": "Soup plate, Minton, ca. 1840 (V&A O151161)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O151161/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "va_O150866",
+      "title": "Plate, Minton, 1880 (V&A O150866)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O150866/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "va_O80298",
+      "title": "Plate, Minton, 1875 (V&A O80298)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O80298/",
+      "kind": "museum",
+      "reliability": "authoritative"
     }
   ],
   "marks": [
@@ -585,7 +635,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сборщик: начало около 1805 — thepotteries.org и предметы V&A (ca. 1808); конец 1816 — только thepotteries.org, предметы V&A ca. 1815–1816 в пределах. antique-marks.com — «1805 to 1806» (вероятно, опечатка). Чаффер — перерыв в фарфоре 1811–1821.",
+      "verification": "Независимая проверка годов (2026-12-08): c.1805–1816; источники проверяющего: thepotteries.org, archive.org (Чафферс — без лет). Совпало; независимого второго сайта по годам нет — достоверность прежняя.",
       "outside_active_years": null
     },
     {
@@ -642,7 +692,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сборщик: 1820-е — thepotteries.org и antique-marks.com (вторичные, второй повторяет первый); Чаффер — факт употребления без дат. Музейного предмета с датой не найдено.",
+      "verification": "Независимая проверка годов (2026-12-08): 1820-е; источники проверяющего: thepotteries.org, archive.org (Чафферс — без лет). Совпало; достоверность прежняя (низкая).",
       "outside_active_years": null
     },
     {
@@ -703,10 +753,18 @@
             "description"
           ],
           "quote": "are marked underneath with a violet scroll enclosing a number in red, and below “ M. & B. Felspar Porcelain.”"
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 99, Staffordshire",
+          "supports": [
+            "years"
+          ],
+          "quote": "Minton and Boyle 1836-42 imp."
         }
       ],
       "clues": [],
-      "verification": "Сборщик: 1836–1841 — thepotteries.org (две страницы) и V&A согласны; Чаффер и Бёртон с Хобсоном — до 1842.",
+      "verification": "Независимая проверка годов (2026-12-08): 1836–1841/42; источники проверяющего: archive.org (Бёртон и Хобсон), thepotteries.org, collections.vam.ac.uk (O307285 — 1836–1841). Совпало.",
       "outside_active_years": null
     },
     {
@@ -763,7 +821,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сборщик: thepotteries.org — c.1830–60; Чаффер — 1845–1861; V&A — ca. 1850 (внутри обоих диапазонов). Источники расходятся по началу.",
+      "verification": "Независимая проверка годов (2026-12-08): 1845–1861 (Чафферс со слов фирмы) / c.1830–1860 (thepotteries.org); источники проверяющего: archive.org, thepotteries.org, collections.vam.ac.uk (O151102 — ca. 1850). Расхождение по началу то же, что у сборщика — достоверность прежняя (низкая).",
       "outside_active_years": null
     },
     {
@@ -841,7 +899,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сборщик: 1841–1873 — thepotteries.org и antique-marks.com; thepotteries.org (Minton & Co) — 1849–1878; V&A — печать «M & Co.» на изделиях 1883 и 1909 годов по узору 1869 года.",
+      "verification": "Независимая проверка годов (2026-12-08): 1841–1873; источники проверяющего: thepotteries.org, collections.vam.ac.uk (O281661 — «M & Co.» под ромбом 1869 на тарелке 1883 года). Совпало; на зарегистрированных узорах инициалы держались и после 1873 года — достоверность прежняя.",
       "outside_active_years": null
     },
     {
@@ -913,7 +971,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сборщик: только V&A (1840–1868, c.1842; но и 1880 для того же текста); раздел 1868 — Чаффер. Источники по верхней границе расходятся.",
+      "verification": "Независимая проверка годов (2026-12-08): около 1845–1868 (вывод: предметы V&A O277753 — 1847/1850 и O172318 — ca. 1850; Чафферс — раздел с Minton, Hollins & Co. в 1868); источники проверяющего: collections.vam.ac.uk, archive.org. Совпало с границами сборщика в пределах условных; прямой таблицы лет нет — достоверность прежняя (низкая).",
       "outside_active_years": null
     },
     {
@@ -931,13 +989,13 @@
       "year_to": 1870,
       "is_approximate": true,
       "period_text": "около 1845 — 1870",
-      "confidence": "low",
+      "confidence": "medium",
       "placement_ru": "На дне фарфора — нарисован или напечатан; на париане — процарапан или в рельефе на налепной табличке.",
       "description_ru": "Маленький геральдический «горностай» — знак горностаевого хвостика, как на горностаевом меху в гербах. Его рисовали или печатали на тонком фарфоре, иногда золотом и красками, а на бисквитных и парианных фигурах процарапывали или помещали в рельеф. Встречается вариант, где горностаевых крапинок три, а над ними корона и имя «Minton». Знак не содержит имени фирмы, поэтому сам по себе неопытному глазу ничего не говорит.",
       "dating_ru": "Знак указывает на середину XIX века. Самые ранние датированные примеры в V&A — фигура около 1846 года, парианная статуэтка 1847 года и тарелка 1848 года; Чаффер говорит об употреблении на фарфоре с 1851 года, thepotteries.org — около 1850–1870 годов. Рядом может быть годовой знак Минтона — он точнее.",
       "fakes_ru": null,
       "confusions_ru": null,
-      "notes_ru": "Начало расходится: V&A — предметы 1846–1848 годов; thepotteries.org — c.1850-70 (процарапанный на париане — с около 1845); antique-marks.com — самый ранний известный пример — май 1850 года (по коллекции Годдена), знак особой мягкой глазури; Чаффер — с 1851. Конец около 1870 — только thepotteries.org и antique-marks.com.",
+      "notes_ru": "Начало расходится: V&A — предметы 1846–1848 годов; thepotteries.org — c.1850-70 (процарапанный на париане — с около 1845); antique-marks.com — самый ранний известный пример — май 1850 года (по коллекции Годдена), знак особой мягкой глазури; Чаффер — с 1851. Конец около 1870 — только thepotteries.org и antique-marks.com. Независимая проверка: конец около 1870 года подтверждает и V&A (O151122): печатная марка «Minton» с короной и горностаем — «used from about 1858-70».",
       "sort_order": 70,
       "sources": [
         {
@@ -989,10 +1047,18 @@
             "description"
           ],
           "quote": "'Minton', a crown and three ermine tails"
+        },
+        {
+          "source": "va_O151122",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "years"
+          ],
+          "quote": "'Minton', a crown and three ermine tails printed mark used from about 1858-70"
         }
       ],
       "clues": [],
-      "verification": "Сборщик: начало — V&A 1846/1848, thepotteries.org около 1845 (париан) / 1850, Годден по antique-marks.com — май 1850, Чаффер — 1851; конец 1870 — только вторичные. Расходятся.",
+      "verification": "Независимая проверка годов (2026-12-08): c.1850/1851–1870; источники проверяющего: archive.org (Чафферс — с 1851), thepotteries.org (c.1850–70), collections.vam.ac.uk (O151122 — печатный вариант около 1858–1870). Верхнюю границу теперь подтверждает музей; начало расходится в пределах 1845–1851 — достоверность повышена до средней.",
       "outside_active_years": null
     },
     {
@@ -1016,7 +1082,7 @@
       "dating_ru": "Оттиск без «S» обычно относит предмет к 1862–1872 годам. С 1842 года Минтон оттискивал рядом с именем годовой знак. По Чафферу, ряд начинается восьмилучевой звездой (1842), треугольником (1843) и квадратом (1844), в 1850 году — трилистник, дальше другие фигуры до 1900 года, а с 1901 года — цифры 1, 2, 3… в кружке (1908 — «8» в кружке, как на плитке V&A). Таблицы знаков фирма не публиковала; карточка годовых знаков 1842–1942 хранится в архиве Минтона (SD 1705/MS2613). Полный набор оттисков — буква месяца, знак мастера и годовой знак; год обозначает изготовление сырого изделия, роспись могла быть годом позже. Форма «MINTON» встречается и позже: V&A показывает её с годовыми знаками 1883 и 1909 годов, так что решает годовой знак, а не написание.",
       "fakes_ru": null,
       "confusions_ru": "Плиточная фирма Minton, Hollins & Co. оттискивала полное название, а не одно слово. Годовой символ Минтона нельзя путать с ромбом регистрации: ромб даёт дату регистрации узора.",
-      "notes_ru": "Начало расходится: thepotteries.org — 1862–72, antique-marks.com — с 1862, V&A — «impressed mark for c.1860-72», Чаффер — с 1865. Окончание: thepotteries.org — до 1872, antique-marks.com — «MINTONS» с 1871. Предметы V&A 1883 и 1909 годов несут оттиск «MINTON» без s.",
+      "notes_ru": "Начало расходится: thepotteries.org — 1862–72, antique-marks.com — с 1862, V&A — «impressed mark for c.1860-72», Чаффер — с 1865. Окончание: thepotteries.org — до 1872, antique-marks.com — «MINTONS» с 1871. Предметы V&A 1883 и 1909 годов несут оттиск «MINTON» без s. Независимая проверка: V&A показывает оттиск MINTON без S и на тарелке около 1840 года (O151161), и на тарелке 1880 года (O150866); Чафферс (1912) пишет, что оттиск MINTON — отличительная марка «since 1865».",
       "sort_order": 80,
       "sources": [
         {
@@ -1102,10 +1168,26 @@
             "dating"
           ],
           "quote": "'MINTON' and year mark of 1883, impressed"
+        },
+        {
+          "source": "va_O151161",
+          "locator": "Marks and inscriptions; датировка ca. 1840",
+          "supports": [
+            "years"
+          ],
+          "quote": "'MINTON' impressed"
+        },
+        {
+          "source": "va_O150866",
+          "locator": "Marks and inscriptions; датировка 1880",
+          "supports": [
+            "years"
+          ],
+          "quote": "'MINTON' impressed"
         }
       ],
       "clues": [],
-      "verification": "Сборщик: thepotteries.org 1862–72, V&A c.1860–72, antique-marks.com с 1862 (до 1871); Чаффер — с 1865, регистрация в январе 1872. Годовые знаки 1842/1843/1844/1850 и цифры с 1901 — Чаффер; карточка 1842–1942 — архив Минтона.",
+      "verification": "Независимая проверка годов (2026-12-08): 1862–1872 (thepotteries.org), с 1865 (Чафферс); источники проверяющего: thepotteries.org, archive.org, collections.vam.ac.uk (O151161 — ca. 1840, O150866 — 1880). Расхождения: оттиск встречается и раньше, и позже основного периода — достоверность прежняя.",
       "outside_active_years": null
     },
     {
@@ -1172,10 +1254,18 @@
             "description"
           ],
           "quote": "The device of a globe is printed in gold and in colours. The letters are impressed."
+        },
+        {
+          "source": "va_O278085",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "years"
+          ],
+          "quote": "Globe mark Mark for Minton for 1863-1770"
         }
       ],
       "clues": [],
-      "verification": "Сборщик: thepotteries.org, antique-marks.com и V&A — 1863–1872, согласны.",
+      "verification": "Независимая проверка годов (2026-12-08): 1863–1872; источники проверяющего: thepotteries.org, collections.vam.ac.uk (O278085: «Mark for Minton for 1863-1770» — опечатка вместо 1870). Совпало.",
       "outside_active_years": null
     },
     {
@@ -1251,10 +1341,18 @@
             "dating"
           ],
           "quote": "SD 1705/MS2613 – Minton yearly mark card showing the marks from 1842 – 1942"
+        },
+        {
+          "source": "va_O80298",
+          "locator": "Marks and inscriptions; датировка 1875",
+          "supports": [
+            "years"
+          ],
+          "quote": "'MINTONS' impressed"
         }
       ],
       "clues": [],
-      "verification": "Сборщик: начало — thepotteries.org 1873, antique-marks.com 1871, V&A пример 1876 (и корзинки «MINTONS» ca. 1860 — раньше). Расходятся.",
+      "verification": "Независимая проверка годов (2026-12-08): с 1873; источники проверяющего: thepotteries.org, collections.vam.ac.uk (O80298 — 1875, O281669 — 1885). Начало 1873 против 1871 у сборщика — в пределах условных границ; конец не найден — достоверность прежняя.",
       "outside_active_years": null
     },
     {
@@ -1328,7 +1426,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сборщик: thepotteries.org и antique-marks.com — 1873–1912, England с 1891 (согласны); V&A — пример 1908 года с годовым знаком «8» в кружке.",
+      "verification": "Независимая проверка годов (2026-12-08): 1873–1912 (England — с 1891); источник проверяющего: thepotteries.org. Совпало с годами сборщика (у него ещё V&A).",
       "outside_active_years": null
     },
     {
@@ -1401,7 +1499,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сборщик: thepotteries.org, antique-marks.com, figurines-sculpture.com — 1912–1950, согласны; V&A — пример около 1930 года.",
+      "verification": "Независимая проверка годов (2026-12-08): 1912–1950; источники проверяющего: thepotteries.org, collections.vam.ac.uk (O172438 — тарелка ca. 1930 с глобусом в венке под короной). Совпало; высокая достоверность подтверждена: годы согласно дают три сайта, пример датирован музеем (V&A).",
       "outside_active_years": null
     },
     {
@@ -1481,7 +1579,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сборщик: thepotteries.org и antique-marks.com — 1951; figurines-sculpture.com — 1950. Описание рисунка — только вторичный источник; надписи — V&A 1980 и 1987.",
+      "verification": "Независимая проверка годов (2026-12-08): с 1951; источники проверяющего: thepotteries.org, collections.vam.ac.uk (O1829520 — тарелка 2004 года). Совпало; конец выпуска источником не подтверждён — достоверность прежняя.",
       "outside_active_years": null
     }
   ],

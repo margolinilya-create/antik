@@ -532,6 +532,86 @@
       "url": "https://collections.vam.ac.uk/item/O169296/",
       "kind": "museum",
       "reliability": "authoritative"
+    },
+    {
+      "key": "burton_hobson",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "W. Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan, London (скан Internet Archive)",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o71263",
+      "title": "Plate, Worcester, 1790–1792 (V&A O71263)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O71263/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o237419",
+      "title": "Candlestick, Thomas Flight’s factory, 1789–1792 (V&A O237419)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O237419/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o334748",
+      "title": "Cup, Thomas Flight’s factory, ca. 1790 (V&A O334748)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O334748/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o1160905",
+      "title": "Dish, Worcester, 1792–1807 (V&A O1160905)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1160905/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o333052",
+      "title": "Vase, Barr, Flight & Barr, ca. 1830 (V&A O333052)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O333052/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o335204",
+      "title": "Cup and saucer, Chamberlain & Co., ca. 1820 (V&A O335204)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O335204/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o1160130",
+      "title": "Vase, Kerr, Binns & Co., 1858 (V&A O1160130)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1160130/",
+      "kind": "museum",
+      "reliability": "authoritative"
     }
   ],
   "marks": [
@@ -628,9 +708,17 @@
             "description"
           ],
           "quote": "A crescent"
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 100, Worcester",
+          "supports": [
+            "years"
+          ],
+          "quote": "crescent used alone from c 1751-1793"
         }
       ],
-      "verification": "Сверено: Чафферс (1912) — до 1793 года; Джуитт (1878) и Хейден (1904) — ранний знак без точных лет, заполненный полумесяц на синей печати с ~1755; объекты V&A с полумесяцем датированы ок. 1770 и 1780–1785. Нижняя граница 1755 условна."
+      "verification": "Независимая проверка годов (2026-12-08): 1751–1793; источники проверяющего: archive.org (Бёртон и Хобсон, 1909), collections.vam.ac.uk. Совпало по верхней границе 1793; нижняя у Бёртона и Хобсона условно 1751 (основание), у сборщика 1755 — расхождение в пределах условных границ. Сайтов, отличных от сайтов сборщика, нет — достоверность прежняя."
     },
     {
       "inscription_text": null,
@@ -702,7 +790,7 @@
           "quote": "A seal"
         }
       ],
-      "verification": "Сверено: Хейден (период доктора Уолла), Джуитт (подражательные марки синим), Чафферс (варианты печати), V&A (ваза ок. 1770). Точных лет ни один источник не даёт — достоверность низкая."
+      "verification": "Независимая проверка годов (2026-12-08): около 1751–1783; источник проверяющего: archive.org (Бёртон и Хобсон, 1909, таблица с плохо читаемым OCR). Совпало с годами сборщика, но привязка строки таблицы к печати спорна, а других источников лет нет — достоверность прежняя (низкая)."
     },
     {
       "inscription_text": "Flight",
@@ -710,7 +798,7 @@
       "inscription_translit": null,
       "fakes_ru": null,
       "confusions_ru": null,
-      "notes_ru": "Годы — по Чафферсу (1912). Музей Royal Worcester даёт для фирмы Flight период 1783–1792, но без деления марок на «с короной» и «без короны».",
+      "notes_ru": "Годы — по Чафферсу (1912). Музей Royal Worcester даёт для фирмы Flight период 1783–1792, но без деления марок на «с короной» и «без короны». Бёртон и Хобсон (1909) дают «период Флайта» 1783–1793, без разделения на надпись с полумесяцем и под короной; V&A датирует чашку с надписью Flight около 1790 года — позже границы 1788 по Чафферсу.",
       "clues": [],
       "outside_active_years": null,
       "slug": "flight-i-polumesyac",
@@ -762,9 +850,25 @@
             "years"
           ],
           "quote": "In 1783 the Worcester Warmstry House factory was purchased by its London agent, Thomas Flight (1726–1800) for his two sons Joseph (1762–1838) and John (c.1766–1791)."
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 101, Worcester",
+          "supports": [
+            "years"
+          ],
+          "quote": "Flight period I783-93-"
+        },
+        {
+          "source": "vam_o334748",
+          "locator": "Marks and inscriptions; датировка ca. 1790",
+          "supports": [
+            "years"
+          ],
+          "quote": "'Flight' Painted in purple"
         }
       ],
-      "verification": "Сверено: Чафферс — 1783–1788; Джуитт — имя Flight письменными буквами и FLIGHTS в массе без лет; музей — фирма Flight с 1783 года. Конец 1788 года подтверждает только Чафферс (и косвенно Джуитт, Хейден: корона после визита 1788)."
+      "verification": "Независимая проверка годов (2026-12-08): 1783–1788 (Чафферс) / 1783–1793 (Бёртон и Хобсон); источники проверяющего: archive.org, collections.vam.ac.uk. Начало совпало, верхняя граница расходится (чашка V&A ок. 1790) — достоверность прежняя."
     },
     {
       "inscription_text": "Flight",
@@ -836,9 +940,25 @@
             "description"
           ],
           "quote": "the following year George III gave Flight his Royal Warrant, allowing them to use the Royal Coat of Arms and the words ‘Manufacturers to their Majesties’"
+        },
+        {
+          "source": "vam_o71263",
+          "locator": "Marks and inscriptions; датировка 1790–1792",
+          "supports": [
+            "years"
+          ],
+          "quote": "A crescent under 'Flight' under a crown"
+        },
+        {
+          "source": "vam_o237419",
+          "locator": "Marks and inscriptions; датировка 1789–1792",
+          "supports": [
+            "years"
+          ],
+          "quote": "A crescent below 'Flight' below a crown"
         }
       ],
-      "verification": "Сверено: Чафферс (archive.org) — 1788–1792; Хейден и Джуитт (gutenberg.org) — корона добавлена после визита 1788 года; музей — фирма Flight до 1792. Расходится только год вступления Барра (1791/1792/1793)."
+      "verification": "Независимая проверка годов (2026-12-08): 1788–1792; источники проверяющего: archive.org (Чафферс), collections.vam.ac.uk (O71263 — 1790–1792, O237419 — 1789–1792). Совпало."
     },
     {
       "inscription_text": "B",
@@ -907,9 +1027,25 @@
             "years"
           ],
           "quote": "Flight & Barr – Martin Barr buys into partnership with Thomas Flight."
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 101, Worcester",
+          "supports": [
+            "years"
+          ],
+          "quote": "B incised for Barr (1793-1803)."
+        },
+        {
+          "source": "vam_o1160905",
+          "locator": "Marks and inscriptions; датировка 1792–1807",
+          "supports": [
+            "years"
+          ],
+          "quote": "'B' Incised"
         }
       ],
-      "verification": "Сверено: Чафферс — 1793–1803; V&A — объекты 1792–1807; музей — Flight & Barr 1792–1804. Источники согласны в целом, расходятся границы на 1–4 года."
+      "verification": "Независимая проверка годов (2026-12-08): 1793–1803 (Чафферс, Бёртон и Хобсон) и 1792–1807 (V&A O1160905); источники проверяющего: archive.org, collections.vam.ac.uk. Совпало с границами сборщика 1792–1807 в пределах условных; книги дают более узкий период — достоверность прежняя."
     },
     {
       "inscription_text": "B F B",
@@ -979,9 +1115,17 @@
             "description"
           ],
           "quote": "'BARR FLIGHT & BARR / Royal Porcelain Works / WORCESTER. / London-House / FLIGHT & BARR / Coventry Street'"
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 101, Worcester",
+          "supports": [
+            "years"
+          ],
+          "quote": "Barr, Flight, and Barr, 1807-13"
         }
       ],
-      "verification": "Сверено: Чафферс — 1807–1813; музей — партнёрство 1804–1813; V&A — объекты около 1810. Конец 1813 года совпадает, начало расходится — достоверность средняя."
+      "verification": "Независимая проверка годов (2026-12-08): 1807–1813; источники проверяющего: archive.org (Чафферс, Бёртон и Хобсон), collections.vam.ac.uk (O1135304 — ca. 1810). Конец совпал; начало 1807 у обеих книг против 1804 у сборщика (музей Royal Worcester) — расхождение остаётся, достоверность прежняя."
     },
     {
       "inscription_text": "F B B",
@@ -989,7 +1133,7 @@
       "inscription_translit": null,
       "fakes_ru": null,
       "confusions_ru": null,
-      "notes_ru": "Чафферс относит оттиск FBB к 1813–1829 годам (до смерти Джозефа Флайта), а название Flight, Barr & Barr — до 1840 года; музей Royal Worcester даёт фирму Flight, Barr & Barr 1813–1840.",
+      "notes_ru": "Чафферс относит оттиск FBB к 1813–1829 годам (до смерти Джозефа Флайта), а название Flight, Barr & Barr — до 1840 года; музей Royal Worcester даёт фирму Flight, Barr & Barr 1813–1840. Чафферс (1912) пишет, что именно оттиск F B B под короной ставили в 1813–1829 годах, после смерти Джозефа Флайта фирма до 1840 года использовала полное имя; Бёртон и Хобсон дают для марки 1813–1840, V&A — ваза около 1830 года с оттиском FBB.",
       "clues": [],
       "outside_active_years": null,
       "slug": "fbb-pod-koronoy",
@@ -1050,9 +1194,25 @@
             "description"
           ],
           "quote": "'FLIGHT, BARR & BARR / Proprietors of the / Royal Porcelain Works / WORCESTER / Established 1751' with the royal arms of England and the crest of Prince of Wales"
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 101, Worcester",
+          "supports": [
+            "years"
+          ],
+          "quote": "Flight, Barr, and Barr, -1813-40"
+        },
+        {
+          "source": "vam_o333052",
+          "locator": "Marks and inscriptions; датировка ca. 1830",
+          "supports": [
+            "years"
+          ],
+          "quote": "'FBB' under a crown"
         }
       ],
-      "verification": "Сверено: Чафферс — FBB 1813–1829, название до 1840; музей — Flight, Barr & Barr 1813–1840; V&A — вещи около 1820 и 1825. Начало 1813 совпадает у всех, конец оттиска расходится."
+      "verification": "Независимая проверка годов (2026-12-08): 1813–1829 (Чафферс, оттиск) / 1813–1840 (Бёртон и Хобсон); источники проверяющего: archive.org, collections.vam.ac.uk (O333052 — ca. 1830). Начало совпало, конец оттиска расходится — достоверность прежняя."
     },
     {
       "inscription_text": "Chamberlains Worcester",
@@ -1150,9 +1310,25 @@
             "years"
           ],
           "quote": "Chamberlain & Co – Flight, Barr & Barr merger with Chamberlain company (formed independently in 1788)."
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 101, Worcester",
+          "supports": [
+            "years"
+          ],
+          "quote": "Chamberlain's factory, 1789- 1840"
+        },
+        {
+          "source": "vam_o335204",
+          "locator": "Marks and inscriptions; датировка ca. 1820",
+          "supports": [
+            "years"
+          ],
+          "quote": "'Chamberlains Worcester' In red script"
         }
       ],
-      "verification": "Сверено: Чафферс — 1788–1808 для простой надписи; V&A — та же надпись около 1815 и 1820, адрес Piccadilly 1814–1816, Chamberlain & Co. 1840–1845; Джуитт — Chamberlain & Co. 1840–1850; музей — фабрика с 1788 (таблица) и 1783 (статья). Расхождения — достоверность низкая."
+      "verification": "Независимая проверка годов (2026-12-08): 1788/1789–1840 (фабрика); источники проверяющего: archive.org (Чафферс — рукописное имя 1788–1808; Бёртон и Хобсон — фабрика 1789–1840), collections.vam.ac.uk (O335204 — ca. 1820). Расхождения те же, что у сборщика: надпись встречается позже 1808 года — достоверность прежняя (низкая)."
     },
     {
       "inscription_text": "51",
@@ -1221,9 +1397,17 @@
             "description"
           ],
           "quote": "The circle with the letter W radiating from the centre was especially designed for solely marking the productions of the factory made for the use of Queen Victoria and the Royal household."
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 101, Worcester",
+          "supports": [
+            "years"
+          ],
+          "quote": "1851-62. This mark under a crown 1862 onwards"
         }
       ],
-      "verification": "Сверено: Чафферс (archive.org) — с 1852 года; V&A — блюдо 1852–1862 с этой маркой; музей — Керр и Биннс 1852–1862. Годы согласны; о назначении марки расходится Хейден (см. примечание)."
+      "verification": "Независимая проверка годов (2026-12-08): 1852–1862 (Чафферс; у Бёртона и Хобсона 1851–1862); источники проверяющего: archive.org. Совпало."
     },
     {
       "inscription_text": "K&B WORCESTER",
@@ -1280,9 +1464,17 @@
             "dating"
           ],
           "quote": "A shield with 'K&B'"
+        },
+        {
+          "source": "vam_o1160130",
+          "locator": "Marks and inscriptions; датировка 1858",
+          "supports": [
+            "years"
+          ],
+          "quote": "A shield with 'K&B' Printed in red; '58' Printed in red"
         }
       ],
-      "verification": "Сверено: Чафферс — 1857–1862; V&A — вазы 1858 и 1859 годов с цифрами года в щите. Второго источника по границам периода нет — средняя достоверность."
+      "verification": "Независимая проверка годов (2026-12-08): 1857–1862; источники проверяющего: archive.org (Чафферс; рисунок марки в OCR не виден), collections.vam.ac.uk (O1160130 — щит K&B с «58», 1858). Совпало, но весь интервал даёт один Чафферс — достоверность прежняя."
     },
     {
       "inscription_text": "51",
@@ -1305,7 +1497,7 @@
       "year_to": 1875,
       "is_approximate": false,
       "period_text": "1862–1875",
-      "confidence": "medium",
+      "confidence": "high",
       "placement_ru": "На дне; печатная (а также оттиснутая) марка любого цвета; под ней иногда две цифры года, с 1867 года — буква года.",
       "description_ru": "С образованием Worcester Royal Porcelain Company в 1862 году круг Керра и Биннса с четырьмя W, полумесяцем и «51» увенчали короной — так возникла стандартная марка Royal Worcester. В первые годы корона стоит над кругом отдельно, не касаясь его. Музей подчёркивает, что марка может быть любого цвета и встречается на разных материалах, а V&A показывает её и в оттиске на «витреусе» — прочном фаянсе фирмы. До 1875 года год изготовления указывали редко — иногда двумя последними цифрами под маркой; с 1867 года вводится буквенная система.",
       "dating_ru": "Стоящая над кругом корона — 1862–1875 годы. Две цифры под маркой («74», «75») дают год прямо. Буквы года для этого периода по музею: A — 1867, B — 1868, C — 1869, D — 1870, E — 1871, G — 1872, H — 1873, I — 1874, K — 1875. С 1876 года корона «садится» на круг (следующая марка).",
@@ -1372,7 +1564,7 @@
           "quote": "'51' [under a crown] / 'VITREOUS'"
         }
       ],
-      "verification": "Сверено: музей — 1862, цифры года до 1875, буквы с 1867, смена короны в 1876; Чафферс — марка с 1862; V&A — ваза 1874 с «74». Граница 1875/1876 — только по музею."
+      "verification": "Независимая проверка годов (2026-12-08): 1862–1875; источники проверяющего: museumofroyalworcester.org (смена короны с 1876 года), archive.org (Чафферс: «Present mark since 1862»). Совпало; достоверность повышена: оба источника авторитетные и с разных сайтов."
     },
     {
       "inscription_text": "51",
@@ -1428,7 +1620,7 @@
           "quote": "From 1891 pieces were coded with a system of dots and/or symbols with the addition of the words ‘Royal Worcester England’."
         }
       ],
-      "verification": "Сверено по таблице музея Royal Worcester; второго источника с таблицей букв не найдено (Чафферс 1912 и Бёртон-Хобсон 1909 буквенную систему не приводят)."
+      "verification": "Независимая проверка годов (2026-12-08): 1876–1890; источник проверяющего: museumofroyalworcester.org (буквы года, севшая корона с 1876, точки с 1891). Совпало; второго сайта нет — достоверность прежняя."
     },
     {
       "inscription_text": "ROYAL WORCESTER ENGLAND",
@@ -1519,7 +1711,7 @@
           "quote": "Worcester Royal Porcelain mark for 1892"
         }
       ],
-      "verification": "Сверено: музей — система точек 1891–1915 и звёздочка 1916–1927; Чафферс — надпись по кругу добавлена к 1912 году, буква C на вещах для Чикаго; V&A — ваза с маркой 1892 года."
+      "verification": "Независимая проверка годов (2026-12-08): 1891–1927; источники проверяющего: museumofroyalworcester.org, archive.org (Чафферс 1912: надпись ROYAL WORCESTER ENGLAND «recently» добавлена). Совпало; лет у Чафферса нет — достоверность прежняя."
     },
     {
       "inscription_text": "MADE IN ENGLAND",
@@ -1575,7 +1767,7 @@
           "quote": "'ROYAL WORCESTER BONE CHINA MADE IN ENGLAND' around the Worcester symbol and surmounted by a crown and 'W 9370'"
         }
       ],
-      "verification": "Сверено по таблице музея Royal Worcester; V&A — чашка около 1936 года с надписью Made in England. Второй таблицы годовых знаков с цитатой нет."
+      "verification": "Независимая проверка годов (2026-12-08): 1928–1941 (1942–1948 без кода года); источник проверяющего: museumofroyalworcester.org. Совпало."
     },
     {
       "inscription_text": "ENGLAND",
@@ -1631,7 +1823,7 @@
           "quote": "The date included is the year of introduction of the design, not the date of manufacture."
         }
       ],
-      "verification": "Сверено по таблице музея Royal Worcester; второго независимого источника с цитатой нет, верхняя граница условна."
+      "verification": "Независимая проверка годов (2026-12-08): 1949 — 1960-е (с 1966 код года редок); источник проверяющего: museumofroyalworcester.org. Совпало в пределах условной верхней границы."
     }
   ],
   "commons_candidates": []

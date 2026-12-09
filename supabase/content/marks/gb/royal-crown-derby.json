@@ -398,6 +398,56 @@
       "url": "https://collections.vam.ac.uk/item/O182274/",
       "kind": "museum",
       "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o77891",
+      "title": "Dessert plate, Derby, ca. 1773 (V&A O77891)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O77891/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o282228",
+      "title": "Plate, Derby, 1828–1848 (V&A O282228)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O282228/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o335173",
+      "title": "Figure, Derby, 1830–1847 (V&A O335173)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O335173/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o342029",
+      "title": "Figure, Derby, 1770–1784 (V&A O342029)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O342029/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_o165273",
+      "title": "Figure, Derby, ca. 1780 (V&A O165273)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O165273/",
+      "kind": "museum",
+      "reliability": "authoritative"
     }
   ],
   "marks": [
@@ -454,7 +504,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сверено: Чафферс 1912 (с. 829) — «до 1769»; Хэслем 1876 (с. 212) ставит под сомнение саму марку; официальная таблица фирмы её не приводит. Подтверждения в музейных записях V&A не нашлось.",
+      "verification": "Независимая проверка годов (2026-12-08): до 1769; источник проверяющего: archive.org (Чафферс, с. 829). Совпало; начало не установлено — достоверность прежняя.",
       "outside_active_years": null
     },
     {
@@ -526,10 +576,18 @@
             "years"
           ],
           "quote": "'D' by the side of an anchor"
+        },
+        {
+          "source": "vam_o77891",
+          "locator": "Marks and inscriptions; датировка ca. 1773",
+          "supports": [
+            "years"
+          ],
+          "quote": "An anchor intersecting the letter D Painted in gold"
         }
       ],
       "clues": [],
-      "verification": "Годы сверены: официальная таблица (c. 1770–1783), Бёртон и Хобсон 1909 (1770–84), V&A O165456 и O345194 (ca. 1770–1780) — согласны в пределах года-двух.",
+      "verification": "Независимая проверка годов (2026-12-08): 1770–1783/1784; источники проверяющего: royalcrownderby.co.uk, collections.vam.ac.uk (O77891 — ca. 1773), archive.org (Чафферс). Совпало.",
       "outside_active_years": null
     },
     {
@@ -606,7 +664,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сверено: официальная таблица (c. 1775), Бёртон и Хобсон (1770–84), V&A O165965 (1777–1780), Хэслем (до вскоре после 1782) — согласны; нижняя граница у Хэслема, возможно, раньше 1770.",
+      "verification": "Независимая проверка годов (2026-12-08): около 1775 (официальная таблица) — до c.1782 (Бёртон и Хобсон: с c.1782 корона с жезлами); источники проверяющего: royalcrownderby.co.uk, archive.org. Совпало в пределах условных границ.",
       "outside_active_years": null
     },
     {
@@ -624,13 +682,13 @@
       "year_to": 1781,
       "is_approximate": true,
       "period_text": "конец 1770-х — начало 1780-х годов",
-      "confidence": "high",
+      "confidence": "medium",
       "placement_ru": "Процарапана в массе на донце, часто вместе с нарисованной маркой фабрики.",
       "description_ru": "Крупная рукописная буква «N» с завитками, процарапанная в массе до обжига. Это не номер модели (номера на фигурах Дерби пишут как «No» с цифрами), а отдельный знак, который встречается на посуде и вазах конца 1770-х — начала 1780-х годов. Обычно рядом есть и нарисованная марка — золотой якорь периода Челси-Дерби или корона с «D». Сама по себе «N» без других признаков редка, поэтому её смотрят вместе с росписью и основной маркой.",
       "dating_ru": "Процарапанная «N» сужает время изготовления примерно до 1778–1781 годов; вместе с ней должна стоять марка Челси-Дерби или ранняя корона с «D».",
       "fakes_ru": null,
       "confusions_ru": "Чафферс предупреждает, что эту «N» нельзя путать с сокращением «No», которым на фигурах Дерби отмечали номер модели.",
-      "notes_ru": "Официальная страница фирмы — c. 1778–1780/1; V&A — предметы 1778–1781 с процарапанной «N» и золотым якорем или китайской «печатью».",
+      "notes_ru": "Официальная страница фирмы — c. 1778–1780/1; V&A — предметы 1778–1781 с процарапанной «N» и золотым якорем или китайской «печатью». Независимая проверка: V&A датирует другие фигуры с процарапанной «N» шире — 1770–1784 (O342029) и около 1780 (O165273), так что узкие годы 1778–1781 держатся на одной официальной таблице.",
       "sort_order": 40,
       "sources": [
         {
@@ -659,10 +717,26 @@
             "placement"
           ],
           "quote": "This cursive N, incised in the paste, is on a pair of cups and saucers painted in colours with festoons of flowers suspended from the beaded gilt edge."
+        },
+        {
+          "source": "vam_o342029",
+          "locator": "Marks and inscriptions; датировка 1770–1784",
+          "supports": [
+            "years"
+          ],
+          "quote": "'N' Incised"
+        },
+        {
+          "source": "vam_o165273",
+          "locator": "Marks and inscriptions; датировка ca. 1780",
+          "supports": [
+            "years"
+          ],
+          "quote": "N incised on base"
         }
       ],
       "clues": [],
-      "verification": "Сверено: официальная таблица (c. 1778–1780/1) и V&A O165421 (1778–1781) — согласны; Чафферс описывает знак без дат.",
+      "verification": "Независимая проверка годов (2026-12-08): c.1778–1780/1 (royalcrownderby.co.uk), 1770–1784 и ca. 1780 (collections.vam.ac.uk, O342029, O165273). Расхождения: музей датирует фигуры с этим знаком шире — достоверность понижена до средней.",
       "outside_active_years": null
     },
     {
@@ -758,7 +832,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сверено по пяти источникам: официальная таблица (c. 1784–1825), Бёртон и Хобсон (c. 1782 onwards), Хэслем (вскоре после 1782), Чафферс (около 1780 — 1830), V&A (1784–1785 пюс; 1800–1825 красный). Ядро периода совпадает, края расходятся на 2–5 лет.",
+      "verification": "Независимая проверка годов (2026-12-08): 1784–1825 (официальная таблица), около 1780–1830 (Чафферс), с c.1782 (Бёртон и Хобсон); источники проверяющего: royalcrownderby.co.uk, archive.org, collections.vam.ac.uk (O1270927 — 1796–1810). Совпало в пределах условных границ.",
       "outside_active_years": null
     },
     {
@@ -832,10 +906,18 @@
             "years"
           ],
           "quote": "pr. in red Bloor period 1811-44"
+        },
+        {
+          "source": "vam_o282228",
+          "locator": "Marks and inscriptions; датировка 1828–1848",
+          "supports": [
+            "years"
+          ],
+          "quote": "'BLOOR, DERBY' on a circular band surrounding a crown Printed in red"
         }
       ],
       "clues": [],
-      "verification": "Сверено: официальная таблица (c. 1825–1848), V&A O1171033 (ca. 1830–1848), Хэслем (вскоре до 1830), Чафферс (около 1830) — согласны; V&A O334830 датирует такой же знак около 1820 — раньше остальных.",
+      "verification": "Независимая проверка годов (2026-12-08): 1825–1848; источники проверяющего: royalcrownderby.co.uk, collections.vam.ac.uk (O282228 — 1828–1848), archive.org (Чафферс: имя Блура с 1830). Совпало.",
       "outside_active_years": null
     },
     {
@@ -899,10 +981,18 @@
             "years"
           ],
           "quote": "c. 1825 – 1848 Robert Bloor printed gothic style marks were introduced to counteract the previous carelessly drawn marks."
+        },
+        {
+          "source": "vam_o335173",
+          "locator": "Marks and inscriptions; датировка 1830–1847",
+          "supports": [
+            "years"
+          ],
+          "quote": "Gothic 'D' under a crown Pinted in red"
         }
       ],
       "clues": [],
-      "verification": "Сверено: Чафферс (около 1839), V&A O334829 (ca. 1840) и O175679 (ca. 1830), официальная таблица — общий период печатных марок Блура. Точные границы именно этого варианта ни один источник не даёт — поэтому средняя достоверность.",
+      "verification": "Независимая проверка годов (2026-12-08): 1825/1830–1848; источники проверяющего: royalcrownderby.co.uk (общий период печатных марок Блура), collections.vam.ac.uk (O335173 — 1830–1847). Совпало с периодом, но точных границ варианта нет — достоверность прежняя.",
       "outside_active_years": null
     },
     {
@@ -958,7 +1048,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сверено: официальная таблица (c. 1848–1859), Чафферс (открыта в 1849), Бёртон и Хобсон (c. 1850) — согласны; конец 1859 года — по официальной таблице и Чафферсу (смерть Локера в 1859).",
+      "verification": "Независимая проверка годов (2026-12-08): 1848–1859; источники проверяющего: royalcrownderby.co.uk, archive.org (Чафферс: Кинг-стрит с 1849, Локер умер в 1859). Совпало.",
       "outside_active_years": null
     },
     {
@@ -1005,7 +1095,7 @@
         }
       ],
       "clues": [],
-      "verification": "Годы — только официальная таблица (c. 1859–1861); Чафферс подтверждает преемство после 1859 года, но не годы самой марки.",
+      "verification": "Независимая проверка годов (2026-12-08): 1859–1861; источники проверяющего: royalcrownderby.co.uk, archive.org (Чафферс). Совпало; файл рисунка на официальной странице назван «1859-66» — верхняя граница может быть позже, достоверность прежняя.",
       "outside_active_years": null
     },
     {
@@ -1075,7 +1165,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сверено: официальная таблица (c. 1861–1935), V&A O68688 (1862), Бемроуз (1862, в употреблении в 1897) — согласны.",
+      "verification": "Независимая проверка годов (2026-12-08): 1861–1935; источники проверяющего: royalcrownderby.co.uk, archive.org (Чафферс), collections.vam.ac.uk (O68688 — фигура 1862 с S и H). Совпало.",
       "outside_active_years": null
     },
     {
@@ -1140,7 +1230,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сверено: официальная таблица (c. 1877–1890), Бемроуз 1898 (1877 — декабрь 1889), Чафферс 1912 (1877–90) — согласны.",
+      "verification": "Независимая проверка годов (2026-12-08): 1877–1890; источники проверяющего: royalcrownderby.co.uk, archive.org (Чафферс: компания с 1877, «Royal» с 1890). Совпало.",
       "outside_active_years": null
     },
     {
@@ -1225,7 +1315,7 @@
         }
       ],
       "clues": [],
-      "verification": "Сверено: официальная таблица (c. 1891–1921), Бемроуз (с 3 января 1890), Чафферс (с 1890), V&A O1255093 (ca. 1909) и O278737 (ca. 1908) — согласны.",
+      "verification": "Независимая проверка годов (2026-12-08): 1890/1891–1921; источники проверяющего: royalcrownderby.co.uk, archive.org (Чафферс: «Royal» с 1890). Совпало.",
       "outside_active_years": null
     },
     {
@@ -1284,7 +1374,7 @@
         }
       ],
       "clues": [],
-      "verification": "Годы — по официальной таблице (c. 1921–1964); V&A O130752 подтверждает марку и римскую цифру в 1939 году, но не границы периода.",
+      "verification": "Независимая проверка годов (2026-12-08): 1921–1964; источник проверяющего: royalcrownderby.co.uk. Совпало; второго сайта нет — достоверность прежняя.",
       "outside_active_years": null
     },
     {
@@ -1326,7 +1416,7 @@
         }
       ],
       "clues": [],
-      "verification": "Годы — только официальная таблица фирмы (c. 1940–1945).",
+      "verification": "Независимая проверка годов (2026-12-08): 1940–1945; источник проверяющего: royalcrownderby.co.uk. Совпало; второго сайта нет — достоверность прежняя.",
       "outside_active_years": null
     }
   ],
