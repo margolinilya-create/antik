@@ -250,6 +250,26 @@
       "url": "https://www.lovetoknow.com/home/antiques-collectibles/antique-noritake-china",
       "kind": "web",
       "reliability": "secondary"
+    },
+    {
+      "key": "antique-marks",
+      "title": "Noritake China — marks and history",
+      "author": null,
+      "year": null,
+      "publisher": "antique-marks.com",
+      "url": "https://antique-marks.com/noritake-china.html",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "keisei-occupied",
+      "title": "オキュパイド・ジャパンの裏印・刻印",
+      "author": null,
+      "year": null,
+      "publisher": "敬誠アート (Keisei Art), антикварная галерея",
+      "url": "https://www.old-noritake-antique.com/stamp-occupied.html",
+      "kind": "web",
+      "reliability": "secondary"
     }
   ],
   "marks": [
@@ -325,7 +345,7 @@
           "quote": "The earlier in the Nippon era the piece was made bearing the Maple Leaf mark, the more likely the porcelain, although thin and light, may be a bit gray."
         }
       ],
-      "verification": "Сверено: INCC (1891–1911), Keisei Art (1891–1915), блог MJPM (1891–1915), LoveToKnow (1891). Начало совпадает у всех, конец расходится; надёжного (музейного) источника по годам листа не найдено — достоверность низкая."
+      "verification": "Независимая проверка годов (2026-12-09): 1891–1915; источники проверяющего: old-noritake-antique.com, modernjapanesepotterymarks.blogspot.com. Совпало с началом 1891; конец 1915 у этих сайтов против 1911 у INCC — расхождение остаётся, музейного источника не нашёл."
     },
     {
       "inscription_text": "Royal Sometuke / NIPPON",
@@ -387,7 +407,7 @@
           "quote": "\"Royal Sometuke Nippon\" and stylized bat 1906"
         }
       ],
-      "verification": "Сверено: Keisei Art (1906–1915) и LoveToKnow (1906) согласны в начале; конец (1915) — только у Keisei. Надпись подтверждает музей Университета штата Айова (объект 74.32.33)."
+      "verification": "Независимая проверка годов (2026-12-09): 1906–1915; источники проверяющего: old-noritake-antique.com. Совпало (тот же единственный вторичный источник)."
     },
     {
       "inscription_text": null,
@@ -467,7 +487,7 @@
           "quote": "THE MARUKI BLUE NIPPON MARK (1912~)"
         }
       ],
-      "verification": "Сверено: Keisei Art, LoveToKnow, блог MJPM. Значение знака совпадает (Keisei и LoveToKnow), годы расходятся от 1906 до 1912 в начале; только вторичные источники."
+      "verification": "Независимая проверка годов (2026-12-09): 1900–1941 (по вариантам); источники проверяющего: old-noritake-antique.com, invaluable.com (около 1908), modernjapanesepotterymarks.blogspot.com. Совпало по вариантам; ранний маруки у Keisei — с 1900 года, раньше принятой границы 1906."
     },
     {
       "inscription_text": "Hand Painted / M / NIPPON",
@@ -566,9 +586,17 @@
             "fakes"
           ],
           "quote": "Years ago, thanks to the efforts of Noritake, U.S. Customs ruled that the fake M-in-wreath mark was counterfeit and not allowed for importation into the U.S.."
+        },
+        {
+          "source": "antique-marks",
+          "locator": "раздел о марках «Nippon»",
+          "supports": [
+            "years"
+          ],
+          "quote": "These Nippon marks can date pieces to the 1890 to 1921 period, before the McKinley Tariff act demanded 'Japan' was used."
         }
       ],
-      "verification": "Сверено: музей Университета штата Айова (регистрация в США в 1911 году, M в венке на сервизе 1914 года, «Nippon» до 1921 года), INCC (1911–1921), Keisei Art (1911–1921), LoveToKnow (с 1911). Годы согласуются."
+      "verification": "Независимая проверка годов (2026-12-09): 1911–1921; источники проверяющего: old-noritake-antique.com, antique-marks.com (граница «Nippon» — 1921). Совпало."
     },
     {
       "inscription_text": "Hand Painted / RC / NIPPON",
@@ -656,7 +684,7 @@
           "quote": "After the war the company produced \"Rose China\" or \"R.C. China\" for a short time as they needed time for quality to reach appropriate standards to carry the Noritake name."
         }
       ],
-      "verification": "Сверено: INCC (около 1911), Keisei Art (1911–1921), блог MJPM (1911–1921, по Ван Паттен). Согласны, но все вторичные."
+      "verification": "Независимая проверка годов (2026-12-09): 1911–1921; источники проверяющего: old-noritake-antique.com, modernjapanesepotterymarks.blogspot.com. Совпало; все источники вторичные."
     },
     {
       "inscription_text": "日本陶器會社 / R C / NORITAKE / NIPPON TOKI KAISHA",
@@ -669,7 +697,7 @@
       ],
       "fakes_ru": null,
       "confusions_ru": null,
-      "notes_ru": "Годы дает один вторичный источник (Keisei Art, раздел «国内向けの裏印・刻印»). Надпись прочитана по фотографии марки на том же сайте.",
+      "notes_ru": "Годы дает один вторичный источник (Keisei Art, раздел «国内向けの裏印・刻印»). Надпись прочитана по фотографии марки на том же сайте. Блог MJPM датирует близкую раннюю марку «Nippon Toki Kaisha» 1924–1935 годами; тот ли это вариант, по фото не ясно.",
       "clues": [],
       "outside_active_years": null,
       "slug": "nippon-toki-kaisha-rc-vnutrennij-rynok",
@@ -695,7 +723,7 @@
           "quote": "オールドノリタケの裏印 ヤジロベー印 1911-1940年頃"
         }
       ],
-      "verification": "Сверено только по Keisei Art (1911–1940); второго источника для годов не найдено."
+      "verification": "Независимая проверка годов (2026-12-09): 1911–1940; источники проверяющего: old-noritake-antique.com (та же марка «ярадзиробэ»). Совпало, но источник один; блог MJPM даёт для «Nippon Toki Kaisha (early mark)» 1924–1935 — возможно, другой вариант."
     },
     {
       "inscription_text": "Hand Painted / NIPPON",
@@ -708,7 +736,7 @@
       "motifs": [],
       "fakes_ru": "INCC пишет, что подделки «Ниппона» начинались с копий марок фирмы Моримура; марка не может служить единственным доказательством подлинности.",
       "confusions_ru": null,
-      "notes_ru": "INCC — «around 1911», Keisei Art — 1912–1921. Только вторичные источники.",
+      "notes_ru": "INCC — «around 1911», Keisei Art — 1912–1921. Только вторичные источники. Сомнение в атрибуции: antique-marks.com отмечает марки «Oriental China, Nippon» вокруг восходящего солнца, которые путают с этой; на чьей посуде они стоят, источник не говорит.",
       "clues": [],
       "outside_active_years": null,
       "slug": "voskhodyashchee-solntse-nippon",
@@ -748,9 +776,17 @@
             "description"
           ],
           "quote": "印色：青"
+        },
+        {
+          "source": "antique-marks",
+          "locator": "раздел о марках «Nippon»",
+          "supports": [
+            "description"
+          ],
+          "quote": "The use of Nippon can sometimes cause confusion as some pieces bear marks that state simply 'Oriental China, Nippon' around a rising sun."
         }
       ],
-      "verification": "Сверено: INCC (около 1911) и Keisei Art (1912–1921) — расхождение в год; оба вторичные."
+      "verification": "Независимая проверка годов (2026-12-09): 1912–1921; источники проверяющего: old-noritake-antique.com, antique-marks.com. Совпало по годам; antique-marks предупреждает, что солнце с «Oriental China, Nippon» сбивает с толку — атрибуцию похожих марок Моримуре стоит проверять."
     },
     {
       "inscription_text": "NORITAKE / M / HAND PAINTED / MADE IN JAPAN",
@@ -843,7 +879,7 @@
           "quote": "Although it is said that the M mark was retired in 1941. Apparently it was revived during the occupation for a time."
         }
       ],
-      "verification": "Сверено: музей Университета штата Айова (после 1921 года — «Japan»/«Made in Japan», ввоз прекращён в декабре 1941 года), Keisei Art (1921–1941), блог MJPM (1921–1941). Годы совпадают."
+      "verification": "Независимая проверка годов (2026-12-09): 1921–1941; источники проверяющего: old-noritake-antique.com, modernjapanesepotterymarks.blogspot.com. Совпало; по блогу MJPM Alden датирует один вариант 1915–1919, что сомнительно до смены «Nippon» в 1921 году."
     },
     {
       "inscription_text": "Rose China",
@@ -854,7 +890,7 @@
       "motifs": [],
       "fakes_ru": null,
       "confusions_ru": "Блог MJPM называет послевоенную посуду «Rose China» или «R.C. China»; буквы RC ставили и в эпоху «Ниппон» (Royal Crockery) — это разные марки.",
-      "notes_ru": "Точного года отказа от «Rose China» источники не дают. Музей Университета штата Айова пишет об использовании названия «в эпоху после 1946 года» и о возвращении Noritake на рынок США в 1948 году; верхняя граница 1948 года — условная.",
+      "notes_ru": "Точного года отказа от «Rose China» источники не дают. Музей Университета штата Айова пишет об использовании названия «в эпоху после 1946 года» и о возвращении Noritake на рынок США в 1948 году; верхняя граница 1948 года — условная. Расхождение по концу: antique-marks.com и Invaluable пишут, что «Rose China» ставили в годы оккупации (1948–1952) и вместе с «Made in Occupied Japan», — значит, марка встречается и после 1948 года; верхняя граница 1948 — по музею Университета штата Айова.",
       "clues": [],
       "outside_active_years": null,
       "slug": "rose-china",
@@ -917,9 +953,17 @@
             "dating"
           ],
           "quote": "Established NORITAKE CO., INC. in the USA (distribution of tableware) (today's NORITAKE U.S.A., INC.)"
+        },
+        {
+          "source": "antique-marks",
+          "locator": "после Второй мировой войны",
+          "supports": [
+            "years"
+          ],
+          "quote": "and due to an inability to maintain quality standards, the company stopped using Noritake on their marks and used 'Rose China' alongside a rose with 'Made in Japan' or 'Made in Occupied Japan' below."
         }
       ],
-      "verification": "Сверено: музей Университета штата Айова (после 1946 года, возвращение Noritake в США в 1948 году), LoveToKnow и блог MJPM (короткое время после войны, без лет), историческая хроника Noritake (Noritake Co., Inc. — 1947). Причина совпадает у всех; точных границ нет."
+      "verification": "Независимая проверка годов (2026-12-09): около 1946–1952; источники проверяющего: antique-marks.com, invaluable.com (тексты почти дословно совпадают), modernjapanesepotterymarks.blogspot.com. Расхождения: эти сайты относят «Rose China» ко всему периоду оккупации и называют вариант с «Made in Occupied Japan», то есть марка могла держаться дольше 1948 года."
     },
     {
       "inscription_text": "Made in Occupied Japan",
@@ -985,9 +1029,25 @@
             "description"
           ],
           "quote": "The M mark with Made in Occupied Japan"
+        },
+        {
+          "source": "keisei-occupied",
+          "locator": "вступление",
+          "supports": [
+            "years"
+          ],
+          "quote": "オキュパイド・ジャパン(OCCUPIED JAPAN)とは民間貿易が再開された1947年頃から1952年頃にかけて"
+        },
+        {
+          "source": "antique-marks",
+          "locator": "после Второй мировой войны",
+          "supports": [
+            "years"
+          ],
+          "quote": "After WWII, from 1948 to 1952"
         }
       ],
-      "verification": "Сверено: музей Университета штата Айова (около 1948–1952), LoveToKnow (1948–1953), Мэрилендская лаборатория (1945–1952 для японской керамики вообще). Конец расходится на год."
+      "verification": "Независимая проверка годов (2026-12-09): 1947–1952; источники проверяющего: old-noritake-antique.com (1947–1952 для надписи вообще), antique-marks.com (1948–1952). Совпало в пределах года; Keisei начинает с 1947 года, с возобновления частной торговли."
     },
     {
       "inscription_text": "Noritake / N / NIPPON TOKI KAISHA / JAPAN",
@@ -1058,7 +1118,7 @@
           "quote": "*Van Patten NORITAKE book says from 1953~"
         }
       ],
-      "verification": "Сверено: музей Университета штата Айова (1953, по данным Патентного ведомства США), LoveToKnow (после 1953), Keisei Art (варианты с 1953 года), блог MJPM (Ван Паттен — с 1953; один вариант — 1951). Основная дата совпадает."
+      "verification": "Независимая проверка годов (2026-12-09): 1951/1954–1966 (варианты); источники проверяющего: old-noritake-antique.com (1954–1966), modernjapanesepotterymarks.blogspot.com (1951–1966; по Ван Паттен — с 1953). Совпало в пределах вариантов; начало 1951–1954 у разных источников."
     }
   ],
   "commons_candidates": []
