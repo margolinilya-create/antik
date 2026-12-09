@@ -1,0 +1,1591 @@
+{
+  "maker": {
+    "slug": "ming",
+    "name_ru": "Марки правления династии Мин",
+    "name_original": "大明 (императорские печи Цзиндэчжэня)",
+    "kind": "reign",
+    "country_code": "CN",
+    "city": "Цзиндэчжэнь",
+    "active_from": 1368,
+    "active_to": 1644
+  },
+  "history_ru": "## Что такое марка правления\nКитайский император, вступая на престол, принимал девиз правления — няньхао. Им называли годы царствования, и он же стоял в марке на дне фарфора, сделанного для двора. Обычная полная марка состоит из шести иероглифов: название династии «Великая Мин» (大明), девиз правления и слова «нянь чжи» — «сделано в годы». Встречается и сокращённая марка из четырёх знаков, без названия династии; изредка последний знак «чжи» заменён синонимом «цзао». Знаки обычно пишут в два столбца по три, кобальтом под глазурью, часто в двойном круге.\n\n## Императорские печи Цзиндэчжэня\nКитайская традиция относит приказ ставить девиз правления на дворцовый фарфор к годам Цзиндэ (1004–1007), когда и город получил имя Цзиндэчжэнь. Но, как отмечали ещё У. Бёртон и Р. Л. Хобсон в 1909 году, марки до династии Мин практически неизвестны; музейные описания Музея Виктории и Альберта прямо называют обычай надписывать девиз правления на изделиях минским. При Мин в Цзиндэчжэне работали императорские печи: «гуань яо» делали в мастерских под надзором чиновников и отправляли ко двору в Пекин. Марка на таком фарфоре писалась тщательно и уверенно — по этому почерку специалисты и отличают придворную вещь.\n\n## Царствования, от которых остались марки\nХобсон в таблице марок 1915 года начинает минский список с Хунъу. Этот справочник начинается с Юнлэ — самой ранней марки, которую музейные описания фиксируют на фарфоре: четыре знака архаичным печатным письмом внутри тонких белых чаш. Царствования Сюаньдэ и Чэнхуа китайские авторы считали вершиной минского фарфора, и их марки стали самыми копируемыми. Дальше идут Хунчжи, Чжэндэ, Цзяцзин, Лунцин и Ваньли. О трёх последних царствованиях официальные хроники молчат: по Хобсону, работа императорской мануфактуры в годы Тяньци и Чунчжэня почти остановилась, а вещи с их марками немногочисленны.\n\n## Почему марка не датирует предмет\nМинские марки ставили и много позже. При Цин гончары воспроизводили сюаньдэские и чэнхуаские образцы вместе с маркой; в 1677 году местный префект даже запретил писать на фарфоре девиз императора, чтобы он не «осквернялся» в черепках. Японские мастерские Ариты с конца XVII — XVIII века копировали китайский фарфор XVI века и чаще всего брали марки Цзяцзин и Ваньли. Подражания с минскими марками делали и в XX веке. Поэтому марка правления — это только заявка: время изготовления определяют по массе, глазури, оттенку кобальта, рисунку и почерку самих знаков, сравнивая вещь с надёжно датированными музейными образцами.",
+  "history_sources": [
+    {
+      "source": "hobson1",
+      "locator": "т. I, гл. XVII «Marks on Chinese Pottery and Porcelain», с. 213",
+      "supports": [
+        "history",
+        "description"
+      ],
+      "quote": "The Imperial date mark is usually written in six characters beginning with the name of the dynasty and ending with the words nien chih (made in the period)"
+    },
+    {
+      "source": "hobson1",
+      "locator": "т. I, гл. XVII, с. 214",
+      "supports": [
+        "history"
+      ],
+      "quote": "The use of the nien hao on the Imperial wares made at Ching-te Chen was made obligatory by a command issued in the Ching-te period (1004-1007), when the name of the town was altered to Ching-te Chen."
+    },
+    {
+      "source": "burton_hobson",
+      "locator": "с. 130",
+      "supports": [
+        "history"
+      ],
+      "quote": "marks previous to these being virtually unknown, although they are reputed to have been first placed on Imperial wares by order of the Emperor Chen-tsung in the period Ching-te (1004-7 A.D.)"
+    },
+    {
+      "source": "burton_hobson",
+      "locator": "с. 130",
+      "supports": [
+        "history",
+        "description"
+      ],
+      "quote": "the latter word is occasionally replaced by tsao which also means \"made\""
+    },
+    {
+      "source": "vam_chenghua_chicken",
+      "locator": "Summary",
+      "supports": [
+        "history"
+      ],
+      "quote": "Imperial kilns were established to produce fine porcelain for the exclusive use of the emperors. The tradition of inscribing the emperor's reign title on the wares also started in the Ming."
+    },
+    {
+      "source": "vam_zhengde",
+      "locator": "Summary",
+      "supports": [
+        "history"
+      ],
+      "quote": "Official wares or guan yao were produced in workshops supervised by imperial officers and were destined to the court in Beijing."
+    },
+    {
+      "source": "burton_hobson",
+      "locator": "с. 130",
+      "supports": [
+        "history"
+      ],
+      "quote": "The exception to this caution is the Imperial porcelain, on which the mark is accurately and skilfully inscribed."
+    },
+    {
+      "source": "hobson1",
+      "locator": "т. I, гл. XVII, таблица марок, с. 214",
+      "supports": [
+        "history"
+      ],
+      "quote": "Hung Wu, 1368—1398."
+    },
+    {
+      "source": "hobson2",
+      "locator": "т. II, гл. II «Hsüan Tê (1426-1435)», с. 7",
+      "supports": [
+        "history"
+      ],
+      "quote": "In this short reign, which Chinese writers regard as the most brilliant period of their porcelain industry"
+    },
+    {
+      "source": "hobson2",
+      "locator": "т. II, гл. III, с. 21",
+      "supports": [
+        "history"
+      ],
+      "quote": "The Ch'êng Hua porcelain shares with that of the Hsüan Tê period the honours of the Ming dynasty, and Chinese writers are divided on the relative merits of the two."
+    },
+    {
+      "source": "vam_yongle_bowl",
+      "locator": "Marks and inscriptions; датировка 1403-1424",
+      "supports": [
+        "history"
+      ],
+      "quote": "'Yongle nian zhi' in archaic characters within a circle, inside at the bottom"
+    },
+    {
+      "source": "hobson2",
+      "locator": "т. II, гл. V, с. 86",
+      "supports": [
+        "history"
+      ],
+      "quote": "work at the Imperial factory was virtually suspended. The few existing specimens which bear the marks of T'ien Ch'i and Ch'ung Chêng (the T'ai Ch'ang mark is apparently unrepresented) are of little merit."
+    },
+    {
+      "source": "hobson1",
+      "locator": "т. I, гл. XVII, с. 208",
+      "supports": [
+        "history",
+        "fakes"
+      ],
+      "quote": "In the year 1677 the potters at Ching-te Chen were forbidden by an order of the district prefect to inscribe the period-name of the Emperor or any sacred writing on their porcelain, lest the names should be profaned in the breaking of the ware."
+    },
+    {
+      "source": "hobson2",
+      "locator": "т. II, гл. XVIII, с. 306",
+      "supports": [
+        "history",
+        "fakes"
+      ],
+      "quote": "the most dangerous are those of the Japanese, who from the eighteenth century onward seem to have taken the sixteenth century Chinese porcelains as their model. The Chia Ching and Wan Li marks are common on these reproductions"
+    },
+    {
+      "source": "vam_xuande_20c",
+      "locator": "Marks and inscriptions; датировка «Early 20th century»",
+      "supports": [
+        "history",
+        "fakes"
+      ],
+      "quote": "大明宣德年製"
+    },
+    {
+      "source": "burton_hobson",
+      "locator": "с. 130, раздел о датах правления (Nien-hao)",
+      "supports": [
+        "dating",
+        "fakes"
+      ],
+      "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+    }
+  ],
+  "sources": [
+    {
+      "key": "hobson1",
+      "title": "Chinese Pottery and Porcelain: an account of the potter's art in China from primitive times to the present day. Vol. I",
+      "author": "R. L. Hobson",
+      "year": 1915,
+      "publisher": "Cassell and Company, London (скан — Internet Archive)",
+      "url": "https://archive.org/details/chinesepotterypo01hobs",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "hobson2",
+      "title": "Chinese Pottery and Porcelain: an account of the potter's art in China from primitive times to the present day. Vol. II",
+      "author": "R. L. Hobson",
+      "year": 1915,
+      "publisher": "Cassell and Company, London (скан — Internet Archive)",
+      "url": "https://archive.org/details/chinesepotteryp2hobs",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "burton_hobson",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "W. Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan, London (скан — Internet Archive)",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_yongle_bowl",
+      "title": "Bowl, white 'eggshell' porcelain with 'hidden decoration' of dragons, Yongle period (1403-1424)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O437233/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_yongle_kangxi",
+      "title": "Bowl, glazed white porcelain, Kangxi period (with Yongle mark)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O190133/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_yongle_16c",
+      "title": "Bowl, porcelain, second half of 16th century, with Yongle mark",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O436744/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_xuande_dish",
+      "title": "Dish, porcelain with 'Sacrificial blue' glaze, Xuande period (1426-1435)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O498825/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_xuande_wanli",
+      "title": "Bowl with overglaze enamel decoration of the Eight Immortals of the wine cup, Wanli period (Xuande mark)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O76698/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_xuande_yongzheng",
+      "title": "Dish, porcelain, Yongzheng period (with Xuande mark)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O494807/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_xuande_20c",
+      "title": "Cup, porcelain painted with underglaze blue and enamel colours, early 20th century (Xuande mark)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O24447/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_chenghua_stemcup",
+      "title": "Porcelain wine cup painted in doucai style, Chenghua mark and period (1465-1487)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O168503/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_chenghua_chicken",
+      "title": "Cup ('chicken cup') in doucai style, Chenghua mark and period (1465-1487)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O152113/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_chenghua_kangxi",
+      "title": "Bowl, porcelain, mark of Chenghua period, probably a Kangxi recreation",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O437077/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_chenghua_tianqi",
+      "title": "Bowl, porcelain with openwork and applied reliefs, Tianqi period (with Chenghua mark)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O193281/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_chenghua_arita",
+      "title": "Dish, Japan, Arita kilns (Imari type), ca. 1750-1850, mark 'Dai Ming Seika Nensei'",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1155640/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_hongzhi",
+      "title": "Dish with floral and fruit design, Hongzhi reign period (1488-1505)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O139236/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_zhengde",
+      "title": "Porcelain dish painted in underglaze blue with yellow glaze, Zhengde reign period and mark (1506-21)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O165235/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_zhengde_red",
+      "title": "Dish with overglaze enamel decoration, Zhengde mark and period (1506-1521)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O76665/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_jiajing",
+      "title": "Bowl, porcelain with red enamel over a yellow glaze, Jiajing mark and period (1522-66)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O437277/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_jiajing_kangxi",
+      "title": "Stemcup, porcelain, Kangxi period (1662-1722), with spurious Jiajing mark",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O461344/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_longqing",
+      "title": "Vase, porcelain, 'wucai' style, Longqing mark and period (1567-1572)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O76556/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_wanli",
+      "title": "Altar vase, wucai ware, Wanli mark and period (1573-1620)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O168519/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_wanli_arita",
+      "title": "Dish, Japan, Arita kilns, late 17th-early 18th century, Chinese reign-mark of Wanli",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O493437/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_tianqi",
+      "title": "Dish, porcelain painted in underglaze blue and overglaze enamels, Tianqi mark and period (1621-1627)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O494916/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_chongzhen",
+      "title": "Jar, porcelain painted in underglaze cobalt blue, Chongzhen mark and period (1628-1644)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O494630/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "met_yongle",
+      "title": "Ritual staff, Yongle mark and period (1403–24)",
+      "author": null,
+      "year": null,
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/39392",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "met_xuande",
+      "title": "Jar with dragon, Xuande mark and period (1426–35)",
+      "author": null,
+      "year": null,
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/39666",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "met_jiajing",
+      "title": "Jar with carp in lotus pond, Jiajing mark and period (1522–66)",
+      "author": null,
+      "year": null,
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/42549",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "met_longqing",
+      "title": "Bowl with poem of female weaver, Longqing mark and period (1567–72)",
+      "author": null,
+      "year": null,
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/75721",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "met_wanli",
+      "title": "Bowl with dragon, Wanli period (1573–1620)",
+      "author": null,
+      "year": null,
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/40230",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_chenghua_kangxi_cup",
+      "title": "Cup and saucer, porcelain, Kangxi period (with Chenghua mark)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O186895/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_jiajing_kangxi_jar",
+      "title": "Jar and lid (missing), porcelain, Kangxi period (with Jiajing mark)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O180364/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_wanli_arita_bowl",
+      "title": "Bowl, Japan, Arita kilns (Imari type), first half of 18th century, mark of the Chinese emperor Wanli",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O436718/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_tianqi_fu",
+      "title": "Dish, porcelain painted in underglaze blue and overglaze enamels, Tianqi period (1621-27), 'fu' mark",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O494904/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    }
+  ],
+  "marks": [
+    {
+      "inscription_text": "永樂年製",
+      "inscription_translation_ru": "Сделано в годы Юнлэ",
+      "inscription_translit": "Yongle nian zhi",
+      "mark_type": "underglaze",
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "is_approximate": false,
+      "fakes_ru": "Юнлэские белые чаши с «скрытым» рисунком и архаичной маркой повторяли при Цин: в Музее Виктории и Альберта есть кансийские чаши с маркой Юнлэ в белом ангобе внутри. Хобсон описывает и синие чашки с четырёхзначной маркой Юнлэ, которые, по его словам, вряд ли старше династии Цин. Марка Юнлэ на вещи XVI века тоже известна.",
+      "confusions_ru": null,
+      "notes_ru": "Годы правления по Музею Виктории и Альберта, Метрополитен-музею и таблице Хобсона совпадают: 1403–1424. В Метрополитен-музее «Yongle mark and period» стоит на ритуальном посохе из железа — марка этого девиза бывала и не на фарфоре.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "yunle",
+      "name_ru": "Марка Юнлэ",
+      "year_from": 1403,
+      "year_to": 1424,
+      "period_text": "правление Юнлэ, 1403–1424",
+      "confidence": "high",
+      "placement_ru": "Внутри изделия, в центре дна чаши, часто в круге; на тонком белом фарфоре знаки нанесены белым ангобом под глазурью («скрытый рисунок» аньхуа) или процарапаны и почти не видны без просвета.",
+      "description_ru": "Самая ранняя минская марка правления, которая реально встречается на фарфоре. Это не привычные шесть знаков кобальтом на дне, а четыре знака «Юнлэ нянь чжи» архаичным печатным письмом, вписанные в круг внутри чаши. На тончайших белых чашах «яичной скорлупы» её писали белым ангобом под глазурью или процарапывали, так что увидеть марку можно только на просвет или при боковом свете. Старинный трактат, который пересказывает Хобсон, упоминает и шестизначный вариант с названием династии, мелкий, «как рисовые зёрна». Шестизначная надпись «Да Мин Юнлэ нянь чжи» синим кобальтом на дне — признак более поздней вещи.",
+      "dating_ru": "Подлинная юнлэская марка — четыре архаичных знака внутри тонкой белой чаши, едва заметные под глазурью. Шестизначная кобальтовая марка Юнлэ на дне указывает на позднюю вещь: в Музее Виктории и Альберта такая чаша датирована второй половиной XVI века. Сама марка предмет не датирует: её ставили и при Цин, и в Японии, и в XX веке. Решают масса и подошва, глазурь, оттенок и растекание кобальта, рисунок и почерк знаков; надёжнее всего — сравнение с музейными предметами этой эпохи.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "vam_yongle_bowl",
+          "locator": "Marks and inscriptions; датировка 1403-1424",
+          "supports": [
+            "years",
+            "inscription",
+            "placement",
+            "description"
+          ],
+          "quote": "'Yongle nian zhi' in archaic characters within a circle, inside at the bottom"
+        },
+        {
+          "source": "vam_yongle_bowl",
+          "locator": "Physical description",
+          "supports": [
+            "placement",
+            "description"
+          ],
+          "quote": "Painted inside at the bottom in white slip is the mark 'Yongle nian zhi'"
+        },
+        {
+          "source": "hobson1",
+          "locator": "т. I, гл. XVII, таблица марок, с. 214",
+          "supports": [
+            "years"
+          ],
+          "quote": "Yung Lo, 1403—1424"
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, подпись к табл. 59",
+          "supports": [
+            "placement",
+            "description",
+            "years"
+          ],
+          "quote": "Mark of the Yung Lo period (1403-1424) incised in the centre in archaic characters"
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. I, с. 2 (цитата из «Po wu yao lan»)",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "Inside, too, in seal characters, was written Ta Ming Yung Lo nien chih in six characters, or sometimes in four only, as fine as grains of rice."
+        },
+        {
+          "source": "met_yongle",
+          "locator": "поле «Period»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Ming dynasty (1368–1644), Yongle mark and period (1403–24)"
+        },
+        {
+          "source": "vam_yongle_16c",
+          "locator": "Title; Marks and inscriptions",
+          "supports": [
+            "dating",
+            "fakes"
+          ],
+          "quote": "Bowl, porcelain decorated in underglaze blue, iron red enamel and gilt; China (Jingdezhen), Ming dynasty, second half of 16th century, with Yongle mark."
+        },
+        {
+          "source": "vam_yongle_kangxi",
+          "locator": "Title",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Bowl, glazed white porcelain, China, Qing dynasty, Kangxi period (with Yongle mark)"
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. I, с. 4",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "though they are undoubtedly intended to represent a Yung Lo type, these not uncommon bowls can hardly be older than the last dynasty."
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 130, раздел о датах правления (Nien-hao)",
+          "supports": [
+            "dating",
+            "fakes"
+          ],
+          "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        }
+      ],
+      "verification": "Годы сверены по V&A (O437233: 1403-1424), Met (39392: 1403–24) и Хобсону 1915 (т. I, с. 214: 1403—1424) — совпадают. Форма марки: V&A и Хобсон — четыре архаичных знака внутри; шестизначный вариант — по цитате «Po wu yao lan» у Хобсона."
+    },
+    {
+      "inscription_text": "大明宣德年製",
+      "inscription_translation_ru": "Сделано в годы Сюаньдэ Великой Мин",
+      "inscription_translit": "Da Ming Xuande nian zhi",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "is_approximate": false,
+      "fakes_ru": "Марку Сюаньдэ ставили на протяжении всей истории фарфора после Мин. Бёртон и Хобсон прямо называют Сюаньдэ и Чэнхуа среди девизов, которые китайцы «обычно» переносили на новые изделия из почтения к старине. В Музее Виктории и Альберта есть чаша эпохи Ваньли, блюдо эпохи Юнчжэн и чашка начала XX века — все с сюаньдэской маркой. Хобсон видел цинские копии сюаньдэских чаш с «тайным» рисунком и красных кувшинов, точно повторяющих вещи с маркой Цяньлуна.",
+      "confusions_ru": null,
+      "notes_ru": "Годы правления: V&A — 1426-1435, Met — 1426–35, Хобсон — 1426—1435; совпадают. Сам Сюаньдэ взошёл на престол в 1425 году, отсчёт девиза — с 1426.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "syuande",
+      "name_ru": "Марка Сюаньдэ",
+      "year_from": 1426,
+      "year_to": 1435,
+      "period_text": "правление Сюаньдэ, 1426–1435",
+      "confidence": "high",
+      "placement_ru": "На дне изделия, шесть знаков синим кобальтом под глазурью, обычно в двойном круге; на некоторых вещах — в строку у края или в картуше.",
+      "description_ru": "Шесть знаков «Да Мин Сюаньдэ нянь чжи» кобальтом под глазурью, как правило в двойном круге на дне. Царствование Сюаньдэ было коротким, но китайские авторы считали его самым блестящим временем своего фарфора, а Хобсон в 1915 году писал, что именно с ним соперничает по славе Чэнхуа. Отсюда судьба марки: вместе с чэнхуаской она стала самой подражаемой из минских. В музеях хранятся вещи с маркой Сюаньдэ, сделанные при Ваньли, при Юнчжэне и даже в начале XX века, а на поздней чжэндэской банке Музея Виктории и Альберта стоит укороченная надпись «Сюаньдэ нянь цзао» в прямоугольном картуше.",
+      "dating_ru": "Марка указывает только на то, что вещь претендует на сюаньдэский образец. Сама марка предмет не датирует: её ставили и при Цин, и в Японии, и в XX веке. Решают масса и подошва, глазурь, оттенок и растекание кобальта, рисунок и почерк знаков; надёжнее всего — сравнение с музейными предметами этой эпохи. Музей Виктории и Альберта датирует вещи с этой маркой от 1426–1435 годов до начала XX века.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "vam_xuande_dish",
+          "locator": "Marks and inscriptions; датировка 1426-1435",
+          "supports": [
+            "years",
+            "inscription",
+            "placement"
+          ],
+          "quote": "'Da ming xuande nian zhi' inside a double ring in underglaze blue"
+        },
+        {
+          "source": "met_xuande",
+          "locator": "поле «Period»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Ming dynasty (1368–1644), Xuande mark and period (1426–35)"
+        },
+        {
+          "source": "hobson1",
+          "locator": "т. I, гл. XVII, таблица марок, с. 214",
+          "supports": [
+            "years"
+          ],
+          "quote": "Hsüan Tê, 1426—1435."
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. II «Hsüan Tê (1426-1435)», с. 7",
+          "supports": [
+            "description"
+          ],
+          "quote": "In this short reign, which Chinese writers regard as the most brilliant period of their porcelain industry"
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. III, с. 21",
+          "supports": [
+            "description"
+          ],
+          "quote": "The Ch'êng Hua porcelain shares with that of the Hsüan Tê period the honours of the Ming dynasty, and Chinese writers are divided on the relative merits of the two."
+        },
+        {
+          "source": "vam_xuande_wanli",
+          "locator": "Summary",
+          "supports": [
+            "dating",
+            "fakes"
+          ],
+          "quote": "It is inscribed with the mark of Xuande (the Xuande reign period was 1426-1435), but in fact it dates from the later Wanli period."
+        },
+        {
+          "source": "vam_xuande_yongzheng",
+          "locator": "Title",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Dish, porcelain painted in underglaze blue and transparent coloured enamels; China (Jingdezhen), Qing dynasty, Yongzheng period (with Xuande mark)"
+        },
+        {
+          "source": "vam_xuande_20c",
+          "locator": "Marks and inscriptions; датировка «Early 20th century»",
+          "supports": [
+            "fakes",
+            "inscription"
+          ],
+          "quote": "大明宣德年製"
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 130",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Hsüan-te and Ch'eng-hua in the Ming dynasty, K'ang-hsi, Yung-cheng and Ch'ien-lung of the Ch'ing dynasty are commonly used in this way, because of the ceramic greatness of the reigns indicated."
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, с. 238",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "It has the Hsüan Tê mark, but I have seen exactly similar specimens with the mark of Ch'ien Lung, to which period this colour evidently belongs."
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 130, раздел о датах правления (Nien-hao)",
+          "supports": [
+            "dating",
+            "fakes"
+          ],
+          "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        }
+      ],
+      "verification": "Годы сверены по V&A (O498825: 1426-1435), Met (39666: 1426–35) и Хобсону 1915 (т. I, с. 214) — совпадают. Поздние вещи с маркой — V&A O76698 (Ваньли), O494807 (Юнчжэн), O24447 (начало XX века)."
+    },
+    {
+      "inscription_text": "大明成化年製",
+      "inscription_translation_ru": "Сделано в годы Чэнхуа Великой Мин",
+      "inscription_translit": "Da Ming Chenghua nian zhi",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "is_approximate": false,
+      "fakes_ru": "Подражания с маркой Чэнхуа делали ещё при Мин: в Музее Виктории и Альберта есть чаша эпохи Тяньци с этой маркой, и Хобсон пишет, что ажурные чаши позднего Мин, если помечены, «обычно» несут апокрифическую дату Чэнхуа. Больше всего таких вещей — эпохи Канси; в Японии марку Чэнхуа ставили на фарфоре Имари XVIII — XIX веков. Музейные описания прямо говорят, что чэнхуаские образцы повторяли в последующие эпохи, сохраняя прежнюю марку.",
+      "confusions_ru": null,
+      "notes_ru": "Годы правления: V&A — 1465-1487 (в отдельных записях 1465-1488 и 1464-1487), Хобсон — 1465—1487. Принято 1465–1487.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "chenghua",
+      "name_ru": "Марка Чэнхуа",
+      "year_from": 1465,
+      "year_to": 1487,
+      "period_text": "правление Чэнхуа, 1465–1487",
+      "confidence": "high",
+      "placement_ru": "На дне, внутри кольца подошвы: шесть знаков кобальтом под глазурью, нередко в двойном круге или квадрате; встречается и укороченная марка из четырёх знаков без названия династии.",
+      "description_ru": "Шесть знаков «Да Мин Чэнхуа нянь чжи» синим кобальтом под глазурью на дне. Придворный фарфор Чэнхуа — тонкие чашки и бокалы на ножке, в том числе знаменитые «куриные чашки» в технике доуцай, где кобальтовый контур под глазурью заполнен эмалями поверх неё, — уже в позднем Мин стоил в разы дороже современного ему ваньлийского фарфора. Хобсон называл марку Чэнхуа одной из самых частых на китайском фарфоре, а подлинные чэнхуаские вещи — почти неизвестными в западных собраниях. Кансийские мастера ставили и сокращённую марку «Чэнхуа нянь чжи» из четырёх знаков, без названия династии; японские мастерские Ариты писали её с японским прочтением «Дай Мин Сэйка нэнсэй».",
+      "dating_ru": "Из всех минских марок эта датирует хуже всего: её чаще всего ставили на поздних вещах. Сама марка предмет не датирует: её ставили и при Цин, и в Японии, и в XX веке. Решают масса и подошва, глазурь, оттенок и растекание кобальта, рисунок и почерк знаков; надёжнее всего — сравнение с музейными предметами этой эпохи.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "vam_chenghua_stemcup",
+          "locator": "Marks and inscriptions; датировка 1465-1487",
+          "supports": [
+            "years",
+            "inscription",
+            "placement"
+          ],
+          "quote": "'Da Ming Chenghua nian zhi' in the inside of the foot"
+        },
+        {
+          "source": "vam_chenghua_stemcup",
+          "locator": "Summary",
+          "supports": [
+            "years",
+            "description",
+            "fakes"
+          ],
+          "quote": "The vessels produced at the imperial kilns of Jingdezhen during the Chenghua reign (1465-1487) were particularly fine, and were imitated in subsequent periods keeping the earlier Chenghua mark."
+        },
+        {
+          "source": "hobson1",
+          "locator": "т. I, гл. XVII, таблица марок, с. 215",
+          "supports": [
+            "years"
+          ],
+          "quote": "Ch'êng Hua, 1465—1487."
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. III, с. 26",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Though the Ch'êng Hua mark is one of the commonest on Chinese porcelain, genuine examples of Ch'êng Hua porcelain are virtually unknown in Western collections."
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. I, с. 24",
+          "supports": [
+            "description"
+          ],
+          "quote": "for Hsüan Tê and Ch'êng Hua marked specimens two to five times that amount; but \"chicken cups\" could not be bought for less than a hundred taels"
+        },
+        {
+          "source": "vam_chenghua_chicken",
+          "locator": "Gallery label",
+          "supports": [
+            "description"
+          ],
+          "quote": "'Chicken cups', so-called because of the hens and chicks design, have very fine body and delicate painting. They are highly prized by collectors."
+        },
+        {
+          "source": "vam_chenghua_tianqi",
+          "locator": "Title; Marks and inscriptions",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Bowl, porcelain decorated with openwork and applied reliefs, painted in colours and gilt, China, Ming dynasty, Tianqi period (with Chenghua mark)"
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. V, с. 76",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "If marked at all they usually bear the apocryphal date of Ch'êng Hua"
+        },
+        {
+          "source": "vam_chenghua_kangxi_cup",
+          "locator": "Marks and inscriptions; Title",
+          "supports": [
+            "inscription",
+            "fakes"
+          ],
+          "quote": "'Chenghua nian zhi' in blue"
+        },
+        {
+          "source": "vam_chenghua_kangxi",
+          "locator": "Title",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Bowl, porcelain, painted with coloured enamels, China, Qing dynasty (1644-1911), mark of Chenghua period (1464-1487), probably a Kangxi recreation"
+        },
+        {
+          "source": "vam_chenghua_arita",
+          "locator": "Gallery label",
+          "supports": [
+            "fakes",
+            "description"
+          ],
+          "quote": "The mark translates as 'Made in the Chenghua era of the Ming Dynasty'. Ceramics from this period (1465-1487) were very sought after in 18th century China."
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 130",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Hsüan-te and Ch'eng-hua in the Ming dynasty, K'ang-hsi, Yung-cheng and Ch'ien-lung of the Ch'ing dynasty are commonly used in this way, because of the ceramic greatness of the reigns indicated."
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 130, раздел о датах правления (Nien-hao)",
+          "supports": [
+            "dating",
+            "fakes"
+          ],
+          "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        }
+      ],
+      "verification": "Годы сверены по V&A (O168503, O152113: 1465-1487; O494867: 1465-1488) и Хобсону 1915 (т. I, с. 215: 1465—1487) — совпадают с точностью до года. Сокращённая марка «Chenghua nian zhi» на кансийской чашке — V&A O186895."
+    },
+    {
+      "inscription_text": "大明弘治年製",
+      "inscription_translation_ru": "Сделано в годы Хунчжи Великой Мин",
+      "inscription_translit": "Da Ming Hongzhi nian zhi",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "is_approximate": false,
+      "fakes_ru": "Хобсон предупреждал, что вещи с маркой, «выдающие себя» за хунчжиский жёлтый фарфор, попадаются время от времени, а убедительных среди них мало. Бёртон и Хобсон в целом не советуют принимать марку правления за дату без других доказательств: китайцы из почтения к старине ставили старые даты на новые изделия.",
+      "confusions_ru": null,
+      "notes_ru": "Годы правления: V&A — 1488-1505, Хобсон — 1488-1505; совпадают.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "hunchzhi",
+      "name_ru": "Марка Хунчжи",
+      "year_from": 1488,
+      "year_to": 1505,
+      "period_text": "правление Хунчжи, 1488–1505",
+      "confidence": "high",
+      "placement_ru": "На дне изделия, шесть знаков синим кобальтом под глазурью, обычно в двойном круге.",
+      "description_ru": "Шесть знаков «Да Мин Хунчжи нянь чжи» кобальтом под глазурью на дне. Марка встречается заметно реже сюаньдэской и чэнхуаской. Самый известный придворный фарфор этого царствования — монохромы мягкого жёлтого тона и блюда, где кобальтовый рисунок цветов и плодов оставлен белым, а фон залит жёлтой эмалью; китайский альбом, на который ссылается Хобсон, особо хвалил бледно-жёлтый хунчжиский цвет. Хобсон отмечал, что о фарфоре этих лет официальные записи молчат почти до конца правления, и считал самым убедительным образцом марки жёлтое блюдо из Музея Виктории и Альберта.",
+      "dating_ru": "Марку сверяют с тем, что известно о придворном фарфоре Хунчжи: жёлтые монохромы и сине-жёлтые блюда с цветами и плодами. Сама марка предмет не датирует: её ставили и при Цин, и в Японии, и в XX веке. Решают масса и подошва, глазурь, оттенок и растекание кобальта, рисунок и почерк знаков; надёжнее всего — сравнение с музейными предметами этой эпохи.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "vam_hongzhi",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "inscription",
+            "placement"
+          ],
+          "quote": "'Da ming hong zhi nian zhi' on base"
+        },
+        {
+          "source": "vam_hongzhi",
+          "locator": "Gallery label",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Hongzhi reign period (1488-1505)"
+        },
+        {
+          "source": "vam_hongzhi",
+          "locator": "Summary",
+          "supports": [
+            "description"
+          ],
+          "quote": "This dish with blue decoration on a yellow ground is typical of the Hongzhi reign period."
+        },
+        {
+          "source": "hobson1",
+          "locator": "т. I, гл. XVII, таблица марок, с. 215",
+          "supports": [
+            "years"
+          ],
+          "quote": "Hung Chih, 1488—1505."
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. III, с. 28",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "porcelain is not mentioned in the official records until the end of the reign of Hung Chih (1488-1505)."
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. III, с. 28",
+          "supports": [
+            "description"
+          ],
+          "quote": "In Hsiang's Album we are told that the pale yellow of the Hung Chih period was highly prized"
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. III, с. 28",
+          "supports": [
+            "description",
+            "fakes"
+          ],
+          "quote": "Marked examples, purporting to be Hung Chih yellow, are occasionally seen, but the most convincing specimen is a saucer dish in the Victoria and Albert Museum, of good quality porcelain, with a soft rich yellow glaze and the Hung Chih mark under the base in blue."
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 130, раздел о датах правления (Nien-hao)",
+          "supports": [
+            "dating",
+            "fakes"
+          ],
+          "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        }
+      ],
+      "verification": "Годы сверены по V&A (O139236: 1488-1505) и Хобсону 1915 (т. I, с. 215; т. II, с. 27: 1488-1505) — совпадают."
+    },
+    {
+      "inscription_text": "大明正德年製",
+      "inscription_translation_ru": "Сделано в годы Чжэндэ Великой Мин",
+      "inscription_translit": "Da Ming Zhengde nian zhi",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt",
+        "red"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "is_approximate": false,
+      "fakes_ru": "Отдельных указаний на массовые подделки именно этой марки в использованных источниках нет, но Хобсон пишет, что ранние минские марки «без разбора» добавляли на более поздние изделия, а Бёртон и Хобсон советуют не принимать марку правления за дату без других доказательств.",
+      "confusions_ru": null,
+      "notes_ru": "Годы правления: V&A — 1506-1521 (1506-21), Хобсон — 1506-1521; совпадают. В V&A есть и банка эпохи Чжэндэ с маркой Сюаньдэ (O494695) — пример того, что и при Мин ставили чужие девизы.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "chzhende",
+      "name_ru": "Марка Чжэндэ",
+      "year_from": 1506,
+      "year_to": 1521,
+      "period_text": "правление Чжэндэ, 1506–1521",
+      "confidence": "high",
+      "placement_ru": "На дне, шесть знаков кобальтом под глазурью в двойном круге; на вещах с надглазурной росписью круг бывает красным. Известна и четырёхзначная марка, и марка на горле сосуда.",
+      "description_ru": "Шесть знаков «Да Мин Чжэндэ нянь чжи» кобальтом под глазурью, обычно в двойном круге на дне. На блюдах с росписью эмалями двойной круг вокруг марки может быть написан красным. Хобсон считал марку Чжэндэ нечастой, но упорно повторяющейся на определённых типах полихромного фарфора — блюдах с резными драконами под зелёной эмалью и вещах с тремя цветными глазурями — и описал подлинную квадратную чашу Британского музея с четырёхзначной маркой «мусульманским» синим кобальтом. Для придворной посуды этого царствования характерны и блюда с кобальтовым рисунком на жёлтом фоне, перешедшие от Сюаньдэ к Цзяцзину.",
+      "dating_ru": "Марку сверяют с типами, для которых она обычна: сине-жёлтые блюда и полихромия с резным драконом. Сама марка предмет не датирует: её ставили и при Цин, и в Японии, и в XX веке. Решают масса и подошва, глазурь, оттенок и растекание кобальта, рисунок и почерк знаков; надёжнее всего — сравнение с музейными предметами этой эпохи.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "vam_zhengde",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "inscription",
+            "placement"
+          ],
+          "quote": "'Da ming Zheng de nian zhi' in a double circle on the base"
+        },
+        {
+          "source": "vam_zhengde",
+          "locator": "Title",
+          "supports": [
+            "years"
+          ],
+          "quote": "Porcelain dish painted in underglaze blue with yellow glaze, China, Ming dynasty, Zhengde reign period and mark (1506-21)"
+        },
+        {
+          "source": "vam_zhengde",
+          "locator": "Summary",
+          "supports": [
+            "description"
+          ],
+          "quote": "This kind of floral composition, painted in underglaze blue against a yellow glazed ground, was particularly popular from the Xuande (1426-35) to the Jiajing period (1522-66)."
+        },
+        {
+          "source": "vam_zhengde_red",
+          "locator": "Physical description",
+          "supports": [
+            "placement",
+            "description"
+          ],
+          "quote": "Marked on the base with the mark of Zhengde within a double ring of red."
+        },
+        {
+          "source": "hobson1",
+          "locator": "т. I, гл. XVII, таблица марок, с. 215",
+          "supports": [
+            "years"
+          ],
+          "quote": "1506—1521."
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. III, с. 29",
+          "supports": [
+            "years"
+          ],
+          "quote": "Chêng Tê (1506-1521)"
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. III, с. 32",
+          "supports": [
+            "description"
+          ],
+          "quote": "The Chêng Tê mark is far from common, but it occurs persistently on certain types of polychrome porcelain."
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. III, с. 33",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "This piece (Plate 66, Fig. 1) has the mark of Chêng Tê in four characters painted in Mohammedan blue, and is clearly a genuine specimen."
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. XVIII, с. 305",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Apart from the numerous instances in which early Ming marks have been indiscriminately added to later wares, the careful copies and imitations of true Ming types are comparatively few."
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 130, раздел о датах правления (Nien-hao)",
+          "supports": [
+            "dating",
+            "fakes"
+          ],
+          "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        }
+      ],
+      "verification": "Годы сверены по V&A (O165235, O76665: 1506-1521) и Хобсону 1915 (т. II, с. 29: 1506-1521) — совпадают. В таблице Хобсона (т. I, с. 215) подпись к марке Чжэндэ в OCR потеряла название, годы 1506—1521."
+    },
+    {
+      "inscription_text": "大明嘉靖年製",
+      "inscription_translation_ru": "Сделано в годы Цзяцзин Великой Мин",
+      "inscription_translit": "Da Ming Jiajing nian zhi",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "is_approximate": false,
+      "fakes_ru": "Марку Цзяцзин ставили при Канси: в Музее Виктории и Альберта есть кансийские бокал на ножке и банка с этой маркой, в описании бокала она прямо названа ложной. Хобсон называет японские подражания с марками Цзяцзин и Ваньли самыми опасными: они передают тон и дух минского фарфора с тревожной точностью, и защищают от них только намётанный глаз и знание японской работы.",
+      "confusions_ru": null,
+      "notes_ru": "Годы правления: V&A — 1522-1566, Met — 1522–66, Хобсон — 1522-1566; совпадают.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "tszyatszin",
+      "name_ru": "Марка Цзяцзин",
+      "year_from": 1522,
+      "year_to": 1566,
+      "period_text": "правление Цзяцзин, 1522–1566",
+      "confidence": "high",
+      "placement_ru": "На дне изделия, шесть знаков синим кобальтом под глазурью, обычно в двойном круге; на вазах и бутылях встречается в строку на горле.",
+      "description_ru": "Шесть знаков «Да Мин Цзяцзин нянь чжи» кобальтом под глазурью. Долгое царствование Цзяцзин было временем большой загрузки императорских печей, и вещей с этой маркой сохранилось много: банки с драконами и с карпами в лотосовом пруду, бутыли-тыквы с жёлтой глазурью, чаши с красной эмалью по жёлтому фону. Для эпохи типичен густой фиолетово-синий кобальт. Хобсон упоминает и вариант марки в строку на горле сосуда. Для истории подражаний марка Цзяцзин важна особо: вместе с ваньлийской она стала излюбленной у японских мастеров, копировавших китайский фарфор XVI века.",
+      "dating_ru": "Марку сверяют с характерным для эпохи кобальтом и рисунком; японские копии выдаёт японская манера работы. Сама марка предмет не датирует: её ставили и при Цин, и в Японии, и в XX веке. Решают масса и подошва, глазурь, оттенок и растекание кобальта, рисунок и почерк знаков; надёжнее всего — сравнение с музейными предметами этой эпохи.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. V",
+          "supports": [
+            "description"
+          ],
+          "quote": "A dark violet blue, closely akin to the typical Chia Ching colour but with a touch of indigo"
+        },
+        {
+          "source": "vam_jiajing",
+          "locator": "Title; Marks and inscriptions",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Bowl, porcelain with red enamel over a yellow glaze; China (Jingdezhen), Ming dynasty, Jiajing mark and period (1522-66)"
+        },
+        {
+          "source": "met_jiajing",
+          "locator": "поле «Period»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Ming dynasty (1368–1644), Jiajing mark and period (1522–66)"
+        },
+        {
+          "source": "hobson1",
+          "locator": "т. I, гл. XVII, таблица марок, с. 215",
+          "supports": [
+            "years"
+          ],
+          "quote": "Chia Ching, 1522—1566."
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. IV, подпись к иллюстрации",
+          "supports": [
+            "placement"
+          ],
+          "quote": "Mark on the neck, of the Chia Ching period (1522-1566) in six characters. V. & A. Museum."
+        },
+        {
+          "source": "vam_jiajing_kangxi_jar",
+          "locator": "Title; Marks and inscriptions",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Jar and lid (missing), porcelain painted in underglaze blue, China, Qing dynasty, Kangxi period (with Jiajing mark)"
+        },
+        {
+          "source": "vam_jiajing_kangxi",
+          "locator": "Title; Marks and inscriptions",
+          "supports": [
+            "fakes",
+            "inscription"
+          ],
+          "quote": "Stemcup, porcelain painted in underglaze blue and overglaze enamels, China (Jingdezhen), Qing dynasty, Kangxi period (1662-1722), with spurious Jiajing mark"
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. XVIII, с. 306",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "The Chia Ching and Wan Li marks are common on these reproductions, which often catch the tone and spirit of the Ming ware with disquieting exactitude."
+        },
+        {
+          "source": "hobson1",
+          "locator": "т. I, гл. XVII, с. 208",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "have made free with Ming date-marks, especially those of Chia Ching and Wan Li."
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 130, раздел о датах правления (Nien-hao)",
+          "supports": [
+            "dating",
+            "fakes"
+          ],
+          "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        }
+      ],
+      "verification": "Годы сверены по V&A (O437277: 1522-1566), Met (42549: 1522–66) и Хобсону 1915 (т. I, с. 215; т. II, гл. IV: 1522-1566) — совпадают. Ложная марка Цзяцзин на кансийских вещах — V&A O461344, O180364."
+    },
+    {
+      "inscription_text": "大明隆慶年製",
+      "inscription_translation_ru": "Сделано в годы Лунцин Великой Мин",
+      "inscription_translit": "Da Ming Longqing nian zhi",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "is_approximate": false,
+      "fakes_ru": "Отдельных указаний на подделки именно этой марки в использованных источниках нет; общее правило Бёртона и Хобсона — марка правления без других доказательств датой не считается, потому что китайцы ставили старые даты на новые изделия, — относится и к ней.",
+      "confusions_ru": null,
+      "notes_ru": "Годы правления: V&A — 1567-1572, Met — 1567–72, Хобсон — 1567-1572; совпадают. Вариант с конечным знаком 造 вместо 製 для Лунцина в использованных источниках отдельно не подтверждён — упомянут только общий случай по Бёртону и Хобсону.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "luntsin",
+      "name_ru": "Марка Лунцин",
+      "year_from": 1567,
+      "year_to": 1572,
+      "period_text": "правление Лунцин, 1567–1572",
+      "confidence": "high",
+      "placement_ru": "На дне, шесть знаков синим кобальтом под глазурью; на изделиях с неглазурованным дном — в углублённом глазурованном медальоне.",
+      "description_ru": "Шесть знаков «Да Мин Лунцин нянь чжи» кобальтом под глазурью. Царствование Лунцин длилось всего шесть лет, и вещей с его маркой немного: сине-белые чаши со стихами, вазы в стиле уцай с фениксами среди облаков, где кобальт под глазурью дополнен красной, зелёной, жёлтой и марганцево-фиолетовой эмалями. Хобсон описал изделия с неглазурованным основанием, где шесть знаков марки тонко написаны синим в углублённом медальоне — так марку оставляли на глазури, не покрывая всё дно. Бёртон и Хобсон отмечают, что конечный знак «чжи» в марках иногда заменён синонимом «цзао».",
+      "dating_ru": "Короткое правление делает марку редкой; вещь сверяют с образцами уцай и сине-белого фарфора 1560-х — начала 1570-х годов. Сама марка предмет не датирует: её ставили и при Цин, и в Японии, и в XX веке. Решают масса и подошва, глазурь, оттенок и растекание кобальта, рисунок и почерк знаков; надёжнее всего — сравнение с музейными предметами этой эпохи.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "vam_longqing",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "inscription",
+            "placement"
+          ],
+          "quote": "'Da ming long qing nian zhi' on base"
+        },
+        {
+          "source": "vam_longqing",
+          "locator": "Title",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Vase, porcelain painted in underglaze blue and overglaze enamel decoration, 'wucai' style, China, Ming dynasty (1368-1644), Longqing mark and period (1567-1572)"
+        },
+        {
+          "source": "met_longqing",
+          "locator": "поле «Period»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Ming dynasty (1368–1644), Longqing mark and period (1567–72)"
+        },
+        {
+          "source": "hobson1",
+          "locator": "т. I, гл. XVII, таблица марок, с. 215",
+          "supports": [
+            "years"
+          ],
+          "quote": "Lung Ch'ing, 1567—1572."
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. IV, с. 56",
+          "supports": [
+            "placement",
+            "description"
+          ],
+          "quote": "the base is unglazed except for a sunk medallion in which the six characters of the Lung Ch'ing mark are finely painted in blue."
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 130",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "the latter word is occasionally replaced by tsao which also means \"made\""
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 130, раздел о датах правления (Nien-hao)",
+          "supports": [
+            "dating",
+            "fakes"
+          ],
+          "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        }
+      ],
+      "verification": "Годы сверены по V&A (O76556: 1567-1572), Met (75721: 1567–72) и Хобсону 1915 (т. I, с. 215; т. II, гл. IV) — совпадают."
+    },
+    {
+      "inscription_text": "大明萬曆年製",
+      "inscription_translation_ru": "Сделано в годы Ваньли Великой Мин",
+      "inscription_translit": "Da Ming Wanli nian zhi",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "is_approximate": false,
+      "fakes_ru": "Марку Ваньли массово ставили японские мастерские Ариты в конце XVII — первой половине XVIII века; в Музее Виктории и Альберта есть такие блюдо и чаша. Хобсон считал японские подражания с марками Цзяцзин и Ваньли самыми опасными из всех копий минского фарфора. Китайские поздние вещи с этой маркой тоже известны.",
+      "confusions_ru": null,
+      "notes_ru": "Годы правления расходятся на год: V&A и Met — 1573–1620, Хобсон (1915) и подпись V&A к японскому блюду — 1573—1619. Разница — в счёте: в 1620 году Ваньли умер, и короткое правление его сына (девиз Тайчан) начато тем же годом. Принято 1573–1620 по двум музеям.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "vanli",
+      "name_ru": "Марка Ваньли",
+      "year_from": 1573,
+      "year_to": 1620,
+      "period_text": "правление Ваньли, 1573–1620",
+      "confidence": "high",
+      "placement_ru": "На дне, шесть знаков синим кобальтом под глазурью, обычно в двойном круге; на вазах встречается в строку на горле, иногда знаки окружают картуш.",
+      "description_ru": "Шесть знаков «Да Мин Ваньли нянь чжи» кобальтом под глазурью. Ваньли правил почти полвека, и вещей с его маркой много: алтарные вазы уцай с пятипалыми драконами, сине-белая посуда. Хобсон приводит и редкие формы: марку в строку на горле вазы и четыре знака марки, расставленные вокруг картуша с благопожелательной надписью. В воспроизведении Музея Виктории и Альберта последний знак марки на алтарной вазе написан упрощённо — 制 вместо 製. Ваньлийская марка — одна из двух, которые чаще всего ставили японские мастера Ариты на подражаниях минскому фарфору, а в Японии её читают как «Дай Мин Мангэки нэн сэй».",
+      "dating_ru": "Марку сверяют с характерными для эпохи формами и росписью уцай и сине-белого фарфора; японские копии выдаёт японская манера работы. Сама марка предмет не датирует: её ставили и при Цин, и в Японии, и в XX веке. Решают масса и подошва, глазурь, оттенок и растекание кобальта, рисунок и почерк знаков; надёжнее всего — сравнение с музейными предметами этой эпохи.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "vam_wanli",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "inscription",
+            "placement"
+          ],
+          "quote": "大明萬曆年制"
+        },
+        {
+          "source": "vam_wanli",
+          "locator": "Title",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Altar vase painted in underglaze blue and coloured enamels, wucai ware, China, Ming dynasty, Wanli mark and period (1573-1620)"
+        },
+        {
+          "source": "met_wanli",
+          "locator": "поле «Period»",
+          "supports": [
+            "years"
+          ],
+          "quote": "Ming dynasty (1368–1644), Wanli period (1573–1620)"
+        },
+        {
+          "source": "hobson1",
+          "locator": "т. I, гл. XVII, таблица марок, с. 215",
+          "supports": [
+            "years"
+          ],
+          "quote": "Wan Li, 1573—1619."
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. V",
+          "supports": [
+            "placement",
+            "description"
+          ],
+          "quote": "bearing the four characters of the Wan Li mark surrounding a cartouche"
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. V, подпись к иллюстрации (ваза, Британский музей)",
+          "supports": [
+            "placement"
+          ],
+          "quote": "Mark of the Wan Li period (1573-1619) in six characters on the neck. An Imperial piece."
+        },
+        {
+          "source": "vam_wanli_arita",
+          "locator": "Gallery label",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Chinese reign-mark of Wan Li (1573-1619). JAPANESE (Arita); late 17th-early 18th century."
+        },
+        {
+          "source": "vam_wanli_arita_bowl",
+          "locator": "Gallery label",
+          "supports": [
+            "fakes",
+            "inscription"
+          ],
+          "quote": "Mark: 'Dai Ming Manreki nen sei' (made in the Wanli period of the great Ming Dynasty)"
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. XVIII, с. 306",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "The Chia Ching and Wan Li marks are common on these reproductions, which often catch the tone and spirit of the Ming ware with disquieting exactitude."
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 130, раздел о датах правления (Nien-hao)",
+          "supports": [
+            "dating",
+            "fakes"
+          ],
+          "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        }
+      ],
+      "verification": "Годы сверены по V&A (O168519: 1573-1620), Met (40230: 1573–1620) — совпадают; Хобсон 1915 (т. I, с. 215) и подпись V&A O493437 — 1573—1619 (расхождение на год, см. примечания)."
+    },
+    {
+      "inscription_text": "大明天啓年製",
+      "inscription_translation_ru": "Сделано в годы Тяньци Великой Мин",
+      "inscription_translit": "Da Ming Tianqi nian zhi",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "is_approximate": false,
+      "fakes_ru": "Отдельных указаний на подделки именно этой марки в использованных источниках нет; общее правило Бёртона и Хобсона — марка правления без других доказательств датой не считается — относится и к ней.",
+      "confusions_ru": null,
+      "notes_ru": "Годы правления: V&A — 1621-1627, Хобсон — 1621-1627; совпадают.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "tyantsi",
+      "name_ru": "Марка Тяньци",
+      "year_from": 1621,
+      "year_to": 1627,
+      "period_text": "правление Тяньци, 1621–1627",
+      "confidence": "high",
+      "placement_ru": "На дне, шесть знаков синим кобальтом под глазурью.",
+      "description_ru": "Шесть знаков «Да Мин Тяньци нянь чжи» кобальтом под глазурью. При Тяньци императорские заказы в Цзиндэчжэне почти прекратились, и, по Хобсону, вещи с этой маркой немногочисленны и в большинстве скромного качества: грубоватая масса, пузыри и оспины в глазури, тусклый или резкий синий. Вместе с тем Хобсон приводит ажурную чашу с рельефными фигурками и маркой Тяньци под дном как доказательство, что мастера этих лет умели работать тонко. Встречаются вещи этих лет и без марки правления — с благопожелательным знаком: в Музее Виктории и Альберта есть блюдо эпохи Тяньци со знаком «фу» («счастье») в круге.",
+      "dating_ru": "Редкая и неброская марка; её подлинность оценивают по массе и кобальту позднеминских вещей. Хобсон считал, что на ажурной чаше марка Тяньци показывает истинное время изготовления — в отличие от частой на таких чашах апокрифической марки Чэнхуа. Сама марка предмет не датирует: её ставили и при Цин, и в Японии, и в XX веке. Решают масса и подошва, глазурь, оттенок и растекание кобальта, рисунок и почерк знаков; надёжнее всего — сравнение с музейными предметами этой эпохи.",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "vam_tianqi",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "inscription",
+            "placement"
+          ],
+          "quote": "'da ming Tianqi nian zhi' in underglaze blue"
+        },
+        {
+          "source": "vam_tianqi",
+          "locator": "Title",
+          "supports": [
+            "years"
+          ],
+          "quote": "Dish, porcelain painted in underglaze blue and overglaze enamels; China, Ming dynasty, Tianqi mark and period (1621-1627)"
+        },
+        {
+          "source": "hobson1",
+          "locator": "т. I, гл. XVII, таблица марок, с. 215",
+          "supports": [
+            "years"
+          ],
+          "quote": "T'ien Ch'i, 1621—1627."
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. V, с. 76",
+          "supports": [
+            "years",
+            "dating",
+            "description"
+          ],
+          "quote": "an example in the Marsden Perry collection, Providence, U.S.A., has the T'ien Ch'i (1621-1627) date under the base, which no doubt represents the true period of its manufacture."
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. V, с. 86",
+          "supports": [
+            "description"
+          ],
+          "quote": "work at the Imperial factory was virtually suspended. The few existing specimens which bear the marks of T'ien Ch'i and Ch'ung Chêng (the T'ai Ch'ang mark is apparently unrepresented) are of little merit."
+        },
+        {
+          "source": "vam_tianqi_fu",
+          "locator": "Marks and inscriptions; датировка 1621-1627",
+          "supports": [
+            "description"
+          ],
+          "quote": "'fu' within a circle, in underglaze blue"
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 130, раздел о датах правления (Nien-hao)",
+          "supports": [
+            "dating",
+            "fakes"
+          ],
+          "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        }
+      ],
+      "verification": "Годы сверены по V&A (O494916: 1621-1627) и Хобсону 1915 (т. I, с. 215; т. II, с. 76: 1621-1627) — совпадают."
+    },
+    {
+      "inscription_text": "崇禎",
+      "inscription_translation_ru": "Чунчжэнь (девиз правления)",
+      "inscription_translit": "Chongzhen",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt",
+        "black"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "is_approximate": false,
+      "fakes_ru": "Отдельных указаний на подделки именно этой марки в использованных источниках нет; общее правило Бёртона и Хобсона — марка правления без других доказательств датой не считается — относится и к ней.",
+      "confusions_ru": null,
+      "notes_ru": "Годы правления расходятся на год: V&A — 1628-1644, Хобсон (1915) — 1628—1643. В 1644 году Пекин пал и император погиб, поэтому одни авторы заканчивают правление 1643, другие 1644 годом. Достоверность средняя: годы до 1644 — по одному музейному источнику, форма марки — по одной вещи V&A.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "chunchzhen",
+      "name_ru": "Марка Чунчжэнь",
+      "year_from": 1628,
+      "year_to": 1644,
+      "period_text": "правление Чунчжэнь, 1628–1644",
+      "confidence": "medium",
+      "placement_ru": "На дне; на банке Музея Виктории и Альберта — два знака девиза один над другим, кобальтом черноватого тона.",
+      "description_ru": "Марка последнего минского императора встречается на фарфоре крайне редко. В Музее Виктории и Альберта хранится приземистая сине-белая банка с соснами, сливой и бамбуком, на дне которой написаны только два знака девиза «Чунчжэнь» — один над другим, кобальтом черновато-синего тона, без названия династии и слов «нянь чжи». Хобсон в 1915 году знал лишь пару винных чашечек Британского музея с гусями и рисом в бледном серовато-синем, которые он назвал единственными представителями этой марки. По общей формуле полная марка выглядела бы как «Да Мин Чунчжэнь нянь чжи», но в использованных источниках такой надписи на конкретной вещи нет.",
+      "dating_ru": "Марка редка, и каждую вещь с ней приходится сверять с образцами позднего Мин — переходного стиля 1620-х — 1640-х годов. Сама марка предмет не датирует: её ставили и при Цин, и в Японии, и в XX веке. Решают масса и подошва, глазурь, оттенок и растекание кобальта, рисунок и почерк знаков; надёжнее всего — сравнение с музейными предметами этой эпохи.",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "vam_chongzhen",
+          "locator": "Marks and inscriptions",
+          "supports": [
+            "inscription",
+            "placement",
+            "description"
+          ],
+          "quote": "'Chongzhen' written one above the other in blackish blue on the base"
+        },
+        {
+          "source": "vam_chongzhen",
+          "locator": "Title",
+          "supports": [
+            "years"
+          ],
+          "quote": "Jar, porcelain painted in underglaze cobalt blue; China (Jingdezhen), Ming dynasty, Chongzhen mark and period (1628-1644)"
+        },
+        {
+          "source": "hobson1",
+          "locator": "т. I, гл. XVII, таблица марок, с. 215",
+          "supports": [
+            "years"
+          ],
+          "quote": "Ch'ung Chêng, 1628—1643."
+        },
+        {
+          "source": "hobson2",
+          "locator": "т. II, гл. V, с. 86",
+          "supports": [
+            "description"
+          ],
+          "quote": "A pair of wine cups in the British Museum, with freely drawn designs of geese and rice plants in pale greyish blue under a greyish glaze, are the solitary representatives of the Ch'ung Chêng mark."
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 130",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "These dates are usually written in six characters in two columns ; the name of the dynasty coming first, followed by the reign-name of the Emperor ; the usual ending is nien (year or period) chih (made)"
+        },
+        {
+          "source": "burton_hobson",
+          "locator": "с. 130, раздел о датах правления (Nien-hao)",
+          "supports": [
+            "dating",
+            "fakes"
+          ],
+          "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        }
+      ],
+      "verification": "Годы: V&A (O494630) — 1628-1644, Хобсон 1915 (т. I, с. 215) — 1628—1643; расхождение в конечном годе, поэтому medium. Форма марки — по одной вещи V&A."
+    }
+  ],
+  "commons_candidates": []
+}
