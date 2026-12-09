@@ -1,0 +1,1578 @@
+{
+  "maker": {
+    "slug": "arita",
+    "name_ru": "Арита (Имари)",
+    "name_original": "有田焼 (伊万里) — Arita-yaki (Imari)",
+    "kind": "factory",
+    "country_code": "JP",
+    "city": "Арита",
+    "active_from": 1610,
+    "active_to": null
+  },
+  "history_ru": "## Начало фарфора в Японии\nАрита в провинции Хидзэн (ныне префектура Сага) — первое место в Японии, где начали делать фарфор. Гончарное дело здесь вели корейские мастера, вывезенные после походов Тоётоми Хидэёси на Корею. Синий подглазурный фарфор в Хидзэне появился в 1610-е годы. По местной традиции, в 1616 году корейский гончар, известный как Канагаэ Самбэй, переселился в Ариту и нашёл на горе Идзумияма залежи фарфорового камня; Бринкли в 1901 году относил открытие к «около 1605 года». В 1637 году княжество Сага собрало производство фарфора в восточной части Ариты, у Идзумиямы.\n\n## Имари и вывоз в Европу\nОколо 1644 года, в смуту при смене династий Мин и Цин, вывоз китайского фарфора прекратился, и голландцы стали закупать японский. Печи Ариты быстро умножились, а товар расходился через порт Имари — поэтому аритский фарфор XVII — XIX веков называют «старым имари» (ко-имари). Для Европы делали непривычные формы: кофейники, кружки, солонки. Во второй половине XVII века сложился стиль Какиэмон — яркие эмали на белой массе.\n\n## Почему на дне китайские надписи\nВ эпоху Эдо мастерские Ариты почти никогда не ставили своего имени: на дне писали китайские девизы правлений («Сделано в годы Чэнхуа Великой Мин»), благопожелания вроде «фуку» и знаки, переделанные из китайских. Это подражание китайскому фарфору, а не обман и не дата. Девиз Чэнхуа ставили всю эпоху Эдо — через полтора-три века после самого правления, — поэтому по нему нельзя ни датировать вещь, ни отличить её от китайской. Время изготовления определяют по форме, массе, глазури и росписи; почерк знака помогает лишь в общих чертах.\n\n## Торговые марки XIX века\nВ 1841 году аритский купец Хисатоми Ёдзибэй получил право вывоза и стал метить товар своим брендом «Дзосюнтэй Сампо». С 1856 года вывозом занялся Тасиро Мондзаэмон с маркой «Хитёдзан Синпо», а в 1868 году право торговли получили ещё девять торговцев, среди них Фукагава Эйдзаэмон. Это первые на аритском фарфоре марки, называющие продавца, хотя часть тонких изделий делали на массе соседнего Микавати.\n\n## Компании эпохи Мэйдзи\nВ 1875 году мастерские Фукагава, Цудзи и Фукауми объединились в общество Коранся со знаком орхидеи. В 1879 году Цудзи и Фукауми вышли из него и основали Сэйдзи Кайся, которая делала и сервизы для двора, но пришла в упадок в 1890-е годы; в том же 1879 году первое общество Коранся преобразовали в компанию — предшественницу нынешней. В 1894 году Фукагава Тюдзи, сын Эйдзаэмона, основал собственную компанию Фукагава Сэйдзи со знаком горы Фудзи; с 1910 года она — поставщик императорского двора. Коранся и Фукагава Сэйдзи работают в Арите и сейчас.",
+  "history_sources": [
+    {
+      "source": "mlit_arita",
+      "locator": "раздел «Why Did Porcelain Develop in Arita?»",
+      "supports": [
+        "history"
+      ],
+      "quote": "Many of his commanders brought Korean artisans back with them after the failed invasions, including the lords of Hizen Province (modern-day Saga and Nagasaki Prefectures)."
+    },
+    {
+      "source": "mlit_arita",
+      "locator": "раздел «Flourishing Exports»",
+      "supports": [
+        "history"
+      ],
+      "quote": "This included shapes previously unknown to Arita’s potters, such as coffee pots, wine decanters, beer mugs, saltcellars, and mustard pots."
+    },
+    {
+      "source": "mlit_arita",
+      "locator": "раздел «Flourishing Exports»",
+      "supports": [
+        "history"
+      ],
+      "quote": "One of the most important types of Arita ware in the latter half of the seventeenth century was Kakiemon-style porcelain ware."
+    },
+    {
+      "source": "kcm",
+      "locator": "鈴田由紀夫, раздел о вывозе Ариты в XIX веке, с. 43",
+      "supports": [
+        "history"
+      ],
+      "quote": "明治元年 (1868) には前述したように、従来の田代紋左衛門に加えて９名が新たに貿易商として許可された。"
+    },
+    {
+      "source": "mlit_arita",
+      "locator": "раздел «Why Did Porcelain Develop in Arita?»",
+      "supports": [
+        "history"
+      ],
+      "quote": "In the 1610s, pottery stone was discovered in the Arita area."
+    },
+    {
+      "source": "mlit_arita",
+      "locator": "раздел «Discovery of Izumiyama»",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1616, a Korean potter whose name is recorded as Kanagae Sambe’e (d. 1655) moved to western Arita with a group of other potters."
+    },
+    {
+      "source": "mlit_arita",
+      "locator": "раздел «Discovery of Izumiyama»",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1637, the Saga domain concentrated Arita’s porcelain production in the east, near Izumiyama."
+    },
+    {
+      "source": "mlit_arita",
+      "locator": "раздел о вывозе",
+      "supports": [
+        "history"
+      ],
+      "quote": "Chinese exports of porcelain stopped and Dutch traders switched to buying Japanese porcelain."
+    },
+    {
+      "source": "mlit_arita",
+      "locator": "раздел о вывозе",
+      "supports": [
+        "history"
+      ],
+      "quote": "Porcelain produced by these kilns and those nearby was shipped around Japan through the port of Imari, and through this association it came to be called Imari ware (imari-yaki)."
+    },
+    {
+      "source": "kcm",
+      "locator": "井上康彦・大橋康二, раздел «２．肥前染付磁器に用いられた呉須の研究について», с. 4",
+      "supports": [
+        "history"
+      ],
+      "quote": "肥前の染付磁器生産は 1610 年代頃に始まった。"
+    },
+    {
+      "source": "brinkley",
+      "locator": "с. 56, Wares of Hizen",
+      "supports": [
+        "history"
+      ],
+      "quote": "the discoverer of Izumi-yama, with its immense stores of porcelain stone, and that the date of the discovery was about 1605."
+    },
+    {
+      "source": "kcm",
+      "locator": "鈴田由紀夫, раздел «３. 有田と三川内における銘の種類と使用期間», с. 50",
+      "supports": [
+        "description",
+        "dating"
+      ],
+      "quote": "有田や三川内など肥前の生産地において、奉納品など特別の製品を除けば製造者の銘を入れる習慣はなかった。製品には「太明成化年製」など中国風の装飾銘を入れるのが一般的であった。"
+    },
+    {
+      "source": "kcm",
+      "locator": "鈴田由紀夫, раздел о вывозе Ариты в XIX веке, с. 43",
+      "supports": [
+        "history"
+      ],
+      "quote": "有田における輸出再興は、天保 12 年 (1841) に久富与次兵衛が佐賀藩から貿易の一手販売の許可を得たことに始まる"
+    },
+    {
+      "source": "kcm",
+      "locator": "鈴田由紀夫, пояснение к рис. 1, с. 38",
+      "supports": [
+        "history"
+      ],
+      "quote": "肥碟山信甫とは安政３年 (1856) に佐賀藩から許可を得て貿易を開始した田代紋左衛門のブランド銘である。"
+    },
+    {
+      "source": "kcm",
+      "locator": "鈴田由紀夫, пояснение к рис. 4, с. 39",
+      "supports": [
+        "history"
+      ],
+      "quote": "香蘭社は深川・辻・深海の３つの窯元によって明治８年 (1875) に設立され、製品にはどの工場で作られたか分かるように蘭のマークとそれぞれの名前をいれることになっていた。"
+    },
+    {
+      "source": "mlit_koransha",
+      "locator": "последний абзац",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1879, the first Koransha was restructured into the Koransha Company (Kōransha Gōmei Gaisha), the predecessor of the current company, Koransha Co., Ltd."
+    },
+    {
+      "source": "redfern",
+      "locator": "Introduction, обоснование периода",
+      "supports": [
+        "history"
+      ],
+      "quote": "Seiji Kaisha, founded in 1879, also went into decline in the 1890s."
+    },
+    {
+      "source": "mlit_fukagawa_hist",
+      "locator": "английский текст",
+      "supports": [
+        "history"
+      ],
+      "quote": "Fukagawa-Seiji was appointed an official purveyor of porcelain to the Japanese Imperial Household in 1910."
+    },
+    {
+      "source": "mlit_fukagawa_kiln",
+      "locator": "абзац 1",
+      "supports": [
+        "history"
+      ],
+      "quote": "Since Fukagawa Chūji (1871–1934) founded Fukagawa-Seiji in 1894"
+    },
+    {
+      "source": "burton",
+      "locator": "с. 130, раздел «Chinese Porcelain», о датах правления",
+      "supports": [
+        "fakes",
+        "dating"
+      ],
+      "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+    }
+  ],
+  "sources": [
+    {
+      "key": "kcm",
+      "title": "佐賀県立九州陶磁文化館 研究紀要 第7号: 鈴田由紀夫「19世紀後半における有田と三川内の輸出品に関する研究」; 宮木貴史「柴田夫妻コレクションにみる銘款集成２― 延宝様式の時代 ―」",
+      "author": "鈴田由紀夫; 宮木貴史",
+      "year": 2022,
+      "publisher": "佐賀県立九州陶磁文化館 (Saga Prefectural Kyushu Ceramic Museum)",
+      "url": "https://saga-museum.jp/ceramic/docs/2378fbd5d48832475ed62a603e47a0a5.pdf",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "burton",
+      "title": "Handbook of Marks on Pottery & Porcelain",
+      "author": "W. Burton, R. L. Hobson",
+      "year": 1909,
+      "publisher": "Macmillan, London (скан Internet Archive)",
+      "url": "https://archive.org/details/handbookofmarkso00burt",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "brinkley",
+      "title": "Japan, its History, Arts and Literature. Vol. VIII: Keramic Art",
+      "author": "F. Brinkley",
+      "year": 1901,
+      "publisher": "J. B. Millet, Boston (скан Internet Archive)",
+      "url": "https://archive.org/details/japanitshistorya08brinuoft",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mlit_arita",
+      "title": "History of Arita Ware (многоязычный пояснительный текст)",
+      "author": null,
+      "year": 2021,
+      "publisher": "Japan Tourism Agency; Arita Inbound Multilingual Commentary Council",
+      "url": "https://www.mlit.go.jp/tagengo-db/common/001565471.pdf",
+      "kind": "web",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mlit_koransha",
+      "title": "Koransha History (многоязычный пояснительный текст)",
+      "author": null,
+      "year": 2021,
+      "publisher": "Japan Tourism Agency; Arita Inbound Multilingual Commentary Council",
+      "url": "https://www.mlit.go.jp/tagengo-db/common/001565499.pdf",
+      "kind": "web",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mlit_fukagawa_kiln",
+      "title": "Fukagawa-Seiji Kiln and Museum (многоязычный пояснительный текст)",
+      "author": null,
+      "year": 2020,
+      "publisher": "Japan Tourism Agency; Arita Inbound Multilingual Commentary Council",
+      "url": "https://www.mlit.go.jp/tagengo-db/R2-01946.html",
+      "kind": "web",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "mlit_fukagawa_hist",
+      "title": "Fukagawa-Seiji History and Vision (многоязычный пояснительный текст)",
+      "author": null,
+      "year": 2020,
+      "publisher": "Japan Tourism Agency; Arita Inbound Multilingual Commentary Council",
+      "url": "https://www.mlit.go.jp/tagengo-db/R2-01947.html",
+      "kind": "web",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "redfern",
+      "title": "Crafting Identities: Tableware for the Meiji Emperor (PhD thesis)",
+      "author": "Mary Anne Redfern",
+      "year": 2015,
+      "publisher": "University of East Anglia",
+      "url": "https://ueaeprints.uea.ac.uk/id/eprint/59198/1/MARedfern6379648Thesis.pdf",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O237523",
+      "title": "Cup, Arita, 1640–1660 (mark ‘fuku’ within a square)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O237523/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O493676",
+      "title": "Dish, Arita, 1675–1700 (mark ‘fuku’)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O493676/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O493440",
+      "title": "Dish, Arita, 1700–1725 (mark ‘da ming Chenghua nian zhi’)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O493440/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O436717",
+      "title": "Bowl, Arita, early 19th century (mark ‘Chenghua nian zhi’)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O436717/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O1155640",
+      "title": "Dish, Arita, ca. 1750–1850 (mark ‘Dai Ming Seika Nensei’)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1155640/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O182533",
+      "title": "Dish, Arita, 1700–1720 (Jiajing reign mark)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O182533/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O496571",
+      "title": "Dish, Arita, 1700–1750 (Jiajing reign mark in blue)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O496571/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O493437",
+      "title": "Dish, Arita, late 17th – early 18th century (mark ‘da ming Wanli nian zhi’)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O493437/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O436718",
+      "title": "Bowl, Arita, first half of 18th century (Wanli mark)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O436718/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O1155923",
+      "title": "Dish, Arita, ca. 1750–1825 (mark ‘Fukki chôshun’)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1155923/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O437823",
+      "title": "Cup and saucer, Arita, ca. 1800–1850 (mark ‘Fuki Choshun’)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O437823/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O437814",
+      "title": "Cup and saucer, Arita, ca. 1860–1880 (mark ‘Zoshintai Sanpo tsukuru’)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O437814/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O496432",
+      "title": "Vase, Arita, 1860–1870 (maker Hichōzan Shinpo)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O496432/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O171005",
+      "title": "Dish, Fukagawa Eizaemon, Arita, 1875",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O171005/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O494790",
+      "title": "Dish, Koransha Co., Ltd, Arita, 1875",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O494790/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "vam_O493483",
+      "title": "Incense burner, Fukagawa, Arita, 1900–1910 (mountain and ‘Fukagawa sei’)",
+      "author": null,
+      "year": null,
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O493483/",
+      "kind": "museum",
+      "reliability": "authoritative"
+    }
+  ],
+  "marks": [
+    {
+      "slug": "fuku-pechatnym-pocherkom",
+      "name_ru": "«Фуку» 福 печатным (чжуаньшу) почерком в квадратной рамке",
+      "inscription_text": "福",
+      "inscription_translation_ru": "счастье, благополучие",
+      "inscription_translit": "fuku",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1630,
+      "year_to": 1700,
+      "is_approximate": true,
+      "period_text": "1630-е — конец XVII века (позже реже)",
+      "confidence": "medium",
+      "placement_ru": "В круге ножки (на дне), кобальтом под глазурью, обычно в квадратной рамке.",
+      "description_ru": "Один иероглиф 福 («фуку», счастье, благополучие), написанный стилизованным печатным почерком и заключённый в квадратную рамку; рисуется синим кобальтом до глазурования. Это не имя мастера и не название мастерской, а благопожелание, заимствованное у китайского фарфора: в Арите эпохи Эдо производитель своего имени на изделиях, как правило, не ставил. По наблюдениям Кюсюского музея керамики, такой «фуку» ставили с 1630-х годов, когда на фарфоре Хидзэна вообще появились марки, и до 1670-х он был самым частым знаком; с 1670-х годов его вытесняет «вихревое фуку» с завитком на месте правой части знака. От «вихревого» варианта отличается чётким рисунком без спирали.",
+      "dating_ru": "Марка указывает на ранний арита — с 1630-х и в основном до последней четверти XVII века; с 1670-х годов она встречается всё реже. Точной даты она не даёт: благопожелание продолжали ставить и позже, поэтому решают форма, роспись и качество массы.",
+      "fakes_ru": null,
+      "confusions_ru": "Иероглиф «фуку» ставили и на фарфор Кутани (провинция Кага): Бёртон и Хобсон называют его обычным для Кага, Бринкли — самой частой подписью старого Кутани. По одной марке арита и кутани не различить; встречается он и на китайском фарфоре.",
+      "notes_ru": "Кюсюский музей керамики (Миядзаки, 2022): знак используется с 1630-х годов и убывает после 1670-х, к 1680-м его обгоняет «вихревое фуку». Самый ранний пример V&A — чашка 1640–1660 годов. V&A датирует «фуку» и предметы XVIII–XIX веков (1700–1750, 1800–1850) без уточнения почерка, поэтому верхняя граница условна.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, классификация B１ «福», с. 70",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "「福」の篆書体を銘としたものは肥前磁器銘の中でも早くから現れる。"
+        },
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, классификация B１ «福», с. 70",
+          "supports": [
+            "years"
+          ],
+          "quote": "前稿では B 類に限らず最も多い銘だったが、1670 年代以降は数を減らしていく。"
+        },
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, раздел «３. まとめ», о группе B, с. 72",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "肥前磁器に銘款を施すようになったと考えられる 1630 年代から使用され続けてきた B １が 1670 年代以降減少し、B ６が 1680 年代には量的に逆転して主流となって 18 世紀まで使用される。"
+        },
+        {
+          "source": "vam_O237523",
+          "locator": "Marks and inscriptions; дата 1640–1660",
+          "supports": [
+            "years",
+            "placement",
+            "description"
+          ],
+          "quote": "'fuku' within a square in underglaze blue"
+        },
+        {
+          "source": "vam_O493676",
+          "locator": "Marks and inscriptions; дата 1675–1700",
+          "supports": [
+            "years"
+          ],
+          "quote": "'fuku'"
+        },
+        {
+          "source": "burton",
+          "locator": "с. 183, таблица «Commendation marks»",
+          "supports": [
+            "description"
+          ],
+          "quote": "On Arita porcelain Fuku = happiness (common on Kaga porcelain)"
+        },
+        {
+          "source": "brinkley",
+          "locator": "с. 253–254, Wares of Kaga (дальше в тексте — «fuku», «good fortune»)",
+          "supports": [
+            "description"
+          ],
+          "quote": "Sometimes they put the name of the factory (Kutani), but in the majority of cases they employed simply the ideograph"
+        },
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, раздел «３. 有田と三川内における銘の種類と使用期間», с. 50",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "有田や三川内など肥前の生産地において、奉納品など特別の製品を除けば製造者の銘を入れる習慣はなかった。製品には「太明成化年製」など中国風の装飾銘を入れるのが一般的であった。"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): Кюсюский музей керамики (2022) — с 1630-х, убывает после 1670-х; V&A — примеры 1640–1660 и 1675–1700. Источники согласны, но нижнюю границу даёт только музей Кюсю — достоверность средняя.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "vikhrevoe-fuku-uzu-fuku",
+      "name_ru": "«Вихревое фуку» (удзу-фуку) 福 в двойной квадратной рамке",
+      "inscription_text": "福",
+      "inscription_translation_ru": "счастье, благополучие",
+      "inscription_translit": "uzu-fuku",
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1660,
+      "year_to": 1800,
+      "is_approximate": true,
+      "period_text": "1660-е — XVIII век",
+      "confidence": "medium",
+      "placement_ru": "На дне, внутри круга ножки, в двойной квадратной рамке.",
+      "description_ru": "Тот же знак 福, но правая часть иероглифа (элемент «поле», 田) нарисована спиралью — отсюда японское название «удзу-фуку», «вихревое фуку». Знак заключён в двойную квадратную рамку. Типичный вариант — спираль в три оборота; встречаются небрежные двухоборотные и огрублённые четырёхоборотные, а в XVIII веке рисунок распадается ещё сильнее. Прообраз китайский, но в Китае «фуку» писали в основном печатным или уставным почерком, а скоропись со спиралью делала один-два оборота; спираль в три оборота в двойной рамке — устойчивая форма Хидзэна. С 1680-х годов это главный вариант «фуку» в Арите.",
+      "dating_ru": "Появляется в 1660-х, к 1680-м становится главным вариантом и держится в течение XVIII века. Аккуратная спираль в три оборота скорее указывает на последнюю четверть XVII века, расплывшийся или огрублённый рисунок — на XVIII век; но это наблюдение о тенденции, а не точная граница.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы — по одному надёжному источнику (Миядзаки, Кюсюский музей керамики, 2022, по собранию Сибата). Цвет знака источник не указывает.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, классификация B６ «福（渦福）», с. 70",
+          "supports": [
+            "description"
+          ],
+          "quote": "二重角枠に入り、「田」の部分を渦状に描くいわゆる「渦福」を B ６とした。"
+        },
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, классификация B６ «福（渦福）», с. 70",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "1660 年代から出現し、1670 年代以降から 18 世紀にかけて B １に代わる「福」字銘の主流となる。"
+        },
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, классификация B６ «福（渦福）», с. 70",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "渦三重を典型とし、二重でラフな書き方のものや四重になって粗雑化したものもある。18 世紀にはさらに崩れる。"
+        },
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, раздел «３. まとめ», о группе B, с. 72",
+          "supports": [
+            "description"
+          ],
+          "quote": "B ６の源流は中国磁器にあるが、福字銘は篆書体か楷書体が主であり、草書体も「田」が渦を成しても一重か二重である。"
+        },
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, раздел «３. まとめ», о группе B, с. 72",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "肥前磁器に銘款を施すようになったと考えられる 1630 年代から使用され続けてきた B １が 1670 年代以降減少し、B ６が 1680 年代には量的に逆転して主流となって 18 世紀まで使用される。"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): годы только по Кюсюскому музею керамики (2022); второго независимого источника с датами варианта не найдено.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "apokrificheskaya-marka-chenghua",
+      "name_ru": "Апокрифическая китайская марка правления Чэнхуа (大明成化年製)",
+      "inscription_text": "大明成化年製",
+      "inscription_translation_ru": "Сделано в годы Чэнхуа Великой Мин",
+      "inscription_translit": "Da Ming Chenghua nian zhi (яп. Dai Min Seika nensei)",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1630,
+      "year_to": 1868,
+      "is_approximate": true,
+      "period_text": "1630-е — конец эпохи Эдо",
+      "confidence": "high",
+      "placement_ru": "На дне, внутри круга ножки, синим кобальтом под глазурью.",
+      "description_ru": "Шесть иероглифов «Сделано в годы Чэнхуа Великой Мин» — девиз китайского императора, правившего в 1465–1487 годах. На японском фарфоре это не дата и не знак мастерской: потребители ценили китайский фарфор, и гончары Хидзэна с первых лет копировали не только росписи, но и китайские надписи на дне. Чэнхуа — самая частая из таких марок, её ставили всю эпоху Эдо. Встречаются искажённые варианты: «太明成化年製», отдельная строка «化年製», «宣明成化年製» и другие переделки, которые показывают, что надпись воспроизводили как узор, не всегда понимая её смысл.",
+      "dating_ru": "Марка не датирует предмет. Правление Чэнхуа закончилось за полтора века до появления фарфора в Арите, а саму надпись в Арите ставили с 1630-х годов до конца эпохи Эдо: в V&A есть такие марки на изделиях 1700–1725 годов, второй половины XVIII и начала XIX века. Время изготовления определяют по форме, массе, глазури, росписи и почерку марки, а не по названному в ней правлению.",
+      "fakes_ru": "Апокрифическая марка — не подделка в обычном смысле: её ставили открыто, как часть «китайского» облика вещи. Но она вводит в заблуждение так же, как подделка. Бёртон и Хобсон (1909) предупреждали, что китайские даты правления нельзя принимать за настоящую дату без других доказательств: сами китайцы ставили старые девизы на новые изделия. На японском фарфоре такая марка тем более ничего не говорит о времени: она ставилась в Арите десятилетиями и столетиями позже названного в ней правления.",
+      "confusions_ru": "Ту же марку ставили и в самом Китае на изделиях более поздних династий, поэтому по ней нельзя отличить японский предмет от китайского — нужно смотреть на массу, глазурь, ножку и роспись.",
+      "notes_ru": "Кюсюский музей керамики: марка использовалась «на протяжении всей эпохи Эдо», с 1630-х. V&A датирует свои предметы с этой маркой 1700–1725, ок. 1750–1850 и началом XIX века — внутри того же диапазона. Верхняя граница 1868 — конец эпохи Эдо, условно.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, классификация A３ «大明成化年製», с. 68",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "「大明成化年製」 中国磁器銘に倣ったもので、江戸時代を通じて使用された。"
+        },
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, классификация A３, с. 69",
+          "supports": [
+            "years"
+          ],
+          "quote": "1630 年代から引き続き使用されるが、さらに数は多い。"
+        },
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, классификация A５ «化年製», с. 69",
+          "supports": [
+            "description"
+          ],
+          "quote": "「化年製」「大明成化年製」から「化年製」の１行３文字を分離した銘。"
+        },
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, классификация A19 «宣明成化年製», с. 69",
+          "supports": [
+            "description"
+          ],
+          "quote": "「宣明成化年製」「大明成化年製」の「大」を「宣」にしたもの。"
+        },
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, классификация A20 «太明嘉化年製», с. 69",
+          "supports": [
+            "description"
+          ],
+          "quote": "「太明嘉化年製」「太明成化年製」の「成」を「嘉」にしたもの。"
+        },
+        {
+          "source": "vam_O493440",
+          "locator": "Marks and inscriptions; дата 1700–1725",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "'da ming Chenghua nian zhi'"
+        },
+        {
+          "source": "vam_O436717",
+          "locator": "Marks and inscriptions; дата early 19th century",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "'Chenghua nian zhi' in underglaze blue"
+        },
+        {
+          "source": "vam_O1155640",
+          "locator": "Marks and inscriptions; дата ca. 1750–1850",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "'Dai Ming Seika Nensei' in underglaze blue on base"
+        },
+        {
+          "source": "burton",
+          "locator": "с. 182, раздел «Japanese Porcelain»",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Chinese influence is almost always apparent in Japanese porcelain, and the early wares, if marked at all, usually display a Chinese date, symbol, or mark of commendation."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 182, сноска 1",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "Such as the nienhao of the Ch'eing Hua (Jap. Seika), Chia Ching (Jap. Ka-sei), Wan Li (Jap. Man-reki), Ch'ien Lung (Jap. Ken-riu)"
+        },
+        {
+          "source": "burton",
+          "locator": "с. 130, раздел «Chinese Porcelain», о датах правления",
+          "supports": [
+            "fakes",
+            "dating"
+          ],
+          "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        },
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, раздел «２. 銘の分類», с. 68",
+          "supports": [
+            "description"
+          ],
+          "quote": "肥前磁器の高台内に記される銘は基本的には中国磁器銘の模倣及びそれが転化したものである"
+        },
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, раздел «３. 有田と三川内における銘の種類と使用期間», с. 50",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "有田や三川内など肥前の生産地において、奉納品など特別の製品を除けば製造者の銘を入れる習慣はなかった。製品には「太明成化年製」など中国風の装飾銘を入れるのが一般的であった。"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): Кюсюский музей керамики (2022) — с 1630-х и всю эпоху Эдо; V&A — примеры 1700–1725, ок. 1750–1850, начало XIX века; Бёртон и Хобсон (1909) — японский фарфор с китайскими девизами. Расхождений по годам нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "apokrificheskaya-marka-xuande",
+      "name_ru": "Апокрифическая китайская марка правления Сюаньдэ (宣徳年製)",
+      "inscription_text": "宣徳年製",
+      "inscription_translation_ru": "Сделано в годы Сюаньдэ",
+      "inscription_translit": "Xuande nian zhi (яп. Sentoku nensei)",
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1650,
+      "year_to": 1700,
+      "is_approximate": true,
+      "period_text": "вторая половина XVII века",
+      "confidence": "medium",
+      "placement_ru": "На дне, внутри круга ножки, четыре знака без названия династии.",
+      "description_ru": "Четыре знака «Сделано в годы Сюаньдэ» — девиз минского императора, правившего в 1426–1435 годах; название династии «Великая Мин» здесь опущено. В Арите эту надпись ставили реже, чем Чэнхуа, и в основном во второй половине XVII века; фрагменты с ней найдены при раскопках печей Тёкитидани и Какиэмона. Рядом встречаются гибриды, собранные из двух девизов: «宣明年製» (Сюань вместо «Великой» в названии династии) и «宣嘉年製» (по знаку из Сюаньдэ и Цзяцзин), — для Ариты XVII века они характерны.",
+      "dating_ru": "Как и все китайские девизы на японском фарфоре, марка не называет год изготовления: между правлением Сюаньдэ и ариты больше двух веков. Сама надпись и её гибриды указывают скорее на вторую половину XVII века, но окончательно время определяют по предмету.",
+      "fakes_ru": "Апокрифическая марка — не подделка в обычном смысле: её ставили открыто, как часть «китайского» облика вещи. Но она вводит в заблуждение так же, как подделка. Бёртон и Хобсон (1909) предупреждали, что китайские даты правления нельзя принимать за настоящую дату без других доказательств: сами китайцы ставили старые девизы на новые изделия. На японском фарфоре такая марка тем более ничего не говорит о времени: она ставилась в Арите десятилетиями и столетиями позже названного в ней правления.",
+      "confusions_ru": null,
+      "notes_ru": "Годы — по одному надёжному источнику (Кюсюский музей керамики, 2022). Цвет надписи источник не указывает.",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, классификация A10 «宣徳年製», с. 69",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "「宣徳年製」 中国明王朝の「宣徳」（1426 ～ 1435 年）を表す。17 世紀後半にみられ、長吉谷窯跡、柿右衛門窯跡などに出土例がある。"
+        },
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, классификация A18 «宣嘉年製», с. 69",
+          "supports": [
+            "description"
+          ],
+          "quote": "「宣嘉年製」「宣徳」及び「嘉靖」から 1 文字ずつとって銘としたもの。柿右衛門窯跡に出土例があり、17 世紀後半に特徴的な銘である。"
+        },
+        {
+          "source": "burton",
+          "locator": "с. 130, раздел «Chinese Porcelain», о датах правления",
+          "supports": [
+            "fakes",
+            "dating"
+          ],
+          "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        },
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, раздел «２. 銘の分類», с. 68",
+          "supports": [
+            "description"
+          ],
+          "quote": "肥前磁器の高台内に記される銘は基本的には中国磁器銘の模倣及びそれが転化したものである"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): годы только по Кюсюскому музею керамики (2022); в V&A предметов ариты с этой маркой не нашлось.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "apokrificheskaya-marka-jiajing",
+      "name_ru": "Апокрифическая китайская марка правления Цзяцзин (大明嘉靖年製)",
+      "inscription_text": "大明嘉靖年製",
+      "inscription_translation_ru": "Сделано в годы Цзяцзин Великой Мин",
+      "inscription_translit": "Da Ming Jiajing nian zhi (яп. Dai Min Kasei nensei)",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1650,
+      "year_to": 1750,
+      "is_approximate": true,
+      "period_text": "1650-е — первая половина XVIII века",
+      "confidence": "high",
+      "placement_ru": "На дне, внутри круга ножки, синим под глазурью; шесть знаков.",
+      "description_ru": "Шесть знаков «Сделано в годы Цзяцзин Великой Мин» — девиз императора, правившего в 1522–1566 годах. В Арите надпись встречается с 1650-х годов, а в V&A она стоит на нарядных тарелках в палитре имари начала XVIII века. Бывает и сокращённой — «嘉靖年製» без названия династии, или одним знаком «嘉»: с 1670-х этот единственный знак в двойной квадратной рамке, аккуратно выписанный, характерен для находок на месте печи Какиэмона. Встречаются и искажения вроде «太明嘉成年製» и «太明嘉化年製».",
+      "dating_ru": "Девиз Цзяцзин не датирует японский предмет: правление закончилось почти за полвека до начала фарфора в Арите, а надпись ставили с 1650-х и в XVIII веке. Примеры в V&A датированы 1700–1720, около 1720 и 1700–1750 годами.",
+      "fakes_ru": "Апокрифическая марка — не подделка в обычном смысле: её ставили открыто, как часть «китайского» облика вещи. Но она вводит в заблуждение так же, как подделка. Бёртон и Хобсон (1909) предупреждали, что китайские даты правления нельзя принимать за настоящую дату без других доказательств: сами китайцы ставили старые девизы на новые изделия. На японском фарфоре такая марка тем более ничего не говорит о времени: она ставилась в Арите десятилетиями и столетиями позже названного в ней правления.",
+      "confusions_ru": null,
+      "notes_ru": "Кюсюский музей керамики: с 1650-х; V&A: примеры 1700–1750. Верхняя граница условна — по самым поздним музейным примерам.",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, классификация A６ «大明嘉靖年製», с. 69",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "「大明嘉靖年製」 中国明王朝の「嘉靖」（1522 ～ 1566 年）を表すもので、1650 年代から引き続きみられる。"
+        },
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, классификация A13 «嘉», с. 69",
+          "supports": [
+            "description"
+          ],
+          "quote": "1670 年代以降は二重の角枠に入る。二重角枠の銘はいずれも丁寧で描き方に揺れがなく、柿右衛門窯跡の出土例に特徴的な銘である。"
+        },
+        {
+          "source": "vam_O182533",
+          "locator": "Marks and inscriptions; дата 1700–1720",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "Six-character Chinese reign mark of the Jiajing period (1522-66)"
+        },
+        {
+          "source": "vam_O496571",
+          "locator": "Marks and inscriptions; дата 1700–1750",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Mark of the Jiajing period of the Ming dynasty in blue"
+        },
+        {
+          "source": "burton",
+          "locator": "с. 182, сноска 1",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "Such as the nienhao of the Ch'eing Hua (Jap. Seika), Chia Ching (Jap. Ka-sei), Wan Li (Jap. Man-reki), Ch'ien Lung (Jap. Ken-riu)"
+        },
+        {
+          "source": "burton",
+          "locator": "с. 130, раздел «Chinese Porcelain», о датах правления",
+          "supports": [
+            "fakes",
+            "dating"
+          ],
+          "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        },
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, раздел «２. 銘の分類», с. 68",
+          "supports": [
+            "description"
+          ],
+          "quote": "肥前磁器の高台内に記される銘は基本的には中国磁器銘の模倣及びそれが転化したものである"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): Кюсюский музей керамики (2022) — с 1650-х; V&A — примеры 1700–1720 и 1700–1750; Бёртон и Хобсон называют Цзяцзин среди девизов на японском фарфоре. Расхождений нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "apokrificheskaya-marka-wanli",
+      "name_ru": "Апокрифическая китайская марка правления Ваньли (大明萬暦年製)",
+      "inscription_text": "大明萬暦年製",
+      "inscription_translation_ru": "Сделано в годы Ваньли Великой Мин",
+      "inscription_translit": "Da Ming Wanli nian zhi (яп. Dai Min Banreki nensei)",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1680,
+      "year_to": 1800,
+      "is_approximate": true,
+      "period_text": "конец XVII — XVIII век",
+      "confidence": "high",
+      "placement_ru": "На дне, внутри круга ножки, синим кобальтом под глазурью.",
+      "description_ru": "Шесть знаков «Сделано в годы Ваньли Великой Мин» — девиз императора, правившего в 1573–1620 годах (по Кюсюскому музею — до 1619 года). В Хидзэне надпись появляется в конце XVII века и становится заметно чаще в XVIII веке; в V&A она стоит на чаше с драконом первой половины XVIII века и на блюде в стиле минского «пятицветья» (усай) рубежа XVII–XVIII веков. Девиз позднеминского правления здесь — часть подражания китайскому образцу.",
+      "dating_ru": "Ваньли — это время китайских образцов, а не изготовления японской вещи. Сама надпись на арите говорит скорее о конце XVII — XVIII веке, но надёжно дату дают только форма, масса и роспись.",
+      "fakes_ru": "Апокрифическая марка — не подделка в обычном смысле: её ставили открыто, как часть «китайского» облика вещи. Но она вводит в заблуждение так же, как подделка. Бёртон и Хобсон (1909) предупреждали, что китайские даты правления нельзя принимать за настоящую дату без других доказательств: сами китайцы ставили старые девизы на новые изделия. На японском фарфоре такая марка тем более ничего не говорит о времени: она ставилась в Арите десятилетиями и столетиями позже названного в ней правления.",
+      "confusions_ru": null,
+      "notes_ru": "Кюсюский музей керамики: марка чаще встречается с XVIII века, но появляется уже в период 1660-х — 1700-х (единичный пример). V&A: конец XVII — начало XVIII и первая половина XVIII века. Нижняя граница 1680 условна.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "kcm",
+          "locator": "宮木貴史, классификация A24 «大明萬暦年製», с. 69",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "「大明萬暦年製」 中国明王朝の「萬暦」（1573 ～ 1619 年）を表す。18 世紀以降に多い銘だが、この時代から出現していたことが分かる。"
+        },
+        {
+          "source": "vam_O493437",
+          "locator": "Marks and inscriptions; дата late 17th century – early 18th century",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "'da ming Wanli nian zhi'"
+        },
+        {
+          "source": "vam_O436718",
+          "locator": "Marks and inscriptions; дата first half of 18th century",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "Mark of the Chinese emperor Wanli (1573-1620) in underglaze blue"
+        },
+        {
+          "source": "burton",
+          "locator": "с. 182, сноска 1",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "Such as the nienhao of the Ch'eing Hua (Jap. Seika), Chia Ching (Jap. Ka-sei), Wan Li (Jap. Man-reki), Ch'ien Lung (Jap. Ken-riu)"
+        },
+        {
+          "source": "burton",
+          "locator": "с. 130, раздел «Chinese Porcelain», о датах правления",
+          "supports": [
+            "fakes",
+            "dating"
+          ],
+          "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): Кюсюский музей керамики (2022) — в основном XVIII век, появляется уже в конце XVII; V&A — примеры конца XVII — первой половины XVIII века. Согласны.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "fuki-choshun",
+      "name_ru": "Благопожелание «Фуки тёсюн» (富貴長春)",
+      "inscription_text": "富貴長春",
+      "inscription_translation_ru": "богатство, знатность и вечная весна",
+      "inscription_translit": "fuki chōshun",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1750,
+      "year_to": 1850,
+      "is_approximate": true,
+      "period_text": "вторая половина XVIII — первая половина XIX века",
+      "confidence": "medium",
+      "placement_ru": "На дне, синим кобальтом под глазурью.",
+      "description_ru": "Четыре знака 富貴長春 — китайское благопожелание «богатство, знатность и вечная весна». Это не девиз правления и не имя производителя, а «марка похвалы», как их называли Бёртон и Хобсон: надпись желает владельцу благополучия. На фарфоре Ариты она стоит на расписных тарелках, чашах и чайных парах в палитре имари — синий под глазурью, красный, зелёный и золото. Как и девизы правления, такие надписи пришли из Китая, поэтому сама надпись не отличает японскую вещь от китайской.",
+      "dating_ru": "В V&A предметы ариты с этой надписью датированы примерно 1750–1825 и 1800–1850 годами. Это примеры, а не границы употребления: надпись подсказывает поздний арита эпохи Эдо, но дату уточняют по самому предмету.",
+      "fakes_ru": null,
+      "confusions_ru": "Китайское благопожелание; та же надпись встречается на китайском фарфоре, так что по марке страну не определить.",
+      "notes_ru": "Оба датированных примера — из одного музея (V&A); Бёртон и Хобсон приводят надпись среди японских «марок похвалы» без даты. Поэтому достоверность средняя.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "vam_O1155923",
+          "locator": "Marks and inscriptions; дата ca. 1750–1825",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "'Fukki chôshun'"
+        },
+        {
+          "source": "vam_O437823",
+          "locator": "Marks and inscriptions; дата ca. 1800–1850",
+          "supports": [
+            "years",
+            "placement"
+          ],
+          "quote": "'Fuki Choshun' in underglaze blue on base"
+        },
+        {
+          "source": "burton",
+          "locator": "с. 184, таблица «Commendation marks»",
+          "supports": [
+            "inscription",
+            "description"
+          ],
+          "quote": "Fuki cho shun = Riches, honour and eternal spring"
+        },
+        {
+          "source": "burton",
+          "locator": "с. 182, раздел «Japanese Porcelain»",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "Chinese influence is almost always apparent in Japanese porcelain, and the early wares, if marked at all, usually display a Chinese date, symbol, or mark of commendation."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): V&A — два предмета ариты (ок. 1750–1825 и ок. 1800–1850); второго независимого датирующего источника нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "zoshuntei-sanpo",
+      "name_ru": "«Дзосюнтэй Сампо дзо» (蔵春亭三保造) — торговая марка Хисатоми Ёдзибэя",
+      "inscription_text": "蔵春亭三保造",
+      "inscription_translation_ru": "сделано: Сампо, павильон Дзосюн",
+      "inscription_translit": "Zōshuntei Sanpo zō",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt",
+        "red"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1841,
+      "year_to": 1871,
+      "is_approximate": true,
+      "period_text": "1840-е — 1860-е годы",
+      "confidence": "low",
+      "placement_ru": "На дне: синим кобальтом под глазурью или красной надглазурной краской поверх готового изделия.",
+      "description_ru": "Одна из первых в Арите марок, называющих не китайское правление, а продавца. Дзосюнтэй Сампо — торговое имя (бренд) аритского купца Хисатоми Ёдзибэя, который в 1841 году получил от княжества Сага право экспортной торговли. Он не держал своей печи: заказывал изделия лучшим мастерским Ариты, а тонкостенные чашки — в соседнем Микавати, и затем расписывал и метил их в Арите. Поэтому марка может стоять синим под глазурью или красным поверх неё. По наблюдениям музея, у знака 蔵 обычно длинный косой росчерк, а у 亭 нижняя черта тянется прямо вниз.",
+      "dating_ru": "Музейная хронология: с 1841 года; уверенно — до смерти Хисатоми Ёдзибэя в 1861 году, а под этим именем товар, вероятно, вывозили до 1871 года, когда умер его брат и наследник Хисатоми Ёхэй. Марка указывает на экспортный фарфор середины XIX века, но не на место изготовления массы.",
+      "fakes_ru": null,
+      "confusions_ru": "Изделия с этой маркой могли быть сделаны в Микавати (Хирадо) и лишь расписаны в Арите; Бринкли и Бёртон с Хобсоном вообще относили марку к Микавати. Различить массу Микавати и тонкую массу Ариты, по словам музея, трудно.",
+      "notes_ru": "Источники расходятся. Кюсюский музей керамики (Судзута, 2022): бренд Хисатоми, с 1841 года, до 1861 года сплошной линией, затем пунктиром; товар с этим именем вывозился до 1871 года. Бринкли (1901): марку начали ставить около 1825 года в Микавати; Бёртон и Хобсон (1909): Микавати, ок. 1830. V&A датирует пару с надписью «Zoshintai Sanpo tsukuru» ок. 1860–1880 годами. Чтение 三保: Бринкли — «Miho», V&A — «Sanpo».",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, раздел «（１）有田の銘款», с. 51",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "表中左端の「蔵春亭三保」は第１章の「（２）19 世紀における有田と三川内の輸出について」でふれたように天保 12 年 (1841) を上限としている。"
+        },
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, раздел о вывозе Ариты в XIX веке, с. 43",
+          "supports": [
+            "years"
+          ],
+          "quote": "久富与平 ( 蔵春亭西畝 ) が没する明治４年 (1871) までは蔵春亭銘の製品は輸出されたと考えられる"
+        },
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, раздел «（１）三川内素地の有田利用», с. 38",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "多くは白磁のまま有田側へ渡され、有田で「蔵春亭三保造」や「肥碟山信甫造」のブランド銘が上絵付けされて輸出されている。"
+        },
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, пояснение к рис. 12–14, с. 46",
+          "supports": [
+            "description",
+            "placement"
+          ],
+          "quote": "図 12 の高形碗は高台内に「蔵春亭三保造」の染付銘がある。"
+        },
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, пояснение к рис. 12–14, с. 46",
+          "supports": [
+            "description"
+          ],
+          "quote": "銘の書体は蔵の戈づくりが長いのが多い。"
+        },
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, раздел о вывозе Ариты в XIX веке, с. 43",
+          "supports": [
+            "description"
+          ],
+          "quote": "有田白川の南里嘉十、南川原の柿右衛門や樋口等の一流窯元に製作させ、薄手碗や珈琲碗などの普通物は三川内に注文し"
+        },
+        {
+          "source": "brinkley",
+          "locator": "с. 111–112, Wares of Hizen",
+          "supports": [
+            "years"
+          ],
+          "quote": "This porcelain was almost invariably marked Zo-shun-tei Mi-ho-sei (made at the factory of Zoshun by Miho), a mark which began to be applied at Mikawachi, about 1825"
+        },
+        {
+          "source": "vam_O437814",
+          "locator": "Marks and inscriptions; дата ca. 1860–1880",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "'Zoshintai Sanpo tsukuru'"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): Кюсюский музей керамики (2022) — 1841–1861 (пунктиром до 1871), Арита; Бринкли (1901) — ок. 1825, Микавати; V&A — пара ок. 1860–1880. Источники расходятся по началу и месту — достоверность низкая.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "hichozan-shinpo",
+      "name_ru": "«Хитёдзан Синпо» (肥碟山信甫) — торговая марка Тасиро Мондзаэмона",
+      "inscription_text": "肥碟山信甫造",
+      "inscription_translation_ru": "сделано: Синпо, Хизэн-Сараяма (Арита)",
+      "inscription_translit": "Hichōzan Shinpo zō",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt",
+        "red"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1856,
+      "year_to": 1890,
+      "is_approximate": false,
+      "period_text": "1856 — 1890",
+      "confidence": "medium",
+      "placement_ru": "На дне: синим кобальтом под глазурью («…信甫製») или красной надглазурной краской («…信甫造»).",
+      "description_ru": "Экспортный бренд аритского торговца Тасиро Мондзаэмона, получившего в 1856 году разрешение княжества Сага на внешнюю торговлю. «Хитёдзан» — книжное название Ариты, «Хизэн-Сараяма», то есть «гончарные горы Хизэна»; после Тасиро так же стали подписываться и другие аритские торговцы («Хитёдзан Фукагава», «Хитёдзан Хирабаяси»). Марка бывает в двух формах — «信甫造» и «信甫製»; по наблюдению музея, «造» в аритских марках обычно старше, «製» — новее. Изделия с этой маркой — тонкие расписные чашки, вазы и сервизы для вывоза; часть их делали на массе Микавати и расписывали в Арите.",
+      "dating_ru": "Начальная граница — 1856 год (разрешение на торговлю), конечная в музейной хронологии — 1890 год, смерть Тасиро Сукэсаку, сына Тасиро, который вёл экспорт. Марка указывает на экспортный фарфор конца эпохи Эдо и первой половины эпохи Мэйдзи.",
+      "fakes_ru": null,
+      "confusions_ru": "Синяя марка «肥碟山信甫製» не доказывает, что масса аритская: в раскопках Ариты найдены только черепки с красной маркой, а тонкие изделия Тасиро часто заказывал в Микавати.",
+      "notes_ru": "Годы — по Кюсюскому музею керамики (2022); V&A датирует вазу работы «Hichōzan Shinpo» 1860–1870 годами (внутри диапазона). Верхняя граница 1890 — условная граница музея по смерти Тасиро Сукэсаку (сам Мондзаэмон умер в 1900 году).",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, раздел «（１）有田の銘款», с. 51",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "「肥碟山信甫」は貿易を許可された安政３年 (1856) を上限としている。銘の下限は田代紋左衛門の長男田代助作の没した明治 23 年 (1890) とした。"
+        },
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, раздел «（１）有田の銘款», с. 51",
+          "supports": [
+            "description"
+          ],
+          "quote": "「肥碟山」という名称は肥前の皿山を意味し、有田皿山の別称として用いられている。"
+        },
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, раздел «（１）有田の銘款», с. 51",
+          "supports": [
+            "description"
+          ],
+          "quote": "佐賀藩の貿易の鑑札が増やされると、新規の貿易商が田代に倣って用いたと推測される。"
+        },
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, раздел «（１）有田の銘款», с. 51",
+          "supports": [
+            "description"
+          ],
+          "quote": "「造」と「製」の使い分けに明確な根拠はないが、全般に「造」の方が古く「製」の方が新しい傾向がある。"
+        },
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, пояснение к рис. 17, с. 46",
+          "supports": [
+            "placement",
+            "description"
+          ],
+          "quote": "有田町内では「肥碟山信甫造」の赤絵銘の陶片は出土しているが、窯跡等から染付銘の「肥碟山信甫造 ( または製 )」の出土例は現時点では確認されていない"
+        },
+        {
+          "source": "vam_O496432",
+          "locator": "Artist/Maker; дата 1860–1870",
+          "supports": [
+            "years"
+          ],
+          "quote": "Hichōzan Shinpo"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): Кюсюский музей керамики (2022) — 1856–1890; V&A — ваза 1860–1870. Противоречий нет, но годы границ даёт один источник.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "hichozan-fukagawa-masterskaya-fukagavy",
+      "name_ru": "«Хитёдзан Фукагава» (肥碟山深川) — марка мастерской Фукагавы Эйдзаэмона до Коранся",
+      "inscription_text": "肥碟山深川製",
+      "inscription_translation_ru": "сделано: Фукагава, Хизэн-Сараяма (Арита)",
+      "inscription_translit": "Hichōzan Fukagawa sei",
+      "mark_type": "underglaze",
+      "colors": [
+        "cobalt",
+        "red"
+      ],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1868,
+      "year_to": 1877,
+      "is_approximate": true,
+      "period_text": "1868 — середина 1870-х",
+      "confidence": "medium",
+      "placement_ru": "На дне: синим под глазурью или красной надглазурной краской.",
+      "description_ru": "Марка семейной мастерской Фукагава в Арите при восьмом главе рода, Фукагаве Эйдзаэмоне, который в 1868 году стал одним из новых торговцев с правом вывоза. Варианты: «肥碟山深川» с окончанием «造» или «製», «日肥山深川造», краткое «深川造» на мелких вещах и развёрнутая надпись «大日本肥前皿山深川製» — «Сделано Фукагавой, Сараяма, Хизэн, Великая Япония» — на большом блюде 1875 года в V&A. Это ещё не марка компании: после 1875 года Фукагава вошёл в Коранся и стал ставить орхидею компании.",
+      "dating_ru": "Начало — 1868 год, когда Фукагава получил право экспорта. Конец условен: в 1875 году с основанием Коранся эту подпись сменила орхидея, но на выставке 1876 года в Филадельфии ещё были вещи с прежней маркой, поэтому музей продлевает её на два года пунктиром. Надпись с «大日本» («Великая Япония»), по Бёртону и Хобсону, сама по себе указывает на XIX век.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с маркой компании «Фукагава Сэйдзи» (с 1894 года, гора Фудзи и «深川製») — это отдельное предприятие, основанное сыном Эйдзаэмона, и с маркой Коранся «орхидея + 深川».",
+      "notes_ru": "Кюсюский музей керамики: «肥碟山深川» — 1868–1875, с пунктиром до 1877. V&A: блюдо 1875 года с надписью «大日本肥前皿山深川製»; V&A называет Эйдзаэмона главой мастерской с 1861 года (Бринкли — с 1856 года) и даёт годы жизни 1833–1889 (Агентство по туризму Японии — 1832–1889).",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, раздел «（１）有田の銘款», с. 52",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "「肥碟山深川」は明治元年 (1868) に新貿易商となった八代深川栄左衛門の銘である。"
+        },
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, раздел «（１）有田の銘款», с. 52",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "明治８年 (1875) に香蘭社を設立し、蘭のマークを会社の商標としたため、この銘は明治８年で終止したと解釈できる。"
+        },
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, раздел «（１）有田の銘款», с. 52",
+          "supports": [
+            "description"
+          ],
+          "quote": "同様の用いられ方をした銘に「日肥山深川造」がある。"
+        },
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, раздел «（１）有田の銘款», с. 52",
+          "supports": [
+            "description"
+          ],
+          "quote": "銘の字数が少なく、小形の製品に記されることが多い。"
+        },
+        {
+          "source": "vam_O171005",
+          "locator": "Marks and inscriptions; дата 1875",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "大日本肥前皿山深川製"
+        },
+        {
+          "source": "vam_O171005",
+          "locator": "Summary description",
+          "supports": [
+            "description"
+          ],
+          "quote": "Fukagawa Eizaemon (1833-1889), who took over the running of the family workshop in 1861, was one of the founders of the famous Koransha Company."
+        },
+        {
+          "source": "burton",
+          "locator": "с. 182, раздел «Japanese Porcelain»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Marks beginning with the words \"Dai Nippon\" (see p. 186) may be safely regarded as of nineteenth-century date."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): Кюсюский музей керамики (2022) — 1868–1875 (пунктиром до 1877); V&A — блюдо 1875 года с вариантом «大日本肥前皿山深川製». Согласны; конечная граница условна.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "orkhideya-koransha-fukagawa",
+      "name_ru": "Орхидея с подписью «深川» — марка компании Коранся (отдельное предприятие)",
+      "inscription_text": "深川製",
+      "inscription_translation_ru": "сделано Фукагавой (под знаком орхидеи Коранся)",
+      "inscription_translit": "Fukagawa sei",
+      "mark_type": "handwritten",
+      "colors": [
+        "red",
+        "gold"
+      ],
+      "motifs": [
+        "flower"
+      ],
+      "year_from": 1875,
+      "year_to": 1887,
+      "is_approximate": true,
+      "period_text": "1875 — 1880-е",
+      "confidence": "medium",
+      "placement_ru": "На дне, надглазурными красками: орхидея (иногда золотом) и рядом имя мастерской красным.",
+      "description_ru": "Коранся («Общество благоуханной орхидеи») — отдельное предприятие, которое в 1875 году основали аритские мастерские Фукагава, Цудзи и Фукауми. Знаком компании стала ветка орхидеи; чтобы было видно, какая из мастерских сделала вещь, рядом с орхидеей писали её имя — «深川造» или «深川製», «辻製», «喜三製». Марка рисовалась поверх глазури: на кофейном сервизе в музее Кюсю орхидея и подпись красные, на вазе в V&A орхидея золотая, а надпись красная. Сама ветка орхидеи, по Бринкли, и раньше была любимой маркой на аритском фарфоре.",
+      "dating_ru": "Орхидея с подписью «Фукагава» появилась не раньше основания Коранся в 1875 году; по сохранившимся вещам она известна до 1887 года. Орхидея с подписями «Цудзи» и «Фукауми» ограничена 1875–1879 годами: в 1879 году эти мастерские ушли из Коранся и основали Сэйдзи Кайся.",
+      "fakes_ru": null,
+      "confusions_ru": "Ветка орхидеи как знак на аритском фарфоре, по Бринкли, была в ходу и до Коранся, поэтому одна орхидея без подписи мастерской ещё не доказывает, что вещь сделана компанией после 1875 года.",
+      "notes_ru": "Год основания Коранся: 1875 — Кюсюский музей керамики, V&A и Агентство по туризму Японии; 1876 — Бринкли (1901). В 1879 году первое общество было преобразовано в компанию «Коранся Гомэй Гайся» — предшественницу нынешней Koransha Co., Ltd. Верхняя граница 1887 — последний известный музею пример именно этого сочетания; сама орхидея остаётся знаком компании.",
+      "sort_order": 110,
+      "sources": [
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, пояснение к рис. 4, с. 39",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "香蘭社は深川・辻・深海の３つの窯元によって明治８年 (1875) に設立され、製品にはどの工場で作られたか分かるように蘭のマークとそれぞれの名前をいれることになっていた。"
+        },
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, раздел «（１）有田の銘款», с. 52",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "蘭マークと「深川造 ( 製 )」は明らかに会社設立の明治８年 (1875) 以降であり、明治 20 年 (1887) までは伝世品で使用例が確認されている"
+        },
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, раздел «（１）有田の銘款», с. 52",
+          "supports": [
+            "dating"
+          ],
+          "quote": "辻と深海は明治 12 年 (1879) に精磁会社を設立するため、この銘の使用期間は明治８年から 12 年に限定される。"
+        },
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, пояснение к рис. 4, с. 39",
+          "supports": [
+            "placement"
+          ],
+          "quote": "図４の珈琲セットは蘭のマークと深川製の銘が赤絵で入れられている。"
+        },
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, подпись к рис. 5 (ваза V&A), с. 41",
+          "supports": [
+            "placement"
+          ],
+          "quote": "( 蘭マークは金彩、他は赤色 )"
+        },
+        {
+          "source": "brinkley",
+          "locator": "с. 113, Wares of Hizen",
+          "supports": [
+            "description"
+          ],
+          "quote": "This name, which literally signifies \" the company of the fragrant orchid,\" was that of a factory at which the Tsuji family had for many years been engaged in the manufacture of porcelain for official use."
+        },
+        {
+          "source": "vam_O494790",
+          "locator": "Marks and inscriptions; дата 1875",
+          "supports": [
+            "years"
+          ],
+          "quote": "'Made by Kajiwara Rikichi of the Koransha Company, Arita, Japan, in the eighth year of Meiji'"
+        },
+        {
+          "source": "mlit_koransha",
+          "locator": "абзац об основании",
+          "supports": [
+            "years"
+          ],
+          "quote": "Two years later, as Japan continued to modernize and westernize its domestic industries, Eizaemon VIII and his four partners founded the first Koransha (Gappon Soshiki Kōransha)."
+        },
+        {
+          "source": "brinkley",
+          "locator": "с. 113, Wares of Hizen",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "In 1876 he took the lead in establishing a keramic society called the Koran-sha."
+        },
+        {
+          "source": "brinkley",
+          "locator": "с. 113, Wares of Hizen",
+          "supports": [
+            "description"
+          ],
+          "quote": "A spray of orchid flowers and leaves had long been a favourite mark on Arita ware"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): основание Коранся в 1875 году — Кюсюский музей керамики, V&A, Агентство по туризму Японии (Бринкли — 1876); годы употребления именно «орхидея + 深川» (до 1887) — только Кюсюский музей керамики.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "seiji-kaisha",
+      "name_ru": "«Сэйдзи Кайся» (精磁会社) — марка компании Сэйдзи Кайся (отдельное предприятие)",
+      "inscription_text": "精磁会社製之",
+      "inscription_translation_ru": "изготовлено компанией Сэйдзи Кайся",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "text_only"
+      ],
+      "year_from": 1879,
+      "year_to": 1900,
+      "is_approximate": true,
+      "period_text": "1879 — 1890-е",
+      "confidence": "medium",
+      "placement_ru": "На дне, внутри круга ножки.",
+      "description_ru": "Сэйдзи Кайся («Компания чистого фарфора») — отдельное предприятие, которое в 1879 году основали вышедшие из Коранся мастерские Цудзи Кацудзо и братьев Фукауми. До 1879 года они ставили орхидею Коранся со своими подписями, после — марку новой компании с надписью вроде «精磁会社製之». Компания делала дорогой фарфор, в том числе сервизы европейского образца для императорского двора: в отличие от посуды японского образца, которую по обычаю эпохи Эдо не метили, эти вещи несли марку изготовителя.",
+      "dating_ru": "Марка ставилась с 1879 года. Компания пришла в упадок в 1890-е годы и не дожила до XX века, поэтому вещь с её маркой почти наверняка сделана в 1879–1890-х годах, а самые надёжно датированные — 1880-х.",
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Год основания: 1879 — Кюсюский музей керамики (Судзута, 2022) и диссертация М. Редферн (2015); 1880 — Бринкли (1901), у которого компания названа «Seiji-sha». Год закрытия в надёжных источниках не назван: у Редферн — упадок в 1890-е и «не дожила до XX века»; вторичные сайты называют 1897 и 1905 годы. Верхняя граница 1900 условна. Цвет и точный вид марки источники не описывают; чтение «製之» не приводим.",
+      "sort_order": 120,
+      "sources": [
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, раздел «（１）有田の銘款», с. 53",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "明治 12 年 (1879) に精磁会社を設立するまでは蘭のマークに「年木庵喜三製」「喜三製」を記し、明治 12 年以降は「精磁会社製之」等の銘を用いた。"
+        },
+        {
+          "source": "redfern",
+          "locator": "Introduction, обзор литературы",
+          "supports": [
+            "years"
+          ],
+          "quote": "While Seiji Kaisha did not survive into the twentieth century"
+        },
+        {
+          "source": "redfern",
+          "locator": "Introduction, обоснование периода",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Seiji Kaisha, founded in 1879, also went into decline in the 1890s."
+        },
+        {
+          "source": "redfern",
+          "locator": "глава 4, о тарелках Сэйдзи Кайся и Цудзи",
+          "supports": [
+            "description"
+          ],
+          "quote": "these dishes carry the marks of their makers. Produced by Seiji Kaisha and Tsuji"
+        },
+        {
+          "source": "redfern",
+          "locator": "глава 4, о тарелках Сэйдзи Кайся и Цудзи",
+          "supports": [
+            "description"
+          ],
+          "quote": "those Japanese-style items were left unmarked in accordance with the Edo-period precedents"
+        },
+        {
+          "source": "kcm",
+          "locator": "鈴田由紀夫, раздел «（１）有田の銘款», с. 52",
+          "supports": [
+            "description",
+            "years"
+          ],
+          "quote": "辻と深海は明治 12 年 (1879) に精磁会社を設立するため、この銘の使用期間は明治８年から 12 年に限定される。"
+        },
+        {
+          "source": "brinkley",
+          "locator": "с. 113, Wares of Hizen",
+          "supports": [
+            "years"
+          ],
+          "quote": "In 1880 Tsuji seceded from the Koran-sha, in company with several other experts, and established a separate association, to which they gave the name of Seiji-sha (pure ware company)."
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): начало 1879 — Кюсюский музей керамики и Редферн (UEA, 2015); Бринкли — 1880. Конец: Редферн — упадок в 1890-е, не дожила до XX века; точного года в надёжных источниках нет.",
+      "outside_active_years": null
+    },
+    {
+      "slug": "fudzi-fukagawa-seiji",
+      "name_ru": "Гора Фудзи и «深川製» — марка компании Фукагава Сэйдзи (отдельное предприятие)",
+      "inscription_text": "深川製",
+      "inscription_translation_ru": "сделано Фукагавой",
+      "inscription_translit": "Fukagawa sei",
+      "mark_type": null,
+      "colors": [],
+      "motifs": [],
+      "year_from": 1894,
+      "year_to": null,
+      "is_approximate": false,
+      "period_text": "с 1894 года",
+      "confidence": "medium",
+      "placement_ru": "На дне: изображение горы над надписью «深川製» в картуше.",
+      "description_ru": "Фукагава Сэйдзи — отдельная компания, которую в 1894 году основал Фукагава Тюдзи, младший сын Фукагавы Эйдзаэмона VIII, одного из основателей Коранся: Тюдзи хотел делать художественный фарфор, а не промышленные изделия. Знак компании с самого начала — гора Фудзи и река (река, по объяснению самой фирмы, — поток торговли); в V&A курильница 1900–1910 годов помечена горой и надписью «Fukagawa sei» в картуше. С 1910 года компания — поставщик двора; за годы у неё сменилось несколько вариантов марки.",
+      "dating_ru": "Марка с Фудзи ставится не раньше 1894 года и используется по сей день, поэтому сама по себе она отделяет вещь от фарфора эпохи Эдо, но не датирует её внутри XX–XXI веков: нужен конкретный вариант марки и сам предмет.",
+      "fakes_ru": null,
+      "confusions_ru": "Не путать с ранними марками мастерской Фукагава 1860–1870-х («肥碟山深川», «大日本肥前皿山深川製») и с маркой Коранся «орхидея + 深川»: в них есть имя Фукагава, но это другие периоды и другие предприятия.",
+      "notes_ru": "Год основания 1894 — Агентство по туризму Японии (тексты для компании) и диссертация М. Редферн; пример марки с горой — V&A (1900–1910). Цвет марки источники не указывают; мотива «гора» в словаре справочника нет, поэтому мотивы не заданы.",
+      "sort_order": 130,
+      "sources": [
+        {
+          "source": "mlit_fukagawa_kiln",
+          "locator": "абзац 1",
+          "supports": [
+            "years"
+          ],
+          "quote": "Since Fukagawa Chūji (1871–1934) founded Fukagawa-Seiji in 1894"
+        },
+        {
+          "source": "mlit_fukagawa_kiln",
+          "locator": "последний абзац, о логотипе",
+          "supports": [
+            "description"
+          ],
+          "quote": "Although different marks have been used for various purposes over the years, the logo has historically featured Mt. Fuji and a river. The mountain is one of the most famous symbols of Japan, and the river signifies the flow of trade."
+        },
+        {
+          "source": "mlit_fukagawa_hist",
+          "locator": "английский текст",
+          "supports": [
+            "description"
+          ],
+          "quote": "Unsatisfied with Koransha’s focus on industrial ceramics, Chūji left the company to create artistic pieces that emphasized design and technique."
+        },
+        {
+          "source": "vam_O493483",
+          "locator": "Marks and inscriptions; дата 1900–1910",
+          "supports": [
+            "years",
+            "description",
+            "placement"
+          ],
+          "quote": "A mountain and 'Fukagawa sei' in a cartouche"
+        },
+        {
+          "source": "redfern",
+          "locator": "глава 5, о марках императорского сервиза",
+          "supports": [
+            "years"
+          ],
+          "quote": "Established in 1894, Fukagawa Seiji only began to receive imperial orders from 1910"
+        }
+      ],
+      "clues": [],
+      "verification": "Сверено (2026-12-09): основание 1894 — Агентство по туризму Японии и Редферн (UEA, 2015); знак с горой Фудзи «с основания» — только текст Агентства для компании; V&A — пример 1900–1910.",
+      "outside_active_years": null
+    }
+  ],
+  "commons_candidates": []
+}

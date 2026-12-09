@@ -1,0 +1,1065 @@
+{
+  "maker": {
+    "slug": "noritake",
+    "name_ru": "Норитакэ (Моримура, Nippon Toki Kaisha)",
+    "name_original": "Noritake Co., Limited (Nippon Toki Kaisha)",
+    "kind": "factory",
+    "country_code": "JP",
+    "city": "Нагоя",
+    "active_from": 1904,
+    "active_to": null
+  },
+  "history_ru": "## Торговый дом Моримура\nИстория Норитакэ начинается не с завода, а с торговли. В 1876 году купец Итидзаэмон Моримура основал торговую фирму «Моримура-гуми» и отправил младшего брата Тоё (Ютаку) в Нью-Йорк открыть магазин японских товаров — Morimura Brothers. Сначала фирма торговала японскими древностями и разными мелочами, но доля фарфора росла. Сама она тогда посуду не делала: заказывала белый фарфор и роспись у мастерских в разных частях Японии и вывозила готовые вещи; с 1878 по 1884 год у братьев была и своя мастерская росписи. Поэтому качество раннего экспорта Моримуры заметно колеблется.\n\n## Завод в деревне Норитакэ\nПосле Всемирной выставки в Париже 1889 года, где Моримура и его компаньоны увидели европейский фарфор, они решили делать такой же в Японии и отправили инженеров учиться в Европу. В 1904 году была основана компания Nippon Toki Gomei Kaisha, и в деревне Норитакэ (ныне район Ниси в Нагое) построили завод с современным оборудованием. Освоение заняло десять лет: лишь в 1914 году вышел первый в Японии столовый сервиз европейского образца — «Sedan», и его отправили в США. С 1915 года крупные заказы давала американская фирма Larkin, раздававшая посуду Норитакэ покупателям своих товаров. В 1917 году компания стала акционерной (Nippon Toki Kabushiki Kaisha), в 1932 году начала исследования и выпуск костяного фарфора.\n\n## Марки разных рынков\nПосуду для разных стран маркировали по-разному: для США — кленовым листом, позже буквой M (Моримура) в венке, для Великобритании — знаком маруки, для Японии — своими марками с названием компании. На экспорт в США до 1921 года писали «Nippon» — японское название страны: так выполняли американское требование указывать происхождение товара. Это слово ставили все японские экспортёры, поэтому оно само по себе не марка фирмы; правило датировки по нему описано отдельно, в датирующей надписи «Nippon». С 1921 года вместо него пишут «Japan» или «Made in Japan». Первую марку Норитакэ, по сведениям музея Университета штата Айова, зарегистрировали в Японии в 1908 году, для ввоза в США — в 1911 году.\n\n## Война и послевоенные годы\nВвоз Норитакэ в США прекратился 7 декабря 1941 года. Завод пострадал, но не закрывался: делал немного посуды для Японии и шлифовальные круги. Первые послевоенные годы посуду, по объяснению самой компании, маркировали «Rose China», пока качество не вернулось к прежнему. В 1947 году в Нью-Йорке открылась Noritake Co., Inc., с 1948 года посуда Норитакэ снова продавалась в США; до весны 1952 года на экспорт ставили и «Occupied Japan». В 1953 году в венке появилась буква N вместо M. В 1981 году Nippon Toki Kabushiki Kaisha переименовали в Noritake Co., Limited.\n\n## Почему даты спорны\nМногие документы компании погибли во время войны, поэтому годы отдельных марок и смысл их цветов коллекционеры и авторы справочников определяют по-разному. Датировки ниже — по совпадению нескольких источников; где они расходятся, это сказано в примечаниях.",
+  "history_sources": [
+    {
+      "source": "noritake-history",
+      "locator": "раздел о 1876 годе",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1876, Ichizaemon set up a trading firm called \"Morimura Gumi\" and sent his brother, Toyo, to New York to open an imported goods store, \"Morimura Brothers\"."
+    },
+    {
+      "source": "noritake-history",
+      "locator": "раздел «Completion of Japan's First Dinner set»",
+      "supports": [
+        "history"
+      ],
+      "quote": "In the early days, their trade was focused on Japanese antiques and miscellaneous goods."
+    },
+    {
+      "source": "noritake-history",
+      "locator": "там же",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1889, Ichizaemon and his comrades visited the World Exposition in Paris and were impressed with beautifully and exquisitely decorated European porcelains."
+    },
+    {
+      "source": "noritake-history",
+      "locator": "там же",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1904, \"Nippon Toki Gomei Kaisha\", the forerunner of the NORITAKE CO., LIMITED, was established and a factory with modern equipment and facilities was constructed in Noritake, Takaba-villlage, Aichi,Japan (present: Noritake-shinmachi, Nishi-ku, Nagoya, Aichi)."
+    },
+    {
+      "source": "noritake-history",
+      "locator": "там же",
+      "supports": [
+        "history"
+      ],
+      "quote": "It was ten years later, in 1914, that Japan's first Western-style dinner set was finally completed and exported to the United States."
+    },
+    {
+      "source": "noritake-record",
+      "locator": "1915",
+      "supports": [
+        "history"
+      ],
+      "quote": "Bulk orders for tableware received from the Larkin Company in the USA"
+    },
+    {
+      "source": "noritake-record",
+      "locator": "1917",
+      "supports": [
+        "history"
+      ],
+      "quote": "Nippon Toki Gomei Kaisha was absorbed by Nippon Toki Kabushiki Kaisha"
+    },
+    {
+      "source": "noritake-record",
+      "locator": "1932",
+      "supports": [
+        "history"
+      ],
+      "quote": "Began research and production of bone china"
+    },
+    {
+      "source": "noritake-record",
+      "locator": "1981",
+      "supports": [
+        "history"
+      ],
+      "quote": "Nippon Toki Kabushiki Kaisha was renamed to NORITAKE CO., LIMITED"
+    },
+    {
+      "source": "noritake-usa",
+      "locator": "раздел Noritake History",
+      "supports": [
+        "history"
+      ],
+      "quote": "In 1904, the forerunner of the Noritake Company was established in the village of Noritake, a small suburb near Nagoya, Japan. The goal of this first factory was to create western-style dinnerware for export."
+    },
+    {
+      "source": "isu",
+      "locator": "биография производителя",
+      "supports": [
+        "history"
+      ],
+      "quote": "Morimura did not produce products during this period but exported the creations of others."
+    },
+    {
+      "source": "isu",
+      "locator": "биография производителя",
+      "supports": [
+        "history"
+      ],
+      "quote": "From 1878 to 1884 the Morimura brothers operated a china decorating facility of their own, but not a pottery."
+    },
+    {
+      "source": "isu",
+      "locator": "биография производителя",
+      "supports": [
+        "history"
+      ],
+      "quote": "The first Japanese registry for a Noritake backstamp is reported as 1908 for use in Japan. The first reported U.S. registry for a Noritake backstamp for importing is 1911."
+    },
+    {
+      "source": "isu",
+      "locator": "раздел о войне",
+      "supports": [
+        "history"
+      ],
+      "quote": "Although workers were few and access to the materials needed for production was limited, the factory never completely closed."
+    },
+    {
+      "source": "isu",
+      "locator": "заключительный раздел",
+      "supports": [
+        "history"
+      ],
+      "quote": "The loss of extensive company records during World War II makes some questions forever unanswerable."
+    },
+    {
+      "source": "maryland-jp",
+      "locator": "раздел Chronology",
+      "supports": [
+        "history"
+      ],
+      "quote": "The inclusion in a maker's mark of the word \"Nippon\" (Japan) dates the manufacture of a vessel between c. 1891 and 1921, when trade agreements mandated that the word \"Japan\" be used instead."
+    }
+  ],
+  "sources": [
+    {
+      "key": "noritake-history",
+      "title": "History of Noritake",
+      "author": null,
+      "year": null,
+      "publisher": "NORITAKE CO., LIMITED",
+      "url": "https://noritake.co.jp/eng/company/about/history",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "noritake-record",
+      "title": "Historical record (Corporate Development)",
+      "author": null,
+      "year": null,
+      "publisher": "NORITAKE CO., LIMITED",
+      "url": "https://noritake.co.jp/eng/company/about/historical_record",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "noritake-usa",
+      "title": "Noritake History",
+      "author": null,
+      "year": null,
+      "publisher": "Noritake China (NORITAKE U.S.A.)",
+      "url": "https://www.noritakechina.com/noritake-history",
+      "kind": "web",
+      "reliability": "primary"
+    },
+    {
+      "key": "isu",
+      "title": "Noritake (Japanese, founded 1904) — справка о производителе; по книге B. Page, D. Frederiksen, D. Six «Noritake: Jewel of the Orient» (2001)",
+      "author": null,
+      "year": null,
+      "publisher": "University Museums, Iowa State University (eMuseum)",
+      "url": "https://emuseum.its.iastate.edu/people/1921/noritake/objects",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "isu-pin-tray",
+      "title": "Pin Tray, Noritake, object 74.16.7",
+      "author": null,
+      "year": null,
+      "publisher": "University Museums, Iowa State University (eMuseum)",
+      "url": "https://emuseum.its.iastate.edu/objects/2985/pin-tray",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "isu-sometuke",
+      "title": "Plate, Royal Sometuke pattern (AKA: Twin Phoenix), Noritake, object 74.32.33",
+      "author": null,
+      "year": null,
+      "publisher": "University Museums, Iowa State University (eMuseum)",
+      "url": "https://emuseum.its.iastate.edu/objects/3280/royal-sometuke-pattern-aka-twin-phoenix",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "maryland-jp",
+      "title": "Japanese Hard-Paste Porcelain (Diagnostic Artifacts in Maryland)",
+      "author": "Patricia Samford",
+      "year": null,
+      "publisher": "Maryland Archaeological Conservation Laboratory",
+      "url": "https://apps.jefpat.maryland.gov/diagnostic/Porcelain/JapaneseHardPastePorcelain.aspx",
+      "kind": "article",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "incc",
+      "title": "Reproduction/Fake/Fantasy Nippon (Reproductions ALERTS!)",
+      "author": null,
+      "year": null,
+      "publisher": "International Nippon Collectors Club",
+      "url": "https://nipponcollectorsclub.com/reproductions-alerts/",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "keisei",
+      "title": "オールドノリタケの裏印・刻印",
+      "author": null,
+      "year": null,
+      "publisher": "敬誠アート (Keisei Art), антикварная галерея, Абико",
+      "url": "https://www.old-noritake-antique.com/stamp-noritake.html",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "mjpm",
+      "title": "NORITAKE — Porcelain of Nagoya, Aichi Prefecture",
+      "author": null,
+      "year": 2011,
+      "publisher": "Modern Japanese Pottery and Porcelain Marks (блог коллекционера)",
+      "url": "https://modernjapanesepotterymarks.blogspot.com/2011/05/noritake.html",
+      "kind": "web",
+      "reliability": "secondary"
+    },
+    {
+      "key": "lovetoknow",
+      "title": "Antique Noritake China",
+      "author": null,
+      "year": null,
+      "publisher": "LoveToKnow",
+      "url": "https://www.lovetoknow.com/home/antiques-collectibles/antique-noritake-china",
+      "kind": "web",
+      "reliability": "secondary"
+    }
+  ],
+  "marks": [
+    {
+      "inscription_text": "Hand Painted / NIPPON",
+      "inscription_translation_ru": "Расписано вручную / Япония",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "blue",
+        "green",
+        "red"
+      ],
+      "motifs": [],
+      "fakes_ru": "Международный клуб коллекционеров «Ниппона» (INCC) пишет, что первыми на подделках копировали именно марки фирмы Моримура — как самые выгодные. Подделки «Ниппона» массово появились с 1980-х годов; помимо марки клуб советует смотреть на сам фарфор: на ранних предметах с кленовым листом он тонкий и лёгкий, но может быть сероватым, а живопись подлинных вещей Моримуры многослойная, тогда как подделки выглядят тускло.",
+      "confusions_ru": null,
+      "notes_ru": "Годы расходятся: INCC — «about 1891 to 1911», Keisei Art и блог Modern Japanese Pottery Marks — 1891–1915. Все три источника — вторичные (клуб коллекционеров, антикварная галерея, блог).",
+      "clues": [],
+      "outside_active_years": "Марку ставила торговая фирма Моримура (Morimura Gumi / Morimura Brothers, с 1876 года) на экспортный фарфор, расписанный по её заказу, до основания завода Nippon Toki Gomei Kaisha в 1904 году; поэтому нижняя граница (1891) раньше начала работы фабрики.",
+      "slug": "klenovyj-list-hand-painted-nippon",
+      "name_ru": "Кленовый лист с «Hand Painted» и «Nippon»",
+      "year_from": 1891,
+      "year_to": 1911,
+      "is_approximate": true,
+      "period_text": "около 1891 — 1911 года (по другим данным — до 1915)",
+      "confidence": "low",
+      "placement_ru": "На дне изделия, печатная марка.",
+      "description_ru": "Самая ранняя из экспортных марок фирмы Моримура: небольшой контур кленового листа, рядом наклонная надпись «Hand Painted», под листом — слово «NIPPON». Такую марку ставили на вазы, блюда и другую «фантазийную» посуду, которую Моримура вывозила в США ещё до того, как построила собственный фарфоровый завод, и в первые годы его работы. Её встречают в синем, зелёном и красном цвете. Буквы M в венке здесь нет — она появляется позднее, примерно с 1911 года, и в литературе коллекционеров кленовый лист описан как её предшественник. Слово «Nippon» говорит лишь о стране происхождения, а не о фирме.",
+      "dating_ru": "Кленовый лист указывает на ранний экспорт Моримуры: примерно 1891–1911 годы. Нижнюю границу задаёт американское требование обозначать страну («Nippon»), верхнюю — переход на марку «M в венке». Один из справочников продлевает употребление листа до 1915 года, поэтому предмет с ним надёжнее относить к рубежу XIX–XX веков и первым полутора десятилетиям XX века.",
+      "sort_order": 10,
+      "sources": [
+        {
+          "source": "incc",
+          "locator": "раздел BACKSTAMPS",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "From about 1891 to 1911, Morimura products were marked with a “Maple Leaf “in green, blue, or red."
+        },
+        {
+          "source": "keisei",
+          "locator": "раздел «アメリカ輸出向けの裏印・刻印», первая марка (подпись к рисунку)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "オールドノリタケの裏印 メープルリーフ印 1891-1915年頃"
+        },
+        {
+          "source": "mjpm",
+          "locator": "раздел NIPPON, подпись к фото марки",
+          "supports": [
+            "years"
+          ],
+          "quote": "This is the Nippon maple leaf mark 1891-1915"
+        },
+        {
+          "source": "lovetoknow",
+          "locator": "таблица «Vintage Noritake China Mark or Stamp — Approximate Year of Production»",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "\"Hand Painted Nippon\" and maple leaf 1891"
+        },
+        {
+          "source": "incc",
+          "locator": "раздел PORCELAIN",
+          "supports": [
+            "description",
+            "fakes"
+          ],
+          "quote": "The earlier in the Nippon era the piece was made bearing the Maple Leaf mark, the more likely the porcelain, although thin and light, may be a bit gray."
+        }
+      ],
+      "verification": "Сверено: INCC (1891–1911), Keisei Art (1891–1915), блог MJPM (1891–1915), LoveToKnow (1891). Начало совпадает у всех, конец расходится; надёжного (музейного) источника по годам листа не найдено — достоверность низкая."
+    },
+    {
+      "inscription_text": "Royal Sometuke / NIPPON",
+      "inscription_translation_ru": "Королевский сомэцукэ (синяя роспись) / Япония",
+      "inscription_translit": "Royal Sometuke (сомэцукэ — яп. 染付)",
+      "mark_type": null,
+      "colors": [
+        "blue"
+      ],
+      "motifs": [],
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы дают только вторичные источники: Keisei Art — 1906–1915, LoveToKnow — 1906 (с рисунком летучей мыши). Музей Университета штата Айова подтверждает надпись, но не годы.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "royal-sometuke-nippon",
+      "name_ru": "«Royal Sometuke Nippon» — марка посуды с синей росписью",
+      "year_from": 1906,
+      "year_to": 1915,
+      "is_approximate": true,
+      "period_text": "около 1906 — 1915 года",
+      "confidence": "low",
+      "placement_ru": "На дне изделия, надпись синим.",
+      "description_ru": "Надпись «Royal Sometuke» рукописным латинским шрифтом, под ней прямыми буквами «NIPPON», обе синие. «Сомэцукэ» (染付) — японское название фарфора с синей росписью, и японская антикварная галерея Keisei Art описывает эту марку как знак, который ставили именно на такую посуду. В отличие от экспортных марок с кленовым листом и с M в венке, здесь нет ни рисунка, ни слов «Hand Painted». В музейной коллекции Университета штата Айова марку «Royal Sometuke, NIPPON» синим несёт тарелка Noritake с узором «Двойной феникс». В одном из популярных обзоров марку связывают со стилизованной летучей мышью — знаком удачи.",
+      "dating_ru": "По марке предмет относят к первому десятилетию работы завода — примерно 1906–1915 годам; слово «Nippon» не даёт датировать позднее 1921 года.",
+      "sort_order": 20,
+      "sources": [
+        {
+          "source": "keisei",
+          "locator": "раздел «アメリカ輸出向けの裏印・刻印», подпись к рисунку и пояснение",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "オールドノリタケの裏印 染付品 1906-1915年頃"
+        },
+        {
+          "source": "keisei",
+          "locator": "там же, пояснение под рисунком",
+          "supports": [
+            "description"
+          ],
+          "quote": "染付品用の裏印"
+        },
+        {
+          "source": "isu-sometuke",
+          "locator": "поле Markings",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "Oriental writing 10733, Royal Sometuke, NIPPON in blue ink."
+        },
+        {
+          "source": "lovetoknow",
+          "locator": "таблица «Vintage Noritake China Mark or Stamp»",
+          "supports": [
+            "years"
+          ],
+          "quote": "\"Royal Sometuke Nippon\" and stylized bat 1906"
+        }
+      ],
+      "verification": "Сверено: Keisei Art (1906–1915) и LoveToKnow (1906) согласны в начале; конец (1915) — только у Keisei. Надпись подтверждает музей Университета штата Айова (объект 74.32.33)."
+    },
+    {
+      "inscription_text": null,
+      "inscription_translation_ru": null,
+      "inscription_translit": "Maruki (マルキ)",
+      "mark_type": null,
+      "colors": [
+        "green",
+        "blue",
+        "brown"
+      ],
+      "motifs": [],
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы расходятся: Keisei Art — ранний маруки 1900–1910, британская регистрация 1906–1925, японская 1911–1941; LoveToKnow — 1908; блог MJPM — синий маруки с «Nippon» «1912~», а книга Ван Паттен о Норитакэ (по словам блога) — 1906–1908. Все источники вторичные.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "maruki",
+      "name_ru": "Маруки («паук») — знак для британского рынка и Японии",
+      "year_from": 1906,
+      "year_to": 1941,
+      "is_approximate": true,
+      "period_text": "с конца 1900-х годов до 1941 года (в вариантах)",
+      "confidence": "low",
+      "placement_ru": "На дне изделия, печатная марка.",
+      "description_ru": "Знак в виде круга, внутри которого стоит фигура, похожая на дерево с поднятыми «копьями» по сторонам. Японская галерея Keisei Art объясняет его так: это иероглиф 困 («трудность»), у которого квадратная рамка заменена кругом, а знак 木 («дерево») нарисован как копья — пожелание прорвать трудности торговли за границей. Название «маруки» и читается как «круг» и «дерево». Среди судовых агентов знак прозвали «пауком» за сходство с ним. Маруки ставили на посуду для Великобритании; позже над кругом пишут «Noritake», вокруг — «Made in Japan». Варианты, зарегистрированные в Великобритании и в Японии, различаются по годам.",
+      "dating_ru": "Сам по себе знак маруки датирует предмет широко — от конца 1900-х годов до 1941 года. Уточняют по надписям рядом: «Nippon» — до 1921 года, «Made in Japan» — после 1921 года.",
+      "sort_order": 30,
+      "sources": [
+        {
+          "source": "keisei",
+          "locator": "раздел «イギリス輸出向けの裏印・刻印», подпись к рисунку",
+          "supports": [
+            "years"
+          ],
+          "quote": "オールドノリタケの裏印 マルキ印 1906-1925年頃"
+        },
+        {
+          "source": "keisei",
+          "locator": "там же, третий рисунок",
+          "supports": [
+            "years"
+          ],
+          "quote": "オールドノリタケの裏印 マルキ印 1911-1941年頃"
+        },
+        {
+          "source": "keisei",
+          "locator": "там же, пояснение под рисунками",
+          "supports": [
+            "description"
+          ],
+          "quote": "「マルキ」と呼ばれ、外国で商売する上で直面する困難を鎗で打ち破り、経営がうまくいくようにという思いが込められています。"
+        },
+        {
+          "source": "keisei",
+          "locator": "там же, пояснение под рисунками",
+          "supports": [
+            "description"
+          ],
+          "quote": "形が蜘蛛に似ていることから船舶関係者の間では\"スパイダー・マーク\"という愛称で親しまれていました。"
+        },
+        {
+          "source": "lovetoknow",
+          "locator": "раздел «Check the Backstamp»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "A 1908 mark is called the \"Maruki\" symbol , which represents overcoming difficulty."
+        },
+        {
+          "source": "mjpm",
+          "locator": "подпись к фото синего маруки",
+          "supports": [
+            "years"
+          ],
+          "quote": "THE MARUKI BLUE NIPPON MARK (1912~)"
+        }
+      ],
+      "verification": "Сверено: Keisei Art, LoveToKnow, блог MJPM. Значение знака совпадает (Keisei и LoveToKnow), годы расходятся от 1906 до 1912 в начале; только вторичные источники."
+    },
+    {
+      "inscription_text": "Hand Painted / M / NIPPON",
+      "inscription_translation_ru": "Расписано вручную / M / Япония",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "green",
+        "blue",
+        "red",
+        "gold"
+      ],
+      "motifs": [
+        "monogram",
+        "wreath"
+      ],
+      "fakes_ru": "Марка «M в венке» — самая подделываемая марка «Ниппона». По словам Международного клуба коллекционеров «Ниппона» (INCC), поддельные венки с M со временем стали настолько похожи на подлинный, что путают даже опытных коллекционеров. По инициативе фирмы Норитакэ таможня США признала поддельную марку контрафактной и запретила ввоз вещей с ней; после этого подделки стали ввозить с бумажной наклейкой, которую легко снять. Надёжнее проверять сам предмет: подлинный фарфор с M в венке ярко-белый, тонкий и просвечивающий, роспись многослойная.",
+      "confusions_ru": "После 1921 года тот же венок с M ставили с надписью «Made in Japan» — это более поздняя марка. Слово «Nippon» само по себе не марка фирмы: его писали все японские экспортёры.",
+      "notes_ru": "Конец периода по INCC и Keisei Art — 1921. Музей Университета штата Айова отмечает, что «Nippon» после 1921 года встречается редко. Отдельные коллекционерские справочники (по поиску) дают другие границы, например 1914–1940; их открыть не удалось.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "m-v-venke-hand-painted-nippon",
+      "name_ru": "Буква M в лавровом венке с «Hand Painted» и «Nippon»",
+      "year_from": 1911,
+      "year_to": 1921,
+      "is_approximate": true,
+      "period_text": "около 1911 — 1921 года",
+      "confidence": "high",
+      "placement_ru": "На дне изделия, печатная марка.",
+      "description_ru": "Заглавная буква M внутри лаврового венка; дугой над венком — «Hand Painted», под ним — «NIPPON». M означает фамилию Моримура: марку ставили на фарфор, который ввозила в США нью-йоркская фирма Morimura Brothers. Её встречают в зелёном, синем, красном и золотом цвете. Эта марка сменила кленовый лист и стала главной экспортной маркой фирмы до 1921 года; на ней же, по данным музея Университета штата Айова, вышел первый японский столовый сервиз «Sedan» (1914). После 1921 года тот же венок с M сохранился, но вместо «Nippon» пишут «Made in Japan» и добавляют «Noritake».",
+      "dating_ru": "Венок с M и словом «Nippon» датирует предмет примерно 1911–1921 годами: в 1911 году, по данным музея Университета штата Айова, зарегистрирована первая марка Норитакэ для ввоза в США, а с 1921 года американские правила требовали писать «Japan» вместо «Nippon».",
+      "sort_order": 40,
+      "sources": [
+        {
+          "source": "incc",
+          "locator": "раздел BACKSTAMPS",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "From 1911 – 1921 the Maple Leaf seems to have been replaced by the “M-in-Wreath” in green, blue, red, or gold."
+        },
+        {
+          "source": "isu",
+          "locator": "раздел о раннем периоде и сервизе The Sedan",
+          "supports": [
+            "years"
+          ],
+          "quote": "The first reported U.S. registry for a Noritake backstamp for importing is 1911."
+        },
+        {
+          "source": "isu",
+          "locator": "раздел о сервизе The Sedan",
+          "supports": [
+            "description",
+            "dating"
+          ],
+          "quote": "It bears a typical backstamp of Noritake, the letter \"M\" in a wreath and the words \"Hand painted.\" Generally pieces made prior to 1921 will bear the word Nippon in the backstamp; it was used infrequently after 1921."
+        },
+        {
+          "source": "isu-pin-tray",
+          "locator": "поле Markings",
+          "supports": [
+            "inscription"
+          ],
+          "quote": "Laurel wreath (M) in center \"hand painted nippon\""
+        },
+        {
+          "source": "keisei",
+          "locator": "раздел «アメリカ輸出向けの裏印・刻印», подпись к рисунку",
+          "supports": [
+            "years"
+          ],
+          "quote": "オールドノリタケの裏印 M-NIPPON印 1911-1921年頃"
+        },
+        {
+          "source": "lovetoknow",
+          "locator": "раздел «Check the Backstamp»",
+          "supports": [
+            "description"
+          ],
+          "quote": "By 1911, the \"M in wreath\" mark appeared, representing the family name Morimura."
+        },
+        {
+          "source": "incc",
+          "locator": "раздел BACKSTAMPS",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "they got very close to creating an “M-in-Wreath” so close to the genuine that even experienced collectors can be confused."
+        },
+        {
+          "source": "incc",
+          "locator": "раздел BACKSTAMPS",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Years ago, thanks to the efforts of Noritake, U.S. Customs ruled that the fake M-in-wreath mark was counterfeit and not allowed for importation into the U.S.."
+        }
+      ],
+      "verification": "Сверено: музей Университета штата Айова (регистрация в США в 1911 году, M в венке на сервизе 1914 года, «Nippon» до 1921 года), INCC (1911–1921), Keisei Art (1911–1921), LoveToKnow (с 1911). Годы согласуются."
+    },
+    {
+      "inscription_text": "Hand Painted / RC / NIPPON",
+      "inscription_translation_ru": "Расписано вручную / RC / Япония",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "green"
+      ],
+      "motifs": [
+        "monogram"
+      ],
+      "fakes_ru": "INCC пишет, что подделки «Ниппона» начинались с копий марок фирмы Моримура; RC относится к этим маркам. Проверяют прежде всего фарфор и роспись, а не одну марку.",
+      "confusions_ru": "Буквы RC в венке с надписью «Made in Japan» ставили позже, для рынков Индии и Индонезии (Keisei Art), а после войны встречается «R.C. China» — не путать с маркой Royal Crockery эпохи «Ниппон».",
+      "notes_ru": "Годы: INCC — «около 1911» (начало), Keisei Art — 1911–1921 (вариант Noritake RC — 1906–1921), блог MJPM — 1911–1921 со ссылкой на Ван Паттен. Только вторичные источники.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "rc-hand-painted-nippon",
+      "name_ru": "«RC» (Royal Crockery) с «Hand Painted» и «Nippon»",
+      "year_from": 1911,
+      "year_to": 1921,
+      "is_approximate": true,
+      "period_text": "около 1911 — 1921 года",
+      "confidence": "low",
+      "placement_ru": "На дне изделия, печатная марка.",
+      "description_ru": "Сплетённые рукописные буквы R и C, над ними — «Hand Painted», под ними — «Nippon». По Международному клубу коллекционеров «Ниппона», буквы означают Royal Crockery — новую линию посуды, которую фирма Моримура начала около 1911 года наряду с маркой «M в венке». Встречается вариант без «Hand Painted», а также более пышный, где RC окружено орнаментом со словами «Noritake» и «Nippon». Фарфор с этой маркой, как и с M в венке, ярко-белый, тонкий и просвечивающий — это результат исследований фирмы Моримура, включавших поездки к лучшим европейским производителям фарфора.",
+      "dating_ru": "Марка RC со словом «Nippon» указывает на 1911–1921 годы: начало линии Royal Crockery и американское требование 1921 года писать «Japan».",
+      "sort_order": 50,
+      "sources": [
+        {
+          "source": "incc",
+          "locator": "раздел BACKSTAMPS",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "This company also began to use other backstamps around 1911, like “RC” for their new line of Royal Crockery and a mark called “Rising Sun,” found mostly on more practical wares."
+        },
+        {
+          "source": "keisei",
+          "locator": "раздел «アメリカ輸出向けの裏印・刻印», подпись к рисунку",
+          "supports": [
+            "years"
+          ],
+          "quote": "オールドノリタケの裏印 RC印 1911-1921年頃"
+        },
+        {
+          "source": "keisei",
+          "locator": "там же, пояснение под рисунком",
+          "supports": [
+            "description"
+          ],
+          "quote": "HAND PAINTEDがないものも有"
+        },
+        {
+          "source": "mjpm",
+          "locator": "подпись к фото марки",
+          "supports": [
+            "years"
+          ],
+          "quote": "THE OLD R.C. MARK 1911-1921"
+        },
+        {
+          "source": "incc",
+          "locator": "раздел PORCELAIN",
+          "supports": [
+            "description"
+          ],
+          "quote": "However, late Maple Leaf and those with the M-in-Wreath or RC backstamped pieces will be a bright white that is thin, light, translucent, and well balanced."
+        },
+        {
+          "source": "keisei",
+          "locator": "раздел «インド・インドネシア輸出向けの裏印・刻印», подпись к рисунку",
+          "supports": [
+            "description"
+          ],
+          "quote": "オールドノリタケの裏印 1914-1950年頃"
+        },
+        {
+          "source": "mjpm",
+          "locator": "раздел о послевоенных марках",
+          "supports": [
+            "description"
+          ],
+          "quote": "After the war the company produced \"Rose China\" or \"R.C. China\" for a short time as they needed time for quality to reach appropriate standards to carry the Noritake name."
+        }
+      ],
+      "verification": "Сверено: INCC (около 1911), Keisei Art (1911–1921), блог MJPM (1911–1921, по Ван Паттен). Согласны, но все вторичные."
+    },
+    {
+      "inscription_text": "日本陶器會社 / R C / NORITAKE / NIPPON TOKI KAISHA",
+      "inscription_translation_ru": "Японская фарфоровая компания (дословно — «Японская керамическая компания») / RC / Норитакэ / Ниппон Токи Кайся",
+      "inscription_translit": "Nippon Tōki Kaisha",
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "monogram"
+      ],
+      "fakes_ru": null,
+      "confusions_ru": null,
+      "notes_ru": "Годы дает один вторичный источник (Keisei Art, раздел «国内向けの裏印・刻印»). Надпись прочитана по фотографии марки на том же сайте.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "nippon-toki-kaisha-rc-vnutrennij-rynok",
+      "name_ru": "«Ниппон Токи Кайся» с RC и «Noritake» для внутреннего рынка",
+      "year_from": 1911,
+      "year_to": 1940,
+      "is_approximate": true,
+      "period_text": "около 1911 — 1940 года",
+      "confidence": "low",
+      "placement_ru": "На дне изделия, печатная марка.",
+      "description_ru": "Марка для продажи внутри Японии. Вверху полукругом иероглифы 日本陶器會社 — название компании в старом написании, под ними буквы «R C», ниже — фигура, похожая на коромысло с грузиками на концах, и надписи латиницей «NORITAKE» и «NIPPON TOKI KAISHA». Японские антиквары называют её «ядзиробэ» — по детской игрушке-балансиру, которую напоминает рисунок. В отличие от экспортных марок, на ней нет ни «Nippon» как названия страны, ни «Made in Japan» — это марка для продажи в самой Японии, и японская галерея Keisei Art помещает её в раздел марок внутреннего рынка.",
+      "dating_ru": "Японская галерея Keisei Art датирует эту марку примерно 1911–1940 годами; отсутствие «Made in Japan» здесь не говорит о времени до 1921 года, потому что марка внутренняя.",
+      "sort_order": 60,
+      "sources": [
+        {
+          "source": "keisei",
+          "locator": "раздел «国内向けの裏印・刻印» (марки для внутреннего рынка), подпись к рисунку",
+          "supports": [
+            "years",
+            "description",
+            "inscription"
+          ],
+          "quote": "オールドノリタケの裏印 ヤジロベー印 1911-1940年頃"
+        }
+      ],
+      "verification": "Сверено только по Keisei Art (1911–1940); второго источника для годов не найдено."
+    },
+    {
+      "inscription_text": "Hand Painted / NIPPON",
+      "inscription_translation_ru": "Расписано вручную / Япония",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "blue"
+      ],
+      "motifs": [],
+      "fakes_ru": "INCC пишет, что подделки «Ниппона» начинались с копий марок фирмы Моримура; марка не может служить единственным доказательством подлинности.",
+      "confusions_ru": null,
+      "notes_ru": "INCC — «around 1911», Keisei Art — 1912–1921. Только вторичные источники.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "voskhodyashchee-solntse-nippon",
+      "name_ru": "«Восходящее солнце» с «Hand Painted» и «Nippon»",
+      "year_from": 1912,
+      "year_to": 1921,
+      "is_approximate": true,
+      "period_text": "около 1911–1912 — 1921 года",
+      "confidence": "low",
+      "placement_ru": "На дне изделия, печатная марка.",
+      "description_ru": "Полукруг солнца с расходящимися лучами, над ним дугой «Hand Painted», под ним — «NIPPON»; на образце японской галереи Keisei Art марка синяя. По Международному клубу коллекционеров «Ниппона», фирма Моримура начала ставить «Восходящее солнце» около 1911 года, и встречается оно главным образом на практичной, повседневной посуде, а не на парадных вазах. От кленового листа и венка с M отличается рисунком: здесь нет ни буквы, ни растительного мотива.",
+      "dating_ru": "Как и все марки со словом «Nippon», «Восходящее солнце» относится ко времени до 1921 года; начало — около 1911–1912 годов.",
+      "sort_order": 70,
+      "sources": [
+        {
+          "source": "incc",
+          "locator": "раздел BACKSTAMPS",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "This company also began to use other backstamps around 1911, like “RC” for their new line of Royal Crockery and a mark called “Rising Sun,” found mostly on more practical wares."
+        },
+        {
+          "source": "keisei",
+          "locator": "раздел «アメリカ輸出向けの裏印・刻印», подпись к рисунку",
+          "supports": [
+            "years",
+            "inscription"
+          ],
+          "quote": "オールドノリタケの裏印 ライジングサン印 1912-1921年頃"
+        },
+        {
+          "source": "keisei",
+          "locator": "там же, цвет",
+          "supports": [
+            "description"
+          ],
+          "quote": "印色：青"
+        }
+      ],
+      "verification": "Сверено: INCC (около 1911) и Keisei Art (1912–1921) — расхождение в год; оба вторичные."
+    },
+    {
+      "inscription_text": "NORITAKE / M / HAND PAINTED / MADE IN JAPAN",
+      "inscription_translation_ru": "Норитакэ / M / Расписано вручную / Сделано в Японии",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [
+        "green",
+        "red",
+        "blue",
+        "brown"
+      ],
+      "motifs": [
+        "monogram",
+        "wreath"
+      ],
+      "fakes_ru": null,
+      "confusions_ru": "Венок с M и «Nippon» — более ранняя марка (до 1921 года). После 1953 года в венке стоит N, а не M.",
+      "notes_ru": "Блог MJPM сообщает, что M в венке с «Made in Occupied Japan» встречается и в годы оккупации, хотя обычно считается, что марку перестали ставить в 1941 году.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "noritake-m-v-venke-made-in-japan",
+      "name_ru": "«Noritake», M в венке и «Made in Japan»",
+      "year_from": 1921,
+      "year_to": 1941,
+      "is_approximate": true,
+      "period_text": "1921 — 1941 год",
+      "confidence": "high",
+      "placement_ru": "На дне изделия, печатная марка.",
+      "description_ru": "Тот же лавровый венок с буквой M, что и в эпоху «Ниппон», но теперь над ним дугой написано «NORITAKE», под венком — «HAND PAINTED» и «MADE IN JAPAN». Известна в зелёном и красном цвете, встречаются также синий и коричневый. Из этой основы выросло множество вариантов с названием узора и номерами. Межвоенные годы были временем расцвета экспортной Норитакэ — люстровой посуды, ар-деко, сервизов для американских универмагов, — и большинство таких вещей несёт именно эту марку.",
+      "dating_ru": "Надпись «Made in Japan» вместе с венком M датирует предмет 1921–1941 годами: с 1921 года американские правила требовали английское «Japan», а 7 декабря 1941 года ввоз Норитакэ в США прекратился.",
+      "sort_order": 80,
+      "sources": [
+        {
+          "source": "isu",
+          "locator": "раздел «The 1921-1941 Period: Noritake Extraordinaire»",
+          "supports": [
+            "years",
+            "dating"
+          ],
+          "quote": "Backstamps after 1921 state \"Japan\" or \"Made in Japan.\""
+        },
+        {
+          "source": "isu",
+          "locator": "раздел о войне",
+          "supports": [
+            "years"
+          ],
+          "quote": "Noritake imports to the U.S. market ceased with the bombing of Pearl Harbor on December 7, 1941."
+        },
+        {
+          "source": "keisei",
+          "locator": "раздел «アメリカ輸出向けの裏印・刻印», подпись к рисунку",
+          "supports": [
+            "years"
+          ],
+          "quote": "オールドノリタケの裏印 M-JAPAN印 1921-1941年頃"
+        },
+        {
+          "source": "keisei",
+          "locator": "там же, цвет",
+          "supports": [
+            "description"
+          ],
+          "quote": "印色：青、緑、茶、ピンク他"
+        },
+        {
+          "source": "mjpm",
+          "locator": "подпись к фото марки",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The green Noritake \"M\" mark  with \"Made in Japan\" 1921-1941"
+        },
+        {
+          "source": "mjpm",
+          "locator": "подпись к фото марки",
+          "supports": [
+            "description"
+          ],
+          "quote": "Noritake Red \"M\" Mark 1921-1941"
+        },
+        {
+          "source": "mjpm",
+          "locator": "раздел MADE IN OCCUPIED JAPAN",
+          "supports": [
+            "description"
+          ],
+          "quote": "Although it is said that the M mark was retired in 1941. Apparently it was revived during the occupation for a time."
+        }
+      ],
+      "verification": "Сверено: музей Университета штата Айова (после 1921 года — «Japan»/«Made in Japan», ввоз прекращён в декабре 1941 года), Keisei Art (1921–1941), блог MJPM (1921–1941). Годы совпадают."
+    },
+    {
+      "inscription_text": "Rose China",
+      "inscription_translation_ru": "Фарфор «Роза»",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [],
+      "fakes_ru": null,
+      "confusions_ru": "Блог MJPM называет послевоенную посуду «Rose China» или «R.C. China»; буквы RC ставили и в эпоху «Ниппон» (Royal Crockery) — это разные марки.",
+      "notes_ru": "Точного года отказа от «Rose China» источники не дают. Музей Университета штата Айова пишет об использовании названия «в эпоху после 1946 года» и о возвращении Noritake на рынок США в 1948 году; верхняя граница 1948 года — условная.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "rose-china",
+      "name_ru": "«Rose China» — послевоенная марка без имени Noritake",
+      "year_from": 1946,
+      "year_to": 1948,
+      "is_approximate": true,
+      "period_text": "вторая половина 1940-х годов (с 1946 года)",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, печатная марка.",
+      "description_ru": "Короткая послевоенная марка, на которой фирма не ставила своего имени. Объяснение, которое приводит музей Университета штата Айова со ссылкой на саму компанию: в 1946–1947 годах качество ещё не вернулось к довоенному уровню, и, чтобы не вредить репутации Noritake, посуду этих лет маркировали «Rose China». Значительную часть её покупали американские военнослужащие через гарнизонные магазины. Источники не описывают единого рисунка марки, поэтому узнают её по надписи «Rose China»; рядом может стоять «Made in Japan» или «Made in Occupied Japan». В 1947 году в Нью-Йорке открылась Noritake Co., Inc., а с 1948 года посуда Noritake снова продавалась в США.",
+      "dating_ru": "Надпись «Rose China» указывает на первые послевоенные годы — примерно 1946–1948; если рядом стоит «Occupied Japan», предмет сделан не позднее 1952 года.",
+      "sort_order": 90,
+      "sources": [
+        {
+          "source": "isu",
+          "locator": "раздел «Noritake After 1948»",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The official explanation given by Noritake is that the quality had not resumed the level of pre-war production, so the company marked wares in this period \"Rose China\" to preserve the Noritake reputation."
+        },
+        {
+          "source": "isu",
+          "locator": "раздел «Noritake After 1948»",
+          "supports": [
+            "years"
+          ],
+          "quote": "The name Rose China was used in the post 1946 era; however, Noritake sales to U.S. Military PXs continued for many years as a significant market."
+        },
+        {
+          "source": "isu",
+          "locator": "раздел «Noritake After 1948»",
+          "supports": [
+            "dating"
+          ],
+          "quote": "By November of 1947, Noritake, Inc. of the United States was organized and operating in New York. Noritake ware again became available in the U.S. in 1948."
+        },
+        {
+          "source": "lovetoknow",
+          "locator": "раздел «Check the Backstamp»",
+          "supports": [
+            "description"
+          ],
+          "quote": "The Noritake company was concerned that the quality of their work was not up to the highest standards because good materials were scarce, so they sometimes used a \"Rose China\" mark instead."
+        },
+        {
+          "source": "mjpm",
+          "locator": "раздел о послевоенных марках",
+          "supports": [
+            "description"
+          ],
+          "quote": "After the war the company produced \"Rose China\" or \"R.C. China\" for a short time as they needed time for quality to reach appropriate standards to carry the Noritake name."
+        },
+        {
+          "source": "noritake-record",
+          "locator": "1947",
+          "supports": [
+            "dating"
+          ],
+          "quote": "Established NORITAKE CO., INC. in the USA (distribution of tableware) (today's NORITAKE U.S.A., INC.)"
+        }
+      ],
+      "verification": "Сверено: музей Университета штата Айова (после 1946 года, возвращение Noritake в США в 1948 году), LoveToKnow и блог MJPM (короткое время после войны, без лет), историческая хроника Noritake (Noritake Co., Inc. — 1947). Причина совпадает у всех; точных границ нет."
+    },
+    {
+      "inscription_text": "Made in Occupied Japan",
+      "inscription_translation_ru": "Сделано в оккупированной Японии",
+      "inscription_translit": null,
+      "mark_type": null,
+      "colors": [],
+      "motifs": [],
+      "fakes_ru": null,
+      "confusions_ru": "Отсутствие «Occupied Japan» не значит, что предмет сделан до 1945 или после 1952 года: в оккупационные годы допускалось и простое «Japan».",
+      "notes_ru": "Музей Университета штата Айова — около 1948–1952; LoveToKnow — 1948–1953; Мэрилендская лаборатория — общее правило для японской керамики 1945–1952.",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "made-in-occupied-japan",
+      "name_ru": "Марки Noritake с надписью «Made in Occupied Japan»",
+      "year_from": 1948,
+      "year_to": 1952,
+      "is_approximate": true,
+      "period_text": "около 1948 — 1952 года",
+      "confidence": "medium",
+      "placement_ru": "На дне изделия, надпись под основной маркой.",
+      "description_ru": "Это не отдельный рисунок, а группа марок: к обычному знаку фирмы — «Rose China», послевоенным знакам Noritake или даже старому венку с M — добавлена строка «Made in Occupied Japan» или «Occupied Japan». Её ставили на экспорт во время американской оккупации Японии. Музей Университета штата Айова отмечает, что в те же годы законно было писать и просто «Japan» или «Made in Japan», поэтому не всякий предмет оккупационных лет несёт эту надпись. Общее правило датировки по самой надписи описано в справочнике отдельно — в датирующей надписи «Occupied Japan».",
+      "dating_ru": "Строка «Occupied Japan» датирует предмет Noritake примерно 1948–1952 годами: оккупация длилась с 1945 года до 28 апреля 1952 года, а экспорт Noritake в США возобновился в 1948 году.",
+      "sort_order": 100,
+      "sources": [
+        {
+          "source": "isu",
+          "locator": "раздел о войне и оккупации",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "Noritake wares from circa 1948 to 1952 may bear a number of marks including \"Made in Occupied Japan\" and \"Occupied Japan.\""
+        },
+        {
+          "source": "isu",
+          "locator": "там же",
+          "supports": [
+            "description"
+          ],
+          "quote": "It was also lawful to mark items just \"Japan\" or \"Made in Japan\" during this period, thus all products made in the occupied country do not necessarily bear the tell-tale identification."
+        },
+        {
+          "source": "lovetoknow",
+          "locator": "раздел «Check the Backstamp»",
+          "supports": [
+            "years"
+          ],
+          "quote": "China manufactured between 1948 and 1953 was stamped with \"Occupied Japan\" or \"Made in Occupied Japan\" underneath the backstamp."
+        },
+        {
+          "source": "maryland-jp",
+          "locator": "раздел Chronology",
+          "supports": [
+            "years"
+          ],
+          "quote": "From 1945 to 1952, the United States occupied Japan. Ceramics marked \"Made in Occupied Japan\" or \"Occupied Japan\" were manufactured during this period."
+        },
+        {
+          "source": "mjpm",
+          "locator": "раздел MADE IN OCCUPIED JAPAN",
+          "supports": [
+            "description"
+          ],
+          "quote": "The M mark with Made in Occupied Japan"
+        }
+      ],
+      "verification": "Сверено: музей Университета штата Айова (около 1948–1952), LoveToKnow (1948–1953), Мэрилендская лаборатория (1945–1952 для японской керамики вообще). Конец расходится на год."
+    },
+    {
+      "inscription_text": "Noritake / N / NIPPON TOKI KAISHA / JAPAN",
+      "inscription_translation_ru": "Норитакэ / N / Ниппон Токи Кайся / Япония",
+      "inscription_translit": "Nippon Tōki Kaisha",
+      "mark_type": null,
+      "colors": [],
+      "motifs": [
+        "monogram",
+        "wreath"
+      ],
+      "fakes_ru": null,
+      "confusions_ru": "Буква M в похожем венке — довоенная марка (до 1941 года), с «Nippon» — до 1921 года.",
+      "notes_ru": "Музей Университета штата Айова и LoveToKnow — с 1953 года; Keisei Art — варианты 1953–1962, 1954–1966, с 1968 года; блог MJPM приводит для одного варианта 1951–1966, а по Ван Паттен — «с 1953».",
+      "clues": [],
+      "outside_active_years": null,
+      "slug": "n-v-venke",
+      "name_ru": "Буква N в лавровом венке",
+      "year_from": 1953,
+      "year_to": null,
+      "is_approximate": false,
+      "period_text": "с 1953 года",
+      "confidence": "high",
+      "placement_ru": "На дне изделия, печатная марка.",
+      "description_ru": "Послевоенная основная марка фирмы: рукописное «Noritake» над лавровым венком, внутри которого стоит буква N вместо прежней M. Под венком пишут «Nippon Toki Kaisha» и «Japan» или «Noritake China»; у поздних вариантов венок перевязан бантом и рядом стоит знак регистрации ®. Музей Университета штата Айова, опираясь на данные Патентного ведомства США, называет 1953 год временем, когда N в венке заменила долго использовавшуюся M. Существует много вариантов — с названием и номером узора, с надписью «Bone China» и другими — их японская галерея Keisei Art датирует 1953–1960-ми годами и позже.",
+      "dating_ru": "Буква N в венке означает, что предмет сделан не раньше 1953 года. Точнее датируют по названию и номеру узора и по наличию знака ®.",
+      "sort_order": 110,
+      "sources": [
+        {
+          "source": "isu",
+          "locator": "заключительный раздел о датировке марок",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "The use of a backstamp including the letter \"N\" in a wreath was adopted in 1953 by Noritake, replacing the long used \"M\" in a wreath."
+        },
+        {
+          "source": "lovetoknow",
+          "locator": "раздел «Check the Backstamp»",
+          "supports": [
+            "years"
+          ],
+          "quote": "After 1953, the company brought back the original trademark but replaced the \"M\" with \"N\" inside the wreath."
+        },
+        {
+          "source": "keisei",
+          "locator": "раздел «戦後のノリタケの裏印・刻印», подпись к рисунку",
+          "supports": [
+            "years"
+          ],
+          "quote": "プレミアノリタケ 裏印 1953〜1962年頃"
+        },
+        {
+          "source": "keisei",
+          "locator": "там же",
+          "supports": [
+            "years"
+          ],
+          "quote": "プレミアノリタケ 裏印 1954〜1966年頃"
+        },
+        {
+          "source": "mjpm",
+          "locator": "подпись к фото марки NORITAKE JAPAN «N»",
+          "supports": [
+            "years"
+          ],
+          "quote": "*Van Patten NORITAKE book says from 1953~"
+        }
+      ],
+      "verification": "Сверено: музей Университета штата Айова (1953, по данным Патентного ведомства США), LoveToKnow (после 1953), Keisei Art (варианты с 1953 года), блог MJPM (Ван Паттен — с 1953; один вариант — 1951). Основная дата совпадает."
+    }
+  ],
+  "commons_candidates": []
+}
