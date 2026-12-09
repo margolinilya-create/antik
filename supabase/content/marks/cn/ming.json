@@ -486,6 +486,106 @@
       "url": "https://collections.vam.ac.uk/item/O494904/",
       "kind": "museum",
       "reliability": "authoritative"
+    },
+    {
+      "key": "bushell_1899",
+      "title": "Oriental Ceramic Art: Collection of W. T. Walters (text edition)",
+      "author": "S. W. Bushell",
+      "year": 1899,
+      "publisher": "D. Appleton and Company, New York (скан Internet Archive)",
+      "url": "https://archive.org/details/orientalceramica00bush",
+      "kind": "book",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "npm_ceramics_ming",
+      "title": "Exquisite Ceramics — раздел Ming (выставка «摶泥幻化»)",
+      "author": null,
+      "year": null,
+      "publisher": "National Palace Museum, Taipei",
+      "url": "https://www.npm.edu.tw/exh99/ceramics/html/page_en_05.html",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "cma_1953_631",
+      "title": "Bowl with Decoration of the \"Three Friends\", Xuande mark and reign (1426-1435)",
+      "author": null,
+      "year": null,
+      "publisher": "Cleveland Museum of Art",
+      "url": "https://www.clevelandart.org/art/1953.631",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "cma_1957_61",
+      "title": "Wine Cup with Children at Play, Chenghua mark and period (1465-1487)",
+      "author": null,
+      "year": null,
+      "publisher": "Cleveland Museum of Art",
+      "url": "https://www.clevelandart.org/art/1957.61",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "cma_1964_218",
+      "title": "Pair of Bowls with Xiwangmu and Attendants, Kangxi reign (1662-1722), but Chenghua mark",
+      "author": null,
+      "year": null,
+      "publisher": "Cleveland Museum of Art",
+      "url": "https://www.clevelandart.org/art/1964.218",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "cma_1989_289",
+      "title": "Bowl, Hongzhi mark and period (1488–1505)",
+      "author": null,
+      "year": null,
+      "publisher": "Cleveland Museum of Art",
+      "url": "https://www.clevelandart.org/art/1989.289",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "cma_1964_170",
+      "title": "Arrow Vase with Persian Inscriptions and Floral Scrolls, Zhengde mark and reign",
+      "author": null,
+      "year": null,
+      "publisher": "Cleveland Museum of Art",
+      "url": "https://www.clevelandart.org/art/1964.170",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "cma_1917_13",
+      "title": "Jar (青花瓷罐), Jiajing mark and reign (1522–66)",
+      "author": null,
+      "year": null,
+      "publisher": "Cleveland Museum of Art",
+      "url": "https://www.clevelandart.org/art/1917.13",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "cma_1989_294",
+      "title": "Bowl with Bands of Tibetan (Lança) Characters, Wanli mark and reign (1573-1619)",
+      "author": null,
+      "year": null,
+      "publisher": "Cleveland Museum of Art",
+      "url": "https://www.clevelandart.org/art/1989.294",
+      "kind": "museum",
+      "reliability": "authoritative"
+    },
+    {
+      "key": "cma_1964_175",
+      "title": "Bowl in Form of Archaic Gui, Chongzhen or Shunzhi reign, but Jiajing mark",
+      "author": null,
+      "year": null,
+      "publisher": "Cleveland Museum of Art",
+      "url": "https://www.clevelandart.org/art/1964.175",
+      "kind": "museum",
+      "reliability": "authoritative"
     }
   ],
   "marks": [
@@ -603,9 +703,26 @@
             "fakes"
           ],
           "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        },
+        {
+          "source": "bushell_1899",
+          "locator": "с. 67 (page/n88)",
+          "supports": [
+            "years"
+          ],
+          "quote": "Those  marked  with  the  nien  hao  of  his  son,  Yung-lo (1403-1424),  the  third  of  the  line,  include  more  veritable specimens"
+        },
+        {
+          "source": "npm_ceramics_ming",
+          "locator": "раздел Ming",
+          "supports": [
+            "years",
+            "history"
+          ],
+          "quote": "From the Yongle reign, official wares began to bear the emperors’ reign mark"
         }
       ],
-      "verification": "Годы сверены по V&A (O437233: 1403-1424), Met (39392: 1403–24) и Хобсону 1915 (т. I, с. 214: 1403—1424) — совпадают. Форма марки: V&A и Хобсон — четыре архаичных знака внутри; шестизначный вариант — по цитате «Po wu yao lan» у Хобсона."
+      "verification": "Независимая проверка годов (2026-12-09): 1403–1424; источники проверяющего: archive.org (Бушелл 1899, с. 67), npm.edu.tw (Музей императорского дворца, Тайбэй), collections.vam.ac.uk (O437233, O190133). Совпало."
     },
     {
       "inscription_text": "大明宣德年製",
@@ -727,9 +844,25 @@
             "fakes"
           ],
           "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        },
+        {
+          "source": "bushell_1899",
+          "locator": "с. 67 (page/n88)",
+          "supports": [
+            "years"
+          ],
+          "quote": "The  usual  foi*ni  of  the  mark  of  Ilman-te  (1426-35)  is"
+        },
+        {
+          "source": "cma_1953_631",
+          "locator": "tombstone и надпись",
+          "supports": [
+            "years"
+          ],
+          "quote": "Xuande mark and reign (1426-1435)"
         }
       ],
-      "verification": "Годы сверены по V&A (O498825: 1426-1435), Met (39666: 1426–35) и Хобсону 1915 (т. I, с. 214) — совпадают. Поздние вещи с маркой — V&A O76698 (Ваньли), O494807 (Юнчжэн), O24447 (начало XX века)."
+      "verification": "Независимая проверка годов (2026-12-09): 1426–1435; источники проверяющего: archive.org (Бушелл 1899, с. 67; Хобсон 1915, т. I, с. 208 — марку Сюаньдэ ставили уже в XVI веке), clevelandart.org (1953.631, надпись 大明宣德年製), collections.vam.ac.uk (O76698). Совпало."
     },
     {
       "inscription_text": "大明成化年製",
@@ -870,9 +1003,34 @@
             "fakes"
           ],
           "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        },
+        {
+          "source": "bushell_1899",
+          "locator": "с. 68 (page/n89)",
+          "supports": [
+            "years",
+            "fakes"
+          ],
+          "quote": "The  mark  of  CK eng-hua  (1465-87)  is  very  common. It  has  been  more  frequently  forged  than  any  other"
+        },
+        {
+          "source": "cma_1957_61",
+          "locator": "tombstone и надпись",
+          "supports": [
+            "years"
+          ],
+          "quote": "Chenghua mark and period (1465-1487)"
+        },
+        {
+          "source": "cma_1964_218",
+          "locator": "tombstone",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Kangxi reign (1662-1722), but Chenghua mark (1465-87)"
         }
       ],
-      "verification": "Годы сверены по V&A (O168503, O152113: 1465-1487; O494867: 1465-1488) и Хобсону 1915 (т. I, с. 215: 1465—1487) — совпадают с точностью до года. Сокращённая марка «Chenghua nian zhi» на кансийской чашке — V&A O186895."
+      "verification": "Независимая проверка годов (2026-12-09): 1465–1487; источники проверяющего: archive.org (Бушелл 1899, с. 68), clevelandart.org (1957.61 — подлинная марка 大明成化年製; 1964.218 — пара кансийских чаш с маркой Чэнхуа). Совпало."
     },
     {
       "inscription_text": "大明弘治年製",
@@ -970,9 +1128,25 @@
             "fakes"
           ],
           "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        },
+        {
+          "source": "bushell_1899",
+          "locator": "с. 68 (page/n89)",
+          "supports": [
+            "years"
+          ],
+          "quote": "“ Made  in  the  period  Hung-chAh  (1488-1505)  of  the  great  Ming  [dynasty],”"
+        },
+        {
+          "source": "cma_1989_289",
+          "locator": "tombstone и надпись",
+          "supports": [
+            "years"
+          ],
+          "quote": "Hongzhi mark and period (1488–1505)"
         }
       ],
-      "verification": "Годы сверены по V&A (O139236: 1488-1505) и Хобсону 1915 (т. I, с. 215; т. II, с. 27: 1488-1505) — совпадают."
+      "verification": "Независимая проверка годов (2026-12-09): 1488–1505; источники проверяющего: archive.org (Бушелл 1899, с. 68), clevelandart.org (1989.289, надпись 大明弘治年制), collections.vam.ac.uk (O183540). Совпало."
     },
     {
       "inscription_text": "大明正德年製",
@@ -989,7 +1163,7 @@
       "is_approximate": false,
       "fakes_ru": "Отдельных указаний на массовые подделки именно этой марки в использованных источниках нет, но Хобсон пишет, что ранние минские марки «без разбора» добавляли на более поздние изделия, а Бёртон и Хобсон советуют не принимать марку правления за дату без других доказательств.",
       "confusions_ru": null,
-      "notes_ru": "Годы правления: V&A — 1506-1521 (1506-21), Хобсон — 1506-1521; совпадают. В V&A есть и банка эпохи Чжэндэ с маркой Сюаньдэ (O494695) — пример того, что и при Мин ставили чужие девизы.",
+      "notes_ru": "Годы правления: V&A — 1506-1521 (1506-21), Хобсон — 1506-1521; совпадают. В V&A есть и банка эпохи Чжэндэ с маркой Сюаньдэ (O494695) — пример того, что и при Мин ставили чужие девизы. В одной записи Кливлендского музея (1964.170) правление дано как 1505–1521 — это условность каталога: девиз Чжэндэ введён с 1506 года.",
       "clues": [],
       "outside_active_years": null,
       "slug": "chzhende",
@@ -1086,9 +1260,25 @@
             "fakes"
           ],
           "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        },
+        {
+          "source": "bushell_1899",
+          "locator": "с. 68 (page/n89)",
+          "supports": [
+            "years"
+          ],
+          "quote": "“Made  in  the  period  Cheng-te  (1506-1521)  of  the  great  Ming  [dynasty],”  is  comparatively  rare."
+        },
+        {
+          "source": "cma_1964_170",
+          "locator": "tombstone и надпись",
+          "supports": [
+            "years"
+          ],
+          "quote": "Zhengde mark and reign (1505-1521)"
         }
       ],
-      "verification": "Годы сверены по V&A (O165235, O76665: 1506-1521) и Хобсону 1915 (т. II, с. 29: 1506-1521) — совпадают. В таблице Хобсона (т. I, с. 215) подпись к марке Чжэндэ в OCR потеряла название, годы 1506—1521."
+      "verification": "Независимая проверка годов (2026-12-09): 1506–1521; источники проверяющего: archive.org (Бушелл 1899, с. 68), clevelandart.org (1964.170, надпись 大明正德年製; в подписи 1505–1521), collections.vam.ac.uk (O165235). Совпало."
     },
     {
       "inscription_text": "大明嘉靖年製",
@@ -1200,9 +1390,33 @@
             "fakes"
           ],
           "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        },
+        {
+          "source": "bushell_1899",
+          "locator": "с. 69 (page/n90)",
+          "supports": [
+            "years"
+          ],
+          "quote": "represents  the  next  reign  (1522-1566),  which  is  characterized  by  the  deep  blue  of  its  painted  decoi’ation"
+        },
+        {
+          "source": "cma_1917_13",
+          "locator": "tombstone и надпись",
+          "supports": [
+            "years"
+          ],
+          "quote": "Jiajing mark and reign (1522–66)"
+        },
+        {
+          "source": "cma_1964_175",
+          "locator": "tombstone",
+          "supports": [
+            "fakes"
+          ],
+          "quote": "Chongzhen reign (1628-44) or Qing dynasty, Shunzhi reign (1644-61), but Ming dynasty (1368-1644), Jiajing mark (1522-66)"
         }
       ],
-      "verification": "Годы сверены по V&A (O437277: 1522-1566), Met (42549: 1522–66) и Хобсону 1915 (т. I, с. 215; т. II, гл. IV: 1522-1566) — совпадают. Ложная марка Цзяцзин на кансийских вещах — V&A O461344, O180364."
+      "verification": "Независимая проверка годов (2026-12-09): 1522–1566; источники проверяющего: archive.org (Бушелл 1899, с. 69), clevelandart.org (1917.13; 1964.175 — чаша Чунчжэня или Шуньчжи с маркой Цзяцзина), collections.vam.ac.uk (O494638 — блюдо 1640–1660 с маркой Цзяцзина). Совпало."
     },
     {
       "inscription_text": "大明隆慶年製",
@@ -1292,9 +1506,17 @@
             "fakes"
           ],
           "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        },
+        {
+          "source": "bushell_1899",
+          "locator": "с. 69 (page/n90)",
+          "supports": [
+            "years"
+          ],
+          "quote": "“Made  in  the  period  Lung-ekHng  (1567-1572)  of the  great  Ming  [dynasty]  ”"
         }
       ],
-      "verification": "Годы сверены по V&A (O76556: 1567-1572), Met (75721: 1567–72) и Хобсону 1915 (т. I, с. 215; т. II, гл. IV) — совпадают."
+      "verification": "Независимая проверка годов (2026-12-09): 1567–1572; источники проверяющего: archive.org (Бушелл 1899, с. 69), collections.vam.ac.uk (O76556, O176563). Совпало."
     },
     {
       "inscription_text": "大明萬曆年製",
@@ -1310,7 +1532,7 @@
       "is_approximate": false,
       "fakes_ru": "Марку Ваньли массово ставили японские мастерские Ариты в конце XVII — первой половине XVIII века; в Музее Виктории и Альберта есть такие блюдо и чаша. Хобсон считал японские подражания с марками Цзяцзин и Ваньли самыми опасными из всех копий минского фарфора. Китайские поздние вещи с этой маркой тоже известны.",
       "confusions_ru": null,
-      "notes_ru": "Годы правления расходятся на год: V&A и Met — 1573–1620, Хобсон (1915) и подпись V&A к японскому блюду — 1573—1619. Разница — в счёте: в 1620 году Ваньли умер, и короткое правление его сына (девиз Тайчан) начато тем же годом. Принято 1573–1620 по двум музеям.",
+      "notes_ru": "Годы правления расходятся на год: V&A и Met — 1573–1620, Хобсон (1915) и подпись V&A к японскому блюду — 1573—1619. Разница — в счёте: в 1620 году Ваньли умер, и короткое правление его сына (девиз Тайчан) начато тем же годом. Принято 1573–1620 по двум музеям. Конец 1619 года дают также Бушелл (1899), Бёртон и Хобсон (1909) и Кливлендский музей; у Бушелла в таблице императоров девиз Тайчан отнесён к 1620 году. Сам Бушелл оговаривает, что по китайскому счёту весь год смерти императора принадлежит его правлению — а Ваньли умер в 1620 году, поэтому 1620 как конец верен.",
       "clues": [],
       "outside_active_years": null,
       "slug": "vanli",
@@ -1408,9 +1630,25 @@
             "fakes"
           ],
           "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        },
+        {
+          "source": "bushell_1899",
+          "locator": "с. 69 (page/n90)",
+          "supports": [
+            "years"
+          ],
+          "quote": "“Made  in  the  period  Wan-li  (1573-1619) of  the  great  Ming  [dynasty],”"
+        },
+        {
+          "source": "cma_1989_294",
+          "locator": "tombstone и надпись",
+          "supports": [
+            "years"
+          ],
+          "quote": "Wanli mark and reign (1573-1619)"
         }
       ],
-      "verification": "Годы сверены по V&A (O168519: 1573-1620), Met (40230: 1573–1620) — совпадают; Хобсон 1915 (т. I, с. 215) и подпись V&A O493437 — 1573—1619 (расхождение на год, см. примечания)."
+      "verification": "Независимая проверка годов (2026-12-09): 1573–1620 (спорный конец); источники проверяющего: archive.org (Бушелл 1899, с. 69 — 1573–1619; Бёртон и Хобсон 1909, с. 135 — 1573–1619), clevelandart.org (1989.294 — 1573–1619, надпись 大明萬曆年製), collections.vam.ac.uk (O437283 — 1573–1620). Расхождения: конец 1619 или 1620; 1620 оставлен (император умер в 1620 году)."
     },
     {
       "inscription_text": "大明天啓年製",
@@ -1499,9 +1737,17 @@
             "fakes"
           ],
           "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        },
+        {
+          "source": "bushell_1899",
+          "locator": "с. 70 (page/n91)",
+          "supports": [
+            "years"
+          ],
+          "quote": "Made  in  the  jDeriod  T^ien-cliH  (1621-1627),  of  the  great Ming  [dynasty]  ”"
         }
       ],
-      "verification": "Годы сверены по V&A (O494916: 1621-1627) и Хобсону 1915 (т. I, с. 215; т. II, с. 76: 1621-1627) — совпадают."
+      "verification": "Независимая проверка годов (2026-12-09): 1621–1627; источники проверяющего: archive.org (Бушелл 1899, с. 70), collections.vam.ac.uk (O494916, O494921 — и четырёхзнаковая «Tianqi nian zhi»). Совпало."
     },
     {
       "inscription_text": "崇禎",
@@ -1518,7 +1764,7 @@
       "is_approximate": false,
       "fakes_ru": "Отдельных указаний на подделки именно этой марки в использованных источниках нет; общее правило Бёртона и Хобсона — марка правления без других доказательств датой не считается — относится и к ней.",
       "confusions_ru": null,
-      "notes_ru": "Годы правления расходятся на год: V&A — 1628-1644, Хобсон (1915) — 1628—1643. В 1644 году Пекин пал и император погиб, поэтому одни авторы заканчивают правление 1643, другие 1644 годом. Достоверность средняя: годы до 1644 — по одному музейному источнику, форма марки — по одной вещи V&A.",
+      "notes_ru": "Годы правления расходятся на год: V&A — 1628-1644, Хобсон (1915) — 1628—1643. В 1644 году Пекин пал и император погиб, поэтому одни авторы заканчивают правление 1643, другие 1644 годом. Достоверность средняя: годы до 1644 — по одному музейному источнику, форма марки — по одной вещи V&A. Бушелл (1899) знает полную марку «Та Мин Чунчжэнь нянь чжи» как очень редкую и встречающуюся обычно на рядовых вещах; конец правления у него, как у Хобсона и Бёртона–Хобсона, — 1643, а у V&A и Кливлендского музея — 1644.",
       "clues": [],
       "outside_active_years": null,
       "slug": "chunchzhen",
@@ -1582,9 +1828,26 @@
             "fakes"
           ],
           "quote": "The reader is cautioned that these reign-marks cannot be accepted as true dates, without other evidence. The Chinese, who venerate antiquity, make a practice of putting ancient dates on modern wares."
+        },
+        {
+          "source": "bushell_1899",
+          "locator": "с. 70 (page/n91)",
+          "supports": [
+            "years",
+            "description"
+          ],
+          "quote": "(1628- 1643)  of  the  great  Ming  dynasty,  are  very  rare,  and occur  generally  on  inferior  pieces."
+        },
+        {
+          "source": "cma_1964_175",
+          "locator": "tombstone",
+          "supports": [
+            "years"
+          ],
+          "quote": "Chongzhen reign (1628-44)"
         }
       ],
-      "verification": "Годы: V&A (O494630) — 1628-1644, Хобсон 1915 (т. I, с. 215) — 1628—1643; расхождение в конечном годе, поэтому medium. Форма марки — по одной вещи V&A."
+      "verification": "Независимая проверка годов (2026-12-09): 1628–1644 (спорный конец); источники проверяющего: archive.org (Бушелл 1899, с. 70 — 1628–1643; Бёртон и Хобсон 1909, с. 135 — 1628–43), clevelandart.org (1964.175 — 1628–44), collections.vam.ac.uk (O186746 — 1628–1644). Расхождения: 1643 у старых книг, 1644 у музеев; средняя достоверность оставлена из-за единственной вещи с двухзнаковой маркой."
     }
   ],
   "commons_candidates": []
