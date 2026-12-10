@@ -74,6 +74,37 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Latest arrivals */}
+      <section>
+        {/* Заголовок сжимается до самого длинного слова; не хватает и этого (320 px) — ссылка уходит строкой ниже. */}
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+          <div className="min-w-min grow basis-0">
+            <p className="eyebrow text-accent">В наличии</p>
+            <h2 className="mt-2 font-display text-2xl font-medium tracking-tight sm:text-3xl">
+              Новые поступления
+            </h2>
+          </div>
+          <Link
+            href="/catalog"
+            className="link-underline shrink-0 whitespace-nowrap pb-1 text-xs font-medium uppercase tracking-[0.18em] text-muted hover:text-ink"
+          >
+            Весь каталог →
+          </Link>
+        </div>
+        {items.length > 0 ? (
+          <div className="grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
+            {items.map((item) => (
+              // No priority here: the full-bleed hero is the LCP — let arrivals lazy-load.
+              <ItemCard key={item.id} item={item} />
+            ))}
+          </div>
+        ) : (
+          <p className="border border-dashed border-line px-4 py-16 text-center text-sm text-muted">
+            Каталог пока пуст.
+          </p>
+        )}
+      </section>
+
       {/* Intro — gallery statement + line-icon trust markers */}
       <section className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
         <div>
@@ -125,37 +156,6 @@ export default async function HomePage() {
           </div>
         </section>
       )}
-
-      {/* Latest arrivals */}
-      <section>
-        {/* Заголовок сжимается до самого длинного слова; не хватает и этого (320 px) — ссылка уходит строкой ниже. */}
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-          <div className="min-w-min grow basis-0">
-            <p className="eyebrow text-accent">В наличии</p>
-            <h2 className="mt-2 font-display text-2xl font-medium tracking-tight sm:text-3xl">
-              Новые поступления
-            </h2>
-          </div>
-          <Link
-            href="/catalog"
-            className="link-underline shrink-0 whitespace-nowrap pb-1 text-xs font-medium uppercase tracking-[0.18em] text-muted hover:text-ink"
-          >
-            Весь каталог →
-          </Link>
-        </div>
-        {items.length > 0 ? (
-          <div className="grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
-            {items.map((item) => (
-              // No priority here: the full-bleed hero is the LCP — let arrivals lazy-load.
-              <ItemCard key={item.id} item={item} />
-            ))}
-          </div>
-        ) : (
-          <p className="border border-dashed border-line px-4 py-16 text-center text-sm text-muted">
-            Каталог пока пуст.
-          </p>
-        )}
-      </section>
 
       {/* Social proof */}
       <Testimonials items={testimonials} />

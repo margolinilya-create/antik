@@ -102,7 +102,12 @@ export function CartView() {
       <form {...formProps} className="ym-hide-content space-y-3 border border-line p-5">
         <input type="hidden" name="snapshot" value={JSON.stringify(items)} />
         <Honeypot id="hp-cart" />
-        <p className="eyebrow mb-1">Оформление заявки</p>
+        <h2 className="font-display text-xl">Связаться с галереей</h2>
+        <p className="text-sm text-muted">
+          Оставьте один удобный контакт. {items.some((i) => i.price_on_request || i.price == null)
+            ? "Галерея сообщит стоимость выбранных предметов и ответит на вопросы."
+            : "Галерея свяжется с вами и уточнит детали покупки."}
+        </p>
         <div>
           <label htmlFor="cart-name" className={fieldLabel}>Имя *</label>
           <input id="cart-name" {...field("customer_name")} autoComplete="name" required className={input} />

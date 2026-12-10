@@ -51,7 +51,7 @@ export function BuyButton({
       onClick={buyNow}
       className="block w-full bg-ink px-5 py-4 text-center text-xs font-semibold uppercase tracking-[0.18em] text-bg transition-colors hover:bg-ink/85"
     >
-      Приобрести
+      {item.price_on_request || item.price == null ? "Узнать цену" : "Приобрести"}
     </button>
   );
 }
