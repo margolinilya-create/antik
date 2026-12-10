@@ -10,15 +10,15 @@
 
 ## Карта задач
 
-| Задача | С чего начать | Раздел CLAUDE.md |
-| --- | --- | --- |
-| Главная, карточки, фотографии | `app/(storefront)/page.tsx`, `components/catalog/ItemCard.tsx`, `components/item/` | 2, 4 |
-| Каталог, фильтры, поиск | `app/(storefront)/catalog/`, `lib/queries/items.ts` | 5, 7 |
-| Справочник марок | `app/(storefront)/marki/`, `lib/queries/marks.ts` | 5, 8 |
-| Корзина, запрос цены, уведомление | `app/(storefront)/cart/actions.ts`, `lib/cart/`, `lib/notify.ts` | 9 |
-| Админка и права | `app/(admin)/`, `lib/admin/`, `supabase/migrations/` | 5, 6, 10 |
-| Поисковая разметка и индексация | `lib/seo/`, `app/sitemap.ts` | 8 |
-| Окружение и локальная база | `lib/env.ts`, `.env.example`, `supabase/` | 11–13 |
+| Задача | С чего начать | Раздел CLAUDE.md | Что запустить из tests/unit |
+| --- | --- | --- | --- |
+| Главная, карточки, фотографии | `app/(storefront)/page.tsx`, `components/catalog/ItemCard.tsx`, `components/item/` | 2, 4 | `gallery.test.ts` |
+| Каталог, фильтры, поиск | `app/(storefront)/catalog/`, `lib/queries/items.ts` | 5, 7 | `catalog-meta.test.ts` |
+| Справочник марок | `app/(storefront)/marki/`, `lib/queries/marks.ts` | 5, 8 | `marks-actions.test.ts` |
+| Корзина, запрос цены, уведомление | `app/(storefront)/cart/actions.ts`, `lib/cart/`, `lib/notify.ts` | 9 | `cart-inquiry.test.ts` `notify.test.ts` |
+| Админка и права | `app/(admin)/`, `lib/admin/`, `supabase/migrations/` | 5, 6, 10 | `admin-auth.test.ts` |
+| Поисковая разметка и индексация | `lib/seo/`, `app/sitemap.ts` | 8 | `sitemap.test.ts` |
+| Окружение и локальная база | `lib/env.ts`, `.env.example`, `supabase/` | 11–13 | `e2e-guard.test.ts` |
 
 ## Точечное чтение и проверки
 
