@@ -49,9 +49,9 @@ describe("BuyButton", () => {
     expect(button("Сообщить, если освободится")).toBeDefined();
   });
 
-  it("in_stock: «Приобрести» without waitlist", () => {
+  it("in_stock: «Узнать цену» для предмета без цены", () => {
     render("in_stock");
-    expect(button("Приобрести")?.disabled).toBe(false);
+    expect(button("Узнать цену")?.disabled).toBe(false);
     expect(button("Сообщить, если освободится")).toBeUndefined();
   });
 

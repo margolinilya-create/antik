@@ -165,7 +165,7 @@ test("продать / оценка: ошибка сервера не стира
 
 test("корзина «по запросу»: ни «₽», ни «Ориентировочно»; ошибка сервера не стирает ввод", async ({ page }) => {
   await page.goto(await firstItemPath(page));
-  await page.getByRole("button", { name: "Приобрести" }).click();
+  await page.getByRole("button", { name: /^(Узнать цену|Приобрести)$/ }).click();
   await page.waitForURL("**/cart");
   const main = page.locator("main");
   await expect(main.getByRole("button", { name: "Отправить заявку" })).toBeVisible();

@@ -91,7 +91,7 @@ test("search returns results for a Russian query", async ({ page }) => {
 
 test("«Приобрести» puts the item in the cart and opens оформление", async ({ page }) => {
   await page.goto(await firstItemPath(page));
-  await page.getByRole("button", { name: "Приобрести" }).click();
+  await page.getByRole("button", { name: /^(Узнать цену|Приобрести)$/ }).click();
   await page.waitForURL("**/cart");
   await expect(page.locator('a[href^="/item/"]').first()).toBeVisible();
   await expect(page.getByRole("button", { name: "Отправить заявку" })).toBeVisible();

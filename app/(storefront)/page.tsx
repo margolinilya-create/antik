@@ -41,9 +41,9 @@ export default async function HomePage() {
   const spotlightMakers = makers.filter((m) => m.tagline_ru).slice(0, 3);
 
   return (
-    <div className="space-y-24">
+    <div className="space-y-10 sm:space-y-16 lg:space-y-20">
       {/* Hero — full-bleed photograph (breaks out of the 1280px container) */}
-      <section className="relative -mt-10 ml-[calc(50%-50vw)] flex h-[80vh] min-h-[520px] w-screen items-center justify-center overflow-hidden md:-mt-14">
+      <section className="relative -mt-10 ml-[calc(50%-50vw)] flex min-h-[clamp(20rem,50svh,32rem)] w-screen items-end overflow-hidden md:-mt-14">
         <Image
           src="/hero-gallery.jpg"
           alt=""
@@ -55,23 +55,54 @@ export default async function HomePage() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/55" />
-        <div className="relative z-10 mx-auto max-w-2xl px-5 text-center text-[#f6f2ea]">
-          <p className="text-[0.6rem] uppercase tracking-[0.34em] text-[#e7dcc6]">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-8 sm:px-8 sm:py-12 text-[#f6f2ea]">
+          <p className="text-xs uppercase tracking-[0.34em] text-[#e7dcc6]">
             Антикварная галерея
           </p>
-          <h1 className="mt-5 font-display text-4xl font-medium leading-[1.08] tracking-wide sm:text-6xl">
+          <h1 className="mt-3 font-display text-4xl font-medium leading-tight tracking-tight sm:text-6xl">
             Предметы с{"\u00a0"}историей
           </h1>
-          <div className="mt-8 flex justify-center">
+          <div className="mt-6 flex">
             <Link
               href="/catalog"
-              className="border border-[#f6f2ea]/55 px-9 py-3.5 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-[#f6f2ea] transition-colors hover:bg-[#f6f2ea] hover:text-ink"
+              className="bg-[#f6f2ea] px-6 py-3 text-sm font-medium text-ink transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               Смотреть коллекцию
             </Link>
           </div>
         </div>
+      </section>
+
+      {/* Latest arrivals */}
+      <section>
+        {/* Заголовок сжимается до самого длинного слова; не хватает и этого (320 px) — ссылка уходит строкой ниже. */}
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+          <div className="min-w-min grow basis-0">
+            <p className="eyebrow text-accent">В наличии</p>
+            <h2 className="mt-2 font-display text-2xl font-medium tracking-tight sm:text-3xl">
+              Новые поступления
+            </h2>
+          </div>
+          <Link
+            href="/catalog"
+            className="link-underline shrink-0 whitespace-nowrap pb-1 text-xs font-medium uppercase tracking-[0.18em] text-muted hover:text-ink"
+          >
+            Весь каталог
+          </Link>
+        </div>
+        {items.length > 0 ? (
+          <div className="grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
+            {items.map((item) => (
+              // No priority here: the full-bleed hero is the LCP — let arrivals lazy-load.
+              <ItemCard key={item.id} item={item} />
+            ))}
+          </div>
+        ) : (
+          <p className="border border-dashed border-line px-4 py-16 text-center text-sm text-muted">
+            Каталог пока пуст.
+          </p>
+        )}
       </section>
 
       {/* Intro — gallery statement + line-icon trust markers */}
@@ -125,37 +156,6 @@ export default async function HomePage() {
           </div>
         </section>
       )}
-
-      {/* Latest arrivals */}
-      <section>
-        {/* Заголовок сжимается до самого длинного слова; не хватает и этого (320 px) — ссылка уходит строкой ниже. */}
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-          <div className="min-w-min grow basis-0">
-            <p className="eyebrow text-accent">В наличии</p>
-            <h2 className="mt-2 font-display text-2xl font-medium tracking-tight sm:text-3xl">
-              Новые поступления
-            </h2>
-          </div>
-          <Link
-            href="/catalog"
-            className="link-underline shrink-0 whitespace-nowrap pb-1 text-xs font-medium uppercase tracking-[0.18em] text-muted hover:text-ink"
-          >
-            Весь каталог →
-          </Link>
-        </div>
-        {items.length > 0 ? (
-          <div className="grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
-            {items.map((item) => (
-              // No priority here: the full-bleed hero is the LCP — let arrivals lazy-load.
-              <ItemCard key={item.id} item={item} />
-            ))}
-          </div>
-        ) : (
-          <p className="border border-dashed border-line px-4 py-16 text-center text-sm text-muted">
-            Каталог пока пуст.
-          </p>
-        )}
-      </section>
 
       {/* Social proof */}
       <Testimonials items={testimonials} />

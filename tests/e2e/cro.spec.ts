@@ -41,7 +41,7 @@ test("guarantees page renders and the sold archive is redirected away", async ({
 
 test("item page shows the buy CTA, secondary links and trust badges", async ({ page }) => {
   await page.goto(await firstItemPath(page));
-  await expect(page.getByRole("button", { name: "Приобрести" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^(Узнать цену|Приобрести)$/ })).toBeVisible();
   await expect(page.getByRole("button", { name: "Предложи свою цену" })).toBeVisible();
   await expect(page.getByText("Подлинность гарантирована")).toBeVisible();
   await expect(page.getByText("Единственный экземпляр").first()).toBeVisible();
@@ -134,12 +134,12 @@ test.describe("липкая панель на телефоне", () => {
   test("появляется, когда «Приобрести» ушла за экран, и ведёт в корзину", async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem("antik-cookie-consent", "all"));
     await page.goto(await firstItemPath(page));
-    test.skip((await page.locator("#item-cta").getByRole("button", { name: "Приобрести" }).count()) === 0, "первый предмет не в наличии");
+    test.skip((await page.locator("#item-cta").getByRole("button", { name: /^(Узнать цену|Приобрести)$/ }).count()) === 0, "первый предмет не в наличии");
     const bar = page.locator("[data-sticky-cta]");
     await expect(bar).toBeHidden();
     await scrollPastItemCta(page);
     await expect(bar).toBeVisible();
-    await bar.getByRole("button", { name: "Приобрести" }).click();
+    await bar.getByRole("button", { name: /^(Узнать цену|Приобрести)$/ }).click();
     await page.waitForURL("**/cart");
   });
 

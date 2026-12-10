@@ -67,7 +67,7 @@ export function StickyItemCta({ item, status }: { item: CartItem; status: ItemSt
             }}
             className="shrink-0 bg-ink px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-bg transition-colors hover:bg-ink/85"
           >
-            Приобрести
+            {item.price_on_request || item.price == null ? "Узнать цену" : "Приобрести"}
           </button>
         </div>
       ) : (
