@@ -5,11 +5,42 @@ permissions:
 
 on:
   push:
-    branches: [main, "claude/**"]
+    branches: [main, reliqua-staging, "claude/**"]
   pull_request:
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          base=$(git merge-base "$BASE" "$HEAD_SHA")
+          if git diff --quiet "$base" "$HEAD_SHA" -- . ':(exclude,icase)*.md'; then
+            echo "code=false" >> "$GITHUB_OUTPUT"
+            git diff --diff-filter=ACMR --name-only -z "$base" "$HEAD_SHA" -- ':(icase)*.md' | xargs -0 -r python3 scripts/check-doc-links.py
+          else
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          fi
+
   test:
+    needs: scope
+    if: needs.scope.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +57,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - name: Lint
+        if: github.ref != 'refs/heads/reliqua-staging'
         run: pnpm lint
 
       - name: Typecheck
@@ -35,9 +67,12 @@ jobs:
         run: pnpm test
 
       - name: Build
+        if: github.ref != 'refs/heads/reliqua-staging'
         run: pnpm build
 
   e2e:
+    needs: scope
+    if: needs.scope.outputs.code == 'true' && github.ref != 'refs/heads/reliqua-staging'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -76,7 +111,7 @@ jobs:
       # the same place. Setting it to "0" here pointed at node_modules/.local-
       # browsers, where nothing was installed -> "Executable doesn't exist".
       - name: E2E (functional + a11y + forms + cro + admin) against local Supabase
-        run: pnpm exec playwright test smoke.spec.ts a11y.spec.ts forms.spec.ts cro.spec.ts admin.spec.ts
+        run: pnpm exec playwright test smoke.spec.ts a11y.spec.ts forms.spec.ts cro.spec.ts admin.spec.ts mobile-price.spec.ts
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
