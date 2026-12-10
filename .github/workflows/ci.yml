@@ -5,7 +5,7 @@ permissions:
 
 on:
   push:
-    branches: [main, reliqua-staging, "claude/**"]
+    branches: [main]
   pull_request:
 
 concurrency:
@@ -57,7 +57,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - name: Lint
-        if: github.ref != 'refs/heads/reliqua-staging'
         run: pnpm lint
 
       - name: Typecheck
@@ -67,12 +66,11 @@ jobs:
         run: pnpm test
 
       - name: Build
-        if: github.ref != 'refs/heads/reliqua-staging'
         run: pnpm build
 
   e2e:
     needs: scope
-    if: needs.scope.outputs.code == 'true' && github.ref != 'refs/heads/reliqua-staging'
+    if: needs.scope.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
