@@ -184,7 +184,7 @@ export default async function HomePage() {
         <div className="bg-surface p-7 sm:p-10">
           <p className="eyebrow">Для владельцев</p>
           <h2 className="mt-3 font-display text-2xl sm:text-3xl">Предложить антиквариат</h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted">Расскажите о предмете из вашей коллекции и приложите фотографии.</p>
+          <p className="mt-3 text-sm leading-relaxed text-muted">Опишите предмет из вашей коллекции и добавьте ссылку на фотографии.</p>
           <Link href="/sell" className="gallery-text-link mt-5">Оставить заявку <ArrowUpRight size={15} aria-hidden /></Link>
         </div>
       </section>

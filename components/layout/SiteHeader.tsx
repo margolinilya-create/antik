@@ -102,8 +102,8 @@ export function SiteHeader() {
             ))}
           </nav>
           <SearchOverlay onOpen={() => setOpen(false)} />
-          <FavoritesLink />
-          <CartLink />
+          <FavoritesLink onClick={() => setOpen(false)} />
+          <CartLink onClick={() => setOpen(false)} />
         </div>
       </div>
 

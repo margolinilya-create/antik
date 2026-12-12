@@ -5,13 +5,14 @@ import { Heart } from "lucide-react";
 import { useFavorites } from "@/lib/favorites/store";
 import { useMounted } from "@/lib/hooks/useMounted";
 
-export function FavoritesLink() {
+export function FavoritesLink({ onClick }: { onClick?: () => void }) {
   const count = useFavorites((s) => s.items.length);
   const mounted = useMounted();
 
   return (
     <Link
       href="/favorites"
+      onClick={onClick}
       aria-label="Избранное"
       className="relative flex size-6 items-center justify-center text-muted transition-colors hover:text-ink"
     >

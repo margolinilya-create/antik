@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { writeFile } from "node:fs/promises";
 import { firstItemPath, firstJournalPath, landingCounts, searchableTerm } from "./helpers";
 
 test("home renders hero, nav and item cards", async ({ page }) => {
@@ -432,14 +433,34 @@ test("подвал: реквизиты-заглушки не показываю�
 });
 
 // Regression: these widths cover narrow phones, current iPhone viewport, tablets and desktop.
-test("адаптивная шапка и витрина: без выхода за экран на 320–1440 px", async ({ page }) => {
+test("адаптивная шапка и витрина: без выхода за экран на 320–1440 px", async ({ page }, testInfo) => {
+  test.setTimeout(60_000);
   await page.addInitScript(() => localStorage.setItem("antik-cookie-consent", "necessary"));
   const itemPath = await firstItemPath(page);
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 844 });
-    for (const path of ["/", "/catalog", itemPath]) {
+    for (const [name, path] of [["home", "/"], ["catalog", "/catalog"], ["item", itemPath]] as const) {
       await page.goto(path);
       await expect(page.locator("main h1")).toBeVisible();
+      // Review screenshots, without pixel baselines tied to one OS/font renderer.
+      if (width === 390 || width === 1440) {
+        const failedImages = await page.evaluate(async () => {
+          await document.fonts.ready;
+          const images = Array.from(document.querySelectorAll<HTMLImageElement>("main img"));
+          for (const image of images) image.loading = "eager";
+          await Promise.all(images.map((image) => image.decode().catch(() => undefined)));
+          return images.filter((image) => !image.complete || image.naturalWidth === 0)
+            .map((image) => ({ src: image.currentSrc || image.src, alt: image.alt }));
+        });
+        await page.screenshot({
+          path: testInfo.outputPath(`${name}-${width}.png`),
+          fullPage: true,
+          animations: "disabled",
+        });
+        if (failedImages.length > 0) {
+          await writeFile(testInfo.outputPath(`${name}-${width}-image-errors.json`), JSON.stringify(failedImages, null, 2));
+        }
+      }
       const bounds = await page.evaluate(() => ({
         scroll: document.documentElement.scrollWidth,
         viewport: document.documentElement.clientWidth,

@@ -5,13 +5,14 @@ import { ShoppingBag } from "lucide-react";
 import { useCart } from "@/lib/cart/store";
 import { useMounted } from "@/lib/hooks/useMounted";
 
-export function CartLink() {
+export function CartLink({ onClick }: { onClick?: () => void }) {
   const count = useCart((s) => s.items.length);
   const mounted = useMounted();
 
   return (
     <Link
       href="/cart"
+      onClick={onClick}
       aria-label="Корзина"
       className="relative flex size-6 items-center justify-center text-muted transition-colors hover:text-ink"
     >

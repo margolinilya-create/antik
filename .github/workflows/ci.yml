@@ -110,9 +110,11 @@ jobs:
       # browsers, where nothing was installed -> "Executable doesn't exist".
       - name: E2E (functional + a11y + forms + cro + admin) against local Supabase
         run: pnpm exec playwright test smoke.spec.ts a11y.spec.ts forms.spec.ts cro.spec.ts admin.spec.ts mobile-price.spec.ts
-      - uses: actions/upload-artifact@v4
-        if: failure()
+      - name: Save Playwright screenshots and traces
+        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
         with:
-          name: playwright-report
-          path: playwright-report/
+          name: playwright-results
+          path: test-results/
           retention-days: 7
+          if-no-files-found: warn

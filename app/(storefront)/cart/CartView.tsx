@@ -57,17 +57,17 @@ export function CartView() {
   const estimate = cartEstimate(items);
   // ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
   const input =
-    "ym-disable-keys w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
+    "ym-disable-keys w-full border border-line bg-bg px-3 py-2.5 text-base text-ink sm:text-sm placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
 
   return (
     <div className="space-y-8">
       <ul className="divide-y divide-line border-y border-line">
         {items.map((i) => (
-          <li key={i.slug} className="flex items-center gap-4 py-4">
+          <li key={i.slug} className="flex items-center gap-3 py-4 sm:gap-4">
             <div className="relative size-16 shrink-0 overflow-hidden bg-surface">
               <Image src={i.image || "/placeholder.svg"} alt={i.title} fill sizes="64px" className="object-contain p-1" />
             </div>
-            <div className="flex-1">
+            <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
               <Link href={`/item/${i.slug}`} className="text-sm font-medium text-ink transition-colors hover:text-accent">
                 {i.title}
               </Link>
@@ -77,7 +77,7 @@ export function CartView() {
             </div>
             <button
               onClick={() => remove(i.slug)}
-              className="text-xs uppercase tracking-[0.14em] text-faint transition-colors hover:text-accent"
+              className="min-h-11 shrink-0 text-xs uppercase tracking-[0.14em] text-faint transition-colors hover:text-accent"
             >
               Убрать
             </button>
@@ -135,7 +135,7 @@ export function CartView() {
         <button
           type="submit"
           disabled={pending}
-          className="w-full bg-ink px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-bg transition-colors hover:bg-ink/85 disabled:opacity-60"
+          className="gallery-primary w-full disabled:opacity-60"
         >
           {pending ? "Отправка…" : "Отправить заявку"}
         </button>
