@@ -430,3 +430,52 @@ test("подвал: реквизиты-заглушки не показываю�
   await expect(footer).not.toContainText("Фамилия Имя Отчество");
   await expect(footer).not.toContainText("000000000000");
 });
+
+// Regression: these widths cover narrow phones, current iPhone viewport, tablets and desktop.
+test("адаптивная шапка и витрина: без выхода за экран на 320–1440 px", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("antik-cookie-consent", "necessary"));
+  const itemPath = await firstItemPath(page);
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const path of ["/", "/catalog", itemPath]) {
+      await page.goto(path);
+      await expect(page.locator("main h1")).toBeVisible();
+      const bounds = await page.evaluate(() => ({
+        scroll: document.documentElement.scrollWidth,
+        viewport: document.documentElement.clientWidth,
+        logo: document.querySelector("header a[href='/']")!.getBoundingClientRect().toJSON(),
+      }));
+      expect(bounds.scroll, `${path} at ${width}px`).toBeLessThanOrEqual(bounds.viewport);
+      expect(bounds.logo.left).toBeGreaterThanOrEqual(0);
+      expect(bounds.logo.right).toBeLessThanOrEqual(width);
+    }
+    const menu = page.getByRole("button", { name: "Открыть меню" });
+    if (width < 1280) {
+      await expect(menu).toBeVisible();
+      await menu.click();
+      await expect(page.getByRole("navigation", { name: "Меню сайта" }).getByRole("link", { name: "Подбор под запрос" })).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(menu).toBeVisible();
+      await expect(page.getByRole("navigation", { name: "Меню сайта" })).toHaveCount(0);
+    } else {
+      await expect(menu).toBeHidden();
+      await expect(page.getByRole("navigation", { name: "Коллекция" })).toBeVisible();
+    }
+  }
+  await page.setViewportSize({ width: 1024, height: 844 });
+  await page.getByRole("button", { name: "Открыть меню" }).click();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect.poll(() => page.evaluate(() => document.body.style.overflow)).not.toBe("hidden");
+});
+
+test("каталог: поиск и удаление активного фильтра сбрасывают страницу", async ({ page }) => {
+  const term = await searchableTerm(page);
+  await page.goto("/catalog?page=2");
+  await page.getByRole("textbox", { name: "Запрос по каталогу" }).fill(term);
+  await page.getByRole("search", { name: "Поиск по каталогу" }).getByRole("button").click();
+  await expect.poll(() => new URL(page.url()).searchParams.get("q")).toBe(term);
+  expect(new URL(page.url()).searchParams.has("page")).toBe(false);
+  await expect(page.locator('main a[href^="/item/"]').first()).toBeVisible();
+  await page.getByRole("link", { name: `Убрать фильтр: Поиск: ${term}` }).click();
+  await expect(page).toHaveURL(/\/catalog$/);
+});

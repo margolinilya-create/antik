@@ -39,17 +39,22 @@ export function SiteHeader() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
+    const desktop = window.matchMedia("(min-width: 80rem)");
+    const onResize = (e: MediaQueryListEvent) => { if (e.matches) setOpen(false); };
+    desktop.addEventListener("change", onResize);
     document.addEventListener("keydown", onKey);
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      desktop.removeEventListener("change", onResize);
+      document.body.style.overflow = previousOverflow;
     };
   }, [open]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg">
-      <div className="mx-auto grid max-w-[1320px] grid-cols-[auto_1fr_auto] items-center gap-2 px-4 py-3 min-[360px]:gap-3 sm:px-5 lg:grid-cols-3 lg:py-5">
+      <div className="mx-auto grid max-w-[1320px] grid-cols-[auto_1fr_auto] items-center gap-2 px-4 py-3 min-[360px]:gap-3 sm:px-5 xl:grid-cols-3 xl:py-5">
         {/* Left: mobile burger / desktop category nav */}
         <div className="flex items-center md:justify-start">
           <button
@@ -58,11 +63,11 @@ export function SiteHeader() {
             aria-label={open ? "Закрыть меню" : "Открыть меню"}
             aria-expanded={open}
             aria-controls={open ? "mobile-menu" : undefined}
-            className="flex size-9 -ml-1 items-center justify-center text-ink lg:hidden"
+            className="flex size-9 -ml-1 items-center justify-center text-ink xl:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
-          <nav aria-label="Коллекция" className="hidden items-center gap-4 lg:flex xl:gap-7">
+          <nav aria-label="Коллекция" className="hidden items-center gap-4 xl:flex xl:gap-7">
             {NAV_LEFT.map((n) => (
               <Link key={n.href} href={n.href} className={linkCls}>
                 {n.label}
@@ -74,6 +79,7 @@ export function SiteHeader() {
         {/* Center: wordmark */}
         <Link
           href="/"
+          onClick={() => setOpen(false)}
           aria-label={`${site.name} — на главную`}
           className="flex flex-col items-center justify-center leading-none"
         >
@@ -88,7 +94,7 @@ export function SiteHeader() {
         {/* Right: desktop nav + utilities */}
         {/* Значки — поле касания 24 × 24 (WCAG 2.5.8); на экране уже 360 px промежутки меньше — без выхода за край. */}
         <div className="flex items-center justify-end gap-2 min-[360px]:gap-4 xl:gap-6">
-          <nav aria-label="Галерея" className="hidden items-center gap-4 lg:flex xl:gap-7">
+          <nav aria-label="Галерея" className="hidden items-center gap-4 xl:flex xl:gap-7">
             {NAV_RIGHT.map((n) => (
               <Link key={n.href} href={n.href} className={linkCls}>
                 {n.label}
@@ -103,7 +109,7 @@ export function SiteHeader() {
 
       {/* Mobile menu panel */}
       {open && (
-        <div id="mobile-menu" className="max-h-[70svh] overflow-y-auto overscroll-contain border-t border-line bg-bg lg:hidden">
+        <div id="mobile-menu" className="max-h-[65svh] overflow-y-auto overscroll-contain border-t border-line bg-bg xl:hidden">
           <nav aria-label="Меню сайта" className="mx-auto flex max-w-[1320px] flex-col px-5 py-4">
             {[NAV_LEFT[3], ...NAV_LEFT.slice(0, 3), ...MOBILE_EXTRA, ...NAV_RIGHT].map((n) => (
               <Link

@@ -60,7 +60,7 @@ export function FacetSidebar({
   const activeKeys = activeCatalogKeys(params);
   const hasActive = activeKeys.length > 0;
   return (
-    <aside className="w-full shrink-0 md:w-56">
+    <aside className="w-full shrink-0 md:w-52 lg:w-56">
       {/* Mobile: collapse facets behind a toggle so products show first. */}
       <button
         type="button"

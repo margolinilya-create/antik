@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Sparkles, Landmark, KeyRound, ArrowUpRight } from "lucide-react";
 import { imageUrl } from "@/lib/supabase/storage";
 import { searchItems } from "@/lib/queries/items";
+import { bestEffort } from "@/lib/queries/result";
 import { listTestimonials, listFeaturedJournalPosts } from "@/lib/queries/content";
 import { listVisibleCategories } from "@/lib/queries/taxonomy";
 import { listBrands } from "@/lib/queries/makers";
@@ -41,11 +42,23 @@ export default async function HomePage() {
     ]);
   const spotlightMakers = makers.filter((m) => m.tagline_ru).slice(0, 3);
   const featured = items.find((item) => item.status === "in_stock" && item.image);
+  // Reuse arrival covers; only missing visible categories need a small additional lookup.
+  // Optional images must not block rendering the collection if a lookup fails.
+  const categoryCovers = new Map(await Promise.all(categories.map(async (category) => {
+    const existing = items.find((item) => item.category === category.name_ru && item.image)?.image;
+    if (existing) return [category.slug, existing] as const;
+    const cover = await bestEffort(async () => {
+      const result = await searchItems({ category: category.slug, limit: 6, sort: "newest" });
+      return result.items.find((item) => item.status === "in_stock" && item.image)?.image
+        ?? result.items.find((item) => item.image)?.image ?? null;
+    }, null);
+    return [category.slug, cover] as const;
+  })));
 
   return (
     <div className="space-y-10 sm:space-y-16 lg:space-y-20">
       {/* Hero — full-bleed photograph (breaks out of the 1280px container) */}
-      <section className="relative -mt-10 ml-[calc(50%-50vw)] flex min-h-[clamp(24rem,58svh,38rem)] w-screen items-end overflow-hidden md:-mt-14">
+      <section className="relative -mt-10 ml-[calc(50%-50vw)] flex min-h-[clamp(21rem,48svh,28rem)] sm:min-h-[clamp(28rem,58svh,38rem)] w-screen items-end overflow-hidden md:-mt-14">
         <Image
           src="/hero-gallery.jpg"
           alt=""
@@ -125,15 +138,15 @@ export default async function HomePage() {
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5">
             {categories.map((c) => {
-              const cover = items.find((item) => item.category === c.name_ru && item.image)?.image;
+              const cover = categoryCovers.get(c.slug);
               return (
-                <Link key={c.slug} href={`/category/${c.slug}`} className="group flex flex-col border border-line bg-surface transition-colors hover:border-accent">
+                <Link key={c.slug} href={`/category/${c.slug}`} className="group flex flex-col border border-line bg-surface transition-colors last:odd:col-span-2 hover:border-accent sm:last:odd:col-span-1">
                   {cover ? (
-                    <div className="relative aspect-[5/3] bg-surface">
+                    <div className="relative aspect-[5/3] max-h-56 bg-surface">
                       <Image src={imageUrl(cover.storage_path, { width: 700 })} alt="" fill sizes="(max-width: 640px) 50vw, 400px" className="object-contain p-3 sm:p-5" />
                     </div>
                   ) : (
-                    <div aria-hidden className="flex aspect-[5/3] items-center justify-center bg-elevated/50"><span className="font-display text-4xl text-accent sm:text-5xl">✦</span></div>
+                    <div aria-hidden className="flex aspect-[5/3] max-h-56 items-center justify-center bg-elevated/50"><span className="font-display text-4xl text-accent sm:text-5xl">✦</span></div>
                   )}
                   <div className="flex min-h-16 flex-1 items-center justify-between gap-2 border-t border-line p-3 sm:p-5">
                     <span className="font-display text-base font-medium leading-snug sm:text-xl group-hover:text-accent">{c.name_ru}</span>
