@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu, Search, X } from "lucide-react";
 import { site } from "@/lib/site";
@@ -59,6 +59,20 @@ export function SiteHeader() {
     menuRef.current?.close();
     setOpen(false);
     searchTriggerRef.current?.click();
+  }
+
+  function keepMenuFocus(event: KeyboardEvent<HTMLDialogElement>) {
+    if (event.key !== "Tab") return;
+    const controls = event.currentTarget.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
   }
 
   return (
@@ -122,6 +136,7 @@ export function SiteHeader() {
         data-mobile-menu
         aria-label="Навигация по сайту"
         onClose={() => setOpen(false)}
+        onKeyDown={keepMenuFocus}
         className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-bg p-0 text-ink"
       >
         <div className="flex h-full flex-col">
