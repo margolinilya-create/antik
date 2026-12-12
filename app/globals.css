@@ -111,3 +111,16 @@ html:has([data-cookie-banner]) [data-sticky-cta] {
     scroll-padding-bottom: 5rem;
   }
 }
+
+/* Shared editorial actions — use on the storefront, not in the admin. */
+@layer components {
+  .gallery-primary {
+    @apply inline-flex min-h-12 items-center justify-center gap-4 bg-ink px-5 py-3 text-sm font-semibold text-bg transition-colors hover:bg-ink/85;
+  }
+  .gallery-text-link {
+    @apply inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-underline { transition: none; }
+}

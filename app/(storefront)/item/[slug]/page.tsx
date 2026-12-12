@@ -114,7 +114,7 @@ export default async function ItemPage({
 
   return (
     <>
-    <article className="space-y-16">
+    <article className="space-y-9 sm:space-y-14">
       <JsonLd data={buildProductJsonLd(item)} />
       <Breadcrumbs
         crumbs={[
@@ -127,10 +127,10 @@ export default async function ItemPage({
         ]}
       />
 
-      <div className="grid gap-10 md:grid-cols-2 lg:gap-16">
+      <div className="grid gap-6 md:grid-cols-2 md:gap-10 lg:gap-16">
         <Gallery images={item.images} title={item.title_ru} />
 
-        <div className="space-y-6 md:pt-4">
+        <div className="min-w-0 space-y-5 md:pt-4">
           <div>
             {item.category && (
               <p className="eyebrow mb-3 text-accent">
@@ -142,6 +142,9 @@ export default async function ItemPage({
             <h1 className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
               {item.title_ru}
             </h1>
+            {(item.maker || item.era || item.year_made_text) && (
+              <p className="mt-3 text-sm leading-relaxed text-accent">{[item.maker?.name_ru, item.year_made_text || item.era?.name_ru].filter(Boolean).join(" · ")}</p>
+            )}
             {item.subtitle_ru && (
               <p className="mt-3 text-muted">{item.subtitle_ru}</p>
             )}
@@ -152,7 +155,7 @@ export default async function ItemPage({
             )}
           </div>
 
-          <div className="flex items-center gap-4 border-y border-line py-5">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-line py-4 sm:py-5">
             <span className="font-display text-2xl font-medium tracking-wide text-ink">
               {formatPrice(item.price, item.currency, item.price_on_request)}
             </span>
@@ -170,6 +173,9 @@ export default async function ItemPage({
           {/* CTA hierarchy: one solid primary, secondary actions as quiet links. */}
           <div id={ITEM_CTA_ID} className="scroll-mt-28 space-y-4">
             <BuyButton status={item.status} item={cartItem} />
+            {item.status === "in_stock" && (
+              <p className="text-sm leading-relaxed text-muted">Оставьте заявку, чтобы согласовать стоимость и детали приобретения. Онлайн-оплата не требуется.</p>
+            )}
             {item.status !== "sold" && (
               // Links sit side by side; an opened form takes the full row.
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -203,8 +209,8 @@ export default async function ItemPage({
       </div>
 
       {item.description_ru && (
-        <section className="max-w-3xl">
-          <h2 className="mb-3 font-display text-xl font-medium tracking-tight">Описание</h2>
+        <section className="max-w-3xl border-t border-line pt-7 sm:pt-9">
+          <h2 className="mb-3 font-display text-2xl font-medium tracking-tight">Описание</h2>
           <div className="gold-rule mb-4 w-16" />
           <p className="whitespace-pre-line leading-relaxed text-ink/80">
             {item.description_ru}

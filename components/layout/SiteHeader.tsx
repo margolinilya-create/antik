@@ -21,6 +21,12 @@ const NAV_RIGHT = [
   { href: "/about", label: "О нас" },
 ];
 
+const MOBILE_EXTRA = [
+  { href: "/concierge", label: "Подбор под запрос" },
+  { href: "/sell", label: "Предложить антиквариат" },
+  { href: "/marki", label: "Справочник клейм" },
+];
+
 const linkCls =
   "link-underline whitespace-nowrap py-1 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-muted transition-colors hover:text-ink";
 
@@ -43,7 +49,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg">
-      <div className="mx-auto grid max-w-[1320px] grid-cols-[auto_1fr_auto] items-center gap-3 px-5 py-4 min-[360px]:gap-4 md:grid-cols-3 md:py-5">
+      <div className="mx-auto grid max-w-[1320px] grid-cols-[auto_1fr_auto] items-center gap-2 px-4 py-3 min-[360px]:gap-3 sm:px-5 lg:grid-cols-3 lg:py-5">
         {/* Left: mobile burger / desktop category nav */}
         <div className="flex items-center md:justify-start">
           <button
@@ -51,11 +57,12 @@ export function SiteHeader() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Закрыть меню" : "Открыть меню"}
             aria-expanded={open}
-            className="flex size-6 items-center justify-center text-ink md:hidden"
+            aria-controls={open ? "mobile-menu" : undefined}
+            className="flex size-9 -ml-1 items-center justify-center text-ink lg:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
-          <nav aria-label="Коллекция" className="hidden items-center gap-7 md:flex">
+          <nav aria-label="Коллекция" className="hidden items-center gap-4 lg:flex xl:gap-7">
             {NAV_LEFT.map((n) => (
               <Link key={n.href} href={n.href} className={linkCls}>
                 {n.label}
@@ -70,7 +77,7 @@ export function SiteHeader() {
           aria-label={`${site.name} — на главную`}
           className="flex flex-col items-center justify-center leading-none"
         >
-          <span className="font-display text-2xl tracking-[0.3em] text-ink sm:text-[1.7rem]">
+          <span className="font-display text-[1.35rem] tracking-[0.2em] text-ink sm:text-[1.7rem] sm:tracking-[0.3em]">
             {site.name}
           </span>
           <span className="mt-2 hidden text-[0.55rem] tracking-[0.34em] text-faint sm:block">
@@ -80,8 +87,8 @@ export function SiteHeader() {
 
         {/* Right: desktop nav + utilities */}
         {/* Значки — поле касания 24 × 24 (WCAG 2.5.8); на экране уже 360 px промежутки меньше — без выхода за край. */}
-        <div className="flex items-center justify-end gap-3 min-[360px]:gap-5 md:gap-6">
-          <nav aria-label="Галерея" className="hidden items-center gap-7 md:flex">
+        <div className="flex items-center justify-end gap-2 min-[360px]:gap-4 xl:gap-6">
+          <nav aria-label="Галерея" className="hidden items-center gap-4 lg:flex xl:gap-7">
             {NAV_RIGHT.map((n) => (
               <Link key={n.href} href={n.href} className={linkCls}>
                 {n.label}
@@ -96,14 +103,14 @@ export function SiteHeader() {
 
       {/* Mobile menu panel */}
       {open && (
-        <div className="border-t border-line bg-bg md:hidden">
+        <div id="mobile-menu" className="max-h-[70svh] overflow-y-auto overscroll-contain border-t border-line bg-bg lg:hidden">
           <nav aria-label="Меню сайта" className="mx-auto flex max-w-[1320px] flex-col px-5 py-4">
-            {[...NAV_LEFT, ...NAV_RIGHT].map((n) => (
+            {[NAV_LEFT[3], ...NAV_LEFT.slice(0, 3), ...MOBILE_EXTRA, ...NAV_RIGHT].map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
                 onClick={() => setOpen(false)}
-                className="border-b border-line/60 py-3 text-sm uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink"
+                className="border-b border-line/60 py-4 text-sm uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink"
               >
                 {n.label}
               </Link>

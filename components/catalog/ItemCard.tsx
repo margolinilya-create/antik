@@ -20,9 +20,9 @@ export function ItemCard({ item, eager = false }: { item: ItemListRow; eager?: b
           alt={item.image?.alt_ru ?? item.title_ru}
           fill
           {...(eager ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
-          sizes="(max-width: 768px) 50vw, 320px"
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 400px"
           // Contain (never crop): the whole item is always visible, gallery-style.
-          className="object-contain p-2 sm:p-4"
+          className="object-contain p-1.5 sm:p-4"
         />
         <span className="pointer-events-none absolute inset-0 border border-line transition-colors duration-500 group-hover:border-ink/20" />
         {item.status !== "in_stock" && (
@@ -32,9 +32,9 @@ export function ItemCard({ item, eager = false }: { item: ItemListRow; eager?: b
         )}
         <FavoriteButton item={item} />
       </div>
-      <div className="pt-4">
+      <div className="pt-3 sm:pt-4">
         {item.category && (
-          <p className="text-xs uppercase tracking-[0.12em] text-muted">
+          <p className="text-[0.65rem] uppercase tracking-[0.08em] text-muted sm:text-xs">
             {item.category}
           </p>
         )}
@@ -43,9 +43,9 @@ export function ItemCard({ item, eager = false }: { item: ItemListRow; eager?: b
             {item.title_ru}
           </Link>
         </h3>
-        {item.maker && <p className="mt-1 text-sm text-muted">{item.maker}</p>}
+        {(item.maker || item.era) && <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted sm:text-sm">{[item.maker, item.era].filter(Boolean).join(" · ")}</p>}
         <p
-          className={`mt-3 text-sm tracking-wide ${
+          className={`mt-2 border-t border-line pt-2 text-sm font-medium tracking-wide sm:mt-3 ${
             sold ? "text-faint line-through" : "text-ink"
           }`}
         >

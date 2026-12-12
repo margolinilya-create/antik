@@ -3,6 +3,7 @@ import Link from "next/link";
 import { searchCatalog, type SearchFilters } from "@/lib/queries/items";
 import { ItemCard } from "@/components/catalog/ItemCard";
 import { FacetSidebar } from "@/components/catalog/FacetSidebar";
+import { CatalogFiltersBar } from "@/components/catalog/CatalogFiltersBar";
 import { SortSelect } from "@/components/catalog/SortSelect";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -82,15 +83,17 @@ export default async function CatalogPage({
           { name: "Каталог", url: "/catalog" },
         ]}
       />
-      <div className="flex items-baseline justify-between border-b border-line pb-4">
-        <h1 className="font-display text-3xl font-medium tracking-tight">Каталог</h1>
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-4">
+        <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">Каталог</h1>
         <span className="eyebrow">{formatItemCount(total)}</span>
       </div>
 
-      <div className="flex flex-col gap-8 md:flex-row">
+      <CatalogFiltersBar facets={facets} params={flatParams} />
+
+      <div className="flex flex-col gap-3 md:flex-row md:gap-8">
         <FacetSidebar facets={facets} params={flatParams} />
 
-        <div className="flex-1">
+        <div className="min-w-0 flex-1">
           {items.length > 0 ? (
             <>
               {/* Карточки — h3: без h2 над сеткой уровень заголовков перескакивал бы. */}
@@ -98,7 +101,7 @@ export default async function CatalogPage({
               <div className="mb-6 flex items-center justify-end">
                 <SortSelect current={filters.sort ?? "newest"} params={flatParams} />
               </div>
-              <div className="grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 xl:grid-cols-4">
                 {items.map((item, i) => (
                   <ItemCard key={item.id} item={item} eager={i < 4} />
                 ))}
@@ -123,7 +126,7 @@ export default async function CatalogPage({
                 <Link href="/catalog" className="link-underline pb-0.5 text-ink">
                   Сбросить фильтры
                 </Link>
-                <Link href="/sell" className="link-underline pb-0.5 text-accent">
+                <Link href="/concierge" className="link-underline pb-0.5 text-accent">
                   Не нашли нужное? Закажите подбор →
                 </Link>
               </div>

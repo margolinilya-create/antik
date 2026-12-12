@@ -4,20 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { formatPrice } from "@/lib/format";
 import type { Facets } from "@/types/database";
+import { toggleCatalogFilter, activeCatalogKeys } from "@/lib/catalog-filters";
 
 type Params = Record<string, string | undefined>;
-
-/** Build a catalog URL toggling one filter key, preserving the rest. */
-function toggleHref(params: Params, key: string, value: string): string {
-  const next = new URLSearchParams();
-  for (const [k, v] of Object.entries(params)) {
-    if (v && k !== "offset") next.set(k, v);
-  }
-  if (next.get(key) === value) next.delete(key);
-  else next.set(key, value);
-  const qs = next.toString();
-  return qs ? `/catalog?${qs}` : "/catalog";
-}
 
 function FacetGroup({
   title,
@@ -41,8 +30,8 @@ function FacetGroup({
           return (
             <li key={v.slug}>
               <Link
-                href={toggleHref(params, facetKey, v.slug)}
-                className={`flex min-h-6 items-center justify-between text-sm transition-colors hover:text-accent ${
+                href={toggleCatalogFilter(params, facetKey, v.slug)}
+                className={`flex min-h-10 items-center justify-between gap-2 md:min-h-7 text-sm transition-colors hover:text-accent ${
                   active ? "font-medium text-accent" : "text-ink/80"
                 }`}
               >
@@ -68,9 +57,7 @@ export function FacetSidebar({
   params: Params;
 }) {
   const [open, setOpen] = useState(false);
-  const activeKeys = ["category", "era", "maker", "material", "condition", "q"].filter(
-    (k) => params[k],
-  );
+  const activeKeys = activeCatalogKeys(params);
   const hasActive = activeKeys.length > 0;
   return (
     <aside className="w-full shrink-0 md:w-56">
@@ -79,13 +66,14 @@ export function FacetSidebar({
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="mb-4 flex w-full items-center justify-between border border-line px-4 py-3 text-xs uppercase tracking-[0.16em] text-ink md:hidden"
+        aria-controls="catalog-facets"
+        className="flex min-h-12 w-full items-center justify-between border border-line bg-surface px-4 py-3 text-xs uppercase tracking-[0.16em] text-ink md:hidden"
       >
         <span>Фильтры{hasActive ? ` · ${activeKeys.length}` : ""}</span>
         <span aria-hidden>{open ? "−" : "+"}</span>
       </button>
 
-      <div className={`${open ? "block" : "hidden"} md:block`}>
+      <div id="catalog-facets" className={`${open ? "block" : "hidden"} md:block`}>
         {hasActive && (
           <Link
             href="/catalog"

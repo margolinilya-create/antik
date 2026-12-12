@@ -71,8 +71,8 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
   }
 
   return (
-    <div className="space-y-3">
-      <div className="relative">
+    <div className="min-w-0 space-y-3">
+      <div className="relative border border-line bg-surface">
         <div
           ref={track}
           onScroll={onScroll}
@@ -139,7 +139,7 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
       </div>
 
       {n > 1 && (
-        <div className="grid grid-cols-5 gap-2">
+        <div className="flex gap-2 overflow-x-auto overscroll-x-contain pb-2 sm:grid sm:grid-cols-5 sm:overflow-visible sm:pb-0">
           {images.map((img, i) => (
             <button
               key={img.storage_path}
@@ -147,7 +147,7 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
               onClick={() => show(i)}
               aria-label={`Показать фото ${i + 1} из ${n}`}
               aria-current={i === active ? "true" : undefined}
-              className={`relative aspect-square overflow-hidden bg-surface transition-colors ${
+              className={`relative aspect-square w-16 shrink-0 overflow-hidden bg-surface transition-colors sm:w-full ${
                 i === active ? "border-2 border-accent" : "border border-line hover:border-muted"
               }`}
             >

@@ -49,7 +49,7 @@ export function BuyButton({
     <button
       type="button"
       onClick={buyNow}
-      className="block w-full bg-ink px-5 py-4 text-center text-xs font-semibold uppercase tracking-[0.18em] text-bg transition-colors hover:bg-ink/85"
+      className="gallery-primary w-full py-4 text-sm"
     >
       {item.price_on_request || item.price == null ? "Узнать цену" : "Приобрести"}
     </button>

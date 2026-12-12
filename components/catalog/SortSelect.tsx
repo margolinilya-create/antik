@@ -39,7 +39,7 @@ export function SortSelect({
         value={current}
         onChange={onChange}
         aria-label="Сортировка каталога"
-        className="border border-line bg-bg px-2.5 py-1.5 text-xs text-ink outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
+        className="min-h-11 border border-line bg-surface px-3 py-2 text-sm text-ink outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
       >
         {OPTIONS.map((o) => (
           <option key={o.value} value={o.value}>
