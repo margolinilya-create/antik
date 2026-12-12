@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, Search, X } from "lucide-react";
 import { site } from "@/lib/site";
 import { SearchOverlay } from "@/components/search/SearchOverlay";
 import { CartLink } from "./CartLink";
@@ -32,25 +32,34 @@ const linkCls =
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDialogElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const searchTriggerRef = useRef<HTMLButtonElement>(null);
 
-  // While the mobile menu is open: close on Escape and lock body scroll.
+  // Native modal keeps focus inside the menu and the page underneath inert.
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
+    const menu = menuRef.current;
+    if (!open || !menu) return;
+    menu.showModal();
+    closeRef.current?.focus();
     const desktop = window.matchMedia("(min-width: 80rem)");
     const onResize = (e: MediaQueryListEvent) => { if (e.matches) setOpen(false); };
     desktop.addEventListener("change", onResize);
-    document.addEventListener("keydown", onKey);
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
-      document.removeEventListener("keydown", onKey);
       desktop.removeEventListener("change", onResize);
       document.body.style.overflow = previousOverflow;
+      menu.close();
     };
   }, [open]);
+
+  function openSearch() {
+    // Release native modal inertness before focusing the shared search overlay.
+    menuRef.current?.close();
+    setOpen(false);
+    searchTriggerRef.current?.click();
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg">
@@ -101,29 +110,68 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          <SearchOverlay onOpen={() => setOpen(false)} />
+          <SearchOverlay onOpen={() => setOpen(false)} triggerRef={searchTriggerRef} />
           <FavoritesLink onClick={() => setOpen(false)} />
           <CartLink onClick={() => setOpen(false)} />
         </div>
       </div>
 
-      {/* Mobile menu panel */}
-      {open && (
-        <div id="mobile-menu" className="max-h-[65svh] overflow-y-auto overscroll-contain border-t border-line bg-bg xl:hidden">
-          <nav aria-label="Меню сайта" className="mx-auto flex max-w-[1320px] flex-col px-5 py-4">
-            {[NAV_LEFT[3], ...NAV_LEFT.slice(0, 3), ...MOBILE_EXTRA, ...NAV_RIGHT].map((n) => (
-              <Link
-                key={n.href}
-                href={n.href}
-                onClick={() => setOpen(false)}
-                className="border-b border-line/60 py-4 text-sm uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink"
+      <dialog
+        ref={menuRef}
+        id="mobile-menu"
+        data-mobile-menu
+        aria-label="Навигация по сайту"
+        onClose={() => setOpen(false)}
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-bg p-0 text-ink"
+      >
+        <div className="flex h-full flex-col">
+          <div className="mobile-menu-toolbar grid shrink-0 grid-cols-[auto_1fr_auto] items-center gap-2 border-b border-line px-4">
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Закрыть меню"
+              className="-ml-2 flex size-11 items-center justify-center"
+            >
+              <X className="size-5" aria-hidden />
+            </button>
+            <Link
+              href="/"
+              onClick={() => setOpen(false)}
+              aria-label={`${site.name} — на главную`}
+              className="justify-self-center font-display text-[1.2rem] leading-none tracking-[0.2em] sm:text-[1.7rem]"
+            >
+              {site.name}
+            </Link>
+            <div className="flex items-center gap-2 min-[360px]:gap-4">
+              <button
+                type="button"
+                onClick={openSearch}
+                aria-label="Поиск по сайту"
+                className="flex size-6 items-center justify-center text-muted hover:text-ink"
               >
-                {n.label}
-              </Link>
-            ))}
+                <Search className="size-5" aria-hidden />
+              </button>
+              <FavoritesLink onClick={() => setOpen(false)} />
+              <CartLink onClick={() => setOpen(false)} />
+            </div>
+          </div>
+          <nav aria-label="Меню сайта" className="mobile-menu-nav mx-auto w-full max-w-xl">
+            <Link href="/catalog" onClick={() => setOpen(false)} className="mobile-menu-catalog flex items-center justify-between bg-ink px-5 text-bg transition-colors hover:bg-ink/85">
+              <span className="font-display text-[2rem] leading-none">Каталог</span>
+              <ArrowUpRight className="size-5" aria-hidden />
+            </Link>
+            <div className="mobile-menu-links">
+              {[...MOBILE_EXTRA, ...NAV_RIGHT].map((n) => (
+                <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="flex items-center text-ink transition-colors hover:text-accent">
+                  {n.label}
+                </Link>
+              ))}
+            </div>
           </nav>
         </div>
-      )}
+      </dialog>
     </header>
   );
 }
+

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type Ref } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 
@@ -9,7 +9,7 @@ import { Search, X } from "lucide-react";
  * Оверлей, а не постоянная строка, — чтобы шапка осталась витринной и
  * одинаковой на десктопе и в мобильном.
  */
-export function SearchOverlay({ onOpen }: { onOpen?: () => void }) {
+export function SearchOverlay({ onOpen, triggerRef }: { onOpen?: () => void; triggerRef?: Ref<HTMLButtonElement> }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -23,10 +23,11 @@ export function SearchOverlay({ onOpen }: { onOpen?: () => void }) {
       if (e.key === "Escape") setOpen(false);
     };
     document.addEventListener("keydown", onKey);
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
   }, [open]);
 
@@ -41,6 +42,7 @@ export function SearchOverlay({ onOpen }: { onOpen?: () => void }) {
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => {
           onOpen?.();
@@ -93,3 +95,4 @@ export function SearchOverlay({ onOpen }: { onOpen?: () => void }) {
     </>
   );
 }
+
