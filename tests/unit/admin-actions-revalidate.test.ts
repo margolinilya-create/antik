@@ -134,7 +134,8 @@ describe("revalidateItems — предметы не прочитаны", () => {
       ]),
     );
     expect(revalidatePath).toHaveBeenCalledWith("/brands");
-    expect(revalidatePath).toHaveBeenCalledTimes(8);
+    expect(revalidatePath).toHaveBeenCalledWith("/collectors");
+    expect(revalidatePath).toHaveBeenCalledTimes(9);
     expect(pingIndexNow.mock.calls).toEqual([[["/", "/catalog"]]]);
   });
 

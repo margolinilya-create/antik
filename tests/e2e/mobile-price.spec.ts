@@ -55,7 +55,7 @@ test("мобильное меню закрывается по выбранным
       const menu = page.getByRole("navigation", { name: "Меню сайта" });
       await expect(menu).toBeVisible();
       await expect(menu.getByRole("link")).toHaveText([
-        "Каталог", "Подбор под запрос", "Предложить антиквариат", "Справочник клейм", "Бренды", "Журнал", "О нас",
+        "Каталог", "Подбор под запрос", "Предложить антиквариат", "Коллекционеру", "О нас",
       ]);
       await expect(menu.locator('a[href*="category="]')).toHaveCount(0);
       const bounds = await page.locator("#mobile-menu").evaluate((panel) => ({

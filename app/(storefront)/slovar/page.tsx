@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { listGlossaryTerms } from "@/lib/queries/glossary";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildLinkListJsonLd } from "@/lib/seo/jsonld";
 import { pageMeta } from "@/lib/seo/meta";
@@ -38,12 +39,16 @@ export default async function GlossaryPage({ searchParams }: { searchParams: Sea
           data={buildLinkListJsonLd(terms.map((t) => ({ url: `${GLOSSARY_PATH}/${t.slug}`, name: t.term_ru })))}
         />
       )}
-      <Breadcrumbs
-        crumbs={[
-          { name: "Главная", url: "/" },
-          { name: "Словарь", url: GLOSSARY_PATH },
-        ]}
-      />
+      <div className="space-y-5">
+        <Breadcrumbs
+          crumbs={[
+            { name: "Главная", url: "/" },
+            { name: "Коллекционеру", url: "/collectors" },
+            { name: "Словарь", url: GLOSSARY_PATH },
+          ]}
+        />
+        <KnowledgeNav active="glossary" />
+      </div>
       <header className="max-w-3xl">
         <p className="eyebrow text-accent">Справочник</p>
         <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">

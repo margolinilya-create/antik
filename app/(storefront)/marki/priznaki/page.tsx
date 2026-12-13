@@ -3,6 +3,7 @@ import Link from "next/link";
 import { listDatingClues } from "@/lib/queries/marks";
 import { ConfidenceBadge } from "@/components/reference/ConfidenceBadge";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildLinkListJsonLd } from "@/lib/seo/jsonld";
 import { pageMeta } from "@/lib/seo/meta";
@@ -28,13 +29,17 @@ export default async function CluesPage() {
           data={buildLinkListJsonLd(clues.map((c) => ({ url: `/marki/priznaki/${c.slug}`, name: c.phrase })))}
         />
       )}
-      <Breadcrumbs
-        crumbs={[
-          { name: "Главная", url: "/" },
-          { name: "Справочник марок", url: "/marki" },
-          { name: "Датирующие надписи", url: "/marki/priznaki" },
-        ]}
-      />
+      <div className="space-y-5">
+        <Breadcrumbs
+          crumbs={[
+            { name: "Главная", url: "/" },
+            { name: "Коллекционеру", url: "/collectors" },
+            { name: "Клейма", url: "/marki" },
+            { name: "Датирующие надписи", url: "/marki/priznaki" },
+          ]}
+        />
+        <KnowledgeNav active="marks" />
+      </div>
       <header className="max-w-3xl">
         <p className="eyebrow text-accent">Справочник марок</p>
         <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">

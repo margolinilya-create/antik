@@ -5,7 +5,7 @@ import { firstItemPath, firstJournalPath, loginAsOwner, scrollPastItemCta } from
 // Automated WCAG 2 A/AA scan of key pages. Fails on serious/critical issues.
 // Item and journal pages are resolved from live lists — slugs are live data.
 // Юридические страницы: ссылки в тексте подчёркнуты (axe link-in-text-block, A-04).
-const PAGES = ["/", "/catalog", "item", "journal", "/sell", "/faq", "/oferta", "/politika-konfidencialnosti"];
+const PAGES = ["/", "/catalog", "item", "journal", "/sell", "/faq", "/oferta", "/politika-konfidencialnosti", "/collectors", "/brands", "/maker/meissen", "/marki/meissen", "/slovar"];
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
@@ -29,9 +29,12 @@ async function scan(page: Page, include?: string) {
 }
 
 async function open(page: Page, path: string) {
-  if (path === "item") return page.goto(await firstItemPath(page));
-  if (path === "journal") return page.goto(await firstJournalPath(page));
-  return page.goto(path);
+  const href = path === "item"
+    ? await firstItemPath(page)
+    : path === "journal" ? await firstJournalPath(page) : path;
+  const response = await page.goto(href);
+  expect(response?.status(), "Страница проверки должна открываться: " + href).toBe(200);
+  return response;
 }
 
 for (const path of PAGES) {
@@ -76,7 +79,7 @@ test("a11y: липкая панель на телефоне", async ({ page }) =
 
 // Порядок заголовков (axe heading-order — best practice, не WCAG-тег, поэтому отдельно):
 // h1 → h2 → h3 без пропусков на главной (полоса гарантий), в каталоге (фасеты, карточки) и на лендинге.
-for (const path of ["/", "/catalog", "/category/farfor", "/search?q=фарфор"]) {
+for (const path of ["/", "/catalog", "/category/farfor", "/search?q=фарфор", "/collectors", "/maker/meissen"]) {
   test(`a11y: порядок заголовков ${path}`, async ({ page }) => {
     await page.goto(path);
     await page.waitForLoadState("networkidle");
@@ -86,7 +89,7 @@ for (const path of ["/", "/catalog", "/category/farfor", "/search?q=фарфор
 }
 
 // A-01: на 320 px ничего не уходит за правый край (body с overflow-x: hidden иначе просто обрезал бы).
-for (const path of ["/", "/catalog", "item"]) {
+for (const path of ["/", "/catalog", "item", "/collectors", "/brands", "/maker/meissen", "/marki/meissen", "/slovar"]) {
   test(`320 px: нет горизонтального выхода за край ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 });
     await open(page, path);
@@ -104,6 +107,12 @@ for (const path of ["/", "/catalog", "item"]) {
     });
     expect(overflow.out).toEqual([]);
     expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.width);
+    if (["/collectors", "/brands", "/maker/meissen"].includes(path)) {
+      await test.info().attach("knowledge-mobile-" + path.replaceAll("/", "-") + ".png", {
+        body: await page.screenshot({ fullPage: true }),
+        contentType: "image/png",
+      });
+    }
   });
 }
 

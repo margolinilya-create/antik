@@ -70,6 +70,20 @@ const RULES: Record<string, TableRule> = {
   glossary_terms: { prefix: "/slovar/", paths: [...GLOSSARY, TERM] },
   glossary_sources: { prefix: null, paths: [...GLOSSARY, TERM] },
 };
+
+// Published records also appear in the shared knowledge hub and related-reading blocks.
+const KNOWLEDGE_DEPENDENCIES: Record<string, string[]> = {
+  items: ["/collectors"],
+  makers: ["/collectors", "/(storefront)/maker/[slug]", "/(storefront)/journal/[slug]"],
+  marks: ["/collectors", "/brands"],
+  mark_images: ["/collectors", "/brands", "/(storefront)/maker/[slug]"],
+  maker_reference_texts: ["/collectors", "/(storefront)/maker/[slug]"],
+  maker_sources: ["/collectors", "/(storefront)/maker/[slug]"],
+  maker_relations: ["/collectors", "/(storefront)/maker/[slug]"],
+  reference_sources: ["/(storefront)/maker/[slug]"],
+  glossary_terms: ["/collectors", "/(storefront)/maker/[slug]", FACTORY],
+  journal_posts: ["/collectors", "/(storefront)/maker/[slug]", FACTORY],
+};
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /** Какие страницы устарели после изменения строки. Шаблоны с [..] — для revalidatePath(p, "page"). */
@@ -84,7 +98,8 @@ export function pathsForWebhook(p: DbWebhook): string[] {
       if (typeof s === "string" && SLUG.test(s)) slugs.add(prefix + s);
     }
   }
-  return [...new Set([...paths, ...slugs])];
+  const knowledge = Object.hasOwn(KNOWLEDGE_DEPENDENCIES, p.table) ? KNOWLEDGE_DEPENDENCIES[p.table] : [];
+  return [...new Set([...paths, ...knowledge, ...slugs])];
 }
 
 /**

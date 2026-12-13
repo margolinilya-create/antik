@@ -6,6 +6,7 @@ import { MarkCard } from "@/components/reference/MarkCard";
 import { SourcesList } from "@/components/reference/SourcesList";
 import { RichText } from "@/components/content/RichText";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
 import { pageMeta } from "@/lib/seo/meta";
 import { clueTitle, isClueIndexable } from "@/lib/seo/reference";
 import { stripBrand } from "@/lib/seo/title";
@@ -46,14 +47,18 @@ export default async function CluePage({ params }: { params: Params }) {
 
   return (
     <article className="space-y-12">
-      <Breadcrumbs
-        crumbs={[
-          { name: "Главная", url: "/" },
-          { name: "Справочник марок", url: "/marki" },
-          { name: "Датирующие надписи", url: "/marki/priznaki" },
-          { name: c.phrase, url: `/marki/priznaki/${c.slug}` },
-        ]}
-      />
+      <div className="space-y-5">
+        <Breadcrumbs
+          crumbs={[
+            { name: "Главная", url: "/" },
+            { name: "Коллекционеру", url: "/collectors" },
+            { name: "Клейма", url: "/marki" },
+            { name: "Датирующие надписи", url: "/marki/priznaki" },
+            { name: c.phrase, url: `/marki/priznaki/${c.slug}` },
+          ]}
+        />
+        <KnowledgeNav active="marks" />
+      </div>
       <header className="max-w-3xl">
         <p className="eyebrow text-accent">Датирующая надпись</p>
         <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">

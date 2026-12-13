@@ -5,6 +5,7 @@ import {
   listFeaturedJournalPosts,
 } from "@/lib/queries/content";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
 import { JournalRow } from "@/components/journal/JournalRow";
 
 export const revalidate = 3600;
@@ -27,12 +28,16 @@ export default async function JournalPage() {
 
   return (
     <div className="space-y-12">
-      <Breadcrumbs
-        crumbs={[
-          { name: "Главная", url: "/" },
-          { name: "Журнал", url: "/journal" },
-        ]}
-      />
+      <div className="space-y-5">
+        <Breadcrumbs
+          crumbs={[
+            { name: "Главная", url: "/" },
+            { name: "Коллекционеру", url: "/collectors" },
+            { name: "Журнал", url: "/journal" },
+          ]}
+        />
+        <KnowledgeNav active="journal" />
+      </div>
 
       <header className="max-w-2xl">
         <p className="eyebrow text-accent">Журнал</p>

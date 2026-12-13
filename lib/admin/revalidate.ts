@@ -84,6 +84,7 @@ export async function revalidateItems(
   revalidatePath("/catalog");
   revalidatePath("/sitemap.xml");
   revalidatePath("/brands");
+  revalidatePath("/collectors");
   if (error) {
     // Адресов не знаем, а данные уже изменены: сбрасываем все карточки и лендинги по шаблону.
     logError("revalidateItems failed", { scope: "revalidateItems", code: errorCode(error) });

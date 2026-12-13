@@ -5,7 +5,7 @@ import { firstItemPath, firstJournalPath, landingCounts, searchableTerm } from "
 test("home renders hero, nav and item cards", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Предметы с историей");
-  await expect(page.getByRole("link", { name: "Бренды" }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Коллекционеру", exact: true }).first()).toBeVisible();
   // at least a few item cards link to item pages
   await expect(page.locator('a[href^="/item/"]').first()).toBeVisible();
   const count = await page.locator('a[href^="/item/"]').count();
@@ -71,11 +71,34 @@ test("journal article title carries the brand exactly once", async ({ page }) =>
   expect(titles[0].match(/RELIQUA/g)).toHaveLength(1);
 });
 
-test("brands index lists 20 brands", async ({ page }) => {
+test("brands index includes storefront brands and reference factories without duplicates", async ({ page }) => {
   await page.goto("/brands");
-  await expect(page.getByRole("heading", { name: "Бренды антиквариата" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Бренды и мануфактуры", exact: true })).toBeVisible();
   const links = await page.locator('a[href^="/maker/"]').count();
   expect(links).toBe(20);
+  await expect(page.locator('main a[href="/marki/kpm"]')).toBeVisible();
+  await expect(page.locator('main a[href="/maker/meissen"]')).toHaveCount(1);
+});
+
+test("collector hub connects all four sections and searches knowledge without item results", async ({ page }) => {
+  await page.goto("/collectors");
+  const nav = page.getByRole("navigation", { name: "Разделы для коллекционера", exact: true });
+  for (const href of ["/brands", "/marki", "/slovar", "/journal"]) {
+    await expect(nav.locator(`a[href="${href}"]`)).toBeVisible();
+  }
+  const form = page.getByRole("search", { name: "Поиск для коллекционера" });
+  await form.getByRole("searchbox").fill("Meissen");
+  await form.getByRole("button", { name: "Найти", exact: true }).click();
+  await expect.poll(() => new URL(page.url()).searchParams.get("scope")).toBe("knowledge");
+  await expect(page.locator('main a[href="/maker/meissen"]')).toBeVisible();
+  await expect(page.locator('main a[href^="/item/"]')).toHaveCount(0);
+});
+
+test("brand directory search keeps the query in the URL", async ({ page }) => {
+  await page.goto("/brands?q=meissen");
+  await expect(page.locator('main a[href="/maker/meissen"]')).toBeVisible();
+  await expect(page.locator('main a[href="/maker/faberge"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 });
 
 test("brand page renders story and Brand JSON-LD", async ({ page }) => {

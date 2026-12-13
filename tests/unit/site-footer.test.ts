@@ -15,7 +15,7 @@ import { isLegalStub } from "../../scripts/launch-markers.mjs";
 
 const hrefs = (html: string) => [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
 
-describe("SiteFooter — колонка «Разделы» ведёт на лендинги видимых разделов", () => {
+describe("SiteFooter — колонка «Коллекция» ведёт на лендинги видимых разделов", () => {
   it("каждый раздел — ссылка /category/<slug> с названием", () => {
     const html = renderToStaticMarkup(
       createElement(SiteFooter, {
@@ -25,7 +25,7 @@ describe("SiteFooter — колонка «Разделы» ведёт на ле�
         ],
       }),
     );
-    expect(html).toContain("Разделы");
+    expect(html).toContain("Коллекция");
     expect(html).toContain('<a href="/category/zhivopis" class="text-muted transition-colors hover:text-ink">Живопись</a>');
     expect(html).toContain('<a href="/category/farfor" class="text-muted transition-colors hover:text-ink">Фарфор</a>');
     // Порядок — как пришёл (sort_order из БД); остальные колонки на месте.
@@ -33,13 +33,15 @@ describe("SiteFooter — колонка «Разделы» ведёт на ле�
     expect(links.indexOf("/category/zhivopis")).toBeLessThan(links.indexOf("/category/farfor"));
     expect(links).toContain("/catalog");
     expect(links).toContain("/guarantees");
+    expect(links).toEqual(expect.arrayContaining(["/collectors", "/brands", "/marki", "/slovar", "/journal"]));
   });
 
-  it("без разделов (сбой чтения) — колонки нет, подвал прежний", () => {
+  it("без разделов — каталог и раздел знаний остаются доступны", () => {
     const html = renderToStaticMarkup(createElement(SiteFooter, { categories: [] }));
     expect(html).not.toContain("Разделы");
     expect(hrefs(html).some((h) => h.startsWith("/category/"))).toBe(false);
     expect(hrefs(html)).toContain("/catalog");
+    expect(hrefs(html)).toContain("/collectors");
   });
 });
 

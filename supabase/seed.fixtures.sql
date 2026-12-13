@@ -47,3 +47,31 @@ on conflict (id) do update set role = excluded.role;
 insert into slug_redirects (old_path, new_path)
 select '/item/e2e-staryj-adres', '/item/' || slug
 from items where status = 'in_stock' order by created_at desc limit 1;
+
+-- Только локальные E2E: опубликованный справочник существующего бренда и отдельная
+-- справочная фабрика. Тексты и клейма явно тестовые; производственный контент не импортируем.
+-- Meissen остаётся одним из 20 брендов витрины, KPM не добавляет /maker/ в их список.
+update makers
+set reference_status = 'published', name_original = 'MEISSEN', country_code = 'DE',
+    reference_updated_at = now()
+where id = 'e717ac5e-059e-469e-ac19-3353c3b5d682' and slug = 'meissen';
+
+insert into makers (id, slug, name_ru, name_original, country_code, show_in_store, reference_status)
+values ('ee250000-0000-4000-8000-000000000001', 'kpm', 'KPM — тестовая мануфактура',
+        'KPM', 'DE', false, 'published');
+
+insert into maker_reference_texts (maker_id, body_ru)
+values
+  ('e717ac5e-059e-469e-ac19-3353c3b5d682',
+   'Тестовый материал для локальной проверки справочника Meissen. Не предназначен для публикации.'),
+  ('ee250000-0000-4000-8000-000000000001',
+   'Тестовый материал для локальной проверки отдельной справочной фабрики KPM. Не предназначен для публикации.');
+
+insert into marks (id, maker_id, slug, name_ru, period_text, description_ru, confidence, status)
+values
+  ('ee250000-0000-4000-8000-000000000002', 'e717ac5e-059e-469e-ac19-3353c3b5d682',
+   'e2e-meissen-mark', 'Тестовое клеймо Meissen', 'Тестовый пример без исторической атрибуции',
+   'Синтетическая запись для локальной проверки опубликованного клейма. Не является справочным материалом.', 'low', 'published'),
+  ('ee250000-0000-4000-8000-000000000003', 'ee250000-0000-4000-8000-000000000001',
+   'e2e-kpm-mark', 'Тестовое клеймо KPM', 'Тестовый пример без исторической атрибуции',
+   'Синтетическая запись для локальной проверки клейма отдельной справочной фабрики. Не является справочным материалом.', 'low', 'published');

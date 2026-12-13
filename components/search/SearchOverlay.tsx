@@ -101,7 +101,8 @@ export function SearchOverlay({ onOpen }: { onOpen?: () => void }) {
               name="q"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Поиск по предметам и журналу…"
+              placeholder="Предмет, бренд, клеймо, термин или статья…"
+              maxLength={100}
               aria-label="Поисковый запрос"
               autoComplete="off"
               className="min-h-11 min-w-0 w-full bg-transparent text-lg text-ink placeholder:text-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"

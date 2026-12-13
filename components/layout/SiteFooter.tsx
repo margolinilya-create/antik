@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { COLLECTORS_PATH, KNOWLEDGE_SECTIONS } from "@/lib/knowledge/navigation";
 import { FooterNewsletter } from "@/components/layout/FooterNewsletter";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { CookieSettingsButton } from "@/components/marketing/CookieSettingsButton";
@@ -11,11 +12,13 @@ const COLS = [
     title: "Коллекция",
     links: [
       { href: "/catalog", label: "Весь каталог" },
-      { href: "/brands", label: "Бренды" },
-      { href: "/marki", label: "Справочник марок" },
-      { href: "/slovar", label: "Словарь" },
       { href: "/favorites", label: "Избранное" },
     ],
+  },
+  {
+    title: "Коллекционеру",
+    href: COLLECTORS_PATH,
+    links: KNOWLEDGE_SECTIONS.map(({ href, label }) => ({ href, label })),
   },
   {
     title: "Галерея",
@@ -24,7 +27,6 @@ const COLS = [
       { href: "/guarantees", label: "Гарантии" },
       { href: "/concierge", label: "Подбор под запрос" },
       { href: "/sell", label: "Продать / оценка" },
-      { href: "/journal", label: "Журнал" },
       { href: "/faq", label: "Вопросы и ответы" },
     ],
   },
@@ -32,28 +34,22 @@ const COLS = [
 
 /**
  * Подвал витрины. `categories` — видимые разделы (их лендинги): внутренние ссылки на каждый
- * лендинг раздела с любой страницы. Пустой список (сбой чтения) — колонки «Разделы» нет.
+ * лендинг раздела с любой страницы, в колонке «Коллекция».
  */
 export function SiteFooter({ categories = [] }: { categories?: TaxonomyLink[] }) {
-  const cols =
-    categories.length > 0
-      ? [
-          COLS[0],
-          {
-            title: "Разделы",
-            links: categories.map((c) => ({ href: `/category/${c.slug}`, label: c.name_ru })),
-          },
-          ...COLS.slice(1),
-        ]
-      : COLS;
-  const withSections = cols.length > COLS.length;
+  const cols = [
+    {
+      ...COLS[0],
+      links: [
+        ...COLS[0].links,
+        ...categories.map((c) => ({ href: `/category/${c.slug}`, label: c.name_ru })),
+      ],
+    },
+    ...COLS.slice(1),
+  ];
   return (
     <footer className="mt-28 border-t border-line">
-      <div
-        className={`mx-auto grid max-w-[1280px] grid-cols-1 gap-12 px-5 py-16 ${
-          withSections ? "sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6" : "md:grid-cols-4"
-        }`}
-      >
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-12 px-5 py-16 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
         <div>
           <p className="font-display text-xl tracking-[0.3em] text-ink">
             {site.name}
@@ -83,7 +79,9 @@ export function SiteFooter({ categories = [] }: { categories?: TaxonomyLink[] })
 
         {cols.map((c) => (
           <div key={c.title}>
-            <p className="eyebrow">{c.title}</p>
+            <p className="eyebrow">
+              {c.href ? <Link href={c.href} className="hover:text-ink">{c.title}</Link> : c.title}
+            </p>
             <ul className="mt-4 space-y-2.5 text-sm">
               {c.links.map((l) => (
                 <li key={l.href}>
@@ -96,8 +94,8 @@ export function SiteFooter({ categories = [] }: { categories?: TaxonomyLink[] })
           </div>
         ))}
 
-        {/* С колонкой «Разделы» форме подписки — двойная ширина, иначе поле почты не помещается. */}
-        <div className={withSections ? "sm:col-span-2" : undefined}>
+        {/* Форме подписки — двойная ширина, чтобы поле почты не сжималось между колонками. */}
+        <div className="sm:col-span-2">
           <p className="eyebrow">Новые поступления</p>
           <p className="mt-4 mb-3 text-sm text-muted">
             Подпишитесь — сообщим о новинках первыми.

@@ -4,6 +4,7 @@ import { listReferenceFactories, searchMarks } from "@/lib/queries/marks";
 import { MarkCard } from "@/components/reference/MarkCard";
 import { MarkFinder } from "@/components/reference/MarkFinder";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
 import { pageMeta } from "@/lib/seo/meta";
 import { countryByCode } from "@/lib/reference/countries";
 import { formatYears } from "@/lib/reference/years";
@@ -52,12 +53,16 @@ export default async function MarksHubPage({ searchParams }: { searchParams: Sea
 
   return (
     <div className="space-y-14">
-      <Breadcrumbs
-        crumbs={[
-          { name: "Главная", url: "/" },
-          { name: "Справочник марок", url: "/marki" },
-        ]}
-      />
+      <div className="space-y-5">
+        <Breadcrumbs
+          crumbs={[
+            { name: "Главная", url: "/" },
+            { name: "Коллекционеру", url: "/collectors" },
+            { name: "Клейма", url: "/marki" },
+          ]}
+        />
+        <KnowledgeNav active="marks" />
+      </div>
 
       <header className="max-w-3xl">
         <p className="eyebrow text-accent">Справочник</p>

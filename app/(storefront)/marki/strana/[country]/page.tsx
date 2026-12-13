@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { listReferenceFactories } from "@/lib/queries/marks";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildLinkListJsonLd } from "@/lib/seo/jsonld";
 import { pageMeta } from "@/lib/seo/meta";
@@ -51,13 +52,17 @@ export default async function CountryPage({ params }: { params: Params }) {
       <JsonLd
         data={buildLinkListJsonLd(factories.map((f) => ({ url: `/marki/${f.slug}`, name: f.name_ru })))}
       />
-      <Breadcrumbs
-        crumbs={[
-          { name: "Главная", url: "/" },
-          { name: "Справочник марок", url: "/marki" },
-          { name: country.name_ru, url: `/marki/strana/${country.slug}` },
-        ]}
-      />
+      <div className="space-y-5">
+        <Breadcrumbs
+          crumbs={[
+            { name: "Главная", url: "/" },
+            { name: "Коллекционеру", url: "/collectors" },
+            { name: "Клейма", url: "/marki" },
+            { name: country.name_ru, url: `/marki/strana/${country.slug}` },
+          ]}
+        />
+        <KnowledgeNav active="marks" />
+      </div>
       <header className="max-w-3xl">
         <p className="eyebrow text-accent">Справочник марок · {country.name_ru}</p>
         <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">

@@ -27,7 +27,7 @@ describe("journalPaths", () => {
   });
   it("публикация: лента, главная, sitemap, статья; IndexNow — лента и статья", () => {
     const p = journalPaths({ slug: "a", oldSlug: "a", wasPublished: false, isPublished: true });
-    expect(p.revalidate).toEqual(["/journal", "/", "/sitemap.xml", "/journal/a"]);
+    expect(p.revalidate).toEqual(["/journal", "/", "/sitemap.xml", "/collectors", "/(storefront)/maker/[slug]", "/(storefront)/marki/[maker]", "/journal/a"]);
     expect(p.ping).toEqual(["/journal", "/journal/a"]);
   });
   it("переименование опубликованной: и новый, и старый адрес (старый теперь 308)", () => {

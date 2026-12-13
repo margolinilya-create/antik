@@ -5,6 +5,8 @@ import { searchItems } from "@/lib/queries/items";
 import { searchJournalPosts } from "@/lib/queries/content";
 import { ItemCard } from "@/components/catalog/ItemCard";
 import { JournalCard } from "@/components/journal/JournalCard";
+import { MarkCard } from "@/components/reference/MarkCard";
+import { searchKnowledge } from "@/lib/queries/knowledge";
 
 export const metadata: Metadata = {
   title: "Поиск по сайту",
@@ -19,36 +21,39 @@ export default async function SearchPage({
   searchParams: SearchParams;
 }) {
   const sp = await searchParams;
-  const q = ((Array.isArray(sp.q) ? sp.q[0] : sp.q) ?? "").trim();
+  const q = ((Array.isArray(sp.q) ? sp.q[0] : sp.q) ?? "").trim().slice(0, 100);
+  const knowledgeOnly = (Array.isArray(sp.scope) ? sp.scope[0] : sp.scope) === "knowledge";
 
   // Предметы и журнал ищутся независимо — одна пустая половина не должна
   // задерживать вторую.
-  const [{ items, total }, journalMatches] = q
+  const [{ items, total }, journalMatches, knowledge] = q
     ? await Promise.all([
-        searchItems({ q, sort: "relevance", limit: 48 }),
+        knowledgeOnly ? Promise.resolve({ items: [], total: 0 }) : searchItems({ q, sort: "relevance", limit: 48 }),
         // A seventh result proves there are more without inventing a total count.
         searchJournalPosts(q, 7),
+        searchKnowledge(q),
       ])
-    : [{ items: [], total: 0 }, []];
+    : [{ items: [], total: 0 }, [], { brands: [], terms: [], marks: [], markTotal: 0 }];
 
   const posts = journalMatches.slice(0, 6);
   const hasMorePosts = journalMatches.length > posts.length;
-  const nothingFound = q && items.length === 0 && posts.length === 0;
+  const nothingFound = q && items.length === 0 && posts.length === 0 && knowledge.brands.length === 0 && knowledge.terms.length === 0 && knowledge.marks.length === 0;
 
   return (
     <div className="catalog-page space-y-8">
       <header>
         <h1 className="[overflow-wrap:anywhere] font-display text-3xl font-medium tracking-tight">
-          {q ? `Результаты поиска: «${q}»` : "Поиск по сайту"}
+          {q ? `Результаты поиска: «${q}»` : knowledgeOnly ? "Поиск для коллекционера" : "Поиск по сайту"}
         </h1>
         {q && (
           <p className="eyebrow mt-2">
-            Предметов: {total} · Статей: {hasMorePosts ? "больше 6" : posts.length}
+            {!knowledgeOnly && <>Предметов: {total} · </>}Брендов: {knowledge.brands.length} · Клейм: {knowledge.markTotal} · Терминов: {knowledge.terms.length} · Статей: {hasMorePosts ? "больше 6" : posts.length}
           </p>
         )}
       </header>
 
       <form action="/search" method="get" role="search" aria-label="Поиск по сайту" className="flex items-stretch border border-line bg-surface">
+        {knowledgeOnly && <input type="hidden" name="scope" value="knowledge" />}
         <input
           key={q}
           type="search"
@@ -56,7 +61,8 @@ export default async function SearchPage({
           defaultValue={q}
           autoComplete="off"
           aria-label="Поисковый запрос"
-          placeholder="Предмет, мануфактура, эпоха…"
+          maxLength={100}
+          placeholder={knowledgeOnly ? "Например: Мейсен, кобальт, клеймо…" : "Предмет, бренд, клеймо, термин…"}
           className="min-w-0 flex-1 bg-transparent px-3 py-3 text-base text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:px-4"
         />
         <button type="submit" className="flex min-h-12 items-center justify-center gap-2 border-l border-line px-3 text-sm text-ink hover:bg-elevated sm:px-5">
@@ -65,20 +71,69 @@ export default async function SearchPage({
         </button>
       </form>
 
+      <nav aria-label="Область поиска" className="flex flex-wrap gap-2 text-sm">
+        <Link href={`/search${q ? `?q=${encodeURIComponent(q)}` : ""}`} aria-current={!knowledgeOnly ? "page" : undefined} className={`inline-flex min-h-11 items-center border px-4 transition-colors ${!knowledgeOnly ? "border-ink bg-ink text-bg" : "border-line hover:border-accent hover:text-accent"}`}>Весь сайт</Link>
+        <Link href={`/search?scope=knowledge${q ? `&q=${encodeURIComponent(q)}` : ""}`} aria-current={knowledgeOnly ? "page" : undefined} className={`inline-flex min-h-11 items-center border px-4 transition-colors ${knowledgeOnly ? "border-ink bg-ink text-bg" : "border-line hover:border-accent hover:text-accent"}`}>Коллекционеру</Link>
+        <Link href="/collectors" className="inline-flex min-h-11 items-center px-3 text-accent hover:underline">Все разделы знаний →</Link>
+      </nav>
+
       {!q && (
         <p className="border border-dashed border-line bg-surface px-4 py-16 text-center text-sm text-muted">
-          Введите запрос — поищем по предметам коллекции и статьям журнала.
+          {knowledgeOnly ? "Введите название бренда, клеймо или термин — найдём материалы в справочниках и журнале." : "Введите запрос — найдём предметы, бренды, клейма, термины и статьи."}
         </p>
       )}
 
       {nothingFound && (
         <div className="border border-dashed border-line bg-surface px-4 py-12 text-center text-sm text-muted">
-          <p>Ничего не найдено. Уточните запрос выше или посмотрите предметы в каталоге.</p>
+          <p>Ничего не найдено. Попробуйте другое написание или более короткий запрос.</p>
           <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2">
             <Link href="/catalog" className="gallery-text-link">Весь каталог</Link>
+            <Link href="/collectors" className="gallery-text-link">Коллекционеру</Link>
             <Link href="/concierge" className="gallery-text-link">Подбор под запрос</Link>
           </div>
         </div>
+      )}
+
+      {knowledge.brands.length > 0 && (
+        <section aria-labelledby="search-brands">
+          <h2 id="search-brands" className="mb-5 font-display text-2xl">Бренды и мануфактуры</h2>
+          <div className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            {knowledge.brands.slice(0, 9).map((b) => (
+              <Link key={b.slug} href={b.href} className="group min-w-0 bg-bg p-5 transition-colors hover:bg-surface">
+                <h3 className="font-display text-xl leading-snug text-ink group-hover:text-accent [overflow-wrap:anywhere]">{b.name_ru}</h3>
+                <p className="mt-2 text-sm text-muted">{[b.country, b.city, b.founded].filter(Boolean).join(" · ")}</p>
+                {b.tagline_ru && <p className="mt-3 text-sm leading-relaxed text-muted">{b.tagline_ru}</p>}
+                <span className="mt-4 inline-block text-sm text-accent">История{b.has_reference ? " и клейма" : " бренда"} →</span>
+              </Link>
+            ))}
+          </div>
+          {knowledge.brands.length > 9 && <Link href={`/brands?q=${encodeURIComponent(q)}`} className="gallery-text-link mt-5">Все найденные бренды</Link>}
+        </section>
+      )}
+
+      {knowledge.marks.length > 0 && (
+        <section aria-labelledby="search-marks">
+          <h2 id="search-marks" className="mb-5 font-display text-2xl">Клейма на предметах</h2>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4">
+            {knowledge.marks.map((mark) => <MarkCard key={`${mark.maker_slug}/${mark.slug}`} mark={mark} />)}
+          </div>
+          {knowledge.markTotal > knowledge.marks.length && <Link href={`/marki?q=${encodeURIComponent(q)}`} className="gallery-text-link mt-5">Все найденные клейма ({knowledge.markTotal})</Link>}
+        </section>
+      )}
+
+      {knowledge.terms.length > 0 && (
+        <section aria-labelledby="search-terms">
+          <h2 id="search-terms" className="mb-5 font-display text-2xl">Словарь</h2>
+          <ul className="grid gap-px border border-line bg-line sm:grid-cols-2">
+            {knowledge.terms.slice(0, 8).map((term) => (
+              <li key={term.slug} className="min-w-0 bg-bg p-5">
+                <Link href={`/slovar/${term.slug}`} className="font-display text-xl leading-snug hover:text-accent">{term.term_ru}</Link>
+                {term.short_def_ru && <p className="mt-2 text-sm leading-relaxed text-muted">{term.short_def_ru}</p>}
+              </li>
+            ))}
+          </ul>
+          {knowledge.terms.length > 8 && <Link href={`/slovar?q=${encodeURIComponent(q)}`} className="gallery-text-link mt-5">Все найденные термины</Link>}
+        </section>
       )}
 
       {items.length > 0 && (

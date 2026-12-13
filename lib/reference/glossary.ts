@@ -59,7 +59,8 @@ export function groupByLetter<T extends Pick<GlossaryTermSummary, "term_ru">>(
 ): { letter: string; terms: T[] }[] {
   const groups = new Map<string, T[]>();
   for (const t of terms) {
-    const first = t.term_ru.trim().charAt(0).toLocaleUpperCase("ru");
+    // Opening quotes and punctuation do not form separate alphabet groups.
+    const first = (t.term_ru.trim().match(/[\p{L}\p{N}]/u)?.[0] ?? "#").toLocaleUpperCase("ru");
     const letter = first === "Ё" ? "Е" : first || "#";
     groups.set(letter, [...(groups.get(letter) ?? []), t]);
   }

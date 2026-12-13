@@ -5,6 +5,7 @@ import { getGlossarySlugs, getGlossaryTerm } from "@/lib/queries/glossary";
 import { SourcesList } from "@/components/reference/SourcesList";
 import { RichText } from "@/components/content/RichText";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildDefinedTermJsonLd } from "@/lib/seo/jsonld";
 import { pageMeta } from "@/lib/seo/meta";
@@ -41,13 +42,17 @@ export default async function GlossaryTermPage({ params }: { params: Params }) {
   return (
     <article className="space-y-12">
       <JsonLd data={buildDefinedTermJsonLd(t)} />
-      <Breadcrumbs
-        crumbs={[
-          { name: "Главная", url: "/" },
-          { name: "Словарь", url: GLOSSARY_PATH },
-          { name: t.term_ru, url: `${GLOSSARY_PATH}/${t.slug}` },
-        ]}
-      />
+      <div className="space-y-5">
+        <Breadcrumbs
+          crumbs={[
+            { name: "Главная", url: "/" },
+            { name: "Коллекционеру", url: "/collectors" },
+            { name: "Словарь", url: GLOSSARY_PATH },
+            { name: t.term_ru, url: `${GLOSSARY_PATH}/${t.slug}` },
+          ]}
+        />
+        <KnowledgeNav active="glossary" />
+      </div>
       <header className="max-w-3xl">
         <p className="eyebrow text-accent">Словарь фарфора</p>
         <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">

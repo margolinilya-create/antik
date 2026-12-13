@@ -1,0 +1,54 @@
+import "server-only";
+import { cache } from "react";
+import { listBrands } from "./makers";
+import { listReferenceFactories, searchMarks } from "./marks";
+import { listGlossaryTerms } from "./glossary";
+import { listJournalPosts, type JournalPost } from "./content";
+import { mergeKnowledgeBrands, findKnowledgeBrands, normalizeKnowledgeText, type KnowledgeBrand } from "@/lib/knowledge/brands";
+import { ARTICLE_BRANDS, brandTopicSlugs } from "@/lib/knowledge/topics";
+import { articleContentKey, brandContentKey } from "@/lib/knowledge/keys";
+import type { GlossaryTermSummary } from "@/lib/reference/glossary";
+
+export type { KnowledgeBrand } from "@/lib/knowledge/brands";
+
+/** One public catalogue of names, backed by the existing publication rules. */
+export const listKnowledgeBrands = cache(async (): Promise<KnowledgeBrand[]> => {
+  const [brands, factories] = await Promise.all([listBrands(), listReferenceFactories()]);
+  return mergeKnowledgeBrands(brands, factories);
+});
+
+const knowledgeTerms = cache(() => listGlossaryTerms());
+const knowledgePosts = cache(() => listJournalPosts(1000));
+
+/** Existing SQL/RLS queries decide which terms and articles may be linked. */
+export async function getRelatedKnowledge({ makerSlug, makerId, text = "" }: { makerSlug?: string; makerId?: string; text?: string }): Promise<{ terms: GlossaryTermSummary[]; posts: JournalPost[] }> {
+  const [terms, posts] = await Promise.all([knowledgeTerms(), knowledgePosts()]);
+  const curated = brandTopicSlugs(brandContentKey({ id: makerId, slug: makerSlug ?? "" }));
+  const normalized = ` ${normalizeKnowledgeText(text)} `;
+  const matched = terms.filter((t) => {
+    const needle = normalizeKnowledgeText(t.term_ru);
+    return needle.length > 3 && normalized.includes(` ${needle} `);
+  }).map((t) => t.slug);
+  const termSlugs = [...new Set([...curated.terms, ...matched])];
+  return {
+    terms: termSlugs.map((slug) => terms.find((t) => t.slug === slug)).filter((t): t is GlossaryTermSummary => Boolean(t)).slice(0, 4),
+    posts: curated.posts.map((slug) => posts.find((p) => articleContentKey(p) === slug)).filter((p): p is JournalPost => Boolean(p)).slice(0, 3),
+  };
+}
+
+export async function getBrandsForArticle(slug: string, id?: string): Promise<KnowledgeBrand[]> {
+  const key = articleContentKey({ id, slug });
+  const names = Object.hasOwn(ARTICLE_BRANDS, key) ? ARTICLE_BRANDS[key] : [];
+  if (!names.length) return [];
+  const brands = await listKnowledgeBrands();
+  return names.map((name) => brands.find((b) => b.editorial_key === name)).filter((b): b is KnowledgeBrand => Boolean(b));
+}
+
+export async function searchKnowledge(q: string) {
+  const term = q.trim().slice(0, 100);
+  if (!term) return { brands: [], terms: [], marks: [], markTotal: 0 };
+  const [brands, terms, marks] = await Promise.all([
+    listKnowledgeBrands(), listGlossaryTerms(term), searchMarks({ q: term, page: 1 }),
+  ]);
+  return { brands: findKnowledgeBrands(brands, term), terms, marks: marks.marks.slice(0, 8), markTotal: marks.total };
+}

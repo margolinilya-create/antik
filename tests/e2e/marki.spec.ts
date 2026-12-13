@@ -71,7 +71,7 @@ test("sitemap.xml содержит хаб справочника", async ({ requ
 
 test("подвал ведёт в справочник марок", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("contentinfo").getByRole("link", { name: "Справочник марок" }).click();
+  await page.getByRole("contentinfo").getByRole("link", { name: "Клейма", exact: true }).click();
   await expect(page).toHaveURL(/\/marki$/);
 });
 

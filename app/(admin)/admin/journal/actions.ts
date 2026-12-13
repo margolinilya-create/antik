@@ -19,7 +19,10 @@ import type { ActionState } from "@/app/(admin)/admin/actions";
 type Before = { slug: string; published_at: string | null; cover_path?: string | null };
 
 function applyPaths(paths: { revalidate: string[]; ping: string[] }) {
-  for (const p of paths.revalidate) revalidatePath(p);
+  for (const p of paths.revalidate) {
+    if (p.includes("[")) revalidatePath(p, "page");
+    else revalidatePath(p);
+  }
   revalidatePath("/admin/journal");
   // Пинг — после ответа: ошибки IndexNow только в лог (lib/indexnow.ts).
   if (paths.ping.length > 0) after(() => pingIndexNow(paths.ping));

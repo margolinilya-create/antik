@@ -16,6 +16,7 @@ import { MarkFigure } from "@/components/reference/MarkFigure";
 import { SourcesList } from "@/components/reference/SourcesList";
 import { RichText } from "@/components/content/RichText";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildImageObjectJsonLd, buildMarkJsonLd } from "@/lib/seo/jsonld";
 import { pageMeta } from "@/lib/seo/meta";
@@ -81,14 +82,18 @@ export default async function MarkPage({ params }: { params: Params }) {
       {imageLd.map((ld, i) => (
         <JsonLd key={i} data={ld} />
       ))}
-      <Breadcrumbs
-        crumbs={[
-          { name: "Главная", url: "/" },
-          { name: "Справочник марок", url: "/marki" },
-          { name: m.maker_name_ru, url: `/marki/${m.maker_slug}` },
-          { name: m.name_ru, url: `/marki/${m.maker_slug}/${m.slug}` },
-        ]}
-      />
+      <div className="space-y-5">
+        <Breadcrumbs
+          crumbs={[
+            { name: "Главная", url: "/" },
+            { name: "Коллекционеру", url: "/collectors" },
+            { name: "Клейма", url: "/marki" },
+            { name: m.maker_name_ru, url: `/marki/${m.maker_slug}` },
+            { name: m.name_ru, url: `/marki/${m.maker_slug}/${m.slug}` },
+          ]}
+        />
+        <KnowledgeNav active="marks" />
+      </div>
 
       <header className="max-w-3xl">
         <p className="eyebrow text-accent">

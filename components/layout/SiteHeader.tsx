@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { site } from "@/lib/site";
+import { COLLECTORS_PATH } from "@/lib/knowledge/navigation";
 import { SearchOverlay } from "@/components/search/SearchOverlay";
 import { CartLink } from "./CartLink";
 import { FavoritesLink } from "./FavoritesLink";
@@ -16,15 +17,13 @@ const NAV_LEFT = [
 ];
 
 const NAV_RIGHT = [
-  { href: "/brands", label: "Бренды" },
-  { href: "/journal", label: "Журнал" },
+  { href: COLLECTORS_PATH, label: "Коллекционеру" },
   { href: "/about", label: "О нас" },
 ];
 
 const MOBILE_EXTRA = [
   { href: "/concierge", label: "Подбор под запрос" },
   { href: "/sell", label: "Предложить антиквариат" },
-  { href: "/marki", label: "Справочник клейм" },
 ];
 
 const linkCls =

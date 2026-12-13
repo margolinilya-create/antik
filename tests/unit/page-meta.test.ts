@@ -80,7 +80,9 @@ describe("страницы витрины: og:url совпадает с canonica
   it.each([
     ["/", () => import("@/app/(storefront)/page")],
     ["/about", () => import("@/app/(storefront)/about/page")],
-    ["/brands", () => import("@/app/(storefront)/brands/page")],
+    ["/brands", () => import("@/app/(storefront)/brands/page").then(async (m) => ({
+      metadata: await m.generateMetadata({ searchParams: Promise.resolve({}) }),
+    }))],
     ["/concierge", () => import("@/app/(storefront)/concierge/page")],
     ["/faq", () => import("@/app/(storefront)/faq/page")],
     ["/guarantees", () => import("@/app/(storefront)/guarantees/page")],
@@ -148,8 +150,15 @@ describe("тексты описаний без неверных утвержде
   });
 
   it("/brands: 120–160 символов", async () => {
-    const { metadata } = await import("@/app/(storefront)/brands/page");
+    const { generateMetadata } = await import("@/app/(storefront)/brands/page");
+    const metadata = await generateMetadata({ searchParams: Promise.resolve({}) });
     expect(len(metadata.description)).toBeGreaterThanOrEqual(120);
     expect(len(metadata.description)).toBeLessThanOrEqual(160);
+  });
+  it("/brands?q: поиск не индексируется и не получает canonical", async () => {
+    const { generateMetadata } = await import("@/app/(storefront)/brands/page");
+    const metadata = await generateMetadata({ searchParams: Promise.resolve({ q: "Meissen" }) });
+    expect(metadata.robots).toMatchObject({ index: false, follow: true });
+    expect(metadata.alternates?.canonical).toBeUndefined();
   });
 });

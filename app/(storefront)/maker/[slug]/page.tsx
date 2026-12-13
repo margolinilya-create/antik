@@ -4,9 +4,21 @@ import Link from "next/link";
 import { getMakerBySlug, getBrandSlugs } from "@/lib/queries/makers";
 import { getLandingItems } from "@/lib/queries/items";
 import { getFactoryReference } from "@/lib/queries/marks";
+import { getRelatedKnowledge } from "@/lib/queries/knowledge";
+import { getBrandIdentity } from "@/lib/knowledge/identity";
+import { getBrandEditorial } from "@/lib/knowledge/editorial";
 import { ItemCard } from "@/components/catalog/ItemCard";
+import { MarkCard } from "@/components/reference/MarkCard";
+import { SourcesList } from "@/components/reference/SourcesList";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
+import { BrandHeader } from "@/components/brands/BrandHeader";
+import { BrandSectionNav, type BrandSectionLink } from "@/components/brands/BrandSectionNav";
+import { BrandHistory } from "@/components/brands/BrandHistory";
+import { BrandIdentity } from "@/components/brands/BrandIdentity";
+import { BrandRelated } from "@/components/brands/BrandRelated";
+import { BrandSource } from "@/components/brands/BrandSource";
 import { buildBrandJsonLd } from "@/lib/seo/jsonld";
 import { landingMetadata } from "@/lib/seo/landing";
 import { formatItemCount } from "@/lib/format";
@@ -15,24 +27,16 @@ export const revalidate = 3600;
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  const slugs = await getBrandSlugs();
-  return slugs.map((slug) => ({ slug }));
+  return (await getBrandSlugs()).map((slug) => ({ slug }));
 }
 
-/**
- * Справочная фабрика без предметов галереи (`show_in_store = false`): коммерческой страницы нет.
- * Опубликован справочник — 308 на /marki/<slug>; нет — 404, а не переадресация на 404.
- */
+/** Preserve the existing published-reference redirect for reference-only factories. */
 async function leaveStore(slug: string): Promise<never> {
-  if (await getFactoryReference(slug)) permanentRedirect(`/marki/${slug}`);
+  if (await getFactoryReference(slug)) permanentRedirect("/marki/" + slug);
   notFound();
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const maker = await getMakerBySlug(slug);
   if (!maker) return { title: "Бренд не найден", robots: { index: false, follow: false } };
@@ -41,118 +45,98 @@ export async function generateMetadata({
   return landingMetadata("maker", slug, maker, total);
 }
 
-export default async function MakerPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function MakerPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const maker = await getMakerBySlug(slug);
   if (!maker) notFound();
   if (!maker.show_in_store) await leaveStore(slug);
 
-  const [{ items, total }, reference] = await Promise.all([
+  const [{ items, total }, reference, related] = await Promise.all([
     getLandingItems("maker", slug),
     getFactoryReference(slug),
+    getRelatedKnowledge({ makerSlug: slug, makerId: maker.id, text: [maker.name_ru, maker.tagline_ru, maker.bio_ru].filter(Boolean).join(" ") }),
   ]);
-  const meta = [maker.country, maker.founded && `Основан: ${maker.founded}`]
-    .filter(Boolean)
-    .join(" · ");
-  const catalogHref = `/catalog?maker=${encodeURIComponent(slug)}`;
+  // Curated historical content follows the same publication gate as the reference history.
+  const editorial = reference ? getBrandEditorial(slug, maker.id) : null;
+  const identity = getBrandIdentity(slug, reference?.marks, maker.id);
+  const historyBody = reference?.reference_body_ru?.trim() || maker.bio_ru;
+  const hasHistory = Boolean(historyBody?.trim() || editorial?.timeline.length || editorial?.contextualImage);
+  const hasSigns = Boolean(identity || editorial?.symbolHistory);
+  const hasMarks = Boolean(reference?.marks.length);
+  const hasRelated = related.terms.length > 0 || related.posts.length > 0;
+  const sections: BrandSectionLink[] = [
+    ...(hasHistory ? [{ id: "brand-history", label: "История" }] : []),
+    ...(hasSigns ? [{ id: "brand-signs", label: "Знаки" }] : []),
+    ...(hasMarks ? [{ id: "brand-marks", label: "Клейма" }] : []),
+    ...(hasRelated ? [{ id: "brand-related", label: "По теме" }] : []),
+    ...(items.length > 0 ? [{ id: "brand-items", label: "Предметы" }] : []),
+  ];
+  const catalogHref = "/catalog?maker=" + encodeURIComponent(slug);
 
   return (
-    <div className="catalog-page space-y-16">
+    <div className="space-y-10 sm:space-y-14">
       <JsonLd data={buildBrandJsonLd(maker)} />
-      <Breadcrumbs
-        crumbs={[
+      <div className="space-y-5">
+        <Breadcrumbs crumbs={[
           { name: "Главная", url: "/" },
+          { name: "Коллекционеру", url: "/collectors" },
           { name: "Бренды", url: "/brands" },
-          { name: maker.name_ru, url: `/maker/${slug}` },
-        ]}
+          { name: maker.name_ru, url: "/maker/" + slug },
+        ]} />
+        <KnowledgeNav active="brands" />
+      </div>
+      <BrandHeader
+        title={maker.name_ru}
+        originalName={maker.name_en || reference?.name_original}
+        meta={[maker.country, reference?.city, maker.founded].filter((value): value is string => Boolean(value))}
+        intro={editorial?.intro || maker.tagline_ru}
+        identity={identity}
       />
+      <BrandSectionNav sections={sections} />
+      <BrandHistory body={historyBody} editorial={editorial} marks={reference?.marks} />
+      <BrandIdentity identity={identity} symbolHistory={editorial?.symbolHistory} />
 
-      {/* Brand hero */}
-      <header className="max-w-3xl">
-        <p className="eyebrow text-accent">Бренд · мануфактура</p>
-        <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-6xl">
-          {maker.name_ru}
-        </h1>
-        {meta && (
-          <p className="mt-4 text-xs leading-5 uppercase tracking-[0.06em] text-faint">
-            {meta}
-          </p>
-        )}
-        {maker.tagline_ru && (
-          <p className="mt-6 text-lg font-light leading-relaxed text-muted">
-            {maker.tagline_ru}
-          </p>
-        )}
-      </header>
-
-      {/* Brand story */}
-      {maker.bio_ru && (
-        <section className="max-w-3xl">
-          <div className="gold-rule mb-6 w-16" />
-          <div className="whitespace-pre-line text-[0.95rem] leading-[1.8] text-ink/85">
-            {maker.bio_ru}
+      {reference && hasMarks && (
+        <section id="brand-marks" aria-labelledby="brand-marks-title" className="scroll-mt-32 space-y-7">
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+            <h2 id="brand-marks-title" className="font-display text-3xl font-medium tracking-tight sm:text-4xl">Клейма мануфактуры</h2>
+            <Link href={"/marki/" + slug} className="gallery-text-link">Все клейма и датировка</Link>
+          </div>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-4">
+            {reference.marks.slice(0, 4).map((mark) => <MarkCard key={mark.slug} mark={mark} />)}
           </div>
         </section>
       )}
-
-      {reference && (
-        <section aria-labelledby="reference-title" className="max-w-3xl border-l-2 border-accent/60 pl-5">
-          <h2 id="reference-title" className="font-display text-xl font-medium leading-snug tracking-tight">
-            Марки и клейма {maker.name_ru}
-          </h2>
-          <p className="mt-2 text-sm text-muted">
-            {reference.marks.length > 0
-              ? `В справочнике — марки фабрики с годами использования и признаками датировки (${reference.marks.length}).`
-              : "История фабрики и её марки — в справочнике."}
-          </p>
-          <Link href={`/marki/${slug}`} className="gallery-text-link mt-3">
-            Открыть справочник марок →
-          </Link>
-        </section>
+      {reference && !hasMarks && (
+        <p><Link href={"/marki/" + slug} className="gallery-text-link">История и источники в справочнике мануфактур</Link></p>
       )}
 
-      {/* Items by this maker */}
-      <section>
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-line pb-4">
-          <h2 className="min-w-0 font-display text-2xl font-medium tracking-tight">
-            Предметы бренда
-          </h2>
-          <span className="eyebrow shrink-0">{formatItemCount(total)}</span>
-        </div>
-        {items.length > 0 ? (
-          <>
-            <div className="mb-6 flex justify-end">
-              <Link href={catalogHref} className="gallery-text-link">
-                Смотреть с фильтрами <span aria-hidden>→</span>
-              </Link>
-            </div>
-            <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
-              {items.map((item, i) => (
-                <ItemCard key={item.id} item={item} eager={i < 4} />
-              ))}
-            </div>
-            {total > items.length && (
-              <div className="mt-8 flex justify-center">
-                <Link href={catalogHref} className="gallery-text-link">
-                  Показать все {formatItemCount(total)} <span aria-hidden>→</span>
-                </Link>
-              </div>
-            )}
-          </>
-        ) : (
-          <p className="border border-dashed border-line px-4 py-12 text-center text-sm text-muted">
-            В каталоге пока нет предметов, связанных с этой мануфактурой.{" "}
-            <Link href="/catalog" className="text-accent link-underline pb-0.5">
-              Смотреть весь каталог
-            </Link>
-          </p>
-        )}
-      </section>
+      <BrandRelated terms={related.terms} posts={related.posts} />
+
+      {items.length > 0 && (
+        <section id="brand-items" aria-labelledby="brand-items-title" className="catalog-section scroll-mt-32">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-line pb-4">
+            <h2 id="brand-items-title" className="font-display text-3xl font-medium tracking-tight">Предметы в галерее</h2>
+            <span className="text-sm text-muted">{formatItemCount(total)}</span>
+          </div>
+          <div className="mb-6 flex justify-end"><Link href={catalogHref} className="gallery-text-link">Смотреть с фильтрами</Link></div>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
+            {items.map((item) => <ItemCard key={item.id} item={item} />)}
+          </div>
+          {total > items.length && (
+            <div className="mt-8 flex justify-center"><Link href={catalogHref} className="gallery-text-link">Показать все {formatItemCount(total)}</Link></div>
+          )}
+        </section>
+      )}
+      {reference && <SourcesList sources={reference.sources} />}
+      {!!editorial?.sources.length && (
+        <details className="border-y border-line py-3">
+          <summary className="min-h-11 cursor-pointer py-2 text-sm leading-7">Источники истории и иллюстраций</summary>
+          <ul className="mt-2 grid gap-x-8 sm:grid-cols-2">
+            {editorial.sources.map((source) => <li key={source.url}><BrandSource href={source.url} label={source.title} /></li>)}
+          </ul>
+        </details>
+      )}
     </div>
   );
 }
-

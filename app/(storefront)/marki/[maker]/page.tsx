@@ -3,11 +3,20 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getFactoryReference, getFactorySlugs } from "@/lib/queries/marks";
 import { getLandingItems } from "@/lib/queries/items";
+import { getRelatedKnowledge, listKnowledgeBrands } from "@/lib/queries/knowledge";
+import { getBrandIdentity } from "@/lib/knowledge/identity";
+import { getBrandEditorial } from "@/lib/knowledge/editorial";
+import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
+import { BrandHeader } from "@/components/brands/BrandHeader";
+import { BrandSectionNav, type BrandSectionLink } from "@/components/brands/BrandSectionNav";
+import { BrandHistory } from "@/components/brands/BrandHistory";
+import { BrandIdentity } from "@/components/brands/BrandIdentity";
+import { BrandRelated } from "@/components/brands/BrandRelated";
+import { BrandSource } from "@/components/brands/BrandSource";
 import { ItemCard } from "@/components/catalog/ItemCard";
 import { MarkCard } from "@/components/reference/MarkCard";
 import { MarkTimeline } from "@/components/reference/MarkTimeline";
 import { SourcesList } from "@/components/reference/SourcesList";
-import { RichText } from "@/components/content/RichText";
 import { Breadcrumbs, type Crumb } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildFactoryJsonLd, buildFaqJsonLd, buildLinkListJsonLd } from "@/lib/seo/jsonld";
@@ -74,131 +83,129 @@ export default async function FactoryPage({ params }: { params: Params }) {
   const f = await getFactoryReference((await params).maker);
   if (!f) notFound();
 
+  const [items, brands, related] = await Promise.all([
+    f.show_in_store ? getLandingItems("maker", f.slug) : Promise.resolve({ items: [], total: 0 }),
+    listKnowledgeBrands(),
+    getRelatedKnowledge({ makerSlug: f.slug, makerId: f.id, text: [f.name_ru, f.reference_body_ru].filter(Boolean).join(" ") }),
+  ]);
   const country = countryByCode(f.country_code);
-  const items = f.show_in_store ? await getLandingItems("maker", f.slug) : { items: [], total: 0 };
+  const editorial = getBrandEditorial(f.slug, f.id);
+  const identity = getBrandIdentity(f.slug, f.marks, f.id);
+  const brandPage = brands.find((brand) => brand.slug === f.slug && brand.href === "/maker/" + f.slug);
   const questions = faq(f);
+  const hasHistory = Boolean(f.reference_body_ru?.trim() || editorial?.timeline.length || editorial?.contextualImage);
+  const hasSigns = Boolean(identity || editorial?.symbolHistory);
+  const hasRelated = related.terms.length > 0 || related.posts.length > 0;
+  const sections: BrandSectionLink[] = [
+    ...(f.marks.length > 0 ? [{ id: "brand-marks", label: "Клейма" }] : []),
+    ...(hasHistory ? [{ id: "brand-history", label: "История" }] : []),
+    ...(hasSigns ? [{ id: "brand-signs", label: "Знаки" }] : []),
+    ...(hasRelated ? [{ id: "brand-related", label: "По теме" }] : []),
+    ...(items.items.length > 0 ? [{ id: "brand-items", label: "Предметы" }] : []),
+  ];
   const crumbs: Crumb[] = [
     { name: "Главная", url: "/" },
-    { name: "Справочник марок", url: "/marki" },
-    ...(country ? [{ name: country.name_ru, url: `/marki/strana/${country.slug}` }] : []),
-    { name: f.name_ru, url: `/marki/${f.slug}` },
+    { name: "Коллекционеру", url: "/collectors" },
+    { name: "Клейма", url: "/marki" },
+    ...(country ? [{ name: country.name_ru, url: "/marki/strana/" + country.slug }] : []),
+    { name: f.name_ru, url: "/marki/" + f.slug },
   ];
 
   return (
-    <div className="space-y-14">
+    <div className="space-y-10 sm:space-y-14">
       <JsonLd data={buildFactoryJsonLd(f)} />
       {f.marks.length > 0 && (
-        <JsonLd
-          data={buildLinkListJsonLd(
-            f.marks.map((m) => ({ url: `/marki/${f.slug}/${m.slug}`, name: m.name_ru })),
-          )}
-        />
+        <JsonLd data={buildLinkListJsonLd(f.marks.map((mark) => ({
+          url: "/marki/" + f.slug + "/" + mark.slug,
+          name: mark.name_ru,
+        })))} />
       )}
       {questions.length > 0 && <JsonLd data={buildFaqJsonLd(questions)} />}
-      <Breadcrumbs crumbs={crumbs} />
+      <div className="space-y-5">
+        <Breadcrumbs crumbs={crumbs} />
+        <KnowledgeNav active="marks" />
+      </div>
+      <div className="space-y-4">
+        <BrandHeader
+          title={"Марки " + f.name_ru}
+          originalName={f.name_original}
+          meta={[country?.name_ru, f.city, formatYears(f.active_from, f.active_to)].filter((value): value is string => Boolean(value))}
+          identity={identity}
+          intro={editorial?.intro}
+        />
+        {brandPage && <Link href={brandPage.href} className="gallery-text-link">О мануфактуре</Link>}
+      </div>
+      <BrandSectionNav sections={sections} />
 
-      <header className="max-w-3xl">
-        <p className="eyebrow text-accent">Справочник марок</p>
-        <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight sm:text-6xl">
-          Марки {f.name_ru}
-        </h1>
-        <p className="mt-4 text-[0.72rem] uppercase tracking-[0.16em] text-faint">
-          {[f.name_original, f.city, country?.name_ru, formatYears(f.active_from, f.active_to)]
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
-      </header>
-
-      <MarkTimeline marks={f.marks} />
-
-      <section aria-labelledby="marks-title">
-        <div className="mb-8 flex items-end justify-between border-b border-line pb-4">
-          <h2 id="marks-title" className="text-2xl font-light tracking-tight">
-            Марки фабрики
-          </h2>
-          <span className="eyebrow">{f.marks.length}</span>
-        </div>
-        {f.marks.length > 0 ? (
-          <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
-            {f.marks.map((m) => (
-              <MarkCard key={m.slug} mark={m} />
-            ))}
+      {f.marks.length > 0 ? (
+        <section id="brand-marks" aria-labelledby="brand-marks-title" className="scroll-mt-32 space-y-8">
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-line pb-4">
+            <h2 id="brand-marks-title" className="font-display text-3xl font-medium tracking-tight sm:text-4xl">Клейма мануфактуры</h2>
+            <span className="text-sm text-muted">{f.marks.length}</span>
           </div>
-        ) : (
-          <p className="border border-dashed border-line px-4 py-12 text-center text-sm text-muted">
-            Марки этой фабрики готовятся к публикации.
-          </p>
-        )}
-      </section>
-
-      {f.reference_body_ru && (
-        <section aria-labelledby="history-title" className="max-w-3xl">
-          <h2 id="history-title" className="mb-6 text-2xl font-light tracking-tight">
-            История фабрики
-          </h2>
-          <RichText text={f.reference_body_ru} />
+          <MarkTimeline marks={f.marks} />
+          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-4">
+            {f.marks.map((mark) => <MarkCard key={mark.slug} mark={mark} />)}
+          </div>
         </section>
-      )}
+      ) : <p className="text-base leading-relaxed text-muted">Клейма этой мануфактуры ещё не опубликованы.</p>}
+
+      <BrandHistory body={f.reference_body_ru} editorial={editorial} marks={f.marks} />
+      <BrandIdentity identity={identity} symbolHistory={editorial?.symbolHistory} />
 
       {f.relations.length > 0 && (
         <section aria-labelledby="relations-title" className="max-w-3xl">
-          <h2 id="relations-title" className="text-2xl font-light tracking-tight">
-            Владельцы и преемники
-          </h2>
-          <ul className="mt-4 space-y-2 text-sm">
-            {f.relations.map((r) => (
-              <li key={`${r.direction}-${r.other.slug}-${r.relation}`}>
-                {r.year != null && <span className="mr-2 tabular-nums text-faint">{r.year}</span>}
-                <span className="text-muted">{RELATION[r.relation][r.direction]} </span>
-                <Link href={`/marki/${r.other.slug}`} className="text-ink link-underline hover:text-accent">
-                  {r.other.name_ru}
-                </Link>
-                {r.note_ru && <span className="text-muted"> — {r.note_ru}</span>}
+          <h2 id="relations-title" className="font-display text-3xl font-medium tracking-tight">Владельцы и преемники</h2>
+          <ul className="mt-5 space-y-3 text-base leading-relaxed">
+            {f.relations.map((relation) => (
+              <li key={relation.direction + "-" + relation.other.slug + "-" + relation.relation}>
+                {relation.year != null && <span className="mr-2 tabular-nums text-muted">{relation.year}</span>}
+                <span className="text-muted">{RELATION[relation.relation][relation.direction]} </span>
+                <Link href={"/marki/" + relation.other.slug} className="text-ink underline decoration-line underline-offset-4 hover:text-accent">{relation.other.name_ru}</Link>
+                {relation.note_ru && <span className="text-muted"> — {relation.note_ru}</span>}
               </li>
             ))}
           </ul>
         </section>
       )}
 
+      <BrandRelated terms={related.terms} posts={related.posts} />
+
       {items.items.length > 0 && (
-        <section aria-labelledby="gallery-title" className="catalog-section">
-          <div className="mb-8 flex items-end justify-between border-b border-line pb-4">
-            <h2 id="gallery-title" className="text-2xl font-light tracking-tight">
-              Предметы {f.name_ru} в галерее
-            </h2>
-            <Link href={`/maker/${f.slug}`} className="text-sm text-accent link-underline pb-0.5">
-              Все предметы →
-            </Link>
+        <section id="brand-items" aria-labelledby="brand-items-title" className="catalog-section scroll-mt-32">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-line pb-4">
+            <h2 id="brand-items-title" className="font-display text-3xl font-medium tracking-tight">Предметы в галерее</h2>
+            <Link href={"/catalog?maker=" + encodeURIComponent(f.slug)} className="gallery-text-link">Все предметы мануфактуры</Link>
           </div>
           <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
-            {items.items.slice(0, 4).map((item) => (
-              <ItemCard key={item.id} item={item} />
-            ))}
+            {items.items.slice(0, 4).map((item) => <ItemCard key={item.id} item={item} />)}
           </div>
         </section>
       )}
 
       {questions.length > 0 && (
         <section aria-labelledby="faq-title" className="max-w-3xl">
-          <h2 id="faq-title" className="text-2xl font-light tracking-tight">
-            Вопросы
-          </h2>
-          <dl className="mt-4 space-y-5">
-            {questions.map((q) => (
-              <div key={q.q}>
-                <dt className="font-medium text-ink">{q.q}</dt>
-                <dd className="mt-1 text-muted">{q.a}</dd>
+          <h2 id="faq-title" className="font-display text-3xl font-medium tracking-tight">Вопросы</h2>
+          <dl className="mt-5 space-y-5 text-base leading-relaxed">
+            {questions.map((question) => (
+              <div key={question.q}>
+                <dt className="font-medium text-ink">{question.q}</dt>
+                <dd className="mt-2 text-muted">{question.a}</dd>
               </div>
             ))}
           </dl>
         </section>
       )}
-
       <SourcesList sources={f.sources} />
-
-      {f.reference_updated_at && (
-        <p className="text-xs text-faint">Обновлено: {formatDateMsk(f.reference_updated_at)}</p>
+      {!!editorial?.sources.length && (
+        <details className="border-y border-line py-3">
+          <summary className="min-h-11 cursor-pointer py-2 text-sm leading-7">Источники истории и иллюстраций</summary>
+          <ul className="mt-2 grid gap-x-8 sm:grid-cols-2">
+            {editorial.sources.map((source) => <li key={source.url}><BrandSource href={source.url} label={source.title} /></li>)}
+          </ul>
+        </details>
       )}
+      {f.reference_updated_at && <p className="text-xs text-muted">Обновлено: {formatDateMsk(f.reference_updated_at)}</p>}
     </div>
   );
 }

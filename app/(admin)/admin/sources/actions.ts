@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { isUuid } from "@/lib/admin/ids";
-import { CLUE_TEMPLATE, FACTORY_TEMPLATE, GLOSSARY_TEMPLATE, MARK_TEMPLATE } from "@/lib/admin/reference";
+import { CLUE_TEMPLATE, FACTORY_TEMPLATE, GLOSSARY_TEMPLATE, MARK_TEMPLATE, MAKER_TEMPLATE } from "@/lib/admin/reference";
 import { NO_ACCESS, adminSession, failed, invalid } from "@/lib/admin/reference-server";
 import { errorCode } from "@/lib/log-code";
 import { sourceSchema } from "@/lib/validation/reference";
@@ -39,7 +39,7 @@ function parse(fd: FormData) {
 
 function revalidateSources() {
   revalidatePath("/admin/sources");
-  for (const t of [MARK_TEMPLATE, FACTORY_TEMPLATE, CLUE_TEMPLATE, GLOSSARY_TEMPLATE]) revalidatePath(t, "page");
+  for (const t of [MARK_TEMPLATE, FACTORY_TEMPLATE, CLUE_TEMPLATE, GLOSSARY_TEMPLATE, MAKER_TEMPLATE]) revalidatePath(t, "page");
 }
 
 export async function createSource(_prev: ActionState, fd: FormData): Promise<ActionState> {

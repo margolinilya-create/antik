@@ -62,7 +62,9 @@ set local role anon;
 set local request.jwt.claims to '{"role":"anon"}';
 
 select results_eq(
-  $$select slug from marks order by slug$$,
+  $$select slug from marks
+    where maker_id in ('00000000-0000-4000-8000-00000000e001', '00000000-0000-4000-8000-00000000e002')
+    order by slug$$,
   array['pub-mark'],
   'аноним видит только опубликованную марку опубликованной фабрики');
 select is((select count(*)::int from mark_private_notes), 0, 'аноним не видит приватные заметки');
@@ -77,7 +79,7 @@ select is(
   (search_marks(jsonb_build_object('q', repeat('я', 500)))->>'total')::int, 0,
   'длинный запрос не падает');
 select is(
-  search_marks('{"q":"meisen"}')->'marks'->0->>'slug', 'pub-mark',
+  search_marks('{"q":"meisen","maker":"zz-test"}')->'marks'->0->>'slug', 'pub-mark',
   'опечатка в надписи находит марку (pg_trgm)');
 select is(
   (search_marks('{"year":"абв","limit":"x","color":"blue"}')->>'total')::int, 1,
@@ -86,7 +88,8 @@ select is(
   (search_marks('{"q":"100%_"}')->>'total')::int, 0,
   'спецсимволы ilike экранируются');
 select results_eq(
-  $$select body_ru from maker_reference_texts$$,
+  $$select body_ru from maker_reference_texts
+    where maker_id in ('00000000-0000-4000-8000-00000000e001', '00000000-0000-4000-8000-00000000e002')$$,
   array['История опубликованной фабрики'],
   'аноним видит историю только опубликованной фабрики');
 select is(

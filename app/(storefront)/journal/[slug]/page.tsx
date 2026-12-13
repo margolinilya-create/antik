@@ -5,7 +5,9 @@ import Link from "next/link";
 import { ShareButtons } from "@/components/item/ShareButtons";
 import { JOURNAL_AUTHOR, site } from "@/lib/site";
 import { getJournalPost, getJournalSlugs } from "@/lib/queries/content";
+import { getBrandsForArticle } from "@/lib/queries/knowledge";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
 import { RichText } from "@/components/content/RichText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildArticleJsonLd } from "@/lib/seo/jsonld";
@@ -60,6 +62,7 @@ export default async function JournalPostPage({
   const { slug } = await params;
   const post = await getJournalPost(slug);
   if (!post) notFound();
+  const brands = await getBrandsForArticle(slug, post.id);
 
   const theme = journalTheme(post);
   const minutes = readingMinutes(post.body_ru);
@@ -69,13 +72,17 @@ export default async function JournalPostPage({
   return (
     <article className="mx-auto max-w-3xl space-y-8">
       <JsonLd data={buildArticleJsonLd(post)} />
-      <Breadcrumbs
-        crumbs={[
-          { name: "Главная", url: "/" },
-          { name: "Журнал", url: "/journal" },
-          { name: post.title_ru, url: `/journal/${slug}` },
-        ]}
-      />
+      <div className="space-y-5">
+        <Breadcrumbs
+          crumbs={[
+            { name: "Главная", url: "/" },
+            { name: "Коллекционеру", url: "/collectors" },
+            { name: "Журнал", url: "/journal" },
+            { name: post.title_ru, url: `/journal/${slug}` },
+          ]}
+        />
+        <KnowledgeNav active="journal" />
+      </div>
 
       <header>
         <p className="eyebrow text-accent">{theme.label}</p>
@@ -140,6 +147,19 @@ export default async function JournalPostPage({
       </figure>
 
       <RichText text={post.body_ru} />
+
+      {brands.length > 0 && (
+        <section aria-labelledby="article-brands-title" className="border-t border-line pt-8">
+          <h2 id="article-brands-title" className="font-display text-2xl font-medium">Бренды по теме статьи</h2>
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+            {brands.map((brand) => (
+              <li key={brand.slug}>
+                <Link href={brand.href} className="inline-flex min-h-6 items-center text-sm text-ink link-underline">{brand.name_ru}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <footer className="flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
         <Link href="/journal" className="text-xs uppercase tracking-[0.16em] text-accent link-underline pb-0.5">

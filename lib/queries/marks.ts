@@ -77,15 +77,22 @@ export const listReferenceFactories = cache(
         },
         SITEMAP_ROW_LIMIT,
       ),
-      fetchAllRows<{ maker_id: string }>(
+      fetchAllRows<Row>(
         "marks.factoryMarkCounts",
-        (from, to) => supabase.from("marks").select("maker_id").order("id").range(from, to),
+        (from, to) => supabase.from("marks").select(`maker_id, ${MARK_SUMMARY}`).eq("status", "published").order("year_from").order("id").range(from, to),
         SITEMAP_ROW_LIMIT,
       ),
     ]);
     const counts = new Map<string, number>();
-    for (const m of marks) counts.set(m.maker_id, (counts.get(m.maker_id) ?? 0) + 1);
+    const identities = new Map<string, MarkSummary>();
+    for (const m of marks) {
+      const makerId = String(m.maker_id);
+      counts.set(makerId, (counts.get(makerId) ?? 0) + 1);
+      const summary = toMarkSummary(m);
+      if (summary?.image_path && !identities.has(makerId)) identities.set(makerId, summary);
+    }
     return factories.map((f) => ({
+      id: String(f.id),
       slug: String(f.slug),
       name_ru: String(f.name_ru),
       name_original: (f.name_original as string | null) ?? null,
@@ -94,6 +101,7 @@ export const listReferenceFactories = cache(
       active_from: (f.active_from as number | null) ?? null,
       active_to: (f.active_to as number | null) ?? null,
       mark_count: counts.get(String(f.id)) ?? 0,
+      identity_mark: identities.get(String(f.id)) ?? null,
     }));
   },
 );

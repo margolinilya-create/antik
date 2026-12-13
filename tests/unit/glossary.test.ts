@@ -78,6 +78,11 @@ describe("словарь: заголовок и описание", () => {
 });
 
 describe("словарь: алфавит", () => {
+  it("ставит термин в кавычках под его буквой, а не под знаком пунктуации", () => {
+    const groups = groupByLetter([{ term_ru: "«Кобальтовая сетка»" }, { term_ru: "Кобальт" }, { term_ru: "…Ёлочный декор" }]);
+    expect(groups.map((g) => g.letter)).toEqual(["Е", "К"]);
+    expect(groups[1].terms).toHaveLength(2);
+  });
   it("группирует по первой букве в русском порядке, Ё — вместе с Е, латиница в конце", () => {
     const groups = groupByLetter([
       { slug: "lyustr", term_ru: "люстр", term_original: null, short_def_ru: null },

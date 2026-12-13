@@ -84,6 +84,7 @@ export interface MarkDetail extends MarkSummary {
 }
 
 export interface FactorySummary {
+  id?: string;
   slug: string;
   name_ru: string;
   name_original: string | null;
@@ -92,6 +93,8 @@ export interface FactorySummary {
   active_from: number | null;
   active_to: number | null;
   mark_count: number;
+  /** First actual illustration from the published mark set; never a fabricated logo. */
+  identity_mark?: MarkSummary | null;
 }
 
 export interface FactoryRelation {
