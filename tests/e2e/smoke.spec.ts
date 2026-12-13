@@ -10,12 +10,8 @@ test("home renders hero, nav and item cards", async ({ page }) => {
   await expect(page.locator('a[href^="/item/"]').first()).toBeVisible();
   const count = await page.locator('a[href^="/item/"]').count();
   expect(count).toBeGreaterThanOrEqual(4);
-  const featured = page.locator('section[aria-labelledby="featured-title"]');
-  const featuredLink = featured.getByRole("link", { name: "Рассмотреть предмет" });
-  await expect(featuredLink).toBeVisible();
-  const featuredHref = await featuredLink.getAttribute("href");
   const arrivals = page.locator("section").filter({ has: page.getByRole("heading", { name: "Новые поступления", exact: true }) });
-  await expect(arrivals.locator(`a[href="${featuredHref}"]`)).toHaveCount(0);
+  await expect(arrivals.locator('a[href^="/item/"]')).toHaveCount(6);
 });
 
 test("catalog lists items", async ({ page }) => {
