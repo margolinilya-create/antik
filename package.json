@@ -1,13 +1,22 @@
 {
   "name": "antik",
-  "version": "0.25.1",
+  "version": "0.25.2",
   "description": "RELIQUA — антикварная витрина",
   "private": true,
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": "22.x || 24.x",
+    "pnpm": "10.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "setup:codex": "node scripts/setup-codex.mjs",
+    "check:codex": "node scripts/codex-status.mjs",
+    "test:codex": "node --test tests/scripts/codex-setup.test.mjs",
     "check:launch": "node scripts/check-launch.mjs",
     "fixtures:dump": "node --env-file=.env.production scripts/dump-fixtures.mjs",
     "test": "vitest run",

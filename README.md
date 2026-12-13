@@ -7,15 +7,31 @@
 Next.js 16 (App Router, TypeScript) · React 19 · Supabase (Postgres/Auth/Storage)
 · Tailwind CSS 4 · Vercel.
 
+## Рабочий проект в Codex
+
+Открывай этот репозиторий и явно выбирай **`main`**. Начни с [AGENTS.md](./AGENTS.md),
+затем прочитай [текущее состояние и следующий шаг](./docs/WORKSTATE.md).
+Задания и критерии приёмки сохранены в [плане работ](./docs/plans/2026-12-13-codex-handoff.md).
+
 ## Быстрый старт
 
+Нужны Node.js из `.nvmrc` и Corepack. Версия pnpm закреплена в `package.json`.
+
 ```bash
-pnpm install
-cp .env.example .env   # ключи Supabase; без них приложение тоже запустится
-pnpm dev               # http://localhost:3000
+node scripts/setup-codex.mjs &&
+node scripts/codex-status.mjs &&
+corepack pnpm dev --hostname 0.0.0.0
 ```
 
-Без Supabase каталог покажет пустое состояние — верстку и страницы это не ломает.
+Setup устанавливает зависимости по lockfile и создаёт отсутствующий `.env.local`
+из безопасного шаблона. Существующее окружение сохраняется. Без локального Supabase
+каталог покажет пустое состояние; полноценные сценарии с данными проверяются
+на отдельном локальном стенде. [Настройка среды Codex и двух режимов запуска](./docs/CODEX.md).
+
+Код, решения и передача работы хранятся в GitHub. База и оригиналы фотографий —
+в существующем Supabase; они не входят в Git-коммиты. Порядок проверки копий и
+восстановления описан в [RECOVERY.md](./docs/RECOVERY.md). Статус Cloud-среды,
+резервных копий и фактических проверок указан в `WORKSTATE.md`.
 
 ## Документация
 

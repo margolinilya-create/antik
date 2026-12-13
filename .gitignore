@@ -60,3 +60,15 @@ supabase/.temp/
 
 # Supabase CLI: ветки
 supabase/.branches/
+
+# Локальные рабочие файлы Codex и приватные выгрузки
+.codex/tmp/
+.codex/runtime/
+/backups/
+/exports/
+/artifacts/private/
+*.dump
+*.backup
+*.sql.gz
+*.sql.enc
+*.age
