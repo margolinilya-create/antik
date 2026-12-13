@@ -127,7 +127,7 @@ export default async function FactoryPage({ params }: { params: Params }) {
       </div>
       <div className="space-y-4">
         <BrandHeader
-          title={"Марки " + f.name_ru}
+          title={"Клейма: " + f.name_ru}
           originalName={f.name_original}
           meta={[country?.name_ru, f.city, formatYears(f.active_from, f.active_to)].filter((value): value is string => Boolean(value))}
           identity={identity}

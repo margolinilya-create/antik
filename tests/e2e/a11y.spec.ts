@@ -108,10 +108,9 @@ for (const path of ["/", "/catalog", "item", "/collectors", "/brands", "/maker/m
     expect(overflow.out).toEqual([]);
     expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.width);
     if (["/collectors", "/brands", "/maker/meissen"].includes(path)) {
-      await test.info().attach("knowledge-mobile-" + path.replaceAll("/", "-") + ".png", {
-        body: await page.screenshot({ fullPage: true }),
-        contentType: "image/png",
-      });
+      const name = "knowledge-mobile-" + path.replaceAll("/", "-");
+      await page.screenshot({ path: test.info().outputPath(name + ".png"), fullPage: true });
+      await page.screenshot({ path: test.info().outputPath(name + "-viewport.png") });
     }
   });
 }

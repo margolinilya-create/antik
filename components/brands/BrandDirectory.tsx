@@ -5,12 +5,21 @@ import { formatItemCount } from "@/lib/format";
 import { BrandSource } from "./BrandSource";
 
 export function BrandDirectory({ brands }: { brands: KnowledgeBrand[] }) {
+  const columns = brands.length === 1 ? "max-w-lg" : brands.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
+
   return (
-    <div className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+    <div className={"grid gap-px border border-line bg-bg " + columns}>
       {brands.map((brand) => (
-        <article key={brand.slug} className="group relative flex min-w-0 flex-col bg-bg p-6 transition-colors hover:bg-surface sm:p-7">
+        <article key={brand.slug} className="group relative flex min-w-0 flex-col bg-bg p-6 outline outline-1 outline-line transition-colors hover:bg-surface sm:p-7">
+          <h2 className="font-display text-2xl font-medium leading-snug tracking-tight [overflow-wrap:anywhere] group-hover:text-accent">
+            <Link href={brand.href} className="after:absolute after:inset-0 after:z-10">{brand.name_ru}</Link>
+          </h2>
+          <p className="mt-3 text-sm leading-6 text-muted">
+            {[...new Set([brand.country, brand.city, brand.founded].filter(Boolean))].join(" · ")}
+          </p>
+          {brand.name_original && brand.name_original !== brand.name_ru && <p className="mt-1 text-xs leading-5 text-muted">{brand.name_original}</p>}
           {brand.identity && (
-            <figure className="mb-4">
+            <figure className="mt-4">
               <Image
                 src={brand.identity.src}
                 alt={brand.identity.alt}
@@ -26,13 +35,6 @@ export function BrandDirectory({ brands }: { brands: KnowledgeBrand[] }) {
               </figcaption>
             </figure>
           )}
-          <h2 className="font-display text-2xl font-medium leading-snug tracking-tight [overflow-wrap:anywhere] group-hover:text-accent">
-            <Link href={brand.href} className="after:absolute after:inset-0 after:z-10">{brand.name_ru}</Link>
-          </h2>
-          <p className="mt-3 text-sm leading-6 text-muted">
-            {[...new Set([brand.country, brand.city, brand.founded].filter(Boolean))].join(" · ")}
-          </p>
-          {brand.name_original && brand.name_original !== brand.name_ru && <p className="mt-1 text-xs leading-5 text-muted">{brand.name_original}</p>}
           {brand.tagline_ru && <p className="mt-4 text-base leading-relaxed text-muted">{brand.tagline_ru}</p>}
           <div className="mt-auto pt-5">
             {(brand.item_count > 0 || brand.mark_count > 0) && (
