@@ -27,7 +27,7 @@ export default async function Image({
           width: "100%",
           height: "100%",
           display: "flex",
-          background: "#f4f1ea",
+          background: "#fff",
           color: "#221f1b",
           fontFamily: "serif",
         }}
@@ -61,7 +61,7 @@ export default async function Image({
           </div>
         </div>
         {cover ? (
-          // Фото целиком на светлом паспарту (CLAUDE.md §2.3), без обрезки.
+          // Белая галерея: фото целиком без декоративного паспарту (CLAUDE.md §2.3).
           <div
             style={{
               width: 500,
@@ -69,10 +69,10 @@ export default async function Image({
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              background: "#faf8f2",
+              background: "#fff",
             }}
           >
-            <img src={cover} alt="" width={436} height={566} style={{ width: 436, height: 566, objectFit: "contain" }} />
+            <img src={cover} alt="" width={500} height={630} style={{ width: 500, height: 630, objectFit: "contain" }} />
           </div>
         ) : null}
       </div>

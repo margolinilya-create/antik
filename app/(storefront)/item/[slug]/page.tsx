@@ -114,7 +114,7 @@ export default async function ItemPage({
 
   return (
     <>
-    <article className="space-y-9 sm:space-y-14">
+    <article className="catalog-page space-y-9 sm:space-y-14">
       <JsonLd data={buildProductJsonLd(item)} />
       <Breadcrumbs
         crumbs={[

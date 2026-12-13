@@ -56,7 +56,7 @@ export default async function HomePage() {
   })));
 
   return (
-    <div className="space-y-10 sm:space-y-16 lg:space-y-20">
+    <div className="home-page space-y-10 sm:space-y-16 lg:space-y-20">
       {/* Hero — full-bleed photograph (breaks out of the 1280px container) */}
       <section className="relative -mt-10 ml-[calc(50%-50vw)] flex min-h-[clamp(21rem,48svh,28rem)] sm:min-h-[clamp(28rem,58svh,38rem)] w-screen items-end overflow-hidden md:-mt-14">
         <Image
@@ -128,7 +128,7 @@ export default async function HomePage() {
 
       {/* Category imagery uses actual catalogue photographs; never crop or invent stock. */}
       {categories.length > 0 && (
-        <section>
+        <section className="catalog-section">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="eyebrow">Навигация по коллекции</p>
@@ -136,19 +136,19 @@ export default async function HomePage() {
             </div>
             <Link href="/catalog" className="gallery-text-link">Все предметы <ArrowUpRight size={15} aria-hidden /></Link>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8">
             {categories.map((c) => {
               const cover = categoryCovers.get(c.slug);
               return (
-                <Link key={c.slug} href={`/category/${c.slug}`} className="group flex flex-col border border-line bg-surface transition-colors last:odd:col-span-2 hover:border-accent sm:last:odd:col-span-1">
+                <Link key={c.slug} href={`/category/${c.slug}`} className="group flex flex-col bg-white last:odd:col-span-2 sm:last:odd:col-span-1">
                   {cover ? (
-                    <div className="relative aspect-[5/3] max-h-56 bg-surface">
-                      <Image src={imageUrl(cover.storage_path, { width: 700 })} alt="" fill sizes="(max-width: 640px) 50vw, 400px" className="object-contain p-3 sm:p-5" />
+                    <div className="relative aspect-[5/3] max-h-56 bg-white">
+                      <Image src={imageUrl(cover.storage_path, { width: 700 })} alt="" fill sizes="(max-width: 640px) 50vw, 400px" className="object-contain" />
                     </div>
                   ) : (
-                    <div aria-hidden className="flex aspect-[5/3] max-h-56 items-center justify-center bg-elevated/50"><span className="font-display text-4xl text-accent sm:text-5xl">✦</span></div>
+                    <div aria-hidden className="flex aspect-[5/3] max-h-56 items-center justify-center bg-white"><span className="font-display text-4xl text-accent sm:text-5xl">✦</span></div>
                   )}
-                  <div className="flex min-h-16 flex-1 items-center justify-between gap-2 border-t border-line p-3 sm:p-5">
+                  <div className="mt-3 flex min-h-11 flex-1 items-center justify-between gap-2">
                     <span className="font-display text-base font-medium leading-snug sm:text-xl group-hover:text-accent">{c.name_ru}</span>
                     <ArrowUpRight size={17} aria-hidden className="shrink-0 text-accent" />
                   </div>
@@ -160,11 +160,11 @@ export default async function HomePage() {
       )}
 
       {featured && featured.image && (
-        <section className="grid overflow-hidden border border-line bg-surface md:grid-cols-[1.15fr_1fr]">
-          <Link href={`/item/${featured.slug}`} aria-label={featured.title_ru} className="relative aspect-[5/4] bg-elevated/40 md:aspect-auto md:min-h-96">
-            <Image src={imageUrl(featured.image.storage_path, { width: 900 })} alt={featured.image.alt_ru ?? featured.title_ru} fill sizes="(max-width: 768px) 100vw, 650px" className="object-contain p-5 sm:p-10" />
+        <section className="catalog-section grid gap-6 md:grid-cols-[1.15fr_1fr] md:gap-10 lg:gap-16">
+          <Link href={`/item/${featured.slug}`} aria-label={featured.title_ru} className="relative aspect-[5/4] bg-white md:aspect-auto md:min-h-96">
+            <Image src={imageUrl(featured.image.storage_path, { width: 900 })} alt={featured.image.alt_ru ?? featured.title_ru} fill sizes="(max-width: 768px) 100vw, 650px" className="object-contain" />
           </Link>
-          <div className="flex flex-col items-start justify-center p-7 sm:p-12">
+          <div className="flex min-w-0 flex-col items-start justify-center py-4 md:py-8">
             <p className="eyebrow text-accent">Предмет в фокусе</p>
             <h2 className="mt-4 font-display text-3xl font-medium leading-tight sm:text-4xl">{featured.title_ru}</h2>
             {(featured.maker || featured.era) && <p className="mt-3 text-sm text-muted">{[featured.maker, featured.era].filter(Boolean).join(" · ")}</p>}

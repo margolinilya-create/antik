@@ -135,14 +135,14 @@ main:has(> .catalog-page)::before,
   pointer-events: none;
 }
 .catalog-section { padding-block: 2rem; }
-/* Continue the white arrivals canvas up to the hero, preserving the existing title spacing. */
+/* Home product sections share one white canvas, including their gaps and the space below the hero. */
 .catalog-arrivals { padding-top: 0; }
-.catalog-arrivals::before { top: -2.5rem; }
+.home-page > .catalog-section::before { top: -2.5rem; }
 @media (min-width: 40rem) {
-  .catalog-arrivals::before { top: -4rem; }
+  .home-page > .catalog-section::before { top: -4rem; }
 }
 @media (min-width: 64rem) {
-  .catalog-arrivals::before { top: -5rem; }
+  .home-page > .catalog-section::before { top: -5rem; }
 }
 
 @layer components {

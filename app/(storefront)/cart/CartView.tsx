@@ -64,8 +64,8 @@ export function CartView() {
       <ul className="divide-y divide-line border-y border-line">
         {items.map((i) => (
           <li key={i.slug} className="flex items-center gap-3 py-4 sm:gap-4">
-            <div className="relative size-16 shrink-0 overflow-hidden bg-surface">
-              <Image src={i.image || "/placeholder.svg"} alt={i.title} fill sizes="64px" className="object-contain p-1" />
+            <div className="relative size-16 shrink-0 overflow-hidden bg-white">
+              <Image src={i.image || "/placeholder.svg"} alt={i.title} fill sizes="64px" className="object-contain" />
             </div>
             <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
               <Link href={`/item/${i.slug}`} className="text-sm font-medium text-ink transition-colors hover:text-accent">

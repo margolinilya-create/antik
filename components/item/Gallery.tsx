@@ -13,7 +13,7 @@ const SIZES = "(max-width: 768px) 100vw, 600px";
 
 /**
  * Фото предмета: лента со scroll-snap (свайп на телефоне), миниатюры, лайтбокс.
- * Фото целиком — object-contain на bg-surface (CLAUDE.md §2.3).
+ * Фото целиком — object-contain на белом фоне, без рамки и паспарту.
  */
 export function Gallery({ images, title }: { images: ItemImage[]; title: string }) {
   const [active, setActive] = useState(0);
@@ -64,15 +64,15 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
 
   if (n === 0) {
     return (
-      <div className="relative aspect-square bg-surface">
-        <Image src="/placeholder.svg" alt="" fill preload sizes={SIZES} className="object-contain p-10" />
+      <div className="relative aspect-square bg-white">
+        <Image src="/placeholder.svg" alt="" fill preload sizes={SIZES} className="object-contain" />
       </div>
     );
   }
 
   return (
     <div className="min-w-0 space-y-3">
-      <div className="relative border border-line bg-surface">
+      <div className="relative bg-white">
         <div
           ref={track}
           onScroll={onScroll}
@@ -104,7 +104,7 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
                 tabIndex={i === active ? 0 : -1}
                 onClick={() => openAt(i)}
                 onKeyDown={(e) => onSlideKey(e, i)}
-                className="relative block aspect-square w-full cursor-zoom-in bg-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+                className="relative block aspect-square w-full cursor-zoom-in bg-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
               >
                 <span className="sr-only">Открыть во весь экран: </span>
                 <Image
@@ -147,11 +147,11 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
               onClick={() => show(i)}
               aria-label={`Показать фото ${i + 1} из ${n}`}
               aria-current={i === active ? "true" : undefined}
-              className={`relative aspect-square w-16 shrink-0 overflow-hidden bg-surface transition-colors sm:w-full ${
-                i === active ? "border-2 border-accent" : "border border-line hover:border-muted"
+              className={`relative aspect-square w-16 shrink-0 overflow-hidden bg-white transition-colors after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:z-10 after:h-px sm:w-full ${
+                i === active ? "after:bg-accent" : "after:bg-transparent hover:after:bg-muted"
               }`}
             >
-              <Image src={imageUrl(img.storage_path)} alt="" fill sizes="120px" className="object-contain p-1" />
+              <Image src={imageUrl(img.storage_path)} alt="" fill sizes="120px" className="object-contain" />
             </button>
           ))}
         </div>

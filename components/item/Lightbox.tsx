@@ -14,7 +14,7 @@ const ZOOM = 2.5;
 
 /**
  * Просмотр фото во весь экран на нативном <dialog>: фокус заперт браузером, Esc
- * закрывает. Фото целиком (object-contain на bg-surface, CLAUDE.md §2.3), полное
+ * закрывает. Фото целиком (object-contain на белом фоне, без паспарту), полное
  * разрешение подбирает загрузчик (lib/images/loader.ts) по sizes.
  */
 export function Lightbox({
@@ -121,7 +121,7 @@ export function Lightbox({
         start.current = null;
         onClose();
       }}
-      className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overscroll-contain border-0 bg-surface p-0 text-ink"
+      className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overscroll-contain border-0 bg-white p-0 text-ink"
     >
       {current && (
         <div className="flex h-full flex-col">
@@ -177,7 +177,7 @@ export function Lightbox({
                 alt={current.alt_ru ?? `${title} — фото ${i + 1}`}
                 fill
                 sizes={zoom ? `${ZOOM * 100}vw` : "100vw"}
-                className="object-contain p-4 md:p-10"
+                className="object-contain"
               />
             </div>
           </div>
