@@ -42,7 +42,7 @@ export default async function EraPage({
   const { items, total } = await getLandingItems("era", slug);
 
   return (
-    <div className="space-y-5">
+    <div className="catalog-page space-y-5">
       {items.length > 0 && <JsonLd data={buildItemListJsonLd(items)} />}
       <Breadcrumbs
         crumbs={[

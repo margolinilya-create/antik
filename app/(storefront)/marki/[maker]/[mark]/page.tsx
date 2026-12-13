@@ -180,7 +180,7 @@ export default async function MarkPage({ params }: { params: Params }) {
       )}
 
       {items.length > 0 && (
-        <section aria-labelledby="items-title">
+        <section aria-labelledby="items-title" className="catalog-section">
           <h2 id="items-title" className="mb-8 border-b border-line pb-4 text-2xl font-light tracking-tight">
             Предметы с этой маркой
           </h2>

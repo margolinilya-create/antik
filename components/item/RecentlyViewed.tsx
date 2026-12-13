@@ -28,7 +28,7 @@ export function RecentlyViewed({ current }: { current: ItemListRow }) {
   if (items.length === 0) return null;
 
   return (
-    <section>
+    <section className="catalog-section">
       <div className="mb-8 flex items-center gap-6">
         <h2 className="font-display text-xl font-medium tracking-tight">Вы недавно смотрели</h2>
         <div className="gold-rule flex-1" />

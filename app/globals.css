@@ -113,6 +113,38 @@ html:has([data-cookie-banner]) [data-sticky-cta] {
 }
 
 /* Shared editorial actions — use on the storefront, not in the admin. */
+/* White gallery canvas includes the gaps between cards and the page gutters.
+   A direct-child marker scopes full pages; standalone collections paint only their own section. */
+main:has(> .catalog-page),
+.catalog-section {
+  position: relative;
+  isolation: isolate;
+  background: #fff;
+}
+main:has(> .catalog-page)::before,
+.catalog-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: #fff;
+  pointer-events: none;
+}
+.catalog-section { padding-block: 2rem; }
+/* Continue the white arrivals canvas up to the hero, preserving the existing title spacing. */
+.catalog-arrivals { padding-top: 0; }
+.catalog-arrivals::before { top: -2.5rem; }
+@media (min-width: 40rem) {
+  .catalog-arrivals::before { top: -4rem; }
+}
+@media (min-width: 64rem) {
+  .catalog-arrivals::before { top: -5rem; }
+}
+
 @layer components {
   .gallery-primary {
     @apply inline-flex min-h-12 items-center justify-center gap-4 bg-ink px-5 py-3 text-sm font-semibold text-bg transition-colors hover:bg-ink/85;

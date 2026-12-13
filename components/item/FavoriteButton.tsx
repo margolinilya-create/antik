@@ -10,7 +10,7 @@ export function FavoriteButton({
   variant = "icon",
 }: {
   item: ItemListRow;
-  variant?: "icon" | "full";
+  variant?: "icon" | "inline" | "full";
 }) {
   const mounted = useMounted();
   const active = useFavorites((s) => s.items.some((i) => i.slug === item.slug));
@@ -41,10 +41,12 @@ export function FavoriteButton({
       }}
       aria-label={on ? "Убрать из избранного" : "В избранное"}
       aria-pressed={on}
-      className="absolute right-2 top-2 z-20 flex size-9 items-center justify-center bg-bg/70 backdrop-blur transition-colors hover:bg-bg"
+      className={variant === "inline"
+        ? "relative z-20 flex size-9 shrink-0 items-center justify-center bg-transparent text-ink transition-colors hover:text-accent"
+        : "absolute right-2 top-2 z-20 flex size-9 items-center justify-center bg-bg/70 text-ink backdrop-blur transition-colors hover:bg-bg"}
     >
       <Heart
-        className={`size-4 ${on ? "fill-accent text-accent" : "text-ink"}`}
+        className={`size-4 ${on ? "fill-accent text-accent" : "text-current"}`}
         strokeWidth={1.6}
         aria-hidden
       />

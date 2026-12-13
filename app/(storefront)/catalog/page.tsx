@@ -75,7 +75,7 @@ export default async function CatalogPage({
   for (const [k, v] of Object.entries(sp)) flatParams[k] = str(v);
 
   return (
-    <div className="space-y-5">
+    <div className="catalog-page space-y-5">
       {items.length > 0 && <JsonLd data={buildItemListJsonLd(items)} />}
       <Breadcrumbs
         crumbs={[

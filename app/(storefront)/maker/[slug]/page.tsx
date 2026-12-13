@@ -60,7 +60,7 @@ export default async function MakerPage({
     .join(" · ");
 
   return (
-    <div className="space-y-16">
+    <div className="catalog-page space-y-16">
       <JsonLd data={buildBrandJsonLd(maker)} />
       <Breadcrumbs
         crumbs={[

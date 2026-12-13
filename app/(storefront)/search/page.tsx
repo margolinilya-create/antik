@@ -31,7 +31,7 @@ export default async function SearchPage({
   const nothingFound = q && items.length === 0 && posts.length === 0;
 
   return (
-    <div className="space-y-14">
+    <div className="catalog-page space-y-14">
       <header>
         <h1 className="font-display text-3xl font-medium tracking-tight">
           {q ? `Результаты поиска: «${q}»` : "Поиск по сайту"}

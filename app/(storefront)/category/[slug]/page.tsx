@@ -42,7 +42,7 @@ export default async function CategoryPage({
   const { items, total } = await getLandingItems("category", slug);
 
   return (
-    <div className="space-y-5">
+    <div className="catalog-page space-y-5">
       {items.length > 0 && <JsonLd data={buildItemListJsonLd(items)} />}
       <Breadcrumbs
         crumbs={[

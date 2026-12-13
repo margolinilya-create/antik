@@ -96,7 +96,7 @@ export default async function HomePage() {
       </section>
 
       {/* Latest arrivals */}
-      <section>
+      <section className="catalog-section catalog-arrivals">
         {/* Заголовок сжимается до самого длинного слова; не хватает и этого (320 px) — ссылка уходит строкой ниже. */}
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <div className="min-w-min grow basis-0">

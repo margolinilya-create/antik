@@ -4,7 +4,7 @@ import type { ItemListRow } from "@/types/database";
 export function RelatedItems({ items }: { items: ItemListRow[] }) {
   if (items.length === 0) return null;
   return (
-    <section>
+    <section className="catalog-section">
       <div className="mb-8 flex items-center gap-6">
         <h2 className="font-display text-xl font-medium tracking-tight">Похожие предметы</h2>
         <div className="gold-rule flex-1" />

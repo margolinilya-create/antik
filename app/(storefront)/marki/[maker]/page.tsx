@@ -161,7 +161,7 @@ export default async function FactoryPage({ params }: { params: Params }) {
       )}
 
       {items.items.length > 0 && (
-        <section aria-labelledby="gallery-title">
+        <section aria-labelledby="gallery-title" className="catalog-section">
           <div className="mb-8 flex items-end justify-between border-b border-line pb-4">
             <h2 id="gallery-title" className="text-2xl font-light tracking-tight">
               Предметы {f.name_ru} в галерее
