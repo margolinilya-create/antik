@@ -111,7 +111,7 @@ for (const path of ["/", "/catalog", "item"]) {
 test("шапка: значки и кнопка меню — не меньше 24 × 24 px (телефон)", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("/");
-  for (const name of ["Открыть меню", "Поиск по сайту", "Избранное", "Корзина"]) {
+  for (const name of ["Открыть меню", "Поиск по сайту", "Избранное", "Выбранные предметы"]) {
     const box = await page.locator("header").getByRole(name === "Открыть меню" || name === "Поиск по сайту" ? "button" : "link", { name }).first().boundingBox();
     expect(box, name).not.toBeNull();
     expect(box!.width, name).toBeGreaterThanOrEqual(24);

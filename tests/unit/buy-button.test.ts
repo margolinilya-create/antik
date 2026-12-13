@@ -49,9 +49,9 @@ describe("BuyButton", () => {
     expect(button("Сообщить, если освободится")).toBeDefined();
   });
 
-  it("in_stock: «Узнать цену» для предмета без цены", () => {
+  it("in_stock: «Запросить стоимость» для предмета без цены", () => {
     render("in_stock");
-    expect(button("Узнать цену")?.disabled).toBe(false);
+    expect(button("Запросить стоимость")?.disabled).toBe(false);
     expect(button("Сообщить, если освободится")).toBeUndefined();
   });
 

@@ -45,7 +45,7 @@ export function CartView() {
   if (items.length === 0) {
     return (
       <p className="border border-dashed border-line px-4 py-14 text-center text-sm text-muted">
-        Корзина пуста.{" "}
+        Вы пока не выбрали предметы.{" "}
         <Link href="/catalog" className="text-accent link-underline pb-0.5">
           Перейти в каталог
         </Link>
@@ -55,6 +55,7 @@ export function CartView() {
 
   // Все цены «по запросу» — строки суммы нет вовсе (ни «0 ₽», ни «Ориентировочно»).
   const estimate = cartEstimate(items);
+  const requestsPrice = items.some((i) => i.price_on_request || i.price == null);
   // ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
   const input =
     "ym-disable-keys w-full border border-line bg-bg px-3 py-2.5 text-base text-ink sm:text-sm placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
@@ -102,11 +103,11 @@ export function CartView() {
       <form {...formProps} className="ym-hide-content space-y-3 border border-line p-5">
         <input type="hidden" name="snapshot" value={JSON.stringify(items)} />
         <Honeypot id="hp-cart" />
-        <h2 className="font-display text-xl">Связаться с галереей</h2>
+        <h2 className="font-display text-xl">{requestsPrice ? "Запрос стоимости" : "Заявка на приобретение"}</h2>
         <p className="text-sm text-muted">
-          Оставьте один удобный контакт. {items.some((i) => i.price_on_request || i.price == null)
+          Оставьте один удобный контакт: телефон, Telegram или email. {requestsPrice
             ? "Галерея сообщит стоимость выбранных предметов и ответит на вопросы."
-            : "Галерея свяжется с вами и уточнит детали покупки."}
+            : "Галерея свяжется с вами и уточнит детали покупки."} Онлайн-оплата не требуется.
         </p>
         <div>
           <label htmlFor="cart-name" className={fieldLabel}>Имя *</label>
@@ -119,12 +120,12 @@ export function CartView() {
           </div>
           <div>
             <label htmlFor="cart-telegram" className={fieldLabel}>Telegram</label>
-            <input id="cart-telegram" {...field("telegram")} placeholder="@username" className={input} />
+            <input id="cart-telegram" {...field("telegram")} autoComplete="off" autoCapitalize="none" spellCheck={false} placeholder="@username" className={input} />
           </div>
         </div>
         <div>
           <label htmlFor="cart-email" className={fieldLabel}>Email</label>
-          <input id="cart-email" {...field("email")} autoComplete="email" type="email" className={input} />
+          <input id="cart-email" {...field("email")} autoComplete="email" autoCapitalize="none" spellCheck={false} type="email" className={input} />
         </div>
         <div>
           <label htmlFor="cart-message" className={fieldLabel}>Сообщение</label>
@@ -137,9 +138,10 @@ export function CartView() {
           disabled={pending}
           className="gallery-primary w-full disabled:opacity-60"
         >
-          {pending ? "Отправка…" : "Отправить заявку"}
+          {pending ? "Отправка…" : requestsPrice ? "Запросить стоимость" : "Отправить заявку"}
         </button>
       </form>
     </div>
   );
 }
+

@@ -33,7 +33,7 @@ export function RecentlyViewed({ current }: { current: ItemListRow }) {
         <h2 className="font-display text-xl font-medium tracking-tight">Вы недавно смотрели</h2>
         <div className="gold-rule flex-1" />
       </div>
-      <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
         {items.map((item) => (
           <ItemCard key={item.slug} item={item} />
         ))}

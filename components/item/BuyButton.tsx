@@ -51,7 +51,7 @@ export function BuyButton({
       onClick={buyNow}
       className="gallery-primary w-full py-4 text-sm"
     >
-      {item.price_on_request || item.price == null ? "Узнать цену" : "Приобрести"}
+      {item.price_on_request || item.price == null ? "Запросить стоимость" : "Приобрести"}
     </button>
   );
 }

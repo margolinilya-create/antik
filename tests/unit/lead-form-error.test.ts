@@ -17,7 +17,14 @@ const action = () => new Promise<LeadState>((r) => (resolveReply = r));
 
 function Form() {
   const { formProps, error } = useLeadForm(action, "t");
-  return createElement("form", formProps, createElement(FormError, error), createElement("button", null, "go"));
+  return createElement(
+    "form",
+    formProps,
+    createElement("input", { name: "phone", "aria-label": "Телефон" }),
+    createElement("input", { name: "email", "aria-label": "Email" }),
+    createElement(FormError, error),
+    createElement("button", null, "go"),
+  );
 }
 
 let root: Root;
@@ -56,5 +63,24 @@ describe("FormError — новый узел на каждый ответ, не �
     await reply({ error: "Сервер недоступен" });
     expect(alertNode()?.textContent).toBe("Сервер недоступен");
     expect(alertNode()).not.toBe(first); // тот же текст — новый узел: озвучится
+  });
+
+  it("новая ошибка фокусирует поле, повторная отправка не возвращает фокус к прежней ошибке до ответа", async () => {
+    act(() => root.render(createElement(Form)));
+    const phone = host.querySelector<HTMLInputElement>('input[name="phone"]')!;
+    const email = host.querySelector<HTMLInputElement>('input[name="email"]')!;
+    phone.value = "abc";
+    email.value = "collector@example.com";
+    await submit();
+    await reply({ error: "Исправьте телефон", field: "phone" });
+    expect(document.activeElement).toBe(phone);
+
+    email.focus();
+    await submit();
+    expect(document.activeElement).toBe(email);
+    await reply({ error: "Исправьте телефон", field: "phone" });
+    expect(document.activeElement).toBe(phone);
+    expect(phone.value).toBe("abc");
+    expect(email.value).toBe("collector@example.com");
   });
 });

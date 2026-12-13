@@ -130,7 +130,7 @@ export default async function MarkPage({ params }: { params: Params }) {
             {m.confusions_ru?.trim() && <RichText text={m.confusions_ru} />}
           </div>
           {confusable.length > 0 && (
-            <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-4">
+            <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
               {confusable.map((c) => (
                 <MarkCard key={`${c.maker_slug}/${c.slug}`} mark={c} compact />
               ))}
@@ -184,7 +184,7 @@ export default async function MarkPage({ params }: { params: Params }) {
           <h2 id="items-title" className="mb-8 border-b border-line pb-4 text-2xl font-light tracking-tight">
             Предметы с этой маркой
           </h2>
-          <div className="grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
             {items.map((item) => (
               <ItemCard key={item.id} item={item} />
             ))}
@@ -201,3 +201,4 @@ export default async function MarkPage({ params }: { params: Params }) {
     </article>
   );
 }
+

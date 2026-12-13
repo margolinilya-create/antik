@@ -57,12 +57,35 @@ body {
   color: var(--color-onaccent);
 }
 
-/* Tiny uppercase letterspaced label — the gallery-catalogue signature. */
+/* Small uppercase label, readable on mobile without excessive letter spacing. */
 .eyebrow {
-  font-size: 0.7rem;
-  letter-spacing: 0.22em;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-faint); /* AA-legible taupe on the cream canvas */
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 0.75rem;
+  left: 0.75rem;
+  transform: translateY(-200%);
+  padding: 0.75rem 1rem;
+  background: var(--color-ink);
+  color: var(--color-bg);
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* Seven links keep the approved menu design and fit short portrait screens.
+   Overflow is only a fallback for landscape or enlarged system text. */
+@media (max-height: 700px) {
+  .mobile-menu-nav { padding-block: 0.5rem; }
+  .mobile-menu-link { padding-block: 0.75rem; }
+}
+@media (max-height: 600px) {
+  .mobile-menu-link { padding-block: 0.5rem; }
 }
 
 /* Hairline bronze divider (muted on the light canvas). */
@@ -156,3 +179,4 @@ main:has(> .catalog-page)::before,
 @media (prefers-reduced-motion: reduce) {
   .link-underline { transition: none; }
 }
+

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { getLandingItems } from "@/lib/queries/items";
 import { getTaxonomyTerm, getTaxonomySlugs } from "@/lib/queries/taxonomy";
 import { ItemCard } from "@/components/catalog/ItemCard";
@@ -40,6 +41,7 @@ export default async function CategoryPage({
   if (!term) notFound();
 
   const { items, total } = await getLandingItems("category", slug);
+  const catalogHref = `/catalog?category=${encodeURIComponent(slug)}`;
 
   return (
     <div className="catalog-page space-y-5">
@@ -51,9 +53,9 @@ export default async function CategoryPage({
           { name: term.name_ru, url: `/category/${slug}` },
         ]}
       />
-      <div className="flex items-baseline justify-between">
-        <h1 className="font-display text-3xl font-medium tracking-tight">{term.name_ru}</h1>
-        <span className="eyebrow">{formatItemCount(total)}</span>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <h1 className="min-w-0 font-display text-3xl font-medium tracking-tight [overflow-wrap:anywhere] sm:text-4xl">{term.name_ru}</h1>
+        <span className="eyebrow shrink-0">{formatItemCount(total)}</span>
       </div>
       {term.intro_ru && (
         <p className="max-w-3xl text-sm leading-relaxed text-muted">{term.intro_ru}</p>
@@ -63,11 +65,23 @@ export default async function CategoryPage({
         <section>
           {/* Карточки — h3: без h2 над сеткой уровень заголовков перескакивал бы. */}
           <h2 className="sr-only">Предметы</h2>
-          <div className="grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="mb-6 flex justify-end">
+            <Link href={catalogHref} className="gallery-text-link">
+              Смотреть с фильтрами <span aria-hidden>→</span>
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
             {items.map((item, i) => (
               <ItemCard key={item.id} item={item} eager={i < 4} />
             ))}
           </div>
+          {total > items.length && (
+            <div className="mt-8 flex justify-center">
+              <Link href={catalogHref} className="gallery-text-link">
+                Показать все {formatItemCount(total)} <span aria-hidden>→</span>
+              </Link>
+            </div>
+          )}
         </section>
       ) : (
         <p className="border border-dashed border-line px-4 py-16 text-center text-sm text-muted">
@@ -83,3 +97,4 @@ export default async function CategoryPage({
     </div>
   );
 }
+

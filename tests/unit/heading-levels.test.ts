@@ -27,6 +27,7 @@ describe("порядок заголовков (E-21): блоки сразу по
       createElement(FacetSidebar, {
         facets: { categories: v, eras: v, makers: v, materials: v, price: null },
         params: {},
+        total: 1,
       }),
     );
     expect(levels(html)).toEqual([2, 2, 2, 2]);

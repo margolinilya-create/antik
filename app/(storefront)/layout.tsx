@@ -19,9 +19,10 @@ export default async function StorefrontLayout({
   return (
     <>
       <JsonLd data={buildOrganizationJsonLd(rating)} />
+      <a href="#main-content" className="skip-link">Перейти к содержимому</a>
       <TrustBar />
       <SiteHeader />
-      <main className="mx-auto w-full max-w-[1280px] flex-1 px-5 py-10 md:py-14">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1280px] scroll-mt-24 flex-1 px-5 py-10 md:py-14">
         {children}
       </main>
       <SiteFooter categories={categories} />
@@ -31,3 +32,4 @@ export default async function StorefrontLayout({
     </>
   );
 }
+

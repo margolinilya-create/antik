@@ -13,7 +13,8 @@ export function CartLink({ onClick }: { onClick?: () => void }) {
     <Link
       href="/cart"
       onClick={onClick}
-      aria-label="Корзина"
+      aria-label="Выбранные предметы"
+      title="Выбранные предметы"
       className="relative flex size-6 items-center justify-center text-muted transition-colors hover:text-ink"
     >
       <ShoppingBag className="size-5" aria-hidden />
@@ -25,3 +26,4 @@ export function CartLink({ onClick }: { onClick?: () => void }) {
     </Link>
   );
 }
+

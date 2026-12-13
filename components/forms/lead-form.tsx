@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useState, type FormEvent } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import { LEAD_LIMITS, type LeadField, type LeadState, type LeadTextField } from "@/lib/lead-form";
 
 type LeadAction = (prev: LeadState, formData: FormData) => Promise<LeadState>;
@@ -24,6 +24,7 @@ const MAX_LENGTH: Partial<Record<LeadTextField, number>> = { ...LEAD_LIMITS, off
  */
 export function useLeadForm(action: LeadAction, formId: string) {
   const [state, formAction, pending] = useActionState<LeadState, FormData>(action, {});
+  const formRef = useRef<HTMLFormElement>(null);
   const errorId = `${formId}-error`;
   // Отправок из onSubmit (с JS). 0 — первый рендер или страница, пришедшая после отправки без JS.
   const [attempt, setAttempt] = useState(0);
@@ -37,6 +38,13 @@ export function useLeadForm(action: LeadAction, formId: string) {
     setSeen(state);
     setReply((n) => n + 1);
   }
+
+  // A new server response focuses its field; no reset or DOM echo of personal data.
+  useEffect(() => {
+    if (!state.error || !state.field) return;
+    const target = formRef.current?.elements.namedItem(state.field);
+    if (target instanceof HTMLElement) target.focus();
+  }, [state]);
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -68,7 +76,7 @@ export function useLeadForm(action: LeadAction, formId: string) {
   /** Свойства `FormError`: id для `aria-describedby`, текст и номер ответа (новый узел на каждый). */
   const error = { id: errorId, message: state.error, reply };
 
-  return { state, pending, formProps: { action: formAction, onSubmit }, field, consent, errorId, error };
+  return { state, pending, formProps: { ref: formRef, action: formAction, onSubmit }, field, consent, errorId, error };
 }
 
 /**
@@ -84,3 +92,4 @@ export function FormError({ id, message, reply = 0 }: { id: string; message?: st
     </p>
   );
 }
+

@@ -9,7 +9,7 @@ import { FormError, useLeadForm } from "@/components/forms/lead-form";
 
 // ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
 const input =
-  "ym-disable-keys w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
+  "ym-disable-keys w-full border border-line bg-bg px-3 py-2.5 text-base text-ink sm:text-sm placeholder:text-faint outline-none transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
 const lbl = "mb-1.5 block text-[0.7rem] uppercase tracking-[0.14em] text-faint";
 
 export function SourcingForm() {
@@ -30,6 +30,7 @@ export function SourcingForm() {
   return (
     <form {...formProps} className="ym-hide-content space-y-4">
       <Honeypot id="hp-sourcing" />
+      <p className="text-sm leading-relaxed text-muted">Оставьте один удобный контакт: телефон, Telegram или email.</p>
       <div>
         <label htmlFor="src-name" className={lbl}>Имя *</label>
         <input id="src-name" {...field("customer_name")} autoComplete="name" required className={input} />
@@ -41,12 +42,12 @@ export function SourcingForm() {
         </div>
         <div>
           <label htmlFor="src-telegram" className={lbl}>Telegram</label>
-          <input id="src-telegram" {...field("telegram")} className={input} placeholder="@username" />
+          <input id="src-telegram" {...field("telegram")} autoComplete="off" autoCapitalize="none" spellCheck={false} className={input} placeholder="@username" />
         </div>
       </div>
       <div>
         <label htmlFor="src-email" className={lbl}>Email</label>
-        <input id="src-email" {...field("email")} autoComplete="email" type="email" className={input} />
+        <input id="src-email" {...field("email")} autoComplete="email" autoCapitalize="none" spellCheck={false} type="email" className={input} />
       </div>
       <div>
         <label htmlFor="src-message" className={lbl}>Что ищете</label>
@@ -73,3 +74,4 @@ export function SourcingForm() {
     </form>
   );
 }
+

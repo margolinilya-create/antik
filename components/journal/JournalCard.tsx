@@ -25,7 +25,7 @@ export function JournalCard({
   return (
     <Link
       href={`/journal/${post.slug}`}
-      className="group flex flex-col bg-bg transition-colors hover:bg-surface"
+      className="group flex min-w-0 flex-col bg-bg transition-colors hover:bg-surface"
     >
       <JournalCover
         post={post}
@@ -33,17 +33,17 @@ export function JournalCard({
         className="aspect-[4/3] w-full"
       />
       <div className="flex flex-1 flex-col p-6">
-        <div className="flex items-center gap-2.5">
-          <span className="text-[0.62rem] uppercase tracking-[0.18em] text-accent">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="text-xs leading-5 uppercase tracking-[0.06em] text-accent">
             {theme.label}
           </span>
           {date && (
-            <span className="ml-auto text-[0.62rem] uppercase tracking-[0.14em] text-faint">
+            <span className="ml-auto text-xs leading-5 uppercase tracking-[0.06em] text-faint">
               {date}
             </span>
           )}
         </div>
-        <h3 className="mt-3 text-lg font-light leading-snug tracking-tight text-ink transition-colors group-hover:text-accent">
+        <h3 className="mt-3 font-display text-xl font-medium leading-snug tracking-tight text-balance text-ink transition-colors group-hover:text-accent [overflow-wrap:anywhere]">
           {post.title_ru}
         </h3>
         {post.excerpt_ru && (
@@ -55,3 +55,4 @@ export function JournalCard({
     </Link>
   );
 }
+

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { Newsletter } from "@/components/marketing/Newsletter";
+import { FooterNewsletter } from "@/components/layout/FooterNewsletter";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { CookieSettingsButton } from "@/components/marketing/CookieSettingsButton";
 import type { TaxonomyLink } from "@/lib/queries/taxonomy";
@@ -102,7 +102,7 @@ export function SiteFooter({ categories = [] }: { categories?: TaxonomyLink[] })
           <p className="mt-4 mb-3 text-sm text-muted">
             Подпишитесь — сообщим о новинках первыми.
           </p>
-          <Newsletter source="footer" compact />
+          <FooterNewsletter />
         </div>
       </div>
       <div className="border-t border-line">
@@ -130,3 +130,4 @@ export function SiteFooter({ categories = [] }: { categories?: TaxonomyLink[] })
     </footer>
   );
 }
+

@@ -134,7 +134,7 @@ export default async function ItemPage({
           <div>
             {item.category && (
               <p className="eyebrow mb-3 text-accent">
-                <Link href={`/category/${item.category.slug}`} className="transition-colors hover:text-accent-soft">
+                <Link href={`/category/${item.category.slug}`} className="transition-colors hover:text-ink">
                   {item.category.name_ru}
                 </Link>
               </p>
@@ -149,7 +149,7 @@ export default async function ItemPage({
               <p className="mt-3 text-muted">{item.subtitle_ru}</p>
             )}
             {item.status === "in_stock" && (
-              <p className="mt-4 inline-flex items-center gap-2 text-[0.72rem] uppercase tracking-[0.14em] text-accent">
+              <p className="mt-4 inline-flex items-center gap-2 text-xs leading-5 uppercase tracking-[0.08em] text-accent">
                 <span aria-hidden>✦</span> Единственный экземпляр
               </p>
             )}
@@ -160,11 +160,11 @@ export default async function ItemPage({
               {formatPrice(item.price, item.currency, item.price_on_request)}
             </span>
             {item.status === "in_stock" ? (
-              <span className="inline-flex items-center gap-1.5 text-[0.65rem] font-medium uppercase tracking-[0.16em] text-muted">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.06em] text-muted">
                 <span className="size-1.5 rounded-full bg-green-700" aria-hidden /> В наличии
               </span>
             ) : (
-              <span className="border border-line px-2.5 py-1 text-[0.65rem] font-medium uppercase tracking-[0.16em] text-accent">
+              <span className="border border-line px-2.5 py-1 text-xs font-medium uppercase tracking-[0.06em] text-accent">
                 {statusLabel[item.status]}
               </span>
             )}
@@ -195,7 +195,7 @@ export default async function ItemPage({
             <dl className="divide-y divide-line border border-line bg-surface text-sm">
               {specs.map((s, i) => (
                 <div key={i} className="flex justify-between gap-4 px-4 py-3">
-                  <dt className="text-[0.7rem] uppercase tracking-[0.1em] text-muted">
+                  <dt className="text-xs leading-5 uppercase tracking-[0.04em] text-muted">
                     {s.label}
                   </dt>
                   <dd className="text-right font-medium text-ink">{s.value}</dd>
@@ -226,7 +226,7 @@ export default async function ItemPage({
             Клеймо
           </h2>
           <div className="gold-rule mb-4 w-16" />
-          <div className="grid grid-cols-2 gap-5 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {marks.map((m) => (
               <MarkCard key={`${m.maker_slug}/${m.slug}`} mark={m} compact />
             ))}
@@ -249,3 +249,4 @@ export default async function ItemPage({
     </>
   );
 }
+

@@ -41,17 +41,24 @@ test("guarantees page renders and the sold archive is redirected away", async ({
 
 test("item page shows the buy CTA, secondary links and trust badges", async ({ page }) => {
   await page.goto(await firstItemPath(page));
-  await expect(page.getByRole("button", { name: /^(Узнать цену|Приобрести)$/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^(Запросить стоимость|Приобрести)$/ })).toBeVisible();
   await expect(page.getByRole("button", { name: "Предложи свою цену" })).toBeVisible();
   await expect(page.getByText("Подлинность гарантирована")).toBeVisible();
   await expect(page.getByText("Единственный экземпляр").first()).toBeVisible();
 });
 
-test("favorites: add from item card heart, see on /favorites", async ({ page }) => {
+test("favorites: heart stays in the catalog; saved item can be removed", async ({ page }) => {
   await page.goto("/catalog");
+  const href = await page.locator('main a[href^="/item/"]').first().getAttribute("href");
+  expect(href).toBeTruthy();
   await page.locator('button[aria-label="В избранное"]').first().click();
+  await expect(page).toHaveURL(/\/catalog$/);
+  await expect(page.locator('button[aria-label="Убрать из избранного"]').first()).toHaveAttribute("aria-pressed", "true");
   await page.goto("/favorites");
-  await expect(page.locator('a[href^="/item/"]').first()).toBeVisible();
+  await expect(page.locator(`main a[href="${href}"]`)).toBeVisible();
+  await page.getByRole("button", { name: "Убрать из избранного", exact: true }).click();
+  await expect(page).toHaveURL(/\/favorites$/);
+  await expect(page.locator(`main a[href="${href}"]`)).toHaveCount(0);
 });
 
 test("newsletter signup accepts an email", async ({ page }) => {
@@ -134,12 +141,12 @@ test.describe("липкая панель на телефоне", () => {
   test("появляется, когда «Приобрести» ушла за экран, и ведёт в корзину", async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem("antik-cookie-consent", "all"));
     await page.goto(await firstItemPath(page));
-    test.skip((await page.locator("#item-cta").getByRole("button", { name: /^(Узнать цену|Приобрести)$/ }).count()) === 0, "первый предмет не в наличии");
+    test.skip((await page.locator("#item-cta").getByRole("button", { name: /^(Запросить стоимость|Приобрести)$/ }).count()) === 0, "первый предмет не в наличии");
     const bar = page.locator("[data-sticky-cta]");
     await expect(bar).toBeHidden();
     await scrollPastItemCta(page);
     await expect(bar).toBeVisible();
-    await bar.getByRole("button", { name: /^(Узнать цену|Приобрести)$/ }).click();
+    await bar.getByRole("button", { name: /^(Запросить стоимость|Приобрести)$/ }).click();
     await page.waitForURL("**/cart");
   });
 

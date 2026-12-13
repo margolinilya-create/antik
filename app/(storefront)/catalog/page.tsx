@@ -30,8 +30,13 @@ function facet(v: string | string[] | undefined): string | undefined {
 
 /** Фильтры каталога из адреса — одни и те же для generateMetadata и страницы (общий запрос). */
 function catalogFilters(sp: CatalogSearchParams, page: number): SearchFilters {
+  const q = str(sp.q);
+  const requestedSort = str(sp.sort);
+  let sort: SearchFilters["sort"] = "newest";
+  if (requestedSort === "price_asc" || requestedSort === "price_desc") sort = requestedSort;
+  else if (requestedSort === "relevance" && !isBlank(q)) sort = "relevance";
   return {
-    q: str(sp.q),
+    q,
     category: str(sp.category),
     era: str(sp.era),
     maker: str(sp.maker),
@@ -39,7 +44,7 @@ function catalogFilters(sp: CatalogSearchParams, page: number): SearchFilters {
     condition: facet(sp.condition),
     price_min: str(sp.price_min) ? Number(str(sp.price_min)) : undefined,
     price_max: str(sp.price_max) ? Number(str(sp.price_max)) : undefined,
-    sort: (str(sp.sort) as SearchFilters["sort"]) ?? "newest",
+    sort,
     limit: CATALOG_PAGE_SIZE,
     offset: (page - 1) * CATALOG_PAGE_SIZE,
   };
@@ -65,7 +70,15 @@ export default async function CatalogPage({
   const page = parsePage(sp.page);
 
   const filters = catalogFilters(sp, page);
-  const { items, total, facets } = await searchCatalog(JSON.stringify(filters));
+  let result = await searchCatalog(JSON.stringify(filters));
+  const { total } = result;
+  if ((filters.sort === "price_asc" || filters.sort === "price_desc") && result.facets.price?.min == null) {
+    // При ценах по запросу сортировка по цене не имеет смысла. Меняем только порядок,
+    // оставляя фильтры, страницу и смысл total для metadata прежними.
+    filters.sort = "newest";
+    result = await searchCatalog(JSON.stringify(filters));
+  }
+  const { items, facets } = result;
   const totalPages = countPages(total, CATALOG_PAGE_SIZE);
   // Адрес ?page= за последней страницей: 200 с noindex (generateMetadata) и ссылка на первую.
   const beyondLast = items.length === 0 && total > 0;
@@ -73,6 +86,7 @@ export default async function CatalogPage({
   // Flatten searchParams for the sidebar link builder.
   const flatParams: Record<string, string | undefined> = {};
   for (const [k, v] of Object.entries(sp)) flatParams[k] = str(v);
+  if (filters.sort !== str(sp.sort)) flatParams.sort = filters.sort === "newest" ? undefined : filters.sort;
 
   return (
     <div className="catalog-page space-y-5">
@@ -91,15 +105,15 @@ export default async function CatalogPage({
       <CatalogFiltersBar facets={facets} params={flatParams} />
 
       <div className="flex flex-col gap-3 md:flex-row md:gap-8">
-        <FacetSidebar facets={facets} params={flatParams} />
+        <FacetSidebar facets={facets} params={flatParams} total={total} />
 
-        <div className="min-w-0 flex-1">
+        <div id="catalog-results" role="region" aria-label="Результаты каталога" tabIndex={-1} className="min-w-0 flex-1 scroll-mt-24">
           {items.length > 0 ? (
             <>
               {/* Карточки — h3: без h2 над сеткой уровень заголовков перескакивал бы. */}
               <h2 className="sr-only">Предметы</h2>
               <div className="mb-6 flex items-center justify-end">
-                <SortSelect current={filters.sort ?? "newest"} params={flatParams} />
+                <SortSelect current={filters.sort ?? "newest"} params={flatParams} hasPublicPrices={facets.price?.min != null} />
               </div>
               <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 xl:grid-cols-4">
                 {items.map((item, i) => (
@@ -137,3 +151,4 @@ export default async function CatalogPage({
     </div>
   );
 }
+

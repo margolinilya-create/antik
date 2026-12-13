@@ -283,7 +283,7 @@ test("заявка → резерв: на витрине «В резерве», 
     page.once("dialog", (d) => d.accept());
     await card.getByRole("button", { name: "Снять резерв" }).click();
     await expect(card.getByRole("button", { name: "Зарезервировать" })).toBeVisible();
-    const cta = item!.price_on_request || item!.price == null ? "Узнать цену" : "Приобрести";
+    const cta = item!.price_on_request || item!.price == null ? "Запросить стоимость" : "Приобрести";
     await expect
       .poll(async () => (await page.request.get(`/item/${item!.slug}`)).text(), { timeout: 15_000 })
       .toContain(cta);

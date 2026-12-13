@@ -4,7 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Sparkles, Landmark, KeyRound, ArrowUpRight } from "lucide-react";
 import { imageUrl } from "@/lib/supabase/storage";
-import { searchItems } from "@/lib/queries/items";
+import { getItemBySlug, searchItems } from "@/lib/queries/items";
+import { formatDating, formatDimensions } from "@/lib/format";
 import { bestEffort } from "@/lib/queries/result";
 import { listTestimonials, listFeaturedJournalPosts } from "@/lib/queries/content";
 import { listVisibleCategories } from "@/lib/queries/taxonomy";
@@ -31,25 +32,39 @@ const MARKERS = [
   { Icon: KeyRound, title: "Предметы с\u00a0историей" },
 ];
 
+// Кураторский выбор, а не случайный первый предмет выдачи. Если он снят с продажи,
+// блок скрывается; новый фокус выбирается осознанно при обновлении главной.
+const FEATURED = {
+  slug: "ispahan-lalique",
+  // Краткая редакционная подпись на основе описания этого предмета в каталоге.
+  caption: "Рельеф из распустившихся роз, сатинированный и прозрачный хрусталь. Рассмотрите орнамент и игру света на фотографиях предмета.",
+};
+
 export default async function HomePage() {
-  const [{ items }, testimonials, posts, categories, makers] =
+  const [{ items }, testimonials, posts, categories, makers, featuredCandidate] =
     await Promise.all([
       searchItems({ limit: 8, sort: "newest" }),
       listTestimonials(3),
       listFeaturedJournalPosts(3),
       listVisibleCategories(),
       listBrands(),
+      bestEffort(() => getItemBySlug(FEATURED.slug), null),
     ]);
   const spotlightMakers = makers.filter((m) => m.tagline_ru).slice(0, 3);
-  const featured = items.find((item) => item.status === "in_stock" && item.image);
+  const featured = featuredCandidate?.status === "in_stock" && featuredCandidate.images.length > 0
+    ? featuredCandidate : null;
+  const featuredImage = featured?.images[0];
+  const arrivals = items.filter((item) => item.slug !== featured?.slug).slice(0, 6);
+  const featuredDating = featured ? formatDating(featured) : null;
+  const featuredDimensions = featured ? formatDimensions(featured) : null;
   // Reuse arrival covers; only missing visible categories need a small additional lookup.
   // Optional images must not block rendering the collection if a lookup fails.
   const categoryCovers = new Map(await Promise.all(categories.map(async (category) => {
-    const existing = items.find((item) => item.category === category.name_ru && item.image)?.image;
+    const existing = arrivals.find((item) => item.category === category.name_ru && item.image)?.image;
     if (existing) return [category.slug, existing] as const;
     const cover = await bestEffort(async () => {
       const result = await searchItems({ category: category.slug, limit: 6, sort: "newest" });
-      return result.items.find((item) => item.status === "in_stock" && item.image)?.image
+      return result.items.find((item) => item.status === "in_stock" && item.image && item.slug !== featured?.slug)?.image
         ?? result.items.find((item) => item.image)?.image ?? null;
     }, null);
     return [category.slug, cover] as const;
@@ -97,6 +112,12 @@ export default async function HomePage() {
 
       {/* Latest arrivals */}
       <section className="catalog-section catalog-arrivals">
+        {categories.length > 0 && (
+          <nav aria-label="Быстрый выбор раздела" className="mb-8 flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-line pb-4">
+            <a href="#collection-sections" className="gallery-text-link">Выбрать раздел <ArrowUpRight size={15} aria-hidden /></a>
+            <span className="text-xs leading-relaxed text-muted">Живопись, фарфор, стекло и другие предметы</span>
+          </nav>
+        )}
         {/* Заголовок сжимается до самого длинного слова; не хватает и этого (320 px) — ссылка уходит строкой ниже. */}
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <div className="min-w-min grow basis-0">
@@ -112,9 +133,9 @@ export default async function HomePage() {
             Весь каталог
           </Link>
         </div>
-        {items.length > 0 ? (
-          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
-            {items.map((item) => (
+        {arrivals.length > 0 ? (
+          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12">
+            {arrivals.map((item) => (
               // No priority here: the full-bleed hero is the LCP — let arrivals lazy-load.
               <ItemCard key={item.id} item={item} />
             ))}
@@ -128,47 +149,62 @@ export default async function HomePage() {
 
       {/* Category imagery uses actual catalogue photographs; never crop or invent stock. */}
       {categories.length > 0 && (
-        <section className="catalog-section">
+        <section id="collection-sections" aria-labelledby="collection-title" className="catalog-section scroll-mt-24">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="eyebrow">Навигация по коллекции</p>
-              <h2 className="mt-2 font-display text-2xl font-medium sm:text-3xl">Разделы коллекции</h2>
+              <h2 id="collection-title" className="mt-2 font-display text-2xl font-medium sm:text-3xl">Разделы коллекции</h2>
             </div>
             <Link href="/catalog" className="gallery-text-link">Все предметы <ArrowUpRight size={15} aria-hidden /></Link>
           </div>
-          <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8">
+          <div className="collection-grid grid auto-rows-fr grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3">
             {categories.map((c) => {
               const cover = categoryCovers.get(c.slug);
               return (
-                <Link key={c.slug} href={`/category/${c.slug}`} className="group flex flex-col bg-white last:odd:col-span-2 sm:last:odd:col-span-1">
+                <Link key={c.slug} href={`/category/${c.slug}`} className="group flex min-w-0 flex-col bg-white p-3 transition-colors hover:bg-surface focus-visible:relative focus-visible:z-10 focus-visible:outline-offset-[-3px] sm:p-5">
                   {cover ? (
-                    <div className="relative aspect-[5/3] max-h-56 bg-white">
-                      <Image src={imageUrl(cover.storage_path, { width: 700 })} alt="" fill sizes="(max-width: 640px) 50vw, 400px" className="object-contain" />
+                    <div className="relative aspect-[5/4] bg-white sm:aspect-[5/3]">
+                      <Image src={imageUrl(cover.storage_path, { width: 700 })} alt="" fill sizes="(max-width: 640px) 44vw, 380px" className="object-contain" />
                     </div>
                   ) : (
-                    <div aria-hidden className="flex aspect-[5/3] max-h-56 items-center justify-center bg-white"><span className="font-display text-4xl text-accent sm:text-5xl">✦</span></div>
+                    <div aria-hidden className="flex aspect-[5/4] items-center justify-center bg-white sm:aspect-[5/3]"><span className="font-display text-4xl text-accent sm:text-5xl">✦</span></div>
                   )}
-                  <div className="mt-3 flex min-h-11 flex-1 items-center justify-between gap-2">
-                    <span className="font-display text-base font-medium leading-snug sm:text-xl group-hover:text-accent">{c.name_ru}</span>
+                  <div className="mt-3 flex min-h-12 flex-1 items-center justify-between gap-2 sm:mt-4">
+                    <span className="min-w-0 font-display text-base font-medium leading-snug [overflow-wrap:anywhere] group-hover:text-accent group-focus-visible:text-accent sm:text-xl">{c.name_ru}</span>
                     <ArrowUpRight size={17} aria-hidden className="shrink-0 text-accent" />
                   </div>
                 </Link>
               );
             })}
+            {categories.length % 2 === 1 && (
+              <Link href="/catalog" className="flex min-w-0 flex-col items-start justify-between gap-4 bg-surface p-4 text-ink focus-visible:relative focus-visible:z-10 focus-visible:outline-offset-[-3px] sm:hidden">
+                <span className="eyebrow">Вся коллекция</span>
+                <span className="font-display text-xl leading-snug">Весь каталог</span>
+                <ArrowUpRight size={24} aria-hidden className="self-end text-accent" />
+              </Link>
+            )}
           </div>
         </section>
       )}
 
-      {featured && featured.image && (
-        <section className="catalog-section grid gap-6 md:grid-cols-[1.15fr_1fr] md:gap-10 lg:gap-16">
+      {featured && featuredImage && (
+        <section aria-labelledby="featured-title" className="catalog-section grid gap-6 md:grid-cols-[1.05fr_1fr] md:gap-10 lg:gap-16">
           <Link href={`/item/${featured.slug}`} aria-label={featured.title_ru} className="relative aspect-[5/4] bg-white md:aspect-auto md:min-h-96">
-            <Image src={imageUrl(featured.image.storage_path, { width: 900 })} alt={featured.image.alt_ru ?? featured.title_ru} fill sizes="(max-width: 768px) 100vw, 650px" className="object-contain" />
+            <Image src={imageUrl(featuredImage.storage_path, { width: 900 })} alt={featuredImage.alt_ru ?? featured.title_ru} fill sizes="(max-width: 768px) 100vw, 650px" className="object-contain" />
           </Link>
           <div className="flex min-w-0 flex-col items-start justify-center py-4 md:py-8">
             <p className="eyebrow text-accent">Предмет в фокусе</p>
-            <h2 className="mt-4 font-display text-3xl font-medium leading-tight sm:text-4xl">{featured.title_ru}</h2>
-            {(featured.maker || featured.era) && <p className="mt-3 text-sm text-muted">{[featured.maker, featured.era].filter(Boolean).join(" · ")}</p>}
-            {featured.subtitle_ru && <p className="mt-4 leading-relaxed text-muted">{featured.subtitle_ru}</p>}
+            <h2 id="featured-title" className="mt-4 font-display text-3xl font-medium leading-tight sm:text-4xl">{featured.title_ru}</h2>
+            {(featured.maker || featuredDating) && <p className="mt-3 text-sm text-muted">{[featured.maker?.name_ru, featuredDating].filter(Boolean).join(" · ")}</p>}
+            <p className="mt-5 max-w-prose text-sm leading-relaxed text-muted sm:text-base">
+              {FEATURED.caption}
+            </p>
+            {featuredDimensions && (
+              <dl className="mt-5 flex flex-wrap gap-x-5 gap-y-1 border-y border-line py-3 text-sm">
+                <dt className="text-muted">Размеры</dt>
+                <dd className="text-ink">{featuredDimensions}</dd>
+              </dl>
+            )}
             <Link href={`/item/${featured.slug}`} className="gallery-primary mt-7">Рассмотреть предмет <ArrowUpRight size={17} aria-hidden /></Link>
           </div>
         </section>
@@ -207,7 +243,7 @@ export default async function HomePage() {
           {MARKERS.map(({ Icon, title }) => (
             <div key={title} className="flex flex-col items-center text-center">
               <Icon className="size-7 text-ink" strokeWidth={1} aria-hidden />
-              <p className="mt-4 text-[0.62rem] uppercase leading-relaxed tracking-[0.18em] text-muted">
+              <p className="mt-4 text-xs leading-relaxed text-muted">
                 {title}
               </p>
             </div>
@@ -259,7 +295,7 @@ export default async function HomePage() {
       </section>
 
       {/* Newsletter */}
-      <section className="border border-line bg-surface p-8 sm:p-12">
+      <section id="newsletter" className="scroll-mt-24 border border-line bg-surface p-6 sm:p-12">
         <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
           <div>
             <h2 className="font-display text-2xl font-medium tracking-tight sm:text-3xl">
@@ -276,3 +312,4 @@ export default async function HomePage() {
     </div>
   );
 }
+

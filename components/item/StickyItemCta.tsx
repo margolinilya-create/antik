@@ -67,7 +67,7 @@ export function StickyItemCta({ item, status }: { item: CartItem; status: ItemSt
             }}
             className="gallery-primary shrink-0 px-4 text-sm"
           >
-            {item.price_on_request || item.price == null ? "Узнать цену" : "Приобрести"}
+            {item.price_on_request || item.price == null ? "Запросить стоимость" : "Приобрести"}
           </button>
         </div>
       ) : (
@@ -91,3 +91,4 @@ export function StickyItemCta({ item, status }: { item: CartItem; status: ItemSt
     </section>
   );
 }
+

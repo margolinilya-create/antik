@@ -58,6 +58,7 @@ export default async function MakerPage({
   const meta = [maker.country, maker.founded && `Основан: ${maker.founded}`]
     .filter(Boolean)
     .join(" · ");
+  const catalogHref = `/catalog?maker=${encodeURIComponent(slug)}`;
 
   return (
     <div className="catalog-page space-y-16">
@@ -73,11 +74,11 @@ export default async function MakerPage({
       {/* Brand hero */}
       <header className="max-w-3xl">
         <p className="eyebrow text-accent">Бренд · мануфактура</p>
-        <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight sm:text-6xl">
+        <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-6xl">
           {maker.name_ru}
         </h1>
         {meta && (
-          <p className="mt-4 text-[0.72rem] uppercase tracking-[0.16em] text-faint">
+          <p className="mt-4 text-xs leading-5 uppercase tracking-[0.06em] text-faint">
             {meta}
           </p>
         )}
@@ -100,7 +101,7 @@ export default async function MakerPage({
 
       {reference && (
         <section aria-labelledby="reference-title" className="max-w-3xl border-l-2 border-accent/60 pl-5">
-          <h2 id="reference-title" className="text-xl font-light tracking-tight">
+          <h2 id="reference-title" className="font-display text-xl font-medium leading-snug tracking-tight">
             Марки и клейма {maker.name_ru}
           </h2>
           <p className="mt-2 text-sm text-muted">
@@ -108,7 +109,7 @@ export default async function MakerPage({
               ? `В справочнике — марки фабрики с годами использования и признаками датировки (${reference.marks.length}).`
               : "История фабрики и её марки — в справочнике."}
           </p>
-          <Link href={`/marki/${slug}`} className="mt-3 inline-block text-sm text-accent link-underline pb-0.5">
+          <Link href={`/marki/${slug}`} className="gallery-text-link mt-3">
             Открыть справочник марок →
           </Link>
         </section>
@@ -116,21 +117,35 @@ export default async function MakerPage({
 
       {/* Items by this maker */}
       <section>
-        <div className="mb-8 flex items-end justify-between border-b border-line pb-4">
-          <h2 className="text-2xl font-light tracking-tight">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-line pb-4">
+          <h2 className="min-w-0 font-display text-2xl font-medium tracking-tight">
             Предметы бренда
           </h2>
-          <span className="eyebrow">{formatItemCount(total)}</span>
+          <span className="eyebrow shrink-0">{formatItemCount(total)}</span>
         </div>
         {items.length > 0 ? (
-          <div className="grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
-            {items.map((item, i) => (
-              <ItemCard key={item.id} item={item} eager={i < 4} />
-            ))}
-          </div>
+          <>
+            <div className="mb-6 flex justify-end">
+              <Link href={catalogHref} className="gallery-text-link">
+                Смотреть с фильтрами <span aria-hidden>→</span>
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
+              {items.map((item, i) => (
+                <ItemCard key={item.id} item={item} eager={i < 4} />
+              ))}
+            </div>
+            {total > items.length && (
+              <div className="mt-8 flex justify-center">
+                <Link href={catalogHref} className="gallery-text-link">
+                  Показать все {formatItemCount(total)} <span aria-hidden>→</span>
+                </Link>
+              </div>
+            )}
+          </>
         ) : (
           <p className="border border-dashed border-line px-4 py-12 text-center text-sm text-muted">
-            Сейчас предметов этого бренда нет в наличии.{" "}
+            В каталоге пока нет предметов, связанных с этой мануфактурой.{" "}
             <Link href="/catalog" className="text-accent link-underline pb-0.5">
               Смотреть весь каталог
             </Link>
@@ -140,3 +155,4 @@ export default async function MakerPage({
     </div>
   );
 }
+

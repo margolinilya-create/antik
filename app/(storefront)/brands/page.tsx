@@ -44,35 +44,30 @@ export default async function BrandsPage() {
             <Link
               key={b.slug}
               href={`/maker/${b.slug}`}
-              className="group flex flex-col bg-bg p-7 transition-colors hover:bg-surface"
+              className="group flex min-w-0 flex-col bg-bg p-7 transition-colors hover:bg-surface"
             >
-              <div className="flex items-baseline justify-between gap-3">
-                <h2 className="text-xl font-light tracking-tight text-ink transition-colors group-hover:text-accent">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <h2 className="min-w-0 font-display text-xl font-medium leading-snug tracking-tight text-ink transition-colors group-hover:text-accent [overflow-wrap:anywhere]">
                   {b.name_ru}
                 </h2>
                 {b.item_count > 0 && (
-                  <span className="shrink-0 text-[0.7rem] uppercase tracking-[0.12em] text-faint">
-                    {formatItemCount(b.item_count)}
+                  <span className="shrink-0 text-[0.8125rem] leading-5 text-faint">
+                    {formatItemCount(b.item_count)} в коллекции
                   </span>
                 )}
               </div>
-              <p className="mt-1 text-[0.72rem] uppercase tracking-[0.14em] text-faint">
+              <p className="mt-1 text-xs leading-5 uppercase tracking-[0.06em] text-faint">
                 {[b.country, b.founded && `осн. ${b.founded}`]
                   .filter(Boolean)
                   .join(" · ")}
               </p>
-              {b.item_count === 0 && (
-                <p className="mt-1 text-[0.72rem] uppercase tracking-[0.14em] text-faint">
-                  Сейчас нет в наличии
-                </p>
-              )}
               {b.tagline_ru && (
                 <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-muted">
                   {b.tagline_ru}
                 </p>
               )}
-              <span className="mt-auto pt-6 text-[0.72rem] uppercase tracking-[0.16em] text-accent opacity-0 transition-opacity group-hover:opacity-100">
-                Смотреть →
+              <span className="mt-auto inline-flex min-h-11 items-center pt-4 text-sm font-medium text-accent">
+                {b.item_count > 0 ? "Смотреть предметы →" : "О мануфактуре →"}
               </span>
             </Link>
           ))}
@@ -85,3 +80,4 @@ export default async function BrandsPage() {
     </div>
   );
 }
+

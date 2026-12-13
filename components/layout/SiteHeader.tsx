@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { site } from "@/lib/site";
@@ -32,12 +32,16 @@ const linkCls =
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   // While the mobile menu is open: close on Escape and lock body scroll.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
     const desktop = window.matchMedia("(min-width: 80rem)");
     const onResize = (e: MediaQueryListEvent) => { if (e.matches) setOpen(false); };
@@ -58,6 +62,7 @@ export function SiteHeader() {
         {/* Left: mobile burger / desktop category nav */}
         <div className="flex items-center md:justify-start">
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Закрыть меню" : "Открыть меню"}
@@ -109,14 +114,14 @@ export function SiteHeader() {
 
       {/* Mobile menu panel */}
       {open && (
-        <div id="mobile-menu" className="max-h-[65svh] overflow-y-auto overscroll-contain border-t border-line bg-bg xl:hidden">
-          <nav aria-label="Меню сайта" className="mx-auto flex max-w-[1320px] flex-col px-5 py-4">
+        <div id="mobile-menu" className="max-h-[calc(100svh-8rem)] overflow-y-auto overscroll-contain border-t border-line bg-bg xl:hidden">
+          <nav aria-label="Меню сайта" className="mobile-menu-nav mx-auto flex max-w-[1320px] flex-col px-5 py-4">
             {[NAV_LEFT[3], ...MOBILE_EXTRA, ...NAV_RIGHT].map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
                 onClick={() => setOpen(false)}
-                className="border-b border-line/60 py-4 text-sm uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink"
+                className="mobile-menu-link flex min-h-11 items-center border-b border-line/60 py-4 text-sm uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink"
               >
                 {n.label}
               </Link>
@@ -127,3 +132,4 @@ export function SiteHeader() {
     </header>
   );
 }
+

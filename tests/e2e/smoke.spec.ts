@@ -10,6 +10,12 @@ test("home renders hero, nav and item cards", async ({ page }) => {
   await expect(page.locator('a[href^="/item/"]').first()).toBeVisible();
   const count = await page.locator('a[href^="/item/"]').count();
   expect(count).toBeGreaterThanOrEqual(4);
+  const featured = page.locator('section[aria-labelledby="featured-title"]');
+  const featuredLink = featured.getByRole("link", { name: "Рассмотреть предмет" });
+  await expect(featuredLink).toBeVisible();
+  const featuredHref = await featuredLink.getAttribute("href");
+  const arrivals = page.locator("section").filter({ has: page.getByRole("heading", { name: "Новые поступления", exact: true }) });
+  await expect(arrivals.locator(`a[href="${featuredHref}"]`)).toHaveCount(0);
 });
 
 test("catalog lists items", async ({ page }) => {
@@ -84,18 +90,56 @@ test("brand page renders story and Brand JSON-LD", async ({ page }) => {
   await expect(page.getByText("1842", { exact: false }).first()).toBeVisible();
 });
 
-test("search returns results for a Russian query", async ({ page }) => {
+test("search returns results and lets the visitor refine the query inline", async ({ page }) => {
   const term = await searchableTerm(page);
   await page.goto(`/search?q=${encodeURIComponent(term)}`);
   await expect(page.locator('a[href^="/item/"]').first()).toBeVisible();
+  const form = page.getByRole("search", { name: "Поиск по сайту" });
+  const query = form.getByLabel("Поисковый запрос");
+  await expect(query).toHaveValue(term);
+  await query.fill("гжель");
+  await form.getByRole("button", { name: "Найти", exact: true }).click();
+  await expect.poll(() => new URL(page.url()).searchParams.get("q")).toBe("гжель");
+  await expect(query).toHaveValue("гжель");
+  await expect(page.locator('a[href^="/journal/"]').first()).toBeVisible();
 });
 
 test("«Приобрести» puts the item in the cart and opens оформление", async ({ page }) => {
   await page.goto(await firstItemPath(page));
-  await page.getByRole("button", { name: /^(Узнать цену|Приобрести)$/ }).click();
+  await page.getByRole("button", { name: /^(Запросить стоимость|Приобрести)$/ }).click();
   await page.waitForURL("**/cart");
   await expect(page.locator('a[href^="/item/"]').first()).toBeVisible();
-  await expect(page.getByRole("button", { name: "Отправить заявку" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Выбранные предметы" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^(Запросить стоимость|Отправить заявку)$/ })).toBeVisible();
+});
+
+test("site search keeps keyboard focus and restores it after Escape or close", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("antik-cookie-consent", "necessary"));
+  await page.goto("/");
+  const previousOverflow = await page.evaluate(() => document.body.style.overflow);
+  const trigger = page.getByRole("button", { name: "Поиск по сайту", exact: true });
+  const dialog = page.getByRole("dialog", { name: "Поиск по сайту", exact: true });
+  await trigger.click();
+  const query = dialog.getByLabel("Поисковый запрос");
+  const close = dialog.getByRole("button", { name: "Закрыть поиск" });
+  await expect(query).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(query).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe(previousOverflow);
+
+  await trigger.click();
+  await expect(query).toBeFocused();
+  await close.click();
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe(previousOverflow);
 });
 
 test("site search: header overlay finds items and journal posts", async ({ page }) => {
@@ -457,6 +501,18 @@ test("адаптивная шапка и витрина: без выхода з�
           fullPage: true,
           animations: "disabled",
         });
+        if (name === "home") {
+          const collections = page.locator("section").filter({
+            has: page.getByRole("heading", { name: "Разделы коллекции", exact: true }),
+          });
+          await collections.screenshot({
+            path: testInfo.outputPath(`collections-${width}.png`),
+            animations: "disabled",
+            // The full-page screenshot above preserves the header; this isolated
+            // section capture must not be obscured by the sticky page header.
+            style: "body > header { visibility: hidden !important; }",
+          });
+        }
         if (failedImages.length > 0) {
           await writeFile(testInfo.outputPath(`${name}-${width}-image-errors.json`), JSON.stringify(failedImages, null, 2));
         }

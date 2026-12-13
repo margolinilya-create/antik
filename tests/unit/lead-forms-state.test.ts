@@ -236,6 +236,7 @@ describe.each(FORMS)("$name", (c) => {
     const bad = control(host.querySelector("form")!, c.errorField);
     expect(bad.getAttribute("aria-invalid")).toBe("true");
     expect(bad.getAttribute("aria-describedby")?.split(" ")).toContain(alert!.id);
+    expect(document.activeElement).toBe(bad);
     // Остальные поля не помечены.
     for (const name of Object.keys(c.fields).filter((n) => n !== c.errorField)) {
       expect(control(host.querySelector("form")!, name).hasAttribute("aria-invalid"), name).toBe(false);
@@ -251,6 +252,7 @@ describe.each(FORMS)("$name", (c) => {
     const alert = host.querySelector('[role="alert"]')!;
     expect(box.getAttribute("aria-invalid")).toBe("true");
     expect(box.getAttribute("aria-describedby")?.split(" ")).toContain(alert.id);
+    expect(document.activeElement).toBe(box);
   });
 
   it("успех — role=status, фокус на сообщении (B-04, B-06)", async () => {

@@ -12,10 +12,13 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test("sell form requires consent, then submits", async ({ page }) => {
+test("sell form accepts one email contact and still requires consent", async ({ page }) => {
   await page.goto("/sell");
   await page.locator("#sell-name").fill("E2E Тест");
   await page.locator("#sell-email").fill("e2e-sell@example.com");
+  await expect(page.locator("#sell-phone")).toHaveValue("");
+  await expect(page.locator("#sell-telegram")).toHaveValue("");
+  await expect(page.getByText("Оставьте один удобный контакт: телефон, Telegram или email.", { exact: true })).toBeVisible();
 
   const submit = page.getByRole("button", { name: "Отправить на оценку" });
   // Consent is unchecked → native required validation blocks submit.
@@ -103,6 +106,7 @@ async function expectPhoneErrorLinked(page: import("@playwright/test").Page, pho
   expect(alertId).toBeTruthy();
   await expect(phone).toHaveAttribute("aria-invalid", "true");
   await expect(phone).toHaveAttribute("aria-describedby", alertId!);
+  await expect(phone).toBeFocused();
 }
 
 test("предложение цены: ошибка сервера — всё введённое и согласие на месте, ошибка у поля телефона", async ({ page }) => {
@@ -163,12 +167,14 @@ test("продать / оценка: ошибка сервера не стира
   await expect(page.getByRole("status").filter({ hasText: "Заявка отправлена" })).toBeFocused();
 });
 
-test("корзина «по запросу»: ни «₽», ни «Ориентировочно»; ошибка сервера не стирает ввод", async ({ page }) => {
+test("запрос стоимости: ни «₽», ни «Ориентировочно»; ошибка сервера не стирает ввод", async ({ page }) => {
   await page.goto(await firstItemPath(page));
-  await page.getByRole("button", { name: /^(Узнать цену|Приобрести)$/ }).click();
+  await page.getByRole("button", { name: /^(Запросить стоимость|Приобрести)$/ }).click();
   await page.waitForURL("**/cart");
   const main = page.locator("main");
-  await expect(main.getByRole("button", { name: "Отправить заявку" })).toBeVisible();
+  await expect(main.getByRole("heading", { level: 1, name: "Выбранные предметы" })).toBeVisible();
+  await expect(main.getByRole("heading", { name: "Запрос стоимости" })).toBeVisible();
+  await expect(main.getByRole("button", { name: "Запросить стоимость" })).toBeVisible();
   // В снимке витрины все цены «по запросу» — суммы нет вовсе.
   await expect(main).not.toContainText("₽");
   await expect(main).not.toContainText(/ориентировочно/i);
@@ -182,7 +188,7 @@ test("корзина «по запросу»: ни «₽», ни «Ориент�
   };
   for (const [sel, v] of Object.entries(values)) await page.locator(sel).fill(v);
   await page.locator("#cart-consent").check();
-  await page.getByRole("button", { name: "Отправить заявку" }).click();
+  await page.getByRole("button", { name: "Запросить стоимость" }).click();
 
   await expectPhoneErrorLinked(page, page.locator("#cart-phone"));
   for (const [sel, v] of Object.entries(values)) await expect(page.locator(sel)).toHaveValue(v);

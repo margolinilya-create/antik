@@ -44,9 +44,9 @@ export function JournalRow({
         />
       </Link>
 
-      <div className={imageRight ? "md:order-1" : ""}>
+      <div className={`min-w-0 ${imageRight ? "md:order-1" : ""}`}>
         <p className="eyebrow text-accent">{theme.label}</p>
-        <h2 className="mt-4 font-display text-2xl font-medium leading-tight tracking-tight sm:text-3xl">
+        <h2 className="mt-4 font-display text-2xl font-medium leading-tight tracking-tight text-balance [overflow-wrap:anywhere] sm:text-3xl">
           <Link
             href={`/journal/${post.slug}`}
             className="transition-colors hover:text-accent"
@@ -57,15 +57,15 @@ export function JournalRow({
         {post.excerpt_ru && (
           <p className="mt-4 leading-relaxed text-muted">{post.excerpt_ru}</p>
         )}
-        <div className="mt-6 flex items-center gap-4">
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
           <Link
             href={`/journal/${post.slug}`}
-            className="text-[0.72rem] uppercase tracking-[0.18em] text-accent link-underline pb-0.5"
+            className="gallery-text-link"
           >
             Читать →
           </Link>
           {date && (
-            <span className="text-[0.66rem] uppercase tracking-[0.14em] text-faint">
+            <span className="text-xs leading-5 uppercase tracking-[0.06em] text-faint">
               {date}
             </span>
           )}
@@ -74,3 +74,4 @@ export function JournalRow({
     </article>
   );
 }
+

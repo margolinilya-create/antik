@@ -23,7 +23,7 @@ export function FavoriteButton({
         type="button"
         onClick={() => toggle(item)}
         aria-pressed={on}
-        className="flex w-full items-center justify-center gap-2 border border-line px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-muted transition-colors hover:border-accent hover:text-ink"
+        className="flex min-h-11 w-full items-center justify-center gap-2 border border-line px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.08em] text-muted transition-colors hover:border-accent hover:text-ink"
       >
         <Heart className={`size-4 ${on ? "fill-accent text-accent" : ""}`} strokeWidth={1.6} aria-hidden />
         {on ? "В избранном" : "В избранное"}
@@ -42,8 +42,8 @@ export function FavoriteButton({
       aria-label={on ? "Убрать из избранного" : "В избранное"}
       aria-pressed={on}
       className={variant === "inline"
-        ? "relative z-20 flex size-9 shrink-0 items-center justify-center bg-transparent text-ink transition-colors hover:text-accent"
-        : "absolute right-2 top-2 z-20 flex size-9 items-center justify-center bg-bg/70 text-ink backdrop-blur transition-colors hover:bg-bg"}
+        ? "relative z-20 -mr-2 flex size-11 shrink-0 items-center justify-center bg-transparent text-ink transition-colors hover:text-accent"
+        : "absolute right-2 top-2 z-20 flex size-11 items-center justify-center bg-bg/70 text-ink backdrop-blur transition-colors hover:bg-bg"}
     >
       <Heart
         className={`size-4 ${on ? "fill-accent text-accent" : "text-current"}`}
@@ -53,3 +53,4 @@ export function FavoriteButton({
     </button>
   );
 }
+

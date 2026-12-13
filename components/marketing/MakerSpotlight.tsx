@@ -10,8 +10,8 @@ export function MakerSpotlight({ makers }: { makers: BrandListItem[] }) {
   if (makers.length === 0) return null;
   return (
     <section>
-      <div className="mb-8 flex items-end justify-between gap-6">
-        <div>
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <div className="min-w-min grow basis-0">
           <p className="eyebrow text-accent">Имена и мастера</p>
           <h2 className="mt-2 font-display text-2xl font-medium tracking-tight sm:text-3xl">
             Мануфактуры и авторы
@@ -19,7 +19,7 @@ export function MakerSpotlight({ makers }: { makers: BrandListItem[] }) {
         </div>
         <Link
           href="/brands"
-          className="link-underline shrink-0 whitespace-nowrap pb-1 text-xs font-medium uppercase tracking-[0.18em] text-muted hover:text-ink"
+          className="gallery-text-link shrink-0 whitespace-nowrap"
         >
           Все имена →
         </Link>
@@ -29,12 +29,12 @@ export function MakerSpotlight({ makers }: { makers: BrandListItem[] }) {
           <Link
             key={m.slug}
             href={`/maker/${m.slug}`}
-            className="group flex flex-col bg-bg p-7 transition-colors hover:bg-surface"
+            className="group flex min-w-0 flex-col bg-bg p-7 transition-colors hover:bg-surface"
           >
-            <h3 className="font-display text-lg font-medium text-ink transition-colors group-hover:text-accent">
+            <h3 className="font-display text-xl font-medium leading-snug text-ink transition-colors group-hover:text-accent [overflow-wrap:anywhere]">
               {m.name_ru}
             </h3>
-            <p className="mt-1 text-[0.7rem] uppercase tracking-[0.14em] text-faint">
+            <p className="mt-1 text-xs leading-5 uppercase tracking-[0.06em] text-faint">
               {[m.country, m.founded].filter(Boolean).join(" · ")}
             </p>
             {m.tagline_ru && (
@@ -42,8 +42,8 @@ export function MakerSpotlight({ makers }: { makers: BrandListItem[] }) {
                 {m.tagline_ru}
               </p>
             )}
-            <span className="mt-4 text-[0.7rem] uppercase tracking-[0.14em] text-accent">
-              {m.item_count > 0 ? `${formatItemCount(m.item_count)} →` : "Подробнее →"}
+            <span className="mt-auto pt-4 text-[0.8125rem] leading-5 text-accent">
+              {m.item_count > 0 ? `${formatItemCount(m.item_count)} в коллекции →` : "О мануфактуре →"}
             </span>
           </Link>
         ))}
@@ -51,3 +51,4 @@ export function MakerSpotlight({ makers }: { makers: BrandListItem[] }) {
     </section>
   );
 }
+

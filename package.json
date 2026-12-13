@@ -1,6 +1,6 @@
 {
   "name": "antik",
-  "version": "0.23.1",
+  "version": "0.24.0",
   "description": "RELIQUA — антикварная витрина",
   "private": true,
   "scripts": {
@@ -47,3 +47,4 @@
     "vitest": "^4.1.9"
   }
 }
+

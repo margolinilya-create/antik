@@ -13,8 +13,8 @@ import type { ItemListRow } from "@/types/database";
 export function ItemCard({ item, eager = false }: { item: ItemListRow; eager?: boolean }) {
   const sold = item.status === "sold";
   return (
-    <div className="group relative">
-      <div className="relative aspect-square overflow-hidden bg-white">
+    <div className="group relative flex h-full flex-col">
+      <div className="relative aspect-square shrink-0 overflow-hidden bg-white">
         <Image
           src={imageUrl(item.image?.storage_path, { width: 700 })}
           alt={item.image?.alt_ru ?? item.title_ru}
@@ -25,28 +25,28 @@ export function ItemCard({ item, eager = false }: { item: ItemListRow; eager?: b
           className="object-contain"
         />
         {item.status !== "in_stock" && (
-          <span className="pointer-events-none absolute left-3 top-3 bg-ink/85 px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-bg backdrop-blur">
+          <span className="pointer-events-none absolute left-3 top-3 bg-ink/85 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.06em] text-bg backdrop-blur">
             {statusLabel[item.status]}
           </span>
         )}
       </div>
-      <div className="pt-3 sm:pt-4">
+      <div className="flex flex-1 flex-col pt-3 sm:pt-4">
         {item.category && (
-          <p className="text-[0.65rem] uppercase tracking-[0.08em] text-muted sm:text-xs">
+          <p className="text-xs leading-5 uppercase tracking-[0.04em] text-muted [overflow-wrap:anywhere]">
             {item.category}
           </p>
         )}
         <div className="mt-1 flex items-start gap-1">
-          <h3 className="min-w-0 flex-1 line-clamp-2 [overflow-wrap:anywhere] font-display text-base font-medium leading-snug text-ink transition-colors group-hover:text-accent sm:text-xl">
+          <h3 className="min-h-[3.75rem] min-w-0 flex-1 line-clamp-3 [overflow-wrap:anywhere] font-display text-base font-medium leading-5 text-ink transition-colors group-hover:text-accent sm:min-h-14 sm:line-clamp-2 sm:text-xl sm:leading-7">
             <Link href={`/item/${item.slug}`} className="after:absolute after:inset-0 after:z-10">
               {item.title_ru}
             </Link>
           </h3>
           <FavoriteButton item={item} variant="inline" />
         </div>
-        {(item.maker || item.era) && <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted sm:text-sm">{[item.maker, item.era].filter(Boolean).join(" · ")}</p>}
+        {(item.maker || item.era) && <p className="mt-1 text-[0.8125rem] leading-5 text-muted [overflow-wrap:anywhere]">{[item.maker, item.era].filter(Boolean).join(" · ")}</p>}
         <p
-          className={`mt-1 text-sm sm:mt-2 ${
+          className={`mt-auto pt-2 text-sm sm:pt-3 ${
             sold ? "text-faint line-through" : "text-ink"
           }`}
         >
@@ -56,3 +56,4 @@ export function ItemCard({ item, eager = false }: { item: ItemListRow; eager?: b
     </div>
   );
 }
+
