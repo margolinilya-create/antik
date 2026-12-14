@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { COUNTRIES } from "@/lib/reference/countries";
 import { COLORS, MARK_TYPES, MOTIFS } from "@/lib/reference/vocab";
-import type { MarkFilters } from "@/lib/reference/filters";
+import { filtersToQuery, type MarkFilters } from "@/lib/reference/filters";
 
 const field =
   "mt-1 w-full border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-accent";
 
 /** Определитель: обычная GET-форма на /marki — работает без JS, адрес выдачи можно сохранить. */
 export function MarkFinder({ filters }: { filters: MarkFilters }) {
+  // При смене URL React иначе оставляет предыдущий выбор в неконтролируемых select.
+  const query = filtersToQuery(filters);
   return (
-    <form action="/marki" method="get" role="search" aria-label="Определитель марок" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <form key={query} action="/marki" method="get" role="search" aria-label="Определитель марок" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <label className="text-sm text-muted sm:col-span-2 lg:col-span-3">
         Надпись, фабрика или описание марки
         <input
@@ -84,9 +86,11 @@ export function MarkFinder({ filters }: { filters: MarkFilters }) {
         >
           Найти марку
         </button>
-        <Link href="/marki" className="pb-2 text-sm text-muted link-underline">
-          Сбросить
-        </Link>
+        {query ? (
+          <Link href="/marki" className="pb-2 text-sm text-muted link-underline">Сбросить</Link>
+        ) : (
+          <button type="reset" className="pb-2 text-sm text-muted link-underline">Сбросить</button>
+        )}
       </div>
     </form>
   );

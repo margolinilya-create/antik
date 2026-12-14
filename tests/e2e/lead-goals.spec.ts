@@ -11,20 +11,21 @@ const cases = [
   { button: "Запросить фото / видео", id: "media", type: "question", source: "media_request", goal: "lead_media" },
   { button: "Сообщить, если освободится", id: "waitlist", type: "waitlist", source: "waitlist", goal: "lead_waitlist" },
   { path: "/", id: "news", type: null, source: "home", goal: "subscribe" },
+  { path: "/catalog", id: "news", type: null, source: "footer", goal: "subscribe" },
 ] as const;
 
 test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
 for (const form of cases) {
   for (const consent of ["all", "necessary"] as const) {
-    test(`${form.goal} · ${consent} · одна запись и корректный вызов цели`, async ({ page }) => {
+    test(`${form.goal} · ${form.source} · ${consent} · одна запись и корректный вызов цели`, async ({ page }) => {
       const url = resolveNextEnv("NEXT_PUBLIC_SUPABASE_URL");
       if (!url || !isLocalSupabaseUrl(url) || resolveNextEnv("TELEGRAM_BOT_TOKEN") || resolveNextEnv("TELEGRAM_CHAT_ID")) {
         throw new Error("Проверка заявок допускает только локальный Supabase без Telegram");
       }
       const counter = Number(resolveNextEnv("NEXT_PUBLIC_YANDEX_METRICA_ID"));
       if (process.env.CI) expect(counter).toBe(123456);
-      const key = `test-${form.id}-${consent}-${Date.now()}`;
+      const key = `test-${form.source}-${consent}-${Date.now()}`;
       const email = `${key}@example.com`;
       const db = anonClient();
       const { error: loginError } = await db.auth.signInWithPassword(OWNER);
@@ -55,7 +56,7 @@ for (const form of cases) {
         } else {
           await page.goto(form.path);
         }
-        const check = page.locator(form.id === "news" ? "#consent-news-home" : `#${form.id}-consent`);
+        const check = page.locator(form.id === "news" ? `#consent-news-${form.source}` : `#${form.id}-consent`);
         const target = page.locator("form").filter({ has: check });
         if (form.id !== "news") await target.locator('[name="customer_name"]').fill(key);
         if (form.id === "offer") await target.locator("#offer-amount").fill("65000");

@@ -95,10 +95,55 @@ test("collector hub connects all four sections and searches knowledge without it
 });
 
 test("brand directory search keeps the query in the URL", async ({ page }) => {
-  await page.goto("/brands?q=meissen");
+  await page.goto("/brands");
+  const form = page.getByRole("search", { name: "Поиск по брендам" });
+  await form.getByRole("searchbox").fill("meissen");
+  await form.getByRole("button").click();
+  await expect(page).toHaveURL(/\/brands\?q=meissen$/);
   await expect(page.locator('main a[href="/maker/meissen"]')).toBeVisible();
   await expect(page.locator('main a[href="/maker/faberge"]')).toHaveCount(0);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+});
+
+test("поиск в словаре сохраняет запрос и позволяет вернуться к списку", async ({ page }) => {
+  await page.goto("/slovar");
+  const form = page.getByRole("search", { name: "Поиск по словарю" });
+  await form.getByRole("searchbox").fill("кобальт");
+  await form.getByRole("button").click();
+  await expect.poll(() => new URL(page.url()).searchParams.get("q")).toBe("кобальт");
+  await expect(form.getByRole("searchbox")).toHaveValue("кобальт");
+  await form.getByRole("link", { name: "Сбросить" }).click();
+  await expect(page).toHaveURL(/\/slovar$/);
+  await expect(form.getByRole("searchbox")).toHaveValue("");
+});
+
+test("определитель марок очищает все поля до и после поиска", async ({ page }) => {
+  await page.goto("/marki");
+  const form = page.getByRole("search", { name: "Определитель марок" });
+  const options = { country: "germaniya", color: "blue", motif: "crown", type: "stamp" };
+  const fill = async () => {
+    await form.getByRole("searchbox").fill("Bavaria");
+    for (const [name, value] of Object.entries(options)) {
+      await form.locator(`select[name="${name}"]`).selectOption(value);
+    }
+    await form.getByRole("spinbutton").fill("1900");
+  };
+  const expectEmpty = async () => {
+    await expect(form.getByRole("searchbox")).toHaveValue("");
+    await expect(form.getByRole("spinbutton")).toHaveValue("");
+    for (const name of Object.keys(options)) await expect(form.locator(`select[name="${name}"]`)).toHaveValue("");
+  };
+  await fill();
+  await form.getByRole("button", { name: "Сбросить" }).click();
+  await expectEmpty();
+  await fill();
+  await form.getByRole("button", { name: "Найти марку" }).click();
+  await expect(page.getByRole("heading", { name: "Найденные марки" })).toBeVisible();
+  expect(Object.fromEntries(new URL(page.url()).searchParams))
+    .toMatchObject({ q: "Bavaria", ...options, year: "1900" });
+  await form.getByRole("link", { name: "Сбросить" }).click();
+  await expect(page).toHaveURL(/\/marki$/);
+  await expectEmpty();
 });
 
 test("brand page renders story and Brand JSON-LD", async ({ page }) => {
