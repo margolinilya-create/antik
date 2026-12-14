@@ -18,7 +18,7 @@ const blank = (v) => typeof v !== "string" || v.trim() === "";
  * Заглушка — пустое название, ИНН или ОГРН, маркер из PLACEHOLDER_MARKERS в любом поле,
  * ИНН не из 10 / 12 цифр, ОГРН не из 13 / 15 цифр (ОГРНИП) или номер из одних нулей.
  *
- * @param {{ entity?: string; inn?: string; ogrn?: string; legalAddress?: string } | null | undefined} legal
+ * @param {{ entity?: string; inn?: string; ogrn?: string; legalAddress?: string | null } | null | undefined} legal
  * @returns {boolean}
  */
 export function isLegalStub(legal) {

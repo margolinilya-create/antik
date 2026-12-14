@@ -1,5 +1,5 @@
 import "server-only";
-import { HONEYPOT_FIELD } from "@/lib/honeypot";
+import { isHoneypotFilled } from "@/lib/honeypot";
 import { logError } from "@/lib/logger";
 
 /**
@@ -8,8 +8,7 @@ import { logError } from "@/lib/logger";
  * (без содержимого формы) нужна, чтобы ложное срабатывание было видно.
  */
 export function honeypotTripped(formData: FormData): boolean {
-  const value = formData.get(HONEYPOT_FIELD);
-  if (value === null || value === "") return false;
+  if (!isHoneypotFilled(formData)) return false;
   logError("Сработала ловушка для ботов: заявка отброшена", { scope: "honeypot", code: null });
   return true;
 }

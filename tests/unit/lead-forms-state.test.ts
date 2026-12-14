@@ -63,6 +63,9 @@ afterEach(() => {
   act(() => root.unmount());
   host.remove();
   useCart.setState({ items: [] });
+  localStorage.removeItem("antik-cookie-consent");
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
 });
 
 type Fields = Record<string, string>;
@@ -166,6 +169,64 @@ async function submit(form: HTMLFormElement) {
     form.requestSubmit();
   });
 }
+
+const expectedGoal: Record<string, string> = {
+  CartView: "lead_cart",
+  SellForm: "lead_sell",
+  SourcingForm: "lead_sourcing",
+  MakeOffer: "lead_offer",
+  RequestMedia: "lead_media",
+  WaitlistForm: "lead_waitlist",
+  Newsletter: "subscribe",
+};
+
+describe.each(FORMS)("$name · аналитика", (c) => {
+  beforeEach(() => {
+    vi.stubEnv("NEXT_PUBLIC_YANDEX_METRICA_ID", "123456");
+    vi.stubGlobal("ym", vi.fn());
+    vi.stubGlobal("gtag", vi.fn());
+    localStorage.setItem("antik-cookie-consent", "all");
+  });
+
+  it("ошибка и повторная отправка дают одну цель без полей формы", async () => {
+    const form = render(c);
+    fill(form, c.fields);
+    h.reply = { error: "Попробуйте ещё раз" };
+    await submit(form);
+    expect(window.ym).not.toHaveBeenCalled();
+    expect(window.gtag).not.toHaveBeenCalled();
+    h.reply = { ok: true };
+    await submit(form);
+    act(() => root.render(createElement(c.Form, c.props as never)));
+    expect(window.ym).toHaveBeenCalledExactlyOnceWith(123456, "reachGoal", expectedGoal[c.name]);
+    expect(window.gtag).toHaveBeenCalledExactlyOnceWith("event", expectedGoal[c.name]);
+  });
+
+  it.each(["necessary", null])("при выборе %s заявка уходит без аналитики", async (choice) => {
+    if (choice) localStorage.setItem("antik-cookie-consent", choice);
+    else localStorage.removeItem("antik-cookie-consent");
+    const form = render(c);
+    fill(form, c.fields);
+    h.reply = { ok: true };
+    await submit(form);
+    expect(h.sent).toHaveLength(1);
+    expect(host.querySelector('[role="status"]')).not.toBeNull();
+    expect(window.ym).not.toHaveBeenCalled();
+    expect(window.gtag).not.toHaveBeenCalled();
+  });
+
+  it("ответ об успехе при заполненной ловушке не становится конверсией", async () => {
+    const form = render(c);
+    fill(form, c.fields);
+    control(form, "extra_info").value = " ";
+    h.reply = { ok: true };
+    await submit(form);
+    expect(h.sent[0].extra_info).toBe(" ");
+    expect(host.querySelector('[role="status"]')).not.toBeNull();
+    expect(window.ym).not.toHaveBeenCalled();
+    expect(window.gtag).not.toHaveBeenCalled();
+  });
+});
 
 describe.each(FORMS)("$name", (c) => {
   it("ошибка сервера: всё введённое и согласие на месте (B-01)", async () => {

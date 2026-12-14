@@ -3,7 +3,6 @@
 import { sellRequest } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "./ConsentCheckbox";
 import { Honeypot } from "./Honeypot";
-import { useGoalOnSuccess } from "@/lib/analytics";
 import { FormSuccess } from "@/components/forms/FormSuccess";
 import { FormError, useLeadForm } from "@/components/forms/lead-form";
 
@@ -13,8 +12,7 @@ const input =
 const lbl = "mb-1.5 block text-[0.7rem] uppercase tracking-[0.14em] text-faint";
 
 export function SellForm() {
-  const { state, pending, formProps, field, consent, error } = useLeadForm(sellRequest, "sell");
-  useGoalOnSuccess(state.ok, "lead_sell");
+  const { state, pending, formProps, field, consent, error } = useLeadForm(sellRequest, "sell", "lead_sell");
 
   if (state.ok) {
     return (

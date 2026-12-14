@@ -9,7 +9,6 @@ import { useFormToggle } from "./useFormToggle";
 import { FormSuccess } from "@/components/forms/FormSuccess";
 import { FormError, useLeadForm } from "@/components/forms/lead-form";
 import { REQUEST_MEDIA_EVENT, REQUEST_MEDIA_ID } from "./anchors";
-import { useGoalOnSuccess } from "@/lib/analytics";
 
 // ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
 const input =
@@ -17,8 +16,7 @@ const input =
 
 export function RequestMedia({ slug }: { slug: string }) {
   const { open, setOpen, trigger, cancel } = useFormToggle();
-  const { state, pending, formProps, field, consent, error } = useLeadForm(requestInfo, "media");
-  useGoalOnSuccess(state.ok, "lead_media");
+  const { state, pending, formProps, field, consent, error } = useLeadForm(requestInfo, "media", "lead_media");
 
   // Ссылка «Запросить фото и отчёт о состоянии» (блок «Состояние») открывает эту форму.
   useEffect(() => {
@@ -65,7 +63,7 @@ export function RequestMedia({ slug }: { slug: string }) {
       <Honeypot id="hp-media" />
       <p className="eyebrow mb-1">Доп. материалы</p>
       <p className="text-xs leading-relaxed text-muted">
-        Пришлём дополнительные фото, видео-обзор и подробный отчёт о состоянии.
+        Укажите, какие детали показать на фото или видео и что уточнить о состоянии предмета.
       </p>
       <div>
         <label htmlFor="media-name" className={fieldLabel}>Имя *</label>

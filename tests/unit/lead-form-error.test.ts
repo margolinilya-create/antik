@@ -16,7 +16,7 @@ let resolveReply: (s: LeadState) => void = () => {};
 const action = () => new Promise<LeadState>((r) => (resolveReply = r));
 
 function Form() {
-  const { formProps, error } = useLeadForm(action, "t");
+  const { formProps, error } = useLeadForm(action, "t", "lead_sell");
   return createElement(
     "form",
     formProps,

@@ -11,7 +11,6 @@ import { submitCartInquiry } from "./actions";
 import { fieldLabel } from "@/components/item/styles";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
 import { Honeypot } from "@/components/marketing/Honeypot";
-import { useGoalOnSuccess } from "@/lib/analytics";
 import { FormSuccess } from "@/components/forms/FormSuccess";
 import { FormError, useLeadForm } from "@/components/forms/lead-form";
 
@@ -21,8 +20,7 @@ export function CartView() {
   const clear = useCart((s) => s.clear);
   // Cart lives in localStorage — render nothing until mounted to avoid mismatch.
   const mounted = useMounted();
-  const { state, pending, formProps, field, consent, error } = useLeadForm(submitCartInquiry, "cart");
-  useGoalOnSuccess(state.ok, "lead_cart");
+  const { state, pending, formProps, field, consent, error } = useLeadForm(submitCartInquiry, "cart", "lead_cart");
 
   useEffect(() => {
     if (state.ok) clear();

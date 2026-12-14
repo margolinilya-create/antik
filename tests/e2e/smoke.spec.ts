@@ -486,11 +486,11 @@ test.describe("робот поисковика", () => {
   });
 });
 
-test("подвал: реквизиты-заглушки не показываются (ИНН и ОГРН — только настоящие)", async ({ page }) => {
+test("подвал показывает регистрационные данные ИП без заглушек", async ({ page }) => {
   await page.goto("/");
   const footer = page.locator("footer");
   await expect(footer).toContainText("Политика конфиденциальности");
-  await expect(footer).not.toContainText("ИНН");
+  await expect(footer).toContainText(/ИНН \d{12} · ОГРНИП \d{15}/);
   await expect(footer).not.toContainText("Фамилия Имя Отчество");
   await expect(footer).not.toContainText("000000000000");
 });

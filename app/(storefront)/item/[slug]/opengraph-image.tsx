@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { site } from "@/lib/site";
 import { getItemBySlug } from "@/lib/queries/items";
 import { imageUrl } from "@/lib/supabase/storage";
 import { ogCoverSrc, ogStatusLine } from "@/lib/seo/og";
@@ -57,7 +58,7 @@ export default async function Image({
             {status ? <div style={{ marginTop: 28, fontSize: 34, color: "#8a6e49" }}>{status}</div> : null}
           </div>
           <div style={{ fontSize: 22, color: "#6b6358" }}>
-            Антиквариат с провенансом и экспертизой
+            {site.tagline}
           </div>
         </div>
         {cover ? (

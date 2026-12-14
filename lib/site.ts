@@ -29,8 +29,8 @@ type Site = {
     entity: string;
     inn: string;
     ogrn: string;
-    legalAddress: string;
-    dataController: string;
+    registrationRegion: string;
+    legalAddress: string | null;
   };
 };
 
@@ -42,7 +42,7 @@ export const site: Site = {
   get url() {
     return env.siteUrl;
   },
-  tagline: "Антиквариат с провенансом и экспертизой",
+  tagline: "Антиквариат с гарантией подлинности",
   // Заполняет владелец; null — не показываем (CLAUDE.md §2.4: никаких выдуманных контактов).
   phone: null,
   phoneHref: null,
@@ -52,18 +52,19 @@ export const site: Site = {
   channels: { telegram: null, whatsapp: null, max: null },
   address: null,
   hours: null,
-  /**
-   * Legal requisites for 152-ФЗ / public offer. PLACEHOLDERS — replace with the
-   * gallery's real registration data before going live (verify with a lawyer).
-   */
+  // Владелец указал карточку ИП. Регион регистрации не является адресом галереи.
   legal: {
-    entity: "ИП Фамилия Имя Отчество",
-    inn: "000000000000",
-    ogrn: "000000000000000",
-    legalAddress: "121248, г. Москва, Кутузовский проспект, 12",
-    dataController: "Антикварная галерея RELIQUA",
+    entity: "ИП Бурдулюк Алла Александровна",
+    inn: "519099709872",
+    ogrn: "326784700344581",
+    registrationRegion: "Санкт-Петербург",
+    legalAddress: null,
   },
 };
+
+export function registrationLabel() {
+  return site.legal.ogrn.length === 15 ? "ОГРНИП" : "ОГРН";
+}
 
 /** Подпись статей журнала: и под заголовком, и `author` в разметке Article. */
 export const JOURNAL_AUTHOR = "Редакция RELIQUA";
@@ -85,14 +86,14 @@ export function contactLinks(): ContactLink[] {
 export const guarantees = [
   {
     title: "Гарантия подлинности",
-    text: "Каждый предмет проходит атрибуцию. Экспертное заключение — по запросу.",
+    text: "Галерея гарантирует подлинность предметов. Экспертное заключение — по согласованию.",
   },
   {
     title: "Экспертиза и провенанс",
-    text: "Прозрачная история, клейма и состояние описаны честно.",
+    text: "Уточните, что известно о происхождении, клейме и состоянии выбранного экземпляра.",
   },
   {
     title: "Персональный подбор",
-    text: "Найдём и атрибутируем предмет под ваш запрос — по коллекции и бюджету.",
+    text: "Опишите предмет и укажите бюджет. При покупке через галерею подбор бесплатный.",
   },
 ] as const;

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { registrationLabel, site } from "@/lib/site";
 import { COLLECTORS_PATH, KNOWLEDGE_SECTIONS } from "@/lib/knowledge/navigation";
 import { FooterNewsletter } from "@/components/layout/FooterNewsletter";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
@@ -121,7 +121,7 @@ export function SiteFooter({ categories = [] }: { categories?: TaxonomyLink[] })
         {/* Реквизиты — только настоящие (§2.4): заглушки подвал не показывает, check:launch падает. */}
         {!isLegalStub(site.legal) && (
           <div className="mx-auto max-w-[1280px] px-5 pb-6 text-[0.68rem] normal-case tracking-normal text-faint">
-            {site.legal.entity} · ИНН {site.legal.inn} · ОГРН {site.legal.ogrn}
+            {site.legal.entity} · ИНН {site.legal.inn} · {registrationLabel()} {site.legal.ogrn}
           </div>
         )}
       </div>

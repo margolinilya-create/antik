@@ -2,8 +2,11 @@
 
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import { LEAD_LIMITS, type LeadField, type LeadState, type LeadTextField } from "@/lib/lead-form";
+import { useGoalOnSuccess, type Goal } from "@/lib/analytics";
+import { isHoneypotFilled } from "@/lib/honeypot";
 
 type LeadAction = (prev: LeadState, formData: FormData) => Promise<LeadState>;
+type FormGoal = Extract<Goal, `lead_${string}` | "subscribe">;
 
 const MAX_LENGTH: Partial<Record<LeadTextField, number>> = { ...LEAD_LIMITS, offer_amount: 30 };
 
@@ -22,13 +25,15 @@ const MAX_LENGTH: Partial<Record<LeadTextField, number>> = { ...LEAD_LIMITS, off
  *   сервера: та же ошибка второй раз тоже будет прочитана, а до ответа прежняя не повторяется.
  * - **Лимиты** полей с ПДн — `maxLength`, те же, что у схемы на сервере.
  */
-export function useLeadForm(action: LeadAction, formId: string) {
+export function useLeadForm(action: LeadAction, formId: string, goal: FormGoal) {
   const [state, formAction, pending] = useActionState<LeadState, FormData>(action, {});
   const formRef = useRef<HTMLFormElement>(null);
   const errorId = `${formId}-error`;
-  // Отправок из onSubmit (с JS). 0 — первый рендер или страница, пришедшая после отправки без JS.
-  const [attempt, setAttempt] = useState(0);
-  const echo = attempt === 0 ? state.values : undefined;
+  // Сервер намеренно одинаково отвечает на успех и на заполненную ловушку.
+  // В памяти остаётся только признак последней отправки. До onSubmit он неизвестен.
+  const [eligible, setEligible] = useState<boolean>();
+  const echo = eligible === undefined ? state.values : undefined;
+  useGoalOnSuccess(eligible && state.ok, goal);
   // Номер ответа сервера: каждый ответ действия — новый объект состояния. Узел ошибки пересоздаётся
   // по ответу, а не по нажатию: иначе на второй отправке прежняя ошибка озвучивалась бы ещё до
   // ответа, а ответ с тем же текстом — нет (п. 15).
@@ -49,7 +54,7 @@ export function useLeadForm(action: LeadAction, formId: string) {
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
-    setAttempt((n) => n + 1);
+    setEligible(!isHoneypotFilled(formData));
     startTransition(() => formAction(formData));
   };
 

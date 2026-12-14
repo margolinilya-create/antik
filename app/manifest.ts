@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${site.name} — антикварная галерея`,
     short_name: site.name,
     description:
-      "Курируемая антикварная галерея с провенансом и экспертизой: подбор и продажа уникальных предметов.",
+      "Антикварная галерея RELIQUA. Подбор и продажа предметов с гарантией подлинности.",
     start_url: "/",
     display: "standalone",
     lang: "ru",

@@ -39,9 +39,9 @@ function fallbackTitle(kind: LandingKind, name: string): string {
 function fallbackDescription(kind: LandingKind, name: string): string {
   switch (kind) {
     case "category":
-      return `Антикварные предметы категории «${name}» в галерее RELIQUA. Подбор и продажа с провенансом.`;
+      return `Раздел «${name}» в галерее RELIQUA. Рассмотрите фотографии, уточните состояние и запросите стоимость предмета.`;
     case "era":
-      return `Антикварные предметы эпохи «${name}» в галерее RELIQUA. Подбор и продажа с экспертизой.`;
+      return `Антикварные предметы эпохи «${name}» в галерее RELIQUA. Фотографии, описания и подбор для коллекции.`;
     case "maker":
       return `Антиквариат бренда «${name}»: история, клейма, предметы галереи RELIQUA.`;
   }

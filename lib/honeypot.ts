@@ -4,3 +4,9 @@
  * (`lib/lead-guard.ts`); модуль без зависимостей, чтобы его мог импортировать клиент.
  */
 export const HONEYPOT_FIELD = "extra_info";
+
+/** Одинаковое правило для записи заявки и подсчёта целей, включая пробелы. */
+export function isHoneypotFilled(formData: FormData): boolean {
+  const value = formData.get(HONEYPOT_FIELD);
+  return value !== null && value !== "";
+}

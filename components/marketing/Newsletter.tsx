@@ -3,7 +3,6 @@
 import { subscribeNewsletter } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "./ConsentCheckbox";
 import { Honeypot } from "./Honeypot";
-import { useGoalOnSuccess } from "@/lib/analytics";
 import { FormSuccess } from "@/components/forms/FormSuccess";
 import { FormError, useLeadForm } from "@/components/forms/lead-form";
 
@@ -17,8 +16,8 @@ export function Newsletter({
   const { state, pending, formProps, field, consent, error } = useLeadForm(
     subscribeNewsletter,
     `news-${source}`,
+    "subscribe",
   );
-  useGoalOnSuccess(state.ok, "subscribe");
 
   if (state.ok) {
     return (

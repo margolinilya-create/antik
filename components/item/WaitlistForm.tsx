@@ -7,7 +7,6 @@ import { fieldLabel, secondaryLink } from "./styles";
 import { useFormToggle } from "./useFormToggle";
 import { FormSuccess } from "@/components/forms/FormSuccess";
 import { FormError, useLeadForm } from "@/components/forms/lead-form";
-import { useGoalOnSuccess } from "@/lib/analytics";
 
 // ym-disable-keys: Метрика не записывает нажатия в полях с ПДн.
 const input =
@@ -15,8 +14,7 @@ const input =
 
 export function WaitlistForm({ itemSlug }: { itemSlug: string }) {
   const { open, setOpen, trigger, cancel } = useFormToggle();
-  const { state, pending, formProps, field, consent, error } = useLeadForm(waitlistRequest, "waitlist");
-  useGoalOnSuccess(state.ok, "lead_waitlist");
+  const { state, pending, formProps, field, consent, error } = useLeadForm(waitlistRequest, "waitlist", "lead_waitlist");
 
   if (!open) {
     return (

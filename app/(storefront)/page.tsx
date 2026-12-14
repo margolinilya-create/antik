@@ -214,13 +214,13 @@ export default async function HomePage() {
         <div className="bg-surface p-7 sm:p-10">
           <p className="eyebrow">Для коллекционеров</p>
           <h2 className="mt-3 font-display text-2xl sm:text-3xl">Ищете особенный предмет?</h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted">Расскажите, что хотите найти: эпоха, мануфактура, стиль или конкретный предмет.</p>
+          <p className="mt-3 text-sm leading-relaxed text-muted">Назовите модель, мануфактуру или эпоху. При покупке через галерею подбор бесплатный.</p>
           <Link href="/concierge" className="gallery-text-link mt-5">Заказать подбор <ArrowUpRight size={15} aria-hidden /></Link>
         </div>
         <div className="bg-surface p-7 sm:p-10">
           <p className="eyebrow">Для владельцев</p>
           <h2 className="mt-3 font-display text-2xl sm:text-3xl">Предложить антиквариат</h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted">Опишите предмет из вашей коллекции и добавьте ссылку на фотографии.</p>
+          <p className="mt-3 text-sm leading-relaxed text-muted">Для бесплатной оценки опишите предмет и добавьте ссылку на фотографии.</p>
           <Link href="/sell" className="gallery-text-link mt-5">Оставить заявку <ArrowUpRight size={15} aria-hidden /></Link>
         </div>
       </section>
@@ -229,8 +229,9 @@ export default async function HomePage() {
       <section className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
         <div>
           <p className="text-base leading-relaxed text-muted sm:text-lg">
-            RELIQUA — галерея и источник исключительного антиквариата и предметов
-            с историей, отобранных за красоту, мастерство и непреходящую ценность.
+            В галерее RELIQUA можно выбрать фарфор, художественное стекло, серебро
+            и живопись. Мы гарантируем подлинность предметов. Экспертное заключение
+            предоставляем по согласованию.
           </p>
           <Link
             href="/about"

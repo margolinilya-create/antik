@@ -3,7 +3,6 @@
 import { sourcingRequest } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "./ConsentCheckbox";
 import { Honeypot } from "./Honeypot";
-import { useGoalOnSuccess } from "@/lib/analytics";
 import { FormSuccess } from "@/components/forms/FormSuccess";
 import { FormError, useLeadForm } from "@/components/forms/lead-form";
 
@@ -13,8 +12,7 @@ const input =
 const lbl = "mb-1.5 block text-[0.7rem] uppercase tracking-[0.14em] text-faint";
 
 export function SourcingForm() {
-  const { state, pending, formProps, field, consent, error } = useLeadForm(sourcingRequest, "sourcing");
-  useGoalOnSuccess(state.ok, "lead_sourcing");
+  const { state, pending, formProps, field, consent, error } = useLeadForm(sourcingRequest, "sourcing", "lead_sourcing");
 
   if (state.ok) {
     return (
@@ -56,7 +54,7 @@ export function SourcingForm() {
           {...field("message_ru")}
           rows={4}
           className={input}
-          placeholder="Опишите предмет мечты: что это, эпоха, стиль, материалы, бюджет. Чем подробнее — тем точнее подбор."
+          placeholder="Например, ищу блюдце к чашке Meissen. Диаметр 14 см, синий декор. Добавлю ссылку на фото чашки."
         />
       </div>
       <FormError {...error} />

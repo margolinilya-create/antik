@@ -3,7 +3,6 @@
 import { makeOffer } from "@/app/(storefront)/leads";
 import { ConsentCheckbox } from "@/components/marketing/ConsentCheckbox";
 import { Honeypot } from "@/components/marketing/Honeypot";
-import { useGoalOnSuccess } from "@/lib/analytics";
 import { fieldLabel, secondaryLink } from "./styles";
 import { useFormToggle } from "./useFormToggle";
 import { FormSuccess } from "@/components/forms/FormSuccess";
@@ -15,8 +14,7 @@ const input =
 
 export function MakeOffer({ slug }: { slug: string }) {
   const { open, setOpen, trigger, cancel } = useFormToggle();
-  const { state, pending, formProps, field, consent, error } = useLeadForm(makeOffer, "offer");
-  useGoalOnSuccess(state.ok, "lead_offer");
+  const { state, pending, formProps, field, consent, error } = useLeadForm(makeOffer, "offer", "lead_offer");
 
   if (!open) {
     return (
