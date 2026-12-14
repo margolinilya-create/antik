@@ -8,7 +8,7 @@ import { logError } from "@/lib/logger";
  */
 async function sendTelegram(token: string, chatId: string, text: string) {
   const url = `https://api.telegram.org/bot${token}/sendMessage`;
-  const body = JSON.stringify({ chat_id: chatId, text });
+  const body = JSON.stringify({ chat_id: chatId, text, link_preview_options: { is_disabled: true } });
   let failedStatus: number | null = null;
 
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -17,57 +17,43 @@ async function sendTelegram(token: string, chatId: string, text: string) {
     try {
       const res = await fetch(url, {
         method: "POST",
+        redirect: "error",
         headers: { "Content-Type": "application/json" },
         body,
         signal: controller.signal,
       });
-      clearTimeout(timer);
       if (res.ok) return;
       failedStatus = res.status;
       // 4xx won't get better on retry — stop.
       if (res.status >= 400 && res.status < 500) break;
     } catch {
-      clearTimeout(timer);
       failedStatus = null;
+    } finally {
+      clearTimeout(timer);
     }
   }
   logError("Telegram не принял уведомление", { scope: "notify", code: failedStatus });
 }
 
-/**
- * Lead notification to the owner. Telegram Bot API if configured; otherwise a
- * server log без текста заявки (имя и контакты в журнал не пишем). Failures never block the inquiry from being saved.
- */
-export async function notifyNewInquiry(lead: {
-  name: string;
-  contact: string;
-  item?: string;
-  source?: string | null;
-}): Promise<void> {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-  const text =
-    `🟢 Новая заявка\n` +
-    `Имя: ${lead.name}\n` +
-    `Контакт: ${lead.contact}\n` +
-    (lead.item ? `Предмет: ${lead.item}` : "Общий запрос") +
-    (lead.source ? `\nИсточник: ${lead.source}` : "");
+// Только значения, определённые сервером. В Telegram не передаются поля формы,
+// имена предметов, параметры перехода, контакты, идентификаторы и текст заявки.
+const LABELS = {
+  reserve: "Запрос из корзины",
+  offer: "Предложение цены",
+  sell: "Оценка предмета",
+  sourcing: "Подбор предмета",
+  question: "Запрос фото или видео",
+  waitlist: "Лист ожидания",
+} as const;
 
+export async function notifyNewInquiry(kind: keyof typeof LABELS): Promise<void> {
+  if (typeof kind !== "string" || !Object.hasOwn(LABELS, kind)) return;
+  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
   if (!token || !chatId) {
     console.info("[inquiry] новая заявка получена, Telegram не настроен");
     return;
   }
-  await sendTelegram(token, chatId, text);
-}
-
-/** Notify the owner of a new newsletter subscriber. Never throws. */
-export async function notifyNewSubscriber(email: string): Promise<void> {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-  const text = `✉️ Новая подписка на рассылку\nEmail: ${email}`;
-  if (!token || !chatId) {
-    console.info("[subscriber] новая подписка получена, Telegram не настроен");
-    return;
-  }
-  await sendTelegram(token, chatId, text);
+  const link = `https://reliqua.ru/admin/inquiries?type=${kind}`;
+  await sendTelegram(token, chatId, `RELIQUA · Новая заявка\n${LABELS[kind]}\n${link}`);
 }

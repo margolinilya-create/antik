@@ -2,10 +2,9 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
-import { notifyNewInquiry, notifyNewSubscriber } from "@/lib/notify";
+import { notifyNewInquiry } from "@/lib/notify";
 import { leadRateLimited } from "@/lib/ratelimit";
 import { insertWithAttribution, readAttribution } from "@/lib/attribution-server";
-import { describeAttribution } from "@/lib/attribution";
 import { LEAD_RETRY_ERROR, honeypotTripped } from "@/lib/lead-guard";
 import { logError } from "@/lib/logger";
 import { errorCode } from "@/lib/log-code";
@@ -101,7 +100,6 @@ export async function subscribeNewsletter(
   if (error && !isDuplicate) {
     return leadFailure(formData, "Не удалось подписаться. Попробуйте позже.");
   }
-  if (!error) await notifyNewSubscriber(email); // new subscriber only
   return { ok: true };
 }
 
@@ -144,12 +142,7 @@ export async function makeOffer(
   );
   if (error) return leadFailure(formData, "Не удалось отправить предложение.");
 
-  await notifyNewInquiry({
-    source: describeAttribution(attribution),
-    name: contact.customer_name,
-    contact: contact.phone ?? contact.email ?? contact.telegram ?? "",
-    item: `предложение ${amount.toLocaleString("ru-RU")} ₽ · ${itemSlug ?? ""}`,
-  });
+  await notifyNewInquiry("offer");
   return { ok: true };
 }
 
@@ -182,12 +175,7 @@ export async function sellRequest(
   );
   if (error) return leadFailure(formData, "Не удалось отправить заявку.");
 
-  await notifyNewInquiry({
-    source: describeAttribution(attribution),
-    name: contact.customer_name,
-    contact: contact.phone ?? contact.email ?? contact.telegram ?? "",
-    item: "продать / оценка",
-  });
+  await notifyNewInquiry("sell");
   return { ok: true };
 }
 
@@ -220,12 +208,7 @@ export async function sourcingRequest(
   );
   if (error) return leadFailure(formData, "Не удалось отправить заявку.");
 
-  await notifyNewInquiry({
-    source: describeAttribution(attribution),
-    name: contact.customer_name,
-    contact: contact.phone ?? contact.email ?? contact.telegram ?? "",
-    item: "подбор под запрос",
-  });
+  await notifyNewInquiry("sourcing");
   return { ok: true };
 }
 
@@ -270,12 +253,7 @@ export async function requestInfo(
   );
   if (error) return leadFailure(formData, "Не удалось отправить запрос.");
 
-  await notifyNewInquiry({
-    source: describeAttribution(attribution),
-    name: contact.customer_name,
-    contact: contact.phone ?? contact.email ?? contact.telegram ?? "",
-    item: `доп. материалы · ${itemSlug ?? ""}`,
-  });
+  await notifyNewInquiry("question");
   return { ok: true };
 }
 
@@ -330,11 +308,6 @@ export async function waitlistRequest(
   );
   if (error) return leadFailure(formData, "Не удалось отправить заявку.");
 
-  await notifyNewInquiry({
-    source: describeAttribution(attribution),
-    name: contact.customer_name,
-    contact: contact.phone ?? contact.email ?? contact.telegram ?? "",
-    item: `лист ожидания · ${item.title_ru}`,
-  });
+  await notifyNewInquiry("waitlist");
   return { ok: true };
 }

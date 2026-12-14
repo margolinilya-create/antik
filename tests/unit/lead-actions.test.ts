@@ -4,7 +4,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const h = vi.hoisted(() => ({
   logError: vi.fn(),
   notifyNewInquiry: vi.fn(async () => {}),
-  notifyNewSubscriber: vi.fn(async () => {}),
   limited: vi.fn(async () => false),
   lookup: { data: null as unknown, error: null as unknown },
   insertError: null as unknown,
@@ -15,7 +14,6 @@ vi.mock("@/lib/env", () => ({ isSupabaseConfigured: true, env: { siteUrl: "https
 vi.mock("@/lib/logger", () => ({ logError: h.logError }));
 vi.mock("@/lib/notify", () => ({
   notifyNewInquiry: h.notifyNewInquiry,
-  notifyNewSubscriber: h.notifyNewSubscriber,
 }));
 vi.mock("@/lib/ratelimit", () => ({ leadRateLimited: h.limited }));
 vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
@@ -68,7 +66,7 @@ interface Case {
   action: Action;
   scope: string;
   table: string;
-  notify: "notifyNewInquiry" | "notifyNewSubscriber";
+  notification: string | null;
   form: () => FormData;
   lookup?: unknown;
 }
@@ -79,7 +77,7 @@ const CASES: Case[] = [
     action: subscribeNewsletter as Action,
     scope: "subscribeNewsletter",
     table: "subscribers",
-    notify: "notifyNewSubscriber",
+    notification: null,
     form: () => {
       const fd = new FormData();
       fd.set("email", "agrafena@example.com");
@@ -92,7 +90,7 @@ const CASES: Case[] = [
     action: makeOffer as Action,
     scope: "makeOffer",
     table: "inquiries",
-    notify: "notifyNewInquiry",
+    notification: "offer",
     form: () => contactForm({ offer_amount: "50000", item_slug: "vaza" }),
     lookup: { id: "i1" },
   },
@@ -101,7 +99,7 @@ const CASES: Case[] = [
     action: sellRequest as Action,
     scope: "sellRequest",
     table: "inquiries",
-    notify: "notifyNewInquiry",
+    notification: "sell",
     form: () => contactForm(),
   },
   {
@@ -109,7 +107,7 @@ const CASES: Case[] = [
     action: sourcingRequest as Action,
     scope: "sourcingRequest",
     table: "inquiries",
-    notify: "notifyNewInquiry",
+    notification: "sourcing",
     form: () => contactForm(),
   },
   {
@@ -117,7 +115,7 @@ const CASES: Case[] = [
     action: requestInfo as Action,
     scope: "requestInfo",
     table: "inquiries",
-    notify: "notifyNewInquiry",
+    notification: "question",
     form: () => contactForm({ item_slug: "vaza" }),
     lookup: { id: "i1" },
   },
@@ -126,7 +124,7 @@ const CASES: Case[] = [
     action: waitlistRequest as Action,
     scope: "waitlistRequest",
     table: "inquiries",
-    notify: "notifyNewInquiry",
+    notification: "waitlist",
     form: () => contactForm({ item_slug: "vaza" }),
     lookup: { id: "i1", title_ru: "Ваза", status: "reserved" },
   },
@@ -135,7 +133,7 @@ const CASES: Case[] = [
     action: submitCartInquiry as Action,
     scope: "submitCartInquiry",
     table: "inquiries",
-    notify: "notifyNewInquiry",
+    notification: "reserve",
     form: () => {
       const fd = contactForm({ snapshot: JSON.stringify([{ slug: "vaza" }]) });
       fd.set("consent", "1");
@@ -160,11 +158,16 @@ function setLookup(c: Case) {
 }
 
 describe.each(CASES)("$name", (c) => {
-  it("успешная заявка: вставка, уведомление, без записей в журнал", async () => {
+  it("после записи только тип заявки, подписка без уведомления", async () => {
     setLookup(c);
     expect(await c.action({}, c.form())).toEqual({ ok: true });
     expect(h.inserts).toHaveLength(1);
-    expect(h[c.notify]).toHaveBeenCalledTimes(1);
+    if (c.notification) {
+      expect(h.notifyNewInquiry).toHaveBeenCalledExactlyOnceWith(c.notification);
+      expect(h.inserts[0].row.type).toBe(c.notification);
+    } else {
+      expect(h.notifyNewInquiry).not.toHaveBeenCalled();
+    }
     expect(h.logError).not.toHaveBeenCalled();
   });
 
@@ -187,7 +190,7 @@ describe.each(CASES)("$name", (c) => {
     for (const secret of [NAME, PHONE, "agrafena", "vaza", "violates", "Failing row"]) {
       expect(dump).not.toContain(secret);
     }
-    expect(h[c.notify]).not.toHaveBeenCalled();
+    expect(h.notifyNewInquiry).not.toHaveBeenCalled();
   });
 
   it("ловушка заполнена: успех, без вставки, уведомления и лимитера, одна запись honeypot", async () => {
@@ -197,7 +200,6 @@ describe.each(CASES)("$name", (c) => {
     expect(await c.action({}, fd)).toEqual({ ok: true });
     expect(h.inserts).toHaveLength(0);
     expect(h.notifyNewInquiry).not.toHaveBeenCalled();
-    expect(h.notifyNewSubscriber).not.toHaveBeenCalled();
     expect(h.limited).not.toHaveBeenCalled();
     expect(h.logError).toHaveBeenCalledTimes(1);
     const [text, ctx] = h.logError.mock.calls[0] as unknown as [string, unknown];
@@ -233,7 +235,7 @@ describe("подписка: повторный адрес — не отказ", 
     h.insertError = { code: "23505", message: "duplicate key value" };
     expect(await subscribeNewsletter({}, CASES[0].form())).toEqual({ ok: true });
     expect(h.logError).not.toHaveBeenCalled();
-    expect(h.notifyNewSubscriber).not.toHaveBeenCalled();
+    expect(h.notifyNewInquiry).not.toHaveBeenCalled();
   });
 });
 
@@ -295,9 +297,7 @@ describe("предложение и запрос фото: сбой поиска
     expect(row.item_id).toBeNull();
     // Без item_id предмет опознаётся по slug в тексте заявки, который видит владелец в инбоксе.
     expect(String(row.message_ru)).toContain("vaza");
-    expect(h.notifyNewInquiry).toHaveBeenCalledTimes(1);
-    const lead = (h.notifyNewInquiry.mock.calls[0] as unknown as [{ item: string }])[0];
-    expect(lead.item).toContain("vaza");
+    expect(h.notifyNewInquiry).toHaveBeenCalledExactlyOnceWith(c.notification);
     expect(h.logError).toHaveBeenCalledTimes(1);
     expect(h.logError.mock.calls[0][1]).toEqual({ scope: c.scope, code: "57014" });
     expect(JSON.stringify(h.logError.mock.calls)).not.toContain("vaza");

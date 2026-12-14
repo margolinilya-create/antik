@@ -6,7 +6,6 @@ import { inquirySchema } from "@/lib/validation/inquiry";
 import { notifyNewInquiry } from "@/lib/notify";
 import { leadRateLimited } from "@/lib/ratelimit";
 import { insertWithAttribution, readAttribution } from "@/lib/attribution-server";
-import { describeAttribution } from "@/lib/attribution";
 import { LEAD_RETRY_ERROR, honeypotTripped } from "@/lib/lead-guard";
 import { logError } from "@/lib/logger";
 import { errorCode } from "@/lib/log-code";
@@ -132,12 +131,7 @@ export async function submitCartInquiry(
   );
   if (error) return leadFailure(formData, "Не удалось отправить заявку. Попробуйте позже.");
 
-  await notifyNewInquiry({
-    source: describeAttribution(attribution),
-    name: parsed.data.customer_name,
-    contact: parsed.data.phone ?? parsed.data.email ?? parsed.data.telegram ?? "",
-    item: `корзина: ${snapshot.length} предм.`,
-  });
+  await notifyNewInquiry("reserve");
 
   return { ok: true };
 }

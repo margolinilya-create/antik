@@ -3,13 +3,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const logError = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/logger", () => ({ logError }));
 
-import { notifyNewInquiry, notifyNewSubscriber } from "@/lib/notify";
+import { notifyNewInquiry } from "@/lib/notify";
 
 const NAME = "Секретнова Аграфена";
 const CONTACT = "+79991234567";
 const EMAIL = "agrafena@example.com";
 const TOKEN = "123456:SECRET-TOKEN";
-const lead = { name: NAME, contact: CONTACT, item: "предложение 50 000 ₽ · vaza", source: "yandex" };
+const lead = "offer";
 
 const PII = [NAME, CONTACT, EMAIL, "vaza", "yandex", "Аграфена"];
 
@@ -35,12 +35,10 @@ describe("Telegram не настроен", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
     await notifyNewInquiry(lead);
-    await notifyNewSubscriber(EMAIL);
-    expect(info).toHaveBeenCalledTimes(2);
+    expect(info).toHaveBeenCalledTimes(1);
     const out = allOutput(info, error, warn, log, logError);
     for (const secret of PII) expect(out).not.toContain(secret);
     expect(String(info.mock.calls[0].join(" "))).toMatch(/Telegram не настроен/);
-    expect(String(info.mock.calls[1].join(" "))).toMatch(/Telegram не настроен/);
   });
 });
 
@@ -48,6 +46,35 @@ describe("Telegram настроен", () => {
   beforeEach(() => {
     vi.stubEnv("TELEGRAM_BOT_TOKEN", TOKEN);
     vi.stubEnv("TELEGRAM_CHAT_ID", "42");
+  });
+
+  it.each(["reserve", "offer", "sell", "sourcing", "question", "waitlist"] as const)(
+    "%s — только фиксированный тип заявки и ссылка на соответствующий раздел",
+    async (kind) => {
+      const fetchMock = vi.fn().mockResolvedValue(new Response('{"ok":true}'));
+      vi.stubGlobal("fetch", fetchMock);
+      await notifyNewInquiry(kind);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      const [url, options] = fetchMock.mock.calls[0];
+      expect(url).toBe(`https://api.telegram.org/bot${TOKEN}/sendMessage`);
+      expect(options.redirect).toBe("error");
+      const labels = {
+        reserve: "Запрос из корзины", offer: "Предложение цены", sell: "Оценка предмета",
+        sourcing: "Подбор предмета", question: "Запрос фото или видео", waitlist: "Лист ожидания",
+      };
+      expect(JSON.parse(options.body)).toEqual({
+        chat_id: "42",
+        text: `RELIQUA · Новая заявка\n${labels[kind]}\nhttps://reliqua.ru/admin/inquiries?type=${kind}`,
+        link_preview_options: { is_disabled: true },
+      });
+    },
+  );
+
+  it("не отправляет произвольные строки, введённые в форму", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    await notifyNewInquiry(NAME as "sell");
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("успех с первой попытки — тихо", async () => {
@@ -83,7 +110,7 @@ describe("Telegram настроен", () => {
   it("5xx на обеих попытках — одна запись с кодом последнего ответа", async () => {
     const fetchMock = vi.fn(async () => new Response("", { status: 503 }));
     vi.stubGlobal("fetch", fetchMock);
-    await notifyNewSubscriber(EMAIL);
+    await notifyNewInquiry("sell");
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(logError).toHaveBeenCalledTimes(1);
     expect(logError.mock.calls[0][1]).toEqual({ scope: "notify", code: 503 });
