@@ -1,5 +1,5 @@
-import { expect, test } from "@playwright/test";
-import { anonClient, OWNER } from "./helpers";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { anonClient, loginAsOwner, OWNER } from "./helpers";
 import { isLocalSupabaseUrl, resolveNextEnv } from "./env-guard";
 
 // Никаких внешних уведомлений. В локальном браузере вместо счётчика только список вызовов.
@@ -15,6 +15,31 @@ const cases = [
 ] as const;
 
 test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+// Удерживаем первый запрос до повторного касания. Затем пропускаем его на
+// настоящий локальный сервер, чтобы проверить и ответ, и число записей в базе.
+async function submitTwice(page: Page, submit: Locator) {
+  const gate = Promise.withResolvers<void>();
+  const address = page.url();
+  let posts = 0;
+  await page.route(address, async route => {
+    if (route.request().method() === "POST") {
+      posts++;
+      await gate.promise;
+    }
+    await route.continue();
+  });
+  try {
+    await submit.tap();
+    await expect.poll(() => posts).toBe(1);
+    await expect(submit).toBeDisabled();
+    // У обычного tap есть автодожидание доступности кнопки.
+    await submit.tap({ force: true });
+  } finally {
+    gate.resolve();
+  }
+  return () => posts;
+}
 
 for (const form of cases) {
   for (const consent of ["all", "necessary"] as const) {
@@ -68,9 +93,11 @@ for (const form of cases) {
         await expect(check).toBeFocused();
         expect(await check.evaluate((el: HTMLInputElement) => el.validity.valueMissing)).toBe(true);
         await check.check();
-        await submit.click();
+        const posts = consent === "necessary" ? await submitTwice(page, submit) : undefined;
+        if (!posts) await submit.click();
         const confirmation = /Заявка (принята|отправлена)|Предложение отправлено|Запрос отправлен|Сообщим, если|Вы подписаны/;
         await expect(page.getByRole("status").filter({ hasText: confirmation })).toBeFocused();
+        if (posts) expect(posts()).toBe(1);
         const calls = () => page.evaluate(() => JSON.parse(sessionStorage.getItem("test-goals") ?? "[]"));
         await expect.poll(calls).toEqual(consent === "all" && counter ? [[counter, "reachGoal", form.goal]] : []);
         if (form.id === "news") {
@@ -86,6 +113,19 @@ for (const form of cases) {
           if (form.id === "cart") expect(rows?.[0].items_snapshot).toMatchObject([{ slug: item?.slug }]);
           if ("button" in form) expect(rows?.[0].item_id).toBe(item?.id);
           if (form.id === "offer") expect(Number(rows?.[0].offer_amount)).toBe(65000);
+        }
+        if (consent === "necessary") {
+          await loginAsOwner(page);
+          if (form.id === "news") {
+            await page.goto(`/admin/subscribers?q=${encodeURIComponent(email)}`);
+            await expect(page.locator("tr[data-subscriber]", { hasText: email })).toHaveCount(1);
+          } else {
+            await page.goto(`/admin/inquiries?type=${form.type}`);
+            const card = page.locator("[data-inquiry]", { hasText: key });
+            await expect(card).toHaveCount(1);
+            await expect(card).toContainText("button" in form ? "+70000000000" : email);
+            if (item) await expect(card.locator(`a[href="/item/${item.slug}"]`).first()).toBeVisible();
+          }
         }
       } finally {
         if (form.id === "waitlist" && item) {
