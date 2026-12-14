@@ -2,7 +2,7 @@
 -- фабрик; приватные заметки — только админу; search_marks не падает на мусорном вводе.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(22);
+select plan(24);
 
 insert into makers (id, slug, name_ru, reference_status, country_code, name_original)
 values
@@ -118,6 +118,15 @@ select is(
 select ok(
   'book' = any(enum_range(null::public.mark_image_source)::text[]),
   'mark_image_source: есть вид «book» (рисунок из книги)'
+);
+
+select ok(
+  'museum' = any(enum_range(null::public.mark_image_source)::text[]),
+  'mark_image_source: есть вид «museum»'
+);
+select ok(
+  'tradition' = any(enum_range(null::public.maker_kind)::text[]),
+  'maker_kind: есть вид «tradition»'
 );
 
 select * from finish();
