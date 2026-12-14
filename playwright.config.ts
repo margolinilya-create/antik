@@ -23,7 +23,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: 0,
-  workers: 2,
+  // Общий владелец в локальном Supabase. Проверка выхода завершает все его
+  // сеансы и при параллельном запуске прерывает проверку заявок в админке.
+  workers: 1,
   reporter: [["list"]],
   expect: {
     // Tolerate tiny rendering diffs (antialiasing) in visual snapshots.
