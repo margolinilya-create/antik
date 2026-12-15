@@ -1,8 +1,26 @@
 import { expect, test } from "@playwright/test";
-import { VIEWER, anonClient, localStorageObjectUrl, loginAsOwner } from "./helpers";
+import { OWNER, VIEWER, anonClient, localStorageObjectUrl, loginAsOwner } from "./helpers";
 
 // Тесты меняют данные локальной БД и возвращают их обратно — строго по очереди.
 test.describe.configure({ mode: "serial" });
+
+test("вход с телефона возвращает к исходному фильтру заявок", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  const target = "/admin/inquiries?status=new";
+  await page.goto(target);
+  await expect(page.getByRole("link", { name: "На сайт" })).toHaveAttribute("href", "/");
+  const submit = page.getByRole("button", { name: "Войти", exact: true });
+  await expect(submit).toBeInViewport({ ratio: 1 });
+  await page.getByLabel("Электронная почта").fill(OWNER.email);
+  const password = page.getByLabel("Пароль", { exact: true });
+  await password.fill(OWNER.password);
+  await page.getByRole("button", { name: "Показать пароль" }).click();
+  await expect(password).toHaveAttribute("type", "text");
+  await page.getByRole("button", { name: "Скрыть пароль" }).click();
+  await expect(password).toHaveAttribute("type", "password");
+  await submit.click();
+  await expect(page).toHaveURL(target);
+});
 
 test("владелец входит: дашборд и меню админки", async ({ page }) => {
   await loginAsOwner(page);

@@ -46,6 +46,26 @@ afterEach(() => {
   host.remove();
 });
 
+it("показ пароля не отправляет форму, а при отправке пароль снова скрыт", async () => {
+  act(() => root.render(createElement(LoginForm)));
+  const password = host.querySelector<HTMLInputElement>("#login-password")!;
+  const toggle = host.querySelector<HTMLButtonElement>('[aria-controls="login-password"]')!;
+  expect(password.type).toBe("password");
+  expect(password.autocomplete).toBe("current-password");
+  expect(toggle.getAttribute("aria-label")).toBe("Показать пароль");
+  password.value = "secret";
+  act(() => toggle.click());
+  expect(password.type).toBe("text");
+  expect(password.value).toBe("secret");
+  expect(toggle.getAttribute("aria-label")).toBe("Скрыть пароль");
+  expect(signInWithPassword).not.toHaveBeenCalled();
+
+  signInWithPassword.mockResolvedValue({ error: apiError(400, "invalid_credentials") });
+  await submit();
+  expect(password.type).toBe("password");
+  expect(signInWithPassword).toHaveBeenCalledWith({ email: "owner@reliqua.test", password: "secret" });
+});
+
 describe("LoginForm — настоящая причина отказа", () => {
   it("неверные email или пароль (400 invalid_credentials)", async () => {
     signInWithPassword.mockResolvedValue({ data: {}, error: apiError(400, "invalid_credentials") });
