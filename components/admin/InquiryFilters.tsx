@@ -121,7 +121,7 @@ export function InquiryFilters({
           <form action={searchInquiries} role="search" key={params.search ?? ""}>
             <HiddenFilters params={params} />
             <button type="submit" aria-label="Искать"><Search size={18} /></button>
-            <input name="query" type="search" placeholder="Найти заявку" aria-label="Найти заявку" maxLength={160}
+            <input name="query" type="search" placeholder="Номер, имя или контакт" aria-label="Найти заявку" maxLength={160}
               autoComplete="off" defaultValue={query ?? ""} />
             {search && <Link href={inboxHref({ ...params, search: undefined })} aria-label="Очистить поиск"><X size={16} /></Link>}
           </form>

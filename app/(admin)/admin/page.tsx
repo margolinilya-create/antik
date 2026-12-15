@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight, MessageCircle, Plus, Search } from "lucide-react";
 import { ItemThumbnail } from "@/components/admin/ItemThumbnail";
 import { getDashboardCounts, listAdminItems } from "@/lib/queries/admin";
-import { getAdminTasks, getRecentInquiries } from "@/lib/queries/admin-overview";
+import { getAdminTasks, getOpenInquiries } from "@/lib/queries/admin-overview";
 import { INQUIRY_STATUS_LABEL, INQUIRY_TYPE_LABEL } from "@/lib/admin/labels";
 import { editItemPath } from "@/lib/admin/catalog";
 import { adminPageGuard } from "@/lib/supabase/auth";
@@ -11,6 +11,7 @@ import { adminPageGuard } from "@/lib/supabase/auth";
 export const metadata: Metadata = { title: { absolute: "Обзор — админка RELIQUA" } };
 export const dynamic = "force-dynamic";
 const tasks = [
+  ["Связаться с интересантами", "/admin/interests?view=due"],
   ["Предметы без фото", "/admin/items?task=photo"],
   ["Не указаны размеры", "/admin/items?task=size"],
   ["Марки без отдельного фото", "/admin/marks?photo=missing"],
@@ -24,7 +25,7 @@ const time = new Intl.DateTimeFormat("ru-RU", { ...msk, hour: "2-digit", minute:
 export default async function AdminDashboard() {
   if (!(await adminPageGuard())) return null;
   const [{ byStatus, newInquiries }, counts, recent, { rows: items }] = await Promise.all([
-    getDashboardCounts(), getAdminTasks(), getRecentInquiries(), listAdminItems({ limit: 6 }),
+    getDashboardCounts(), getAdminTasks(), getOpenInquiries(), listAdminItems({ limit: 6 }),
   ]);
   const total = Object.values(byStatus).reduce((a, b) => a + b, 0);
   const now = new Date();
@@ -50,24 +51,28 @@ export default async function AdminDashboard() {
       <div className="admin-overview-columns">
         <section>
           <div className="admin-section-heading">
-            <h2>Последние заявки</h2>
+            <h2>Открытые заявки</h2>
             <Link href="/admin/inquiries">Все<span> заявки</span><ArrowRight /></Link>
           </div>
           {recent.map((r) => {
             const created = new Date(r.created_at);
             return (
               <Link className="admin-recent" href={`/admin/inquiries?id=${r.id}`} key={r.id} prefetch={false}>
-                <ItemThumbnail file={r.image} sizes="54px" />
+                {r.image ? <ItemThumbnail file={r.image} sizes="54px" /> : (
+                  <span className="admin-thumb inquiry-symbol" aria-hidden="true">
+                    {r.type === "sourcing" ? <Search size={21} /> : <MessageCircle size={21} />}
+                  </span>
+                )}
                 <span className="admin-recent-name">
                   <strong>{r.customer_name}</strong>
-                  <small>{INQUIRY_TYPE_LABEL[r.type]}</small>
+                  <small><span className="inquiry-number">№ {r.inquiry_no}</span> · {INQUIRY_TYPE_LABEL[r.type]}</small>
                 </span>
                 <span className="admin-state" data-state={r.status}>{INQUIRY_STATUS_LABEL[r.status]}</span>
                 <time dateTime={r.created_at}>{day.format(created) === day.format(now) ? time.format(created) : shortDate.format(created)}</time>
               </Link>
             );
           })}
-          {!recent.length && <p className="admin-empty">Когда поступят заявки, они появятся здесь.</p>}
+          {!recent.length && <p className="admin-empty">Все заявки разобраны.</p>}
         </section>
         <section>
           <div className="admin-section-heading"><h2>Требуют внимания</h2></div>

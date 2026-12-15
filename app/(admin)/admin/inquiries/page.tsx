@@ -85,7 +85,7 @@ export default async function AdminInquiriesPage({
               <time dateTime={q.created_at} title={formatDateTimeMsk(q.created_at) + " МСК"}>
                 {day === today ? clock.format(new Date(q.created_at)) : day === yesterday ? "Вчера" : shortDate.format(new Date(q.created_at))}
               </time>
-              <span>{INQUIRY_TYPE_LABEL[q.type as InquiryType]}</span>
+              <span>{q.inquiry_no && <span className="inquiry-number">№ {q.inquiry_no} · </span>}{INQUIRY_TYPE_LABEL[q.type as InquiryType]}</span>
               <span className="iq-dot" data-status={q.status} title={INQUIRY_STATUS_LABEL[q.status as InquiryStatus]}>
                 <span className="sr-only">{INQUIRY_STATUS_LABEL[q.status as InquiryStatus]}</span>
               </span>

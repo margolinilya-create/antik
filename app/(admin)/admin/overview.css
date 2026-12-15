@@ -77,3 +77,9 @@
   .admin-shelf { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .admin-totals { gap: 12px; }
 }
+
+.admin-recent .inquiry-symbol svg { color: var(--admin-green); stroke-width: 1.65; }
+.inquiry-number { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.admin-recent-name { min-width: 0; overflow-wrap: anywhere; }
+.admin-recent-name small { line-height: 1.36; }
+.admin-overview .admin-task { min-height: 56px; }

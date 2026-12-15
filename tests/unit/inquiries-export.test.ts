@@ -16,7 +16,7 @@ import { inquiriesCsv } from "@/lib/admin/inquiry-csv";
 import type { AdminInquiry } from "@/lib/queries/admin";
 
 const inquiry = (over: Partial<AdminInquiry> = {}): AdminInquiry => ({
-  id: "q1", item_id: null, type: "offer", status: "new", customer_name: "Анна",
+  id: "q1", inquiry_no: 127, item_id: null, type: "offer", status: "new", customer_name: "Анна",
   phone: "+70000000000", email: "anna@example.com", telegram: null, message_ru: "Добрый день",
   offer_amount: 1000, admin_note: null, total_estimate: 5000,
   items_snapshot: [{ item_id: null, slug: "vaza", title: "Ваза", price: 5000 }],
@@ -37,11 +37,12 @@ describe("inquiriesCsv", () => {
     const csv = inquiriesCsv([inquiry()]);
     const [header, row] = csv.slice(1).split("\r\n");
     expect(header).toBe(
-      "Дата;Тип;Статус;Имя;Телефон;Email;Telegram;Предметы;Сообщение;Предложение покупателя, ₽;Источник визита;Форма;Заметка",
+      "Дата;Тип;Статус;Имя;Телефон;Email;Telegram;Предметы;Сообщение;Предложение покупателя, ₽;Источник визита;Форма;Заметка;Номер заявки",
     );
     expect(row).toContain("06.12.2026, 13:00:00;Предложение;Новая;Анна;'+70000000000;anna@example.com");
     expect(row).toContain("Кресло, Ваза");
     expect(row).toContain(";1000;");
+    expect(row.endsWith(";127")).toBe(true);
     expect(row).not.toContain("5000");
   });
 });

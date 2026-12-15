@@ -302,6 +302,9 @@ export function ItemForm({
             </div>
             {item && (
               <>
+                <Link className="editor-inquiries" href={"/admin/interests?item=" + item.id} prefetch={false}>
+                  Интересанты по предмету<ChevronRight size={17} aria-hidden />
+                </Link>
                 <Link className="editor-inquiries" href={`/admin/inquiries?item=${item.id}`} prefetch={false}>
                   Заявки по предмету<ChevronRight size={17} aria-hidden />
                 </Link>

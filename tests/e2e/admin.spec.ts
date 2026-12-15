@@ -7,7 +7,7 @@ test.describe.configure({ mode: "serial" });
 test("владелец входит: дашборд и меню админки", async ({ page }) => {
   await loginAsOwner(page);
   await expect(page.getByRole("heading", { name: "Обзор" })).toBeVisible();
-  for (const name of ["Предметы", "Заявки", "Справочники"]) {
+  for (const name of ["Предметы", "Заявки", "Интересанты", "Справочники"]) {
     await expect(page.getByRole("link", { name }).first()).toBeVisible();
   }
 });
@@ -87,7 +87,8 @@ test("телефон 390 px: страница не прокручивается 
   const more = page.getByRole("navigation", { name: "Основное меню" }).getByRole("button", { name: "Ещё", exact: true });
   await more.click();
   const dialog = page.getByRole("dialog", { name: "Все разделы" });
-  await expect(dialog.getByRole("link")).toHaveCount(9);
+  await expect(dialog.getByRole("link")).toHaveCount(10);
+  await expect(dialog.getByRole("link", { name: "Интересанты" })).toHaveAttribute("href", "/admin/interests");
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(more).toBeFocused();

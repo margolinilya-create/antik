@@ -65,6 +65,9 @@ export function InquiryCard({
   q, linkedItemsFailed, listHref = "/admin/inquiries", selfHref = "/admin/inquiries?id=" + q.id,
 }: { q: AdminInquiry; linkedItemsFailed: boolean; listHref?: string; selfHref?: string }) {
   const source = inquirySourceLabel(q.source);
+  const interest = new URLSearchParams({ add: "1", inquiry: q.id });
+  const interestItem = q.item_id ?? (q.linked_items.length === 1 ? q.linked_items[0].id : null);
+  if (interestItem) interest.set("item", interestItem);
   const attribution = describeAttribution(q.attribution);
   const snapshot = q.items_snapshot;
   const currencies = new Set(snapshot?.filter((item) => item.price != null).map((item) => item.currency));
@@ -80,7 +83,13 @@ export function InquiryCard({
       </div>
       <div className="iq-body">
         <div className="iq-person">
-          <h2>{q.customer_name}</h2>
+          <div>
+            {q.inquiry_no && <p className="iq-number">Заявка № {q.inquiry_no}</p>}
+            <h2>{q.customer_name}</h2>
+            <Link prefetch={false} href={"/admin/interests?" + interest} className="iq-interest">
+              Добавить в интересанты
+            </Link>
+          </div>
           <InquiryContacts phone={q.phone} email={q.email} telegram={q.telegram} />
         </div>
 

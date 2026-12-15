@@ -268,6 +268,7 @@ export interface LinkedItem {
 
 export interface AdminInquiry {
   id: string;
+  inquiry_no?: number;
   item_id: string | null;
   type: string;
   status: string;
@@ -341,7 +342,7 @@ export interface InquiryFilters {
   page?: number;
 }
 
-const INQUIRY_COLUMNS = `id, item_id, type, status, customer_name, phone, email, telegram,
+const INQUIRY_COLUMNS = `id, inquiry_no, item_id, type, status, customer_name, phone, email, telegram,
   message_ru, offer_amount, admin_note, total_estimate, items_snapshot,
   source, attribution, created_at, updated_at, item:items(title_ru, slug)`;
 

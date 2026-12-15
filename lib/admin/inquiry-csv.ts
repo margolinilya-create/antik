@@ -7,7 +7,7 @@ import type { InquiryStatus, InquiryType } from "@/types/database";
 
 const HEADER = [
   "Дата", "Тип", "Статус", "Имя", "Телефон", "Email", "Telegram", "Предметы", "Сообщение",
-  "Предложение покупателя, ₽", "Источник визита", "Форма", "Заметка",
+  "Предложение покупателя, ₽", "Источник визита", "Форма", "Заметка", "Номер заявки",
 ];
 
 /**
@@ -31,6 +31,7 @@ export function inquiriesCsv(rows: AdminInquiry[]): string {
       describeAttribution(q.attribution),
       q.source,
       q.admin_note,
+      q.inquiry_no ?? null,
     ]),
   );
 }

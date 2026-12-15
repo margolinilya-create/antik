@@ -245,6 +245,7 @@ export async function deleteDraftItem(id: string, version: string): Promise<Acti
   const { error, count } = await supabase.from("items").delete({ count: "exact" })
     .eq("id", id).eq("status", "draft").is("published_at", null).eq("updated_at", version);
   if (error) {
+    if (error.code === "23503") return { error: "У черновика остались связанные записи. Проверьте интересантов по предмету." };
     if (unexpected(error)) logError("deleteDraftItem failed", { scope: "deleteDraftItem", code: errorCode(error) });
     return { error: "Не удалось удалить черновик" };
   }

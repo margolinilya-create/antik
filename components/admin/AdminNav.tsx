@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Link, { useLinkStatus } from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import {
-  BookOpen, Inbox, Landmark, LayoutGrid, LibraryBig, ListTree, Menu, Newspaper,
+  BookOpen, ContactRound, Inbox, Landmark, LayoutGrid, LibraryBig, ListTree, Menu, Newspaper,
   PackageOpen, Plus, ScanText, Stamp, Star, UsersRound, X, type LucideIcon,
 } from "lucide-react";
 
@@ -14,7 +14,7 @@ const items: Destination = ["/admin/items", "Предметы", PackageOpen];
 const inquiries: Destination = ["/admin/inquiries", "Заявки", Inbox];
 const groups: [string, Destination[]][] = [
   ["Галерея", [items, ["/admin/taxonomy", "Справочники", ListTree], ["/admin/factories", "Фабрики", Landmark]]],
-  ["Клиенты", [inquiries, ["/admin/subscribers", "Подписчики", UsersRound], ["/admin/testimonials", "Отзывы", Star]]],
+  ["Клиенты", [inquiries, ["/admin/interests", "Интересанты", ContactRound], ["/admin/subscribers", "Подписчики", UsersRound], ["/admin/testimonials", "Отзывы", Star]]],
   ["Энциклопедия", [
     ["/admin/marks", "Марки и клейма", Stamp], ["/admin/clues", "Надписи", ScanText],
     ["/admin/glossary", "Словарь", BookOpen], ["/admin/sources", "Источники", LibraryBig],

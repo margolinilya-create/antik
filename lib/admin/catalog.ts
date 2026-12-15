@@ -33,12 +33,12 @@ export function parseCatalogFilters(params: Record<string, string | string[] | u
   };
 }
 
-// Ссылку возврата можно получить извне. Допускаются только три списка, без переходов на другие хосты.
+// Ссылку возврата можно получить извне. Допускаются только списки админки, без переходов на другие хосты.
 export function adminReturnPath(value: string | null): string | null {
-  if (!value || value.length > 2400 || !/^\/admin(?:\/(?:items|inquiries))?(?:[?#]|$)/.test(value)) return null;
+  if (!value || value.length > 2400 || !/^\/admin(?:\/(?:items|inquiries|interests))?(?:[?#]|$)/.test(value)) return null;
   try {
     const url = new URL(value, "https://admin.invalid");
-    if (!["/admin", "/admin/items", "/admin/inquiries"].includes(url.pathname)) return null;
+    if (!["/admin", "/admin/items", "/admin/inquiries", "/admin/interests"].includes(url.pathname)) return null;
     return url.pathname + url.search + url.hash;
   } catch {
     return null;

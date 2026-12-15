@@ -184,3 +184,7 @@
 @media (max-height: 500px) and (max-width: 959px) {
   .iq-actions { position: static; padding: 8px 0; border: 0; background: none; width: 100% }
 }
+
+.iq-number { font-size: .8rem; color: var(--iq-muted); margin-bottom: 5px; font-variant-numeric: tabular-nums; }
+.iq-interest { display: inline-flex; align-items: center; min-height: 38px; color: var(--admin-green); font-size: .835rem; font-weight: 610; }
+.iq-interest:hover { text-decoration: underline; text-underline-offset: 3px; }
