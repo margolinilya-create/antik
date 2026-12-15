@@ -1,0 +1,50 @@
+name: Проверка доступности RELIQUA
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/availability.yml']
+
+permissions: {}
+
+jobs:
+  public-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: HTTPS, каталог, карточка, фотография и вход
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'JS'
+          const origin = "https://reliqua.ru";
+          async function check(path, status=200) {
+            const url = new URL(path, origin);
+            if (url.origin !== origin && url.origin !== "https://www.reliqua.ru") throw Error("Unexpected origin");
+            const response = await fetch(url, {redirect:"manual",signal:AbortSignal.timeout(14000)});
+            if (response.status !== status) throw Error(url.pathname.split("/")[1]+": HTTP "+response.status);
+            return response;
+          }
+          async function probe() {
+            const www = await check("https://www.reliqua.ru/catalog", 308);
+            if (www.headers.get("location") !== origin + "/catalog") throw Error("www redirect");
+            await check("/");
+            await check("/login");
+            await check("/sitemap.xml");
+            const catalog = await (await check("/catalog")).text();
+            const link = catalog.match(/href="(\/item\/[a-zA-Z0-9_-]+)"/)?.[1];
+            if (!link) throw Error("Empty catalog");
+            const item = await (await check(link)).text();
+            const path = item.match(/\/media\/w\d+\/[a-zA-Z0-9_./-]+/)?.[0];
+            if (!path || !item.includes('"Product"')) throw Error("Missing image or Product");
+            const photo = await check(path);
+            if (!photo.headers.get("content-type")?.startsWith("image/") || (await photo.arrayBuffer()).byteLength < 100)
+              throw Error("Image unavailable");
+          }
+          probe().catch(async () => {
+            await new Promise(resolve => setTimeout(resolve,15000));
+            await probe();
+          }).catch(e => { console.error(e.message); process.exitCode = 1; });
+          JS
