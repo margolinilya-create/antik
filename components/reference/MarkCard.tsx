@@ -3,6 +3,7 @@ import Link from "next/link";
 import { imageUrl } from "@/lib/supabase/storage";
 import { formatYears } from "@/lib/reference/years";
 import type { MarkSummary } from "@/lib/reference/types";
+import { markGuide } from "@/lib/reference/guide";
 
 /**
  * Карточка марки: фото целиком (object-contain на паспарту, §2.3), без фото — надпись марки.
@@ -10,6 +11,7 @@ import type { MarkSummary } from "@/lib/reference/types";
  */
 export function MarkCard({ mark, compact = false }: { mark: MarkSummary; compact?: boolean }) {
   const years = formatYears(mark.year_from, mark.year_to, { periodText: mark.period_text });
+  const guide = markGuide(mark.image_path);
   return (
     <div className={`group relative min-w-0 ${compact ? "flex items-center gap-4" : ""}`}>
       <div
@@ -20,7 +22,7 @@ export function MarkCard({ mark, compact = false }: { mark: MarkSummary; compact
         {mark.image_path ? (
           <Image
             src={imageUrl(mark.image_path, { width: compact ? 200 : 500 })}
-            alt={`Марка ${mark.maker_name_ru}: ${mark.name_ru}`}
+            alt={`${guide?.label ?? "Марка"} · ${mark.maker_name_ru} · ${mark.name_ru}`}
             fill
             sizes={compact ? "80px" : "(max-width: 768px) 50vw, 280px"}
             className="object-contain p-3"
@@ -45,7 +47,9 @@ export function MarkCard({ mark, compact = false }: { mark: MarkSummary; compact
             {mark.name_ru}
           </Link>
         </h3>
-        <p className="mt-1 text-[0.8125rem] leading-5 text-muted [overflow-wrap:anywhere]">{years}</p>
+        <p className="mt-1 text-[0.8125rem] leading-5 text-muted [overflow-wrap:anywhere]">
+          {years}{guide && <span className="block text-xs text-accent">{guide.label}</span>}
+        </p>
       </div>
     </div>
   );

@@ -164,7 +164,22 @@ describe("JSON-LD справочника", () => {
     expect(ld.citation).toEqual(["https://museum.example/mark"]);
   });
 
-  it("ImageObject — только для Commons", () => {
+  it("редакционная подсказка получает подпись с оговоркой и ссылкой на источник", () => {
+    const guide = {
+      ...commons, source: "own_upload" as const, alt_ru: "По описанию · Буквы",
+      storage_path: "marks/00000000-0000-4000-8000-000000000000/reliqua-reading-123abc456def.png",
+    };
+    const ld = buildImageObjectJsonLd(guide);
+    expect(ld).toMatchObject({
+      "@type": "ImageObject", creator: { "@type": "Organization", name: "RELIQUA" },
+      description: expect.stringContaining("не подтверждён"), citation: commons.source_page_url,
+      caption: guide.alt_ru,
+    });
+    expect(ld).not.toHaveProperty("license");
+    expect(buildImageObjectJsonLd({ ...guide, source_page_url: "javascript:alert()" })).not.toHaveProperty("citation");
+  });
+
+  it("ImageObject — с атрибуцией для Commons, без изменений для своих фото", () => {
     expect(buildImageObjectJsonLd({ ...commons, source: "own_upload" })).toBeNull();
     const ld = buildImageObjectJsonLd(commons) as Record<string, unknown>;
     expect(ld.contentUrl).toBe("https://site.test/media/w1200/marks/x/1.webp");

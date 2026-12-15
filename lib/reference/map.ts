@@ -1,5 +1,6 @@
 import type { MarkImage, MarkSummary, Source } from "./types";
 import { isMarkType } from "./vocab";
+import { markGuide } from "./guide";
 
 // Разбор строк PostgREST справочника. Строки приходят как unknown: связанная запись может
 // быть null (скрыта RLS), поля — отсутствовать; разбор не падает и не пропускает мусор.
@@ -72,22 +73,25 @@ function toImage(r: Row, source: MarkImage["source"]): MarkImage | null {
 }
 
 /**
- * Фото марки: свои (загруженные и с предметов галереи) — раньше Commons и рисунков из книг. Дубли путей убраны;
- * при дубле остаётся строка `mark_images` — у неё автор и лицензия.
+ * Сначала фото галереи, затем внешние источники (музеи, Commons, книги), потом схемы и подсказки.
+ * При совпадении путей остаётся строка `mark_images` — у неё автор и лицензия.
  */
 export function mapMarkImages(markImages: unknown, itemPhotos: unknown): MarkImage[] {
   const seen = new Set<string>();
   const own: MarkImage[] = [];
   const external: MarkImage[] = [];
+  const guides: MarkImage[] = [];
   const add = (img: MarkImage | null) => {
     if (!img || seen.has(img.storage_path)) return;
     seen.add(img.storage_path);
-    (img.source === "commons" || img.source === "book" || img.source === "museum" ? external : own).push(img);
+    if (img.source === "own_upload" && markGuide(img.storage_path)) guides.push(img);
+    else if (img.source === "commons" || img.source === "book" || img.source === "museum") external.push(img);
+    else own.push(img);
   };
   const markSource = (s: unknown) => (s === "commons" || s === "book" || s === "museum" ? s : "own_upload");
   for (const r of rows(markImages)) add(toImage(r, markSource(r.source)));
   for (const r of rows(itemPhotos)) add(toImage(r, "item"));
-  return [...own, ...external];
+  return [...own, ...external, ...guides];
 }
 
 /** Предыдущая и следующая марка фабрики: по году начала (без года — в конце), затем по названию. */
@@ -119,7 +123,9 @@ export function toMarkSummary(input: unknown): MarkSummary | null {
   if (!slug || !maker || !makerSlug) return null;
   const firstImage = rows(r.images)
     .filter((i) => str(i.storage_path))
-    .sort((a, b) => (num(a.sort_order) ?? 0) - (num(b.sort_order) ?? 0))[0];
+    .sort((a, b) =>
+      Number(!!markGuide(str(a.storage_path))) - Number(!!markGuide(str(b.storage_path))) ||
+      (num(a.sort_order) ?? 0) - (num(b.sort_order) ?? 0))[0];
   return {
     slug,
     maker_slug: makerSlug,
