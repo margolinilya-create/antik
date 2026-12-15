@@ -5,7 +5,7 @@
 сделка ведётся вручную, онлайн-оплаты нет.
 
 Next.js 16 (App Router, TypeScript) · React 19 · Supabase (Postgres/Auth/Storage)
-· Tailwind CSS 4 · Vercel.
+· Tailwind CSS 4 · [REG.RU](docs/plans/2026-12-16-reg-ru.md).
 
 ## Рабочий проект в Codex
 

@@ -108,7 +108,7 @@ JSON-LD формируются из общего массива. Оферта и
 | Rate limit | Upstash Redis + Ratelimit | опционально |
 | Юнит-тесты | Vitest + jsdom | 4.x |
 | E2E / визуальные | Playwright + axe-core | 1.61 |
-| Хостинг | Vercel | — |
+| Хостинг | REG.RU, Nginx и Next.js, собственный Supabase | [Выпуск и проверка](docs/plans/2026-12-16-reg-ru.md) |
 | Пакетный менеджер | pnpm | — |
 
 ## 4. Структура
@@ -1052,9 +1052,13 @@ SQL-запросом (MCP), триггер действует и там.
 
 ## 11. Переменные окружения
 
-Обязательные: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
-`SUPABASE_SERVICE_ROLE_KEY` (только сервер), `NEXT_PUBLIC_SITE_URL`,
-`REVALIDATE_SECRET`.
+На REG.RU для витрины задаём `NEXT_PUBLIC_SUPABASE_URL` и `NEXT_PUBLIC_SITE_URL`
+равными `https://reliqua.ru`, а `NEXT_PUBLIC_SUPABASE_ANON_KEY` берём из новой установки.
+В сборку не включаем прежний `.env.production`. Секреты `SUPABASE_SERVICE_ROLE_KEY`
+и `REVALIDATE_SECRET` допустимы только на сервере для функций, которым они нужны.
+Для совместимости с текущей проверкой в `lib/indexnow.ts` только рабочему выпуску
+задан `VERCEL_ENV=production`. Это условие включения IndexNow. Локальную разработку
+и E2E по-прежнему изолируем от обеих площадок.
 
 Опциональные (без них фича молча выключена): `TELEGRAM_BOT_TOKEN`,
 `TELEGRAM_CHAT_ID`, `NEXT_PUBLIC_YANDEX_METRICA_ID`, `NEXT_PUBLIC_GA_ID`,
@@ -1063,7 +1067,7 @@ SQL-запросом (MCP), триггер действует и там.
 `UPSTASH_REDIS_REST_TOKEN`, `INDEXNOW_KEY` (ключ публичный по протоколу IndexNow; без него
 пинг выключен).
 
-В `.env.production` лежит `NEXT_PUBLIC_YANDEX_METRICA_ID=114910294`. Выключатель
+В `.env.production` прежней площадки лежит `NEXT_PUBLIC_YANDEX_METRICA_ID=114910294`. Выключатель
 `NEXT_PUBLIC_ANALYTICS_OFF=1` (Метрика, GA и cookie источника визита не работают нигде,
 `analyticsAllowed`) снят 2026-12-07 по решению владельца, когда политика конфиденциальности
 описала аналитику (§2.5); вернуть строку — значит снова выключить аналитику целиком;
