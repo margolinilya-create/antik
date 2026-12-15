@@ -4,7 +4,7 @@
 версий. Начните с карты задач в `AGENTS.md` и читайте разделы по теме. Порядок обновления — см.
 [«Регламент работы с этим файлом»](#регламент-работы-с-этим-файлом).
 
-Текущая версия: **0.32.1** (2026-12-15).
+Текущая версия: **0.32.2** (2026-12-15).
 
 Текущее состояние и следующий шаг — [docs/WORKSTATE.md](docs/WORKSTATE.md).
 Настройка Codex — [docs/CODEX.md](docs/CODEX.md); состав восстановления данных —
@@ -147,7 +147,7 @@ app/
     error.tsx            экран «Не удалось загрузить данные» при сбое чтения из БД (меню остаётся) — §10
     not-found.tsx [...missing]/  404 админки внутри её layout (меню остаётся) — §10
     layout.tsx           гейт роли (`getAdminGate`): без роли — «нет доступа», сбой — «Не удалось загрузить»
-  (auth)/login/          вход владельца
+  (auth)/login/          вход сотрудников, показ пароля, возврат через safeNextPath
   (auth)/layout.tsx      страж счётчиков (AnalyticsGuard) для /login
   api/revalidate/        on-demand ISR по Supabase DB-webhook (секрет в x-revalidate-secret)
   robots.txt/route.ts    robots.txt (текст собирает lib/seo/robots.ts)
@@ -175,7 +175,7 @@ components/
   journal/   JournalCard, JournalRow, JournalCover
   reference/ MarkCard, MarkTimeline, TimelineChart, MarkFacts, MarkGallery (увеличение и атрибуция),
              ConfidenceBadge, SourcesList, MarkFinder (GET-форма определителя)
-  admin/     AnalyticsGuard (счётчики витрины не пишут админку и вход),
+  admin/     AdminWordmark (общий знак входа и админки), AnalyticsGuard (счётчики витрины не пишут админку и вход),
              ItemForm, InterestDesk, ImageUploader, TaxonomyEditor, AddTermForm,
              TestimonialEditor, AddTestimonialForm,
              InquiryStatusSelect, InquiryNote, StatusBadge,
@@ -1316,6 +1316,12 @@ E2E-фикстуры не привязаны к демо-слагам из `seed
 
 Версии проставлены ретроспективно по вехам разработки и не соответствуют
 git-тегам. Номер в `package.json` совпадает с последней записью здесь.
+
+### [0.32.2] — 2026-12-15 · локально на основе 48c4665
+У формы входа и админки общий фирменный знак. Картина с главной адаптируется
+к размеру окна. Добавлены ссылка «На сайт» и показ пароля с автоматическим
+скрытием при отправке. Добавлены проверки переключателя и возврата после входа
+к выбранному фильтру заявок. Публикация ожидает согласования.
 
 ### [0.32.1] — 2026-12-15 · выпуск 35d1274
 Обновлённая админка с номерами заявок и интересантами опубликована через PR №1.

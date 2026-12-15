@@ -1,10 +1,12 @@
 "use client";
 
+import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/env";
 import { safeNextPath } from "@/lib/safe-next-path";
+import styles from "./login.module.css";
 
 const WRONG_CREDENTIALS = "Неверный email или пароль.";
 const RATE_LIMITED = "Слишком много попыток входа. Подождите минуту и попробуйте снова.";
@@ -22,6 +24,8 @@ function loginErrorMessage(error: { status?: number; code?: string }): string {
 }
 
 export function LoginForm() {
+  const [visible, setVisible] = useState(false);
+  const VisibilityIcon = visible ? EyeOff : Eye;
   const router = useRouter();
   const params = useSearchParams();
   const next = safeNextPath(params.get("next"));
@@ -30,11 +34,13 @@ export function LoginForm() {
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (pending) return;
     setError(null);
     if (!isSupabaseConfigured) {
       setError("Сервер не настроен. Подключите Supabase.");
       return;
     }
+    setVisible(false);
     setPending(true);
     const form = new FormData(e.currentTarget);
     let failure: { status?: number; code?: string } | null;
@@ -59,40 +65,57 @@ export function LoginForm() {
     router.refresh();
   }
 
-  const input =
-    "w-full rounded-md border border-stone-300 px-3 py-2 text-sm outline-none focus:border-stone-500";
-
   return (
-    <form onSubmit={onSubmit} className="mt-5 space-y-3">
+    <form onSubmit={onSubmit} className="mt-8 grid gap-5">
       <div>
-        <label htmlFor="login-email" className="mb-1 block text-sm text-stone-600">
-          Email
-        </label>
-        <input id="login-email" name="email" type="email" required className={input} autoComplete="username" />
-      </div>
-      <div>
-        <label htmlFor="login-password" className="mb-1 block text-sm text-stone-600">
-          Пароль
+        <label htmlFor="login-email" className="mb-2 block text-sm font-semibold">
+          Электронная почта
         </label>
         <input
-          id="login-password"
-          name="password"
-          type="password"
+          id="login-email"
+          name="email"
+          type="email"
           required
-          className={input}
-          autoComplete="current-password"
+          className={styles.input}
+          autoComplete="username"
+          autoCapitalize="none"
+          spellCheck={false}
         />
       </div>
+      <div>
+        <label htmlFor="login-password" className="mb-2 block text-sm font-semibold">
+          Пароль
+        </label>
+        <div className="relative">
+          <input
+            id="login-password"
+            name="password"
+            type={visible ? "text" : "password"}
+            required
+            className={styles.input}
+            autoComplete="current-password"
+            autoCorrect="off"
+            autoCapitalize="none"
+            spellCheck={false}
+          />
+          <button
+            type="button"
+            className={styles.reveal}
+            aria-label={visible ? "Скрыть пароль" : "Показать пароль"}
+            aria-controls="login-password"
+            disabled={pending}
+            onClick={() => setVisible(!visible)}
+          >
+            <VisibilityIcon size={20} strokeWidth={1.6} aria-hidden />
+          </button>
+        </div>
+      </div>
       {error && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-pretty text-sm font-medium text-red-800">
           {error}
         </p>
       )}
-      <button
-        type="submit"
-        disabled={pending}
-        className="w-full rounded-md bg-stone-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-stone-700 disabled:opacity-60"
-      >
+      <button type="submit" disabled={pending} className={styles.submit}>
         {pending ? "Вход…" : "Войти"}
       </button>
     </form>
