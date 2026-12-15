@@ -7,6 +7,7 @@ export const COUNTRY_TEMPLATE = "/(storefront)/marki/strana/[country]";
 export const CLUE_TEMPLATE = "/(storefront)/marki/priznaki/[slug]";
 // Название марки видно и на витрине галереи: «Клеймо» в карточке предмета, «Марки и клейма» у бренда.
 export const ITEM_TEMPLATE = "/(storefront)/item/[slug]";
+const CATEGORY_TEMPLATE = "/(storefront)/category/[slug]";
 export const MAKER_TEMPLATE = "/(storefront)/maker/[slug]";
 // Словарь (/slovar): источники у него общие со справочником марок.
 export const GLOSSARY_TEMPLATE = "/(storefront)/slovar/[term]";
@@ -81,6 +82,8 @@ export function factoryPaths(p: { slug: string; countrySlugs: readonly string[];
       "/sitemap.xml",
       `/marki/${p.slug}`,
       `/maker/${p.slug}`,
+      CATEGORY_TEMPLATE,
+      ITEM_TEMPLATE,
       "/brands",
       "/collectors",
       "/(storefront)/journal/[slug]",
@@ -98,7 +101,10 @@ export function factoryPaths(p: { slug: string; countrySlugs: readonly string[];
  */
 export function makerTermPaths(slugs: readonly (string | null | undefined)[]): ReferencePaths {
   return {
-    revalidate: uniq(["/marki", "/collectors", "/brands", "/(storefront)/journal/[slug]", ...slugs.map((s) => s && `/marki/${s}`), MARK_TEMPLATE, COUNTRY_TEMPLATE]),
+    revalidate: uniq([
+      "/marki", "/collectors", "/brands", "/(storefront)/journal/[slug]",
+      ...slugs.map((s) => s && `/marki/${s}`), MARK_TEMPLATE, COUNTRY_TEMPLATE, CATEGORY_TEMPLATE, ITEM_TEMPLATE,
+    ]),
     ping: [],
   };
 }

@@ -15,7 +15,10 @@ exports[`buildProductJsonLd > снимок разметки для в налич
   "material": "Латунь",
   "brand": {
     "@type": "Brand",
-    "name": "Баташёвъ"
+    "name": "Баташёвъ",
+    "alternateName": "Batashev",
+    "@id": "https://example.test/maker/batashev#brand",
+    "url": "https://example.test/maker/batashev"
   },
   "itemCondition": "https://schema.org/UsedCondition",
   "productionDate": "1890"
@@ -37,7 +40,10 @@ exports[`buildProductJsonLd > снимок разметки для в налич
   "material": "Латунь",
   "brand": {
     "@type": "Brand",
-    "name": "Баташёвъ"
+    "name": "Баташёвъ",
+    "alternateName": "Batashev",
+    "@id": "https://example.test/maker/batashev#brand",
+    "url": "https://example.test/maker/batashev"
   },
   "itemCondition": "https://schema.org/UsedCondition",
   "productionDate": "1890"
@@ -59,7 +65,10 @@ exports[`buildProductJsonLd > снимок разметки для в налич
   "material": "Латунь",
   "brand": {
     "@type": "Brand",
-    "name": "Баташёвъ"
+    "name": "Баташёвъ",
+    "alternateName": "Batashev",
+    "@id": "https://example.test/maker/batashev#brand",
+    "url": "https://example.test/maker/batashev"
   },
   "itemCondition": "https://schema.org/UsedCondition",
   "productionDate": "1890"

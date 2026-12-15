@@ -38,8 +38,15 @@ describe("характеристики предмета: «Датировка» 
     expect(row({ ...base(), year_made_text: null }, "Датировка")).toBeNull();
   });
 
-  it("мастер — ссылка на /maker/<slug>", () => {
-    const html = row({ ...base(), maker: { slug: "meissen", name_ru: "Мейсен" } }, "Мастер / автор");
+  const maker = { slug: "meissen", name_ru: "Мейсен", name_en: "Meissen", show_in_store: true, reference_status: "published" } as const;
+  it("мастер с профилем и справочником — ссылка на /maker/<slug>", () => {
+    const html = row({ ...base(), maker }, "Мастер / автор");
     expect(html).toContain('href="/maker/meissen"');
+  });
+
+  it("вне витрины ссылка ведёт сразу в опубликованный справочник, черновик остаётся текстом", () => {
+    const ref = { ...maker, show_in_store: false };
+    expect(row({ ...base(), maker: ref }, "Мастер / автор")).toContain('href="/marki/meissen"');
+    expect(row({ ...base(), maker: { ...ref, reference_status: "draft" } }, "Мастер / автор")).toBe("Мейсен");
   });
 });

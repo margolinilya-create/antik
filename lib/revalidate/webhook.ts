@@ -47,7 +47,10 @@ const RULES: Record<string, TableRule> = {
   categories: { prefix: "/category/", paths: STOREFRONT },
   eras: { prefix: "/era/", paths: STOREFRONT },
   // Мастер — и коммерческая страница /maker, и фабрика в справочнике /marki.
-  makers: { prefix: "/maker/", paths: [...STOREFRONT, "/brands", "/marki", FACTORY, COUNTRY] },
+  makers: {
+    prefix: "/maker/",
+    paths: [...STOREFRONT, "/brands", "/marki", FACTORY, COUNTRY, "/(storefront)/category/[slug]", "/(storefront)/item/[slug]"],
+  },
   journal_posts: { prefix: "/journal/", paths: [...STOREFRONT, "/journal"] },
   // Адрес марки — /marki/<фабрика>/<марка>, а в строке только maker_id: сбрасываем шаблоны.
   // Название марки — ещё и в «Клейме» карточки предмета и в «Марках и клеймах» у бренда.

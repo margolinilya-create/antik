@@ -56,9 +56,9 @@ const IMAGES = [4, 2, 6, 0, 5, 1, 3].map((n) => ({
 
 /** Предметы лендингов: у фарфора два (даты разные), у модерна и Кузнецова — по одному. */
 const LANDING_ROWS = [
-  { updated_at: "2026-12-01T10:00:00Z", category: { slug: "farfor" }, era: null, maker: { slug: "kuznetsov" } },
+  { updated_at: "2026-12-01T10:00:00Z", category: { slug: "farfor" }, era: null, maker: { slug: "kuznetsov", show_in_store: true } },
   { updated_at: "2026-12-05T10:00:00Z", category: { slug: "farfor" }, era: { slug: "modern" }, maker: null },
-  { updated_at: "2026-11-20T10:00:00Z", category: { slug: "samovary" }, era: null, maker: null },
+  { updated_at: "2026-11-20T10:00:00Z", category: { slug: "samovary" }, era: null, maker: [{ slug: "reference-only", show_in_store: false }] },
 ];
 
 /** Марки: полная (текст ≥ 300 и источник) и тонкая — у тонкой нет своей страницы в sitemap. */
@@ -147,6 +147,7 @@ describe("sitemap.xml", () => {
     expect(state.calls.map(table)).not.toContain("makers");
     expect(urls.filter((u) => u.includes("/era/"))).toEqual(["https://reliqua.test/era/modern"]);
     expect(urls.filter((u) => u.includes("/maker/"))).toEqual(["https://reliqua.test/maker/kuznetsov"]);
+    expect(select(state.calls.find((c) => kind(c) === "landings")!)).toContain("show_in_store");
     // Самовары скрыты (is_visible = false), но лендинг с предметом работает — и индексируется.
     expect(urls).toContain("https://reliqua.test/category/samovary");
   });

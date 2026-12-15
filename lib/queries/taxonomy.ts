@@ -100,11 +100,12 @@ export interface LandingStats {
   maker: Map<string, LandingStat>;
 }
 
+type LandingMaker = { slug: string; show_in_store: boolean };
 type LandingRow = {
   updated_at: string;
   category: { slug: string } | { slug: string }[] | null;
   era: { slug: string } | { slug: string }[] | null;
-  maker: { slug: string } | { slug: string }[] | null;
+  maker: LandingMaker | LandingMaker[] | null;
 };
 
 function slugOf(v: LandingRow["category"]): string | null {
@@ -126,14 +127,16 @@ export async function getLandingStats(): Promise<LandingStats> {
     (from, to) =>
       supabase
         .from("items")
-        .select("updated_at, category:categories(slug), era:eras(slug), maker:makers(slug)")
+        .select("updated_at, category:categories(slug), era:eras(slug), maker:makers(slug, show_in_store)")
         .in("status", LIVE_STATUSES)
         .order("id")
         .range(from, to),
     SITEMAP_ROW_LIMIT,
   );
   for (const row of rows) {
+    const maker = Array.isArray(row.maker) ? row.maker[0] : row.maker;
     for (const kind of ["category", "era", "maker"] as const) {
+      if (kind === "maker" && !maker?.show_in_store) continue;
       const slug = slugOf(row[kind]);
       if (!slug) continue;
       const prev = stats[kind].get(slug);

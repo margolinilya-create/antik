@@ -10,17 +10,21 @@ export interface ItemSpec {
 const LINK = "text-accent transition-colors hover:text-accent-soft";
 
 /**
- * Строки блока характеристик карточки предмета. Мастер ведёт на `/maker/<slug>`, «Датировка» —
+ * Мастер ведёт на витрину или прямо в опубликованный справочник. «Датировка» —
  * на лендинг эпохи `/era/<slug>`, если у предмета есть эпоха (внутренние ссылки на лендинги, §8).
  */
 export function itemSpecs(item: ItemDetail): ItemSpec[] {
   const dimensions = formatDimensions(item);
   const dating = formatDating(item);
   const weight = formatWeight(item.weight_g);
+  const maker = item.maker;
+  const makerHref = maker?.show_in_store
+    ? `/maker/${maker.slug}`
+    : maker?.reference_status === "published" ? `/marki/${maker.slug}` : null;
   return [
-    item.maker && {
+    maker && {
       label: "Мастер / автор",
-      value: <Link href={`/maker/${item.maker.slug}`} className={LINK}>{item.maker.name_ru}</Link>,
+      value: makerHref ? <Link href={makerHref} className={LINK}>{maker.name_ru}</Link> : maker.name_ru,
     },
     dating && {
       label: "Датировка",

@@ -125,7 +125,10 @@ function factsHead(item: ItemMetaInput): string {
   const category = clean(item.category?.name_ru);
   if (category && !mentions(title, category)) head += ` — ${category.toLowerCase()}`;
   const maker = clean(item.maker?.name_ru);
-  if (maker && !title.toLowerCase().includes(maker.toLowerCase())) head += `, ${maker}`;
+  const named = [maker, clean(item.maker?.name_en)].some(
+    (name) => name && title.toLowerCase().includes(name.toLowerCase()),
+  );
+  if (maker && !named) head += `, ${maker}`;
   const dating = clean(formatDating(item));
   if (dating) head += `, ${dating}`;
   return sentence(head);

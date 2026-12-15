@@ -85,7 +85,7 @@ import {
   listTestimonials,
   searchJournalPosts,
 } from "@/lib/queries/content";
-import { getBrandSlugs, getMakerBySlug, listBrands } from "@/lib/queries/makers";
+import { categoryBrands, getBrandSlugs, getMakerBySlug, listBrands } from "@/lib/queries/makers";
 import * as taxonomy from "@/lib/queries/taxonomy";
 import {
   getLandingStats,
@@ -124,6 +124,7 @@ const storefront: [string, () => Promise<unknown>, unknown, unknown, Res][] = [
   ["getJournalSlugs", () => getJournalSlugs(), [], [], ok([])],
   ["listRelatedItems", () => listRelatedItems("farfor", "vaza"), [], [], ok({ items: [], total: 0 })],
   ["listBrands", () => listBrands(), [], [], ok([])],
+  ["categoryBrands", () => categoryBrands([{ slug: "a", name: "А", count: 2 }]), [], [], ok([])],
   ["getMakerBySlug", () => getMakerBySlug("kuznetsov"), null, null, ok(null)],
   ["getBrandSlugs", () => getBrandSlugs(), [], [], ok([])],
   ["getTaxonomyTerm", () => getTaxonomyTerm("categories", "farfor"), null, null, ok(null)],
@@ -263,6 +264,23 @@ describe("запасные запросы — только на пустой р�
   it("searchJournalPosts: полнотекстовый пуст — находки ILIKE", async () => {
     state.respond = (c) => (has(c, "textSearch") ? ok([]) : ok([{ slug: "c" }]));
     expect(await searchJournalPosts("ваза")).toEqual([{ slug: "c" }]);
+  });
+});
+
+describe("ссылки на бренды в разделе", () => {
+  it("оставляет профили витрины с предметами этого раздела в порядке убывания числа предметов", async () => {
+    const a = { slug: "a", name: "А", count: 1 };
+    const b = { slug: "b", name: "Б", count: 3 };
+    state.respond = () => ok([{ slug: "a" }, { slug: "b" }]);
+    expect(await categoryBrands([a, b, { ...a, slug: "ref" }, { ...b, slug: "empty", count: 0 }])).toEqual([b, a]);
+    expect(has(state.chains[0], "in", "slug", ["b", "a", "ref"])).toBe(true);
+    expect(has(state.chains[0], "eq", "show_in_store", true)).toBe(true);
+    expect(has(state.chains[0], "not", "bio_ru", "is", null)).toBe(true);
+  });
+
+  it("без производителей нет дополнительного запроса", async () => {
+    expect(await categoryBrands([])).toEqual([]);
+    expect(state.chains).toHaveLength(0);
   });
 });
 

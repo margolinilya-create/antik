@@ -3,6 +3,7 @@ import { cache } from "react";
 import { createStaticClient } from "@/lib/supabase/static";
 import { isSupabaseConfigured } from "@/lib/env";
 import { LIVE_STATUSES } from "@/lib/item-status";
+import type { FacetValue } from "@/types/database";
 import { SITEMAP_ROW_LIMIT, fetchAllRows, must, mustMaybe } from "@/lib/queries/result";
 
 export interface Maker {
@@ -83,7 +84,21 @@ export const getMakerBySlug = cache(async (slug: string): Promise<Maker | null> 
   return mustMaybe("makers.brandBySlug", result) as Maker | null;
 });
 
-/** Brand slugs (with a profile) for generateStaticParams / sitemap — постранично, без усечения. */
+/** У фильтра есть и справочные фабрики. Ссылаемся только на наполненные профили витрины. */
+export async function categoryBrands(facets: FacetValue[]): Promise<FacetValue[]> {
+  const candidates = facets.filter((f) => f.count > 0).sort((a, b) => b.count - a.count).slice(0, 12);
+  if (!isSupabaseConfigured || !candidates.length) return [];
+  const result = await createStaticClient()
+    .from("makers")
+    .select("slug")
+    .in("slug", candidates.map((f) => f.slug))
+    .eq("show_in_store", true)
+    .not("bio_ru", "is", null);
+  const visible = new Set(must("makers.categoryBrands", result).map((m) => m.slug));
+  return candidates.filter((f) => visible.has(f.slug));
+}
+
+/** Brand slugs (with a profile) for generateStaticParams — постранично, без усечения. */
 export async function getBrandSlugs(): Promise<string[]> {
   if (!isSupabaseConfigured) return [];
   const supabase = createStaticClient();

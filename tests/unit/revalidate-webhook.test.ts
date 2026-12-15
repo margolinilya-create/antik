@@ -74,7 +74,9 @@ describe("pathsForWebhook", () => {
 
   it("удаление: адрес берётся из old_record", () => {
     const p = webhookSchema.parse({ type: "DELETE", table: "makers", record: null, old_record: { slug: "meissen" } });
-    expect(pathsForWebhook(p)).toEqual(expect.arrayContaining(["/maker/meissen", "/brands"]));
+    expect(pathsForWebhook(p)).toEqual(expect.arrayContaining([
+      "/maker/meissen", "/brands", "/(storefront)/category/[slug]", "/(storefront)/item/[slug]",
+    ]));
   });
 
   it("марка: хаб /marki, sitemap и шаблоны страниц фабрики, марки и страны (адрес марки — через фабрику)", () => {

@@ -155,12 +155,20 @@ describe("itemMetaDescription — правила", () => {
     }
   });
 
+  const maker = { slug: "batashev", name_ru: "Баташёвъ", name_en: "Batashev", show_in_store: true, reference_status: "draft" } as const;
+
+  it("в описании не дублирует русское имя мастера, уже указанного латиницей", () => {
+    const d = itemMetaDescription(item({ title_ru: "Ваза BATASHEV", maker }));
+    expect(d).toContain("Ваза BATASHEV");
+    expect(d).not.toContain("Баташёвъ");
+  });
+
   it("факты: мастер, датировка, материал (кроме совпадающего с разделом), техника, размеры, состояние, короткое описание", () => {
     const d = itemMetaDescription(
       item({
         title_ru: "Самовар",
         category: { slug: "samovary", name_ru: "Самовары" },
-        maker: { slug: "batashev", name_ru: "Баташёвъ" },
+        maker,
         year_made_text: "около 1890",
         materials: [{ slug: "latun", name_ru: "Латунь" }],
         techniques: [{ slug: "chekanka", name_ru: "Чеканка" }],
@@ -179,7 +187,7 @@ describe("itemMetaDescription — правила", () => {
       item({
         title_ru: "Самовар",
         category: { slug: "samovary", name_ru: "Самовары" },
-        maker: { slug: "batashev", name_ru: "Баташёвъ" },
+        maker,
         year_made_text: "около 1890",
         materials: [{ slug: "latun", name_ru: "Латунь" }],
         techniques: [{ slug: "chekanka", name_ru: "Чеканка" }],

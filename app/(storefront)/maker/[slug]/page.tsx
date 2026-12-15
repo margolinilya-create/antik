@@ -19,7 +19,7 @@ import { BrandHistory } from "@/components/brands/BrandHistory";
 import { BrandIdentity } from "@/components/brands/BrandIdentity";
 import { BrandRelated } from "@/components/brands/BrandRelated";
 import { BrandSource } from "@/components/brands/BrandSource";
-import { buildBrandJsonLd } from "@/lib/seo/jsonld";
+import { buildBrandJsonLd, buildItemListJsonLd } from "@/lib/seo/jsonld";
 import { landingMetadata } from "@/lib/seo/landing";
 import { formatItemCount } from "@/lib/format";
 
@@ -76,6 +76,7 @@ export default async function MakerPage({ params }: { params: Promise<{ slug: st
   return (
     <div className="space-y-10 sm:space-y-14">
       <JsonLd data={buildBrandJsonLd(maker)} />
+      {items.length > 0 && <JsonLd data={buildItemListJsonLd(items)} />}
       <div className="space-y-5">
         <Breadcrumbs crumbs={[
           { name: "Главная", url: "/" },

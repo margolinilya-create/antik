@@ -74,6 +74,17 @@ export function seedPublishedItems(): ItemDetail[] {
     const r = typeof id === "string" ? map.get(id) : undefined;
     return r ? { slug: r.slug as string, name_ru: r.name_ru as string } : null;
   };
+  const makerRef = (id: unknown): ItemDetail["maker"] => {
+    const maker = ref(makers, id);
+    if (!maker || typeof id !== "string") return null;
+    const data = makers.get(id);
+    return {
+      ...maker,
+      name_en: typeof data?.name_en === "string" ? data.name_en : null,
+      show_in_store: data?.show_in_store !== false,
+      reference_status: data?.reference_status === "published" ? "published" : "draft",
+    };
+  };
 
   return (t.items ?? [])
     .filter((r) => PUBLISHED.has(r.status as string))
@@ -81,7 +92,7 @@ export function seedPublishedItems(): ItemDetail[] {
       ...(r as unknown as ItemDetail),
       category: ref(categories, r.category_id),
       era: ref(eras, r.era_id),
-      maker: ref(makers, r.maker_id),
+      maker: makerRef(r.maker_id),
       materials: (t.item_materials ?? [])
         .filter((l) => l.item_id === r.id)
         .map((l) => ref(materials, l.material_id))

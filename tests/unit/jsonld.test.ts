@@ -37,7 +37,7 @@ function makeItem(over: Partial<ItemDetail> = {}): ItemDetail {
     updated_at: "2026-01-01T00:00:00Z",
     category: { slug: "samovary", name_ru: "Самовары" },
     era: null,
-    maker: { slug: "batashev", name_ru: "Баташёвъ" },
+    maker: { slug: "batashev", name_ru: "Баташёвъ", name_en: "Batashev", show_in_store: true, reference_status: "draft" },
     materials: [{ slug: "latun", name_ru: "Латунь" }],
     techniques: [],
     images: [{ storage_path: "items/x/a.jpg", alt_ru: null, width: 1, height: 1, blurhash: null }],
@@ -81,6 +81,21 @@ describe("buildProductJsonLd", () => {
     const ld = build(makeItem()) as Record<string, any>;
     expect(ld.url).toBe("https://example.test/item/test-item");
     expect(ld["@id"]).toBe("https://example.test/item/test-item#product");
+  });
+
+  it("Product и Brand ссылаются на один профиль, только если он есть на витрине", async () => {
+    const { buildProductJsonLd, buildBrandJsonLd } = await loadJsonLd(false);
+    const item = makeItem();
+    const maker = item.maker!;
+    const profile = buildBrandJsonLd({ ...maker, seo_description: null, bio_ru: null });
+    const identity = {
+      "@type": "Brand", name: maker.name_ru, alternateName: maker.name_en,
+      "@id": "https://example.test/maker/batashev#brand", url: "https://example.test/maker/batashev",
+    };
+    expect(profile).toMatchObject(identity);
+    expect(buildProductJsonLd(item).brand).toEqual(identity);
+    const hidden = { ...maker, show_in_store: false, name_en: null };
+    expect(buildProductJsonLd({ ...item, maker: hidden }).brand).toEqual({ "@type": "Brand", name: maker.name_ru });
   });
 
   it("description: полный текст владельца, иначе мета-описание; пустой строки нет", async () => {

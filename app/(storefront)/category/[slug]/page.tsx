@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getLandingItems } from "@/lib/queries/items";
+import { categoryBrands } from "@/lib/queries/makers";
 import { getTaxonomyTerm, getTaxonomySlugs } from "@/lib/queries/taxonomy";
 import { ItemCard } from "@/components/catalog/ItemCard";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -40,7 +41,8 @@ export default async function CategoryPage({
   const term = await getTaxonomyTerm("categories", slug);
   if (!term) notFound();
 
-  const { items, total } = await getLandingItems("category", slug);
+  const { items, total, facets } = await getLandingItems("category", slug);
+  const brands = await categoryBrands(facets.makers);
   const catalogHref = `/catalog?category=${encodeURIComponent(slug)}`;
 
   return (
@@ -59,6 +61,16 @@ export default async function CategoryPage({
       </div>
       {term.intro_ru && (
         <p className="max-w-3xl text-sm leading-relaxed text-muted">{term.intro_ru}</p>
+      )}
+      {brands.length > 0 && (
+        <nav aria-label="Производители в разделе" className="flex flex-wrap items-baseline gap-x-5 gap-y-2 text-sm">
+          <span className="text-muted">Производители</span>
+          {brands.map((brand) => (
+            <Link key={brand.slug} className="gallery-text-link" href={`/maker/${brand.slug}`}>
+              {brand.name}
+            </Link>
+          ))}
+        </nav>
       )}
 
       {items.length > 0 ? (

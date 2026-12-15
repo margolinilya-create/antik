@@ -1,3 +1,5 @@
+import type { ReferenceStatus } from "@/lib/reference/types";
+
 /**
  * Domain types. Hand-written for the foundation; once a live Supabase project
  * is connected, regenerate with `supabase gen types typescript` and replace.
@@ -98,7 +100,13 @@ export interface ItemDetail {
   updated_at: string;
   category: { slug: string; name_ru: string } | null;
   era: { slug: string; name_ru: string } | null;
-  maker: { slug: string; name_ru: string } | null;
+  maker: {
+    slug: string;
+    name_ru: string;
+    name_en: string | null;
+    show_in_store: boolean;
+    reference_status: ReferenceStatus;
+  } | null;
   materials: { slug: string; name_ru: string }[];
   techniques: { slug: string; name_ru: string }[];
   images: ItemImage[];

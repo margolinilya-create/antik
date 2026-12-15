@@ -54,7 +54,7 @@ export function buildProductJsonLd(item: ItemDetail) {
     ...(item.category ? { category: item.category.name_ru } : {}),
     ...(material ? { material } : {}),
     ...(item.maker
-      ? { brand: { "@type": "Brand", name: item.maker.name_ru } }
+      ? { brand: brandIdentity(item.maker, item.maker.show_in_store) }
       : {}),
     ...(condition ? { itemCondition: condition } : {}),
     ...(/^\d{4}$/.test(exactYear ?? "") ? { productionDate: exactYear } : {}),
@@ -76,6 +76,20 @@ export function buildBreadcrumbJsonLd(
   };
 }
 
+/** У предмета и страницы бренда один идентификатор. У справочника без витрины нет /maker/. */
+function brandIdentity(
+  maker: Pick<NonNullable<ItemDetail["maker"]>, "slug" | "name_ru" | "name_en">,
+  hasStorePage: boolean,
+) {
+  const url = `${env.siteUrl}/maker/${maker.slug}`;
+  return {
+    "@type": "Brand",
+    name: maker.name_ru,
+    ...(maker.name_en && maker.name_en !== maker.name_ru ? { alternateName: maker.name_en } : {}),
+    ...(hasStorePage ? { "@id": `${url}#brand`, url } : {}),
+  };
+}
+
 export function buildBrandJsonLd(maker: {
   slug: string;
   name_ru: string;
@@ -85,10 +99,7 @@ export function buildBrandJsonLd(maker: {
 }) {
   return {
     "@context": "https://schema.org",
-    "@type": "Brand",
-    name: maker.name_ru,
-    alternateName: maker.name_en ?? undefined,
-    url: `${env.siteUrl}/maker/${maker.slug}`,
+    ...brandIdentity(maker, true),
     description: maker.seo_description ?? maker.bio_ru ?? undefined,
     // Без foundingDate (у Brand его нет) и areaServed (страна мануфактуры — не зона обслуживания):
     // страна и год основания видны в тексте страницы мастера.
