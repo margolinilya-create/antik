@@ -15,6 +15,7 @@ import { MarkClues, MarkImages, MarkNotes, MarkPublish } from "@/components/admi
 import { SourceLinks } from "@/components/admin/reference/SourceLinks";
 
 export const dynamic = "force-dynamic";
+export const metadata = { title: "Редактирование марки" };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

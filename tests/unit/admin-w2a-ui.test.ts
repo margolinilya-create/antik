@@ -334,6 +334,7 @@ describe("справочники (C-08, C-11, C-12, C-20)", () => {
     let finish: (v: unknown) => void = () => {};
     actions.updateTaxonomyTerm.mockReturnValue(new Promise((r) => (finish = r)));
     render(createElement(TaxonomyEditor, { table: "categories", rows: [TERM], hasSeo: true, hasBody: true }));
+    await act(async () => host.querySelector<HTMLButtonElement>("button[aria-expanded]")!.click());
     const save = [...host.querySelectorAll("button")].find((b) => b.textContent === "Сохранить")!;
     await act(async () => save.click());
     expect(host.querySelector<HTMLFieldSetElement>("li > fieldset")!.disabled).toBe(true);

@@ -12,6 +12,63 @@ test("владелец входит: дашборд и меню админки",
   }
 });
 
+test("на телефоне видны все колонки справочников и полное поле имени мастера", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  await loginAsOwner(page);
+  for (const section of ["factories", "marks", "clues", "glossary", "journal", "subscribers"]) {
+    await page.goto(`/admin/${section}`);
+    const table = page.getByRole("main").getByRole("table");
+    await expect(table).toBeVisible();
+    for (const size of [16, 20]) {
+      await page.evaluate((px) => { document.documentElement.style.fontSize = px + "px"; }, size);
+      await page.evaluate(() => document.fonts.ready);
+      const overflow = await table.evaluate((el) => {
+        const container = el.parentElement!;
+        const box = container.getBoundingClientRect();
+        const columns = [...el.querySelectorAll("tbody td")];
+        return Math.max(container.scrollWidth - container.clientWidth, ...columns.map((cell) => {
+          const rect = cell.getBoundingClientRect();
+          return Math.max(rect.right - box.right, box.left - rect.left, cell.scrollWidth - cell.clientWidth);
+        }));
+      });
+      expect(overflow, `${section}, шрифт ${size}px`).toBeLessThanOrEqual(1);
+    }
+    const first = table.locator("tbody tr").first();
+    if (await first.locator("td").count() > 1) {
+      await expect(first.locator("td").nth(1).locator(".admin-cell-label")).toBeVisible();
+    }
+  }
+
+  await page.goto("/admin/taxonomy");
+  const maker = page.locator('[data-term^="makers:"]').first();
+  const field = maker.getByRole("textbox", { name: /^Название/ });
+  await expect(field).toBeVisible();
+  expect(await field.evaluate((el) => el.clientWidth)).toBeGreaterThanOrEqual(200);
+  const save = maker.getByRole("button", { name: "Сохранить" });
+  await expect(save).toBeHidden();
+  await field.fill("Мастерская на набережной");
+  await expect(save).toBeVisible();
+  await maker.getByTitle("Подробнее").click();
+  await expect(field).toHaveValue("Мастерская на набережной");
+  await expect(save).toBeVisible();
+});
+
+test("фильтр марок на телефоне сбрасывается, причины ограничения видны без наведения", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await loginAsOwner(page);
+  await page.goto("/admin/marks");
+  const filters = page.getByRole("search", { name: "Фильтр марок" });
+  await filters.getByRole("textbox").fill("заведомо-несуществующее-клеймо");
+  await filters.getByRole("button", { name: "Показать" }).click();
+  await expect(page.getByText("Марок не найдено.")).toBeVisible();
+  await filters.getByRole("link", { name: "Сбросить" }).click();
+  await expect(page).toHaveURL(/\/admin\/marks$/);
+  await expect(filters.getByRole("textbox")).toHaveValue("");
+  const reasons = page.locator("tbody details").first();
+  await reasons.locator("summary").click();
+  await expect(reasons.getByRole("listitem").first()).toBeVisible();
+});
+
 test("телефон 390 px: страница не прокручивается вбок, дополнительные разделы доступны через «Ещё»", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await loginAsOwner(page);

@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, useRef, useLayoutEffect, type ReactNode } from "react";
+import { useState, useRef, useEffect, useLayoutEffect, type ReactNode } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { CalendarDays, ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import { INQUIRY_STATUSES, INQUIRY_STATUS_LABEL, INQUIRY_TYPES, INQUIRY_TYPE_LABEL } from "@/lib/admin/labels";
 import { inboxHref, inquiryParams, type InboxParams } from "@/lib/admin/inquiry-filters";
@@ -34,7 +33,6 @@ export function InquiryFilters({
   selected?: string;
   listHref: string;
 }) {
-  const router = useRouter();
   const panel = useRef<HTMLDialogElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const [from, setFrom] = useState(params.from);
@@ -48,16 +46,19 @@ export function InquiryFilters({
     panel.current?.showModal();
   };
 
+  // При смене статуса строка может выйти из фильтра. Открываем уже выбранную
+  // карточку по её полному адресу, чтобы сервер сохранил выбор и при обновлении.
+  // Переход не добавляет шаг в историю. На телефоне сначала нужен сам список.
+  useEffect(() => {
+    if (selected || window.matchMedia("(max-width: 959px)").matches) return;
+    const first = list.current?.querySelector<HTMLAnchorElement>("[data-row]")?.getAttribute("href");
+    if (first) window.location.replace(first);
+  }, [selected, listHref]);
+
   // На телефоне при переходе к карточке список скрыт. Восстанавливаем его
   // прокрутку и фокус при возврате как стрелкой, так и системной кнопкой.
   useLayoutEffect(() => {
-    if (!window.matchMedia("(max-width: 959px)").matches) {
-      // Закрепляем первую карточку. После смены статуса в фильтре «Новые»
-      // её место может занять другой клиент, пока сотрудник пишет заметку.
-      const first = list.current?.querySelector<HTMLAnchorElement>("[data-row]")?.getAttribute("href");
-      if (!selected && first) router.replace(first, { scroll: false });
-      return;
-    }
+    if (!window.matchMedia("(max-width: 959px)").matches) return;
     if (selected) {
       window.scrollTo(0, 0);
       document.querySelector<HTMLElement>(".iq-back")?.focus({ preventScroll: true });
@@ -74,7 +75,7 @@ export function InquiryFilters({
       link?.focus({ preventScroll: true });
       window.scrollTo(0, prev.y);
     } catch { /* Хранилище отключено. Навигация всё равно доступна. */ }
-  }, [selected, listHref, router]);
+  }, [selected, listHref]);
 
   return (
     <>

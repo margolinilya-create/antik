@@ -1,11 +1,13 @@
+import { AdminRecordTable } from "@/components/admin/AdminRecordTable";
 import Link from "next/link";
 import { listAdminClues } from "@/lib/queries/admin-reference";
 import { CONFIDENCE, REFERENCE_STATUSES } from "@/lib/reference/vocab";
 import { formatYears } from "@/lib/reference/years";
-import { indexReasons } from "@/lib/admin/reference";
+import { IndexStatus } from "@/components/admin/reference/IndexStatus";
 import { adminPageGuard } from "@/lib/supabase/auth";
 
 export const dynamic = "force-dynamic";
+export const metadata = { title: "Датирующие надписи" };
 
 export default async function AdminCluesPage() {
   if (!(await adminPageGuard())) return null;
@@ -23,47 +25,30 @@ export default async function AdminCluesPage() {
       <p className="text-sm text-stone-600">
         «Made in Germany», «Bavaria», «Occupied Japan» — надписи, по которым датируют предмет независимо от фабрики.
       </p>
-      <div className="overflow-x-auto rounded-lg border border-stone-200 bg-white">
-        <table className="w-full text-sm">
-          <thead className="border-b border-stone-200 bg-stone-50 text-left text-stone-600">
-            <tr>
-              <th className="px-4 py-2 font-medium">Надпись</th>
-              <th className="px-4 py-2 font-medium">Годы</th>
-              <th className="px-4 py-2 font-medium">Статус</th>
-              <th className="px-4 py-2 font-medium">Достоверность</th>
-              <th className="px-4 py-2 font-medium">Поиск</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-stone-100">
-            {clues.map((c) => {
-              const reasons = indexReasons({ textLength: c.explanation_length, sourceCount: c.source_count });
-              return (
-                <tr key={c.id} data-clue-row={c.slug} className="hover:bg-stone-50">
-                  <td className="px-4 py-2.5">
-                    <Link href={`/admin/clues/${c.id}/edit`} className="font-medium hover:underline">
-                      {c.phrase}
-                    </Link>
-                    <span className="ml-2 text-xs text-stone-600">/{c.slug}</span>
-                  </td>
-                  <td className="px-4 py-2.5 text-stone-600">{formatYears(c.year_from, c.year_to)}</td>
-                  <td className="px-4 py-2.5 text-stone-600">{REFERENCE_STATUSES[c.status]}</td>
-                  <td className="px-4 py-2.5 text-stone-600">{CONFIDENCE[c.confidence].label}</td>
-                  <td className="px-4 py-2.5 text-stone-600">
-                    {reasons.length === 0 ? "индексируется" : <span title={reasons.join("; ")}>закрыта ({reasons.length})</span>}
-                  </td>
-                </tr>
-              );
-            })}
-            {clues.length === 0 && (
-              <tr>
-                <td colSpan={5} className="px-4 py-10 text-center text-stone-600">
-                  Надписей пока нет.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+      <AdminRecordTable
+        label="Датирующие надписи"
+        rows={clues}
+        rowAttributes={(c) => ({ "data-clue-row": c.slug })}
+        empty="Надписей пока нет."
+        columns={[
+          {
+            title: "Надпись",
+            render: (c) => (
+              <>
+                <Link href={`/admin/clues/${c.id}/edit`}>{c.phrase}</Link>
+                <small>/{c.slug}</small>
+              </>
+            ),
+          },
+          { title: "Годы", render: (c) => formatYears(c.year_from, c.year_to) },
+          { title: "Статус", render: (c) => REFERENCE_STATUSES[c.status] },
+          { title: "Достоверность", render: (c) => CONFIDENCE[c.confidence].label },
+          {
+            title: "Индексация",
+            render: (c) => <IndexStatus textLength={c.explanation_length} sourceCount={c.source_count} />,
+          },
+        ]}
+      />
     </div>
   );
 }

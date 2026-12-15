@@ -3,6 +3,7 @@ import { ClueForm } from "@/components/admin/reference/ClueForm";
 import { adminPageGuard } from "@/lib/supabase/auth";
 
 export const dynamic = "force-dynamic";
+export const metadata = { title: "Новая надпись" };
 
 export default async function NewCluePage() {
   if (!(await adminPageGuard())) return null;

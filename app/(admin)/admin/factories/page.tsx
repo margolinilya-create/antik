@@ -1,3 +1,4 @@
+import { AdminRecordTable } from "@/components/admin/AdminRecordTable";
 import Link from "next/link";
 import { listAdminFactories } from "@/lib/queries/admin-reference";
 import { countryByCode } from "@/lib/reference/countries";
@@ -5,6 +6,7 @@ import { MAKER_KINDS, REFERENCE_STATUSES } from "@/lib/reference/vocab";
 import { adminPageGuard } from "@/lib/supabase/auth";
 
 export const dynamic = "force-dynamic";
+export const metadata = { title: "Фабрики" };
 
 export default async function AdminFactoriesPage() {
   if (!(await adminPageGuard())) return null;
@@ -15,55 +17,41 @@ export default async function AdminFactoriesPage() {
         Фабрики <span className="ml-1 text-sm font-normal text-stone-600">{factories.length}</span>
       </h1>
       <p className="text-sm text-stone-600">
-        Справочник фабрик для раздела «Марки»: история, страна, годы работы, владельцы и источники. Новую фабрику добавляют в
-        «Справочниках» (мастера), там же — название и адрес.
+        История, годы работы и источники указаны в карточке фабрики.{" "}
+        <Link href="/admin/taxonomy#add-term-makers" className="underline underline-offset-2">
+          Добавить фабрику в справочники
+        </Link>
       </p>
-      <div className="overflow-x-auto rounded-lg border border-stone-200 bg-white">
-        <table className="w-full text-sm">
-          <thead className="border-b border-stone-200 bg-stone-50 text-left text-stone-600">
-            <tr>
-              <th className="px-4 py-2 font-medium">Фабрика</th>
-              <th className="px-4 py-2 font-medium">Вид</th>
-              <th className="px-4 py-2 font-medium">Страна</th>
-              <th className="px-4 py-2 font-medium">Справочник</th>
-              <th className="px-4 py-2 font-medium">Марок</th>
-              <th className="px-4 py-2 font-medium">В галерее</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-stone-100">
-            {factories.map((f) => (
-              <tr key={f.id} data-factory-row={f.slug} className="hover:bg-stone-50">
-                <td className="px-4 py-2.5">
-                  <Link href={`/admin/factories/${f.id}`} className="font-medium hover:underline">
-                    {f.name_ru}
-                  </Link>
-                  <span className="ml-2 text-xs text-stone-600">/{f.slug}</span>
-                </td>
-                <td className="px-4 py-2.5 text-stone-600">{MAKER_KINDS[f.kind] ?? "—"}</td>
-                <td className="px-4 py-2.5 text-stone-600">{countryByCode(f.country_code)?.name_ru ?? "—"}</td>
-                <td className="px-4 py-2.5 text-stone-600">{REFERENCE_STATUSES[f.reference_status]}</td>
-                <td className="px-4 py-2.5 text-stone-600">
-                  {f.mark_count > 0 ? (
-                    <Link href={`/admin/marks?maker=${f.id}`} className="hover:underline">
-                      {f.mark_count}
-                    </Link>
-                  ) : (
-                    0
-                  )}
-                </td>
-                <td className="px-4 py-2.5 text-stone-600">{f.show_in_store ? "да" : "нет"}</td>
-              </tr>
-            ))}
-            {factories.length === 0 && (
-              <tr>
-                <td colSpan={6} className="px-4 py-10 text-center text-stone-600">
-                  Мастеров пока нет — добавьте их в «Справочниках».
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+      <AdminRecordTable
+        label="Фабрики"
+        rows={factories}
+        rowAttributes={(f) => ({ "data-factory-row": f.slug })}
+        empty="Мастеров пока нет. Добавьте мастера в «Справочниках»."
+        columns={[
+          {
+            title: "Фабрика",
+            render: (f) => (
+              <>
+                <Link href={`/admin/factories/${f.id}`}>{f.name_ru}</Link>
+                <small>/{f.slug}</small>
+              </>
+            ),
+          },
+          { title: "Вид", render: (f) => MAKER_KINDS[f.kind] ?? "—" },
+          { title: "Страна", render: (f) => countryByCode(f.country_code)?.name_ru ?? "—" },
+          { title: "Справочник", render: (f) => REFERENCE_STATUSES[f.reference_status] },
+          {
+            title: "Марок",
+            render: (f) =>
+              f.mark_count > 0 ? (
+                <Link href={`/admin/marks?maker=${f.id}`} aria-label={`Марки фабрики «${f.name_ru}» (${f.mark_count})`}>
+                  {f.mark_count}
+                </Link>
+              ) : 0,
+          },
+          { title: "В галерее", render: (f) => f.show_in_store ? "да" : "нет" },
+        ]}
+      />
     </div>
   );
 }

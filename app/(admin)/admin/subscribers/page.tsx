@@ -1,3 +1,4 @@
+import { AdminRecordTable } from "@/components/admin/AdminRecordTable";
 import type { Metadata } from "next";
 import { formatDateMsk } from "@/lib/format";
 import { redirect } from "next/navigation";
@@ -59,37 +60,19 @@ export default async function SubscribersPage({
           Найти
         </button>
       </form>
-      <div className="overflow-hidden rounded-lg border border-stone-200 bg-white">
-        <table className="w-full text-sm">
-          <thead className="border-b border-stone-200 bg-stone-50 text-left text-stone-600">
-            <tr>
-              <th className="px-4 py-2 font-medium">Email</th>
-              <th className="px-4 py-2 font-medium">Форма</th>
-              <th className="px-4 py-2 font-medium">Источник визита</th>
-              <th className="px-4 py-2 font-medium">Дата</th>
-              <th className="px-4 py-2" />
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-stone-100">
-            {rows.map((s) => (
-              <tr key={s.id} data-subscriber={s.id}>
-                <td className="px-4 py-2.5 font-medium">{s.email}</td>
-                <td className="px-4 py-2.5 text-stone-600">{s.source ?? "—"}</td>
-                <td className="px-4 py-2.5 text-stone-600">{describeAttribution(s.attribution) ?? "—"}</td>
-                <td className="px-4 py-2.5 text-stone-600">{formatDateMsk(s.created_at)}</td>
-                <td className="px-4 py-2.5 text-right">{isOwner && <DeleteSubscriberButton id={s.id} email={s.email} />}</td>
-              </tr>
-            ))}
-            {rows.length === 0 && (
-              <tr>
-                <td colSpan={5} className="px-4 py-10 text-center text-stone-600">
-                  {q ? `Нет адресов по запросу «${q}».` : "Подписчиков пока нет."}
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+      <AdminRecordTable
+        label="Подписчики"
+        rows={rows}
+        rowAttributes={(s) => ({ "data-subscriber": s.id })}
+        empty={q ? `Нет адресов по запросу «${q}».` : "Подписчиков пока нет."}
+        actions={isOwner ? (s) => <DeleteSubscriberButton id={s.id} email={s.email} /> : undefined}
+        columns={[
+          { title: "Email", render: (s) => s.email },
+          { title: "Форма", render: (s) => s.source ?? "—" },
+          { title: "Источник визита", render: (s) => describeAttribution(s.attribution) ?? "—" },
+          { title: "Дата", render: (s) => formatDateMsk(s.created_at) },
+        ]}
+      />
       <Pagination tone="admin" basePath="/admin/subscribers" params={{ q }} page={page} totalPages={countPages(total, SUBSCRIBERS_PAGE_SIZE)} />
     </div>
   );

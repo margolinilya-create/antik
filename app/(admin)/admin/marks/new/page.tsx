@@ -4,6 +4,7 @@ import { listFactoryOptions } from "@/lib/queries/admin-reference";
 import { MarkForm } from "@/components/admin/reference/MarkForm";
 
 export const dynamic = "force-dynamic";
+export const metadata = { title: "Новая марка" };
 
 export default async function NewMarkPage() {
   if (!(await adminPageGuard())) return null;

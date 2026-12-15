@@ -153,6 +153,8 @@ test("выбранная заявка остаётся открытой посл
   await loginAsOwner(page);
   await page.goto("/admin/inquiries?status=new");
   await expect(page).toHaveURL((url) => url.searchParams.get("id") === id);
+  await expect(page.locator('head meta[name="robots"]')).toHaveCount(1);
+  await expect(page.locator('head title')).toHaveCount(1);
   const card = page.locator(`[data-inquiry="${id}"]`);
   const note = card.getByRole("textbox");
   await note.fill("Перезвонить");

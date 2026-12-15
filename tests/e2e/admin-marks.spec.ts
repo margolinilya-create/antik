@@ -176,11 +176,19 @@ test("используемый источник не удаляется: тек�
   await expect(row).toHaveCount(0);
 });
 
-for (const path of ["/admin/marks", "/admin/marks/new", "/admin/factories", "/admin/clues", "/admin/sources"]) {
+for (const [path, title] of [
+  ["/admin/marks", "Марки и клейма"],
+  ["/admin/marks/new", "Новая марка"],
+  ["/admin/factories", "Фабрики"],
+  ["/admin/clues", "Датирующие надписи"],
+  ["/admin/sources", "Источники"],
+]) {
   test(`a11y: ${path}`, async ({ page }) => {
     await loginAsOwner(page);
     await page.goto(path);
     await page.waitForLoadState("networkidle");
+    await expect(page).toHaveTitle(`${title} — админка RELIQUA`);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     const serious = results.violations.filter((v) => v.impact === "critical" || v.impact === "serious");
     expect(

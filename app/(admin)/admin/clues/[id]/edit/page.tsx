@@ -9,6 +9,7 @@ import { SourceLinks } from "@/components/admin/reference/SourceLinks";
 import { adminPageGuard } from "@/lib/supabase/auth";
 
 export const dynamic = "force-dynamic";
+export const metadata = { title: "Редактирование надписи" };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
