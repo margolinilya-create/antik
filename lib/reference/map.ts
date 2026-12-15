@@ -73,8 +73,8 @@ function toImage(r: Row, source: MarkImage["source"]): MarkImage | null {
 }
 
 /**
- * Фото марки: свои (загруженные и с предметов галереи) — раньше Commons и рисунков из книг. Дубли путей убраны;
- * при дубле остаётся строка `mark_images` — у неё автор и лицензия.
+ * Сначала фото галереи, затем внешние источники (музеи, Commons, книги), потом схемы и подсказки.
+ * При совпадении путей остаётся строка `mark_images` — у неё автор и лицензия.
  */
 export function mapMarkImages(markImages: unknown, itemPhotos: unknown): MarkImage[] {
   const seen = new Set<string>();
@@ -85,10 +85,10 @@ export function mapMarkImages(markImages: unknown, itemPhotos: unknown): MarkIma
     if (!img || seen.has(img.storage_path)) return;
     seen.add(img.storage_path);
     if (img.source === "own_upload" && markGuide(img.storage_path)) guides.push(img);
-    else if (img.source === "commons" || img.source === "book") external.push(img);
+    else if (img.source === "commons" || img.source === "book" || img.source === "museum") external.push(img);
     else own.push(img);
   };
-  const markSource = (s: unknown) => (s === "commons" || s === "book" ? s : "own_upload");
+  const markSource = (s: unknown) => (s === "commons" || s === "book" || s === "museum" ? s : "own_upload");
   for (const r of rows(markImages)) add(toImage(r, markSource(r.source)));
   for (const r of rows(itemPhotos)) add(toImage(r, "item"));
   return [...own, ...external, ...guides];

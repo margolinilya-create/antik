@@ -31,6 +31,7 @@ function TermRow({
   setOpen: (open: boolean) => void;
 }) {
   const router = useRouter();
+  const [edited, setEdited] = useState(false);
   const [name, setName] = useState(row.name_ru);
   const [slug, setSlug] = useState(row.slug);
   const [sort, setSort] = useState(String(row.sort_order ?? 0));
@@ -75,6 +76,7 @@ function TermRow({
       });
       if (res.error) setErr(res);
       else {
+        setEdited(false);
         setOpen(false);
         router.refresh();
       }
@@ -95,8 +97,8 @@ function TermRow({
     <li data-term={`${table}:${row.slug}`} className="rounded-md border border-stone-200 p-2">
       {/* Пока идёт сохранение или удаление, запись закрыта для действий: иначе раскрытая во время
           сохранения панель захлопывалась бы под рукой, когда приходит ответ (C-11, фикс 1). */}
-      <fieldset disabled={pending} className="min-w-0">
-        <div className="flex items-center gap-2">
+      <fieldset disabled={pending} className="min-w-0" onChange={() => setEdited(true)}>
+        <div className="admin-term-heading">
           <input
             value={name}
             aria-label={`Название: ${row.name_ru}`}
@@ -106,7 +108,7 @@ function TermRow({
           {table === "makers" && (
             <Link
               href={`/admin/factories/${row.id}`}
-              className="inline-flex min-h-6 shrink-0 items-center whitespace-nowrap rounded px-1.5 text-xs text-stone-600 hover:text-stone-900"
+              className="shrink-0 rounded px-1.5 text-sm hover:underline"
             >
               Справочник →
             </Link>
@@ -244,7 +246,7 @@ function TermRow({
           </div>
         )}
 
-        <div className="mt-2 flex items-center gap-3">
+        <div className="mt-2 flex flex-wrap items-center gap-3" hidden={!open && !edited && !err && !pending}>
           <button
             type="button"
             onClick={save}

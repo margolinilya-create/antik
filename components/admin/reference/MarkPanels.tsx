@@ -198,11 +198,12 @@ function MetaFields({ image, errors, prefix }: { image?: AdminMarkImage; errors?
           id={id("source")}
           name="source"
           value={source}
-          onChange={(e) => setSource(e.target.value as "commons" | "book" | "own_upload")}
+          onChange={(e) => setSource(e.target.value as AdminMarkImage["source"])}
           className={inputCls}
         >
           <option value="own_upload">{guide ? `${guide.label} · RELIQUA` : "Своё фото (с предмета галереи)"}</option>
           <option value="commons">Wikimedia Commons</option>
+          <option value="museum">Музейная коллекция</option>
           <option value="book">Рисунок из старой книги (общественное достояние)</option>
         </select>
       </Field>
@@ -219,7 +220,7 @@ function MetaFields({ image, errors, prefix }: { image?: AdminMarkImage; errors?
       )}
       {source !== "own_upload" && (
         <>
-          <Field label={source === "book" ? "Автор, книга, год, страница" : "Автор"} name="author" errors={errors}>
+          <Field label={source === "book" ? "Автор, книга, год, страница" : source === "museum" ? "Музей и авторство снимка" : "Автор"} name="author" errors={errors}>
             <input name="author" defaultValue={image?.author ?? ""} className={inputCls} {...invalidProps(errors, "author")} />
           </Field>
           <Field label="Лицензия" name="license" errors={errors}>
@@ -232,11 +233,11 @@ function MetaFields({ image, errors, prefix }: { image?: AdminMarkImage; errors?
               ))}
             </select>
           </Field>
-          <Field label={source === "book" ? "Ссылка на скан книги" : "Страница файла на Commons"} name="source_page_url" errors={errors}>
+          <Field label={source === "book" ? "Ссылка на скан книги" : source === "museum" ? "Страница экспоната" : "Страница файла на Commons"} name="source_page_url" errors={errors}>
             <input
               name="source_page_url"
               defaultValue={image?.source_page_url ?? ""}
-              placeholder={source === "book" ? "https://archive.org/details/…/page/…" : "https://commons.wikimedia.org/wiki/File:…"}
+              placeholder={source === "book" ? "https://archive.org/details/…/page/…" : source === "museum" ? "https://…" : "https://commons.wikimedia.org/wiki/File:…"}
               className={inputCls}
               {...invalidProps(errors, "source_page_url")}
             />

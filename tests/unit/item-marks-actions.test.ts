@@ -53,20 +53,43 @@ beforeEach(() => {
 
 describe("марки предмета", () => {
   it("не-uuid в списке марок — отказ без вызова RPC", async () => {
-    expect(await setItemMarks(ITEM, [M1, "nope"])).toEqual({ error: "Марка не найдена — обновите страницу." });
+    expect(await setItemMarks(ITEM, [M1, "nope"], [])).toEqual({ error: "Марка не найдена — обновите страницу." });
     expect(called("rpc")).toBe(false);
   });
 
   it("RPC получает набор без повторов; страницы марок сбрасываются", async () => {
     queue.push({});
-    expect(await setItemMarks(ITEM, [M1, M2, M1])).toEqual({ ok: true });
-    expect(calls.find(([n]) => n === "rpc")?.[1]).toEqual(["set_item_marks", { p_item_id: ITEM, p_mark_ids: [M1, M2] }]);
+    expect(await setItemMarks(ITEM, [M1, M2, M1], [M1, M1])).toEqual({ ok: true });
+    expect(calls.find(([n]) => n === "rpc")?.[1]).toEqual(["set_item_marks", { p_item_id: ITEM, p_mark_ids: [M1, M2], p_expected_mark_ids: [M1] }]);
     expect(revalidatePath).toHaveBeenCalledWith("/(storefront)/marki/[maker]/[mark]", "page");
+  });
+
+  it("без исходного списка или с неверным uuid не вызываем RPC", async () => {
+    expect((await setItemMarks(ITEM, [], undefined as never)).error).toContain("исходный набор");
+    expect((await setItemMarks(ITEM, [], ["bad"])).error).toContain("исходный набор");
+    expect(called("rpc")).toBe(false);
+  });
+
+  it("конфликт возвращает свежий набор, не сбрасывая страницы", async () => {
+    queue.push({ error: { code: "IT001" } }, { data: [{ mark_id: M2 }] });
+    const res = await setItemMarks(ITEM, [], [M1]);
+    expect(res.error).toContain("Марки изменились");
+    expect(res.currentIds).toEqual([M2]);
+    expect(revalidatePath).not.toHaveBeenCalled();
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it("ошибка чтения после конфликта не превращает набор в пустой", async () => {
+    queue.push({ error: { code: "IT001" } }, { error: { code: "57014" } });
+    const res = await setItemMarks(ITEM, [M2], []);
+    expect(res.error).toContain("Не удалось получить");
+    expect(res.currentIds).toBeUndefined();
+    expect(logError).toHaveBeenCalledOnce();
   });
 
   it("предмета нет (P0002) — «не найден», в журнал не пишем", async () => {
     queue.push({ error: { code: "P0002", message: "item not found" } });
-    expect(await setItemMarks(ITEM, [])).toEqual({ error: "Предмет не найден — обновите страницу." });
+    expect(await setItemMarks(ITEM, [], [M1])).toEqual({ error: "Предмет не найден — обновите страницу." });
     expect(logError).not.toHaveBeenCalled();
   });
 });

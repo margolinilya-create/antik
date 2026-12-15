@@ -116,6 +116,23 @@ describe("Хронология марок", () => {
 });
 
 describe("Просмотр клейма", () => {
+  it("автор, права и ссылка на экспонат сохраняются под фото и при увеличении", () => {
+    const source = "https://museum.example/collection/12";
+    const images = mapMarkImages([{
+      storage_path: "marks/demo/museum.png", source: "museum", author: "Музей керамики",
+      license: "CC BY 4.0", source_page_url: source,
+    }], []);
+    act(() => root.render(createElement(MarkGallery, { images, title: "Знак" })));
+    click("figure img");
+    for (const selector of ["figcaption", "dialog[open]"]) {
+      const caption = host.querySelector(selector)!;
+      expect(caption.textContent).toContain("Музей керамики");
+      expect(caption.textContent).toContain("CC BY 4.0");
+      expect(caption.querySelector('a[href="' + source + '"]')?.textContent).toBe("страница музея");
+      expect(caption.textContent).not.toContain("Фото из собрания RELIQUA");
+    }
+  });
+
   it("ссылки работают без скриптов, в диалоге меняются подписи, зум и фокус", () => {
     const images = mapMarkImages([
       { storage_path: "marks/demo/one.png", source: "book", author: "Автор А" },

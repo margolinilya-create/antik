@@ -23,7 +23,7 @@ const base: AdminInquiry = {
   id: "72000000-0000-4000-8000-000000000001", item_id: null, type: "reserve", status: "new", customer_name: "Анна",
   phone: "+7 (900) 000-00-00", email: "anna@example.com", telegram: "@anna_buyer", message_ru: null, offer_amount: null,
   admin_note: null, total_estimate: null, source: "cart", attribution: null, item: null,
-  created_at: "2026-12-07T10:00:00Z", linked_items: [],
+  updated_at: "2026-12-10T10:00:00Z", created_at: "2026-12-07T10:00:00Z", linked_items: [],
   items_snapshot: [
     { item_id: null, slug: "vaza", title: "Ваза", price: null },
     { item_id: null, slug: "chashka", title: "Чашка", price: null },
@@ -44,10 +44,16 @@ describe("карточка заявки — слова (C-17)", () => {
   it("ориентир и цены — только когда они есть", () => {
     const h = html({
       total_estimate: 120000,
-      items_snapshot: [{ item_id: null, slug: "vaza", title: "Ваза", price: 120000 }],
+      items_snapshot: [{ item_id: null, slug: "vaza", title: "Ваза", price: 120000, currency: "RUB" }],
     });
     expect(h).toContain("ориентир 120");
     expect(h).toContain("₽");
+  });
+
+  it("исторической цене без валюты не приписывает рубли", () => {
+    const h = html({ items_snapshot: [{ item_id: null, slug: "vaza", title: "Ваза", price: 200 }] });
+    expect(h).toContain("200 (валюта не указана)");
+    expect(h).not.toContain("₽");
   });
 
   it("сырой id формы не показывается", () => {

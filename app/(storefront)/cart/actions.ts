@@ -16,6 +16,7 @@ import { contactInput, leadIssue } from "@/lib/validation/lead";
 export type CartInquiryState = LeadState;
 
 interface SnapshotItem {
+  currency: string;
   item_id: string;
   slug: string;
   title: string;
@@ -71,7 +72,7 @@ export async function submitCartInquiry(
   // RLS limits rows to published items; only `in_stock` ones go into the заявка.
   const { data: rows, error: lookupError } = await supabase
     .from("items")
-    .select("id, slug, title_ru, price, price_on_request, status")
+    .select("id, slug, title_ru, price, currency, price_on_request, status")
     .in("slug", slugs);
   if (lookupError) {
     // Сбой БД — не «предметы недоступны»: главная заявка не должна терять лид с ложной причиной.
@@ -87,6 +88,7 @@ export async function submitCartInquiry(
     slug: string;
     title_ru: string;
     price: number | null;
+    currency: string;
     price_on_request: boolean;
     status: string;
   }[]) ?? [];
@@ -106,13 +108,15 @@ export async function submitCartInquiry(
 
   const snapshot: SnapshotItem[] = inStock.map((r) => ({
     item_id: r.id,
+    currency: r.currency,
     slug: r.slug,
     title: r.title_ru,
     price: r.price_on_request ? null : r.price,
   }));
 
   const attribution = await readAttribution();
-  const total = snapshot.reduce((sum, i) => sum + (i.price ?? 0), 0);
+  const currencies = new Set(snapshot.filter((item) => item.price != null).map((item) => item.currency));
+  const total = currencies.size === 1 ? snapshot.reduce((sum, i) => sum + (i.price ?? 0), 0) : null;
   const { error } = await insertWithAttribution(
     (row) => supabase.from("inquiries").insert(row),
     {

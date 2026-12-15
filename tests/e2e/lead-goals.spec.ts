@@ -64,13 +64,14 @@ for (const form of cases) {
         };
       }, consent);
 
-      let item: { id: string; slug: string } | undefined;
+      let item: { id: string; slug: string; updated_at: string } | undefined;
+      let inquiryId: string | undefined;
       try {
         if (form.id === "cart" || "button" in form) {
           // Отдельный предмет для листа ожидания. Статус других предметов не трогаем.
           const query = form.id === "waitlist"
-            ? db.from("items").insert({ slug: key, title_ru: "Тест листа ожидания", status: "reserved" }).select("id,slug")
-            : db.from("items").select("id,slug").eq("status", "in_stock").eq("price_on_request", true).limit(1);
+            ? db.from("items").insert({ slug: key, title_ru: "Тест листа ожидания", status: "reserved" }).select("id,slug,updated_at")
+            : db.from("items").select("id,slug,updated_at").eq("status", "in_stock").eq("price_on_request", true).limit(1);
           const { data, error } = await query.single();
           if (error || !data) throw new Error("Нет тестового предмета для " + form.id);
           item = data;
@@ -106,9 +107,10 @@ for (const form of cases) {
           expect(data).toEqual([{ source: form.source }]);
         } else {
           const { data: rows, error } = await db.from("inquiries")
-            .select("type,source,items_snapshot,item_id,offer_amount").eq("customer_name", key);
+            .select("id,type,source,items_snapshot,item_id,offer_amount").eq("customer_name", key);
           expect(error).toBeNull();
           expect(rows).toHaveLength(1);
+          inquiryId = rows?.[0].id;
           expect(rows?.[0]).toMatchObject({ type: form.type, source: form.source });
           if (form.id === "cart") expect(rows?.[0].items_snapshot).toMatchObject([{ slug: item?.slug }]);
           if ("button" in form) expect(rows?.[0].item_id).toBe(item?.id);
@@ -120,7 +122,7 @@ for (const form of cases) {
             await page.goto(`/admin/subscribers?q=${encodeURIComponent(email)}`);
             await expect(page.locator("tr[data-subscriber]", { hasText: email })).toHaveCount(1);
           } else {
-            await page.goto(`/admin/inquiries?type=${form.type}`);
+            await page.goto(`/admin/inquiries?type=${form.type}&id=${inquiryId}`);
             const card = page.locator("[data-inquiry]", { hasText: key });
             await expect(card).toHaveCount(1);
             await expect(card).toContainText("button" in form ? "+70000000000" : email);
@@ -129,7 +131,9 @@ for (const form of cases) {
         }
       } finally {
         if (form.id === "waitlist" && item) {
-          const { error } = await db.from("items").update({ status: "archived" }).eq("id", item.id).eq("slug", key);
+          const { error } = await db.rpc("set_item_status", {
+            p_id: item.id, p_status: "archived", p_expected_updated_at: item.updated_at,
+          });
           expect(error).toBeNull();
         }
       }

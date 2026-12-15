@@ -24,17 +24,19 @@ export default async function TaxonomyPage() {
   return (
     <div className="space-y-5">
       <h1 className="text-2xl font-semibold">Справочники</h1>
+      <nav className="admin-group-links" aria-label="Группы справочников">
+        {GROUPS.map((g) => <a key={g.table} href={`#${g.table}`}>{g.title}</a>)}
+      </nav>
       <p className="text-sm text-stone-600">
-        Категории, эпохи, мастера, материалы и техники — используются в фильтрах
-        каталога и SEO-лендингах. Редактируйте название, ЧПУ-slug, порядок и
-        SEO-поля; удаление возможно только для неиспользуемых записей.
+        Изменения видны в каталоге и фильтрах. Удалять можно только записи без связанных предметов.
       </p>
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         {GROUPS.map((g) => (
           <section
+            id={g.table}
             key={g.table}
-            className="rounded-lg border border-stone-200 bg-white p-5"
+            className="admin-term-group rounded-lg border border-stone-200 bg-white p-5"
           >
             <h2 className="mb-3 text-sm font-semibold text-stone-700">{g.title}</h2>
             <TaxonomyEditor

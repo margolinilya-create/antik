@@ -38,6 +38,27 @@ describe("mapMarkImages", () => {
       .toBe(book.storage_path);
   });
 
+  it("сохраняет авторство музея и ставит схему после всех фотографий", () => {
+    const diagram = {
+      storage_path: "marks/00000000-0000-4000-8000-000000000000/reliqua-diagram-123abc456def.png",
+      source: "own_upload",
+    };
+    const museum = {
+      storage_path: "marks/a/museum.webp",
+      source: "museum",
+      author: "Музей",
+      source_page_url: "https://museum.example/collection/1",
+    };
+    const images = mapMarkImages([diagram, museum], [
+      { storage_path: "items/a/photo.webp" },
+      { storage_path: museum.storage_path },
+    ]);
+    expect(images.map((image) => image.source)).toEqual(["item", "museum", "own_upload"]);
+    expect(images[1]).toMatchObject(museum);
+    expect(toMarkSummary({ maker: { slug: "f" }, slug: "m", images: [diagram, museum] })?.image_path)
+      .toBe(museum.storage_path);
+  });
+
   it("рисунок из книги остаётся «book» и идёт после своих, рядом с Commons", () => {
     const imgs = mapMarkImages(
       [

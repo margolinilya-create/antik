@@ -101,12 +101,63 @@ describe("ImageUploader — alt-текст", () => {
   }
   const altAlert = () => field().parentElement?.querySelector('[role="alert"]') ?? null;
 
+  function renderAlt(alt: string | null) {
+    act(() => root.render(createElement(ImageUploader, { itemId: ITEM, images: [{ ...images[0], alt_ru: alt }] })));
+  }
+
+  it("обновление чужого описания меняет чистое поле, простой уход с поля ничего не отправляет", async () => {
+    renderAlt("Первый текст");
+    renderAlt("Описание коллеги");
+    expect(field().value).toBe("Описание коллеги");
+    await leave();
+    expect(actions.updateItemImageAlt).not.toHaveBeenCalled();
+  });
+
+  it("чистое поле после своего сохранения также следует за новыми данными", async () => {
+    actions.updateItemImageAlt.mockResolvedValue({ ok: true });
+    renderAlt(null);
+    await type("Своё описание");
+    await leave();
+    renderAlt("Своё описание");
+    renderAlt("Другой ракурс");
+    expect(field().value).toBe("Другой ракурс");
+    await leave();
+    expect(actions.updateItemImageAlt).toHaveBeenCalledOnce();
+  });
+
+  it("при правке сохраняет текст и требует явного выбора после смены исходного описания", async () => {
+    renderAlt(null);
+    await type("Мой вариант");
+    renderAlt("Чужая правка");
+    await leave();
+    expect(actions.updateItemImageAlt).not.toHaveBeenCalled();
+    expect(field().value).toBe("Мой вариант");
+    expect(altAlert()?.textContent).toContain("изменилось");
+    actions.updateItemImageAlt.mockResolvedValue({ ok: true });
+    await act(async () => button("Сохранить мой текст")[0].click());
+    expect(actions.updateItemImageAlt).toHaveBeenCalledWith("a", "Мой вариант", "Чужая правка");
+    expect(altAlert()).toBeNull();
+  });
+
+  it("отказ сервера при удалённом в другой вкладке описании оставляет выбор пользователю", async () => {
+    actions.updateItemImageAlt.mockResolvedValue({ error: "Конфликт", currentAlt: null });
+    renderAlt("Было");
+    await type("Стало");
+    await leave();
+    await leave();
+    expect(actions.updateItemImageAlt).toHaveBeenCalledOnce();
+    expect(field().value).toBe("Стало");
+    act(() => button("Принять сохранённое")[0].click());
+    expect(field().value).toBe("");
+    expect(altAlert()).toBeNull();
+  });
+
   it("ошибка — без зелёной рамки: aria-invalid, красная рамка и своё сообщение; текст остаётся", async () => {
     actions.updateItemImageAlt.mockResolvedValue({ error: "Фото не найдено — обновите страницу." });
     act(() => root.render(createElement(ImageUploader, { itemId: ITEM, images })));
     await type("Ваза, вид сбоку");
     await leave();
-    expect(actions.updateItemImageAlt).toHaveBeenCalledWith("a", "Ваза, вид сбоку");
+    expect(actions.updateItemImageAlt).toHaveBeenCalledWith("a", "Ваза, вид сбоку", null);
     expect(field().getAttribute("aria-invalid")).toBe("true");
     expect(field().className).toContain("border-red-700");
     expect(field().className).not.toContain("border-green-400");

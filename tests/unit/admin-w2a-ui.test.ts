@@ -48,6 +48,7 @@ import { LoginForm } from "@/app/(auth)/login/LoginForm";
 import type { AdminItemEdit, TaxonomyFullRow } from "@/lib/queries/admin";
 import type { AdminJournalEdit } from "@/lib/queries/admin-journal";
 
+const VERSION = "2026-12-15T12:30:01.123456+00:00";
 const ID = "90000000-0000-4000-8000-000000000001";
 let root: Root;
 let host: HTMLDivElement;
@@ -86,32 +87,42 @@ function unnamedControls(): string[] {
 describe("быстрый статус в списке (C-10, C-08)", () => {
   it.each(["archived", "draft"])("«%s»: спрашивает; «Отмена» — без действия, прежний статус", async (to) => {
     confirmSpy.mockReturnValue(false);
-    render(createElement(ItemStatusQuickSelect, { id: ID, slug: "vaza", title: "Ваза", status: to === "draft" ? "sold" : "in_stock" }));
+    render(createElement(ItemStatusQuickSelect, { id: ID, updatedAt: VERSION, slug: "vaza", title: "Ваза", status: "in_stock" }));
     const select = host.querySelector("select")!;
     await choose(select, to);
     expect(confirmSpy).toHaveBeenCalledTimes(1);
     expect(actions.setItemStatus).not.toHaveBeenCalled();
-    expect(select.value).toBe(to === "draft" ? "sold" : "in_stock");
+    expect(select.value).toBe("in_stock");
   });
 
   it("«ОК» — статус меняется", async () => {
     confirmSpy.mockReturnValue(true);
     actions.setItemStatus.mockResolvedValue({ ok: true });
-    render(createElement(ItemStatusQuickSelect, { id: ID, slug: "vaza", title: "Ваза", status: "in_stock" }));
+    render(createElement(ItemStatusQuickSelect, { id: ID, updatedAt: VERSION, slug: "vaza", title: "Ваза", status: "in_stock" }));
     await choose(host.querySelector("select")!, "archived");
-    expect(actions.setItemStatus).toHaveBeenCalledWith(ID, "vaza", "archived");
+    expect(actions.setItemStatus).toHaveBeenCalledWith(ID, "vaza", "archived", VERSION, false);
   });
 
-  it.each(["in_stock", "reserved", "sold"])("«%s» — без вопроса", async (to) => {
+  it.each(["in_stock", "reserved", "sold"])("публикация из черновика со статусом «%s» требует подтверждения", async (to) => {
+    confirmSpy.mockReturnValue(false);
+    render(createElement(ItemStatusQuickSelect, { id: ID, updatedAt: VERSION, slug: "vaza", title: "Ваза", status: "draft" }));
+    await choose(host.querySelector("select")!, to);
+    expect(confirmSpy).toHaveBeenCalledWith(expect.stringContaining("Опубликовать"));
+    expect(actions.setItemStatus).not.toHaveBeenCalled();
+    expect(host.querySelector("select")!.value).toBe("draft");
+  });
+
+  it.each(["in_stock", "reserved", "sold"])("«%s» у опубликованного предмета — без вопроса", async (to) => {
     actions.setItemStatus.mockResolvedValue({ ok: true });
-    render(createElement(ItemStatusQuickSelect, { id: ID, slug: "vaza", title: "Ваза", status: "draft" }));
+    const status = to === "in_stock" ? "reserved" : "in_stock";
+    render(createElement(ItemStatusQuickSelect, { id: ID, updatedAt: VERSION, slug: "vaza", title: "Ваза", status }));
     await choose(host.querySelector("select")!, to);
     expect(confirmSpy).not.toHaveBeenCalled();
-    expect(actions.setItemStatus).toHaveBeenCalledWith(ID, "vaza", to);
+    expect(actions.setItemStatus).toHaveBeenCalledWith(ID, "vaza", to, VERSION, false);
   });
 
   it("у списка есть имя: «Статус: <название>»", () => {
-    render(createElement(ItemStatusQuickSelect, { id: ID, slug: "vaza", title: "Ваза", status: "draft" }));
+    render(createElement(ItemStatusQuickSelect, { id: ID, updatedAt: VERSION, slug: "vaza", title: "Ваза", status: "draft" }));
     expect(host.querySelector("select")!.getAttribute("aria-label")).toBe("Статус: Ваза");
   });
 });
@@ -323,6 +334,7 @@ describe("справочники (C-08, C-11, C-12, C-20)", () => {
     let finish: (v: unknown) => void = () => {};
     actions.updateTaxonomyTerm.mockReturnValue(new Promise((r) => (finish = r)));
     render(createElement(TaxonomyEditor, { table: "categories", rows: [TERM], hasSeo: true, hasBody: true }));
+    await act(async () => host.querySelector<HTMLButtonElement>("button[aria-expanded]")!.click());
     const save = [...host.querySelectorAll("button")].find((b) => b.textContent === "Сохранить")!;
     await act(async () => save.click());
     expect(host.querySelector<HTMLFieldSetElement>("li > fieldset")!.disabled).toBe(true);
@@ -395,14 +407,14 @@ describe("отзывы: «Добавлено» после удачного до�
 
 describe("заявка: статус (C-08, C-18)", () => {
   it("список назван; после продажи по заявке — только «Сделка»", () => {
-    render(createElement(InquiryStatusSelect, { id: ID, status: "won", soldHere: true }));
+    render(createElement(InquiryStatusSelect, { updatedAt: "2026-12-10T12:00:00Z", id: ID, status: "won", soldHere: true }));
     const select = host.querySelector("select")!;
     expect(select.getAttribute("aria-label")).toBe("Статус заявки");
     const enabled = [...select.options].filter((o) => !o.disabled).map((o) => o.value);
     expect(enabled).toEqual(["won"]);
   });
   it("без продажи — все статусы", () => {
-    render(createElement(InquiryStatusSelect, { id: ID, status: "new" }));
+    render(createElement(InquiryStatusSelect, { updatedAt: "2026-12-10T12:00:00Z", id: ID, status: "new" }));
     expect([...host.querySelector("select")!.options].every((o) => !o.disabled)).toBe(true);
   });
 });

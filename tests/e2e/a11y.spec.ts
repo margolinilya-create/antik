@@ -130,7 +130,7 @@ test("шапка: значки и кнопка меню — не меньше 24
 // C-08 / C-19: админка и вход — без критичных и серьёзных нарушений axe (подписи полей, имена списков
 // и кнопок, контраст), у каждой страницы свой <title> и noindex. Только чтение — данные не меняются.
 const ADMIN_PAGES: [string, string][] = [
-  ["/admin", "Дашборд"],
+  ["/admin", "Обзор"],
   ["/admin/items", "Предметы"],
   ["item-form", "Редактирование предмета"],
   ["/admin/items/new", "Новый предмет"],
@@ -156,8 +156,8 @@ test("a11y: страницы админки — axe, свой title и noindex",
     if (path === "item-form") {
       // Предмет сида «в наличии» — не черновик, который параллельный admin.spec может удалить.
       await page.goto("/admin/items?status=in_stock");
-      await page.locator('a[href$="/edit"]').first().click();
-      await page.waitForURL(/\/admin\/items\/[0-9a-f-]+\/edit$/);
+      await page.locator('[data-items-table] a[href*="/edit?"]').first().click();
+      await page.waitForURL(/\/admin\/items\/[0-9a-f-]+\/edit\?from=/);
     } else if (path === "journal-form") {
       await page.goto("/admin/journal");
       await page.locator('a[href$="/edit"]').first().click();

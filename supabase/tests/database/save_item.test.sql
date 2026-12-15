@@ -23,8 +23,8 @@ select is(
 
 select lives_ok(format(
   $$select save_item(%L, '{"title_ru":"Тест 2","slug":"pgtap-save","status":"draft"}'::jsonb,
-    array['30000000-0000-4000-8000-000000000002']::uuid[], '{}'::uuid[])$$,
-  (select id from items where slug = 'pgtap-save')), 'save_item обновляет');
+    array['30000000-0000-4000-8000-000000000002']::uuid[], '{}'::uuid[], %L)$$,
+  (select id from items where slug = 'pgtap-save'), (select updated_at from items where slug = 'pgtap-save')), 'save_item обновляет');
 select results_eq(
   $$select m.slug from item_materials im
       join materials m on m.id = im.material_id
@@ -33,8 +33,8 @@ select results_eq(
 
 select throws_ok(format(
   $$select save_item(%L, '{"title_ru":"Сломано","slug":"pgtap-save","status":"draft"}'::jsonb,
-    array['30000000-0000-4000-8000-0000000000ff']::uuid[], '{}'::uuid[])$$,
-  (select id from items where slug = 'pgtap-save')), '23503', null, 'неизвестный материал валит вызов');
+    array['30000000-0000-4000-8000-0000000000ff']::uuid[], '{}'::uuid[], %L)$$,
+  (select id from items where slug = 'pgtap-save'), (select updated_at from items where slug = 'pgtap-save')), '23503', null, 'неизвестный материал валит вызов');
 select is((select title_ru from items where slug = 'pgtap-save'), 'Тест 2',
   'неудачный вызов не изменил предмет (атомарность)');
 
@@ -59,13 +59,13 @@ select results_eq(
 
 -- Частичное обновление: отсутствующий ключ сохраняет значение, явный null очищает.
 select save_item(null, '{"title_ru":"Частичный","slug":"pgtap-part","status":"in_stock","is_featured":true,"subtitle_ru":"Подзаголовок"}'::jsonb, '{}'::uuid[], '{}'::uuid[]);
-select lives_ok(format($$select save_item(%L, '{"seo_title":"SEO"}'::jsonb, '{}'::uuid[], '{}'::uuid[])$$,
-  (select id from items where slug = 'pgtap-part')), 'частичный payload принимается');
+select lives_ok(format($$select save_item(%L, '{"seo_title":"SEO"}'::jsonb, '{}'::uuid[], '{}'::uuid[], %L)$$,
+  (select id from items where slug = 'pgtap-part'), (select updated_at from items where slug = 'pgtap-part')), 'частичный payload принимается');
 select is((select status::text from items where slug = 'pgtap-part'), 'in_stock', 'частичный payload не сбрасывает статус');
 select is((select is_featured from items where slug = 'pgtap-part'), true, 'частичный payload не сбрасывает is_featured');
 select is((select title_ru from items where slug = 'pgtap-part'), 'Частичный', 'частичный payload не меняет название');
-select lives_ok(format($$select save_item(%L, '{"subtitle_ru":null}'::jsonb, '{}'::uuid[], '{}'::uuid[])$$,
-  (select id from items where slug = 'pgtap-part')), 'явный null принимается');
+select lives_ok(format($$select save_item(%L, '{"subtitle_ru":null}'::jsonb, '{}'::uuid[], '{}'::uuid[], %L)$$,
+  (select id from items where slug = 'pgtap-part'), (select updated_at from items where slug = 'pgtap-part')), 'явный null принимается');
 select is((select subtitle_ru from items where slug = 'pgtap-part'), null, 'явный null очищает поле');
 
 reset role;

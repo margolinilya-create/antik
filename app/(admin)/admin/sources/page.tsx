@@ -7,6 +7,7 @@ import { SourceEditor } from "@/components/admin/reference/SourceEditor";
 import { adminPageGuard } from "@/lib/supabase/auth";
 
 export const dynamic = "force-dynamic";
+export const metadata = { title: "Источники" };
 
 export default async function AdminSourcesPage({
   searchParams,

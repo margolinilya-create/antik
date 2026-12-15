@@ -3,7 +3,7 @@
 -- не удаляются, набор марок предмета — одной RPC set_item_marks.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(19);
+select plan(24);
 
 insert into auth.users (id, email) values ('00000000-0000-4000-8000-0000000000f1', 'pgtap-ref-admin@reliqua.test');
 insert into profiles (id, role) values ('00000000-0000-4000-8000-0000000000f1', 'manager')
@@ -50,27 +50,44 @@ select lives_ok(
 
 -- 2. set_item_marks: замена набора, очистка, неизвестная марка.
 select lives_ok($$select set_item_marks('c1000000-0000-4000-8000-000000000001',
-  array['b1000000-0000-4000-8000-000000000002', 'b1000000-0000-4000-8000-000000000003']::uuid[])$$,
+  array['b1000000-0000-4000-8000-000000000002', 'b1000000-0000-4000-8000-000000000003']::uuid[],
+  array['b1000000-0000-4000-8000-000000000001']::uuid[])$$,
   'админ задаёт марки предмета');
 select results_eq(
   $$select mark_id from item_marks where item_id = 'c1000000-0000-4000-8000-000000000001' order by mark_id$$,
   $$values ('b1000000-0000-4000-8000-000000000002'::uuid), ('b1000000-0000-4000-8000-000000000003'::uuid)$$,
   'набор заменён: {a} → {b, c}');
+select throws_ok($$select set_item_marks('c1000000-0000-4000-8000-000000000001', '{}'::uuid[], array['b1000000-0000-4000-8000-000000000001']::uuid[])$$,
+  'IT001', null, 'старая форма не может снять новые марки');
+select throws_ok($$select set_item_marks('c1000000-0000-4000-8000-000000000001', '{}'::uuid[], null)$$,
+  'IT001', null, 'неизвестный исходный набор не позволяет очистить марки');
+select throws_ok($$delete from item_marks where item_id = 'c1000000-0000-4000-8000-000000000001'$$,
+  '42501', null, 'напрямую удалить связи из клиента нельзя');
+select ok(to_regprocedure('public.set_item_marks(uuid,uuid[])') is null, 'нет старой RPC без проверки исходного набора');
+select results_eq(
+  $$select mark_id from item_marks where item_id = 'c1000000-0000-4000-8000-000000000001' order by mark_id$$,
+  $$values ('b1000000-0000-4000-8000-000000000002'::uuid), ('b1000000-0000-4000-8000-000000000003'::uuid)$$,
+  'после отказов обе новые марки на месте');
 select lives_ok($$select set_item_marks('c1000000-0000-4000-8000-000000000001',
-  array['b1000000-0000-4000-8000-000000000002', 'b1000000-0000-4000-8000-000000000002']::uuid[])$$,
+  array['b1000000-0000-4000-8000-000000000002', 'b1000000-0000-4000-8000-000000000002']::uuid[],
+  array['b1000000-0000-4000-8000-000000000003', 'b1000000-0000-4000-8000-000000000002']::uuid[])$$,
   'повтор в списке не ломает');
 select is((select count(*)::int from item_marks where item_id = 'c1000000-0000-4000-8000-000000000001'), 1,
   'осталась одна марка');
 select throws_ok($$select set_item_marks('c1000000-0000-4000-8000-000000000001',
-  array['b1000000-0000-4000-8000-0000000000ff']::uuid[])$$, '23503', null, 'неизвестная марка — 23503');
-select throws_ok($$select set_item_marks('c1000000-0000-4000-8000-0000000000ff', '{}'::uuid[])$$,
+  array['b1000000-0000-4000-8000-0000000000ff']::uuid[],
+  array['b1000000-0000-4000-8000-000000000002']::uuid[])$$, '23503', null, 'неизвестная марка — 23503');
+select throws_ok($$select set_item_marks('c1000000-0000-4000-8000-0000000000ff', '{}'::uuid[],
+  array[]::uuid[])$$,
   'P0002', null, 'неизвестный предмет — P0002');
-select lives_ok($$select set_item_marks('c1000000-0000-4000-8000-000000000001', '{}'::uuid[])$$,
+select lives_ok($$select set_item_marks('c1000000-0000-4000-8000-000000000001', '{}'::uuid[],
+  array['b1000000-0000-4000-8000-000000000002']::uuid[])$$,
   'пустой набор очищает');
 select is((select count(*)::int from item_marks where item_id = 'c1000000-0000-4000-8000-000000000001'), 0,
   'марок у предмета нет');
 select lives_ok($$select set_item_marks('c1000000-0000-4000-8000-000000000001',
-  array['b1000000-0000-4000-8000-000000000001']::uuid[])$$, 'вернули марку a');
+  array['b1000000-0000-4000-8000-000000000001']::uuid[],
+  array[]::uuid[])$$, 'вернули марку a');
 reset role;
 
 -- 3. Аноним: марки предмета — только у опубликованного предмета; RPC недоступна.
@@ -80,7 +97,8 @@ select results_eq(
   $$select item_id from item_marks where mark_id = 'b1000000-0000-4000-8000-000000000001'$$,
   $$values ('c1000000-0000-4000-8000-000000000001'::uuid)$$,
   'аноним видит марку только у предмета в наличии, не у черновика');
-select throws_ok($$select set_item_marks('c1000000-0000-4000-8000-000000000001', '{}'::uuid[])$$,
+select throws_ok($$select set_item_marks('c1000000-0000-4000-8000-000000000001', '{}'::uuid[],
+  array['b1000000-0000-4000-8000-000000000001']::uuid[])$$,
   '42501', null, 'аноним не вызывает set_item_marks');
 reset role;
 

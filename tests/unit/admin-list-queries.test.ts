@@ -96,3 +96,22 @@ describe("getItemForEdit — фото в порядке витрины", () => {
     expect(item?.images.map((i) => i.id)).toEqual(["b", "a"]);
   });
 });
+
+describe("Выборки обзора и каталога", () => {
+  it("фильтр без фото проверяет отсутствие связи, сохраняя сортировку и мастерскую", async () => {
+    const maker = "a1000000-0000-4000-8000-000000000001";
+    await listAdminItems({ task: "photo", sort: "oldest", maker });
+    expect(call("select")?.[0]).toContain("photo_check:item_images()");
+    expect(call("is")).toEqual(["photo_check", null]);
+    expect(call("order")).toEqual(["created_at", { ascending: true }]);
+    expect(call("eq")).toEqual(["maker_id", maker]);
+    expect(call("in")).toEqual(["status", ["draft", "in_stock", "reserved"]]);
+  });
+
+  it("в выборке без размеров отсутствуют все пять размеров", async () => {
+    await listAdminItems({ task: "size", sort: "title" });
+    expect(calls.filter(([n]) => n === "is").map(([, args]) => args[0]).sort())
+      .toEqual(["depth_mm", "diameter_mm", "height_mm", "length_mm", "width_mm"]);
+    expect(call("order")).toEqual(["title_ru", { ascending: true }]);
+  });
+});

@@ -89,7 +89,7 @@ test("ловушка для ботов: заполненное extra_info — о
 
   await loginAsOwner(page);
   await page.goto("/admin/inquiries");
-  await expect(page.getByText(humanName)).toBeVisible();
+  await expect(page.locator("[data-inquiry-list]").getByText(humanName)).toBeVisible();
   await expect(page.getByText(botName)).toHaveCount(0);
 });
 

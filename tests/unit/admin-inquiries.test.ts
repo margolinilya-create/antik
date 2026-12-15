@@ -4,6 +4,7 @@ import { renderToString } from "react-dom/server";
 import { QueryError } from "@/lib/queries/result";
 
 const logError = vi.hoisted(() => vi.fn());
+vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn() }) }));
 vi.mock("@/lib/logger", () => ({ logError }));
 vi.mock("@/lib/env", () => ({ isSupabaseConfigured: true, env: { siteUrl: "https://reliqua.ru" } }));
 
@@ -146,8 +147,33 @@ describe("предметы заявки", () => {
     const { rows } = await listInquiries();
     expect(rows.map((r) => r.linked_items)).toEqual([
       [],
-      [{ id: "i1", slug: "vaza", title_ru: "Ваза", status: "reserved", reserved_here: true, sold_here: false }],
+      [{ id: "i1", slug: "vaza", title_ru: "Ваза", status: "reserved", reserved_here: true, sold_here: false, composition_verified: false }],
     ]);
+  });
+
+  it("подтверждение состава передаётся только для проверенной заявки", async () => {
+    db.result = { data: [row({ id: "q1" }), row({ id: "q2" })], error: null };
+    db.rpc = {
+      data: [
+        { inquiry_id: "q1", item_id: "i1", composition_verified: true },
+        { inquiry_id: "q2", item_id: "i1", composition_verified: false },
+      ],
+      error: null,
+    };
+    const { listInquiries } = await import("@/lib/queries/admin");
+    const { rows } = await listInquiries();
+    expect(rows.map((q) => q.linked_items[0].composition_verified)).toEqual([true, false]);
+  });
+
+  it("историческая продажа остаётся на сверке до подтверждения текущей связи", async () => {
+    db.result = { data: [row({ id: "q1", status: "won" })], error: null };
+    db.rpc = { data: [{
+      inquiry_id: "q1", item_id: "i1", slug: "vaza", title_ru: "Ваза", status: "sold",
+      reserved_here: false, sold_here: false, sale_needs_review: true,
+    }], error: null };
+    const { listInquiries } = await import("@/lib/queries/admin");
+    const { rows } = await listInquiries();
+    expect(rows[0].linked_items[0]).toMatchObject({ status: "sold", sold_here: false, sale_needs_review: true });
   });
 
   it("ошибка RPC — заявки видны, предметов нет, флаг сбоя поднят, одна запись в лог", async () => {
@@ -185,10 +211,10 @@ describe("инбокс: предметы заявок не загрузилис�
     expect(html.split(BANNER)).toHaveLength(2);
     expect(html).toMatch(new RegExp(`role="alert"[^>]*>${BANNER}`));
     expect(html.indexOf(BANNER)).toBeLessThan(html.indexOf("Первый"));
-    // Заметка «не загрузились» — у заявок, которые ссылаются на предметы; у «продать» предметов нет.
+    // Карточка одна, для первой заявки в списке. Остальные доступны по ссылкам.
     expect(reservationProps.map((p) => [p.inquiryId, p.failed])).toEqual([
       ["q1", true],
-      ["q2", true],
+
     ]);
   });
 

@@ -102,6 +102,7 @@ test("справочник марок: фабрика, источник, мар�
 
   // 5. Марка на предмете → «Клеймо» в карточке предмета.
   await page.goto(`/admin/items/${item.id}/edit`);
+  await page.getByRole("tab", { name: "Марки и клейма" }).click();
   const marks = page.locator("section", { has: page.getByRole("heading", { name: "Марки и клейма" }) });
   await marks.getByLabel("Добавить марку").selectOption({ label: `${factory.name_ru} — ${MARK_NAME}` });
   await marks.getByRole("button", { name: "Добавить", exact: true }).click();
@@ -121,6 +122,7 @@ test("справочник марок: фабрика, источник, мар�
 
   // Уборка: предмет без марки, марка и источник удалены, фабрика — снова черновик.
   await page.goto(`/admin/items/${item.id}/edit`);
+  await page.getByRole("tab", { name: "Марки и клейма" }).click();
   await marks.getByRole("button", { name: "Убрать" }).click();
   await marks.getByRole("button", { name: "Сохранить марки" }).click();
   await expect(marks.getByRole("status")).toHaveText("Сохранено");
@@ -174,11 +176,19 @@ test("используемый источник не удаляется: тек�
   await expect(row).toHaveCount(0);
 });
 
-for (const path of ["/admin/marks", "/admin/marks/new", "/admin/factories", "/admin/clues", "/admin/sources"]) {
+for (const [path, title] of [
+  ["/admin/marks", "Марки и клейма"],
+  ["/admin/marks/new", "Новая марка"],
+  ["/admin/factories", "Фабрики"],
+  ["/admin/clues", "Датирующие надписи"],
+  ["/admin/sources", "Источники"],
+]) {
   test(`a11y: ${path}`, async ({ page }) => {
     await loginAsOwner(page);
     await page.goto(path);
     await page.waitForLoadState("networkidle");
+    await expect(page).toHaveTitle(`${title} — админка RELIQUA`);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     const serious = results.violations.filter((v) => v.impact === "critical" || v.impact === "serious");
     expect(

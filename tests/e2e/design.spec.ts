@@ -54,33 +54,54 @@ test("полоса преимуществ на телефоне: все пунк
   }
 });
 
-test("главная на телефоне: стрелка в «Весь каталог →» и соседях не переносится на вторую строку", async ({ page }) => {
+test("на телефоне стрелки ссылок главной остаются рядом с текстом", async ({ page }) => {
   await page.setViewportSize(PHONE);
   await page.goto("/");
-  for (const name of ["Весь каталог →", "Все имена →", "Все статьи →"]) {
-    const link = page.getByRole("link", { name, exact: true });
-    if ((await link.count()) === 0) continue; // раздела нет в снимке витрины
-    const lines = await link.evaluate((el) => {
+  const links = page.locator("main .gallery-text-link").filter({ has: page.locator("svg") });
+  await expect(links.filter({ hasText: "Все предметы" })).toHaveCount(1);
+  await expect(links.filter({ hasText: "Открыть справочник" })).toHaveCount(1);
+  for (const link of await links.all()) {
+    const { label, lines, aligned } = await link.evaluate((el) => {
+      const arrow = el.querySelector("svg")!.getBoundingClientRect();
       const range = document.createRange();
-      range.selectNodeContents(el);
-      return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+      range.selectNodeContents(el.firstChild!);
+      const text = range.getBoundingClientRect();
+      const mid = arrow.top + arrow.height / 2;
+      return {
+        label: el.textContent, lines: range.getClientRects().length,
+        aligned: mid >= text.top && mid <= text.bottom && arrow.left >= text.right,
+      };
     });
-    expect(lines, name).toBe(1);
+    expect(lines, label ?? "").toBe(1);
+    expect(aligned, label ?? "").toBe(true);
   }
 });
 
-test("«Разделы коллекции» на телефоне: нечётная последняя плитка на всю ширину, без пустой ячейки", async ({ page }) => {
+test("разделы коллекции на телефоне заполняют последнюю строку двумя равными плитками", async ({ page }) => {
   await page.setViewportSize(PHONE);
   await page.goto("/");
-  const section = page.locator("section").filter({ hasText: "Разделы коллекции" });
-  const tiles = section.locator('a[href^="/category/"]');
-  const n = await tiles.count();
-  test.skip(n % 2 === 0, "разделов чётное число — пустой ячейки нет");
-  const [last, grid] = await tiles.last().evaluate((el) => [
-    Math.round(el.getBoundingClientRect().width),
-    Math.round(el.parentElement!.getBoundingClientRect().width),
-  ]);
-  expect(last).toBeGreaterThan(grid * 0.9);
+  const grid = page.locator("#collection-sections .collection-grid");
+  const tiles = grid.locator('a[href^="/category/"]');
+  const catalog = grid.getByRole("link", { name: /Весь каталог/ });
+  await expect(tiles.first()).toBeVisible();
+  const odd = (await tiles.count()) % 2 === 1;
+  await expect(catalog).toHaveCount(odd ? 1 : 0);
+  const cells = await grid.locator("a:visible").evaluateAll((els) =>
+    els.map((el) => el.getBoundingClientRect().toJSON()),
+  );
+  expect(cells.length).toBeGreaterThanOrEqual(2);
+  expect(cells.length % 2).toBe(0);
+  const [left, right] = cells.slice(-2);
+  const width = await grid.evaluate((el) => el.clientWidth);
+  expect(Math.abs(left.top - right.top)).toBeLessThanOrEqual(1);
+  expect(Math.abs(left.width - right.width)).toBeLessThanOrEqual(1);
+  expect(right.left).toBeGreaterThanOrEqual(left.right);
+  expect(Math.abs(right.right - left.left - width)).toBeLessThanOrEqual(1);
+  if (odd) {
+    await expect(catalog).toHaveAttribute("href", "/catalog");
+    await catalog.click();
+    await expect(page).toHaveURL(/\/catalog$/);
+  }
 });
 
 test("карточка на телефоне: тихие ссылки ловят касание и чуть выше/ниже текста (≥ 24 px)", async ({ page }) => {
@@ -166,9 +187,11 @@ test("фокус с клавиатуры: бронзовая обводка по
   expect(link.tag).toBe("A");
   expect(link).toMatchObject({ style: "solid", color: "rgb(128, 102, 69)", offset: "2px" });
   // Поле подписки задаёт focus-visible:outline-offset-1 — утилита перекрывает общий стиль.
-  const email = page.locator('footer input[name="email"]');
+  const email = page.locator("#newsletter").getByRole("textbox", { name: "Email для подписки" });
+  await expect(email).toBeVisible();
   await email.focus();
   await page.keyboard.press("Shift+Tab");
   await page.keyboard.press("Tab");
+  await expect(email).toBeFocused();
   expect(await email.evaluate((el) => getComputedStyle(el).outlineOffset)).toBe("1px");
 });

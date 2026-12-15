@@ -1,127 +1,124 @@
 import Link from "next/link";
-import { formatDateTimeMsk } from "@/lib/format";
+import Image from "next/image";
+import { ArrowLeft, ArrowUpRight, ExternalLink } from "lucide-react";
+import { formatDateTimeMsk, formatPrice, statusLabel } from "@/lib/format";
+import { imageUrl } from "@/lib/supabase/storage";
 import { describeAttribution } from "@/lib/attribution";
+import { itemHasPublicPage } from "@/lib/admin/public-page";
 import { INQUIRY_TYPE_LABEL, inquirySourceLabel } from "@/lib/admin/labels";
-import { InquiryStatusSelect } from "@/components/admin/InquiryStatusSelect";
-import { InquiryNote } from "@/components/admin/InquiryNote";
-import { InquiryReservation } from "@/components/admin/InquiryReservation";
-import type { AdminInquiry } from "@/lib/queries/admin";
-import type { InquiryType } from "@/types/database";
+import { InquiryStatusSelect } from "./InquiryStatusSelect";
+import { InquiryContacts } from "./InquiryContacts";
+import { InquiryNote } from "./InquiryNote";
+import { InquiryReservation } from "./InquiryReservation";
+import type { AdminInquiry, LinkedItem } from "@/lib/queries/admin";
+import type { InquiryType, Currency } from "@/types/database";
 
-/** Заявка ссылается на предметы каталога (предмет или снимок корзины) — у неё есть блок резерва. */
-const referencesItems = (q: AdminInquiry) => Boolean(q.item_id) || (q.items_snapshot?.length ?? 0) > 0;
+const rub = (n: number) => n.toLocaleString("ru-RU") + " ₽";
 
-const rub = (n: number) => `${n.toLocaleString("ru-RU")} ₽`;
-
-/** Телефон для tel: — цифры и ведущий «+». */
-const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "").replace(/(?!^)\+/g, "")}`;
-
-/** Ник Telegram (с «@» или без) → ссылка t.me; другое (номер, ссылка с мусором) — текстом. */
-function telegramHref(v: string): string | null {
-  const m = v.trim().match(/^@?([A-Za-z0-9_]{5,32})$/);
-  return m ? `https://t.me/${m[1]}` : null;
+function snapshotPrice(value: number, currency?: Currency) {
+  return currency ? formatPrice(value, currency) : value.toLocaleString("ru-RU") + " (валюта не указана)";
 }
 
-const linkCls = "underline underline-offset-2 hover:text-stone-900";
-
-/** Контакты — ссылками: с телефона владелец звонит и пишет одним касанием (C-17). */
-function Contacts({ q }: { q: AdminInquiry }) {
-  const parts: React.ReactNode[] = [];
-  if (q.phone) parts.push(<a key="p" href={telHref(q.phone)} className={linkCls}>{q.phone}</a>);
-  if (q.email) parts.push(<a key="e" href={`mailto:${q.email}`} className={linkCls}>{q.email}</a>);
-  if (q.telegram) {
-    const href = telegramHref(q.telegram);
-    parts.push(
-      href ? (
-        <a key="t" href={href} target="_blank" rel="noopener noreferrer" className={linkCls}>
-          {q.telegram}
-        </a>
-      ) : (
-        <span key="t">{q.telegram}</span>
-      ),
-    );
-  }
-  if (parts.length === 0) return <>—</>;
-  return <>{parts.flatMap((p, i) => (i === 0 ? [p] : [" · ", p]))}</>;
-}
-
-/**
- * Карточка заявки в инбоксе. Слова владельца (C-17): корзина — «Приобрести» и «Корзина (N)», без
- * «Подборки»; ориентир и цены — только если они есть (все цены «по запросу» — их нет); вместо id
- * формы — где она на сайте; после «Продано» статус заблокирован на «Сделке» (C-18).
- */
-export function InquiryCard({ q, linkedItemsFailed }: { q: AdminInquiry; linkedItemsFailed: boolean }) {
-  const source = inquirySourceLabel(q.source);
-  const attribution = describeAttribution(q.attribution);
-  const soldHere = !linkedItemsFailed && q.linked_items.some((i) => i.sold_here);
+function CurrentItem({ item, back }: { item: LinkedItem; back: string }) {
+  const description = [item.maker, item.dating, item.price != null && formatPrice(item.price, item.currency)]
+    .filter(Boolean).join(" · ");
   return (
-    <div data-inquiry={q.id} className="rounded-lg border border-stone-200 bg-white p-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="font-medium">
-            {q.customer_name}{" "}
-            <span className="ml-1 rounded bg-stone-100 px-2 py-0.5 text-xs text-stone-700">
-              {INQUIRY_TYPE_LABEL[q.type as InquiryType] ?? q.type}
-            </span>
-            {source && <span className="ml-1 text-xs text-stone-600">· {source}</span>}
-          </p>
-          <p className="mt-1 break-words text-sm text-stone-600">
-            <Contacts q={q} />
-          </p>
-          {attribution && <p className="mt-1 text-xs text-stone-600">Источник: {attribution}</p>}
-
-          {q.type === "offer" && (
-            <p className="mt-2 text-sm font-medium text-stone-800">
-              Предложение: {q.offer_amount != null ? rub(q.offer_amount) : "—"}
-            </p>
+    <li>
+      {item.image && <Image src={imageUrl(item.image)} width={82} height={82} alt="" className="object-contain" />}
+      <div>
+        <Link href={`/admin/items/${item.id}/edit?from=${encodeURIComponent(back)}`} className="iq-edit">
+          {item.title_ru} <ArrowUpRight size={14} />
+        </Link>
+        {description && <p>{description}</p>}
+        <p data-status={item.status}>
+          {statusLabel[item.status]}
+          {item.reserved_here && " · резерв этой заявки"}
+          {!item.reserved_here && item.held_by && (
+            <> · <Link href={`/admin/inquiries?id=${item.held_by}`} className="underline">другая заявка</Link></>
           )}
-
-          {q.item && (
-            <p className="mt-2 text-sm">
-              Предмет:{" "}
-              <Link
-                href={`/item/${q.item.slug}`}
-                prefetch={false}
-                target="_blank"
-                className="text-stone-900 underline underline-offset-2 hover:text-stone-600"
-              >
-                {q.item.title_ru}
-              </Link>
-            </p>
-          )}
-
-          {q.items_snapshot && q.items_snapshot.length > 0 && (
-            <div className="mt-2 text-sm text-stone-700">
-              <p className="text-xs uppercase tracking-wide text-stone-600">
-                Корзина ({q.items_snapshot.length})
-                {q.total_estimate != null && ` · ориентир ${rub(q.total_estimate)}`}
-              </p>
-              <ul className="mt-1 list-disc space-y-0.5 pl-5">
-                {q.items_snapshot.map((it, i) => (
-                  <li key={i}>
-                    <Link href={`/item/${it.slug}`} target="_blank" prefetch={false} className="hover:underline">
-                      {it.title}
-                    </Link>
-                    {it.price != null && ` — ${rub(it.price)}`}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {q.message_ru && (
-            <p className="mt-2 max-w-2xl whitespace-pre-line text-sm text-stone-700">{q.message_ru}</p>
-          )}
-          <p className="mt-2 text-xs text-stone-600">{formatDateTimeMsk(q.created_at)}</p>
-        </div>
-        <InquiryStatusSelect key={q.status} id={q.id} status={q.status} soldHere={soldHere} />
+        </p>
       </div>
+      {itemHasPublicPage(item.status) && (
+        <Link href={`/item/${item.slug}`} prefetch={false} target="_blank" rel="noopener noreferrer"
+          aria-label={"Открыть на сайте — " + item.title_ru} title="Открыть на сайте" className="iq-public">
+          <ExternalLink size={16} />
+        </Link>
+      )}
+    </li>
+  );
+}
 
-      {linkedItemsFailed
-        ? referencesItems(q) && <InquiryReservation inquiryId={q.id} items={[]} failed />
-        : q.linked_items.length > 0 && <InquiryReservation inquiryId={q.id} items={q.linked_items} />}
+function missingItems(q: AdminInquiry): string[] {
+  const missing: string[] = [];
+  if (q.invalid_snapshot) missing.push("неполная запись корзины");
+  if (q.item_id && !q.linked_items.some((i) => i.id === q.item_id)) missing.push(q.item?.title_ru ?? "предмет заявки");
+  for (const snapshot of q.items_snapshot ?? []) {
+    const found = q.linked_items.some((i) => snapshot.item_id
+      ? i.id === snapshot.item_id.toLowerCase()
+      : i.slug === snapshot.slug || i.prior_slugs?.includes(snapshot.slug));
+    if (!found) missing.push(snapshot.title || snapshot.slug);
+  }
+  return missing;
+}
 
-      <InquiryNote id={q.id} note={q.admin_note} />
-    </div>
+export function InquiryCard({
+  q, linkedItemsFailed, listHref = "/admin/inquiries", selfHref = "/admin/inquiries?id=" + q.id,
+}: { q: AdminInquiry; linkedItemsFailed: boolean; listHref?: string; selfHref?: string }) {
+  const source = inquirySourceLabel(q.source);
+  const interest = new URLSearchParams({ add: "1", inquiry: q.id });
+  const interestItem = q.item_id ?? (q.linked_items.length === 1 ? q.linked_items[0].id : null);
+  if (interestItem) interest.set("item", interestItem);
+  const attribution = describeAttribution(q.attribution);
+  const snapshot = q.items_snapshot;
+  const currencies = new Set(snapshot?.filter((item) => item.price != null).map((item) => item.currency));
+  const hasItems = Boolean(q.item_id || snapshot?.length || q.invalid_snapshot || q.linked_items.length);
+  return (
+    <article data-inquiry={q.id} className="iq-card" aria-label="Заявка">
+      <div className="iq-card-top">
+        <Link className="iq-back" href={listHref} scroll={false} aria-label="Назад к заявкам"><ArrowLeft size={22} />Заявки</Link>
+        <time dateTime={q.created_at}>{formatDateTimeMsk(q.created_at)} МСК</time>
+        <InquiryStatusSelect id={q.id} status={q.status} updatedAt={q.updated_at}
+          soldHere={q.linked_items.some((i) => i.sold_here || i.sale_needs_review)} reservedHere={q.linked_items.some((i) => i.reserved_here)}
+          failed={hasItems && linkedItemsFailed} />
+      </div>
+      <div className="iq-body">
+        <div className="iq-person">
+          <div>
+            {q.inquiry_no && <p className="iq-number">Заявка № {q.inquiry_no}</p>}
+            <h2>{q.customer_name}</h2>
+            <Link prefetch={false} href={"/admin/interests?" + interest} className="iq-interest">
+              Добавить в интересанты
+            </Link>
+          </div>
+          <InquiryContacts phone={q.phone} email={q.email} telegram={q.telegram} />
+        </div>
+
+        <div className="iq-message">
+          <h3>{INQUIRY_TYPE_LABEL[q.type as InquiryType] ?? q.type}
+            {q.type === "offer" && q.offer_amount != null && " · " + rub(q.offer_amount)}
+          </h3>
+          {q.message_ru && <p className="whitespace-pre-wrap">{q.message_ru}</p>}
+        </div>
+
+        {snapshot && snapshot.length > 0 && (
+          <div className="iq-snapshot">
+            <p>Корзина ({snapshot.length}) при обращении{q.total_estimate != null && currencies.size === 1 && " · ориентир " + snapshotPrice(q.total_estimate, [...currencies][0])}</p>
+            <ul>{snapshot.map((it, i) => <li key={i}>{it.title}{it.price != null && " — " + snapshotPrice(it.price, it.currency)}</li>)}</ul>
+          </div>
+        )}
+        {linkedItemsFailed && q.item && <p>{q.item.title_ru}</p>}
+        {hasItems && (
+          <InquiryReservation inquiryId={q.id} items={q.linked_items} updatedAt={q.updated_at}
+            failed={linkedItemsFailed} missing={missingItems(q)} status={q.status}>
+            {q.linked_items.map((i) => <CurrentItem item={i} back={selfHref} key={i.id} />)}
+          </InquiryReservation>
+        )}
+
+        <InquiryNote id={q.id} note={q.admin_note} updatedAt={q.updated_at} />
+        {(source || attribution) && (
+          <p className="iq-source">Источник <strong>{source}</strong>{source && attribution && " · "}{attribution}</p>
+        )}
+      </div>
+    </article>
   );
 }

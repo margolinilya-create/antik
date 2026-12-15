@@ -66,7 +66,13 @@ jobs:
       - name: Unit tests (Vitest)
         run: pnpm test
 
+      # Первая сборка проверяет режим без базы. Сборка с локальной БД — в e2e.
       - name: Build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+          NEXT_PUBLIC_SUPABASE_STORAGE_URL: http://127.0.0.1:54321
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ""
+          NEXT_PUBLIC_SITE_URL: http://127.0.0.1:4187
         run: pnpm build
 
   e2e:
@@ -110,7 +116,7 @@ jobs:
       # the same place. Setting it to "0" here pointed at node_modules/.local-
       # browsers, where nothing was installed -> "Executable doesn't exist".
       - name: E2E (functional + a11y + forms + cro + admin) against local Supabase
-        run: pnpm exec playwright test smoke.spec.ts a11y.spec.ts forms.spec.ts cro.spec.ts admin.spec.ts mobile-price.spec.ts lead-goals.spec.ts
+        run: pnpm exec playwright test smoke.spec.ts a11y.spec.ts forms.spec.ts cro.spec.ts admin.spec.ts admin-marks.spec.ts admin-inbox.spec.ts admin-conflict.spec.ts mobile-price.spec.ts lead-goals.spec.ts
       - name: Save Playwright screenshots and traces
         uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}

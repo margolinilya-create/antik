@@ -149,12 +149,23 @@ describe("markImageMetaSchema (Review Focus 3)", () => {
     expect(e.source_page_url).toBe("Скан книги: адрес http(s)://…");
   });
 
+  it("музей требует указать авторство, лицензию и страницу экспоната", () => {
+    const valid = { source: "museum", author: "Музей", license: "Public domain", source_page_url: "https://example.org/item" };
+    expect(markImageMetaSchema.parse(valid)).toMatchObject(valid);
+    const errors = errorsOf(markImageMetaSchema.safeParse({ source: "museum", source_page_url: "ftp://example.org" }));
+    expect(Object.keys(errors).sort()).toEqual(["author", "license", "source_page_url"]);
+  });
+
   it("своё фото — атрибуция не нужна", () => {
     expect(markImageMetaSchema.parse({ source: "own_upload" })).toMatchObject({ source: "own_upload", author: null, license: null });
   });
 });
 
 describe("makerReferenceSchema", () => {
+  it("сохраняет вид «Традиция»", () => {
+    expect(makerReferenceSchema.parse({ kind: "tradition" }).kind).toBe("tradition");
+  });
+
   it("страна — только из списка справочника, годы по порядку", () => {
     const e = errorsOf(makerReferenceSchema.safeParse({ kind: "factory", country_code: "XX", active_from: "1900", active_to: "1800" }));
     expect(e.country_code).toBe("Страна: выберите из списка");

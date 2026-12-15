@@ -17,7 +17,7 @@ import { SLUG_ERROR, parseSlugInput, slugFromTitle } from "@/lib/validation/slug
 import { isUuid } from "@/lib/admin/ids";
 import { parseInquiryStatus } from "@/lib/admin/labels";
 import { pingIndexNow } from "@/lib/indexnow";
-import { isExpectedFailure, itemSaveError, taxonomySaveErrorMessage, violatedConstraint } from "@/lib/admin/errors";
+import { isExpectedFailure, itemSaveError, reservationErrorMessage, taxonomySaveErrorMessage, violatedConstraint } from "@/lib/admin/errors";
 import { SEO_TAXONOMY, LANDING_TAXONOMY, type TaxonomyTable } from "@/lib/queries/admin";
 import { isBlurDataUrl } from "@/lib/images/blur";
 import { removeStorageFiles } from "@/lib/admin/storage";
@@ -26,7 +26,7 @@ import { logError } from "@/lib/logger";
 import { errorCode } from "@/lib/log-code";
 import { formatItemCount, formatMarkCount } from "@/lib/format";
 import { safeNextPath } from "@/lib/safe-next-path";
-import type { ItemStatus } from "@/types/database";
+import type { EditInquiryArgs, ItemStatus, SaveItemArgs, SetItemStatusArgs } from "@/types/database";
 
 export interface ActionState {
   ok?: boolean;
@@ -73,11 +73,46 @@ function revalidateFooterSections(table: TaxonomyTable): void {
 /** Поля предмета для `ItemBefore` (чтение до сохранения): адрес, статус, раздел, эпоха, мастер. */
 const ITEM_BEFORE_SELECT = "slug, status, category:categories(slug), era:eras(slug), maker:makers(slug)";
 
+type ItemWriteState = ActionState & {
+  conflict?: { title_ru: string; status: ItemStatus; updated_at: string };
+};
+
+function validVersion(value: unknown): value is string {
+  return typeof value === "string" && Number.isFinite(Date.parse(value));
+}
+
+/** Дополнительное чтение только после отказа. Никогда не подставляем новую версию в старую форму. */
+async function itemWriteConflict(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  id: string,
+  reason: { code: string; details?: string | null },
+): Promise<ItemWriteState | null> {
+  const { code, details } = reason;
+  if (code === "IT001") {
+    const { data, error } = await supabase.from("items").select("title_ru, status, updated_at").eq("id", id).maybeSingle();
+    if (error) logError("item conflict read failed", { scope: "itemWriteConflict", code: errorCode(error) });
+    return {
+      error: itemSaveError(reason).error,
+      conflict: data ?? undefined,
+      links: [{ href: `/admin/items/${id}/edit`, label: "Открыть актуальную карточку" }],
+    };
+  }
+  if (code === "RQ005" || code === "RQ009") {
+    const query = isUuid(details) ? `id=${details}` : `item=${id}`;
+    return {
+      error: itemSaveError(reason).error,
+      links: [{ href: `/admin/inquiries?${query}`, label: "Открыть заявку" }],
+    };
+  }
+  if (code === "IT002" || code === "RQ010" || code === "P0002") return { error: itemSaveError(reason).error };
+  return null;
+}
+
 /** Create or update an item. Hidden `id` decides which. */
 export async function saveItem(
   _prev: ActionState,
   formData: FormData,
-): Promise<ActionState> {
+): Promise<ItemWriteState> {
   try {
     await ensureAdmin();
   } catch {
@@ -129,6 +164,8 @@ export async function saveItem(
   // Пустой адрес — из названия; название без букв и цифр адреса не даёт.
   const slug = d.slug ?? slugFromTitle(d.title_ru);
   if (!slug) return { error: SLUG_ERROR, fieldErrors: { slug: SLUG_ERROR } };
+  const expected = formData.get("expected_updated_at");
+  if (id && !validVersion(expected)) return { error: "Обновите карточку перед сохранением. Версия предмета не указана." };
   const supabase = await createClient();
   const { material_ids, technique_ids, ...itemFields } = d;
   // Адрес, раздел, эпоха и мастер до сохранения: при смене slug старая карточка и прежние лендинги
@@ -143,6 +180,8 @@ export async function saveItem(
   }
   const { data: savedId, error } = await supabase.rpc("save_item", {
     p_id: id,
+    p_expected_updated_at: id && typeof expected === "string" ? expected : null,
+    p_confirm_return: Boolean(id) && formData.get("confirm_return") === "yes",
     // Все поля передаём явно: save_item сохраняет отсутствующие ключи,
     // а очистка поля в форме должна дойти как явный null.
     p_item: {
@@ -152,8 +191,12 @@ export async function saveItem(
     },
     p_material_ids: material_ids,
     p_technique_ids: technique_ids,
-  });
+  } satisfies SaveItemArgs);
   if (error || !savedId) {
+    if (id && error) {
+      const conflict = await itemWriteConflict(supabase, id, error);
+      if (conflict) return conflict;
+    }
     const failure = itemSaveError(error);
     // CHECK без известного поля — ограничение, о котором форма не знает: в журнал, как сбой.
     const unknownCheck = errorCode(error) === "23514" && !failure.field;
@@ -175,7 +218,7 @@ const DRAFT_FILES_LIMIT = 1000;
  * Опубликованное переводят в статус «Архив»: триггер БД запрещает удаление,
  * а старый адрес ведёт в раздел (CLAUDE.md §2.2).
  */
-export async function deleteDraftItem(id: string): Promise<ActionState> {
+export async function deleteDraftItem(id: string, version: string): Promise<ActionState> {
   try {
     await ensureAdmin();
   } catch {
@@ -197,12 +240,16 @@ export async function deleteDraftItem(id: string): Promise<ActionState> {
   if (row.published_at || row.status !== "draft") {
     return { error: "Опубликованный предмет нельзя удалить — переведите его в статус «Архив»." };
   }
-  const { error, count } = await supabase.from("items").delete({ count: "exact" }).eq("id", id);
+  const changed = "Черновик изменён или уже удалён. Обновите страницу для проверки.";
+  if (!validVersion(version)) return { error: changed };
+  const { error, count } = await supabase.from("items").delete({ count: "exact" })
+    .eq("id", id).eq("status", "draft").is("published_at", null).eq("updated_at", version);
   if (error) {
+    if (error.code === "23503") return { error: "У черновика остались связанные записи. Проверьте интересантов по предмету." };
     if (unexpected(error)) logError("deleteDraftItem failed", { scope: "deleteDraftItem", code: errorCode(error) });
     return { error: "Не удалось удалить черновик" };
   }
-  if (!count) return { error: ITEM_NOT_FOUND };
+  if (!count) return { error: changed };
   // Строка уже удалена: осиротевшие файлы невидимы, а осиротевшая строка — нет.
   // Сбой с файлами — только в лог: черновик удалён, действие уводит в список.
   const prefix = `items/${id}`;
@@ -222,21 +269,33 @@ export async function setItemStatus(
   id: string,
   slug: string,
   status: ItemStatus,
-): Promise<ActionState> {
+  expectedUpdatedAt: string,
+  confirmReturn = false,
+): Promise<ItemWriteState> {
   try {
     await ensureAdmin();
   } catch {
     return { error: "Нет доступа" };
   }
   if (!isUuid(id)) return { error: ITEM_NOT_FOUND };
+  if (!validVersion(expectedUpdatedAt)) return { error: "Обновите список перед сменой статуса." };
+  if (!["draft", "in_stock", "reserved", "sold", "archived"].includes(status)) {
+    return { error: "Не удалось сменить статус." };
+  }
   const supabase = await createClient();
-
-  const { error, count } = await supabase.from("items").update({ status }, { count: "exact" }).eq("id", id);
+  const { error, data } = await supabase.rpc("set_item_status", {
+    p_id: id,
+    p_status: status,
+    p_expected_updated_at: expectedUpdatedAt,
+    p_confirm_return: confirmReturn === true,
+  } satisfies SetItemStatusArgs);
   if (error) {
+    const conflict = await itemWriteConflict(supabase, id, error);
+    if (conflict) return conflict;
     if (unexpected(error)) logError("setItemStatus failed", { scope: "setItemStatus", code: errorCode(error) });
     return { error: "Не удалось сменить статус. Попробуйте ещё раз." };
   }
-  if (!count) return { error: ITEM_NOT_FOUND };
+  if (data !== id) return { error: ITEM_NOT_FOUND };
   await revalidateItem(supabase, id);
   revalidatePath("/admin/items");
   return { ok: true };
@@ -413,6 +472,7 @@ export async function setPrimaryImage(
 export async function updateInquiryStatus(
   id: string,
   status: string,
+  expectedUpdatedAt: string,
 ): Promise<ActionState> {
   try {
     await ensureAdmin();
@@ -422,51 +482,25 @@ export async function updateInquiryStatus(
   if (!isUuid(id)) return { error: INQUIRY_NOT_FOUND };
   const next = parseInquiryStatus(status);
   if (!next) return { error: "Не удалось сменить статус" };
+  if (!validVersion(expectedUpdatedAt)) return { error: reservationErrorMessage("RQ008") };
   const supabase = await createClient();
-  // После «Продано» (предметы проданы по этой заявке и всё ещё «Проданы») статус остаётся «Сделка»
-  // (C-18): «Отказ» или «Новая» превратили бы продажу в потерянную сделку с проданными предметами.
-  // Владелец вернул предмет в продажу (статус предмета уже не «Продано») — продажа отменена, заявка
-  // снова свободна.
-  if (next !== "won") {
-    const { data: sold, error: soldError } = await supabase
-      .from("item_reservations")
-      .select("id, items!inner(status)")
-      .eq("inquiry_id", id)
-      .eq("close_reason", "sold")
-      .eq("items.status", "sold")
-      .limit(1);
-    if (soldError) {
-      logError("updateInquiryStatus failed", { scope: "updateInquiryStatus", code: errorCode(soldError) });
-      return { error: "Не удалось проверить резерв заявки. Попробуйте ещё раз." };
-    }
-    if (((sold as unknown[] | null) ?? []).length > 0) {
-      return { error: "Предметы проданы по этой заявке — статус остаётся «Сделка»." };
-    }
-  }
-  // «Сделка» и «Отказ» закрывают заявку: пока за ней держится предмет, статус меняют кнопки резерва,
-  // иначе предмет навсегда остался бы в «Резерве» у закрытой заявки.
-  if (next === "won" || next === "lost") {
-    const { data: active, error: guardError } = await supabase
-      .from("item_reservations")
-      .select("id")
-      .eq("inquiry_id", id)
-      .is("closed_at", null)
-      .limit(1);
-    // Резерв не проверен — статус не меняем: закрытая заявка могла бы навсегда держать предмет.
-    if (guardError) {
-      logError("updateInquiryStatus failed", { scope: "updateInquiryStatus", code: errorCode(guardError) });
-      return { error: "Не удалось проверить резерв заявки. Попробуйте ещё раз." };
-    }
-    if (((active as unknown[] | null) ?? []).length > 0) {
-      return { error: "У заявки активный резерв — нажмите «Продано» или «Снять резерв»." };
-    }
-  }
-  const { error, count } = await supabase.from("inquiries").update({ status: next }, { count: "exact" }).eq("id", id);
+  // Проверка версии и триггер inquiries_status_guard (0036) работают в одном UPDATE.
+  const { error, data: changed } = await supabase.rpc("edit_inquiry", {
+    p_id: id, p_status: next, p_expected_updated_at: expectedUpdatedAt,
+  } satisfies EditInquiryArgs);
   if (error) {
+    if (error.code === "RQ005" || error.code === "RQ006") return { error: reservationErrorMessage(error.code) };
     if (unexpected(error)) logError("updateInquiryStatus failed", { scope: "updateInquiryStatus", code: errorCode(error) });
     return { error: "Не удалось сменить статус" };
   }
-  if (!count) return { error: INQUIRY_NOT_FOUND };
+  if (!changed) {
+    const current = await supabase.from("inquiries").select("id").eq("id", id).maybeSingle();
+    if (current.error) {
+      logError("updateInquiryStatus failed", { scope: "updateInquiryStatus", code: errorCode(current.error) });
+      return { error: "Не удалось проверить статус заявки. Попробуйте ещё раз." };
+    }
+    return { error: current.data ? reservationErrorMessage("RQ008") : INQUIRY_NOT_FOUND };
+  }
   revalidatePath("/admin/inquiries");
   return { ok: true };
 }
@@ -475,23 +509,37 @@ export async function updateInquiryStatus(
 export async function updateInquiryNote(
   id: string,
   note: string,
-): Promise<ActionState> {
+  expectedUpdatedAt: string,
+): Promise<ActionState & { conflict?: { note: string | null; updatedAt: string } }> {
   try {
     await ensureAdmin();
   } catch {
     return { error: "Нет доступа" };
   }
   if (!isUuid(id)) return { error: INQUIRY_NOT_FOUND };
+  if (typeof note !== "string" || !validVersion(expectedUpdatedAt)) {
+    return { error: "Обновите заявку перед сохранением заметки." };
+  }
   const supabase = await createClient();
-  const { error, count } = await supabase
-    .from("inquiries")
-    .update({ admin_note: note.trim() || null }, { count: "exact" })
-    .eq("id", id);
+  const { error, data: changed } = await supabase.rpc("edit_inquiry", {
+    p_id: id, p_note: note.trim() || null, p_expected_updated_at: expectedUpdatedAt,
+  } satisfies EditInquiryArgs);
   if (error) {
     if (unexpected(error)) logError("updateInquiryNote failed", { scope: "updateInquiryNote", code: errorCode(error) });
     return { error: "Не удалось сохранить заметку" };
   }
-  if (!count) return { error: INQUIRY_NOT_FOUND };
+  if (!changed) {
+    const current = await supabase.from("inquiries").select("admin_note, updated_at").eq("id", id).maybeSingle();
+    if (current.error) {
+      logError("updateInquiryNote failed", { scope: "updateInquiryNote", code: errorCode(current.error) });
+      return { error: "Не удалось получить актуальную заметку. Попробуйте ещё раз." };
+    }
+    if (!current.data) return { error: INQUIRY_NOT_FOUND };
+    return {
+      error: "Заявка изменилась. Сравните заметки перед сохранением.",
+      conflict: { note: current.data.admin_note, updatedAt: current.data.updated_at },
+    };
+  }
   revalidatePath("/admin/inquiries");
   return { ok: true };
 }
@@ -500,26 +548,41 @@ export async function updateInquiryNote(
 export async function updateItemImageAlt(
   id: string,
   alt_ru: string,
-): Promise<ActionState> {
+  expectedAlt: string | null,
+): Promise<ActionState & { currentAlt?: string | null }> {
   try {
     await ensureAdmin();
   } catch {
     return { error: "Нет доступа" };
   }
   if (!isUuid(id)) return { error: IMAGE_NOT_FOUND };
+  if (typeof alt_ru !== "string" || (expectedAlt !== null && typeof expectedAlt !== "string")) {
+    return { error: "Обновите карточку перед изменением описания фото." };
+  }
   const supabase = await createClient();
-  // Изменённая строка сама говорит, чей это предмет: пустой ответ — фото нет (или RLS).
-  const { data, error } = await supabase
+  // Исходный текст сравниваем как есть, включая пробелы, пустую строку и NULL.
+  const update = supabase
     .from("item_images")
     .update({ alt_ru: alt_ru.trim() || null })
-    .eq("id", id)
-    .select("item_id");
+    .eq("id", id);
+  const { data, error } = await (expectedAlt === null
+    ? update.is("alt_ru", null)
+    : update.eq("alt_ru", expectedAlt)
+  ).select("item_id");
   if (error) {
     if (unexpected(error)) logError("updateItemImageAlt failed", { scope: "updateItemImageAlt", code: errorCode(error) });
     return { error: "Не удалось сохранить alt-текст" };
   }
   const row = ((data as { item_id: string }[] | null) ?? [])[0];
-  if (!row) return { error: IMAGE_NOT_FOUND };
+  if (!row) {
+    const current = await supabase.from("item_images").select("alt_ru").eq("id", id).maybeSingle();
+    if (current.error) {
+      logError("updateItemImageAlt conflict read failed", { scope: "updateItemImageAlt", code: errorCode(current.error) });
+      return { error: "Не удалось получить актуальное описание фото. Повторите попытку." };
+    }
+    if (!current.data) return { error: IMAGE_NOT_FOUND };
+    return { error: "Описание фото изменилось. Сравните варианты.", currentAlt: current.data.alt_ru };
+  }
   await revalidateItem(supabase, row.item_id);
   revalidatePath("/admin/items");
   return { ok: true };

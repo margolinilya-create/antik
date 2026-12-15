@@ -189,6 +189,13 @@ describe("JSON-LD справочника", () => {
     expect(buildImageObjectJsonLd({ ...commons, storage_path: "" })).toBeNull();
   });
 
+  it("музейная подпись остаётся атрибуцией коллекции", () => {
+    const image = { ...commons, source: "museum" as const, author: "Музей", source_page_url: "https://example.org/item" };
+    const ld = buildImageObjectJsonLd(image);
+    expect(ld).toMatchObject({ creditText: "Музей", isBasedOn: image.source_page_url });
+    expect(ld).not.toHaveProperty("creator");
+  });
+
   it("ImageObject рисунка из книги: подпись и скан, без creator и страницы лицензии", () => {
     const book = { ...commons, source: "book" as const, author: "W. Chaffers, 1912, с. 544", source_page_url: "https://archive.org/details/x/page/544" };
     const ld = buildImageObjectJsonLd(book) as Record<string, unknown>;

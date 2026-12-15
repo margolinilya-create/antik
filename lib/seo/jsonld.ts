@@ -297,12 +297,12 @@ export function buildMarkJsonLd(m: MarkDetail) {
 }
 
 /**
- * Фото марки с Wikimedia Commons: автор и лицензия (CC BY / BY-SA требуют атрибуции). Рисунок из
- * книги: подпись (автор, книга, страница) и ссылка на скан; creator нет — в поле автора не персона.
+ * Для Commons указываем автора и лицензию, для музейных снимков и книг — подпись и источник.
+ * Схемы и подсказки RELIQUA сопровождаем пояснением и ссылкой для сверки.
  */
 export function buildImageObjectJsonLd(img: MarkImage) {
   const guide = img.source === "own_upload" && markGuide(img.storage_path);
-  if (!guide && img.source !== "commons" && img.source !== "book") return null;
+  if (!guide && img.source !== "commons" && img.source !== "book" && img.source !== "museum") return null;
   const contentUrl = publicImageUrl(img.storage_path, 1200);
   if (!contentUrl) return null;
   if (guide) {
@@ -317,7 +317,7 @@ export function buildImageObjectJsonLd(img: MarkImage) {
       ...(img.source_page_url?.startsWith("https://") ? { citation: img.source_page_url } : {}),
     };
   }
-  if (img.source === "book") {
+  if (img.source === "book" || img.source === "museum") {
     return {
       "@context": "https://schema.org",
       "@type": "ImageObject",

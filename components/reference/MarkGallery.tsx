@@ -24,7 +24,7 @@ function Credit({ image }: { image: MarkImage }) {
       </>
     );
   }
-  if (image.source === "commons" || image.source === "book") {
+  if (image.source === "commons" || image.source === "book" || image.source === "museum") {
     return (
       <>
         {image.source === "book" ? "Рисунок: " : "Фото: "}
@@ -45,7 +45,7 @@ function Credit({ image }: { image: MarkImage }) {
           <>
             {", "}
             <a href={image.source_page_url} target="_blank" rel="nofollow noopener noreferrer" className="underline">
-              {image.source === "book" ? "скан книги" : "Wikimedia Commons"}
+              {image.source === "book" ? "скан книги" : image.source === "museum" ? "страница музея" : "Wikimedia Commons"}
             </a>
           </>
         )}
