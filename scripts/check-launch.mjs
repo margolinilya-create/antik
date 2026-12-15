@@ -30,7 +30,7 @@ if (isLegalStub(legal)) {
 }
 
 // 2. Почта обязательна: политика конфиденциальности выводит её как контакт
-// оператора (без неё — «—»), а подвал и контакты показывают её только со ссылкой mailto.
+// оператора, а подвал и контакты показывают её только со ссылкой mailto.
 const literal = (key) =>
   siteSrc.match(new RegExp(`^\\s*${key}:\\s*(["'])(.*?)\\1\\s*,`, "m"))?.[2] ?? null;
 const email = literal("email");
@@ -65,14 +65,14 @@ try {
 if (parsed?.protocol !== "https:" || parsed.host !== "reliqua.ru") {
   failures.push(
     `NEXT_PUBLIC_SITE_URL = «${siteUrl || "не задан"}» — должен быть https://reliqua.ru ` +
-      "(задайте в Vercel → Settings → Environment Variables)",
+      "(проверьте настройки выпуска на REG.RU)",
   );
 }
 
-// 4. REVALIDATE_SECRET — секрет, живёт только в Vercel; ревалидация по вебхуку не обязательна для запуска
+// 4. REVALIDATE_SECRET — серверный секрет; ревалидация по вебхуку не обязательна для запуска
 if (!process.env.REVALIDATE_SECRET) {
   warnings.push(
-    "REVALIDATE_SECRET не задан в окружении — задайте его в Vercel → Settings → Environment Variables, " +
+    "REVALIDATE_SECRET не задан в окружении — задайте его на сервере для вебхука, " +
       "иначе ревалидация по вебхуку Supabase работать не будет",
   );
 }

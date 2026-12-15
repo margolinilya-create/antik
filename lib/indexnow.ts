@@ -3,10 +3,9 @@ import { env } from "@/lib/env";
 const ENDPOINT = "https://yandex.com/indexnow";
 const KEY_RE = /^[A-Za-z0-9-]{8,128}$/;
 
-export function indexNowEnabled(siteUrl: string, key: string | undefined, vercelEnv: string | undefined): boolean {
-  if (!key || !KEY_RE.test(key) || vercelEnv !== "production") return false;
-  const url = new URL(siteUrl);
-  return url.protocol === "https:" && !url.hostname.endsWith(".vercel.app") && url.hostname !== "localhost";
+export function indexNowEnabled(siteUrl: string, key: string | undefined, environment: string | undefined): boolean {
+  if (!key || !KEY_RE.test(key) || environment !== "production") return false;
+  return siteUrl === "https://reliqua.ru" || siteUrl === "https://reliqua.ru/";
 }
 
 export function indexNowPayload(siteUrl: string, key: string, paths: string[]) {
@@ -20,7 +19,7 @@ export function indexNowPayload(siteUrl: string, key: string, paths: string[]) {
 /** Сообщить Яндексу об изменённых страницах. Вызывать через after(); ошибки только в лог. */
 export async function pingIndexNow(paths: string[]): Promise<void> {
   const key = process.env.INDEXNOW_KEY;
-  if (!indexNowEnabled(env.siteUrl, key, process.env.VERCEL_ENV)) return;
+  if (!indexNowEnabled(env.siteUrl, key, process.env.RELIQUA_ENV)) return;
   const payload = indexNowPayload(env.siteUrl, key as string, paths);
   if (payload.urlList.length === 0) return;
   try {

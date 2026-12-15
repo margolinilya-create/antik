@@ -5,6 +5,7 @@ describe("indexNowEnabled", () => {
   const key = "a1b2c3d4e5f6a7b8";
   it("только прод, https, свой домен и валидный ключ", () => {
     expect(indexNowEnabled("https://reliqua.ru", key, "production")).toBe(true);
+    expect(indexNowEnabled("https://foreign.example", key, "production")).toBe(false);
     expect(indexNowEnabled("https://reliqua.ru", key, "preview")).toBe(false);
     expect(indexNowEnabled("https://antik-one.vercel.app", key, "production")).toBe(false);
     expect(indexNowEnabled("http://localhost:3000", key, "production")).toBe(false);

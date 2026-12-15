@@ -1,42 +1,43 @@
 import "server-only";
+import { createHmac, randomBytes } from "node:crypto";
+import { isIP } from "node:net";
 import { headers } from "next/headers";
-import { Ratelimit } from "@upstash/ratelimit";
-import { Redis } from "@upstash/redis";
-import { logError } from "@/lib/logger";
 
-// Env-gated: a no-op limiter (always allows) until Upstash creds are provided.
-const url = process.env.UPSTASH_REDIS_REST_URL;
-const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+const WINDOW = 60_000;
+const LIMIT = 6;
+const MAX_CLIENTS = 10_000;
 
-const limiter =
-  url && token
-    ? new Ratelimit({
-        redis: new Redis({ url, token }),
-        limiter: Ratelimit.slidingWindow(6, "60 s"),
-        prefix: "rl:lead",
-        analytics: false,
-      })
-    : null;
-
-/**
- * Returns true when the current client has exceeded the lead-submission rate
- * limit. Fails OPEN: no limiter configured, or limiter error → never blocks.
- */
-export async function leadRateLimited(): Promise<boolean> {
-  if (!limiter) return false;
-  try {
-    const h = await headers();
-    const ip = (
-      h.get("x-forwarded-for")?.split(",")[0] ??
-      h.get("x-real-ip") ??
-      "anon"
-    ).trim();
-    const { success } = await limiter.limit(`lead:${ip}`);
-    return !success;
-  } catch {
-    // Заявка важнее лимита — не блокируем, но владелец должен узнать, что лимитер не работает.
-    // Текст ошибки не пишем: в нём бывает адрес Redis и IP посетителя.
-    logError("Лимитер заявок недоступен, пропускаем", { scope: "ratelimit", code: null });
+// Один процесс Next.js на VPS. Общее состояние и для разных сборочных чанков форм.
+export function createLeadLimiter(capacity = MAX_CLIENTS) {
+  const secret = randomBytes(32);
+  const clients = new Map<string, number[]>();
+  let nextSweep = 0;
+  return (ip: string, now: number): boolean => {
+    const cutoff = now - WINDOW;
+    if (now >= nextSweep) {
+      for (const [id, times] of clients) {
+        if (times[times.length - 1] <= cutoff) clients.delete(id);
+      }
+      nextSweep = now + WINDOW;
+    }
+    const id = createHmac("sha256", secret).update(ip).digest("hex");
+    const recent = (clients.get(id) ?? []).filter((t) => t > cutoff);
+    if (recent.length >= LIMIT) return true;
+    // Ограничиваем память. Для новых посетителей остаётся лимит Nginx.
+    if (!clients.has(id) && clients.size >= capacity) return false;
+    recent.push(now);
+    clients.set(id, recent);
     return false;
-  }
+  };
+}
+
+const state = globalThis as typeof globalThis & { reliquaLeadLimit?: ReturnType<typeof createLeadLimiter> };
+
+export async function leadRateLimited(): Promise<boolean> {
+  if (process.env.RELIQUA_ENV !== "production") return false;
+  // Nginx перезаписывает этот заголовок адресом соединения, Next слушает только loopback.
+  const ip = (await headers()).get("x-real-ip")?.trim();
+  if (!ip || !isIP(ip)) return false;
+  state.reliquaLeadLimit ??= createLeadLimiter();
+  return state.reliquaLeadLimit(ip, Date.now());
 }

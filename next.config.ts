@@ -4,6 +4,8 @@ import { vercelNoindexHeaders } from "./lib/seo/robots";
 import { securityHeaders } from "./lib/security-headers";
 
 const nextConfig: NextConfig = {
+  // Только публичный URL API. Playwright сверяет адрес именно собранного приложения.
+  env: { RELIQUA_BUILD_API: env.supabaseUrl },
   images: {
     // Фото предметов загрузчик отдаёт с домена сайта: /media/w<ширина>/<путь> —
     // route handler app/media/[...path] берёт трансформацию из Supabase Storage

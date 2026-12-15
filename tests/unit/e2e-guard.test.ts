@@ -34,6 +34,20 @@ describe("resolveNextEnv", () => {
 });
 
 describe("findRemoteSupabaseInBuild", () => {
+  it("проверяет адрес API рабочего домена независимо от исключения для картинок", () => {
+    const dir = tmp();
+    writeFileSync(path.join(dir, "BUILD_ID"), "1");
+    expect(() => findRemoteSupabaseInBuild(dir)).toThrow(/отметки адреса/);
+    const setApi = (api: string) => writeFileSync(path.join(dir, "required-server-files.json"),
+      JSON.stringify({ config: { env: { RELIQUA_BUILD_API: api } } }));
+    const live = "https://reliqua.ru";
+    setApi(live);
+    expect(findRemoteSupabaseInBuild(dir, [live])).toBe(live);
+    expect(() => assertSafeE2eTarget({ url: "http://localhost", buildHit: live, allowRemote: true })).toThrow(/рабочая база/);
+    expect(() => assertSafeE2eTarget({ url: live, buildHit: null, allowRemote: true })).toThrow(/рабочая база/);
+    setApi("http://127.0.0.1:54321");
+    expect(findRemoteSupabaseInBuild(dir)).toBeNull();
+  });
   it("finds a remote Supabase URL baked into server or client chunks", () => {
     const dir = tmp();
     mkdirSync(path.join(dir, "server", "chunks"), { recursive: true });

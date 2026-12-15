@@ -9,8 +9,7 @@ import * as util from "node:util";
 export const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "0.0.0.0", "[::1]"]);
 const EXTERNAL_KEYS = [
-  "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "UPSTASH_REDIS_REST_URL",
-  "UPSTASH_REDIS_REST_TOKEN", "SENTRY_DSN", "NEXT_PUBLIC_SENTRY_DSN", "INDEXNOW_KEY",
+  "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "RELIQUA_ENV", "SENTRY_DSN", "NEXT_PUBLIC_SENTRY_DSN", "INDEXNOW_KEY",
 ];
 const ENV_KEYS = [
   "NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY", "NEXT_PUBLIC_SITE_URL",
@@ -59,10 +58,8 @@ export function inspectEnvironment(root, env = process.env, prospectiveLocal) {
     if (storage && !isLocalUrl(storage)) throw new Error(`${mode}: NEXT_PUBLIC_SUPABASE_STORAGE_URL должен быть пустым или указывать на локальный Storage. Существующие файлы сохранены.`);
     if (Boolean(url) !== Boolean(key)) throw new Error(`${mode}: задайте локальные NEXT_PUBLIC_SUPABASE_URL и NEXT_PUBLIC_SUPABASE_ANON_KEY вместе или оставьте оба пустыми.`);
     if (!url && effective.SUPABASE_SERVICE_ROLE_KEY) throw new Error(`${mode}: SUPABASE_SERVICE_ROLE_KEY задан без локальной БД.`);
-    const site = effective.NEXT_PUBLIC_SITE_URL ||
-      (effective.VERCEL_PROJECT_PRODUCTION_URL ? `https://${effective.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
-      (effective.VERCEL_URL ? `https://${effective.VERCEL_URL}` : "") || "http://localhost:3000";
-    if (!isLocalUrl(site)) throw new Error(`${mode}: NEXT_PUBLIC_SITE_URL должен задавать локальный сайт; проверьте также VERCEL_*.`);
+    const site = effective.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+    if (!isLocalUrl(site)) throw new Error(`${mode}: NEXT_PUBLIC_SITE_URL должен задавать локальный сайт.`);
     const enabled = EXTERNAL_KEYS.filter((name) => effective[name]);
     if (enabled.length) throw new Error(`${mode}: внешние интеграции включены (${enabled.join(", ")}). Для bootstrap оставьте их пустыми; файлы не перезаписываются.`);
     if (effective.E2E_ALLOW_REMOTE === "1") throw new Error("Уберите E2E_ALLOW_REMOTE=1: bootstrap не обходит защиту E2E.");

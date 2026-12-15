@@ -4,7 +4,7 @@
 версий. Начните с карты задач в `AGENTS.md` и читайте разделы по теме. Порядок обновления — см.
 [«Регламент работы с этим файлом»](#регламент-работы-с-этим-файлом).
 
-Текущая версия: **0.32.2** (2026-12-15).
+Текущая версия: **0.33.0** (2026-12-16).
 
 Текущее состояние и следующий шаг — [docs/WORKSTATE.md](docs/WORKSTATE.md).
 Настройка Codex — [docs/CODEX.md](docs/CODEX.md); состав восстановления данных —
@@ -105,7 +105,7 @@ JSON-LD формируются из общего массива. Оферта и
 | Иконки | lucide-react | 1.22 |
 | Шрифты | `next/font/local`: Manrope и Reliqua Display (Playfair Display, OFL, переименован) — `app/fonts/` | — |
 | Картинки | `next/image` + `images.loaderFile` (`lib/images/loader.ts`): фото — с домена сайта `/media/w<ширина>/<путь>` (route handler берёт Supabase render), `/_next/image` только для `public/` | — |
-| Rate limit | Upstash Redis + Ratelimit | опционально |
+| Rate limit | Nginx и локальный счётчик Next.js | на REG.RU |
 | Юнит-тесты | Vitest + jsdom | 4.x |
 | E2E / визуальные | Playwright + axe-core | 1.61 |
 | Хостинг | REG.RU, Nginx и Next.js, собственный Supabase | [Выпуск и проверка](docs/plans/2026-12-16-reg-ru.md) |
@@ -815,9 +815,12 @@ cookie `reliqua_ft` (90 дней) из снимка страницы входа 
 `insertWithAttribution()` при ошибке повторяет вставку без атрибуции — атрибуция
 никогда не блокирует заявку. Источник виден в админке и её выгрузках.
 
-Публичные формы защищены rate-limit (`lib/ratelimit.ts`, Upstash; без ключей
-деградирует в no-op) и требуют согласия на обработку данных (`ConsentCheckbox`,
-152-ФЗ).
+Формы требуют согласия на обработку данных. На REG.RU в одном процессе Next.js
+`lib/ratelimit.ts` допускает шесть попыток за скользящие 60 секунд по адресу,
+который Nginx сам записывает в X-Real-IP. В памяти хранятся HMAC с одноразовым
+ключом процесса и время попыток. Перезапуск сбрасывает счётчики. При заполнении
+10 000 записей новые адреса ограничивает только Nginx. Перед запуском нескольких
+процессов нужен общий счётчик. Next.js должен слушать только локальный порт.
 
 **Прямая вставка мимо сайта.** Заявки и подписки вставляются под анонимным ключом (RLS), поэтому их можно
 записать и прямым POST в REST — мимо согласия, Zod, ловушки, лимитера и уведомления в Telegram. Insert-политики
@@ -847,8 +850,7 @@ POST узнаёт, подписан ли адрес (принятый риск).
 «предложение» и «запрос фото» сохраняют заявку без `item_id` и добавляют в текст строку
 «Предмет (slug): …», чтобы владелец видел предмет в инбоксе. Тихие места теперь тоже в журнале:
 `lib/notify.ts` (Telegram не принял на последней попытке — `scope: "notify"`; без настроенного Telegram
-только факт заявки, без текста), `lib/ratelimit.ts` (`scope: "ratelimit"`, лимитер по-прежнему
-fail-open), `lib/redirects.ts` (`scope: "redirects"`, карта редиректов по-прежнему fail-open).
+только факт заявки, без текста), `lib/redirects.ts` (`scope: "redirects"`, карта редиректов по-прежнему fail-open).
 Без id и путей пишут и общие места: `removeStorageFiles` (`lib/admin/storage.ts`) — scope, код и число
 файлов (в пути файла — id предмета или статьи); `instrumentation.ts` (`onRequestError`) — шаблон маршрута
 (`routePath`, например `/(admin)/admin/items/[id]/edit`), тип и метод, без адреса запроса, а `QueryError`
@@ -1054,20 +1056,19 @@ SQL-запросом (MCP), триггер действует и там.
 
 На REG.RU для витрины задаём `NEXT_PUBLIC_SUPABASE_URL` и `NEXT_PUBLIC_SITE_URL`
 равными `https://reliqua.ru`, а `NEXT_PUBLIC_SUPABASE_ANON_KEY` берём из новой установки.
-В сборку не включаем прежний `.env.production`. Секреты `SUPABASE_SERVICE_ROLE_KEY`
-и `REVALIDATE_SECRET` допустимы только на сервере для функций, которым они нужны.
-Для совместимости с текущей проверкой в `lib/indexnow.ts` только рабочему выпуску
-задан `VERCEL_ENV=production`. Это условие включения IndexNow. Локальную разработку
-и E2E по-прежнему изолируем от обеих площадок.
+В Git в `.env.production` оставляем только канонический URL. Секреты и параметры
+интеграций держим на сервере. Только для рабочего выпуска задаём
+`RELIQUA_ENV=production`. Это включает ограничитель форм и разрешает IndexNow
+на основном домене при наличии `INDEXNOW_KEY`. Сборка и публикация описаны
+в [инструкции REG.RU](docs/plans/2026-12-16-reg-ru.md).
 
 Опциональные (без них фича молча выключена): `TELEGRAM_BOT_TOKEN`,
 `TELEGRAM_CHAT_ID`, `NEXT_PUBLIC_YANDEX_METRICA_ID`, `NEXT_PUBLIC_GA_ID`,
 `NEXT_PUBLIC_YANDEX_VERIFICATION`, `NEXT_PUBLIC_GOOGLE_VERIFICATION`,
-`SENTRY_DSN`, `NEXT_PUBLIC_SENTRY_DSN`, `UPSTASH_REDIS_REST_URL`,
-`UPSTASH_REDIS_REST_TOKEN`, `INDEXNOW_KEY` (ключ публичный по протоколу IndexNow; без него
+`SENTRY_DSN`, `NEXT_PUBLIC_SENTRY_DSN`, `INDEXNOW_KEY` (ключ публичный по протоколу IndexNow; без него
 пинг выключен).
 
-В `.env.production` прежней площадки лежит `NEXT_PUBLIC_YANDEX_METRICA_ID=114910294`. Выключатель
+Номер Метрики подставляется на сервере. Выключатель
 `NEXT_PUBLIC_ANALYTICS_OFF=1` (Метрика, GA и cookie источника визита не работают нигде,
 `analyticsAllowed`) снят 2026-12-07 по решению владельца, когда политика конфиденциальности
 описала аналитику (§2.5); вернуть строку — значит снова выключить аналитику целиком;
@@ -1126,7 +1127,7 @@ node scripts/build-reference-content.mjs [--check]
                       со статусом review); --check — только проверка (её же гоняет юнит-тест). SQL в боевую
                       БД — частями через MCP execute_sql (§14), локально —
                       docker exec -i supabase_db_antik psql -U postgres -v ON_ERROR_STOP=1 < <файл>
-pnpm fixtures:dump    обновить supabase/seed.test.sql (читает .env.production,
+pnpm fixtures:dump    обновить supabase/seed.test.sql (читает .env.local,
                       только публичные данные через anon-ключ)
 npx supabase start    локальный стек (Docker; с imgproxy — трансформацией картинок для /media)
 npx supabase status -o env   ключи локального стека для .env.local
@@ -1140,7 +1141,9 @@ Playwright запускает сценарии по очереди. У лока�
 
 `pnpm test:e2e` идёт **только против локального стека**: guard в
 `tests/e2e/global-setup.ts` падает, если env или сборка `.next` указывают на
-`https://<x>.supabase.co`. Обход — `E2E_ALLOW_REMOTE=1`, только осознанно.
+удалённый API. Для готовой сборки guard читает публичный адрес из
+`required-server-files.json` и блокирует старую сборку без маркера.
+Даже `E2E_ALLOW_REMOTE=1` не разрешает рабочий домен RELIQUA.
 
 Флаги и фильтры Playwright передаются через `pnpm exec playwright test …`
 (например `--trace off`, `-g "название"`, `--update-snapshots`).
@@ -1320,6 +1323,13 @@ E2E-фикстуры не привязаны к демо-слагам из `seed
 
 Версии проставлены ретроспективно по вехам разработки и не соответствуют
 git-тегам. Номер в `package.json` совпадает с последней записью здесь.
+
+### [0.33.0] — 2026-12-16 · см. git log
+
+Публикация на REG.RU с предварительной проверкой и откатом. Настройки старого
+облака исключены из сборки. Лимит форм работает в памяти процесса, адрес API
+фиксируется в манифесте для защиты E2E. Добавлены сценарии зашифрованных копий,
+репетиции восстановления, выгрузки в S3 и наблюдения за VPS. Схема БД без изменений.
 
 ### [0.32.2] — 2026-12-15 · bd07a58
 У формы входа и админки общий фирменный знак. Картина с главной адаптируется

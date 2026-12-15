@@ -3,7 +3,7 @@
 // Ходит в REST под anon-ключом: RLS отдаёт ровно то, что и так видно на сайте
 // (справочники, опубликованные предметы и фото, журнал, отзывы). Заявки,
 // подписчики и профили anon недоступны по построению — ПДн в снимок не попадут.
-// Запуск: node --env-file=.env.production scripts/dump-fixtures.mjs
+// Запуск: node --env-file=.env.local scripts/dump-fixtures.mjs
 import { writeFileSync } from "node:fs";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

@@ -1,58 +1,41 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { createLeadLimiter, leadRateLimited } from "@/lib/ratelimit";
 
-const h = vi.hoisted(() => ({ logError: vi.fn(), limit: vi.fn() }));
-vi.mock("@/lib/logger", () => ({ logError: h.logError }));
-vi.mock("next/headers", () => ({ headers: async () => new Headers({ "x-forwarded-for": "203.0.113.7" }) }));
-vi.mock("@upstash/redis", () => ({ Redis: class {} }));
-vi.mock("@upstash/ratelimit", () => {
-  class Ratelimit {
-    static slidingWindow() {
-      return {};
-    }
-    limit = h.limit;
-  }
-  return { Ratelimit };
-});
-
-beforeEach(() => {
-  h.logError.mockClear();
-  h.limit.mockReset();
-  vi.resetModules();
-});
+const h = vi.hoisted(() => ({ ip: "203.0.113.7" }));
+vi.mock("next/headers", () => ({
+  headers: async () => new Headers({ "x-real-ip": h.ip, "x-forwarded-for": "198.51.100.1" }),
+}));
 afterEach(() => vi.unstubAllEnvs());
 
-async function load(configured: boolean) {
-  vi.stubEnv("UPSTASH_REDIS_REST_URL", configured ? "https://redis.example" : "");
-  vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", configured ? "tok" : "");
-  return (await import("@/lib/ratelimit")).leadRateLimited;
-}
-
-describe("leadRateLimited", () => {
-  it("без ключей Upstash — не ограничивает и молчит", async () => {
-    const leadRateLimited = await load(false);
-    expect(await leadRateLimited()).toBe(false);
-    expect(h.logError).not.toHaveBeenCalled();
+describe("ограничение заявок на REG.RU", () => {
+  it("скользящее окно, отклонённые попытки не продлевают блокировку", () => {
+    const limited = createLeadLimiter();
+    for (let i = 0; i < 6; i++) expect(limited("a", i * 1000)).toBe(false);
+    expect(limited("a", 59_999)).toBe(true);
+    expect(limited("b", 59_999)).toBe(false);
+    expect(limited("a", 60_000)).toBe(false);
+    expect(limited("a", 60_001)).toBe(true);
+    expect(limited("a", 61_000)).toBe(false);
   });
 
-  it("лимит исчерпан — ограничивает, без записи в журнал", async () => {
-    h.limit.mockResolvedValue({ success: false });
-    const leadRateLimited = await load(true);
+  it("при заполнении сохраняет действующий лимит и освобождает старые записи", () => {
+    const limited = createLeadLimiter(1);
+    for (let i = 0; i < 6; i++) limited("a", 0);
+    expect(limited("b", 1)).toBe(false);
+    expect(limited("a", 1)).toBe(true);
+    for (let i = 0; i < 6; i++) expect(limited("b", 60_000)).toBe(false);
+    expect(limited("b", 60_000)).toBe(true);
+  });
+
+  it("включается только на сервере и использует адрес от Nginx", async () => {
+    vi.stubEnv("RELIQUA_ENV", "test");
+    for (let i = 0; i < 8; i++) expect(await leadRateLimited()).toBe(false);
+    vi.stubEnv("RELIQUA_ENV", "production");
+    for (let i = 0; i < 6; i++) expect(await leadRateLimited()).toBe(false);
     expect(await leadRateLimited()).toBe(true);
-    expect(h.logError).not.toHaveBeenCalled();
-  });
-
-  it("лимит не исчерпан — не ограничивает", async () => {
-    h.limit.mockResolvedValue({ success: true });
-    expect(await (await load(true))()).toBe(false);
-    expect(h.logError).not.toHaveBeenCalled();
-  });
-
-  it("Upstash настроен, но недоступен — заявка не блокируется, сбой в журнале (scope ratelimit), без IP и текста ошибки", async () => {
-    h.limit.mockRejectedValue(new Error("connect ECONNREFUSED 203.0.113.7"));
-    const leadRateLimited = await load(true);
+    h.ip = "2001:db8::1";
     expect(await leadRateLimited()).toBe(false);
-    expect(h.logError).toHaveBeenCalledTimes(1);
-    expect(h.logError.mock.calls[0][1]).toEqual({ scope: "ratelimit", code: null });
-    expect(JSON.stringify(h.logError.mock.calls)).not.toContain("203.0.113.7");
+    h.ip = "";
+    expect(await leadRateLimited()).toBe(false);
   });
 });

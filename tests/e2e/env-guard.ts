@@ -31,6 +31,16 @@ export function isLocalSupabaseUrl(url: string): boolean {
 
 /** Первый адрес удалённого Supabase, зашитый в собранный `.next`, или null. */
 export function findRemoteSupabaseInBuild(nextDir: string, ignoreOrigins: string[] = []): string | null {
+  // Сканирование всех строк "reliqua.ru" даёт ложные срабатывания на публичных ссылках.
+  // В манифесте API отделён от URL статических картинок и от runtime-окружения.
+  if (existsSync(path.join(nextDir, "BUILD_ID"))) {
+    const file = path.join(nextDir, "required-server-files.json");
+    const api = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")).config?.env?.RELIQUA_BUILD_API : null;
+    if (typeof api !== "string") {
+      throw new Error("E2E остановлены: у сборки нет отметки адреса API. Пересоберите локально.");
+    }
+    if (api && !isLocalSupabaseUrl(api)) return new URL(api).origin;
+  }
   const stack = [path.join(nextDir, "server"), path.join(nextDir, "static")];
   while (stack.length > 0) {
     const dir = stack.pop()!;
@@ -55,6 +65,12 @@ export function assertSafeE2eTarget(opts: {
   buildHit: string | null;
   allowRemote: boolean;
 }): void {
+  // Даже явный допуск удалённого стенда не распространяется на рабочий домен.
+  for (const address of [opts.url, opts.buildHit]) {
+    if (address && /^https?:\/\/(?:www\.)?reliqua\.ru(?:[.:/?#]|$)/i.test(address)) {
+      throw new Error("E2E остановлены: рабочая база RELIQUA. Пересоберите с локальным API.");
+    }
+  }
   if (opts.allowRemote) return;
   if (opts.url && !isLocalSupabaseUrl(opts.url)) {
     throw new Error(
