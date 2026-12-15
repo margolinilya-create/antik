@@ -1,7 +1,7 @@
 -- Версия со старой вкладки, быстрая смена, полный состав и отмена сделки.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(43);
+select plan(48);
 
 insert into auth.users (id, email) values
  ('00000000-0000-4000-8000-0000000000d6', 'manager36@reliqua.test'),
@@ -30,6 +30,19 @@ insert into inquiries (id, type, customer_name, phone, items_snapshot, updated_a
  ('36000000-0000-4000-8000-000000000025', 'reserve', 'Тест', '+70000000000',
   '[{"slug":"qa-sale-a"},7]', '2020-01-01');
 
+-- Видимый резерв не доказывает, что сохранилась связь с каждой позицией.
+insert into items(id,slug,title_ru,status) values
+ ('36000000-0000-4000-8000-000000000004','qa-sale-d','Старый резерв','reserved');
+insert into inquiries(id,type,customer_name,phone,status,items_snapshot) values
+ ('36000000-0000-4000-8000-000000000026','reserve','Тест','+70000000000','new',
+  '[{"slug":"qa-sale-b","item_id":"bad-id"}]'),
+ ('36000000-0000-4000-8000-000000000027','reserve','Тест','+70000000000','in_progress',
+  '[{"slug":"qa-sale-d"}]');
+update internal.legacy_inquiry_items set item_id=null
+ where inquiry_id='36000000-0000-4000-8000-000000000027';
+insert into item_reservations (item_id,inquiry_id) values
+ ('36000000-0000-4000-8000-000000000004','36000000-0000-4000-8000-000000000027');
+
 set local role anon;
 select throws_ok($$select set_item_status('36000000-0000-4000-8000-000000000001','sold','2020-01-01')$$,
  '42501', null, 'аноним не меняет статус');
@@ -45,6 +58,16 @@ select is((select count(*)::int from inquiry_linked_items(array['36000000-0000-4
  0, 'viewer не получает предметы заявки через функцию с правами владельца');
 
 set local request.jwt.claims to '{"sub":"00000000-0000-4000-8000-0000000000d6","role":"authenticated"}';
+select throws_ok($$select * from internal.inquiry_composition('{}')$$,
+ '42501', null, 'служебный разбор корзины недоступен напрямую');
+select ok((select count(*)=2 and bool_and(composition_verified) from admin_inbox_items(
+ array['36000000-0000-4000-8000-000000000021']::uuid[])), 'проверены обе позиции корзины');
+select ok((select not composition_verified from admin_inbox_items(
+ array['36000000-0000-4000-8000-000000000024']::uuid[])), 'карточка замечает дубль после объединения строк');
+select ok((select not composition_verified from admin_inbox_items(
+ array['36000000-0000-4000-8000-000000000026']::uuid[])), 'совпадение slug не исправляет повреждённый UUID');
+select ok((select reserved_here and not composition_verified from admin_inbox_items(
+ array['36000000-0000-4000-8000-000000000027']::uuid[])), 'старый резерв виден, но состав не подтверждён');
 select throws_ok($$select internal.save_item(null, '{"title_ru":"Тест","slug":"qa-bypass"}')$$,
  '42501', null, 'прежняя реализация сохранения недоступна напрямую');
 select throws_ok($$delete from item_materials where item_id='36000000-0000-4000-8000-000000000001'$$,

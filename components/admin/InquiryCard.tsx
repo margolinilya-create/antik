@@ -100,7 +100,7 @@ export function InquiryCard({
         {linkedItemsFailed && q.item && <p>{q.item.title_ru}</p>}
         {hasItems && (
           <InquiryReservation inquiryId={q.id} items={q.linked_items} updatedAt={q.updated_at}
-            failed={linkedItemsFailed} missing={missingItems(q)} closed={q.status === "won" || q.status === "lost"}>
+            failed={linkedItemsFailed} missing={missingItems(q)} status={q.status}>
             {q.linked_items.map((i) => <CurrentItem item={i} back={selfHref} key={i.id} />)}
           </InquiryReservation>
         )}

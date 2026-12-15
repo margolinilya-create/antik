@@ -78,6 +78,21 @@ describe("InquiryReservation: предметы заявки не загрузи�
     expect(host.querySelectorAll("button")).toHaveLength(0);
   });
 
+  it("не предлагает резерв, продажу и отмену при неподтверждённом составе", () => {
+    const item = { id: "i1", slug: "vaza", title_ru: "Ваза", composition_verified: false };
+    const props = { updatedAt: "2026-12-10T12:00:00Z", inquiryId: "q1" };
+    for (const [status, availability, buttons] of [
+      ["new", "in_stock", []],
+      ["in_progress", "reserved", ["Снять резерв"]],
+      ["won", "sold", []],
+    ] as const) {
+      const items = [{ ...item, status: availability, reserved_here: status === "in_progress", sold_here: status === "won" }];
+      act(() => root.render(createElement(InquiryReservation, { ...props, status, items })));
+      expect(host.textContent).toContain("Сверьте состав заявки");
+      expect([...host.querySelectorAll("button")].map((b) => b.textContent)).toEqual(buttons);
+    }
+  });
+
   it("отправляет UUID показанных предметов вместо повторного поиска по адресу", async () => {
     const props = { updatedAt: "2026-12-10T12:00:00Z", inquiryId: "q1" };
     const items = ["i1", "i2"].map((id) => ({

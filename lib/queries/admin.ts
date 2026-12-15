@@ -252,6 +252,8 @@ export interface LinkedItem {
   price?: number | null;
   currency?: import("@/types/database").Currency;
   prior_slugs?: string[];
+  /** 0037 сверяет позиции корзины и привязку предмета по правилам записи 0036. */
+  composition_verified?: boolean;
   id: string;
   slug: string;
   title_ru: string;
@@ -289,8 +291,8 @@ export interface AdminInquiry {
 
 const snapshotItemSchema = z.object({
   currency: z.enum(["RUB", "USD", "EUR"]).optional().catch(undefined),
-  // Снимок пишет аноним: кривой item_id не повод выкинуть предмет — он становится null,
-  // а резерв найдёт предмет по slug.
+  // Сохраняем повреждённую строку для просмотра. Принимать решение о резерве
+  // по одному slug нельзя. Корректность исходного UUID проверяет БД.
   item_id: z.unknown().optional().transform((v) => (isUuid(v) ? v : null)),
   slug: z.string(),
   title: z.string(),
@@ -367,6 +369,7 @@ async function attachLinkedItems(
     const linked: LinkedItem = {
       id: item_id,
       ...item,
+      composition_verified: r.composition_verified === true,
       sold_here: r.status === "sold" && r.sold_here === true,
     };
     byInquiry.set(inquiry_id, [...(byInquiry.get(inquiry_id) ?? []), linked]);

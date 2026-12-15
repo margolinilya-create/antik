@@ -271,6 +271,19 @@ language sql stable security definer set search_path = public, pg_temp as $$
    order by r.inquiry_id, i.id;
 $$;
 
+-- Карточка и запись одинаково проверяют состав. Одна строка item_id может
+-- одновременно указывать на позицию снимка. Повтор внутри самой корзины запрещён.
+create or replace function internal.inquiry_composition(p_inquiry_ids uuid[])
+returns table (inquiry_id uuid, item_ids uuid[], missing_pos bigint, has_duplicate boolean)
+language sql stable set search_path = public, pg_temp as $$
+  select r.inquiry_id, array_agg(distinct r.item_id order by r.item_id),
+         min(r.ordinal_no) filter (where r.item_id is null or r.invalid),
+         count(*) filter (where r.ordinal_no > 0) >
+           count(distinct r.item_id) filter (where r.ordinal_no > 0)
+    from internal.inquiry_refs(p_inquiry_ids) r
+   group by r.inquiry_id;
+$$;
+
 -- Под блокировкой заявки проверяем полноту состава, затем блокируем предметы
 -- в порядке id и проверяем повторно (переименование или удаление за время ожидания).
 create or replace function internal.lock_inquiry_items(p_id uuid)
@@ -281,9 +294,8 @@ declare
   v_count int;
   v_duplicate boolean;
 begin
-  select array_agg(distinct item_id order by item_id), min(ordinal_no) filter(where item_id is null or invalid),
-         count(*) filter(where ordinal_no > 0) > count(distinct item_id) filter(where ordinal_no > 0)
-    into v_ids, v_pos, v_duplicate from internal.inquiry_refs(array[p_id]);
+  select item_ids, missing_pos, has_duplicate
+    into v_ids, v_pos, v_duplicate from internal.inquiry_composition(array[p_id]);
   if v_pos is not null then
     raise exception 'missing item' using errcode = 'RQ007', detail = v_pos::text;
   end if;
@@ -292,7 +304,8 @@ begin
   perform 1 from items where id = any(v_ids) order by id for update;
   get diagnostics v_count = row_count;
   if v_count <> cardinality(v_ids) or v_ids is distinct from (
-     select array_agg(distinct item_id order by item_id) from internal.inquiry_refs(array[p_id])
+     select item_ids from internal.inquiry_composition(array[p_id])
+       where missing_pos is null and not has_duplicate
   ) then
     raise exception 'composition changed' using errcode = 'RQ008';
   end if;
@@ -409,6 +422,7 @@ begin
 end $$;
 
 revoke execute on function internal.lock_inquiry_items(uuid), internal.inquiry_refs(uuid[]),
+  internal.inquiry_composition(uuid[]),
   internal.bind_legacy_inquiry_items(uuid,jsonb,timestamptz), internal.capture_legacy_inquiry_items(),
   internal.track_current_item_sale(),
   internal.lock_item_for_write(uuid,item_status,timestamptz,boolean),

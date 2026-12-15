@@ -147,8 +147,22 @@ describe("предметы заявки", () => {
     const { rows } = await listInquiries();
     expect(rows.map((r) => r.linked_items)).toEqual([
       [],
-      [{ id: "i1", slug: "vaza", title_ru: "Ваза", status: "reserved", reserved_here: true, sold_here: false }],
+      [{ id: "i1", slug: "vaza", title_ru: "Ваза", status: "reserved", reserved_here: true, sold_here: false, composition_verified: false }],
     ]);
+  });
+
+  it("подтверждение состава передаётся только для проверенной заявки", async () => {
+    db.result = { data: [row({ id: "q1" }), row({ id: "q2" })], error: null };
+    db.rpc = {
+      data: [
+        { inquiry_id: "q1", item_id: "i1", composition_verified: true },
+        { inquiry_id: "q2", item_id: "i1", composition_verified: false },
+      ],
+      error: null,
+    };
+    const { listInquiries } = await import("@/lib/queries/admin");
+    const { rows } = await listInquiries();
+    expect(rows.map((q) => q.linked_items[0].composition_verified)).toEqual([true, false]);
   });
 
   it("историческая продажа остаётся на сверке до подтверждения текущей связи", async () => {

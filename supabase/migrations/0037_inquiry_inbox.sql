@@ -50,7 +50,7 @@ returns table (
   inquiry_id uuid, item_id uuid, slug text, title_ru text, status public.item_status,
   reserved_here boolean, held_by uuid, image text, maker text, dating text,
   price numeric, currency public.currency, prior_slugs text[],
-  sold_here boolean, sale_needs_review boolean
+  sold_here boolean, sale_needs_review boolean, composition_verified boolean
 )
 language sql stable security definer set search_path = public, pg_temp as $$
   select l.*, active.inquiry_id,
@@ -69,8 +69,11 @@ language sql stable security definer set search_path = public, pg_temp as $$
          i.status = 'sold' and sale.item_id is null and exists (
            select 1 from item_reservations r where r.item_id = i.id
              and r.inquiry_id = l.inquiry_id and r.close_reason = 'sold'
-         )
+         ),
+         -- Старый резерв может дать видимую строку даже при утраченной связи.
+         coalesce(c.missing_pos is null and not c.has_duplicate and l.item_id = any(c.item_ids), false)
     from inquiry_linked_items(p_inquiry_ids) l
+    left join internal.inquiry_composition(p_inquiry_ids) c on c.inquiry_id = l.inquiry_id
     join items i on i.id = l.item_id
     left join makers m on m.id = i.maker_id
     left join internal.current_item_sales sale on sale.item_id = i.id

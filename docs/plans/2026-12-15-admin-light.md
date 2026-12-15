@@ -1,4 +1,4 @@
-# RELIQUA · Проверка и выпуск админки 0.30.0
+# RELIQUA · Проверка и выпуск админки 0.30.1
 
 Ветка `codex/admin-light` предназначена для ревью через PR в `main`. Публикация сайта
 и изменение рабочей базы требуют отдельного согласования. Слияние в `main` запускает Vercel.
@@ -36,6 +36,93 @@
 - Новые снимки корзины сохраняют валюту. Для старых цен без валюты есть явная пометка.
   Общая сумма в разных валютах не вычисляется.
 
+## Контроль старых данных
+
+Выполнить после 0039 на восстановленной копии с правом чтения служебной схемы.
+Запрос возвращает только количества. Строки с отсутствующей позицией попадают
+в `unresolved`. Отдельно считаются повторы в полностью распознанных корзинах.
+Группы с резервами и продажами могут пересекаться с другими группами.
+
+```sql
+begin read only;
+with active as (
+  select inquiry_id, array_agg(item_id order by item_id) as held
+  from public.item_reservations
+  where closed_at is null
+  group by inquiry_id
+), checks as (
+  select q.status, a.held, c.item_ids, c.missing_pos, c.has_duplicate
+  from public.inquiries q
+  left join active a on a.inquiry_id = q.id
+  left join internal.inquiry_composition(array(select id from public.inquiries)) c
+    on c.inquiry_id = q.id
+)
+select count(*) as inquiries,
+       count(*) filter (where missing_pos is not null) as unresolved,
+       count(*) filter (where missing_pos is null and has_duplicate) as duplicates,
+       count(*) filter (where held is not null and
+         (held is distinct from item_ids or status <> 'in_progress'
+          or missing_pos is not null or has_duplicate)) as holds_to_review,
+       (select count(*) from public.items i
+          left join internal.current_item_sales s on s.item_id = i.id
+         where i.status = 'sold' and s.item_id is null) as sales_to_review
+from checks;
+rollback;
+```
+
+На локальном наборе после двух заявок с резервной витрины получены 1 010 обращений,
+5 с неразрешённой позицией, 1 с дублем, 2 резерва для сверки и 1 историческая продажа.
+Это тестовые числа. Объём ручной работы в галерее определяется отдельно.
+
+## Аварийная витрина при недоступности админки
+
+На случай проблемы после смены функций БД проверена отдельная сборка. Сохраняем
+витрину из `d08488d` и обработчик корзины из PR с записью UUID и валюты. Убираем
+маршруты админки и входа со старыми операциями записи. Вместо них отдаём 503
+без кеширования. Для гостя переход через страницу входа тоже заканчивается 503.
+Сотрудники временно не обрабатывают заявки. Новые обращения продолжают записываться
+в ту же БД. Для проверки выключить внешние интеграции.
+
+Из корня репозитория на проверенном SHA PR выполнить в Bash. Убедиться, что в локальном
+Git есть исходный коммит витрины. Папка для сборки создаётся за пределами проекта.
+
+```bash
+set -euo pipefail
+export_dir="$(mktemp -d)/storefront"
+mkdir "$export_dir"
+git archive d08488db914efce65097ef990090fa50e1a1b831 -- . \
+  ':(exclude)app/(admin)' ':(exclude)app/(auth)' ':(exclude)components/admin' \
+  ':(exclude)lib/admin/reference-server.ts' ':(exclude)tests' ':(exclude).env.production' \
+  | tar -xf - -C "$export_dir"
+git archive HEAD -- 'app/(storefront)/cart/actions.ts' | tar -xf - -C "$export_dir"
+mkdir -p "$export_dir/app/login" "$export_dir/app/admin/[[...path]]"
+cat > "$export_dir/app/login/route.ts" <<'TS'
+export function GET() {
+  return new Response("Админка временно закрыта на обслуживание.", {
+    status: 503,
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "no-store",
+      "Retry-After": "600",
+      "X-Robots-Tag": "noindex",
+    },
+  });
+}
+export const POST = GET;
+TS
+cp "$export_dir/app/login/route.ts" "$export_dir/app/admin/[[...path]]/route.ts"
+test ! -e "$export_dir/app/(admin)"
+test ! -e "$export_dir/app/(auth)"
+```
+
+В полученной папке подготовить Node и pnpm [по инструкции](../CODEX.md),
+выполнить `corepack pnpm install --frozen-lockfile`. Указать переменные только
+изолированной цели и выполнить `corepack pnpm build`. Проверить отказ на входе,
+на странице админки и на POST из открытой сессии, каталог и создание тестовой заявки.
+Вернуть основную сборку с той же базой. Найти обращение по тестовой почте, сверить
+предмет и валюту, убедиться, что обращение одно. Перед рабочим выпуском подготовить
+такую сборку с согласованным окружением и проверить возможность переключения.
+
 ## Перед слиянием
 
 1. Сверить SHA ветки с проверенным коммитом PR и получить успешные проверки CI.
@@ -47,7 +134,7 @@
    Сверить журнал миграций по содержанию и версии. У 0034 и 0035 в рабочей базе другие номера.
    Не запускать автоматическое применение всей локальной истории.
 4. На отдельной восстановленной копии оценить перенос старых заявок, время блокировок,
-   расхождения и объём ручной сверки. Проверить совместимую резервную сборку админки до обновления.
+   расхождения и объём ручной сверки. Проверить совместимую резервную сборку витрины до обновления.
    При отсутствии проверенного пути отката отложить выпуск.
 
 ## Порядок после отдельного разрешения
