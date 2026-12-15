@@ -18,5 +18,6 @@ export function MarkTimeline({ marks }: { marks: MarkSummary[] }) {
     image: m.image_path ? imageUrl(m.image_path, { width: 96 }) : null,
     bar: barPosition(span, m.year_from, m.year_to, span.max),
   }));
-  return <TimelineChart key={dated[0].maker_slug} rows={rows} span={span} hasUndated={dated.length < marks.length} />;
+  const maker = dated[0].maker_slug;
+  return <TimelineChart key={maker} maker={maker} rows={rows} span={span} hasUndated={dated.length < marks.length} />;
 }

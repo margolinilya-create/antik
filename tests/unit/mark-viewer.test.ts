@@ -12,8 +12,12 @@ vi.mock("next/image", () => ({
   default: ({ src, alt }: { src: string; alt: string }) => createElement("img", { src, alt }),
 }));
 vi.mock("next/link", () => ({
-  default: (props: { children: ReactNode; href: string; "data-match"?: boolean }) =>
-    createElement("a", { href: props.href, "data-match": props["data-match"] }, props.children),
+  default: (props: { children: ReactNode; href: string; "data-match"?: boolean; onNavigate: () => void }) =>
+    createElement("a", {
+      href: props.href,
+      "data-match": props["data-match"],
+      onClick: (e: MouseEvent) => { e.preventDefault(); props.onNavigate(); },
+    }, props.children),
 }));
 
 let root: Root;
@@ -35,6 +39,7 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root.unmount());
   host.remove();
+  window.history.replaceState(null, "");
 });
 
 const mark = (slug: string, from: number | null, to: number | null) => toMarkSummary({
@@ -89,6 +94,24 @@ describe("Хронология марок", () => {
     expect(host.querySelector("input")).toBeNull();
     act(() => root.render(createElement(MarkTimeline, { marks: [mark("unknown", null, null)] })));
     expect(host.querySelector("figure")).toBeNull();
+  });
+
+  it("при возврате восстанавливает год и фильтр только для той же фабрики, сохраняя адрес", () => {
+    const marks = [mark("early", 1864, 1889), mark("late", 1889, 1917)];
+    const url = window.location.href;
+    window.history.replaceState({ existing: "ok" }, "");
+    act(() => root.render(createElement(MarkTimeline, { marks })));
+    typeYear("1900");
+    click('[type="checkbox"]');
+    click('li:not([hidden]) a');
+    expect(window.location.href).toBe(url);
+    expect(window.history.state.existing).toBe("ok");
+    const other = marks.map(m => ({ ...m, maker_slug: "other" }));
+    act(() => root.render(createElement(MarkTimeline, { marks: other })));
+    expect(host.querySelectorAll("li[hidden]")).toHaveLength(0);
+    act(() => root.render(createElement(MarkTimeline, { marks })));
+    expect(host.querySelector<HTMLInputElement>('[aria-label="Введите год"]')?.value).toBe("1900");
+    expect(host.querySelectorAll("li[hidden]")).toHaveLength(1);
   });
 });
 

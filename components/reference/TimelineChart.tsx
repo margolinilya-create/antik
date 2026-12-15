@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Check, ChevronRight, Minus, Plus } from "lucide-react";
+import { useMounted } from "@/lib/hooks/useMounted";
 import { isActiveInYear, yearPosition, yearTicks, type Span, type barPosition } from "@/lib/reference/years";
 import styles from "./TimelineChart.module.css";
 
@@ -38,14 +39,35 @@ function Ticks({ span, select }: { span: Span; select: (year: number) => void })
   ));
 }
 
-export function TimelineChart({ rows, span, hasUndated }: { rows: Row[]; span: Span; hasUndated: boolean }) {
-  const [year, setYear] = useState<number | null>(null);
+type Selection = { year: number | null; onlyMatches: boolean };
+const allYears: Selection = { year: null, onlyMatches: false };
+
+function previousSelection(maker: string, span: Span): Selection {
+  const saved = window.history.state?.reliquaTimeline;
+  if (saved?.maker !== maker || !Number.isInteger(saved.year) || saved.year < span.min || saved.year > span.max) {
+    return allYears;
+  }
+  return { year: saved.year, onlyMatches: saved.onlyMatches === true };
+}
+
+type Props = { maker: string; rows: Row[]; span: Span; hasUndated: boolean };
+
+export function TimelineChart({ maker, rows, span, hasUndated }: Props) {
+  const mounted = useMounted();
+  const [selection, setSelection] = useState<Selection | null>(null);
   const [draft, setDraft] = useState<string | null>(null);
-  const [onlyMatches, setOnlyMatches] = useState(false);
+  const { year, onlyMatches } = selection ?? (mounted ? previousSelection(maker, span) : allYears);
+  // Запоминаем выбор в текущей записи истории только при переходе из строки.
+  // Возврат через «Назад» восстановит фильтр, у прямой ссылки будет полная шкала.
+  const remember = () => {
+    const state = window.history.state;
+    if (year === null && !state?.reliquaTimeline) return;
+    const reliquaTimeline = year === null ? null : { maker, year, onlyMatches };
+    window.history.replaceState({ ...state, reliquaTimeline }, "");
+  };
   const select = (value: number | null) => {
     setDraft(null);
-    setYear(value);
-    if (value === null) setOnlyMatches(false);
+    setSelection(value === null ? allYears : { year: value, onlyMatches });
   };
   const changeYear = (delta: number) => {
     if (year === null) select(delta < 0 ? span.max : span.min);
@@ -114,7 +136,7 @@ export function TimelineChart({ rows, span, hasUndated }: { rows: Row[]; span: S
                 "За этот год клейм в справочнике нет"
               ) : (
                 <label className="flex min-h-9 cursor-pointer items-center gap-2">
-                  <input type="checkbox" checked={onlyMatches} onChange={(e) => setOnlyMatches(e.target.checked)}
+                  <input type="checkbox" checked={onlyMatches} onChange={(e) => setSelection({ year, onlyMatches: e.target.checked })}
                     className="size-4 accent-accent" />
                   Только совпадения ({count})
                 </label>
@@ -150,7 +172,7 @@ export function TimelineChart({ rows, span, hasUndated }: { rows: Row[]; span: S
           const selected = year !== null && active;
           return (
             <li key={row.href} hidden={onlyMatches && !active}>
-              <Link href={row.href} prefetch={false} className={styles.row} data-match={selected || undefined}>
+              <Link href={row.href} prefetch={false} onNavigate={remember} className={styles.row} data-match={selected || undefined}>
                 <span className="flex min-w-0 items-center gap-3">
                   {row.image && (
                     <Image src={row.image} alt="" width={44} height={44} sizes="44px" className="size-11 shrink-0 bg-white object-contain" />
