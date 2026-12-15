@@ -1,6 +1,7 @@
 import { truncateMeta } from "@/lib/seo/item-meta";
 import { stripBrand } from "@/lib/seo/title";
 import { formatYears } from "@/lib/reference/years";
+import { BRAND_CONTENT_KEYS } from "@/lib/knowledge/keys";
 import { COLORS, MARK_TYPES } from "@/lib/reference/vocab";
 import type { CountryInfo } from "@/lib/reference/countries";
 import type { ClueDetail, FactoryReference, MarkDetail } from "@/lib/reference/types";
@@ -51,8 +52,43 @@ export function markDescription(m: MarkDetail): string {
   return truncateMeta(parts.join(" "));
 }
 
-export function factoryTitle(f: Pick<FactoryReference, "name_ru" | "name_original">): string {
-  return `Клейма и марки ${f.name_ru}${f.name_original ? ` (${f.name_original})` : ""}`;
+// Редакционные названия закреплены за проверенными фабриками, даже если изменится адрес.
+const DATED_GUIDES: Record<string, { title: string; hint: string }> = {
+  lfz: {
+    title: "Клейма ЛФЗ и ИФЗ по годам",
+    hint: "Для советского фарфора найдите на шкале монограмму «ЛФЗ». Если на донце вензель, сравните начертание букв и цифр с императорскими марками.",
+  },
+  dulevo: {
+    title: "Клейма Дулёво по годам",
+    hint: "На дулёвском фарфоре встречаются надписи, монограмма «ДЗ» и силуэт сокола. Сравните рисунок знака и текст под ним с примерами на шкале.",
+  },
+  kuznetsov: {
+    title: "Клейма фарфора Кузнецова по годам",
+    hint: "Прочитайте надпись целиком. В клеймах Кузнецова рядом с фамилией встречаются названия разных фабрик. Сравните строки под орлом и место производства.",
+  },
+  gardner: {
+    title: "Клейма Гарднера по годам — фарфор Вербилок",
+    hint: "Обратите внимание на цвет и форму знака. В справочнике можно сравнить кобальтовую букву G, скрещённые мечи и печатное клеймо с двуглавым орлом.",
+  },
+  meissen: {
+    title: "Клейма Мейсен (Meissen) по годам",
+    hint: "Для датировки мейсенского фарфора сравните форму скрещённых мечей и дополнительные знаки. Проверьте, есть ли под мечами дуга или буквы над ними.",
+  },
+};
+
+export function datedGuide(f: Pick<FactoryReference, "id" | "marks">) {
+  if (!f.marks.some((m) => m.year_from != null || m.year_to != null)) return undefined;
+  return DATED_GUIDES[BRAND_CONTENT_KEYS[f.id]];
+}
+
+export function factoryTitle(f: FactoryReference): string {
+  const guide = datedGuide(f);
+  if (guide) return guide.title;
+  const title = `Клейма и марки ${f.name_ru}`;
+  const original = f.name_original?.trim();
+  if (!original || f.name_ru.includes(original)) return title;
+  const withOriginal = `${title} (${original})`;
+  return withOriginal.length <= 56 ? withOriginal : title;
 }
 
 export function countryTitle(c: CountryInfo): string {

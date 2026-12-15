@@ -5,7 +5,7 @@ import { firstItemPath, firstJournalPath, loginAsOwner, scrollPastItemCta } from
 // Automated WCAG 2 A/AA scan of key pages. Fails on serious/critical issues.
 // Item and journal pages are resolved from live lists — slugs are live data.
 // Юридические страницы: ссылки в тексте подчёркнуты (axe link-in-text-block, A-04).
-const PAGES = ["/", "/catalog", "item", "journal", "/sell", "/faq", "/oferta", "/politika-konfidencialnosti", "/collectors", "/brands", "/maker/meissen", "/marki/meissen", "/slovar"];
+const PAGES = ["/", "/catalog", "item", "journal", "/sell", "/concierge", "/faq", "/oferta", "/politika-konfidencialnosti", "/collectors", "/brands", "/maker/meissen", "/marki/meissen", "/slovar"];
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {

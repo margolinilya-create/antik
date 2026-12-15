@@ -49,8 +49,8 @@ describe("Условия RELIQUA", () => {
     expect(text).not.toMatch(/акцепт|страхован|по всему миру/i);
   });
 
-  it("видимые ответы совпадают с разметкой FAQPage", () => {
-    const doc = render(FaqPage);
+  it.each([FaqPage, SellPage, ConciergePage])("видимые ответы совпадают с разметкой FAQPage · %s", (Page) => {
+    const doc = render(Page);
     const faq = Array.from(doc.querySelectorAll('script[type="application/ld+json"]'))
       .map((s) => JSON.parse(s.textContent ?? "{}")).find((s) => s["@type"] === "FAQPage");
     const questions = Array.from(doc.querySelectorAll("dt"));
@@ -59,6 +59,10 @@ describe("Условия RELIQUA", () => {
       "@type": "Question", name: dt.textContent,
       acceptedAnswer: { "@type": "Answer", text: dt.nextElementSibling?.textContent },
     })));
+  });
+
+  it("FAQ объясняет условия обеих услуг", () => {
+    const doc = render(FaqPage);
     expect(doc.querySelector("dl")?.textContent).toContain("Оценка бесплатная");
     expect(doc.querySelector("dl")?.textContent).toContain("При покупке через галерею подбор бесплатный");
   });
@@ -73,5 +77,24 @@ describe("Условия RELIQUA", () => {
     expect(render(ConciergePage).textContent).toContain("При покупке через галерею подбор бесплатный");
     expect(render(SellPage).textContent).toContain("Бесплатная оценка");
     expect(render(SellPage).textContent).toContain("ссылку на фото");
+  });
+
+  it.each([
+    [SellPage, "/sell", "valuation"],
+    [ConciergePage, "/concierge", "selection"],
+  ] as const)("услуга описана теми же словами, что и на странице · %s", (Page, path, anchor) => {
+    const doc = render(Page);
+    const service = Array.from(doc.querySelectorAll('script[type="application/ld+json"]'))
+      .map((s) => JSON.parse(s.textContent ?? "{}")).find((s) => s["@type"] === "Service");
+    const url = new URL(path, site.url).href;
+    expect(service).toEqual({
+      "@context": "https://schema.org", "@type": "Service", "@id": url + "#service", url,
+      provider: { "@id": site.url + "/#gallery" },
+      name: doc.querySelector("h1")?.textContent, description: doc.querySelector("header p")?.textContent,
+    });
+    expect(doc.querySelectorAll("h1")).toHaveLength(1);
+    expect(doc.querySelector('a[href="/marki"]')).not.toBeNull();
+    expect(doc.querySelector(`a[href="#${anchor}"]`)).not.toBeNull();
+    expect(doc.querySelector(`section#${anchor} h2`)?.textContent).toContain("Заявка");
   });
 });

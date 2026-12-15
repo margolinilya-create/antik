@@ -16,12 +16,13 @@ import { BrandSource } from "@/components/brands/BrandSource";
 import { ItemCard } from "@/components/catalog/ItemCard";
 import { MarkCard } from "@/components/reference/MarkCard";
 import { MarkTimeline } from "@/components/reference/MarkTimeline";
+import { MarkServices } from "@/components/reference/MarkServices";
 import { SourcesList } from "@/components/reference/SourcesList";
 import { Breadcrumbs, type Crumb } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildFactoryJsonLd, buildFaqJsonLd, buildLinkListJsonLd } from "@/lib/seo/jsonld";
 import { pageMeta } from "@/lib/seo/meta";
-import { factoryTitle } from "@/lib/seo/reference";
+import { datedGuide, factoryTitle } from "@/lib/seo/reference";
 import { truncateMeta } from "@/lib/seo/item-meta";
 import { countryByCode } from "@/lib/reference/countries";
 import { formatYears, timelineSpan } from "@/lib/reference/years";
@@ -47,6 +48,8 @@ const RELATION: Record<FactoryRelation["relation"], { from: string; to: string }
 };
 
 function describe(f: FactoryReference): string {
+  const guide = datedGuide(f);
+  if (guide) return truncateMeta(guide.hint);
   const country = countryByCode(f.country_code);
   const plain = (f.reference_body_ru ?? "").replace(/^#+\s.*$/gm, "").replace(/[*_>#[\]()]/g, "");
   const lead = [
@@ -93,6 +96,7 @@ export default async function FactoryPage({ params }: { params: Params }) {
   const identity = getBrandIdentity(f.slug, f.marks, f.id);
   const brandPage = brands.find((brand) => brand.slug === f.slug && brand.href === "/maker/" + f.slug);
   const questions = faq(f);
+  const guide = datedGuide(f);
   const hasHistory = Boolean(f.reference_body_ru?.trim() || editorial?.timeline.length || editorial?.contextualImage);
   const hasSigns = Boolean(identity || editorial?.symbolHistory);
   const hasRelated = related.terms.length > 0 || related.posts.length > 0;
@@ -127,9 +131,9 @@ export default async function FactoryPage({ params }: { params: Params }) {
       </div>
       <div className="space-y-4">
         <BrandHeader
-          title={"Клейма: " + f.name_ru}
+          title={guide?.title ?? "Клейма: " + f.name_ru}
           originalName={f.name_original}
-          meta={[country?.name_ru, f.city, formatYears(f.active_from, f.active_to)].filter((value): value is string => Boolean(value))}
+          meta={[guide && f.name_ru, country?.name_ru, f.city, formatYears(f.active_from, f.active_to)].filter((value): value is string => Boolean(value))}
           identity={identity}
           intro={editorial?.intro}
         />
@@ -143,6 +147,7 @@ export default async function FactoryPage({ params }: { params: Params }) {
             <h2 id="brand-marks-title" className="font-display text-3xl font-medium tracking-tight sm:text-4xl">Клейма мануфактуры</h2>
             <span className="text-sm text-muted">{f.marks.length}</span>
           </div>
+          {guide && <p className="max-w-3xl leading-relaxed text-muted">{guide.hint}</p>}
           <MarkTimeline marks={f.marks} />
           <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-4">
             {f.marks.map((mark) => <MarkCard key={mark.slug} mark={mark} />)}
@@ -150,6 +155,7 @@ export default async function FactoryPage({ params }: { params: Params }) {
         </section>
       ) : <p className="text-base leading-relaxed text-muted">Клейма этой мануфактуры ещё не опубликованы.</p>}
 
+      <MarkServices />
       <BrandHistory body={f.reference_body_ru} editorial={editorial} marks={f.marks} />
       <BrandIdentity identity={identity} symbolHistory={editorial?.symbolHistory} />
 

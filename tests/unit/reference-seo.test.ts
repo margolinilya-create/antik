@@ -7,6 +7,7 @@ vi.mock("@/lib/supabase/storage", () => ({
 import {
   clueTitle,
   countryTitle,
+  datedGuide,
   factoryTitle,
   isMarkIndexable,
   markDescription,
@@ -20,6 +21,7 @@ import {
   buildMarkJsonLd,
 } from "@/lib/seo/jsonld";
 import { countryByCode } from "@/lib/reference/countries";
+import { BRAND_CONTENT_KEYS } from "@/lib/knowledge/keys";
 import type { FactoryReference, MarkDetail, MarkImage, Source } from "@/lib/reference/types";
 import { site } from "@/lib/site";
 
@@ -124,6 +126,23 @@ describe("заголовки", () => {
     expect(factoryTitle({ ...factory, name_original: null })).toBe("Клейма и марки Мейсен");
     expect(countryTitle(countryByCode("DE")!)).toBe("Клейма немецкого фарфора: фабрики и марки");
     expect(clueTitle({ phrase: "Made in Germany" })).toBe("«Made in Germany» на фарфоре: как датировать");
+  });
+
+  it.each(["lfz", "dulevo", "meissen", "gardner", "kuznetsov"])("краткое название привязано к фабрике и требует датированных клейм · %s", (key) => {
+    const id = Object.keys(BRAND_CONTENT_KEYS).find((id) => BRAND_CONTENT_KEYS[id] === key)!;
+    const f = { ...factory, id, slug: "renamed", marks: [mark] };
+    expect(factoryTitle(f)).toContain("по годам");
+    expect(datedGuide(f)?.hint.length).toBeGreaterThan(50);
+    expect(datedGuide(f)?.hint.length).toBeLessThanOrEqual(160);
+    expect(datedGuide({ ...f, marks: [{ ...mark, year_from: null, year_to: null }] })).toBeUndefined();
+    expect(datedGuide({ ...f, marks: [] })).toBeUndefined();
+    expect(datedGuide({ ...f, id: "another" })).toBeUndefined();
+  });
+
+  it("не дублирует название и не удлиняет заголовок полным фирменным именем", () => {
+    const f = { ...factory, name_ru: "Мануфактура (ABC)" };
+    expect(factoryTitle({ ...f, name_original: "ABC" })).toBe("Клейма и марки Мануфактура (ABC)");
+    expect(factoryTitle({ ...f, name_original: "Полное историческое название мануфактуры" })).toBe("Клейма и марки Мануфактура (ABC)");
   });
 
   it("описание марки — не длиннее 160, без пустых частей", () => {

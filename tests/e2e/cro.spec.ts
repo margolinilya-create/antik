@@ -27,6 +27,25 @@ test("journal lists posts and a post has Article JSON-LD", async ({ page }) => {
   expect(ld).toContain('"Article"');
 });
 
+for (const [label, path, anchor, field] of [
+  ["Бесплатная оценка фарфора по фото", "/sell", "valuation", "#sell-message"],
+  ["Подобрать пару к предмету", "/concierge", "selection", "#src-message"],
+] as const) {
+  test(`из справочника к форме ${path} без отправки заявки`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("antik-cookie-consent", "necessary"));
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/marki");
+    await page.getByRole("link", { name: label, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(path + "$"));
+    await page.locator(`a[href="#${anchor}"]`).click();
+    await expect(page.locator(`#${anchor} h2`)).toBeInViewport();
+    await expect(page.locator(field)).toBeVisible();
+    expect(await page.locator("html").evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await page.getByRole("link", { name: "Сравнить клейма фарфора в справочнике" }).click();
+    await expect(page).toHaveURL(/\/marki$/);
+  });
+}
+
 test("sell page has a valuation form", async ({ page }) => {
   await page.goto("/sell");
   await expect(page.getByRole("button", { name: "Отправить на оценку" })).toBeVisible();

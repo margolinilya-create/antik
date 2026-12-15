@@ -209,6 +209,20 @@ export function buildItemListJsonLd(
   };
 }
 
+/** Название и условия услуги берём из видимого вступления. Цена сделки не задана. */
+export function buildServiceJsonLd(path: "/sell" | "/concierge", name: string, description: string) {
+  const url = new URL(path, site.url).href;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    url,
+    name,
+    description,
+    provider: { "@id": `${site.url}/#gallery` },
+  };
+}
+
 export function buildFaqJsonLd(items: { q: string; a: string }[]) {
   return {
     "@context": "https://schema.org",

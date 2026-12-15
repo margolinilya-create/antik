@@ -3,6 +3,7 @@ import Link from "next/link";
 import { listReferenceFactories, searchMarks } from "@/lib/queries/marks";
 import { MarkCard } from "@/components/reference/MarkCard";
 import { MarkFinder } from "@/components/reference/MarkFinder";
+import { MarkServices } from "@/components/reference/MarkServices";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
 import { pageMeta } from "@/lib/seo/meta";
@@ -18,7 +19,7 @@ import type { FactorySummary } from "@/lib/reference/types";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
-const TITLE = "Справочник марок фарфора: определитель клейм по надписи, цвету и годам";
+const TITLE = "Клейма фарфора по годам — определитель и справочник";
 const DESCRIPTION =
   "Марки и клейма фарфоровых фабрик России и мира: годы использования, надписи с переводом, признаки датировки и источники. Определитель по надписи, цвету и изображению.";
 
@@ -168,7 +169,8 @@ export default async function MarksHubPage({ searchParams }: { searchParams: Sea
         </p>
       )}
 
-      <section className="border-t border-line pt-10">
+      <MarkServices />
+      <section>
         <h2 className="text-2xl font-light tracking-tight">Датирующие надписи</h2>
         <p className="mt-3 max-w-2xl text-muted">
           «Made in Germany», «Bavaria», «West Germany» и другие надписи рядом с маркой сужают
