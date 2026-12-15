@@ -6,28 +6,36 @@ test.describe.configure({ mode: "serial" });
 
 test("владелец входит: дашборд и меню админки", async ({ page }) => {
   await loginAsOwner(page);
-  await expect(page.getByRole("heading", { name: "Дашборд" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Обзор" })).toBeVisible();
   for (const name of ["Предметы", "Заявки", "Справочники"]) {
     await expect(page.getByRole("link", { name }).first()).toBeVisible();
   }
 });
 
-test("телефон 390 px: страница не прокручивается вбок, меню прокручивается само", async ({ page }) => {
+test("телефон 390 px: страница не прокручивается вбок, дополнительные разделы доступны через «Ещё»", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await loginAsOwner(page);
   for (const path of ["/admin", "/admin/items", "/admin/inquiries"]) {
     await page.goto(path);
-    const nav = page.locator("header nav");
+    const nav = page.getByRole("navigation", { name: "Основное меню" });
     await expect(nav).toBeVisible();
     const widths = await page.evaluate(() => ({
       page: document.documentElement.scrollWidth,
       view: document.documentElement.clientWidth,
     }));
     expect(widths.page, `${path}: ширина документа`).toBe(widths.view);
-    // Меню шире экрана — оно само себе прокрутка.
-    expect(await nav.evaluate((n) => n.scrollWidth > n.clientWidth)).toBe(true);
+    expect(await nav.evaluate((n) => n.scrollWidth <= n.clientWidth)).toBe(true);
+    await expect(nav.getByRole("link", { name: "Добавить предмет" })).toBeInViewport();
   }
-  const last = page.locator("header nav").getByRole("link", { name: "Справочники" });
+  const more = page.getByRole("navigation", { name: "Основное меню" }).getByRole("button", { name: "Ещё", exact: true });
+  await more.click();
+  const dialog = page.getByRole("dialog", { name: "Все разделы" });
+  await expect(dialog.getByRole("link")).toHaveCount(9);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(more).toBeFocused();
+  await more.click();
+  const last = dialog.getByRole("link", { name: "Справочники" });
   await last.scrollIntoViewIfNeeded();
   await expect(last).toBeInViewport();
   await last.click();
@@ -39,9 +47,9 @@ test("телефон 390 px: страница не прокручивается 
 test("заявки: фильтры в адресе и выгрузка CSV владельцу", async ({ page, playwright }) => {
   await loginAsOwner(page);
   await page.goto("/admin/inquiries");
-  await page.locator("[data-inquiry-filters]").getByRole("link", { name: "Новая" }).click();
+  await page.locator("[data-inquiry-filters]").getByRole("link", { name: "Новые" }).click();
   await expect(page).toHaveURL(/status=new/);
-  await page.locator("[data-inquiry-filters]").getByRole("link", { name: "Вопрос" }).click();
+  await page.locator("[data-inquiry-filters]").getByRole("combobox", { name: "Тип заявки" }).selectOption("question");
   await expect(page).toHaveURL(/status=new&type=question|type=question&status=new/);
 
   const csv = await page.request.get("/admin/inquiries/export?status=new");
@@ -144,10 +152,7 @@ test("справочники: используемую запись удалит
 
 test("фото: PNG 3000×1000 уменьшается до 2560×853 и ложится в WebP; удалённое фото и черновик уходят из Storage", async ({ page }) => {
   await loginAsOwner(page);
-  await page.goto("/admin/items/new");
-  await page.locator('input[name="title_ru"]').fill(`e2e-фото-${Date.now()}`);
-  await page.getByRole("button", { name: "Создать" }).click();
-  await page.waitForURL(/\/admin\/items\/[0-9a-f-]+\/edit$/);
+  await createDraft(page, `e2e-фото-${Date.now()}`);
 
   const png = await page.evaluate(() => {
     const c = document.createElement("canvas");
@@ -200,6 +205,7 @@ test("фото: PNG 3000×1000 уменьшается до 2560×853 и ложи
   const [kept, removed] = files.map(objectUrl);
   for (const url of [kept, removed]) expect((await page.request.get(url)).status()).toBe(200);
 
+  await page.getByRole("button", { name: "Действия с фото" }).click();
   // ADM-3: стрелки порядка — поле касания не меньше 24×24 CSS px.
   for (const title of ["Левее", "Правее"]) {
     const box = await page.locator(`button[title="${title}"]`).first().boundingBox();
@@ -207,6 +213,7 @@ test("фото: PNG 3000×1000 уменьшается до 2560×853 и ложи
     expect(box!.height).toBeGreaterThanOrEqual(24);
   }
 
+  await page.getByRole("button", { name: "Показать фото 2" }).click();
   page.once("dialog", (d) => void d.accept());
   await page.getByRole("button", { name: "Удалить фото 2" }).click();
   await expect(thumb).toHaveCount(1);
@@ -267,7 +274,7 @@ test("заявка → резерв: на витрине «В резерве», 
   expect(error).toBeNull();
 
   await loginAsOwner(page);
-  await page.goto("/admin/inquiries?type=question");
+  await page.goto(`/admin/inquiries?type=question&id=${inquiryId}`);
   const card = page.locator(`[data-inquiry="${inquiryId}"]`);
   try {
     await card.getByRole("button", { name: "Зарезервировать" }).click();
@@ -291,7 +298,7 @@ test("заявка → резерв: на витрине «В резерве», 
     expect(html).not.toContain("Сообщить, если освободится");
   } finally {
     // Тест упал посередине — не оставляем предмет в резерве для остальных спеков.
-    await page.goto("/admin/inquiries?type=question");
+    await page.goto(`/admin/inquiries?type=question&id=${inquiryId}`);
     const release = page.locator(`[data-inquiry="${inquiryId}"]`).getByRole("button", { name: "Снять резерв" });
     if (await release.isVisible()) {
       page.once("dialog", (d) => d.accept());
@@ -308,11 +315,7 @@ const actionDone = (page: import("@playwright/test").Page) =>
 test("предмет: alt-текст фото и быстрая смена статуса в списке сохраняются", async ({ page }) => {
   const title = `e2e-статус-${Date.now()}`;
   await loginAsOwner(page);
-  await page.goto("/admin/items/new");
-  await page.locator('input[name="title_ru"]').fill(title);
-  await page.getByRole("button", { name: "Создать" }).click();
-  await page.waitForURL(/\/admin\/items\/[0-9a-f-]+\/edit$/);
-  const editUrl = page.url();
+  const editUrl = await createDraft(page, title);
 
   try {
     const png = await page.evaluate(() => {
@@ -329,6 +332,7 @@ test("предмет: alt-текст фото и быстрая смена ст�
     });
     const alt = page.getByPlaceholder("alt-текст");
     await expect(alt).toHaveCount(1);
+    await page.getByRole("button", { name: "Действия с фото" }).click();
 
     // updateItemImageAlt: строка фото изменена — зелёная рамка, после перезагрузки текст на месте.
     const altText = "Ваза, вид спереди (e2e)";
@@ -339,6 +343,7 @@ test("предмет: alt-текст фото и быстрая смена ст�
     await expect(alt).toHaveClass(/border-green-400/);
     await expect(alt).not.toHaveAttribute("aria-invalid", "true");
     await page.reload();
+    await page.getByRole("button", { name: "Действия с фото" }).click();
     await expect(page.getByPlaceholder("alt-текст")).toHaveValue(altText);
 
     // setItemStatus: черновик → архив и обратно из списка предметов.
@@ -377,7 +382,7 @@ test("заявка: заметка и статус сохраняются", asyn
   expect(error).toBeNull();
 
   await loginAsOwner(page);
-  await page.goto("/admin/inquiries?type=question");
+  await page.goto(`/admin/inquiries?type=question&id=${inquiryId}`);
   const card = page.locator(`[data-inquiry="${inquiryId}"]`);
 
   // updateInquiryNote: «Сохранено» только по ответу ok; после перезагрузки заметка на месте.
@@ -486,8 +491,12 @@ async function createDraft(page: import("@playwright/test").Page, title: string,
   await page.goto("/admin/items/new");
   await field(page, "title_ru").fill(title);
   if (slug) await field(page, "slug").fill(slug);
-  await page.getByRole("button", { name: "Создать" }).click();
+  await expect(field(page, "status")).toHaveValue("draft");
+  await expect(page.locator('input[type="file"]')).toHaveCount(0);
+  await page.getByRole("button", { name: "Создать черновик" }).click();
   await page.waitForURL(/\/admin\/items\/[0-9a-f-]+\/edit$/);
+  await expect(field(page, "expected_updated_at")).not.toHaveValue("");
+  await expect(page.locator('input[type="file"]')).toHaveCount(1);
   return page.url();
 }
 
@@ -512,10 +521,24 @@ test("предмет: после «Сохранено» списки показ�
   try {
     const category = await field(page, "category_id").locator("option").nth(1).getAttribute("value");
     expect(category).toBeTruthy();
+    // Отмена публикации оставляет предмет черновиком в БД.
+    let question = "";
+    page.once("dialog", (d) => {
+      question = d.message();
+      void d.dismiss();
+    });
+    await field(page, "status").selectOption("in_stock");
+    await page.getByRole("button", { name: "Сохранить", exact: true }).click();
+    expect(question).toContain("Опубликовать на витрине");
+    await expect(page.getByRole("button", { name: "Удалить черновик" })).toBeVisible();
+
     // «Архив», а не «В наличии»: предмет не появляется в каталоге, который читают спеки витрины.
     await field(page, "status").selectOption("archived");
     await field(page, "category_id").selectOption(category!);
+    await page.getByRole("tab", { name: "Характеристики" }).click();
     await field(page, "condition").selectOption("good");
+    await page.getByText("Указать цену", { exact: true }).click();
+    await field(page, "price").fill("120");
     await field(page, "currency").selectOption("EUR");
     let done = actionDone(page);
     await page.getByRole("button", { name: "Сохранить", exact: true }).click();
@@ -529,10 +552,12 @@ test("предмет: после «Сохранено» списки показ�
       await expect(field(page, "category_id")).toHaveValue(category!);
       await expect(field(page, "condition")).toHaveValue("good");
       await expect(field(page, "currency")).toHaveValue("EUR");
+      await expect(field(page, "price")).toHaveValue("120");
     };
     await expectSaved();
 
     // Опечатка в тексте и повторное «Сохранить» не возвращают старые значения списков.
+    await page.getByRole("tab", { name: "Основное" }).click();
     await field(page, "subtitle_ru").fill("Подзаголовок e2e");
     done = actionDone(page);
     await page.getByRole("button", { name: "Сохранить", exact: true }).click();
@@ -567,29 +592,47 @@ test("предмет: ошибка на сервере не стирает вв�
     depth_mm: "140",
     diameter_mm: "150",
     weight_g: "1600",
-    // Цена при отмеченной «по запросу» — серверная проверка отклонит сохранение.
-    price: "1",
+    // Отрицательную цену отвергает сервер. При «По запросу» цена не отправляется.
+    price: "-1",
     seo_title: "SEO заголовок",
     seo_description: "SEO описание",
   };
-  for (const [name, value] of Object.entries(text)) await field(page, name).fill(value);
-  const selects: Record<string, string> = { condition: "good", currency: "USD", status: "in_stock" };
+  const selects: Record<string, string> = { condition: "good", currency: "USD", status: "draft" };
   for (const name of ["category_id", "era_id", "maker_id"]) {
     const v = await field(page, name).locator("option").nth(1).getAttribute("value");
     if (v) selects[name] = v;
   }
-  for (const [name, value] of Object.entries(selects)) await field(page, name).selectOption(value);
+  for (const name of ["title_ru", "subtitle_ru", "slug", "description_ru", "provenance_ru"]) {
+    await field(page, name).fill(text[name]);
+  }
+  for (const name of ["category_id", "maker_id"]) {
+    if (selects[name]) await field(page, name).selectOption(selects[name]);
+  }
+  await page.getByRole("tab", { name: "Характеристики" }).click();
+  for (const name of ["year_made_text", "year_made_from", "year_made_to", "condition_note_ru",
+    "length_mm", "width_mm", "height_mm", "depth_mm", "diameter_mm", "weight_g"]) {
+    await field(page, name).fill(text[name]);
+  }
+  if (selects.era_id) await field(page, "era_id").selectOption(selects.era_id);
+  await field(page, "condition").selectOption(selects.condition);
   const material = page.locator('input[name="material_ids"]').first();
   const technique = page.locator('input[name="technique_ids"]').first();
   await material.check();
   await technique.check();
+  await page.getByRole("tab", { name: "SEO" }).click();
+  await field(page, "seo_title").fill(text.seo_title);
+  await field(page, "seo_description").fill(text.seo_description);
   await field(page, "is_featured").check();
   await expect(field(page, "price_on_request")).toBeChecked();
+  await page.getByText("Указать цену", { exact: true }).click();
+  await field(page, "price").fill(text.price);
+  await field(page, "currency").selectOption(selects.currency);
 
   const done = actionDone(page);
-  await page.getByRole("button", { name: "Создать" }).click();
+  await page.getByRole("button", { name: "Создать черновик" }).click();
   await done;
-  await expect(page.getByText("Цена «по запросу»: оставьте поле «Цена» пустым.").first()).toBeVisible();
+  await expect(page.locator("#price-error")).toContainText("Цена: число от 0,01");
+  await expect(field(page, "price")).toBeFocused();
   await expect(page).toHaveURL(/\/admin\/items\/new$/);
 
   for (const [name, value] of Object.entries(text)) await expect(field(page, name), name).toHaveValue(value);
@@ -597,7 +640,7 @@ test("предмет: ошибка на сервере не стирает вв�
   await expect(material).toBeChecked();
   await expect(technique).toBeChecked();
   await expect(field(page, "is_featured")).toBeChecked();
-  await expect(field(page, "price_on_request")).toBeChecked();
+  await expect(field(page, "price_on_request")).not.toBeChecked();
   // Ошибка — у самого поля: оно помечено и связано с текстом ошибки.
   await expect(field(page, "price")).toHaveAttribute("aria-invalid", "true");
 });
@@ -726,26 +769,27 @@ test("телефон: «Выйти» и «← На сайт» на виду в �
   await page.waitForURL((u) => u.pathname === "/login");
 });
 
-test("телефон: таблица предметов — своя прокрутка, статус и «Редактировать» достижимы (C-07)", async ({ page }) => {
+test("телефон: сетка предметов без боковой прокрутки, статус и «Редактировать» достижимы (C-07)", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await loginAsOwner(page);
   await page.goto("/admin/items");
   const wrap = page.locator("[data-items-table]");
   await expect(wrap).toBeVisible();
-  const box = await wrap.evaluate((el) => ({
-    scroll: el.scrollWidth,
-    client: el.clientWidth,
-    overflowX: getComputedStyle(el).overflowX,
-  }));
-  // Таблица шире экрана — у обёртки своя прокрутка (пальцем), а не обрезка.
-  if (box.scroll > box.client) expect(["auto", "scroll"]).toContain(box.overflowX);
+  await expect(wrap).toHaveAttribute("data-view", "grid");
+  expect(await wrap.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
   const row = wrap.locator("tbody tr").first();
-  await wrap.evaluate((el) => el.scrollTo({ left: el.scrollWidth }));
   await expect(row.getByRole("link", { name: "Редактировать" })).toBeInViewport();
   await expect(row.getByRole("combobox")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth)).toBe(true);
   await row.getByRole("link", { name: "Редактировать" }).click();
-  await page.waitForURL(/\/admin\/items\/[0-9a-f-]+\/edit$/);
+  await page.waitForURL((u) => u.pathname.endsWith("/edit") && !!u.searchParams.get("from"));
+  await page.getByRole("link", { name: "Назад", exact: true }).click();
+  await expect(page).toHaveURL(/\/admin\/items#item-/);
+  await expect(row).toBeInViewport();
+  await page.getByRole("link", { name: "Список", exact: true }).click();
+  await expect(wrap).toHaveAttribute("data-view", "list");
+  await expect(row.getByRole("combobox")).toBeVisible();
+  expect(await wrap.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
 });
 
 test("подтверждение: удаление фото и «Архив» / «Черновик» из списка (C-10)", async ({ page }) => {
@@ -758,6 +802,7 @@ test("подтверждение: удаление фото и «Архив» / 
     const thumb = page.locator("[data-image-size]");
     await expect(thumb).toHaveCount(1);
 
+    await page.getByRole("button", { name: "Действия с фото" }).click();
     // «Отмена» — фото остаётся и после перезагрузки.
     let asked = "";
     page.once("dialog", (d) => {
@@ -769,6 +814,7 @@ test("подтверждение: удаление фото и «Архив» / 
     await page.reload();
     await expect(thumb).toHaveCount(1);
 
+    await page.getByRole("button", { name: "Действия с фото" }).click();
     // «ОК» — фото удалено.
     page.once("dialog", (d) => void d.accept());
     await page.getByRole("button", { name: "Удалить фото 1" }).click();
@@ -822,7 +868,7 @@ test("фото и обложка: загрузка доступна с клав�
     await expect(input).toBeFocused();
     expect(await input.evaluate((el) => getComputedStyle(el).display)).not.toBe("none");
     // Tab с предыдущего элемента приходит в поле загрузки.
-    await page.getByText("Обложка — первое фото", { exact: false }).click();
+    await page.getByRole("heading", { name: /Фотографии/ }).click();
     let reached = false;
     for (let i = 0; i < 5 && !reached; i++) {
       await page.keyboard.press("Tab");
@@ -929,4 +975,33 @@ test("предметы: фильтр «Архив» (C-12)", async ({ page }) =>
   await page.getByRole("link", { name: "Архив", exact: true }).click();
   await expect(page).toHaveURL(/status=archived/);
   await expect(page.getByRole("link", { name: "Архив", exact: true })).toHaveAttribute("aria-current", "page");
+});
+
+test("телефон — черновик, фильтр без фото, возврат из редактора и сохранение ввода при отказе от ухода", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await loginAsOwner(page);
+  const title = "Тест мобильной карточки " + Date.now();
+  const url = await createDraft(page, title);
+  try {
+    await page.goto("/admin");
+    await page.getByRole("link", { name: /Предметы без фото/ }).click();
+    await expect(page).toHaveURL(/task=photo/);
+    const search = page.getByRole("searchbox", { name: "Поиск предметов по названию" });
+    await search.fill(title);
+    await search.press("Enter");
+    await expect(page.locator("[data-items-table] tbody tr")).toHaveCount(1);
+    await page.getByRole("link", { name: new RegExp(title) }).click();
+    await field(page, "description_ru").fill("Текст с телефона");
+    const back = page.getByRole("link", { name: "Назад", exact: true });
+    page.once("dialog", (dialog) => dialog.dismiss());
+    await back.click();
+    await expect(field(page, "description_ru")).toHaveValue("Текст с телефона");
+    await page.getByRole("button", { name: "Сохранить", exact: true }).click();
+    await expect(page.getByRole("status")).toHaveText("Сохранено.");
+    await back.click();
+    await expect(search).toHaveValue(title);
+    expect(new URL(page.url()).searchParams.get("task")).toBe("photo");
+  } finally {
+    await removeDraft(page, url);
+  }
 });

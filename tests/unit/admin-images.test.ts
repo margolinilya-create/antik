@@ -304,7 +304,7 @@ describe("deleteDraftItem — файлы черновика", () => {
   it("список с явным лимитом, удаление всех файлов папки", async () => {
     draft();
     storage.list = { data: [{ name: "a.webp" }, { name: "b.webp" }], error: null };
-    await deleteDraftItem(ID);
+    await deleteDraftItem(ID, "2026-12-15T12:30:01Z");
     expect(listArgs()?.[0]).toBe(`items/${ID}`);
     expect((listArgs()?.[1] as { limit: number }).limit).toBeGreaterThanOrEqual(1000);
     expect(calls.find(([n]) => n === "storage.remove")?.[1]).toEqual([[`items/${ID}/a.webp`, `items/${ID}/b.webp`]]);
@@ -314,7 +314,7 @@ describe("deleteDraftItem — файлы черновика", () => {
   it("список не получен — в лог, удаления нет", async () => {
     draft();
     storage.list = { data: null, error: { message: "boom" } };
-    await deleteDraftItem(ID);
+    await deleteDraftItem(ID, "2026-12-15T12:30:01Z");
     expect(calls.some(([n]) => n === "storage.remove")).toBe(false);
     expect(logError).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ scope: "deleteDraftItem" }));
   });
@@ -323,7 +323,7 @@ describe("deleteDraftItem — файлы черновика", () => {
     draft();
     storage.list = { data: [{ name: "a.webp" }], error: null };
     storage.remove = { data: [], error: null };
-    await deleteDraftItem(ID);
+    await deleteDraftItem(ID, "2026-12-15T12:30:01Z");
     expect(logError).toHaveBeenCalledWith(
       expect.anything(),
       expect.objectContaining({ scope: "deleteDraftItem", count: 1, removed: 0 }),
@@ -337,27 +337,30 @@ describe("deleteDraftItem — сбои и «не найден»", () => {
 
   it("строка не прочитана (сбой) — «Не удалось удалить черновик» и лог, удаления нет", async () => {
     queue.push({ data: null, error: SERVER });
-    expect(await deleteDraftItem(ID)).toEqual({ error: "Не удалось удалить черновик" });
+    expect(await deleteDraftItem(ID, "2026-12-15T12:30:01Z")).toEqual({ error: "Не удалось удалить черновик" });
     expect(names()).not.toContain("delete");
     expectLogged("deleteDraftItem", "57014");
   });
 
   it("строки нет — «Предмет не найден», без лога", async () => {
     queue.push({ data: null, error: null });
-    expect(await deleteDraftItem(ID)).toEqual({ error: "Предмет не найден — обновите страницу." });
+    expect(await deleteDraftItem(ID, "2026-12-15T12:30:01Z")).toEqual({ error: "Предмет не найден — обновите страницу." });
     expect(logError).not.toHaveBeenCalled();
   });
 
   it("delete упал — тот же текст и лог, файлы не трогаются", async () => {
     queue.push({ data: { published_at: null, status: "draft" }, error: null }, { data: null, error: SERVER });
-    expect(await deleteDraftItem(ID)).toEqual({ error: "Не удалось удалить черновик" });
+    expect(await deleteDraftItem(ID, "2026-12-15T12:30:01Z")).toEqual({ error: "Не удалось удалить черновик" });
     expect(names()).not.toContain("storage.list");
     expectLogged("deleteDraftItem", "57014");
   });
 
-  it("delete не задел строк — «Предмет не найден», файлы не трогаются", async () => {
+  it("delete не задел строк — конфликт версий, файлы не трогаются", async () => {
     queue.push({ data: { published_at: null, status: "draft" }, error: null }, { data: null, error: null, count: 0 } as never);
-    expect(await deleteDraftItem(ID)).toEqual({ error: "Предмет не найден — обновите страницу." });
+    expect(await deleteDraftItem(ID, "2026-12-15T12:30:01Z")).toEqual({ error: "Черновик изменён или уже удалён. Обновите страницу для проверки." });
+    expect(calls).toContainEqual(["eq", ["updated_at", "2026-12-15T12:30:01Z"]]);
+    expect(calls).toContainEqual(["eq", ["status", "draft"]]);
+    expect(calls).toContainEqual(["is", ["published_at", null]]);
     expect(names()).not.toContain("storage.list");
     expect(calls.find(([n]) => n === "delete")?.[1]).toEqual([{ count: "exact" }]);
   });
@@ -365,7 +368,7 @@ describe("deleteDraftItem — сбои и «не найден»", () => {
   it("список файлов не получен — в лог только scope и code", async () => {
     queue.push({ data: { published_at: null, status: "draft" }, error: null }, { data: null, error: null, count: 1 } as never);
     storage.list = { data: null, error: { message: "boom", statusCode: "500" } };
-    await deleteDraftItem(ID);
+    await deleteDraftItem(ID, "2026-12-15T12:30:01Z");
     expectLogged("deleteDraftItem", null);
   });
 });
@@ -374,28 +377,51 @@ describe("updateItemImageAlt", () => {
   const IMG = "90000000-0000-4000-8000-0000000000f2";
 
   it("не-uuid — «Фото не найдено», запросов нет", async () => {
-    expect(await updateItemImageAlt("x", "Ваза")).toEqual({ error: "Фото не найдено — обновите страницу." });
+    expect(await updateItemImageAlt("x", "Ваза", null)).toEqual({ error: "Фото не найдено — обновите страницу." });
     expect(calls).toEqual([]);
   });
 
   it("ошибка — прежний текст и лог", async () => {
     queue.push({ data: null, error: SERVER });
-    expect(await updateItemImageAlt(IMG, "Ваза")).toEqual({ error: "Не удалось сохранить alt-текст" });
+    expect(await updateItemImageAlt(IMG, "Ваза", null)).toEqual({ error: "Не удалось сохранить alt-текст" });
     expectLogged("updateItemImageAlt", "57014");
     expect(revalidateItem).not.toHaveBeenCalled();
   });
 
   it("ни одной строки не изменено — «Фото не найдено», без ревалидации", async () => {
-    queue.push({ data: [], error: null });
-    expect(await updateItemImageAlt(IMG, "Ваза")).toEqual({ error: "Фото не найдено — обновите страницу." });
+    queue.push({ data: [], error: null }, { data: null, error: null });
+    expect(await updateItemImageAlt(IMG, "Ваза", null)).toEqual({ error: "Фото не найдено — обновите страницу." });
     expect(revalidateItem).not.toHaveBeenCalled();
     expect(revalidatePath).not.toHaveBeenCalled();
     expect(logError).not.toHaveBeenCalled();
   });
 
+  it("вызов старой формы без исходного описания не выполняет запросов", async () => {
+    expect((await updateItemImageAlt(IMG, "Ваза", undefined as never)).error).toContain("Обновите");
+    expect(calls).toEqual([]);
+  });
+
+  it.each(["Старый текст", "", "  Ваза "])("сравнивает исходный текст «%s» посимвольно, при конфликте возвращает актуальный", async (old) => {
+    queue.push({ data: [], error: null }, { data: { alt_ru: "Чужая правка" }, error: null });
+    const result = await updateItemImageAlt(IMG, "Ваза", old);
+    expect(result.error).toContain("изменилось");
+    expect(result.currentAlt).toBe("Чужая правка");
+    expect(calls).toContainEqual(["eq", ["alt_ru", old]]);
+    expect(revalidateItem).not.toHaveBeenCalled();
+    expect(revalidatePath).not.toHaveBeenCalled();
+  });
+
+  it("удалённое описание при конфликте — null, фото остаётся", async () => {
+    queue.push({ data: [], error: null }, { data: { alt_ru: null }, error: null });
+    const result = await updateItemImageAlt(IMG, "Правка", "Старый текст");
+    expect(result.currentAlt).toBeNull();
+    expect(result.error).toContain("изменилось");
+  });
+
   it("успех — предмет для ревалидации берётся из изменённой строки, одним запросом", async () => {
     queue.push({ data: [{ item_id: ID }], error: null });
-    expect(await updateItemImageAlt(IMG, "  Ваза  ")).toEqual({ ok: true });
+    expect(await updateItemImageAlt(IMG, "  Ваза  ", null)).toEqual({ ok: true });
+    expect(calls).toContainEqual(["is", ["alt_ru", null]]);
     expect(calls.filter(([n]) => n === "update").map(([, a]) => a)).toEqual([[{ alt_ru: "Ваза" }]]);
     expect(calls.filter(([n]) => n === "select").map(([, a]) => a)).toEqual([["item_id"]]);
     expect(revalidateItem).toHaveBeenCalledWith(expect.anything(), ID);

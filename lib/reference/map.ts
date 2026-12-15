@@ -82,9 +82,9 @@ export function mapMarkImages(markImages: unknown, itemPhotos: unknown): MarkIma
   const add = (img: MarkImage | null) => {
     if (!img || seen.has(img.storage_path)) return;
     seen.add(img.storage_path);
-    (img.source === "commons" || img.source === "book" ? external : own).push(img);
+    (img.source === "commons" || img.source === "book" || img.source === "museum" ? external : own).push(img);
   };
-  const markSource = (s: unknown) => (s === "commons" || s === "book" ? s : "own_upload");
+  const markSource = (s: unknown) => (s === "commons" || s === "book" || s === "museum" ? s : "own_upload");
   for (const r of rows(markImages)) add(toImage(r, markSource(r.source)));
   for (const r of rows(itemPhotos)) add(toImage(r, "item"));
   return [...own, ...external];

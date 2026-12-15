@@ -1,50 +1,74 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ensureAdmin } from "@/lib/supabase/auth";
 import { revalidateItems } from "@/lib/admin/revalidate";
 import { isExpectedFailure, reservationErrorMessage } from "@/lib/admin/errors";
 import { isUuid } from "@/lib/admin/ids";
+import { inboxHref, inquiryParams } from "@/lib/admin/inquiry-filters";
+import { saveInquirySearch } from "@/lib/admin/inquiry-search";
 import { logError } from "@/lib/logger";
 import { errorCode } from "@/lib/log-code";
+import type { ChangeInquiryReservationArgs, CancelInquirySaleArgs } from "@/types/database";
 import type { ActionState } from "@/app/(admin)/admin/actions";
 
-type ReservationRpc = "reserve_from_inquiry" | "mark_inquiry_sold" | "release_inquiry_reservation";
-type ReservationAction = "reserveFromInquiry" | "markInquirySold" | "releaseInquiryReservation";
+export async function searchInquiries(form: FormData) {
+  const admin = await ensureAdmin();
+  const params = inquiryParams(Object.fromEntries(form));
+  params.search = await saveInquirySearch(admin.id, String(form.get("query") ?? ""));
+  redirect(inboxHref(params));
+}
 
-async function run(fn: ReservationRpc, scope: ReservationAction, inquiryId: string): Promise<ActionState> {
+const scopes = {
+  reserve: "reserveFromInquiry",
+  sold: "markInquirySold",
+  released: "releaseInquiryReservation",
+  cancel: "cancelInquirySale",
+};
+
+async function run(action: keyof typeof scopes, inquiryId: string, version: string, items: string[]): Promise<ActionState> {
   try {
     await ensureAdmin();
   } catch {
     return { error: "Нет доступа" };
   }
   if (!isUuid(inquiryId)) return { error: "Заявка не найдена" };
-  const supabase = await createClient();
-  const { data, error } = await supabase.rpc(fn, { p_inquiry_id: inquiryId });
-  if (error) {
-    // RQ001–RQ004, P0002, 42501 — ответ владельцу, не сбой; прочее — в журнал (только scope и код).
-    if (!isExpectedFailure(errorCode(error))) logError("reservation action failed", { scope, code: errorCode(error) });
-    return { error: reservationErrorMessage(error.code, (error as { details?: string | null }).details) };
+  if (typeof version !== "string" || !Number.isFinite(Date.parse(version))) return { error: "Обновите заявку." };
+  if (!Array.isArray(items) || !items.length || !items.every(isUuid) || new Set(items).size !== items.length) {
+    return { error: "Проверьте состав заявки." };
   }
-  // Карточки, каталог, лендинги и IndexNow — для всех затронутых предметов разом.
+  const supabase = await createClient();
+  const args = { p_inquiry_id: inquiryId, p_expected_updated_at: version, p_expected_item_ids: items };
+  const { data, error } = action === "cancel"
+    ? await supabase.rpc("cancel_inquiry_sale", args satisfies CancelInquirySaleArgs)
+    : await supabase.rpc("change_inquiry_reservation", { ...args, p_action: action } satisfies ChangeInquiryReservationArgs);
+  if (error) {
+    if (!isExpectedFailure(errorCode(error))) {
+      logError("reservation action failed", { scope: scopes[action], code: errorCode(error) });
+    }
+    return { error: reservationErrorMessage(error.code, error.details) };
+  }
   await revalidateItems(supabase, ((data as string[] | null) ?? []).filter(isUuid));
   revalidatePath("/admin/inquiries");
   revalidatePath("/admin/items");
+  revalidatePath("/admin");
   return { ok: true };
 }
 
-/** Все предметы заявки — в резерв; заявка «Новая» → «В работе». */
-export async function reserveFromInquiry(inquiryId: string): Promise<ActionState> {
-  return run("reserve_from_inquiry", "reserveFromInquiry", inquiryId);
+export async function reserveFromInquiry(id: string, version: string, items: string[]) {
+  return run("reserve", id, version, items);
 }
 
-/** Предметы резерва этой заявки — «Продано» (дату ставит БД), заявка — «Сделка». */
-export async function markInquirySold(inquiryId: string): Promise<ActionState> {
-  return run("mark_inquiry_sold", "markInquirySold", inquiryId);
+export async function markInquirySold(id: string, version: string, items: string[]) {
+  return run("sold", id, version, items);
 }
 
-/** Предметы снова «в наличии»; статус заявки не меняется. */
-export async function releaseInquiryReservation(inquiryId: string): Promise<ActionState> {
-  return run("release_inquiry_reservation", "releaseInquiryReservation", inquiryId);
+export async function releaseInquiryReservation(id: string, version: string, items: string[]) {
+  return run("released", id, version, items);
+}
+
+export async function cancelInquirySale(id: string, version: string, items: string[]) {
+  return run("cancel", id, version, items);
 }

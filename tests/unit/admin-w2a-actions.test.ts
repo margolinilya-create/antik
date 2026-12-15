@@ -46,6 +46,7 @@ vi.mock("@/lib/supabase/server", () => {
   return { createClient: async () => ({ from: start, rpc: (fn: string) => start(`rpc:${fn}`) }) };
 });
 
+const VERSION = "2026-12-15T12:30:01.123456+00:00";
 const ID = "60000000-0000-4000-8000-000000000001";
 const revalidated = () => revalidatePath.mock.calls.map((c) => c[0]);
 const callsTo = (table: string) => db.calls.filter((c) => c.table === table);
@@ -207,6 +208,7 @@ describe("saveItem: смена slug сбрасывает и старый адр�
     );
     const fd = new FormData();
     fd.set("id", ID);
+    fd.set("expected_updated_at", VERSION);
     fd.set("title_ru", "Ваза");
     fd.set("slug", "vaza-new");
     const { saveItem } = await import("@/app/(admin)/admin/actions");
@@ -219,38 +221,36 @@ describe("saveItem: смена slug сбрасывает и старый адр�
 
 describe("updateInquiryStatus: после «Продано» (C-18)", () => {
   it.each(["lost", "new", "in_progress"])("предметы проданы по заявке — «%s» не ставится", async (status) => {
-    db.queue.push({ data: [{ id: "r1" }], error: null }); // проданный резерв этой заявки
+    db.queue.push({ data: null, error: { code: "RQ006" } }); // триггер обнаружил продажу
     const { updateInquiryStatus } = await import("@/app/(admin)/admin/actions");
-    const res = await updateInquiryStatus(ID, status);
+    const res = await updateInquiryStatus(ID, status, VERSION);
     expect(res.error).toBe("Предметы проданы по этой заявке — статус остаётся «Сделка».");
-    expect(callsTo("inquiries").some((c) => method(c, "update"))).toBe(false);
+    expect(callsTo("rpc:edit_inquiry")).toHaveLength(1);
+    expect(revalidatePath).not.toHaveBeenCalled();
   });
 
   it("«Сделка» после продажи — можно", async () => {
     db.result = { data: [], error: null, count: 1 };
     const { updateInquiryStatus } = await import("@/app/(admin)/admin/actions");
-    expect(await updateInquiryStatus(ID, "won")).toEqual({ ok: true });
+    expect(await updateInquiryStatus(ID, "won", VERSION)).toEqual({ ok: true });
   });
 
-  it("проверка продажи не прочиталась — статус не меняется", async () => {
+  it("проверка продажи упала в транзакции — статус не меняется", async () => {
     db.queue.push({ data: null, error: { code: "57014", message: "timeout" } });
     const { updateInquiryStatus } = await import("@/app/(admin)/admin/actions");
-    const res = await updateInquiryStatus(ID, "lost");
-    expect(res.error).toBe("Не удалось проверить резерв заявки. Попробуйте ещё раз.");
+    const res = await updateInquiryStatus(ID, "lost", VERSION);
+    expect(res.error).toBe("Не удалось сменить статус");
+    expect(revalidatePath).not.toHaveBeenCalled();
   });
 });
 
 describe("продажа по заявке отменена — заявка снова свободна (C-18, фикс 1)", () => {
-  it("сервер: продажа считается, только пока предмет «Продано» (фильтр items.status)", async () => {
-    db.queue.push({ data: [], error: null }); // резерв закрыт с sold, но предмет вернули в продажу
+  it("после возврата триггер допускает смену статуса с актуальной версией", async () => {
     db.result = { data: [], error: null, count: 1 };
     const { updateInquiryStatus } = await import("@/app/(admin)/admin/actions");
-    expect(await updateInquiryStatus(ID, "lost")).toEqual({ ok: true });
-    const guard = callsTo("item_reservations")[0];
-    expect(method(guard, "select")).toEqual(["id, items!inner(status)"]);
-    expect(guard.chain.filter(([m]) => m === "eq").map(([, a]) => a)).toEqual(
-      expect.arrayContaining([["close_reason", "sold"], ["items.status", "sold"]]),
-    );
+    expect(await updateInquiryStatus(ID, "lost", VERSION)).toEqual({ ok: true });
+    expect(callsTo("item_reservations")).toHaveLength(0);
+    expect(callsTo("rpc:edit_inquiry")).toHaveLength(1);
   });
 
   it("инбокс: проданный и возвращённый «В наличии» предмет — не «продано здесь», резерв снова доступен", async () => {
@@ -262,8 +262,7 @@ describe("продажа по заявке отменена — заявка с�
     };
     db.queue.push(
       { data: [row], error: null, count: 1 }, // заявки страницы
-      { data: [{ inquiry_id: Q, item_id: "i1", slug: "vaza", title_ru: "Ваза", status: "in_stock", reserved_here: false }], error: null }, // RPC
-      { data: [{ inquiry_id: Q, item_id: "i1" }], error: null }, // резерв этой заявки закрыт с sold
+      { data: [{ inquiry_id: Q, item_id: "i1", slug: "vaza", title_ru: "Ваза", status: "in_stock", reserved_here: false, sold_here: false }], error: null }, // статус и сделка из одного RPC
     );
     const { listInquiries } = await import("@/lib/queries/admin");
     const { rows } = await listInquiries();
@@ -276,8 +275,7 @@ describe("продажа по заявке отменена — заявка с�
     const Q = "72000000-0000-4000-8000-000000000002";
     db.queue.push(
       { data: [{ id: Q, items_snapshot: null, attribution: null, item: null, status: "won" }], error: null, count: 1 },
-      { data: [{ inquiry_id: Q, item_id: "i1", slug: "vaza", title_ru: "Ваза", status: "sold", reserved_here: false }], error: null },
-      { data: [{ inquiry_id: Q, item_id: "i1" }], error: null },
+      { data: [{ inquiry_id: Q, item_id: "i1", slug: "vaza", title_ru: "Ваза", status: "sold", reserved_here: false, sold_here: true }], error: null },
     );
     const { listInquiries } = await import("@/lib/queries/admin");
     const { rows } = await listInquiries();

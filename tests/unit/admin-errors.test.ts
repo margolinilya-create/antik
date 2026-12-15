@@ -102,14 +102,14 @@ describe("reservationErrorMessage — тексты прежние", () => {
 });
 
 describe("isExpectedFailure — что не пишем в журнал (R3)", () => {
-  it.each(["23505", "23503", "23514", "42501", "P0002", "PGRST116", "RQ001", "RQ002", "RQ003", "RQ004"])(
+  it.each(["23505", "23503", "23514", "42501", "P0002", "PGRST116", "RQ001", "RQ002", "RQ003", "RQ004", "RQ005", "RQ006", "RQ007", "RQ008", "RQ009", "RQ010", "IT001", "IT002"])(
     "%s — ожидаемый исход",
     (code) => {
       expect(isExpectedFailure(code)).toBe(true);
     },
   );
 
-  it.each([undefined, null, "", "23502", "22P02", "42703", "42883", "57014", "PGRST202", "P0001", "RQ005"])(
+  it.each([undefined, null, "", "23502", "22P02", "42703", "42883", "57014", "PGRST202", "P0001", "RQ011"])(
     "%j — сбой, в журнал",
     (code) => {
       expect(isExpectedFailure(code)).toBe(false);

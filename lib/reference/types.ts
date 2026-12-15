@@ -26,7 +26,7 @@ export interface Source {
 }
 
 export interface MarkImage {
-  source: "commons" | "book" | "own_upload" | "item";
+  source: "commons" | "book" | "museum" | "own_upload" | "item";
   storage_path: string;
   alt_ru: string | null;
   author: string | null;

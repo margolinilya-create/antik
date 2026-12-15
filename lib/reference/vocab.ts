@@ -87,6 +87,7 @@ export const SOURCE_RELIABILITY: Record<string, string> = {
 };
 
 export const MAKER_KINDS: Record<string, string> = {
+  tradition: "Традиция",
   factory: "Фабрика",
   decorator: "Мастерская росписи",
   retailer: "Торговый дом",

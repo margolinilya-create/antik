@@ -29,7 +29,7 @@ export function MarkFigure({
         />
       </div>
       <figcaption className="mt-2 text-xs text-faint">
-        {image.source === "commons" || image.source === "book" ? (
+        {image.source === "commons" || image.source === "book" || image.source === "museum" ? (
           <>
             {image.source === "book" ? "Рисунок: " : "Фото: "}
             {image.author ?? "автор не указан"}
@@ -49,7 +49,7 @@ export function MarkFigure({
               <>
                 {", "}
                 <a href={image.source_page_url} target="_blank" rel="nofollow noopener noreferrer" className="underline">
-                  {image.source === "book" ? "скан книги" : "Wikimedia Commons"}
+                  {image.source === "book" ? "скан книги" : image.source === "museum" ? "страница музея" : "Wikimedia Commons"}
                 </a>
               </>
             )}

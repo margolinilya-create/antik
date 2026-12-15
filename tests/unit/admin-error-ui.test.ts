@@ -12,6 +12,7 @@ vi.mock("@/app/(admin)/admin/inquiries/actions", () => ({
   reserveFromInquiry: vi.fn(),
 }));
 
+import { reserveFromInquiry } from "@/app/(admin)/admin/inquiries/actions";
 import AdminError from "@/app/(admin)/admin/error";
 import { InquiryReservation } from "@/components/admin/InquiryReservation";
 
@@ -58,14 +59,49 @@ describe("экран ошибки админки (app/(admin)/admin/error.tsx)",
 
 describe("InquiryReservation: предметы заявки не загрузились (B11)", () => {
   it("заметка вместо списка, кнопок резерва нет", () => {
-    act(() => root.render(createElement(InquiryReservation, { inquiryId: "q1", items: [], failed: true })));
+    act(() => root.render(createElement(InquiryReservation, { updatedAt: "2026-12-10T12:00:00Z", inquiryId: "q1", items: [], failed: true })));
     expect(host.textContent).toContain("Предметы заявки не загрузились.");
+    expect(host.querySelectorAll("button")).toHaveLength(0);
+  });
+
+  it("старый неполный резерв можно только снять, новый частичный создать нельзя", () => {
+    const item = { id: "i1", slug: "vaza", title_ru: "Ваза", sold_here: false };
+    const props = { updatedAt: "2026-12-10T12:00:00Z", inquiryId: "q1", missing: ["Тарелка"] };
+    act(() => root.render(createElement(InquiryReservation, {
+      ...props, items: [{ ...item, status: "reserved", reserved_here: true }],
+    })));
+    expect(host.textContent).toContain("Тарелка");
+    expect([...host.querySelectorAll("button")].map((b) => b.textContent)).toEqual(["Снять резерв"]);
+    act(() => root.render(createElement(InquiryReservation, {
+      ...props, items: [{ ...item, status: "in_stock", reserved_here: false }],
+    })));
+    expect(host.querySelectorAll("button")).toHaveLength(0);
+  });
+
+  it("отправляет UUID показанных предметов вместо повторного поиска по адресу", async () => {
+    const props = { updatedAt: "2026-12-10T12:00:00Z", inquiryId: "q1" };
+    const items = ["i1", "i2"].map((id) => ({
+      id, slug: "old-" + id, title_ru: "Ваза", sold_here: false, reserved_here: false, status: "in_stock" as const,
+    }));
+    vi.mocked(reserveFromInquiry).mockResolvedValueOnce({ ok: true });
+    act(() => root.render(createElement(InquiryReservation, { ...props, items })));
+    await act(async () => host.querySelector("button")!.click());
+    expect(reserveFromInquiry).toHaveBeenCalledWith("q1", props.updatedAt, ["i1", "i2"]);
+  });
+
+  it("историческую продажу нельзя отменить до сверки", () => {
+    const items = [{
+      id: "i1", slug: "old", title_ru: "Ваза", sold_here: false, reserved_here: false,
+      status: "sold" as const, sale_needs_review: true,
+    }];
+    act(() => root.render(createElement(InquiryReservation, { updatedAt: "2026-12-10T12:00:00Z", inquiryId: "q1", items })));
+    expect(host.textContent).toContain("сверить историю сделки");
     expect(host.querySelectorAll("button")).toHaveLength(0);
   });
 
   it("без сбоя — кнопка «Зарезервировать», как раньше", () => {
     const items = [{ id: "i1", slug: "vaza", title_ru: "Ваза", status: "in_stock" as const, reserved_here: false, sold_here: false }];
-    act(() => root.render(createElement(InquiryReservation, { inquiryId: "q1", items })));
+    act(() => root.render(createElement(InquiryReservation, { updatedAt: "2026-12-10T12:00:00Z", inquiryId: "q1", items })));
     expect(host.textContent).not.toContain("не загрузились");
     expect([...host.querySelectorAll("button")].map((b) => b.textContent?.trim())).toEqual(["Зарезервировать"]);
   });

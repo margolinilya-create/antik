@@ -39,12 +39,39 @@ afterEach(() => {
 });
 
 describe("InquiryNote", () => {
+  it("черновик сохраняет свою версию до явного выбора при конфликте", async () => {
+    const first = "2026-12-10T12:00:00Z";
+    const second = "2026-12-10T12:01:00Z";
+    updateInquiryNote.mockResolvedValueOnce({ error: "Сравните заметки", conflict: { note: "чужая", updatedAt: second } })
+      .mockResolvedValueOnce({ ok: true });
+    act(() => root.render(createElement(InquiryNote, { updatedAt: first, id: ID, note: null })));
+    await type("моя");
+    act(() => root.render(createElement(InquiryNote, { updatedAt: second, id: ID, note: "чужая" })));
+    await save();
+    expect(updateInquiryNote).toHaveBeenCalledWith(ID, "моя", first);
+    expect(saveButton().disabled).toBe(true);
+    expect(textarea().value).toBe("моя");
+    expect(host.textContent).toContain("чужая");
+    await act(async () => host.querySelectorAll("button")[1].click());
+    expect(updateInquiryNote).toHaveBeenLastCalledWith(ID, "моя", second);
+  });
+
+  it("при потере сети текст остаётся в поле и доступна повторная отправка", async () => {
+    updateInquiryNote.mockRejectedValueOnce(new Error("network"));
+    act(() => root.render(createElement(InquiryNote, { updatedAt: "2026-12-10T12:00:00Z", id: ID, note: null })));
+    await type("моя");
+    await save();
+    expect(textarea().value).toBe("моя");
+    expect(saveButton().disabled).toBe(false);
+    expect(host.querySelector('[role="alert"]')?.textContent).toContain("Нет ответа");
+  });
+
   it("ошибка действия — текст ошибки (role=alert), без «Сохранено», введённое остаётся", async () => {
     updateInquiryNote.mockResolvedValue({ error: "Заявка не найдена — обновите страницу." });
-    act(() => root.render(createElement(InquiryNote, { id: ID, note: null })));
+    act(() => root.render(createElement(InquiryNote, { updatedAt: "2026-12-10T12:00:00Z", id: ID, note: null })));
     await type("перезвонить вечером");
     await save();
-    expect(updateInquiryNote).toHaveBeenCalledWith(ID, "перезвонить вечером");
+    expect(updateInquiryNote).toHaveBeenCalledWith(ID, "перезвонить вечером", "2026-12-10T12:00:00Z");
     const alert = host.querySelector('[role="alert"]');
     expect(alert?.textContent).toBe("Заявка не найдена — обновите страницу.");
     expect(alert?.className).toContain("text-xs");
@@ -55,7 +82,7 @@ describe("InquiryNote", () => {
 
   it("успех — «Сохранено», без ошибки", async () => {
     updateInquiryNote.mockResolvedValue({ ok: true });
-    act(() => root.render(createElement(InquiryNote, { id: ID, note: "старое" })));
+    act(() => root.render(createElement(InquiryNote, { updatedAt: "2026-12-10T12:00:00Z", id: ID, note: "старое" })));
     await save();
     expect(host.textContent).toContain("Сохранено");
     expect(host.querySelector('[role="alert"]')).toBeNull();
@@ -63,7 +90,7 @@ describe("InquiryNote", () => {
 
   it("после ошибки удачное сохранение убирает её", async () => {
     updateInquiryNote.mockResolvedValueOnce({ error: "Не удалось сохранить заметку" }).mockResolvedValueOnce({ ok: true });
-    act(() => root.render(createElement(InquiryNote, { id: ID, note: null })));
+    act(() => root.render(createElement(InquiryNote, { updatedAt: "2026-12-10T12:00:00Z", id: ID, note: null })));
     await type("x");
     await save();
     expect(host.querySelector('[role="alert"]')).not.toBeNull();

@@ -16,6 +16,7 @@ vi.mock("@/lib/supabase/auth", () => {
   return { getAdminUser: async () => admin, ensureAdmin: ensure, ensureOwner: ensure };
 });
 
+const VERSION = "2026-12-15T12:30:01.123456+00:00";
 const ID = "90000000-0000-4000-8000-000000000001";
 const calls = vi.hoisted(() => [] as [string, unknown[]][]);
 const tables = vi.hoisted(() => [] as string[]);
@@ -44,7 +45,7 @@ vi.mock("@/lib/supabase/server", () => {
   return {
     createClient: async () => ({
       from: (t: string) => (tables.push(t), query(t)),
-      rpc: (...args: unknown[]) => (calls.push(["rpc", args]), query("rpc")),
+      rpc: (...args: unknown[]) => (calls.push(["rpc", args]), query(args[0] === "edit_inquiry" ? "inquiries" : "rpc")),
       auth: { signOut: async () => (calls.push(["signOut", []]), db.signOut) },
     }),
   };
@@ -86,38 +87,36 @@ beforeEach(() => {
 
 describe("updateInquiryStatus", () => {
   it("неизвестный статус и не-uuid — отказ без запросов", async () => {
-    expect((await updateInquiryStatus(ID, "hacked")).error).toBeTruthy();
-    expect((await updateInquiryStatus("1 or 1=1", "won")).error).toBeTruthy();
+    expect((await updateInquiryStatus(ID, "hacked", VERSION)).error).toBeTruthy();
+    expect((await updateInquiryStatus("1 or 1=1", "won", VERSION)).error).toBeTruthy();
     expect(tables).toEqual([]);
   });
 
   it.each(["won", "lost"])("«%s» при активном резерве — отказ с подсказкой", async (status) => {
-    // «Отказ» сначала проверяет продажу по заявке (C-18): её нет; затем активный резерв — есть.
-    if (status === "lost") db.queue.item_reservations = [{ data: [], error: null }];
-    db.byTable.item_reservations = { data: [{ id: "r1" }], error: null };
-    const res = await updateInquiryStatus(ID, status);
+    db.byTable.inquiries = { data: null, error: { code: "RQ005" } };
+    const res = await updateInquiryStatus(ID, status, VERSION);
     expect(res.error).toBe("У заявки активный резерв — нажмите «Продано» или «Снять резерв».");
-    expect(updated()).toBeUndefined();
+    expect(revalidatePath).not.toHaveBeenCalled();
+    expect(logError).not.toHaveBeenCalled();
   });
 
   it("«Сделка» без резерва проходит", async () => {
-    db.byTable.item_reservations = { data: [], error: null };
-    db.byTable.inquiries = { data: null, error: null, count: 1 };
-    expect(await updateInquiryStatus(ID, "won")).toEqual({ ok: true });
-    expect(updated()).toEqual({ status: "won" });
+    db.byTable.inquiries = { data: true, error: null };
+    expect(await updateInquiryStatus(ID, "won", VERSION)).toEqual({ ok: true });
+    expect(methodArgs("rpc")).toEqual(["edit_inquiry", { p_id: ID, p_status: "won", p_expected_updated_at: VERSION }]);
   });
 
-  it("«В работе» не смотрит на активный резерв — только на продажу по заявке (C-18)", async () => {
-    db.byTable.item_reservations = { data: [], error: null };
-    db.byTable.inquiries = { data: null, error: null, count: 1 };
-    expect(await updateInquiryStatus(ID, "in_progress")).toEqual({ ok: true });
-    expect(tables).toEqual(["item_reservations", "inquiries"]);
+  it("«В работе» проверяет версию и продажу за одну запись (C-18)", async () => {
+    db.byTable.inquiries = { data: true, error: null };
+    expect(await updateInquiryStatus(ID, "in_progress", VERSION)).toEqual({ ok: true });
+    expect(tables).toEqual([]);
+    expect(methodArgs("rpc")).toEqual(["edit_inquiry", { p_id: ID, p_status: "in_progress", p_expected_updated_at: VERSION }]);
   });
 });
 
 describe("id из клиента", () => {
   it("setItemStatus не-uuid — «не найден», запросов нет", async () => {
-    expect(await setItemStatus("i1", "vaza", "sold")).toEqual({ error: "Предмет не найден — обновите страницу." });
+    expect(await setItemStatus("i1", "vaza", "sold", VERSION)).toEqual({ error: "Предмет не найден — обновите страницу." });
     expect(tables).toEqual([]);
   });
 
@@ -132,7 +131,7 @@ describe("id из клиента", () => {
   });
 
   it("deleteDraftItem не-uuid — «не найден», запросов нет", async () => {
-    expect(await deleteDraftItem("i1")).toEqual({ error: "Предмет не найден — обновите страницу." });
+    expect(await deleteDraftItem("i1", VERSION)).toEqual({ error: "Предмет не найден — обновите страницу." });
     expect(tables).toEqual([]);
   });
 });
@@ -274,13 +273,13 @@ const SERVER = { code: "57014", message: "секрет", details: "строка 
 describe("setItemStatus — результат вместо исключения", () => {
   it("нет доступа — «Нет доступа», а не исключение; запросов нет", async () => {
     auth.denied = true;
-    expect(await setItemStatus(ID, "vaza", "sold")).toEqual({ error: "Нет доступа" });
+    expect(await setItemStatus(ID, "vaza", "sold", VERSION)).toEqual({ error: "Нет доступа" });
     expect(tables).toEqual([]);
   });
 
   it("ошибка записи — «Не удалось сменить статус», в лог scope и code, без ревалидации", async () => {
-    db.byTable.items = { data: null, error: SERVER };
-    expect(await setItemStatus(ID, "vaza", "sold")).toEqual({
+    db.byTable.rpc = { data: null, error: SERVER };
+    expect(await setItemStatus(ID, "vaza", "sold", VERSION)).toEqual({
       error: "Не удалось сменить статус. Попробуйте ещё раз.",
     });
     expectLogged("setItemStatus", "57014");
@@ -288,23 +287,43 @@ describe("setItemStatus — результат вместо исключения
   });
 
   it("42501 — тот же текст, но не в журнал (ожидаемый исход)", async () => {
-    db.byTable.items = { data: null, error: { code: "42501" } };
-    expect((await setItemStatus(ID, "vaza", "sold")).error).toBe("Не удалось сменить статус. Попробуйте ещё раз.");
+    db.byTable.rpc = { data: null, error: { code: "42501" } };
+    expect((await setItemStatus(ID, "vaza", "sold", VERSION)).error).toBe("Не удалось сменить статус. Попробуйте ещё раз.");
     expect(logError).not.toHaveBeenCalled();
   });
 
   it("0 строк (RLS или устаревший id) — «не найден», без ревалидации и лога", async () => {
-    db.byTable.items = { data: null, error: null, count: 0 };
-    expect(await setItemStatus(ID, "vaza", "sold")).toEqual({ error: "Предмет не найден — обновите страницу." });
+    db.byTable.rpc = { data: null, error: null, count: 0 };
+    expect(await setItemStatus(ID, "vaza", "sold", VERSION)).toEqual({ error: "Предмет не найден — обновите страницу." });
     expect(revalidateItem).not.toHaveBeenCalled();
     expect(revalidatePath).not.toHaveBeenCalled();
     expect(logError).not.toHaveBeenCalled();
   });
 
-  it("успех — { ok: true }, точный счёт строк, ревалидация как раньше", async () => {
-    db.byTable.items = { data: null, error: null, count: 1 };
-    expect(await setItemStatus(ID, "vaza", "sold")).toEqual({ ok: true });
-    expect(methodArgs("update")).toEqual([{ status: "sold" }, { count: "exact" }]);
+  it("старая быстрая смена возвращает фактический статус и не повторяет запись", async () => {
+    const current = { title_ru: "Ваза", status: "sold", updated_at: "2026-12-16T00:00:00Z" };
+    db.byTable.rpc = { data: null, error: { code: "IT001" } };
+    db.byTable.items = { data: current, error: null };
+    expect((await setItemStatus(ID, "vaza", "in_stock", VERSION)).conflict).toEqual(current);
+    expect(calls.filter(([m]) => m === "rpc")).toHaveLength(1);
+    expect(revalidateItem).not.toHaveBeenCalled();
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it.each(["RQ005", "RQ009"])("%s — ссылка на заявку, даже при явном возврате", async (code) => {
+    db.byTable.rpc = { data: null, error: { code, details: ID } };
+    const res = await setItemStatus(ID, "vaza", "in_stock", VERSION, true);
+    expect(res.links?.[0].href).toBe(`/admin/inquiries?id=${ID}`);
+    expect(methodArgs("rpc")?.[1]).toMatchObject({ p_confirm_return: true });
+    expect(revalidateItem).not.toHaveBeenCalled();
+  });
+
+  it("успех — RPC получает точную версию, ревалидация как раньше", async () => {
+    db.byTable.rpc = { data: ID, error: null };
+    expect(await setItemStatus(ID, "vaza", "sold", VERSION)).toEqual({ ok: true });
+    expect(methodArgs("rpc")).toEqual(["set_item_status", {
+      p_id: ID, p_status: "sold", p_expected_updated_at: VERSION, p_confirm_return: false,
+    }]);
     expect(revalidateItem).toHaveBeenCalledWith(expect.anything(), ID);
     expect(revalidatePath).toHaveBeenCalledWith("/admin/items");
   });
@@ -312,33 +331,31 @@ describe("setItemStatus — результат вместо исключения
 
 describe("updateInquiryStatus — проверка резерва и запись", () => {
   it("не-uuid — «Заявка не найдена», запросов нет", async () => {
-    expect(await updateInquiryStatus("1 or 1=1", "won")).toEqual({ error: "Заявка не найдена — обновите страницу." });
+    expect(await updateInquiryStatus("1 or 1=1", "won", VERSION)).toEqual({ error: "Заявка не найдена — обновите страницу." });
     expect(tables).toEqual([]);
   });
 
-  it.each(["won", "lost"])("«%s»: чтение резерва упало — статус не меняется, в лог", async (status) => {
-    db.byTable.item_reservations = { data: null, error: SERVER };
-    expect(await updateInquiryStatus(ID, status)).toEqual({
-      error: "Не удалось проверить резерв заявки. Попробуйте ещё раз.",
-    });
-    expect(updated()).toBeUndefined();
-    expect(tables).not.toContain("inquiries");
-    expectLogged("updateInquiryStatus", "57014");
+  it.each(["won", "lost"])("«%s» при конфликте версий не повторяет запись", async (status) => {
+    db.queue.inquiries = [{ data: null, error: null, count: 0 }, { data: { id: ID }, error: null }];
+    expect((await updateInquiryStatus(ID, status, VERSION)).error).toMatch(/изменились/);
+    expect(calls.filter(([m]) => m === "rpc")).toHaveLength(1);
+    expect(revalidatePath).not.toHaveBeenCalled();
+    expect(logError).not.toHaveBeenCalled();
   });
 
   it("ошибка записи — прежний текст и лог", async () => {
     db.byTable.inquiries = { data: null, error: SERVER };
-    expect(await updateInquiryStatus(ID, "in_progress")).toEqual({ error: "Не удалось сменить статус" });
+    expect(await updateInquiryStatus(ID, "in_progress", VERSION)).toEqual({ error: "Не удалось сменить статус" });
     expectLogged("updateInquiryStatus", "57014");
     expect(revalidatePath).not.toHaveBeenCalled();
   });
 
   it("0 строк — «Заявка не найдена», без ревалидации", async () => {
     db.byTable.inquiries = { data: null, error: null, count: 0 };
-    expect(await updateInquiryStatus(ID, "in_progress")).toEqual({
+    expect(await updateInquiryStatus(ID, "in_progress", VERSION)).toEqual({
       error: "Заявка не найдена — обновите страницу.",
     });
-    expect(methodArgs("update")).toEqual([{ status: "in_progress" }, { count: "exact" }]);
+    expect(methodArgs("rpc")).toEqual(["edit_inquiry", { p_id: ID, p_status: "in_progress", p_expected_updated_at: VERSION }]);
     expect(revalidatePath).not.toHaveBeenCalled();
     expect(logError).not.toHaveBeenCalled();
   });
@@ -346,27 +363,27 @@ describe("updateInquiryStatus — проверка резерва и запис�
 
 describe("updateInquiryNote", () => {
   it("не-uuid — «Заявка не найдена», запросов нет", async () => {
-    expect(await updateInquiryNote("q1", "заметка")).toEqual({ error: "Заявка не найдена — обновите страницу." });
+    expect(await updateInquiryNote("q1", "заметка", VERSION)).toEqual({ error: "Заявка не найдена — обновите страницу." });
     expect(tables).toEqual([]);
   });
 
   it("ошибка — прежний текст, в лог только scope и code", async () => {
     db.byTable.inquiries = { data: null, error: SERVER };
-    expect(await updateInquiryNote(ID, "заметка")).toEqual({ error: "Не удалось сохранить заметку" });
+    expect(await updateInquiryNote(ID, "заметка", VERSION)).toEqual({ error: "Не удалось сохранить заметку" });
     expectLogged("updateInquiryNote", "57014");
   });
 
   it("0 строк — «не найдена», без ревалидации", async () => {
     db.byTable.inquiries = { data: null, error: null, count: 0 };
-    expect(await updateInquiryNote(ID, "заметка")).toEqual({ error: "Заявка не найдена — обновите страницу." });
+    expect(await updateInquiryNote(ID, "заметка", VERSION)).toEqual({ error: "Заявка не найдена — обновите страницу." });
     expect(revalidatePath).not.toHaveBeenCalled();
     expect(logError).not.toHaveBeenCalled();
   });
 
   it("успех — ok, точный счёт строк", async () => {
-    db.byTable.inquiries = { data: null, error: null, count: 1 };
-    expect(await updateInquiryNote(ID, "  заметка  ")).toEqual({ ok: true });
-    expect(methodArgs("update")).toEqual([{ admin_note: "заметка" }, { count: "exact" }]);
+    db.byTable.inquiries = { data: true, error: null };
+    expect(await updateInquiryNote(ID, "  заметка  ", VERSION)).toEqual({ ok: true });
+    expect(methodArgs("rpc")).toEqual(["edit_inquiry", { p_id: ID, p_note: "заметка", p_expected_updated_at: VERSION }]);
     expect(revalidatePath).toHaveBeenCalledWith("/admin/inquiries");
   });
 });
@@ -559,6 +576,7 @@ describe("saveItem — причина по коду и журнал", () => {
   const form = () => {
     const fd = new FormData();
     fd.set("id", ID);
+    fd.set("expected_updated_at", VERSION);
     fd.set("title_ru", "Ваза фарфоровая");
     fd.set("price_on_request", "on");
     return fd;
@@ -572,6 +590,36 @@ describe("saveItem — причина по коду и журнал", () => {
     db.byTable.rpc = { data: null, error: { code } };
     expect((await saveItem({}, form())).error).toMatch(text);
     expect(logError).not.toHaveBeenCalled();
+  });
+
+  it("старая форма не передаёт новый timestamp из предварительного чтения", async () => {
+    const current = { title_ru: "Ваза", status: "reserved", updated_at: "2026-12-16T00:00:00Z" };
+    db.byTable.items = { data: current, error: null };
+    db.byTable.rpc = { data: null, error: { code: "IT001" } };
+    const res = await saveItem({}, form());
+    expect(res.conflict).toEqual(current);
+    expect(res.links?.[0].href).toBe(`/admin/items/${ID}/edit`);
+    expect(methodArgs("rpc")?.[1]).toMatchObject({ p_expected_updated_at: VERSION, p_confirm_return: false });
+    expect(calls.filter(([m]) => m === "rpc")).toHaveLength(1);
+    expect(revalidateItem).not.toHaveBeenCalled();
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it("форма без версии и быстрая смена с неверной версией отклоняются до записи", async () => {
+    const fd = form();
+    fd.delete("expected_updated_at");
+    expect((await saveItem({}, fd)).error).toMatch(/Версия/);
+    expect((await setItemStatus(ID, "vaza", "sold", "invalid")).error).toMatch(/Обновите/);
+    expect(calls).toEqual([]);
+  });
+
+  it("свежая форма подтверждает ручной возврат отдельным параметром", async () => {
+    db.byTable.rpc = { data: ID, error: null };
+    const fd = form();
+    fd.set("status", "in_stock");
+    fd.set("confirm_return", "yes");
+    expect(await saveItem({}, fd)).toEqual({ ok: true });
+    expect(methodArgs("rpc")?.[1]).toMatchObject({ p_expected_updated_at: VERSION, p_confirm_return: true });
   });
 
   it("23514 ограничения цены — текст про цену у поля «Цена», без журнала (C-05)", async () => {

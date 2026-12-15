@@ -102,6 +102,7 @@ test("справочник марок: фабрика, источник, мар�
 
   // 5. Марка на предмете → «Клеймо» в карточке предмета.
   await page.goto(`/admin/items/${item.id}/edit`);
+  await page.getByRole("tab", { name: "Марки и клейма" }).click();
   const marks = page.locator("section", { has: page.getByRole("heading", { name: "Марки и клейма" }) });
   await marks.getByLabel("Добавить марку").selectOption({ label: `${factory.name_ru} — ${MARK_NAME}` });
   await marks.getByRole("button", { name: "Добавить", exact: true }).click();
@@ -121,6 +122,7 @@ test("справочник марок: фабрика, источник, мар�
 
   // Уборка: предмет без марки, марка и источник удалены, фабрика — снова черновик.
   await page.goto(`/admin/items/${item.id}/edit`);
+  await page.getByRole("tab", { name: "Марки и клейма" }).click();
   await marks.getByRole("button", { name: "Убрать" }).click();
   await marks.getByRole("button", { name: "Сохранить марки" }).click();
   await expect(marks.getByRole("status")).toHaveText("Сохранено");

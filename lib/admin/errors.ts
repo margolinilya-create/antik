@@ -3,7 +3,7 @@ import { errorCode } from "@/lib/log-code";
 /**
  * Ожидаемые исходы действий админки — не сбой, в журнал не пишутся: занятый адрес (23505),
  * используемая запись (23503), CHECK (23514), нет прав (42501), строки нет (P0002, PGRST116),
- * отказы резерва (RQ001–RQ004). Всё остальное — сбой: журнал получает scope и код.
+ * отказы резерва и версии (RQ001–RQ010, IT001–IT002). Всё остальное — сбой: журнал получает scope и код.
  */
 const EXPECTED_CODES: ReadonlySet<string> = new Set([
   "23505",
@@ -16,6 +16,14 @@ const EXPECTED_CODES: ReadonlySet<string> = new Set([
   "RQ002",
   "RQ003",
   "RQ004",
+  "RQ005",
+  "RQ006",
+  "RQ007",
+  "RQ008",
+  "RQ009",
+  "RQ010",
+  "IT001",
+  "IT002",
   "RF001",
 ]);
 
@@ -52,6 +60,16 @@ export function violatedConstraint(error: unknown): string | null {
  */
 export function itemSaveErrorMessage(code?: string | null, constraint?: string | null): string {
   switch (code) {
+    case "RQ010":
+      return "Старая продажа. Перед возвратом в продажу нужно сверить историю сделки.";
+    case "IT001":
+      return "Карточка изменилась. Откройте актуальную версию и сравните данные перед сохранением.";
+    case "IT002":
+      return "Для отмены продажи подтвердите действие «Вернуть в продажу».";
+    case "RQ005":
+      return "Предмет в резерве по заявке. Завершите продажу или снимите резерв в заявке.";
+    case "RQ009":
+      return "Предмет продан по заявке. Отменить продажу можно только в этой заявке.";
     case "23505":
       return "Такой slug уже занят — измените название или укажите свой slug.";
     case "23514":
@@ -150,7 +168,7 @@ const errorCodeOf = (error: unknown): string | null => {
   return typeof code === "string" ? code : null;
 };
 
-/** Ошибки RPC резерва (0025). details — названия занятых предметов из RQ002. */
+/** Ошибки RPC резерва (0025, 0036). RQ002 передаёт названия, RQ007 — номер позиции. */
 export function reservationErrorMessage(code?: string | null, details?: string | null): string {
   switch (code) {
     case "RQ001":
@@ -161,6 +179,20 @@ export function reservationErrorMessage(code?: string | null, details?: string |
       return "Заявка закрыта («Сделка» или «Отказ») — верните её «В работу», чтобы поставить резерв.";
     case "RQ004":
       return "У заявки нет активного резерва — обновите страницу.";
+    case "RQ005":
+      return "У заявки активный резерв — нажмите «Продано» или «Снять резерв».";
+    case "RQ006":
+      return "Предметы проданы по этой заявке — статус остаётся «Сделка».";
+    case "RQ007":
+      return details && /^[1-9][0-9]{0,4}$/.test(details)
+        ? `Позиция №${details} не найдена в каталоге. Состав заявки не изменён.`
+        : "Предмет не найден в каталоге. Состав заявки не изменён.";
+    case "RQ008":
+      return "Заявка или её состав изменились. Обновите заявку и проверьте предметы.";
+    case "RQ010":
+      return itemSaveErrorMessage(code);
+    case "RQ009":
+      return "Откройте заявку, по которой продан предмет.";
     case "P0002":
       return "Заявка не найдена";
     case "42501":

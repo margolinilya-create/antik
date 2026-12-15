@@ -1,4 +1,6 @@
 import "server-only";
+import { cache } from "react";
+import { inquiryRange } from "@/lib/admin/inquiry-filters";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
@@ -7,6 +9,8 @@ import type { InquiryStatus, InquiryType, ItemStatus } from "@/types/database";
 import type { TestimonialInput } from "@/lib/validation/testimonial";
 import type { Attribution } from "@/lib/attribution";
 import { parseStoredAttribution } from "@/lib/attribution-schema";
+import type { CatalogFilters } from "@/lib/admin/catalog";
+import { catalogStatuses } from "@/lib/admin/catalog";
 import { likePattern } from "@/lib/admin/search";
 import { orderImages } from "@/lib/images/order";
 import { pageRange, type PageResult } from "@/lib/pagination";
@@ -35,6 +39,9 @@ export interface AdminItemRow {
   currency: string;
   updated_at: string;
   image: string | null;
+  makerName?: string | null;
+  year_made_text?: string | null;
+  era?: { name_ru: string } | null;
 }
 
 export interface TaxonomyOption {
@@ -95,25 +102,52 @@ export interface AdminItemEdit {
 export const ADMIN_ITEMS_PAGE_SIZE = 50;
 const ITEM_STATUSES: ItemStatus[] = ["draft", "in_stock", "reserved", "sold", "archived"];
 
+function catalogQuery(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  f: CatalogFilters,
+  head: boolean,
+) {
+  const fields = head ? "id" :
+    "id, slug, title_ru, status, price, currency, updated_at, year_made_text, maker:makers(name_ru), era:eras(name_ru), images:item_images(storage_path, is_primary, sort_order)";
+  const select = f.task === "photo" ? fields + ", photo_check:item_images()" : fields;
+  let query = supabase.from("items").select(select, head ? { count: "exact", head: true } : { count: "exact" });
+  if (f.status && ITEM_STATUSES.includes(f.status as ItemStatus)) query = query.eq("status", f.status);
+  if (f.category && isUuid(f.category)) query = query.eq("category_id", f.category);
+  if (f.maker && isUuid(f.maker)) query = query.eq("maker_id", f.maker);
+  if (f.task) query = query.in("status", ["draft", "in_stock", "reserved"]);
+  if (f.task === "photo") query = query.is("photo_check", null);
+  if (f.task === "size") {
+    for (const dimension of ["length_mm", "height_mm", "depth_mm", "width_mm", "diameter_mm"]) {
+      query = query.is(dimension, null);
+    }
+  }
+  const like = likePattern(f.q);
+  return like ? query.ilike("title_ru", like) : query;
+}
+
+export async function countAdminItems(f: CatalogFilters): Promise<number> {
+  if (!isSupabaseConfigured) return 0;
+  const client = await createClient();
+  return mustCount("countAdminItems." + (f.task ?? "") + (f.status ?? ""), await catalogQuery(client, f, true));
+}
+
+export async function catalogCounts(filters: CatalogFilters) {
+  return Object.fromEntries(await Promise.all(catalogStatuses.map(async ([status]) =>
+    [status, await countAdminItems({ ...filters, status })] as const,
+  )));
+}
+
 export async function listAdminItems(
-  f: { status?: string; q?: string; page?: number } = {},
+  f: CatalogFilters & { page?: number; limit?: number } = {},
 ): Promise<PageResult<AdminItemRow>> {
   if (!isSupabaseConfigured) return { rows: [], total: 0 };
   const supabase = await createClient();
-  const { from, to } = pageRange(f.page ?? 1, ADMIN_ITEMS_PAGE_SIZE);
-  let query = supabase
-    .from("items")
-    .select(
-      "id, slug, title_ru, status, price, currency, updated_at, images:item_images(storage_path, is_primary, sort_order)",
-      { count: "exact" },
-    )
-    .order("updated_at", { ascending: false })
-    // Последний ключ — уникальный: строки с одинаковым updated_at не повторяются между страницами.
+  const { from, to } = pageRange(f.page ?? 1, f.limit ?? ADMIN_ITEMS_PAGE_SIZE);
+  const sort = f.sort === "title" ? "title_ru" : f.sort === "oldest" || f.sort === "newest" ? "created_at" : "updated_at";
+  const query = catalogQuery(supabase, f, false)
+    .order(sort, { ascending: f.sort === "title" || f.sort === "oldest" })
     .order("id");
-  if (f.status && ITEM_STATUSES.includes(f.status as ItemStatus)) query = query.eq("status", f.status);
-  const like = likePattern(f.q);
-  if (like) query = query.ilike("title_ru", like);
-  const page = mustPage("listAdminItems", (await query.range(from, to)) as QueryResult<Record<string, unknown>[]>);
+  const page = mustPage("listAdminItems", (await query.range(from, to)) as unknown as QueryResult<Record<string, unknown>[]>);
   const rows = page.rows.map((r) => {
     const imgs = (r.images as { storage_path: string; is_primary: boolean; sort_order: number }[]) ?? [];
     const cover = orderImages(imgs)[0] ?? null;
@@ -126,6 +160,9 @@ export async function listAdminItems(
       currency: r.currency as string,
       updated_at: r.updated_at as string,
       image: cover?.storage_path ?? null,
+      makerName: (r.maker as { name_ru: string } | null)?.name_ru ?? null,
+      year_made_text: (r.year_made_text as string | null) ?? null,
+      era: (r.era as { name_ru: string } | null) ?? null,
     };
   });
   return { rows, total: page.total };
@@ -164,7 +201,7 @@ export async function getItemForEdit(id: string): Promise<AdminItemEdit | null> 
   } as AdminItemEdit;
 }
 
-export async function getTaxonomyOptions(): Promise<{
+export async function getTaxonomyOptions(mode: "form" | "catalog" = "form"): Promise<{
   categories: TaxonomyOption[];
   eras: TaxonomyOption[];
   makers: TaxonomyOption[];
@@ -183,6 +220,10 @@ export async function getTaxonomyOptions(): Promise<{
       .select(sel)
       .order("sort_order")
       .then((r) => must(`getTaxonomyOptions.${t}`, r) as TaxonomyOption[]);
+  if (mode === "catalog") {
+    const [categories, makers] = await Promise.all([read("categories"), read("makers")]);
+    return { ...empty, categories, makers };
+  }
   const [categories, eras, makers, materials, techniques] = await Promise.all([
     read("categories"),
     read("eras"),
@@ -194,6 +235,7 @@ export async function getTaxonomyOptions(): Promise<{
 }
 
 export interface InquirySnapshotItem {
+  currency?: "RUB" | "USD" | "EUR";
   /** Есть в заявках из корзины с фазы 4 (0.16.0); в старых — null, резерв ищет предмет по slug. */
   item_id: string | null;
   slug: string;
@@ -203,6 +245,13 @@ export interface InquirySnapshotItem {
 
 /** Предмет, на который ссылается заявка (item_id или снимок корзины), — из БД, не из снимка. */
 export interface LinkedItem {
+  held_by?: string | null;
+  image?: string | null;
+  maker?: string | null;
+  dating?: string | null;
+  price?: number | null;
+  currency?: import("@/types/database").Currency;
+  prior_slugs?: string[];
   id: string;
   slug: string;
   title_ru: string;
@@ -211,6 +260,8 @@ export interface LinkedItem {
   reserved_here: boolean;
   /** Предмет продан по этой заявке («Продано» в её карточке) и сейчас в статусе «Продано». */
   sold_here: boolean;
+  /** До 0036 продажа не имела однозначной связи с последним резервом. */
+  sale_needs_review?: boolean;
 }
 
 export interface AdminInquiry {
@@ -231,10 +282,13 @@ export interface AdminInquiry {
   attribution: Attribution | null;
   item: { title_ru: string; slug: string } | null;
   created_at: string;
+  updated_at: string;
+  invalid_snapshot?: boolean;
   linked_items: LinkedItem[];
 }
 
 const snapshotItemSchema = z.object({
+  currency: z.enum(["RUB", "USD", "EUR"]).optional().catch(undefined),
   // Снимок пишет аноним: кривой item_id не повод выкинуть предмет — он становится null,
   // а резерв найдёт предмет по slug.
   item_id: z.unknown().optional().transform((v) => (isUuid(v) ? v : null)),
@@ -261,9 +315,11 @@ function parseItemsSnapshot(v: unknown): InquirySnapshotItem[] | null {
  * анониму, и строка, записанная мимо сайта (POST /rest/v1/inquiries), не должна ронять инбокс.
  */
 function toAdminInquiry(r: Record<string, unknown>): AdminInquiry {
+  const snapshot = parseItemsSnapshot(r.items_snapshot);
   return {
     ...(r as object),
-    items_snapshot: parseItemsSnapshot(r.items_snapshot),
+    items_snapshot: snapshot,
+    invalid_snapshot: r.items_snapshot != null && (!Array.isArray(r.items_snapshot) || snapshot?.length !== r.items_snapshot.length),
     attribution: parseStoredAttribution(r.attribution),
     // Supabase returns the FK join as an object (or null) for a to-one relation.
     item: Array.isArray(r.item) ? (r.item[0] ?? null) : (r.item ?? null),
@@ -276,21 +332,18 @@ export const INQUIRIES_PAGE_SIZE = 30;
 export interface InquiryFilters {
   status?: InquiryStatus;
   type?: InquiryType;
+  item?: string;
+  query?: string;
+  from?: string;
+  to?: string;
   page?: number;
 }
 
 const INQUIRY_COLUMNS = `id, item_id, type, status, customer_name, phone, email, telegram,
   message_ru, offer_amount, admin_note, total_estimate, items_snapshot,
-  source, attribution, created_at, item:items(title_ru, slug)`;
+  source, attribution, created_at, updated_at, item:items(title_ru, slug)`;
 
-interface LinkedItemRow {
-  inquiry_id: string;
-  item_id: string;
-  slug: string;
-  title_ru: string;
-  status: ItemStatus;
-  reserved_here: boolean;
-}
+type LinkedItemRow = Omit<LinkedItem, "id"> & { inquiry_id: string; item_id: string };
 
 /**
  * Предметы заявок страницы — одним вызовом RPC, источник правды для резерва. Сбой RPC не прячет
@@ -301,35 +354,22 @@ async function attachLinkedItems(
   rows: AdminInquiry[],
 ): Promise<{ rows: AdminInquiry[]; failed: boolean }> {
   if (rows.length === 0) return { rows, failed: false };
-  const { data, error } = await supabase.rpc("inquiry_linked_items", { p_inquiry_ids: rows.map((r) => r.id) });
+  const { data, error } = await supabase.rpc("admin_inbox_items", { p_inquiry_ids: rows.map((r) => r.id) });
   if (error || !Array.isArray(data)) {
-    logError("inquiry_linked_items failed", { scope: "inquiryLinkedItems", code: errorCode(error) });
+    logError("admin_inbox_items failed", { scope: "inquiryLinkedItems", code: errorCode(error) });
     return { rows, failed: true };
   }
-  // Какие предметы проданы по этим заявкам («Продано»): карточка пишет «продано по этой заявке», а
-  // статус заявки после продажи не уходит из «Сделки» (C-17, C-18). Сбой — как сбой RPC.
-  const { data: soldRows, error: soldError } = await supabase
-    .from("item_reservations")
-    .select("inquiry_id, item_id")
-    .in("inquiry_id", rows.map((r) => r.id))
-    .eq("close_reason", "sold");
-  if (soldError || !Array.isArray(soldRows)) {
-    logError("inquiry sold items failed", { scope: "inquiryLinkedItems", code: errorCode(soldError) });
-    return { rows, failed: true };
-  }
-  const sold = new Set((soldRows as { inquiry_id: string; item_id: string }[]).map((r) => `${r.inquiry_id}:${r.item_id}`));
+  // RPC читает продажи и статусы одним снимком. Историю до 0036 нельзя
+  // считать доказательством текущей продажи по старой заявке.
   const byInquiry = new Map<string, LinkedItem[]>();
   for (const r of data as LinkedItemRow[]) {
+    const { inquiry_id, item_id, ...item } = r;
     const linked: LinkedItem = {
-      id: r.item_id,
-      slug: r.slug,
-      title_ru: r.title_ru,
-      status: r.status,
-      reserved_here: r.reserved_here,
-      // Продан по этой заявке и всё ещё «Продано»: возвращённый в продажу предмет — уже не продажа.
-      sold_here: r.status === "sold" && sold.has(`${r.inquiry_id}:${r.item_id}`),
+      id: item_id,
+      ...item,
+      sold_here: r.status === "sold" && r.sold_here === true,
     };
-    byInquiry.set(r.inquiry_id, [...(byInquiry.get(r.inquiry_id) ?? []), linked]);
+    byInquiry.set(inquiry_id, [...(byInquiry.get(inquiry_id) ?? []), linked]);
   }
   return { rows: rows.map((r) => ({ ...r, linked_items: byInquiry.get(r.id) ?? [] })), failed: false };
 }
@@ -337,20 +377,64 @@ async function attachLinkedItems(
 /** Страница инбокса. `linkedItemsFailed` — предметы заявок не загрузились (резерв недоступен). */
 export type InquiryPage = PageResult<AdminInquiry> & { linkedItemsFailed: boolean };
 
-export async function listInquiries(f: InquiryFilters = {}): Promise<InquiryPage> {
+function inboxQuery(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  f: InquiryFilters,
+  count?: "exact",
+) {
+  // У RPC select не задаёт точный счёт: он передаётся параметром самого вызова.
+  let q = f.query || f.item
+    ? supabase.rpc("admin_inbox_search", { p_search: f.query ?? null, p_item_id: f.item ?? null }, { count })
+        .select(INQUIRY_COLUMNS)
+    : supabase.from("inquiries").select(INQUIRY_COLUMNS, { count });
+  const { start, end } = inquiryRange({ from: f.from, to: f.to });
+  if (f.status) q = q.eq("status", f.status);
+  if (f.type) q = q.eq("type", f.type);
+  if (start) q = q.gte("created_at", start);
+  if (end) q = q.lt("created_at", end);
+  return q.order("created_at", { ascending: false }).order("id");
+}
+
+export async function inquiryCounts(f: InquiryFilters): Promise<Record<InquiryStatus, number>> {
+  const counts = { new: 0, in_progress: 0, lost: 0, won: 0 };
+  if (!isSupabaseConfigured) return counts;
+  const supabase = await createClient();
+  const { start, end } = inquiryRange({ from: f.from, to: f.to });
+  const result = await supabase.rpc("admin_inbox_counts", {
+    p_search: f.query ?? null, p_item_id: f.item ?? null, p_type: f.type ?? null,
+    p_start: start ?? null, p_end: end ?? null,
+  });
+  const rows = must("inquiryCounts", result) as { status: InquiryStatus; n: number }[];
+  for (const row of rows) counts[row.status] = row.n;
+  return counts;
+}
+
+export async function listInquiries(f: InquiryFilters = {}, selected?: string): Promise<InquiryPage> {
   if (!isSupabaseConfigured) return { rows: [], total: 0, linkedItemsFailed: false };
   const supabase = await createClient();
   const { from, to } = pageRange(f.page ?? 1, INQUIRIES_PAGE_SIZE);
-  let q = supabase
-    .from("inquiries")
-    .select(INQUIRY_COLUMNS, { count: "exact" })
-    .order("created_at", { ascending: false })
-    .order("id");
-  if (f.status) q = q.eq("status", f.status);
-  if (f.type) q = q.eq("type", f.type);
+  const q = inboxQuery(supabase, f, "exact");
   const page = mustPage("listInquiries", (await q.range(from, to)) as QueryResult<Record<string, unknown>[]>);
-  const linked = await attachLinkedItems(supabase, page.rows.map(toAdminInquiry));
-  return { rows: linked.rows, total: page.total, linkedItemsFailed: linked.failed };
+  // Список использует только снимок и заголовки. Состав нужен открытой заявке.
+  // 30 корзин по 50 позиций превысили бы предел PostgREST в 1000 строк.
+  const rows = page.rows.map(toAdminInquiry);
+  const target = selected === "first" ? rows.slice(0, 1) : selected ? rows.filter((r) => r.id === selected) : rows;
+  const linked = await attachLinkedItems(supabase, target);
+  return {
+    rows: rows.map((r) => linked.rows.find((q) => q.id === r.id) ?? r),
+    total: page.total,
+    linkedItemsFailed: linked.failed,
+  };
+}
+
+/** Ссылка из предмета или открытая заявка после смены статуса может быть за пределами списка. */
+export async function getInquiry(id: string) {
+  if (!isSupabaseConfigured || !isUuid(id)) return null;
+  const supabase = await createClient();
+  const row = mustMaybe("getInquiry", await supabase.from("inquiries").select(INQUIRY_COLUMNS).eq("id", id).maybeSingle());
+  if (!row) return null;
+  const linked = await attachLinkedItems(supabase, [toAdminInquiry(row)]);
+  return { inquiry: linked.rows[0], failed: linked.failed };
 }
 
 export async function listInquiriesForExport(
@@ -358,12 +442,9 @@ export async function listInquiriesForExport(
 ): Promise<AdminInquiry[]> {
   if (!isSupabaseConfigured) return [];
   const supabase = await createClient();
-  const rows = await fetchAllRows<Record<string, unknown>>("listInquiriesForExport", (from, to) => {
-    let q = supabase.from("inquiries").select(INQUIRY_COLUMNS).order("created_at", { ascending: false }).order("id");
-    if (f.status) q = q.eq("status", f.status);
-    if (f.type) q = q.eq("type", f.type);
-    return q.range(from, to);
-  });
+  const rows = await fetchAllRows<Record<string, unknown>>("listInquiriesForExport", (from, to) =>
+    inboxQuery(supabase, f).range(from, to),
+  );
   return rows.map(toAdminInquiry);
 }
 
@@ -451,6 +532,13 @@ export async function getTaxonomyFull(): Promise<
   return out;
 }
 
+export const getNewInquiryCount = cache(async () => {
+  if (!isSupabaseConfigured) return 0;
+  const supabase = await createClient();
+  const result = await supabase.from("inquiries").select("*", { count: "exact", head: true }).eq("status", "new");
+  return mustCount("getDashboardCounts.newInquiries", result);
+});
+
 export async function getDashboardCounts(): Promise<{
   byStatus: Record<string, number>;
   newInquiries: number;
@@ -469,11 +557,7 @@ export async function getDashboardCounts(): Promise<{
           .then((r) => mustCount(`getDashboardCounts.${s}`, r)),
       ),
     ),
-    supabase
-      .from("inquiries")
-      .select("*", count)
-      .eq("status", "new")
-      .then((r) => mustCount("getDashboardCounts.newInquiries", r)),
+    getNewInquiryCount(),
   ]);
   const byStatus: Record<string, number> = {};
   ITEM_STATUSES.forEach((s, i) => (byStatus[s] = statusCounts[i]));
@@ -482,15 +566,16 @@ export async function getDashboardCounts(): Promise<{
 
 export type AdminTestimonial = TestimonialInput & { id: string; created_at: string };
 
-export async function listAdminTestimonials(): Promise<AdminTestimonial[]> {
+export async function listAdminTestimonials(unverified = false): Promise<AdminTestimonial[]> {
   if (!isSupabaseConfigured) return [];
   const supabase = await createClient();
-  const result = await supabase
+  let query = supabase
     .from("testimonials")
     .select(
       "id, created_at, author_name, author_role, text_ru, rating, source, source_url, is_verified, is_published, sort_order",
     )
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: false });
-  return must("listAdminTestimonials", result) as AdminTestimonial[];
+  if (unverified) query = query.eq("is_verified", false);
+  return must("listAdminTestimonials", await query) as AdminTestimonial[];
 }

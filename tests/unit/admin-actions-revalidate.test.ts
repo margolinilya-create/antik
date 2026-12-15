@@ -32,6 +32,7 @@ vi.mock("@/lib/supabase/server", () => {
   return { createClient: async () => ({ from: () => query(), rpc: () => query() }) };
 });
 
+const VERSION = "2026-12-15T12:30:01.123456+00:00";
 const M1 = "60000000-0000-4000-8000-000000000001";
 const X1 = "60000000-0000-4000-8000-000000000002";
 const revalidated = () => revalidatePath.mock.calls.map((c) => c[0]);
@@ -104,7 +105,8 @@ describe("IndexNow после правки предмета", () => {
       count: 1,
     };
     const { setItemStatus } = await import("@/app/(admin)/admin/actions");
-    await setItemStatus("90000000-0000-4000-8000-000000000001", "vaza", status);
+    db.queue.push({ data: "90000000-0000-4000-8000-000000000001", error: null });
+    await setItemStatus("90000000-0000-4000-8000-000000000001", "vaza", status, VERSION);
     // Страница предмета ревалидируется всегда (черновик должен перестать отдаваться).
     expect(revalidated()).toContain("/item/vaza");
     expect(revalidated()).toContain("/maker/kuznetsov");
@@ -141,11 +143,11 @@ describe("revalidateItems — предметы не прочитаны", () => {
 
   it("действие всё равно отвечает успехом: данные уже изменены", async () => {
     db.queue.push(
-      { data: null, error: null, count: 1 }, // update статуса
+      { data: "90000000-0000-4000-8000-000000000001", error: null }, // RPC статуса
       { data: null, error: { code: "08006", message: "connection" } }, // чтение для ревалидации
     );
     const { setItemStatus } = await import("@/app/(admin)/admin/actions");
-    expect(await setItemStatus("90000000-0000-4000-8000-000000000001", "vaza", "sold")).toEqual({ ok: true });
+    expect(await setItemStatus("90000000-0000-4000-8000-000000000001", "vaza", "sold", VERSION)).toEqual({ ok: true });
     expect(revalidatePath).toHaveBeenCalledWith("/(storefront)/item/[slug]", "page");
     expect(revalidatePath).toHaveBeenCalledWith("/admin/items");
   });
@@ -174,6 +176,7 @@ describe("IndexNow: старый адрес предмета при смене s
   const form = () => {
     const fd = new FormData();
     fd.set("id", ITEM);
+    fd.set("expected_updated_at", VERSION);
     fd.set("title_ru", "Ваза фарфоровая");
     fd.set("slug", "vaza");
     fd.set("price_on_request", "on");

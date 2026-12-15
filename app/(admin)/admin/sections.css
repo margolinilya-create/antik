@@ -1,0 +1,35 @@
+/* Справочники, журнал, отзывы и подписчики используют общие формы. */
+.admin-workspace > :is(.space-y-5, .space-y-6) {
+  padding-top: clamp(20px, 3vw, 35px);
+  overflow-wrap: anywhere;
+}
+.admin-workspace > :is(.space-y-5, .space-y-6) :where(h1) {
+  margin-bottom: 5px;
+  font-family: var(--ff-display), Georgia, serif;
+  font-size: clamp(28px, 3.2vw, 36px);
+  font-weight: 490;
+  line-height: 1.26;
+}
+.admin-workspace > :is(.space-y-5, .space-y-6) :where(h2) { color: #233d33; }
+.admin-workspace > :is(.space-y-5, .space-y-6) :where(.bg-stone-900, .bg-stone-800) {
+  background: var(--admin-green);
+  color: white;
+  padding-inline: 16px;
+  border-radius: 6px;
+}
+.admin-workspace > :is(.space-y-5, .space-y-6) :where(.bg-stone-900, .bg-stone-800):hover { background: #10392c; }
+.admin-workspace > :is(.space-y-5, .space-y-6) :where(.border-stone-200, td, th) { border-color: var(--admin-line); }
+.admin-workspace > :is(.space-y-5, .space-y-6) :where(thead, .bg-stone-50) { background: var(--admin-soft); }
+.admin-workspace > :is(.space-y-5, .space-y-6) :where(td, th) { padding-block: 13px; overflow-wrap: normal; }
+.admin-workspace > :is(.space-y-5, .space-y-6) :where(select, textarea, input:not([type=checkbox],[type=radio]), button) {
+  min-height: 40px;
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  .admin-workspace > :is(.space-y-5, .space-y-6) :where(.flex, .grid, form, label) > * { min-width: 0; }
+  .admin-workspace > :is(.space-y-5, .space-y-6) :where(.justify-between) { flex-wrap: wrap; row-gap: 10px; }
+  .admin-workspace > :is(.space-y-5, .space-y-6) :where(section.p-5) { padding: 14px; }
+  .admin-workspace > :is(.space-y-5, .space-y-6) :where(input:not([type=checkbox],[type=radio]), select, textarea) {
+    font-size: 16px; min-height: 44px;
+  }
+}

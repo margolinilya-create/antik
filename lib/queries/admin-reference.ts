@@ -46,6 +46,7 @@ export interface MarkListFilters {
   country?: string;
   status?: string;
   confidence?: string;
+  photo?: string;
 }
 
 const STATUS = new Set(["draft", "review", "published"]);
@@ -57,11 +58,12 @@ export async function listAdminMarks(f: MarkListFilters = {}): Promise<PageResul
   const supabase = await createClient();
   const { from, to } = pageRange(f.page ?? 1, MARKS_PAGE_SIZE);
   // !inner — чтобы фильтр по стране фабрики отсекал марки, а не только встроенную фабрику.
+  const photos = f.photo === "missing" ? ", photos:mark_images()" : "";
   let q = supabase
     .from("marks")
     .select(
       `id, slug, name_ru, year_from, year_to, is_approximate, status, confidence, description_ru, updated_at,
-       maker:makers!inner(${MAKER_COLS}), sources:mark_sources(source_id)`,
+       maker:makers!inner(${MAKER_COLS}), sources:mark_sources(source_id)${photos}`,
       { count: "exact" },
     )
     .order("updated_at", { ascending: false })
@@ -69,6 +71,7 @@ export async function listAdminMarks(f: MarkListFilters = {}): Promise<PageResul
   const search = orIlike(["name_ru", "inscription_text", "inscription_translit"], f.q);
   if (search) q = q.or(search);
   if (f.maker && /^[0-9a-f-]{36}$/i.test(f.maker)) q = q.eq("maker_id", f.maker);
+  if (photos) q = q.is("photos", null);
   if (f.country && /^[A-Z]{2}$/.test(f.country)) q = q.eq("maker.country_code", f.country);
   if (f.status && STATUS.has(f.status)) q = q.eq("status", f.status);
   if (f.confidence && CONF.has(f.confidence)) q = q.eq("confidence", f.confidence);
@@ -103,7 +106,7 @@ export interface AdminSourceLink {
 
 export interface AdminMarkImage {
   id: string;
-  source: "commons" | "book" | "own_upload";
+  source: "commons" | "book" | "museum" | "own_upload";
   storage_path: string;
   alt_ru: string | null;
   author: string | null;

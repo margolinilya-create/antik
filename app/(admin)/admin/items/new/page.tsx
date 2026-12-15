@@ -3,6 +3,9 @@ import { getTaxonomyOptions } from "@/lib/queries/admin";
 import { ItemForm } from "@/components/admin/ItemForm";
 import { adminPageGuard } from "@/lib/supabase/auth";
 
+import { ItemEditorTitle } from "@/components/admin/ItemEditorTitle";
+import "@/components/admin/item-editor.css";
+
 export const metadata: Metadata = { title: "Новый предмет" };
 
 export const dynamic = "force-dynamic";
@@ -13,11 +16,8 @@ export default async function NewItemPage() {
   const options = await getTaxonomyOptions();
 
   return (
-    <div className="space-y-5">
-      <h1 className="text-2xl font-semibold">Новый предмет</h1>
-      <p className="text-sm text-stone-600">
-        Сохраните предмет как черновик, затем добавьте фотографии и опубликуйте.
-      </p>
+    <div className="item-editor">
+      <ItemEditorTitle />
       <ItemForm options={options} />
     </div>
   );

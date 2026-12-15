@@ -4,6 +4,7 @@ import { renderToString } from "react-dom/server";
 import { QueryError } from "@/lib/queries/result";
 
 const logError = vi.hoisted(() => vi.fn());
+vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn() }) }));
 vi.mock("@/lib/logger", () => ({ logError }));
 vi.mock("@/lib/env", () => ({ isSupabaseConfigured: true, env: { siteUrl: "https://reliqua.ru" } }));
 
@@ -150,6 +151,17 @@ describe("предметы заявки", () => {
     ]);
   });
 
+  it("историческая продажа остаётся на сверке до подтверждения текущей связи", async () => {
+    db.result = { data: [row({ id: "q1", status: "won" })], error: null };
+    db.rpc = { data: [{
+      inquiry_id: "q1", item_id: "i1", slug: "vaza", title_ru: "Ваза", status: "sold",
+      reserved_here: false, sold_here: false, sale_needs_review: true,
+    }], error: null };
+    const { listInquiries } = await import("@/lib/queries/admin");
+    const { rows } = await listInquiries();
+    expect(rows[0].linked_items[0]).toMatchObject({ status: "sold", sold_here: false, sale_needs_review: true });
+  });
+
   it("ошибка RPC — заявки видны, предметов нет, флаг сбоя поднят, одна запись в лог", async () => {
     db.result = { data: [row({ id: "q1" })], error: null };
     db.rpc = { data: null, error: { message: "function inquiry_linked_items does not exist", code: "42883" } };
@@ -185,10 +197,10 @@ describe("инбокс: предметы заявок не загрузилис�
     expect(html.split(BANNER)).toHaveLength(2);
     expect(html).toMatch(new RegExp(`role="alert"[^>]*>${BANNER}`));
     expect(html.indexOf(BANNER)).toBeLessThan(html.indexOf("Первый"));
-    // Заметка «не загрузились» — у заявок, которые ссылаются на предметы; у «продать» предметов нет.
+    // Карточка одна, для первой заявки в списке. Остальные доступны по ссылкам.
     expect(reservationProps.map((p) => [p.inquiryId, p.failed])).toEqual([
       ["q1", true],
-      ["q2", true],
+
     ]);
   });
 

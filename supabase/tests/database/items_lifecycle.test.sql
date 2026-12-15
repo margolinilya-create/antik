@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(8);
+select plan(9);
 
 insert into categories (id, slug, name_ru)
 values ('10000000-0000-4000-8000-000000000001', 'pgtap-cat', 'PGTAP категория');
@@ -17,10 +17,13 @@ select isnt((select sold_at from items where slug = 'pgtap-live'), null, 'sold �
 select is((select published_at from items where slug = 'pgtap-live'), '2020-01-01'::timestamptz,
   'первая дата публикации не перезаписывается');
 
-update items set status = 'archived' where slug = 'pgtap-live';
-select isnt((select archived_at from items where slug = 'pgtap-live'), null, 'archived ставит archived_at');
-update items set status = 'in_stock' where slug = 'pgtap-live';
-select is((select archived_at from items where slug = 'pgtap-live'), null, 'выход из архива снимает archived_at');
+select throws_ok($$update items set status = 'archived' where slug = 'pgtap-live'$$, 'IT002', null,
+  'нельзя скрыть продажу через архив');
+insert into items (slug, title_ru, status) values ('pgtap-archive','Для архива','in_stock');
+update items set status = 'archived' where slug = 'pgtap-archive';
+select isnt((select archived_at from items where slug = 'pgtap-archive'), null, 'archived ставит archived_at');
+update items set status = 'in_stock' where slug = 'pgtap-archive';
+select is((select archived_at from items where slug = 'pgtap-archive'), null, 'выход из архива снимает archived_at');
 
 select throws_ok($$delete from items where slug = 'pgtap-live'$$, 'P0001', null,
   'опубликованный предмет удалить нельзя');

@@ -21,7 +21,7 @@ const inquiry = (over: Partial<AdminInquiry> = {}): AdminInquiry => ({
   offer_amount: 1000, admin_note: null, total_estimate: 5000,
   items_snapshot: [{ item_id: null, slug: "vaza", title: "Ваза", price: 5000 }],
   source: "offer", attribution: { utm_source: "yandex" }, item: { title_ru: "Кресло", slug: "kreslo" },
-  created_at: "2026-12-06T10:00:00Z", linked_items: [],
+  updated_at: "2026-12-10T10:00:00Z", created_at: "2026-12-06T10:00:00Z", linked_items: [],
   ...over,
 });
 

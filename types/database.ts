@@ -15,6 +15,39 @@ export type InquiryType =
   | "sourcing"
   | "waitlist";
 export type InquiryStatus = "new" | "in_progress" | "won" | "lost";
+/** RPC 0036. Версия передаётся строкой Postgres, без округления до миллисекунд. */
+export interface ItemWriteArgs {
+  p_id: string | null;
+  p_expected_updated_at: string | null;
+  p_confirm_return: boolean;
+}
+export interface SaveItemArgs extends ItemWriteArgs {
+  p_item: Record<string, unknown>;
+  p_material_ids: string[];
+  p_technique_ids: string[];
+}
+export interface SetItemStatusArgs extends ItemWriteArgs {
+  p_id: string;
+  p_expected_updated_at: string;
+  p_status: ItemStatus;
+}
+export interface SetItemMarksArgs {
+  p_item_id: string;
+  p_mark_ids: string[];
+  p_expected_mark_ids: string[];
+}
+export interface ChangeInquiryReservationArgs {
+  p_inquiry_id: string;
+  p_action: "reserve" | "sold" | "released";
+  p_expected_item_ids: string[];
+  p_expected_updated_at: string;
+}
+export interface CancelInquirySaleArgs {
+  p_inquiry_id: string;
+  p_expected_item_ids: string[];
+  p_expected_updated_at: string;
+}
+
 export type ConditionGrade =
   | "mint"
   | "excellent"
@@ -111,3 +144,7 @@ export interface ItemDetail {
   techniques: { slug: string; name_ru: string }[];
   images: ItemImage[];
 }
+
+export type EditInquiryArgs = { p_id: string; p_expected_updated_at: string } & (
+  { p_status: InquiryStatus } | { p_note: string | null }
+);

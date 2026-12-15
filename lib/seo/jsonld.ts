@@ -300,10 +300,10 @@ export function buildMarkJsonLd(m: MarkDetail) {
  * книги: подпись (автор, книга, страница) и ссылка на скан; creator нет — в поле автора не персона.
  */
 export function buildImageObjectJsonLd(img: MarkImage) {
-  if (img.source !== "commons" && img.source !== "book") return null;
+  if (img.source !== "commons" && img.source !== "book" && img.source !== "museum") return null;
   const contentUrl = publicImageUrl(img.storage_path, 1200);
   if (!contentUrl) return null;
-  if (img.source === "book") {
+  if (img.source === "book" || img.source === "museum") {
     return {
       "@context": "https://schema.org",
       "@type": "ImageObject",

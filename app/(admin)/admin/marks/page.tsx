@@ -22,7 +22,7 @@ export default async function AdminMarksPage({
   if (!(await adminPageGuard())) return null;
   const sp = await searchParams;
   const s = (k: string) => (typeof sp[k] === "string" && sp[k] !== "" ? (sp[k] as string) : undefined);
-  const filters = { q: s("q"), maker: s("maker"), country: s("country"), status: s("status"), confidence: s("confidence") };
+  const filters = { q: s("q"), maker: s("maker"), country: s("country"), status: s("status"), confidence: s("confidence"), photo: s("photo") };
   const page = parsePage(sp.page);
   const [{ rows, total }, factories] = await Promise.all([listAdminMarks({ ...filters, page }), listFactoryOptions()]);
   if (rows.length === 0 && page > 1) redirect(pageHref("/admin/marks", filters, 1));
@@ -90,6 +90,13 @@ export default async function AdminMarksPage({
                 {v.label}
               </option>
             ))}
+          </select>
+        </label>
+        <label className="text-xs text-stone-600">
+          Иллюстрация
+          <select name="photo" defaultValue={filters.photo ?? ""} className={`${sel} block`}>
+            <option value="">все</option>
+            <option value="missing">Без отдельного фото</option>
           </select>
         </label>
         <button type="submit" className="rounded-md border border-stone-300 bg-white px-3 py-1.5 text-sm hover:bg-stone-50">
