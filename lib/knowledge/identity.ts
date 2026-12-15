@@ -2,6 +2,7 @@ import { imageUrl } from "@/lib/supabase/storage";
 import { formatYears } from "@/lib/reference/years";
 import type { MarkSummary } from "@/lib/reference/types";
 import { brandContentKey } from "./keys";
+import { markGuide } from "@/lib/reference/guide";
 
 /** An actual source image. A historical mark is never presented as a modern logo. */
 export interface BrandIdentity {
@@ -107,7 +108,7 @@ const IDENTITIES: Record<string, BrandIdentity> = {
 export function getBrandIdentity(slug: string, marks: MarkSummary[] = [], id?: string): BrandIdentity | null {
   const key = brandContentKey({ id, slug });
   if (Object.hasOwn(IDENTITIES, key)) return IDENTITIES[key];
-  const mark = marks.find((m) => m.maker_slug === slug && m.image_path);
+  const mark = marks.find((m) => m.maker_slug === slug && m.image_path && !markGuide(m.image_path));
   if (!mark?.image_path) return null;
   return {
     src: imageUrl(mark.image_path, { width: 500 }),

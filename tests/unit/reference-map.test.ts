@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { mapMarkImages, mapSources, neighbors, toMarkSummary } from "@/lib/reference/map";
 import type { MarkSummary } from "@/lib/reference/types";
+import { markGuide } from "@/lib/reference/guide";
 
 describe("mapSources", () => {
   it("первоисточники раньше вторичных, затем по году", () => {
@@ -23,6 +24,20 @@ describe("mapSources", () => {
 });
 
 describe("mapMarkImages", () => {
+  it("схему и подсказку различаем по пути, реальные оттиски идут первыми", () => {
+    const prefix = "marks/00000000-0000-4000-8000-000000000000/reliqua-";
+    const diagram = { storage_path: prefix + "diagram-fab123abc456.png", source: "own_upload", sort_order: 0 };
+    const book = { storage_path: "marks/abc/scan.png", source: "book", sort_order: 5 };
+    expect(markGuide(diagram.storage_path)?.label).toBe("Схема клейма");
+    expect(markGuide(prefix + "reading-123abc456def.png")?.label).toBe("По описанию");
+    expect(markGuide("items/a/reliqua-diagram-fab123abc456.png")).toBeNull();
+    expect(markGuide(null)).toBeNull();
+    expect(mapMarkImages([diagram, book], [{ storage_path: "items/a/p.webp" }]).map(i => i.source))
+      .toEqual(["item", "book", "own_upload"]);
+    expect(toMarkSummary({ maker: { slug: "f" }, slug: "m", images: [diagram, book] })?.image_path)
+      .toBe(book.storage_path);
+  });
+
   it("рисунок из книги остаётся «book» и идёт после своих, рядом с Commons", () => {
     const imgs = mapMarkImages(
       [

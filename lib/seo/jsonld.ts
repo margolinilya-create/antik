@@ -8,6 +8,7 @@ import type { ItemDetail } from "@/types/database";
 import type { FactoryReference, MarkDetail, MarkImage } from "@/lib/reference/types";
 import { GLOSSARY_PATH, type GlossaryTermDetail } from "@/lib/reference/glossary";
 import { markDescription, markTitle } from "@/lib/seo/reference";
+import { markGuide } from "@/lib/reference/guide";
 
 /** Состояние предмета → schema.org itemCondition (на уровне Product: Offer у нас нет). */
 function itemCondition(condition: ItemDetail["condition"]): string | undefined {
@@ -300,9 +301,22 @@ export function buildMarkJsonLd(m: MarkDetail) {
  * книги: подпись (автор, книга, страница) и ссылка на скан; creator нет — в поле автора не персона.
  */
 export function buildImageObjectJsonLd(img: MarkImage) {
-  if (img.source !== "commons" && img.source !== "book") return null;
+  const guide = img.source === "own_upload" && markGuide(img.storage_path);
+  if (!guide && img.source !== "commons" && img.source !== "book") return null;
   const contentUrl = publicImageUrl(img.storage_path, 1200);
   if (!contentUrl) return null;
+  if (guide) {
+    return {
+      "@context": "https://schema.org",
+      "@type": "ImageObject",
+      contentUrl,
+      caption: img.alt_ru ?? guide.label,
+      description: guide.note,
+      creator: { "@type": "Organization", name: "RELIQUA" },
+      creditText: "RELIQUA",
+      ...(img.source_page_url?.startsWith("https://") ? { citation: img.source_page_url } : {}),
+    };
+  }
   if (img.source === "book") {
     return {
       "@context": "https://schema.org",

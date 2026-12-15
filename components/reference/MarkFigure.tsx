@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { imageUrl } from "@/lib/supabase/storage";
 import type { MarkImage } from "@/lib/reference/types";
+import { markGuide } from "@/lib/reference/guide";
 
 /**
  * Фото марки целиком (object-contain на паспарту, §2.3) с подписью: у Commons — автор и
  * лицензия (CC BY / BY-SA требуют атрибуции), у рисунка из книги — книга, страница и ссылка
- * на скан, у своих — «Фото из собрания RELIQUA».
+ * на скан. Редакционные схемы подписаны отдельно от фотографий.
  */
 export function MarkFigure({
   image,
@@ -16,6 +17,7 @@ export function MarkFigure({
   alt: string;
   eager?: boolean;
 }) {
+  const guide = image.source === "own_upload" && markGuide(image.storage_path);
   return (
     <figure>
       <div className="relative aspect-square overflow-hidden bg-surface">
@@ -29,7 +31,17 @@ export function MarkFigure({
         />
       </div>
       <figcaption className="mt-2 text-xs text-faint">
-        {image.source === "commons" || image.source === "book" ? (
+        {guide ? (
+          <>
+            <span className="font-medium text-muted">{guide.label} · RELIQUA</span>
+            <span className="mt-1 block leading-relaxed">{guide.note}</span>
+            {image.source_page_url?.startsWith("https://") && (
+              <a href={image.source_page_url} target="_blank" rel="nofollow noopener noreferrer" className="underline">
+                Источник для сверки
+              </a>
+            )}
+          </>
+        ) : image.source === "commons" || image.source === "book" ? (
           <>
             {image.source === "book" ? "Рисунок: " : "Фото: "}
             {image.author ?? "автор не указан"}

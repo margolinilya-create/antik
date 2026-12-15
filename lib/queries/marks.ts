@@ -5,6 +5,7 @@ import { isSupabaseConfigured } from "@/lib/env";
 import { SITEMAP_ROW_LIMIT, fetchAllRows, must, mustMaybe } from "@/lib/queries/result";
 import { orderImages } from "@/lib/images/order";
 import { mapMarkImages, mapSources, toMarkSummary } from "@/lib/reference/map";
+import { markGuide } from "@/lib/reference/guide";
 import { filtersToRpc, type MarkFilters } from "@/lib/reference/filters";
 import { countryByCode } from "@/lib/reference/countries";
 import { isClueIndexable, isMarkIndexable } from "@/lib/seo/reference";
@@ -89,7 +90,7 @@ export const listReferenceFactories = cache(
       const makerId = String(m.maker_id);
       counts.set(makerId, (counts.get(makerId) ?? 0) + 1);
       const summary = toMarkSummary(m);
-      if (summary?.image_path && !identities.has(makerId)) identities.set(makerId, summary);
+      if (summary?.image_path && !markGuide(summary.image_path) && !identities.has(makerId)) identities.set(makerId, summary);
     }
     return factories.map((f) => ({
       id: String(f.id),

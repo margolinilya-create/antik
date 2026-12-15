@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { markGuide } from "@/lib/reference/guide";
 import {
   addMarkClue,
   addMarkImage,
@@ -188,10 +189,11 @@ const metaOf = (fd: FormData): Meta => ({
 
 function MetaFields({ image, errors, prefix }: { image?: AdminMarkImage; errors?: Record<string, string>; prefix: string }) {
   const [source, setSource] = useState(image?.source ?? "own_upload");
+  const guide = image && markGuide(image.storage_path);
   const id = (n: string) => `${prefix}-${n}`;
   return (
     <div className="grid gap-3 sm:grid-cols-2">
-      <Field label="Откуда фото" name="source" errors={errors}>
+      <Field label="Источник изображения" name="source" errors={errors}>
         <select
           id={id("source")}
           name="source"
@@ -199,14 +201,22 @@ function MetaFields({ image, errors, prefix }: { image?: AdminMarkImage; errors?
           onChange={(e) => setSource(e.target.value as "commons" | "book" | "own_upload")}
           className={inputCls}
         >
-          <option value="own_upload">Своё фото (с предмета галереи)</option>
+          <option value="own_upload">{guide ? `${guide.label} · RELIQUA` : "Своё фото (с предмета галереи)"}</option>
           <option value="commons">Wikimedia Commons</option>
           <option value="book">Рисунок из старой книги (общественное достояние)</option>
         </select>
       </Field>
-      <Field label="Описание фото (alt)" name="alt_ru" errors={errors}>
+      <Field label="Описание изображения (alt)" name="alt_ru" errors={errors}>
         <input name="alt_ru" defaultValue={image?.alt_ru ?? ""} className={inputCls} {...invalidProps(errors, "alt_ru")} />
       </Field>
+      {source === "own_upload" && guide && (
+        <>
+          <input type="hidden" name="author" value={image?.source === "own_upload" ? image.author ?? "" : ""} />
+          <Field label="Источник для сверки" name="source_page_url" errors={errors}>
+            <input name="source_page_url" defaultValue={image?.source === "own_upload" ? image.source_page_url ?? "" : ""} className={inputCls} {...invalidProps(errors, "source_page_url")} />
+          </Field>
+        </>
+      )}
       {source !== "own_upload" && (
         <>
           <Field label={source === "book" ? "Автор, книга, год, страница" : "Автор"} name="author" errors={errors}>
