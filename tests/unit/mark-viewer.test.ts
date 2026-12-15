@@ -1,0 +1,116 @@
+// @vitest-environment jsdom
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { act, createElement, type ReactNode } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { MarkTimeline } from "@/components/reference/MarkTimeline";
+import { MarkGallery } from "@/components/reference/MarkGallery";
+import { mapMarkImages, toMarkSummary } from "@/lib/reference/map";
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+vi.mock("next/image", () => ({
+  default: ({ src, alt }: { src: string; alt: string }) => createElement("img", { src, alt }),
+}));
+vi.mock("next/link", () => ({
+  default: (props: { children: ReactNode; href: string; "data-match"?: boolean }) =>
+    createElement("a", { href: props.href, "data-match": props["data-match"] }, props.children),
+}));
+
+let root: Root;
+let host: HTMLDivElement;
+beforeAll(() => {
+  HTMLDialogElement.prototype.showModal = function () {
+    this.setAttribute("open", "");
+  };
+  HTMLDialogElement.prototype.close = function () {
+    this.removeAttribute("open");
+    this.dispatchEvent(new Event("close"));
+  };
+});
+beforeEach(() => {
+  host = document.createElement("div");
+  document.body.appendChild(host);
+  root = createRoot(host);
+});
+afterEach(() => {
+  act(() => root.unmount());
+  host.remove();
+});
+
+const mark = (slug: string, from: number | null, to: number | null) => toMarkSummary({
+  slug, maker: { slug: "factory" }, year_from: from, year_to: to, is_approximate: slug === "early",
+})!;
+const click = (selector: string) => act(() => host.querySelector<HTMLElement>(selector)!.click());
+const typeYear = (value: string) => act(() => {
+  const input = host.querySelector<HTMLInputElement>('[aria-label="Введите год"]')!;
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, value);
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+});
+
+describe("Хронология марок", () => {
+  it("оставляет ссылки на датированные клейма и выделяет оба периода в пограничный год", () => {
+    const marks = [mark("early", 1864, 1889), mark("late", 1889, 1917), mark("unknown", null, null)];
+    act(() => root.render(createElement(MarkTimeline, { marks })));
+    expect(host.querySelectorAll("ol a")).toHaveLength(2);
+    expect(host.querySelector('a[href="/marki/factory/early"]')?.textContent).toContain("ок. 1864–1889");
+    expect(host.textContent).toContain("вне шкалы");
+    typeYear("1889");
+    expect(host.querySelectorAll("[data-match]")).toHaveLength(2);
+    expect(host.querySelector('[role="status"]')?.textContent).toContain("1889 год · 2 из 2");
+    click('[type="checkbox"]');
+    click('[aria-label="На год позже"]');
+    expect(host.querySelectorAll("li:not([hidden])")).toHaveLength(1);
+    expect(host.querySelector("li:not([hidden]) a")?.getAttribute("href")).toBe("/marki/factory/late");
+    click('[aria-label="На год раньше"]');
+    expect(host.querySelectorAll("li:not([hidden])")).toHaveLength(2);
+    click('[aria-label="На год раньше"]');
+    act(() => Array.from(host.querySelectorAll("button")).find(b => b.textContent === "Все годы")!.click());
+    expect(host.querySelectorAll("[data-match], [hidden], [type=checkbox]")).toHaveLength(0);
+  });
+
+  it("отличает ошибку ввода от промежутка без совпадений", () => {
+    const marks = [mark("early", 1872, 1889), mark("late", 1894, 1917)];
+    act(() => root.render(createElement(MarkTimeline, { marks })));
+    typeYear("1900");
+    click('[type="checkbox"]');
+    typeYear("1891");
+    expect(host.querySelectorAll("li:not([hidden])")).toHaveLength(0);
+    expect(host.textContent).toContain("Выберите другой год");
+    typeYear("2000");
+    expect(host.querySelector('[role="alert"]')?.textContent).toContain("1872 до 1917");
+    expect(host.querySelector<HTMLInputElement>('[type="range"]')?.value).toBe("1891");
+    typeYear("");
+    expect(host.querySelectorAll("li[hidden]")).toHaveLength(0);
+  });
+
+  it("нет ползунка для одного года, нет шкалы без дат", () => {
+    act(() => root.render(createElement(MarkTimeline, { marks: [mark("only", 1937, 1937)] })));
+    expect(host.querySelector("ol a")?.textContent).toContain("1937");
+    expect(host.querySelector("input")).toBeNull();
+    act(() => root.render(createElement(MarkTimeline, { marks: [mark("unknown", null, null)] })));
+    expect(host.querySelector("figure")).toBeNull();
+  });
+});
+
+describe("Просмотр клейма", () => {
+  it("ссылки работают без скриптов, в диалоге меняются подписи, зум и фокус", () => {
+    const images = mapMarkImages([
+      { storage_path: "marks/demo/one.png", source: "book", author: "Автор А" },
+      { storage_path: "marks/demo/two.png", source: "book", author: "Автор Б" },
+    ], []);
+    act(() => root.render(createElement(MarkGallery, { images, title: "Знак" })));
+    const link = host.querySelector<HTMLAnchorElement>("figure a")!;
+    expect(link.getAttribute("href")).toBe("/media/w1200/marks/demo/one.png");
+    click("figure img");
+    const dialog = host.querySelector("dialog")!;
+    expect(dialog.open).toBe(true);
+    expect(dialog.textContent).toContain("Автор А");
+    act(() => { dialog.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })); });
+    expect(dialog.textContent).toContain("Автор Б");
+    click("[data-stage]");
+    expect(dialog.querySelector('[aria-label="Уменьшить изображение"]')).not.toBeNull();
+    click('[aria-label="Закрыть просмотр"]');
+    expect(dialog.open).toBe(false);
+    expect(document.activeElement).toBe(link);
+  });
+});

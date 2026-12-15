@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
@@ -23,12 +23,16 @@ export function Lightbox({
   index,
   onIndexChange,
   onClose,
+  captions,
+  kind = "Фото",
 }: {
-  images: ItemImage[];
+  images: Pick<ItemImage, "storage_path" | "alt_ru">[];
   title: string;
   index: number | null;
   onIndexChange: (i: number) => void;
   onClose: () => void;
+  captions?: ReactNode[];
+  kind?: "Фото" | "Клеймо";
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -40,6 +44,7 @@ export function Lightbox({
   const i = index ?? 0;
   const n = images.length;
   const current = open ? images[i] : undefined;
+  const noun = kind === "Фото" ? "фото" : "изображение";
 
   useEffect(() => {
     const d = dialog.current;
@@ -114,7 +119,7 @@ export function Lightbox({
     <dialog
       ref={dialog}
       data-lightbox
-      aria-label={`Фото: ${title}`}
+      aria-label={`${kind}: ${title}`}
       onKeyDown={onKeyDown}
       onClose={() => {
         setZoom(false);
@@ -127,12 +132,12 @@ export function Lightbox({
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-3">
             <p aria-live="polite" className="text-xs uppercase tracking-[0.16em] text-muted">
-              Фото {i + 1} из {n}
+              {kind} {i + 1} из {n}
             </p>
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                aria-label={zoom ? "Уменьшить фото" : "Увеличить фото"}
+                aria-label={zoom ? `Уменьшить ${noun}` : `Увеличить ${noun}`}
                 onClick={() => toggleZoom()}
                 className={ICON_BUTTON}
               >
@@ -158,7 +163,7 @@ export function Lightbox({
             ref={stage}
             data-stage
             role="group"
-            aria-label={zoom ? "Увеличенное фото: прокрутите, чтобы рассмотреть" : "Фото предмета"}
+            aria-label={zoom ? `Увеличенное ${noun}. Прокрутите, чтобы рассмотреть` : kind === "Фото" ? "Фото предмета" : title}
             tabIndex={zoom ? 0 : -1}
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
@@ -174,20 +179,26 @@ export function Lightbox({
               <Image
                 key={current.storage_path}
                 src={imageUrl(current.storage_path)}
-                alt={current.alt_ru ?? `${title} — фото ${i + 1}`}
+                alt={current.alt_ru ?? `${title} — ${noun} ${i + 1}`}
                 fill
+                loading="eager"
                 sizes={zoom ? `${ZOOM * 100}vw` : "100vw"}
                 className="object-contain"
               />
             </div>
           </div>
 
+          {captions?.[i] && (
+            <div className="max-h-[22svh] overflow-y-auto border-t border-line px-4 py-3 text-center text-xs leading-5 text-muted">
+              {captions[i]}
+            </div>
+          )}
           {n > 1 && (
             <div className="flex items-center justify-center gap-6 border-t border-line px-4 py-3">
-              <button type="button" aria-label="Предыдущее фото" onClick={() => go(-1)} className={ICON_BUTTON}>
+              <button type="button" aria-label={`Предыдущее ${noun}`} onClick={() => go(-1)} className={ICON_BUTTON}>
                 <ChevronLeft className="size-5" strokeWidth={1.5} aria-hidden />
               </button>
-              <button type="button" aria-label="Следующее фото" onClick={() => go(1)} className={ICON_BUTTON}>
+              <button type="button" aria-label={`Следующее ${noun}`} onClick={() => go(1)} className={ICON_BUTTON}>
                 <ChevronRight className="size-5" strokeWidth={1.5} aria-hidden />
               </button>
             </div>

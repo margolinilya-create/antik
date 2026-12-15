@@ -47,6 +47,7 @@ export interface MarkSummary {
   year_from: number | null;
   year_to: number | null;
   period_text: string | null;
+  is_approximate: boolean;
   colors: string[];
   mark_type: MarkType | null;
   confidence: Confidence;
@@ -63,7 +64,6 @@ export interface ClueSummary {
 
 export interface MarkDetail extends MarkSummary {
   id: string;
-  is_approximate: boolean;
   inscription_translation_ru: string | null;
   inscription_translit: string | null;
   motifs: string[];

@@ -10,10 +10,17 @@ import { markGuide } from "@/lib/reference/guide";
  * `compact` — для блока «Клеймо» на карточке предмета и списков «с чем путают».
  */
 export function MarkCard({ mark, compact = false }: { mark: MarkSummary; compact?: boolean }) {
-  const years = formatYears(mark.year_from, mark.year_to, { periodText: mark.period_text });
+  const years = formatYears(mark.year_from, mark.year_to, {
+    approximate: mark.is_approximate,
+    periodText: mark.period_text,
+  });
   const guide = markGuide(mark.image_path);
   return (
-    <div className={`group relative min-w-0 ${compact ? "flex items-center gap-4" : ""}`}>
+    <Link
+      href={`/marki/${mark.maker_slug}/${mark.slug}`}
+      aria-label={mark.name_ru}
+      className={`group relative min-w-0 ${compact ? "flex items-center gap-4" : "block"}`}
+    >
       <div
         className={`relative shrink-0 overflow-hidden bg-surface ${
           compact ? "size-20" : "aspect-square"
@@ -40,18 +47,13 @@ export function MarkCard({ mark, compact = false }: { mark: MarkSummary; compact
       <div className={compact ? "min-w-0" : "min-w-0 pt-3"}>
         <p className="text-xs leading-5 uppercase tracking-[0.04em] text-faint [overflow-wrap:anywhere]">{mark.maker_name_ru}</p>
         <h3 className="mt-1 font-display text-base font-medium leading-snug text-ink transition-colors group-hover:text-accent [overflow-wrap:anywhere] sm:text-lg">
-          <Link
-            href={`/marki/${mark.maker_slug}/${mark.slug}`}
-            className="after:absolute after:inset-0 after:z-10"
-          >
-            {mark.name_ru}
-          </Link>
+          {mark.name_ru}
         </h3>
         <p className="mt-1 text-[0.8125rem] leading-5 text-muted [overflow-wrap:anywhere]">
           {years}{guide && <span className="block text-xs text-accent">{guide.label}</span>}
         </p>
       </div>
-    </div>
+    </Link>
   );
 }
 

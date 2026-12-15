@@ -25,7 +25,7 @@ import { pageMeta } from "@/lib/seo/meta";
 import { datedGuide, factoryTitle } from "@/lib/seo/reference";
 import { truncateMeta } from "@/lib/seo/item-meta";
 import { countryByCode } from "@/lib/reference/countries";
-import { formatYears, timelineSpan } from "@/lib/reference/years";
+import { formatYears, isActiveInYear, timelineSpan } from "@/lib/reference/years";
 import { formatDateMsk } from "@/lib/format";
 import type { FactoryReference, FactoryRelation } from "@/lib/reference/types";
 
@@ -59,21 +59,27 @@ function describe(f: FactoryReference): string {
   return truncateMeta(`${lead}. ${plain || "Годы использования марок, надписи, датировка и источники."}`);
 }
 
-/** Вопросы только из данных справочника: число марок и их годы, без утверждений сверх базы. */
+/** Для примера берём реальное пересечение периодов из опубликованных записей. */
 function faq(f: FactoryReference) {
   if (f.marks.length === 0) return [];
   const span = timelineSpan(f.marks);
-  const range = span ? ` — с ${span.min} по ${span.max} год` : "";
-  return [
-    {
-      q: `Как датировать фарфор ${f.name_ru} по клейму?`,
-      a: `Сравните марку на предмете с марками фабрики в справочнике: их ${f.marks.length}${range}. У каждой указаны годы использования, признаки, по которым её отличают от соседних, и достоверность датировки.`,
-    },
-    {
-      q: `Какие марки ${f.name_ru} описаны в справочнике?`,
-      a: f.marks.map((m) => `${m.name_ru} (${formatYears(m.year_from, m.year_to)})`).join("; ") + ".",
-    },
-  ];
+  const questions = [{
+    q: "Как определить период по клейму?",
+    a: "Сравните надпись, рисунок и цвет клейма на предмете с примерами в справочнике. Откройте похожее клеймо и проверьте признаки датировки и источники." +
+      (span && span.min !== span.max ? ` Если знаете примерный год выпуска, выберите его на шкале (${span.min}–${span.max}).` : ""),
+  }];
+  const starts = new Set(f.marks.map((m) => m.year_from).filter((year) => year != null));
+  const overlap = Array.from(starts, (year) => ({
+    year,
+    count: f.marks.filter((m) => isActiveInYear(m.year_from, m.year_to, year)).length,
+  })).sort((a, b) => b.count - a.count)[0];
+  if (overlap && overlap.count > 1) {
+    questions.push({
+      q: `Почему для ${overlap.year} года подходит несколько клейм?`,
+      a: `На шкале для ${overlap.year} года совпадений — ${overlap.count}. Периоды использования клейм пересекаются, а шкала учитывает и первый, и последний год каждого периода. Чтобы различить варианты, сравните начертание букв и детали рисунка.`,
+    });
+  }
+  return questions;
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {

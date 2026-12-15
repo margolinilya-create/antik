@@ -29,7 +29,7 @@ import type { ItemListRow } from "@/types/database";
 const LIVE_STATUSES = ["in_stock", "reserved", "sold"];
 
 const MARK_SUMMARY =
-  "slug, name_ru, inscription_text, year_from, year_to, period_text, colors, mark_type, confidence, sort_order, " +
+  "slug, name_ru, inscription_text, year_from, year_to, period_text, is_approximate, colors, mark_type, confidence, sort_order, " +
   "maker:makers!inner(slug, name_ru, country_code), images:mark_images(storage_path, sort_order)";
 
 const SOURCE = "locator, supports, source:reference_sources(id, title, author, year, publisher, url, kind, reliability)";
@@ -252,7 +252,6 @@ export const getMark = cache(
       ...summary,
       image_path: images[0]?.storage_path ?? null,
       id: String(row.id),
-      is_approximate: row.is_approximate === true,
       inscription_translation_ru: (row.inscription_translation_ru as string | null) ?? null,
       inscription_translit: (row.inscription_translit as string | null) ?? null,
       motifs: Array.isArray(row.motifs) ? (row.motifs as string[]) : [],

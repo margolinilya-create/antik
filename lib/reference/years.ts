@@ -15,12 +15,12 @@ export function formatYears(
   else years = null;
 
   const period = opts.periodText?.trim();
-  if (period) return years ? `${period} (${years})` : period;
-  if (!years) return "годы не установлены";
-  return opts.approximate ? `ок. ${years}` : years;
+  if (!years) return period || "годы не установлены";
+  const label = opts.approximate ? `ок. ${years}` : years;
+  return period ? `${period} (${label})` : label;
 }
 
-type Span = { min: number; max: number };
+export type Span = { min: number; max: number };
 type Years = { year_from: number | null; year_to: number | null };
 
 const currentYear = () => new Date().getFullYear();
@@ -46,12 +46,31 @@ export function barPosition(
   const clamp = (y: number) => Math.min(Math.max(y, span.min), span.max);
   const start = clamp(from ?? span.min);
   const end = Math.max(clamp(to ?? now), start);
-  const leftPct = Math.min(((start - span.min) / range) * 100, 99);
-  const widthPct = Math.min(Math.max(((end - start) / range) * 100, 1), 100 - leftPct);
+  const leftPct = ((start - span.min) / range) * 100;
+  const widthPct = span.min === span.max ? 100 : ((end - start) / range) * 100;
   return { leftPct, widthPct, openStart: from == null, openEnd: to == null };
 }
 
 export function isActiveInYear(from: number | null, to: number | null, year: number): boolean {
   if (from == null && to == null) return false;
   return (from == null || from <= year) && (to == null || to >= year);
+}
+
+/** Крайние даты всегда видны. Промежуточные деления — по круглым годам, без тесных подписей. */
+export function yearTicks({ min, max }: Span, divisions: number): number[] {
+  if (min >= max) return [min];
+  const gap = (max - min) / Math.max(1, divisions);
+  const unit = 10 ** Math.max(0, Math.floor(Math.log10(gap)));
+  const step = [1, 2, 5, 10].map((n) => unit * n).find((n) => n >= gap) ?? unit * 10;
+  const ticks = [min];
+  // Крайние подписи выровнены внутрь графика. Им нужно место и для половины соседней подписи.
+  const inset = divisions <= 4 ? gap : gap * 0.9;
+  for (let year = Math.ceil((min + inset) / step) * step; year <= max - inset; year += step) {
+    ticks.push(year);
+  }
+  return [...ticks, max];
+}
+
+export function yearPosition({ min, max }: Span, year: number): string {
+  return `${((year - min) / Math.max(max - min, 1)) * 100}%`;
 }
