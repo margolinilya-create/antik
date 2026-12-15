@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { barPosition, formatYears, isActiveInYear, timelineSpan } from "@/lib/reference/years";
+import { barPosition, formatYears, isActiveInYear, timelineSpan, yearPosition, yearTicks } from "@/lib/reference/years";
 
 describe("formatYears", () => {
   it("закрытый и открытые интервалы", () => {
@@ -16,6 +16,8 @@ describe("formatYears", () => {
       "конец XIX века (1890–1900)",
     );
     expect(formatYears(null, null, { periodText: "XVIII век" })).toBe("XVIII век");
+    expect(formatYears(1890, 1900, { approximate: true, periodText: "конец XIX века" }))
+      .toBe("конец XIX века (ок. 1890–1900)");
   });
 });
 
@@ -30,6 +32,20 @@ describe("timelineSpan", () => {
       min: 1890,
       max: 2026,
     });
+  });
+});
+
+describe("шкала хронологии", () => {
+  it("даты Кузнецова сохраняют границы, на телефоне делений меньше", () => {
+    const span = { min: 1864, max: 1917 };
+    expect(yearTicks(span, 8)).toEqual([1864, 1870, 1880, 1890, 1900, 1910, 1917]);
+    expect(yearTicks(span, 4)).toEqual([1864, 1880, 1900, 1917]);
+    expect(yearPosition(span, 1917)).toBe("100%");
+  });
+  it("не дублирует крайние годы и не создаёт дробных лет", () => {
+    expect(yearTicks({ min: 1900, max: 1901 }, 8)).toEqual([1900, 1901]);
+    expect(yearTicks({ min: 1900, max: 1900 }, 4)).toEqual([1900]);
+    expect(yearPosition({ min: 1900, max: 1900 }, 1900)).toBe("0%");
   });
 });
 
@@ -63,6 +79,11 @@ describe("barPosition", () => {
     expect(Number.isFinite(p.leftPct)).toBe(true);
     expect(Number.isFinite(p.widthPct)).toBe(true);
     expect(p.widthPct).toBeGreaterThanOrEqual(1);
+  });
+
+  it("отдельный год — точка в нужном месте, включая последний год", () => {
+    expect(barPosition(span, 1900, 1900)).toMatchObject({ leftPct: 50, widthPct: 0 });
+    expect(barPosition(span, 2000, 2000)).toMatchObject({ leftPct: 100, widthPct: 0 });
   });
 });
 

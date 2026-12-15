@@ -136,6 +136,7 @@ export function toMarkSummary(input: unknown): MarkSummary | null {
     year_from: num(r.year_from),
     year_to: num(r.year_to),
     period_text: str(r.period_text),
+    is_approximate: r.is_approximate === true,
     colors: strArr(r.colors),
     mark_type: typeof r.mark_type === "string" && isMarkType(r.mark_type) ? r.mark_type : null,
     confidence: CONFIDENCES.includes(r.confidence as MarkSummary["confidence"])

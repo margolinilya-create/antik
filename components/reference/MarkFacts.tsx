@@ -29,7 +29,7 @@ export function MarkFacts({ mark }: { mark: MarkDetail }) {
   return (
     <dl className="divide-y divide-line border-y border-line">
       {rows.map(([term, value]) => (
-        <div key={term} className="grid grid-cols-[minmax(0,10rem)_1fr] gap-4 py-3 text-sm">
+        <div key={term} className="grid grid-cols-[minmax(0,38%)_minmax(0,1fr)] gap-3 py-3 text-sm [overflow-wrap:anywhere] sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] sm:gap-4">
           <dt className="text-faint">{term}</dt>
           <dd className="text-ink">{value}</dd>
         </div>

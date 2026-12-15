@@ -101,7 +101,7 @@ export default async function MakerPage({ params }: { params: Promise<{ slug: st
         <section id="brand-marks" aria-labelledby="brand-marks-title" className="scroll-mt-32 space-y-7">
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
             <h2 id="brand-marks-title" className="font-display text-3xl font-medium tracking-tight sm:text-4xl">Клейма мануфактуры</h2>
-            <Link href={"/marki/" + slug} className="gallery-text-link">Все клейма и датировка</Link>
+            <Link href={`/marki/${reference.slug}#brand-marks`} className="gallery-text-link">Все клейма по годам</Link>
           </div>
           <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-4">
             {reference.marks.slice(0, 4).map((mark) => <MarkCard key={mark.slug} mark={mark} />)}

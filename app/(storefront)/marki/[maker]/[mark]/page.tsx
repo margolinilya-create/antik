@@ -12,7 +12,8 @@ import { ItemCard } from "@/components/catalog/ItemCard";
 import { ConfidenceBadge } from "@/components/reference/ConfidenceBadge";
 import { MarkCard } from "@/components/reference/MarkCard";
 import { MarkFacts } from "@/components/reference/MarkFacts";
-import { MarkFigure } from "@/components/reference/MarkFigure";
+import { MarkGallery } from "@/components/reference/MarkGallery";
+import { getBrandEditorial } from "@/lib/knowledge/editorial";
 import { SourcesList } from "@/components/reference/SourcesList";
 import { RichText } from "@/components/content/RichText";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -73,6 +74,9 @@ export default async function MarkPage({ params }: { params: Params }) {
     listItemsWithMark(m.id),
   ]);
   const { prev, next } = neighbors(factory?.marks ?? [], m.slug);
+  const editorial = factory && getBrandEditorial(factory.slug, factory.id);
+  const hasHistory = factory?.reference_body_ru?.trim() || editorial?.timeline.length || editorial?.contextualImage;
+  const makerPath = `/marki/${m.maker_slug}`;
   const years = formatYears(m.year_from, m.year_to, { approximate: m.is_approximate, periodText: m.period_text });
   const imageLd = m.images.map(buildImageObjectJsonLd).filter((x) => x !== null);
 
@@ -103,7 +107,7 @@ export default async function MarkPage({ params }: { params: Params }) {
           {", "}
           {years}
         </p>
-        <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
+        <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-5xl">
           {m.name_ru}
         </h1>
       </header>
@@ -111,16 +115,22 @@ export default async function MarkPage({ params }: { params: Params }) {
       <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         <div className="space-y-6">
           {m.images.length > 0 ? (
-            m.images.map((img, i) => (
-              <MarkFigure key={img.storage_path} image={img} alt={`${m.name_ru} — марка ${m.maker_name_ru}`} eager={i === 0} />
-            ))
+            <MarkGallery images={m.images} title={`${m.name_ru} — ${m.maker_name_ru}`} />
           ) : (
             <p className="flex aspect-square items-center justify-center bg-surface px-6 text-center text-sm text-muted">
               Фото марки готовится. Если у вас есть предмет с этой маркой, его фото поможет справочнику.
             </p>
           )}
         </div>
-        <MarkFacts mark={m} />
+        <div className="min-w-0">
+          <MarkFacts mark={m} />
+          {factory && (
+            <nav aria-label="О мануфактуре" className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
+              <Link href={makerPath + "#brand-marks"} className="gallery-text-link">Все клейма по годам</Link>
+              {hasHistory && <Link href={makerPath + "#brand-history"} className="gallery-text-link">История мануфактуры</Link>}
+            </nav>
+          )}
+        </div>
       </div>
 
       <Section id="look-title" title="Как выглядит" text={m.description_ru} />
