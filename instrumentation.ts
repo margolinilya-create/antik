@@ -9,7 +9,8 @@ import type { Instrumentation } from "next";
 export const onRequestError: Instrumentation.onRequestError = async (error, request, context) => {
   if ((error as { name?: unknown } | null)?.name === "QueryError") return;
   const { logError } = await import("@/lib/logger");
-  logError(error, {
+  // Сообщение и стек исключения могут содержать значения полей формы.
+  logError("Ошибка запроса Next.js", {
     route: context?.routePath,
     routeType: context?.routeType,
     method: request?.method,

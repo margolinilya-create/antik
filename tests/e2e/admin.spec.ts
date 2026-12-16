@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { OWNER, VIEWER, anonClient, localStorageObjectUrl, loginAsOwner } from "./helpers";
+import { OWNER, VIEWER, anonClient, intakeFixtureClient, localStorageObjectUrl, loginAsOwner } from "./helpers";
 
 // Тесты меняют данные локальной БД и возвращают их обратно — строго по очереди.
 test.describe.configure({ mode: "serial" });
@@ -105,7 +105,8 @@ test("телефон 390 px: страница не прокручивается 
   const more = page.getByRole("navigation", { name: "Основное меню" }).getByRole("button", { name: "Ещё", exact: true });
   await more.click();
   const dialog = page.getByRole("dialog", { name: "Все разделы" });
-  await expect(dialog.getByRole("link")).toHaveCount(11);
+  await expect(dialog.getByRole("link")).toHaveCount(12);
+  await expect(dialog.getByRole("link", { name: /Безопасность/ })).toHaveAttribute("href", "/admin/security");
   await expect(dialog.getByRole("link", { name: "Витрина" })).toHaveAttribute("href", "/admin/showcase");
   await expect(dialog.getByRole("link", { name: "Интересанты" })).toHaveAttribute("href", "/admin/interests");
   await page.keyboard.press("Escape");
@@ -147,7 +148,7 @@ test("заявки: фильтры в адресе и выгрузка CSV вл�
 
 test("подписчики: поиск, выгрузка CSV и удаление по отзыву согласия", async ({ page }) => {
   const email = `e2e-${Date.now()}@example.com`;
-  const { error } = await anonClient().from("subscribers").insert({ email, source: "e2e" });
+  const { error } = await intakeFixtureClient().from("subscribers").insert({ email, source: "e2e" });
   expect(error).toBeNull();
 
   await loginAsOwner(page);
@@ -344,7 +345,7 @@ test("заявка → резерв: на витрине «В резерве», 
   expect(item).not.toBeNull();
   const inquiryId = crypto.randomUUID();
   // Как посетитель с карточки предмета: вопрос о предмете, без returning (аноним заявки не читает).
-  const { error } = await db.from("inquiries").insert({
+  const { error } = await intakeFixtureClient().from("inquiries").insert({
     id: inquiryId, type: "question", customer_name: "E2E резерв", phone: "+70000000000",
     item_id: item!.id, source: "e2e",
   });
@@ -453,7 +454,7 @@ test("предмет: alt-текст фото и быстрая смена ст�
 
 test("заявка: заметка и статус сохраняются", async ({ page }) => {
   const inquiryId = crypto.randomUUID();
-  const { error } = await anonClient().from("inquiries").insert({
+  const { error } = await intakeFixtureClient().from("inquiries").insert({
     id: inquiryId, type: "question", customer_name: "E2E заметка", phone: "+70000000000", source: "e2e",
   });
   expect(error).toBeNull();

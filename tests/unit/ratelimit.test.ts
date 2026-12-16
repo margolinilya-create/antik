@@ -21,7 +21,9 @@ describe("ограничение заявок на REG.RU", () => {
   it("при заполнении сохраняет действующий лимит и освобождает старые записи", () => {
     const limited = createLeadLimiter(1);
     for (let i = 0; i < 6; i++) limited("a", 0);
-    expect(limited("b", 1)).toBe(false);
+    for (let i = 0; i < 6; i++) expect(limited("new-" + i, 1)).toBe(false);
+    expect(limited("b", 1)).toBe(true);
+    expect(limited(null, 1)).toBe(false);
     expect(limited("a", 1)).toBe(true);
     for (let i = 0; i < 6; i++) expect(limited("b", 60_000)).toBe(false);
     expect(limited("b", 60_000)).toBe(true);
@@ -36,6 +38,8 @@ describe("ограничение заявок на REG.RU", () => {
     h.ip = "2001:db8::1";
     expect(await leadRateLimited()).toBe(false);
     h.ip = "";
-    expect(await leadRateLimited()).toBe(false);
+    for (let i = 0; i < 6; i++) expect(await leadRateLimited()).toBe(false);
+    h.ip = "invalid";
+    expect(await leadRateLimited()).toBe(true);
   });
 });

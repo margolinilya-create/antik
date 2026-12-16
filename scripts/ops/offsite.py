@@ -25,8 +25,12 @@ client = boto3.client("s3", region_name="ru-1", endpoint_url=endpoint,
                                     retries={"mode": "standard", "max_attempts": 4}))
 rule = {"ID": "reliqua-14-days", "Status": "Enabled", "Filter": {"Prefix": prefix},
         "Expiration": {"Days": 14}}
-tag, = sys.argv[1:]
-if tag == "--init":
+verify_only = sys.argv[1:] == ["--verify-latest"]
+if verify_only:
+    tag = (root / "last-offsite").read_text().strip()
+else:
+    tag, = sys.argv[1:]
+if not verify_only and tag == "--init":
     if client.list_objects_v2(Bucket=bucket, MaxKeys=1).get("Contents"):
         sys.exit("Инициализация разрешена только в пустом бакете")
     try:
@@ -63,8 +67,9 @@ for suffix in ("roles.age", "db.age", "files.age", "sha256"):
     target = {"Bucket": bucket, "Key": prefix + name}
     with path.open("rb") as stream:
         local = checksum(stream)
-        stream.seek(0)
-        client.put_object(**target, Body=stream, ContentType="application/octet-stream")
+        if not verify_only:
+            stream.seek(0)
+            client.put_object(**target, Body=stream, ContentType="application/octet-stream")
     try:
         public.head_object(**target)
     except ClientError as error:
@@ -79,4 +84,5 @@ for suffix in ("roles.age", "db.age", "files.age", "sha256"):
     finally:
         data.close()
     print(f"S3 {suffix} {path.stat().st_size} bytes, verified")
-(root / "last-offsite").write_text(tag + "\n")
+if not verify_only:
+    (root / "last-offsite").write_text(tag + "\n")

@@ -102,16 +102,16 @@ for (const form of cases) {
         const calls = () => page.evaluate(() => JSON.parse(sessionStorage.getItem("test-goals") ?? "[]"));
         await expect.poll(calls).toEqual(consent === "all" && counter ? [[counter, "reachGoal", form.goal]] : []);
         if (form.id === "news") {
-          const { data, error } = await db.from("subscribers").select("source").eq("email", email);
+          const { data, error } = await db.from("subscribers").select("source,consent_at").eq("email", email);
           expect(error).toBeNull();
-          expect(data).toEqual([{ source: form.source }]);
+          expect(data).toEqual([{ source: form.source, consent_at: expect.any(String) }]);
         } else {
           const { data: rows, error } = await db.from("inquiries")
-            .select("id,type,source,items_snapshot,item_id,offer_amount").eq("customer_name", key);
+            .select("id,type,source,items_snapshot,item_id,offer_amount,consent_at").eq("customer_name", key);
           expect(error).toBeNull();
           expect(rows).toHaveLength(1);
           inquiryId = rows?.[0].id;
-          expect(rows?.[0]).toMatchObject({ type: form.type, source: form.source });
+          expect(rows?.[0]).toMatchObject({ type: form.type, source: form.source, consent_at: expect.any(String) });
           if (form.id === "cart") expect(rows?.[0].items_snapshot).toMatchObject([{ slug: item?.slug }]);
           if ("button" in form) expect(rows?.[0].item_id).toBe(item?.id);
           if (form.id === "offer") expect(Number(rows?.[0].offer_amount)).toBe(65000);

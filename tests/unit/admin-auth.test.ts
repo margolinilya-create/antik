@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
-  user: null as { id: string; email: string } | null,
+  user: null as { id: string; email: string; factors?: {
+    id: string; factor_type: string; status: string; friendly_name?: string;
+  }[] } | null,
+  getClaims: vi.fn(),
   authError: null as Record<string, unknown> | null,
   role: null as string | null,
   profileError: null as Record<string, unknown> | null,
@@ -12,7 +15,10 @@ vi.mock("@/lib/logger", () => ({ logError }));
 vi.mock("next/navigation", () => ({ redirect: vi.fn() }));
 vi.mock("@/lib/supabase/server", () => ({
   createClient: async () => ({
-    auth: { getUser: async () => ({ data: { user: state.user }, error: state.authError }) },
+    auth: {
+      getUser: async () => ({ data: { user: state.user }, error: state.authError }),
+      getClaims: state.getClaims,
+    },
     from: () => ({
       select: () => ({
         eq: () => ({
@@ -33,15 +39,65 @@ vi.mock("@/lib/supabase/server", () => ({
   }),
 }));
 
-import { AdminAccessError, ensureAdmin, ensureOwner, getAdminUser } from "@/lib/supabase/auth";
+import { AdminAccessError, ensureAdmin, ensureOwner, getAdminGate, getAdminUser } from "@/lib/supabase/auth";
 
 beforeEach(() => {
   state.user = { id: "u1", email: "owner@reliqua.test" };
+  state.getClaims.mockReset();
   state.authError = null;
   state.role = "owner";
   state.profileError = null;
   state.profileCalls = [];
   logError.mockClear();
+});
+
+describe("второй фактор проверяется по данным Auth до чтения профиля", () => {
+  const factor = { id: "test-factor", factor_type: "totp", status: "verified" };
+  const claimsFor = (aal: string, sub = "u1") => ({ data: { claims: { sub, aal } }, error: null });
+
+  it("незавершённое подключение не блокирует обычный вход", async () => {
+    state.user!.factors = [{ ...factor, status: "unverified" }];
+    expect(await ensureAdmin()).toMatchObject({ totpEnabled: false });
+    expect(state.getClaims).not.toHaveBeenCalled();
+  });
+
+  it.each(["owner", "manager"])("при aal1 роль %s пока не читается и действия недоступны", async (role) => {
+    state.role = role;
+    state.user!.factors = [factor, { ...factor, id: "pending", status: "unverified" }];
+    state.getClaims.mockResolvedValue(claimsFor("aal1"));
+    expect(await getAdminGate()).toMatchObject({ kind: "mfa", factors: [{ id: factor.id }] });
+    await expect(ensureAdmin()).rejects.toMatchObject({ reason: "forbidden" });
+    await expect(ensureOwner()).rejects.toMatchObject({ reason: "forbidden" });
+    expect(state.profileCalls).toEqual([]);
+  });
+
+  it("подтверждённый фактор другого типа тоже требует aal2", async () => {
+    state.user!.factors = [{ ...factor, factor_type: "phone" }];
+    state.getClaims.mockResolvedValue(claimsFor("aal1"));
+    expect(await getAdminGate()).toEqual({ kind: "mfa", factors: [] });
+    expect(state.profileCalls).toEqual([]);
+  });
+
+  it.each([
+    { data: null, error: { code: "unavailable" } },
+    { data: null, error: null },
+    claimsFor("aal2", "other"),
+  ])("при ошибке или несовпадении пользователя доступ закрыт", async (result) => {
+    state.user!.factors = [factor];
+    state.getClaims.mockResolvedValue(result);
+    expect(await getAdminGate()).toEqual({ kind: "error" });
+    expect(state.profileCalls).toEqual([]);
+  });
+
+  it("aal2 разрешает проверку роли, но не даёт прав владельца менеджеру", async () => {
+    state.user!.factors = [factor];
+    state.getClaims.mockResolvedValue(claimsFor("aal2"));
+    state.role = "manager";
+    expect(await ensureAdmin()).toMatchObject({ role: "manager", totpEnabled: true });
+    await expect(ensureOwner()).rejects.toMatchObject({ reason: "owner-only" });
+    state.role = "viewer";
+    expect(await getAdminUser()).toBeNull();
+  });
 });
 
 describe("ensureAdmin / ensureOwner", () => {

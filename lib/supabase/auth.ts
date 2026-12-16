@@ -14,11 +14,13 @@ export interface AdminUser {
   email: string | null;
   role: string;
   full_name: string | null;
+  totpEnabled: boolean;
 }
 
 /**
  * Кто открыл админку:
  * - `admin` — владелец или менеджер;
+ * - `mfa` — Auth сообщает о подключённом факторе, требуется подтвердить вход;
  * - `signed-out` — нет сессии (4xx от Auth: нет сессии, токен истёк или подделан);
  * - `forbidden` — вошёл, но роли админа нет (или нет строки профиля);
  * - `error` — Auth или БД не ответили (сеть, 5xx, сбой чтения профиля). Это не «нет роли»: админка
@@ -26,6 +28,7 @@ export interface AdminUser {
  */
 export type AdminGate =
   | { kind: "admin"; admin: AdminUser }
+  | { kind: "mfa"; factors: { id: string; label: string }[] }
   | { kind: "signed-out" }
   | { kind: "forbidden"; email: string | null }
   | { kind: "error" };
@@ -46,6 +49,27 @@ export const getAdminGate = cache(async function getAdminGate(): Promise<AdminGa
   }
   if (!user) return { kind: "signed-out" };
 
+  // Факторы берём из свежего ответа Auth, а не из сохранённой копии пользователя.
+  // Так код потребуется даже в сеансе, открытом до подключения второго фактора.
+  const verified = user.factors?.filter((factor) => factor.status === "verified") ?? [];
+  const totp = verified.filter((factor) => factor.factor_type === "totp");
+  if (verified.length) {
+    const { data, error } = await supabase.auth.getClaims();
+    if (error || data?.claims.sub !== user.id) {
+      logError("getAdminUser failed", { scope: "adminClaims", code: errorCode(error) });
+      return { kind: "error" };
+    }
+    if (data.claims.aal !== "aal2") {
+      return {
+        kind: "mfa",
+        factors: totp.map((factor, i) => ({
+          id: factor.id,
+          label: factor.friendly_name || `Приложение ${i + 1}`,
+        })),
+      };
+    }
+  }
+
   const { data: profile, error: profileError } = await supabase
     .from("profiles")
     .select("role, full_name")
@@ -65,6 +89,7 @@ export const getAdminGate = cache(async function getAdminGate(): Promise<AdminGa
       id: user.id,
       email: user.email ?? null,
       role,
+      totpEnabled: totp.length > 0,
       full_name: (profile as { full_name?: string } | null)?.full_name ?? null,
     },
   };
@@ -86,6 +111,7 @@ export async function adminRequestPath(): Promise<string> {
 
 /** Адрес входа с возвратом на запрошенную страницу админки. */
 export const loginHref = (next: string): string => `/login?next=${encodeURIComponent(next)}`;
+export const verifyHref = (next: string): string => `/login/verify?next=${encodeURIComponent(next)}`;
 
 /**
  * Первая строка каждой страницы админки — до любого чтения данных. Layout и страница рендерятся
@@ -97,6 +123,7 @@ export const loginHref = (next: string): string => `/login?next=${encodeURICompo
 export async function adminPageGuard(): Promise<AdminUser | null> {
   const gate = await getAdminGate();
   if (gate.kind === "signed-out") redirect(loginHref(await adminRequestPath()));
+  if (gate.kind === "mfa") redirect(verifyHref(await adminRequestPath()));
   return gate.kind === "admin" ? gate.admin : null;
 }
 

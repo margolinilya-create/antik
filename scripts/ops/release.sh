@@ -40,9 +40,13 @@ chmod 600 .env.local
 grep -qx 'NEXT_PUBLIC_SITE_URL=https://reliqua.ru' .env.local
 grep -qx 'NEXT_PUBLIC_SUPABASE_URL=https://reliqua.ru' .env.local
 grep -q '^NEXT_PUBLIC_SUPABASE_ANON_KEY=.' .env.local
+test "$(grep -c '^RELIQUA_INTAKE_KEY=' .env.local)" = 1
+grep -Eq '^RELIQUA_INTAKE_KEY=[0-9a-f]{64}$' .env.local
+if grep -Eq '^RELIQUA_INTAKE_KEY=1{64}$' .env.local; then exit 1; fi
 corepack pnpm install --frozen-lockfile --prefer-offline
 corepack pnpm build
 node -e 'if(require("./.next/required-server-files.json").config.env.RELIQUA_BUILD_API!=="https://reliqua.ru") process.exit(1)'
+if sed -n 's/^RELIQUA_INTAKE_KEY=//p' .env.local | grep -rFqf - .next/static .next/server/app; then exit 1; fi
 if grep -rEq 'https://[a-z0-9-]+\.supabase\.co' .next/static .next/server/app; then exit 1; fi
 BUILD
 systemd-run --quiet --unit="$unit" --uid=reliqua --gid=reliqua --working-directory="$new" \
@@ -60,6 +64,8 @@ async function get(path, status=200) {
 (async () => {
   for (const p of ["/login", "/robots.txt", "/sitemap.xml", "/indexnow-key.txt"]) await get(p);
   const admin = await get("/admin",307);
+  await get("/admin/security",307);
+  await get("/login/verify",307);
   if (!admin.headers.get("location")?.includes("/login")) throw Error("admin");
   const catalog = await (await get("/catalog")).text();
   const link = catalog.match(/href="(\/item\/[a-zA-Z0-9_-]+)"/)?.[1];

@@ -42,7 +42,7 @@ export async function insertWithAttribution<R extends { error: unknown }>(
     return result;
   }
   const first = await insert({ ...row, attribution });
-  if (!first.error) return first;
+  if (!first.error || log.isExpected?.(first.error)) return first;
   const retry = await insert(row);
   if (retry.error) {
     if (reportable(retry.error)) {

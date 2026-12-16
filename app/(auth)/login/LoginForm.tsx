@@ -46,10 +46,15 @@ export function LoginForm() {
     let failure: { status?: number; code?: string } | null;
     try {
       const supabase = createClient();
-      const { error } = await supabase.auth.signInWithPassword({
+      const { data, error } = await supabase.auth.signInWithPassword({
         email: String(form.get("email")),
         password: String(form.get("password")),
       });
+      if (!error && data.user?.factors?.some((factor) => factor.status === "verified")) {
+        // Отдельный документ перечитает сеанс с сервера до показа какой-либо страницы админки.
+        window.location.replace(`/login/verify?next=${encodeURIComponent(next)}`);
+        return;
+      }
       failure = error;
     } catch {
       setPending(false);

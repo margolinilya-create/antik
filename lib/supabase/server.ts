@@ -1,3 +1,4 @@
+import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { env } from "@/lib/env";
@@ -7,7 +8,14 @@ import { env } from "@/lib/env";
  * and writes respect Row Level Security (public sees published items, admins
  * see/write everything).
  */
-export async function createClient() {
+export async function createClient(options?: { intakeKey: string }) {
+  // Формы всегда работают от anon, даже если на витрину вернулся администратор.
+  if (options) {
+    return createServerClient(env.supabaseUrl, env.supabaseAnonKey, {
+      global: { headers: { "x-reliqua-intake": options.intakeKey } },
+      cookies: { getAll: () => [], setAll: () => {} },
+    });
+  }
   const cookieStore = await cookies();
   return createServerClient(env.supabaseUrl, env.supabaseAnonKey, {
     cookies: {

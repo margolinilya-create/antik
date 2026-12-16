@@ -167,6 +167,7 @@ describe("insertWithAttribution", () => {
     const insert = vi.fn().mockResolvedValue({ error: { code: "23505" } });
     await insertWithAttribution(insert, {}, null, { scope: "t", isExpected: () => true });
     await insertWithAttribution(insert, {}, attr, { scope: "t", isExpected: () => true });
+    expect(insert).toHaveBeenCalledTimes(2);
     expect(logError).not.toHaveBeenCalled();
   });
   it("без атрибуции отказ вставки пишется один раз", async () => {

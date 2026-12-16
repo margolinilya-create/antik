@@ -1,0 +1,36 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+select plan(14);
+
+insert into auth.users (id,email) values ('26000000-0000-4000-8000-000000000042','mfa42@reliqua.test');
+insert into public.profiles (id,role) values ('26000000-0000-4000-8000-000000000042','owner');
+insert into public.subscribers(email) values ('import42@example.com');
+select is((select consent_at from public.subscribers where email = 'import42@example.com'),null::timestamptz,'у импорта нет вымышленного согласия');
+set local role anon;
+select throws_ok($$insert into subscribers(email) values ('sub42@example.com')$$, '42501', null, 'подписка требует подтверждения формы');
+select throws_ok($$insert into inquiries(type,customer_name,phone) values ('question','Тест','79000000042')$$, '42501', null, 'заявка требует подтверждения формы');
+set local request.headers to '{"x-reliqua-intake":"invalid"}';
+select throws_ok($$insert into subscribers(email) values ('sub42@example.com')$$, '42501', null, 'отклоняем неверное подтверждение');
+set local request.headers to '{"x-reliqua-intake":"1111111111111111111111111111111111111111111111111111111111111111"}';
+select lives_ok($$insert into subscribers(email) values ('sub42@example.com')$$,'форма подписки');
+select lives_ok($$insert into inquiries(type,customer_name,phone,consent_at) values ('question','Тест','79000000042','2000-01-01')$$,'форма заявки');
+reset role;
+select ok((select consent_at >= now() from public.inquiries where phone='79000000042'),'дата согласия фиксируется базой');
+update public.subscribers set consent_at = null where email='sub42@example.com';
+select ok((select consent_at >= now() from public.subscribers where email='sub42@example.com'),'согласие нельзя затереть');
+set local request.headers to '{}';
+set local request.jwt.claims to '{"sub":"26000000-0000-4000-8000-000000000042","role":"authenticated","aal":"aal1"}';
+set local role authenticated;
+select throws_ok($$insert into subscribers(email) values ('other42@example.com')$$,'42501',null,'вход не заменяет форму');
+select ok(public.is_admin(),'до привязки второго фактора вход доступен');
+reset role;
+insert into auth.mfa_factors (id,user_id,factor_type,status,created_at,updated_at)
+values (gen_random_uuid(),'26000000-0000-4000-8000-000000000042','totp','verified',now(),now());
+set local role authenticated;
+select ok(not public.is_admin(),'после привязки недостаточно пароля');
+select is((select count(*) from public.profiles),0::bigint,'нет доступа к ролям с одним фактором');
+select is((select count(*) from public.inquiries),0::bigint,'нет доступа к заявкам с одним фактором');
+set local request.jwt.claims to '{"sub":"26000000-0000-4000-8000-000000000042","role":"authenticated","aal":"aal2"}';
+select ok(public.is_admin() and exists(select from public.inquiries where phone='79000000042'),'доступ после второго фактора');
+select * from finish();
+rollback;

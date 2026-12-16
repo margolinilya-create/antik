@@ -1,14 +1,12 @@
 "use server";
 
-import { createClient } from "@/lib/supabase/server";
-import { isSupabaseConfigured } from "@/lib/env";
+import type { createClient } from "@/lib/supabase/server";
 import { notifyNewInquiry } from "@/lib/notify";
-import { leadRateLimited } from "@/lib/ratelimit";
 import { insertWithAttribution, readAttribution } from "@/lib/attribution-server";
-import { LEAD_RETRY_ERROR, honeypotTripped } from "@/lib/lead-guard";
+import { LEAD_RETRY_ERROR, honeypotTripped, prepareLead } from "@/lib/lead-guard";
 import { logError } from "@/lib/logger";
 import { errorCode } from "@/lib/log-code";
-import { hasConsent, leadFailure, type LeadState } from "@/lib/lead-form";
+import { leadFailure, type LeadState } from "@/lib/lead-form";
 import {
   contactInput,
   contactSchema,
@@ -17,13 +15,6 @@ import {
   newsletterSource,
   parseOfferAmount,
 } from "@/lib/validation/lead";
-
-const RATE_ERROR = "Слишком много обращений. Попробуйте позже.";
-const CONSENT_ERROR = "Подтвердите согласие на обработку персональных данных";
-
-function notConfigured(formData: FormData): LeadState {
-  return leadFailure(formData, "Сервер не настроен. Подключите Supabase.");
-}
 
 /**
  * Общие проверки заявки: форма (схема), согласие на обработку ПДн (152-ФЗ), лимит обращений.
@@ -35,9 +26,9 @@ async function checkContact(formData: FormData) {
     const { error, field } = leadIssue(parsed.error);
     return { failure: leadFailure(formData, error, field) } as const;
   }
-  if (!hasConsent(formData)) return { failure: leadFailure(formData, CONSENT_ERROR, "consent") } as const;
-  if (await leadRateLimited()) return { failure: leadFailure(formData, RATE_ERROR) } as const;
-  return { data: parsed.data } as const;
+  const checked = await prepareLead(formData);
+  if (checked.failure) return { failure: checked.failure } as const;
+  return { contact: parsed.data, supabase: checked.supabase } as const;
 }
 
 /**
@@ -72,8 +63,7 @@ function unlinkedItemNote(itemSlug: string | null, lookupFailed: boolean): strin
 
 /** Unique-violation (Postgres 23505) = already subscribed → treat as success. */
 function isDuplicateSubscriber(error: unknown): boolean {
-  const e = error as { code?: unknown; message?: unknown } | null | undefined;
-  return e?.code === "23505" || /duplicate|unique/i.test(typeof e?.message === "string" ? e.message : "");
+  return errorCode(error) === "23505";
 }
 
 /** Newsletter / new-arrivals subscription. */
@@ -85,19 +75,17 @@ export async function subscribeNewsletter(
   const parsed = newsletterEmail.safeParse(formData.get("email"));
   if (!parsed.success) return leadFailure(formData, leadIssue(parsed.error).error, "email");
   const email = parsed.data;
-  if (!hasConsent(formData)) return leadFailure(formData, CONSENT_ERROR, "consent");
-  if (await leadRateLimited()) return leadFailure(formData, RATE_ERROR);
-  if (!isSupabaseConfigured) return notConfigured(formData);
+  const checked = await prepareLead(formData);
+  if (checked.failure) return checked.failure;
+  const { supabase } = checked;
   const attribution = await readAttribution();
-  const supabase = await createClient();
   const { error } = await insertWithAttribution(
     (row) => supabase.from("subscribers").insert(row),
     { email, source: newsletterSource(formData.get("source")) },
     attribution,
     { scope: "subscribeNewsletter", isExpected: isDuplicateSubscriber },
   );
-  const isDuplicate = isDuplicateSubscriber(error);
-  if (error && !isDuplicate) {
+  if (error && !isDuplicateSubscriber(error)) {
     return leadFailure(formData, "Не удалось подписаться. Попробуйте позже.");
   }
   return { ok: true };
@@ -115,10 +103,7 @@ export async function makeOffer(
   const amount = offer.amount;
   const checked = await checkContact(formData);
   if (checked.failure) return checked.failure;
-  const contact = checked.data;
-  if (!isSupabaseConfigured) return notConfigured(formData);
-
-  const supabase = await createClient();
+  const { contact, supabase } = checked;
   const itemSlug = String(formData.get("item_slug") ?? "") || null;
   const { itemId, lookupFailed } = await findItemForLead(supabase, itemSlug, "makeOffer");
   const itemNote = unlinkedItemNote(itemSlug, lookupFailed);
@@ -154,10 +139,7 @@ export async function sellRequest(
   if (honeypotTripped(formData)) return { ok: true };
   const checked = await checkContact(formData);
   if (checked.failure) return checked.failure;
-  const contact = checked.data;
-  if (!isSupabaseConfigured) return notConfigured(formData);
-
-  const supabase = await createClient();
+  const { contact, supabase } = checked;
   const attribution = await readAttribution();
   const { error } = await insertWithAttribution(
     (row) => supabase.from("inquiries").insert(row),
@@ -187,10 +169,7 @@ export async function sourcingRequest(
   if (honeypotTripped(formData)) return { ok: true };
   const checked = await checkContact(formData);
   if (checked.failure) return checked.failure;
-  const contact = checked.data;
-  if (!isSupabaseConfigured) return notConfigured(formData);
-
-  const supabase = await createClient();
+  const { contact, supabase } = checked;
   const attribution = await readAttribution();
   const { error } = await insertWithAttribution(
     (row) => supabase.from("inquiries").insert(row),
@@ -220,10 +199,7 @@ export async function requestInfo(
   if (honeypotTripped(formData)) return { ok: true };
   const checked = await checkContact(formData);
   if (checked.failure) return checked.failure;
-  const contact = checked.data;
-  if (!isSupabaseConfigured) return notConfigured(formData);
-
-  const supabase = await createClient();
+  const { contact, supabase } = checked;
   const itemSlug = String(formData.get("item_slug") ?? "") || null;
   const { itemId, lookupFailed } = await findItemForLead(supabase, itemSlug, "requestInfo");
   const itemNote = unlinkedItemNote(itemSlug, lookupFailed);
@@ -265,10 +241,7 @@ export async function waitlistRequest(
   if (honeypotTripped(formData)) return { ok: true };
   const checked = await checkContact(formData);
   if (checked.failure) return checked.failure;
-  const contact = checked.data;
-  if (!isSupabaseConfigured) return notConfigured(formData);
-
-  const supabase = await createClient();
+  const { contact, supabase } = checked;
   const itemSlug = String(formData.get("item_slug") ?? "");
   const { data, error: lookupError } = await supabase
     .from("items")

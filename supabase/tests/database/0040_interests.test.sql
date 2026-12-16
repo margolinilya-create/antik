@@ -16,6 +16,7 @@ insert into items(id,slug,title_ru,status,price_on_request) values
  ('71000000-0000-4000-8000-000000000041','crm-vase','Ваза CRM','sold',true);
 
 select ok((select relrowsecurity from pg_class where oid='item_interests'::regclass),'RLS включена');
+set local request.headers to '{"x-reliqua-intake":"1111111111111111111111111111111111111111111111111111111111111111"}';
 set local role anon;
 select ok(not has_table_privilege('item_interests','select'),'анониму недоступны контакты');
 select ok(not has_function_privilege('admin_interest_search(text)','execute'),'поиск закрыт для анонима');

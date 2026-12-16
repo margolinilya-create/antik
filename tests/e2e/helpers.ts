@@ -69,12 +69,23 @@ function localSupabaseUrl(): string {
   return url;
 }
 
-/** Анонимный клиент локального стека для подготовки заявок и подписок. */
+/** Локальный клиент с правами гостя. */
 export function anonClient(): SupabaseClient {
   const url = localSupabaseUrl();
   const key = resolveNextEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY");
   if (!key) throw new Error("Нет NEXT_PUBLIC_SUPABASE_ANON_KEY локального стека");
   return createClient(url, key, { auth: { persistSession: false } });
+}
+
+/** Подготовка данных только в тестовом стеке с seed.fixtures.sql. */
+export function intakeFixtureClient(): SupabaseClient {
+  const url = localSupabaseUrl();
+  const key = resolveNextEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY");
+  if (!key) throw new Error("Нет ключа локального стека");
+  return createClient(url, key, {
+    auth: { persistSession: false },
+    global: { headers: { "x-reliqua-intake": "1".repeat(64) } },
+  });
 }
 
 /**

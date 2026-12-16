@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { OWNER, anonClient, loginAsOwner } from "./helpers";
+import { OWNER, anonClient, intakeFixtureClient, loginAsOwner } from "./helpers";
 import { isLocalSupabaseUrl, resolveNextEnv } from "./env-guard";
 
 test.describe.configure({ mode: "serial", timeout: 60_000 });
@@ -22,7 +22,7 @@ async function prepare(page: Page, count: number) {
   expect(item.error).toBeNull();
 
   const insertInquiries = async () => {
-    const result = await anonClient().from("inquiries").insert(inquiryIds.map((inquiryId, index) => ({
+    const result = await intakeFixtureClient().from("inquiries").insert(inquiryIds.map((inquiryId, index) => ({
       id: inquiryId, type: "question", item_id: id, customer_name: "Тест двух вкладок " + index,
       phone: "+70000000000", source: "e2e",
     })));

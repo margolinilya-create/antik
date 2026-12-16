@@ -1,6 +1,8 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select plan(11);
+-- Клиент локальной формы сохраняет действующие ограничения полей.
+set local request.headers to '{"x-reliqua-intake":"1111111111111111111111111111111111111111111111111111111111111111"}';
 set local role anon;
 
 select lives_ok(

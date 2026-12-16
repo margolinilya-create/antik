@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { adminRequestPath, getAdminGate, loginHref } from "@/lib/supabase/auth";
+import { adminRequestPath, getAdminGate, loginHref, verifyHref } from "@/lib/supabase/auth";
 import { AdminWordmark } from "@/components/admin/AdminWordmark";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { AnalyticsGuard } from "@/components/admin/AnalyticsGuard";
@@ -63,6 +63,7 @@ export default async function AdminLayout({
 }) {
   const gate = await getAdminGate();
   if (gate.kind === "signed-out") redirect(loginHref(await adminRequestPath()));
+  if (gate.kind === "mfa") redirect(verifyHref(await adminRequestPath()));
 
   // Вошёл без роли админа: понятный отказ и «Выйти», без меню и данных (C-15). После выхода
   // вход вернёт на запрошенную страницу.
@@ -106,10 +107,14 @@ export default async function AdminLayout({
   // Вспомогательный счётчик не должен блокировать всё меню при сбое БД.
   const count = await getNewInquiryCount().catch(() => undefined);
   const profile = (
-    <div className="admin-profile">
+    <Link href="/admin/security" prefetch={false} className="admin-profile">
       <span aria-hidden>{initials}</span>
-      <div><strong title={name}>{name}</strong><small>Роль: {role}</small></div>
-    </div>
+      <div>
+        <strong title={name}>{name}</strong>
+        <small>Роль: {role}</small>
+        <span className="mt-1 block text-xs font-semibold text-[#602438] underline underline-offset-2">Безопасность</span>
+      </div>
+    </Link>
   );
   const logo = (
     <Link href="/admin" className="admin-wordmark" aria-label="RELIQUA, обзор">

@@ -11,8 +11,18 @@ const NO_FRAMES = [
  */
 export function securityHeaders() {
   return [
-    { source: "/:path*", headers: [{ key: "X-Content-Type-Options", value: "nosniff" }] },
+    {
+      source: "/:path*",
+      headers: [
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        {
+          key: "Content-Security-Policy-Report-Only",
+          value: "object-src 'none'; base-uri 'self'; form-action 'self'; report-uri /api/csp-report",
+        },
+      ],
+    },
     { source: "/admin/:path*", headers: NO_FRAMES },
-    { source: "/login", headers: NO_FRAMES },
+    { source: "/login/:path*", headers: NO_FRAMES },
   ];
 }

@@ -1,12 +1,9 @@
 "use server";
 
-import { createClient } from "@/lib/supabase/server";
-import { isSupabaseConfigured } from "@/lib/env";
 import { inquirySchema } from "@/lib/validation/inquiry";
 import { notifyNewInquiry } from "@/lib/notify";
-import { leadRateLimited } from "@/lib/ratelimit";
 import { insertWithAttribution, readAttribution } from "@/lib/attribution-server";
-import { LEAD_RETRY_ERROR, honeypotTripped } from "@/lib/lead-guard";
+import { LEAD_RETRY_ERROR, honeypotTripped, prepareLead } from "@/lib/lead-guard";
 import { logError } from "@/lib/logger";
 import { errorCode } from "@/lib/log-code";
 import { leadFailure, type LeadState } from "@/lib/lead-form";
@@ -53,14 +50,8 @@ export async function submitCartInquiry(
     return leadFailure(formData, error, field);
   }
 
-  // 152-ФЗ personal-data consent is required.
-  if (formData.get("consent") !== "1") {
-    return leadFailure(formData, "Подтвердите согласие на обработку персональных данных", "consent");
-  }
-
-  if (await leadRateLimited()) {
-    return leadFailure(formData, "Слишком много обращений. Попробуйте позже.");
-  }
+  const checked = await prepareLead(formData);
+  if (checked.failure) return checked.failure;
 
   const slugs = parseSlugs(formData.get("snapshot"));
   if (slugs.length === 0) return leadFailure(formData, "Корзина пуста");
@@ -68,11 +59,7 @@ export async function submitCartInquiry(
     return leadFailure(formData, `В одной заявке может быть не больше ${MAX_CART} предметов. Уберите лишние и повторите отправку.`);
   }
 
-  if (!isSupabaseConfigured) {
-    return leadFailure(formData, "Сервер не настроен. Подключите Supabase.");
-  }
-
-  const supabase = await createClient();
+  const { supabase } = checked;
 
   // Re-resolve items from the DB — never trust client-supplied titles/prices.
   // RLS limits rows to published items; only `in_stock` ones go into the заявка.

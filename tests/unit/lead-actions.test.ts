@@ -1,7 +1,9 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // Общие для всех семи действий заявок: журнал отказов вставки, ловушка для ботов, ошибка поиска предмета.
 const h = vi.hoisted(() => ({
+  sdk: vi.fn(),
+  setCookie: vi.fn(),
   logError: vi.fn(),
   notifyNewInquiry: vi.fn(async () => {}),
   limited: vi.fn(async () => false),
@@ -10,15 +12,24 @@ const h = vi.hoisted(() => ({
   inserts: [] as { table: string; row: Record<string, unknown> }[],
 }));
 
-vi.mock("@/lib/env", () => ({ isSupabaseConfigured: true, env: { siteUrl: "https://reliqua.ru" } }));
+vi.mock("@/lib/env", () => ({
+  isSupabaseConfigured: true,
+  env: { siteUrl: "https://reliqua.ru", supabaseUrl: "https://db.example", supabaseAnonKey: "anon" },
+}));
 vi.mock("@/lib/logger", () => ({ logError: h.logError }));
 vi.mock("@/lib/notify", () => ({
   notifyNewInquiry: h.notifyNewInquiry,
 }));
 vi.mock("@/lib/ratelimit", () => ({ leadRateLimited: h.limited }));
-vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
-vi.mock("@/lib/supabase/server", () => ({
-  createClient: async () => ({
+vi.mock("next/headers", () => ({
+  cookies: async () => ({
+    get: () => undefined,
+    getAll: () => [{ name: "session", value: "admin" }],
+    set: h.setCookie,
+  }),
+}));
+vi.mock("@supabase/ssr", () => ({
+  createServerClient: h.sdk.mockImplementation(() => ({
     from: (table: string) => ({
       insert: async (row: Record<string, unknown>) => {
         h.inserts.push({ table, row });
@@ -34,7 +45,7 @@ vi.mock("@/lib/supabase/server", () => ({
         return q;
       },
     }),
-  }),
+  })),
 }));
 
 import {
@@ -46,17 +57,19 @@ import {
   waitlistRequest,
 } from "@/app/(storefront)/leads";
 import { submitCartInquiry } from "@/app/(storefront)/cart/actions";
+import { createClient } from "@/lib/supabase/server";
 
 type Action = (prev: object, fd: FormData) => Promise<{ ok?: boolean; error?: string }>;
 
 const NAME = "Секретнова Аграфена";
 const PHONE = "+79991234567";
+const RETRY = "Не удалось отправить заявку. Попробуйте ещё раз чуть позже.";
 
 function contactForm(extra: Record<string, string> = {}) {
   const fd = new FormData();
   fd.set("customer_name", NAME);
   fd.set("phone", PHONE);
-  fd.set("consent", "on");
+  fd.set("consent", "1");
   for (const [k, v] of Object.entries(extra)) fd.set(k, v);
   return fd;
 }
@@ -81,7 +94,7 @@ const CASES: Case[] = [
     form: () => {
       const fd = new FormData();
       fd.set("email", "agrafena@example.com");
-      fd.set("consent", "on");
+      fd.set("consent", "1");
       return fd;
     },
   },
@@ -134,11 +147,7 @@ const CASES: Case[] = [
     scope: "submitCartInquiry",
     table: "inquiries",
     notification: "reserve",
-    form: () => {
-      const fd = contactForm({ snapshot: JSON.stringify([{ slug: "vaza" }]) });
-      fd.set("consent", "1");
-      return fd;
-    },
+    form: () => contactForm({ snapshot: JSON.stringify([{ slug: "vaza" }]) }),
     lookup: [
       { id: "i1", slug: "vaza", title_ru: "Ваза", price: null, price_on_request: true, status: "in_stock" },
     ],
@@ -147,21 +156,52 @@ const CASES: Case[] = [
 
 beforeEach(() => {
   vi.clearAllMocks();
+  vi.stubEnv("RELIQUA_ENV", "test");
+  vi.stubEnv("RELIQUA_INTAKE_KEY", undefined);
   h.limited.mockImplementation(async () => false);
   h.lookup = { data: null, error: null };
   h.insertError = null;
   h.inserts = [];
 });
 
+afterEach(() => vi.unstubAllEnvs());
+
 function setLookup(c: Case) {
   h.lookup = { data: c.lookup ?? null, error: null };
 }
 
 describe.each(CASES)("$name", (c) => {
+  it("использует anon без сессии, ключ остаётся в заголовке клиента", async () => {
+    const key = "a0".repeat(32);
+    vi.stubEnv("RELIQUA_ENV", "production");
+    vi.stubEnv("RELIQUA_INTAKE_KEY", key);
+    setLookup(c);
+    const result = await c.action({}, c.form());
+    expect(result).toEqual({ ok: true });
+    expect(h.sdk).toHaveBeenCalledExactlyOnceWith("https://db.example", "anon", expect.any(Object));
+    const options = h.sdk.mock.calls[0][2];
+    expect(options.global.headers).toEqual({ "x-reliqua-intake": key });
+    expect(options.cookies.getAll()).toEqual([]);
+    options.cookies.setAll([{ name: "session", value: "" }]);
+    expect(h.setCookie).not.toHaveBeenCalled();
+    expect(JSON.stringify([result, h.inserts, h.logError.mock.calls])).not.toContain(key);
+  });
+
+  it("без ключа в production или при превышении лимита не обращается к БД", async () => {
+    vi.stubEnv("RELIQUA_ENV", "production");
+    expect(await c.action({}, c.form())).toMatchObject({ error: RETRY, values: { consent: true } });
+    vi.stubEnv("RELIQUA_INTAKE_KEY", "a".repeat(64));
+    h.limited.mockResolvedValueOnce(true);
+    expect(await c.action({}, c.form())).toMatchObject({ error: "Слишком много обращений. Попробуйте позже." });
+    expect(h.sdk).not.toHaveBeenCalled();
+    expect(h.notifyNewInquiry).not.toHaveBeenCalled();
+  });
+
   it("после записи только тип заявки, подписка без уведомления", async () => {
     setLookup(c);
     expect(await c.action({}, c.form())).toEqual({ ok: true });
     expect(h.inserts).toHaveLength(1);
+    expect(h.sdk.mock.calls[0][2].global.headers["x-reliqua-intake"]).toBe("1".repeat(64));
     if (c.notification) {
       expect(h.notifyNewInquiry).toHaveBeenCalledExactlyOnceWith(c.notification);
       expect(h.inserts[0].row.type).toBe(c.notification);
@@ -218,6 +258,28 @@ describe.each(CASES)("$name", (c) => {
   });
 });
 
+describe("ключ приёма заявок", () => {
+  it.each(["1".repeat(64), "A".repeat(64), "b".repeat(63), "d".repeat(65), "c".repeat(64) + " "])(
+    "неверный или тестовый ключ в production отклоняется без раскрытия значения (%#)",
+    async (key) => {
+      vi.stubEnv("RELIQUA_ENV", "production");
+      vi.stubEnv("RELIQUA_INTAKE_KEY", key);
+      const result = await sellRequest({}, contactForm());
+      expect(result.error).toBe(RETRY);
+      expect(h.sdk).not.toHaveBeenCalled();
+      expect(JSON.stringify([result, h.logError.mock.calls])).not.toContain(key);
+    },
+  );
+
+  it("обычный клиент получает сессию без заголовка формы", async () => {
+    vi.stubEnv("RELIQUA_INTAKE_KEY", "e".repeat(64));
+    await createClient();
+    const options = h.sdk.mock.calls[0][2];
+    expect(options.global).toBeUndefined();
+    expect(options.cookies.getAll()).toEqual([{ name: "session", value: "admin" }]);
+  });
+});
+
 describe("ловушка из одних пробелов — всё равно бот", () => {
   it.each(CASES)("$name", async (c) => {
     setLookup(c);
@@ -247,8 +309,6 @@ describe("ловушка стоит до проверок формы", () => {
     expect(h.logError).toHaveBeenCalledTimes(1);
   });
 });
-
-const RETRY = "Не удалось отправить заявку. Попробуйте ещё раз чуть позже.";
 
 describe("корзина и лист ожидания: сбой поиска предмета", () => {
   const dbError = { code: "57014", message: `timeout for ${NAME}`, details: "vaza" };
@@ -345,10 +405,11 @@ describe.each(CASES)("$name: ошибка проверки возвращает 
     expect(h.inserts).toHaveLength(0);
   });
 
-  it("нет согласия: поле consent, введённое возвращается, согласие — false", async () => {
+  it.each([null, "on", "true"])("согласие %s вместо 1: ошибка поля до лимитера и БД", async (value) => {
     setLookup(c);
     const fd = c.form();
-    fd.delete("consent");
+    if (value === null) fd.delete("consent");
+    else fd.set("consent", value);
     const res = await c.action({}, fd);
     expect(res).toMatchObject({
       error: "Подтвердите согласие на обработку персональных данных",
@@ -356,6 +417,8 @@ describe.each(CASES)("$name: ошибка проверки возвращает 
       values: { consent: false },
     });
     expect(h.inserts).toHaveLength(0);
+    expect(h.limited).not.toHaveBeenCalled();
+    expect(h.sdk).not.toHaveBeenCalled();
   });
 
   it("отказ БД: введённое тоже возвращается — посетитель повторит, не набирая заново", async () => {
@@ -430,9 +493,7 @@ describe("подписка: источник из белого списка (D-0
 describe("корзина: недоступные предметы названы и когда в наличии нет ни одного (B-10)", () => {
   const cart = (rows: unknown[]) => {
     h.lookup = { data: rows, error: null };
-    const fd = contactForm({ snapshot: JSON.stringify(rows.map((r) => ({ slug: (r as { slug: string }).slug }))) });
-    fd.set("consent", "1");
-    return fd;
+    return contactForm({ snapshot: JSON.stringify(rows.map((r) => ({ slug: (r as { slug: string }).slug }))) });
   };
   const row = (slug: string, title: string, status: string) => ({
     id: `id-${slug}`,

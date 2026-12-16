@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { OWNER, anonClient, loginAsOwner } from "./helpers";
+import { OWNER, anonClient, intakeFixtureClient, loginAsOwner } from "./helpers";
 import { isLocalSupabaseUrl, resolveNextEnv } from "./env-guard";
 
 // Защищённую cookie поиска отправляет браузер в контексте самой страницы.
@@ -17,8 +17,7 @@ test.beforeEach(() => {
 test("телефон — закрытый поиск, период, CSV и возврат из карточки без потери фильтров", async ({ page }) => {
   const id = crypto.randomUUID();
   const email = `inbox-${id}@example.com`;
-  const db = anonClient();
-  const { error } = await db.from("inquiries").insert([
+  const { error } = await intakeFixtureClient().from("inquiries").insert([
     { id, customer_name: "Тест входящих", email, type: "question", message_ru: "Я".repeat(2500) },
     { customer_name: "Другая запись", id: crypto.randomUUID(), email: "other-" + id + "@example.com", type: "question" },
   ]);
@@ -77,7 +76,7 @@ test("корзина из двух предметов — редактор, ре
   if (error || items?.length !== 2) throw new Error("Не удалось создать предметы");
   const ids = items.map((i) => i.id);
   try {
-    const inserted = await anonClient().from("inquiries").insert({
+    const inserted = await intakeFixtureClient().from("inquiries").insert({
       id, type: "reserve", customer_name: "Корзина E2E", phone: "+70000000000", source: "cart",
       items_snapshot: items.map((i, index) => ({
         ...(index ? { item_id: i.id } : {}), slug: i.slug, title: i.title_ru, price: null,
@@ -146,7 +145,7 @@ test("менеджер ведёт каталог и заявки, обе выг�
 
 test("выбранная заявка остаётся открытой после выхода из фильтра, текст заметки не теряется", async ({ page }) => {
   const id = crypto.randomUUID();
-  const inserted = await anonClient().from("inquiries").insert({
+  const inserted = await intakeFixtureClient().from("inquiries").insert({
     id, type: "question", customer_name: "Тест открытой заявки", phone: "+70000000000",
   });
   expect(inserted.error).toBeNull();
@@ -172,7 +171,7 @@ test("CRM: из подбора в интересанты, напоминание
   const name = "CRM " + Date.now();
   const email = "test-" + Date.now() + "@reliqua.test";
   const id = crypto.randomUUID();
-  const { error } = await anonClient().from("inquiries").insert({
+  const { error } = await intakeFixtureClient().from("inquiries").insert({
     id, type: "sourcing", customer_name: name, email, message_ru: "Ищу чашку",
   });
   expect(error).toBeNull();

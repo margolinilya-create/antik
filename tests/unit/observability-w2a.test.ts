@@ -40,10 +40,11 @@ describe("onRequestError — шаблон маршрута вместо адре
 
   it("пишет шаблон маршрута, не путь с id", async () => {
     const { onRequestError } = await import("@/instrumentation");
-    await onRequestError(new Error("boom"), { path: "/admin/items/90000000-0000-4000-8000-000000000001/edit?x=1", method: "GET", headers: {} }, ctx as never);
+    await onRequestError(new Error("private@example.test"), { path: "/admin/items/90000000-0000-4000-8000-000000000001/edit?x=1", method: "GET", headers: {} }, ctx as never);
     expect(logError).toHaveBeenCalledTimes(1);
     expect(logError.mock.calls[0][1]).toEqual({ route: "/(admin)/admin/items/[id]/edit", routeType: "render", method: "GET" });
     expect(JSON.stringify(logError.mock.calls)).not.toContain("90000000");
+    expect(JSON.stringify(logError.mock.calls)).not.toContain("private@example.test");
   });
 
   it("QueryError уже записан запросом — второй записи нет", async () => {

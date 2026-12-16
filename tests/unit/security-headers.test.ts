@@ -33,7 +33,7 @@ describe("next.config headers() — заголовки безопасности"
     },
   );
 
-  it.each(["/admin", "/admin/inquiries", "/admin/items/1/edit", "/login"])(
+  it.each(["/admin", "/admin/inquiries", "/admin/items/1/edit", "/login", "/login/verify"])(
     "%s — во фрейме не открывается",
     async (path) => {
       const h = headersFor(await rules(), path);
@@ -50,6 +50,30 @@ describe("next.config headers() — заголовки безопасности"
       expect(h["Content-Security-Policy"]).toBeUndefined();
     },
   );
+
+  it.each(["/", "/login/verify", "/admin/security"])("локальные отчёты CSP для %s", async (path) => {
+    const headers = headersFor(await rules(), path);
+    expect(headers["Content-Security-Policy-Report-Only"]).toContain("report-uri /api/csp-report");
+    expect(headers["Referrer-Policy"]).toBe("strict-origin-when-cross-origin");
+  });
+
+  it("отчёт CSP не записывает адрес и содержимое запроса", async () => {
+    const { POST } = await import("@/app/api/csp-report/route");
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const body = "private@example.test";
+      const post = (type: string) => POST(new Request("https://example.test/api/csp-report", {
+        method: "POST", headers: { "Content-Type": type }, body,
+      }));
+      expect((await post("text/plain")).status).toBe(415);
+      expect((await post("application/csp-report")).status).toBe(204);
+      expect((await post("application/csp-report")).status).toBe(204);
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(JSON.stringify(warn.mock.calls)).not.toContain(body);
+    } finally {
+      warn.mockRestore();
+    }
+  });
 
   it("noindex для копий на *.vercel.app сохранён", async () => {
     const noindex = (await rules("https://reliqua.ru")).find((r) => r.has);

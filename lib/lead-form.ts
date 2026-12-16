@@ -57,8 +57,7 @@ export function isLeadField(v: unknown): v is LeadField {
 
 /** Согласие на обработку ПДн (152-ФЗ): флажок формы шлёт `consent=1`. */
 export function hasConsent(formData: FormData): boolean {
-  const v = formData.get("consent");
-  return v === "1" || v === "on" || v === "true";
+  return formData.get("consent") === "1";
 }
 
 /** Введённое в форму — только известные поля, строки не длиннее `ECHO_MAX`. Ловушка для ботов не возвращается. */
