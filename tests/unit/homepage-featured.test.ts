@@ -5,6 +5,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import type { ItemDetail, ItemImage, ItemListRow } from "@/types/database";
 
 const queries = vi.hoisted(() => ({ items: vi.fn(), featured: vi.fn() }));
+vi.mock("@/lib/queries/showcase", () => ({
+  showcaseCovers: async () => [{ category_slug: null, item_slug: featuredSlug, caption_ru: "Подпись" }],
+}));
 vi.mock("@/lib/queries/items", () => ({ searchItems: queries.items, getItemBySlug: queries.featured }));
 vi.mock("@/lib/queries/content", () => ({ listTestimonials: async () => [], listFeaturedJournalPosts: async () => [] }));
 vi.mock("@/lib/queries/taxonomy", () => ({ listVisibleCategories: async () => [] }));
@@ -62,6 +65,14 @@ describe("главная: осознанный выбор предмета в ф
     const action = [...featured!.querySelectorAll<HTMLAnchorElement>("a")].find((link) => link.textContent?.includes("Рассмотреть предмет"));
     expect(action?.getAttribute("href")).toBe(`/item/${featuredSlug}`);
     expect(arrivals).toEqual(arrivalSlugs.filter((slug) => slug !== featuredSlug).slice(0, 6).map((slug) => `/item/${slug}`));
+  });
+
+  it("не объявляет каталог пустым, когда на витрине один предмет", async () => {
+    queries.items.mockResolvedValue({ items: [arrival(featuredSlug)], total: 1 });
+    const markup = renderToStaticMarkup(await HomePage());
+    expect(markup).toContain("Подпись");
+    expect(markup).not.toContain("Каталог пока пуст");
+    expect(markup).not.toContain("catalog-arrivals");
   });
 
   it.each([

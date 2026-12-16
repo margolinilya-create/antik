@@ -283,9 +283,10 @@ export function ItemForm({
             </div>
             {onRequest && base?.price != null && <p className="editor-note">После сохранения прежняя цена будет удалена.</p>}
             <label className="editor-switch">
-              На главной странице
+              Вверху списка выбора для витрины
               <input type="checkbox" name="is_featured" defaultChecked={base?.is_featured} />
             </label>
+            <Link href="/admin/showcase" className="editor-inquiries">Настроить витрину <ArrowRight size={15} aria-hidden /></Link>
             <div className="editor-completion">
               <strong>Заполнено {6 - missing.length - Number(needsPhoto)} из 6 пунктов</strong>
               {missing.length > 0 ? (

@@ -57,6 +57,7 @@ export type ConditionGrade =
   | "as_is";
 
 export interface ItemImage {
+  id?: string;
   storage_path: string;
   alt_ru: string | null;
   width: number | null;

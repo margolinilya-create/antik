@@ -6,18 +6,18 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-radius: 7px;
-  background: #f6f6f1;
+  background: #faf8f6;
   padding: 18px 0;
 }
-.admin-metrics a { display: grid; align-content: center; gap: 4px; padding: 0 28px; min-height: 70px; color: #505f56; font-size: .875rem; font-weight: 535; }
-.admin-metrics a + a { border-left: 1px solid #dadfd6; }
-.admin-metrics strong { color: #213b31; font-size: 2.0625rem; font-weight: 545; line-height: 1.24; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.admin-metrics a { display: grid; align-content: center; gap: 4px; padding: 0 28px; min-height: 70px; color: #65585b; font-size: .875rem; font-weight: 535; }
+.admin-metrics a + a { border-left: 1px solid #ded5d2; }
+.admin-metrics strong { color: #2a1c20; font-size: 2.0625rem; font-weight: 545; line-height: 1.24; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .admin-overview-columns { display: grid; grid-template-columns: minmax(0,1.58fr) minmax(0,1fr); gap: clamp(32px, 4vw, 66px); margin: 18px 0 21px; }
 .admin-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; min-height: 66px; padding: 12px 0; }
 .admin-section-heading h2 { font-size: 1.125rem; line-height: 1.33; font-weight: 685; letter-spacing: -.025em; }
-.admin-section-heading a { display: inline-flex; gap: .28em; align-items: center; font-size: .84rem; color: var(--admin-green); font-weight: 640; min-height: 34px; }
+.admin-section-heading a { display: inline-flex; gap: .28em; align-items: center; font-size: .84rem; color: var(--admin-accent); font-weight: 640; min-height: 34px; }
 .admin-section-heading svg { height: 15px; width: 15px; margin-left: 3px; stroke-width: 1.5; }
-.admin-task, .admin-recent { min-height: 70px; padding: 7px 0; border-top: 1px solid #ebede7; align-items: center; }
+.admin-task, .admin-recent { min-height: 70px; padding: 7px 0; border-top: 1px solid #ede6e3; align-items: center; }
 .admin-task { display: flex; justify-content: space-between; gap: 9px; font-size: .905rem; font-weight: 525; }
 .admin-task strong { font-size: 1rem; font-weight: 625; font-variant-numeric: tabular-nums; }
 .admin-recent {
@@ -25,14 +25,14 @@
   grid-template-columns: 54px minmax(0, 1fr) 100px 64px;
   gap: 13px;
 }
-.admin-thumb { display: grid; position: relative; place-items: center; width: 100%; color: #667568; }
+.admin-thumb { display: grid; position: relative; place-items: center; width: 100%; color: #65585b; }
 .admin-thumb img { mix-blend-mode: multiply; }
 .admin-recent .admin-thumb { height: 54px; }
 .admin-recent-name strong { font-size: .925rem; font-weight: 635; overflow-wrap: anywhere; }
 .admin-recent-name small, .admin-shelf small { color: var(--admin-muted); display: block; font-size: .8rem; margin-top: 2px; }
 .admin-recent time { font-size: .8rem; font-variant-numeric: tabular-nums; color: var(--admin-muted); text-align: right; }
 .admin-state { display: inline-flex; gap: 7px; align-items: center; font-size: .79rem; font-weight: 595; }
-.admin-shell :is(.admin-state, .admin-item-status) { --dot: #899288; color: #556259; }
+.admin-shell :is(.admin-state, .admin-item-status) { --dot: #89787d; color: #65585b; }
 .admin-shell :is(.admin-state, .admin-item-status):is([data-state="new"],[data-state="in_stock"],[data-state="won"]) { --dot: #37765b; color: #245942; }
 .admin-shell :is(.admin-state, .admin-item-status):is([data-state="in_progress"],[data-state="reserved"]) { --dot: #b18138; color: #7a541e; }
 .admin-state::before, .admin-item-status::before { content: ""; flex: none; width: 6px; height: 6px; background: var(--dot); border-radius: 100%; }
@@ -44,7 +44,7 @@
 .admin-shelf small { overflow-wrap: anywhere; }
 .admin-totals { margin-top: 24px; border-top: 1px solid var(--admin-line); display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: .8rem; color: var(--admin-muted); }
 .admin-totals a { padding-block: 14px; }
-.admin-overview :where(.admin-metrics a,.admin-task,.admin-recent):hover { background: #f0f3ed; }
+.admin-overview :where(.admin-metrics a,.admin-task,.admin-recent):hover { background: #f6f0ee; }
 .admin-overview :where(.admin-section-heading a, .admin-shelf a strong, .admin-totals a):hover { text-decoration: underline; text-underline-offset: .2em; }
 @media (min-width: 960px) and (max-width: 1150px) {
   .admin-recent { grid-template-columns: 46px minmax(0,1fr) 75px 54px; gap: 9px; }
@@ -78,7 +78,7 @@
   .admin-totals { gap: 12px; }
 }
 
-.admin-recent .inquiry-symbol svg { color: var(--admin-green); stroke-width: 1.65; }
+.admin-recent .inquiry-symbol svg { color: var(--admin-accent); stroke-width: 1.65; }
 .inquiry-number { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .admin-recent-name { min-width: 0; overflow-wrap: anywhere; }
 .admin-recent-name small { line-height: 1.36; }

@@ -1,7 +1,7 @@
 .item-editor {
-  --field-line: #dce0d8;
-  --editor-muted: #536157;
-  --editor-paper: #f7f7f4;
+  --field-line: #ded5d2;
+  --editor-muted: #65585b;
+  --editor-paper: #faf8f6;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -9,7 +9,7 @@
   padding-bottom: 48px;
   font-size: 14px;
   overflow-wrap: anywhere;
-  accent-color: var(--admin-green);
+  accent-color: var(--admin-accent);
 }
 .item-editor :where(fieldset, .editor-main, .editor-field, .editor-input) { min-width: 0 }
 .item-editor :where(input, textarea, select, button, [tabindex]) { scroll-margin-block: 96px }
@@ -29,7 +29,7 @@
   font-size: 33px;
   line-height: 1.16;
   letter-spacing: -.025em;
-  color: #1c362b;
+  color: #2a1c20;
 }
 .item-editor .editor-link {
   display: inline-flex;
@@ -38,7 +38,7 @@
   min-height: 40px;
   font-size: 13.5px;
   font-weight: 600;
-  color: var(--admin-green);
+  color: var(--admin-accent);
   cursor: pointer;
 }
 .item-editor .editor-link:hover, .editor-inquiries:hover { text-decoration: underline; text-underline-offset: 3px }
@@ -73,12 +73,12 @@
   width: 58px;
   height: 55px;
   flex: none;
-  color: var(--admin-green);
+  color: var(--admin-accent);
   overflow: hidden;
   outline-offset: -3px;
 }
-.editor-thumbs button[aria-pressed=true] { border-color: var(--admin-green) }
-.editor-thumbs button:last-child { border-style: dashed; border-color: #b6c1b4 }
+.editor-thumbs button[aria-pressed=true] { border-color: var(--admin-accent) }
+.editor-thumbs button:last-child { border-style: dashed; border-color: #bbaeb0 }
 .editor-thumbs button span { position: absolute; right: 2px; top: 0; color: #ae2215; background: white; font-weight: bold; padding: 0 4px }
 .editor-image, .editor-empty-photo {
   position: relative;
@@ -101,7 +101,7 @@
 }
 .editor-image > span:first-of-type { top: 11px; left: 10px }
 .editor-image > span:last-of-type { bottom: 10px; right: 10px }
-.editor-image > button { min-height: 38px; justify-content: center; color: var(--admin-green); font-weight: 580 }
+.editor-image > button { min-height: 38px; justify-content: center; color: var(--admin-accent); font-weight: 580 }
 .editor-image > button:first-of-type { top: 7px; right: 9px; min-width: 38px }
 .editor-image > button:last-of-type { bottom: 5px; left: 10px }
 .editor-image > button:hover { background: white }
@@ -127,9 +127,9 @@
   margin-top: 30px;
 }
 .editor-tabs button { font-size: 14px; color: var(--editor-muted); font-weight: 530; min-height: 48px; margin-bottom: -1px; border-bottom: 2px solid transparent }
-.editor-tabs [aria-selected=true] { border-bottom-color: var(--admin-green); color: var(--admin-green); font-weight: 680 }
+.editor-tabs [aria-selected=true] { border-bottom-color: var(--admin-accent); color: var(--admin-accent); font-weight: 680 }
 .editor-tabs span + span { display: none }
-.editor-field, .editor-checks, .editor-alt, .editor-price { display: block; margin-top: 20px; font-size: 13px; color: #3e4d44; font-weight: 600 }
+.editor-field, .editor-checks, .editor-alt, .editor-price { display: block; margin-top: 20px; font-size: 13px; color: #46373c; font-weight: 600 }
 .editor-field label, .editor-alt label { display: block }
 .item-editor .editor-input {
   margin-top: 6px;
@@ -140,20 +140,20 @@
   border-radius: 6px;
   padding: 9px 13px;
   min-height: 42px;
-  color: #23332b;
+  color: #2a1c20;
   font-size: 14px;
   font-weight: 495;
   line-height: 1.55;
 }
 .item-editor textarea.editor-input { resize: vertical; min-height: 94px; line-height: 1.65 }
-.item-editor .editor-input:focus { border-color: var(--admin-green) }
+.item-editor .editor-input:focus { border-color: var(--admin-accent) }
 .item-editor .editor-input[aria-invalid=true] { border-color: #b52517 }
 .item-editor .editor-input.border-green-400 { border-color: #388054 }
 .editor-pair, .editor-dimensions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px }
 .editor-dimensions { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 .editor-checks > div { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 6px }
 .editor-checks label { display: inline-flex; gap: 8px; align-items: center; padding: 8px 12px; border: 1px solid var(--field-line); border-radius: 6px; font-weight: 500; cursor: pointer }
-.editor-checks label:has(:checked) { background: #eaf0e9; color: var(--admin-green) }
+.editor-checks label:has(:checked) { background: #f5e9ed; color: var(--admin-accent) }
 .editor-checks input, .editor-image-tools input { flex-shrink: 0; width: 16px; height: 16px }
 .editor-note, .editor-error, .editor-alert { font-size: 13px; line-height: 1.55; margin: 8px 0; color: var(--editor-muted); font-weight: 490 }
 .editor-error, .editor-alert { color: #a42316 }
@@ -167,29 +167,29 @@
 .editor-marks > div:last-of-type { flex-wrap: wrap }
 .editor-publication { border-left: 1px solid var(--admin-line); padding-left: clamp(18px, 2.3vw, 33px) }
 .editor-publication > .editor-field { margin-top: 14px }
-.editor-publication select[data-status=in_stock] { color: var(--admin-green) }
-.editor-price > div { display: flex; align-items: stretch; padding: 3px; margin-top: 6px; background: #f4f4f0; border-radius: 6px; border: 1px solid #ebede8 }
+.editor-publication select[data-status=in_stock] { color: var(--admin-success) }
+.editor-price > div { display: flex; align-items: stretch; padding: 3px; margin-top: 6px; background: #f6f0ee; border-radius: 6px; border: 1px solid #ede6e3 }
 .editor-price label { position: relative; flex: 1; display: grid; place-items: center; min-height: 36px; border: 1px solid transparent; border-radius: 4px; font-weight: 530; color: var(--editor-muted); cursor: pointer }
-.editor-price label:has(:checked) { background: white; border-color: #e1e4dc; color: var(--admin-green); font-weight: 650 }
-.editor-price label:focus-within { outline: 2px solid var(--admin-green) }
+.editor-price label:has(:checked) { background: white; border-color: #ded5d2; color: var(--admin-accent); font-weight: 650 }
+.editor-price label:focus-within { outline: 2px solid var(--admin-accent) }
 .editor-switch { display: flex; align-items: center; justify-content: space-between; min-height: 46px; gap: 10px; margin: 12px 0 22px; cursor: pointer }
 .editor-switch input {
   appearance: none;
   width: 35px;
   height: 21px;
   border-radius: 12px;
-  background: #bbc5bc;
+  background: #bbaeb0;
   padding: 3px;
   cursor: pointer;
   flex-shrink: 0;
 }
-.editor-switch input::before { content: ""; display: block; border-radius: 50%; width: 15px; height: 15px; background: white; box-shadow: 0 1px 3px #18352733 }
-.editor-switch input:checked { background: var(--admin-green) }
+.editor-switch input::before { content: ""; display: block; border-radius: 50%; width: 15px; height: 15px; background: white; box-shadow: 0 1px 3px #2a1c2033 }
+.editor-switch input:checked { background: var(--admin-accent) }
 .editor-switch input:checked::before { transform: translateX(14px) }
 .editor-completion, .editor-inquiries { border-top: 1px solid var(--admin-line); padding: 24px 0; font-size: 15px }
 .editor-completion strong { display: block; margin-bottom: 6px; font-weight: 635 }
 .editor-completion .editor-link, .editor-inquiries { display: flex; width: 100%; align-items: center; justify-content: space-between; text-align: left }
-.editor-inquiries { font-weight: 610; color: var(--admin-green) }
+.editor-inquiries { font-weight: 610; color: var(--admin-accent) }
 @media (max-width: 1150px) {
   .editor-tabs { gap: 12px; justify-content: space-between }
   .editor-tabs span:first-child { display: none }
@@ -240,6 +240,6 @@
 }
 .editor-status-link { display: none }
 @media (max-width: 959px) {
-  .editor-status-link { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; min-height: 42px; color: var(--admin-green); white-space: nowrap }
+  .editor-status-link { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; min-height: 42px; color: var(--admin-accent); white-space: nowrap }
   .editor-status-link::before { content: ""; height: 5px; width: 5px; border-radius: 50%; background: currentColor }
 }

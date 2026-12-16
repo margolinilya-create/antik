@@ -4,42 +4,18 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { formatItemCount } from "@/lib/format";
 import { sectionCount } from "@/lib/format/collection";
 import { imageUrl } from "@/lib/supabase/storage";
-import { searchItems } from "@/lib/queries/items";
-import { bestEffort } from "@/lib/queries/result";
+import { showcaseCovers } from "@/lib/queries/showcase";
 import type { SearchResult } from "@/types/database";
 import { CatalogSearch } from "./CatalogSearch";
 
 type Category = { slug: string; name_ru: string };
-const highlights = ["zhivopis", "farfor", "steklo", "skulptura", "serebro-i-metally"];
-const coverSlugs: Record<string, string> = {
-  farfor: "dama-i-kavaler-volkstedt",
-  steklo: "biches-lalique",
-};
 
-export async function collectionSections(categories: Category[], result: SearchResult, compact = false) {
-  // Приоритет у четырёх разделов витрины. Остальные идут в порядке из админки.
-  const rank = (c: Category) => {
-    const index = highlights.indexOf(c.slug);
-    return index === -1 ? highlights.length : index;
-  };
-  const ordered = [...categories].sort((a, b) => rank(a) - rank(b));
-  return Promise.all(ordered.map(async (category, i) => {
-    const count = result.facets.categories.find((f) => f.slug === category.slug)?.count ?? 0;
-    const choice = coverSlugs[category.slug];
-    const inStock = (item: SearchResult["items"][number]) =>
-      item.category === category.name_ru && item.status === "in_stock" && item.image;
-    const available = result.items.filter(inStock);
-    const preferred = available.find((item) => item.slug === choice);
-    let cover = preferred?.image ?? available[0]?.image ?? null;
-    if ((compact || i < 4) && count > 0 && (!cover || (choice && !preferred))) {
-      // Снятый с продажи предмет заменяем доступным из того же раздела.
-      cover = await bestEffort(async () => {
-        const { items } = await searchItems({ category: category.slug, limit: choice ? 24 : 6, sort: "newest" });
-        return items.find((item) => item.slug === choice && inStock(item))?.image
-          ?? items.find(inStock)?.image ?? items.find((item) => item.image)?.image ?? null;
-      }, cover);
-    }
-    return { ...category, count, cover };
+export async function collectionSections(categories: Category[], result: SearchResult) {
+  const covers = await showcaseCovers();
+  return categories.map((category) => ({
+    ...category,
+    count: result.facets.categories.find((f) => f.slug === category.slug)?.count ?? 0,
+    cover: covers.find((cover) => cover.category_slug === category.slug),
   }));
 }
 

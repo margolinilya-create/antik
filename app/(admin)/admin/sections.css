@@ -10,14 +10,14 @@
   font-weight: 490;
   line-height: 1.26;
 }
-.admin-workspace > :is(.space-y-5, .space-y-6) :where(h2) { color: #233d33; }
+.admin-workspace > :is(.space-y-5, .space-y-6) :where(h2) { color: #2a1c20; }
 .admin-workspace > :is(.space-y-5, .space-y-6) :where(.bg-stone-900, .bg-stone-800) {
-  background: var(--admin-green);
+  background: var(--admin-accent);
   color: white;
   padding-inline: 16px;
   border-radius: 6px;
 }
-.admin-workspace > :is(.space-y-5, .space-y-6) :where(.bg-stone-900, .bg-stone-800):hover { background: #10392c; }
+.admin-workspace > :is(.space-y-5, .space-y-6) :where(.bg-stone-900, .bg-stone-800):hover { background: #431526; }
 .admin-workspace > :is(.space-y-5, .space-y-6) :where(.border-stone-200, td, th) { border-color: var(--admin-line); }
 .admin-workspace > :is(.space-y-5, .space-y-6) :where(thead, .bg-stone-50) { background: var(--admin-soft); }
 .admin-workspace > :is(.space-y-5, .space-y-6) :where(td, th) { padding-block: 13px; overflow-wrap: normal; }
@@ -51,10 +51,10 @@
 }
 .admin-records th { font-size: .8rem; font-weight: 580; }
 .admin-records tbody tr { border-top: 1px solid var(--admin-line); }
-.admin-records tbody tr:hover { background: #fafbf8; }
-.admin-records td:first-child:not([colspan]) { color: #233d33; font-weight: 620; }
+.admin-records tbody tr:hover { background: #faf8f6; }
+.admin-records td:first-child:not([colspan]) { color: #2a1c20; font-weight: 620; }
 .admin-records td:first-child a { display: inline-block; padding-block: 3px; }
-.admin-records td a { color: var(--admin-green); text-underline-offset: 3px; }
+.admin-records td a { color: var(--admin-accent); text-underline-offset: 3px; }
 .admin-records td a:hover { text-decoration: underline; }
 .admin-records small {
   display: block;
@@ -84,7 +84,7 @@
     display: grid;
     grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
     gap: 10px;
-    color: #233d33;
+    color: #2a1c20;
   }
   .admin-cell-label { display: block; color: var(--admin-muted); font-weight: 450; }
   .admin-records td:not(:first-child) a { display: inline-block; min-width: 32px; min-height: 28px; text-decoration: underline; }
@@ -108,7 +108,7 @@
 @container term (min-width: 29rem) {
   .admin-term-heading input { flex: 1 1 0; min-width: 0; }
 }
-.admin-term-heading a, .admin-group-links a { color: var(--admin-green); text-underline-offset: 3px; }
+.admin-term-heading a, .admin-group-links a { color: var(--admin-accent); text-underline-offset: 3px; }
 .admin-group-links {
   display: flex;
   flex-wrap: wrap;

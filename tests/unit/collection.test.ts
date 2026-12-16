@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { collectionTitle, displayImages, FEATURED_SLUG, sectionCount } from "@/lib/format/collection";
+import { collectionTitle, displayImages, sectionCount } from "@/lib/format/collection";
 
 describe("подача коллекции", () => {
   it("убирает только повтор имени мастера в конце заголовка", () => {
@@ -7,14 +7,15 @@ describe("подача коллекции", () => {
     expect(collectionTitle("Портрет Рене Лалика", "Лалик")).toBe("Портрет Рене Лалика");
     expect(collectionTitle("Lalique", "Lalique")).toBe("Lalique");
   });
-  it("меняет первые два ракурса только в галерее выбранного предмета, не меняя обложку в данных", () => {
+  it("открывает выбранный ракурс и сохраняет порядок остальных фотографий", () => {
     const images = ["side", "top", "detail"].map((storage_path) => ({
-      storage_path, width: null, height: null, blurhash: null, alt_ru: null,
+      id: storage_path, storage_path, width: null, height: null, blurhash: null, alt_ru: null,
     }));
-    expect(displayImages({ slug: FEATURED_SLUG, images })).toEqual([images[1], images[0], images[2]]);
+    expect(displayImages({ images }, "top")).toEqual([images[1], images[0], images[2]]);
+    expect(displayImages({ images }, "detail")).toEqual([images[2], images[0], images[1]]);
     expect(images[0].storage_path).toBe("side");
-    expect(displayImages({ slug: "another", images })).toBe(images);
-    expect(displayImages({ slug: FEATURED_SLUG, images: [] })).toEqual([]);
+    expect(displayImages({ images }, "deleted")).toBe(images);
+    expect(displayImages({ images: [] }, "top")).toEqual([]);
   });
   it.each([[1, "1 раздел", "в 1 разделе"], [3, "3 раздела", "в 3 разделах"], [11, "11 разделов", "в 11 разделах"]] as const)(
     "склоняет число разделов %i", (n, plain, locative) => {

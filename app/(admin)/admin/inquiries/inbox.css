@@ -1,10 +1,10 @@
 .iq-inbox {
-  --iq-muted: #56665c;
-  --iq-border: #dce1da;
+  --iq-muted: #65585b;
+  --iq-border: #ded5d2;
   --iq-height: max(460px, calc(100dvh - 254px));
   display: grid;
   grid-template-columns: clamp(260px, 30.7%, 344px) minmax(0, 1fr);
-  color: #23322c;
+  color: #2a1c20;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -27,10 +27,10 @@
 .iq-tabs { gap: clamp(14px, 2vw, 29px); color: var(--iq-muted); font-weight: 520 }
 .iq-tabs > * { min-height: 46px; gap: 7px; display: inline-flex; align-items: center; position: relative }
 .iq-tabs span { font-size: 12px }
-.iq-tabs > [aria-current], .iq-tabs > [data-current="true"], .iq-note h3 span { color: var(--admin-green); font-weight: 660 }
+.iq-tabs > [aria-current], .iq-tabs > [data-current="true"], .iq-note h3 span { color: var(--admin-accent); font-weight: 660 }
 .iq-tabs > [aria-current]::after, .iq-tabs > [data-current="true"]::after, .iq-note h3 span::after {
   content: ""; height: 2px; position: absolute; bottom: -1px; inset-inline: 0;
-  background: var(--admin-green); border-radius: 2px;
+  background: var(--admin-accent); border-radius: 2px;
 }
 .iq-tabs button, .iq-card .iq-back { display: none }
 .iq-active, .iq-error { padding-bottom: 14px; flex-wrap: wrap; font-size: 13px; overflow-wrap: anywhere }
@@ -38,27 +38,27 @@
 .iq-error, .iq-warning { color: #855221 }
 .iq-inbox button:not(:disabled), .iq-inbox select:not(:disabled) { cursor: pointer }
 .iq-inbox :disabled { opacity: .65 }
-.iq-inbox :focus-visible { outline: 2px solid var(--admin-green); outline-offset: 2px }
+.iq-inbox :focus-visible { outline: 2px solid var(--admin-accent); outline-offset: 2px }
 
 .iq-list { min-width: 0; display: flex; flex-direction: column; border-right: 1px solid var(--admin-line); height: var(--iq-height) }
 .iq-search, .iq-card-top { min-height: 62px; padding: 4px 18px 17px 0; border-bottom: 1px solid var(--admin-line) }
 .iq-search form { flex: 1; min-width: 0; gap: 0; height: 38px; border: 1px solid var(--iq-border); border-radius: 6px }
 .iq-search input { font: inherit; border: 0; min-width: 0; flex: 1; background: transparent; padding: 6px 6px 6px 0 }
 .iq-search input::placeholder, .iq-note textarea::placeholder { opacity: 1; color: var(--iq-muted) }
-.iq-search form:focus-within { outline: 2px solid var(--admin-green); outline-offset: 1px }
+.iq-search form:focus-within { outline: 2px solid var(--admin-accent); outline-offset: 1px }
 .iq-search input:focus-visible { outline: 0 }
 .iq-search button, .iq-search a, .iq-dialog > div button, .iq-public, .iq-contacts button {
   display: inline-grid; place-items: center; width: 38px; height: 38px; color: var(--iq-muted); flex-shrink: 0;
 }
-.iq-rows, .iq-card { min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: #dce3db transparent }
+.iq-rows, .iq-card { min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: #ded5d2 transparent }
 .iq-rows { flex: 1 }
 .iq-rows > a {
   display: grid; align-content: center; grid-template-columns: minmax(0, 1fr) max-content; gap: 2px 6px; min-height: 91px;
   padding: 10px 22px 10px 15px; border-bottom: 1px solid var(--admin-line); font-size: 13.5px;
 }
 .iq-rows > a:focus-visible { outline-offset: -2px }
-.iq-rows > a:hover { background: #f7f8f4 }
-.iq-rows > a[aria-current] { background: #eff3ed; box-shadow: inset 2px 0 var(--admin-green) }
+.iq-rows > a:hover { background: #faf8f6 }
+.iq-rows > a[aria-current] { background: #f5e9ed; box-shadow: inset 2px 0 var(--admin-accent) }
 .iq-rows > a > :is(strong,small,span:not(.iq-dot)) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 .iq-rows strong { font-size: 15px; font-weight: 660 }
 .iq-rows time { font-size: 12px; align-self: center; color: var(--iq-muted) }
@@ -68,7 +68,7 @@
 .iq-rows nav { padding: 14px 0; flex-wrap: wrap }
 .iq-empty { padding: 26px 15px; color: var(--iq-muted) }
 .iq-dialog { width: min(390px, calc(100vw - 28px)); border: 1px solid var(--iq-border); color: inherit; margin: auto; border-radius: 10px; padding: 20px }
-.iq-dialog::backdrop { background: #122a2155 }
+.iq-dialog::backdrop { background: #2a1c2055 }
 .iq-dialog h2 { font-size: 18px; font-weight: 650 }
 .iq-dialog form, .iq-dialog label { display: grid; gap: 8px; min-width: 0 }
 .iq-dialog form { gap: 16px; margin-top: 12px }
@@ -79,7 +79,7 @@
 .iq-card-top { justify-content: space-between; padding-inline: var(--iq-indent) 5px; color: var(--iq-muted); font-size: 13px }
 .iq-card-top time { font-weight: 540 }
 .iq-status { text-align: right }
-.iq-status div { justify-content: end; color: var(--admin-green); white-space: nowrap }
+.iq-status div { justify-content: end; color: var(--admin-success); white-space: nowrap }
 .iq-status [data-status="lost"], .iq-products [data-status]:not([data-status="in_stock"]) { color: var(--iq-muted) }
 .iq-status div::before, .iq-products [data-status]::before { content: ""; display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor }
 .iq-status select { text-align: right; text-align-last: right; font: inherit; font-weight: 550; max-width: 110px }
@@ -88,32 +88,32 @@
   min-height: 117px; padding: 24px 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center;
   column-gap: 12px;
 }
-.iq-person h2 { font: 500 27px/1.26 var(--ff-display); color: #213b31; letter-spacing: -.5px }
+.iq-person h2 { font: 500 27px/1.26 var(--ff-display); color: #2a1c20; letter-spacing: -.5px }
 .iq-contacts { color: var(--iq-muted); margin-top: 3px; grid-column: 1 }
 .iq-contacts > div { gap: 3px }
 .iq-contacts button { width: 28px; height: 28px }
 .iq-contact-links { grid-area: 1 / 2 / span 2 / 3; align-self: center; flex-wrap: wrap; justify-content: end; max-width: 245px }
 .iq-contact-links a, .iq-actions > button:not(.admin-primary), .iq-conflict button {
-  color: var(--admin-green); background: white; border: 1px solid var(--iq-border); border-radius: 6px;
+  color: var(--admin-accent); background: white; border: 1px solid var(--iq-border); border-radius: 6px;
   font-size: 13px; font-weight: 590; min-height: 37px; justify-content: center; padding: 7px 12px;
 }
-.iq-contact-links a:hover, .iq-actions button:not(.admin-primary):hover, .iq-contacts button:hover { background: #eff3ed }
+.iq-contact-links a:hover, .iq-actions button:not(.admin-primary):hover, .iq-contacts button:hover { background: #f5e9ed }
 .iq-message h3, .iq-note h3 { font-weight: 660; font-size: 14.5px }
-.iq-message p { font-size: 15px; line-height: 1.72; max-width: 640px; margin-top: 6px; color: #343e38 }
+.iq-message p { font-size: 15px; line-height: 1.72; max-width: 640px; margin-top: 6px; color: #46373c }
 .iq-snapshot { color: var(--iq-muted); margin-top: 15px; font-size: 13px }
 .iq-snapshot > p { font-weight: 650 }
 .iq-items { margin: 24px 0 13px }
 .iq-items > p { margin-top: 8px; font-size: 13px }
-.iq-products { background: #f7f8f4; padding: 15px 20px 15px 12px; border-radius: 6px; flex-wrap: wrap }
+.iq-products { background: #faf8f6; padding: 15px 20px 15px 12px; border-radius: 6px; flex-wrap: wrap }
 .iq-products ul { flex: 1 1 230px; min-width: 0 }
 .iq-products li { gap: 15px; font-size: 13px; color: var(--iq-muted) }
 .iq-products li + li { margin-top: 12px; border-top: 1px solid var(--admin-line); padding-top: 12px }
 .iq-products li > div { flex: 1; min-width: 0 }
 .iq-products img { width: 82px; height: 82px; object-fit: contain; flex-shrink: 0 }
-.iq-edit { color: #23322c; font-size: 15.5px; font-weight: 650 }
+.iq-edit { color: #2a1c20; font-size: 15.5px; font-weight: 650 }
 .iq-edit svg { display: inline; vertical-align: middle }
 .iq-edit:hover { text-decoration: underline }
-.iq-products [data-status] { color: var(--admin-green); font-weight: 560; font-size: 12.5px; margin-top: 3px }
+.iq-products [data-status] { color: var(--admin-success); font-weight: 560; font-size: 12.5px; margin-top: 3px }
 .iq-products [data-status]::before { margin-right: 6px; vertical-align: middle }
 .iq-actions { margin-left: auto; flex-wrap: wrap }
 .iq-actions button { min-height: 39px; font-size: 13.5px; padding-inline: 15px }
@@ -123,13 +123,13 @@
 .iq-note label { display: block; margin: 19px 0 9px; font-size: 13px; color: var(--iq-muted); font-weight: 630 }
 .iq-note-input { position: relative }
 .iq-note textarea { display: block; font-size: 14px; width: 100%; min-height: 94px; padding: 12px 48px 12px 14px; resize: vertical; background: white; border: 1px solid var(--iq-border); border-radius: 6px }
-.iq-note-input button { position: absolute; right: 10px; bottom: 10px; width: 31px; height: 31px; display: grid; place-items: center; background: #e9efe9; color: var(--admin-green); border-radius: 5px }
-.iq-note-input button:hover { background: var(--admin-green); color: white }
-.iq-note [role="status"] { color: var(--admin-green); font-size: 13px }
-.iq-conflict { padding: 14px; margin-top: 10px; background: #f7f8f4 }
+.iq-note-input button { position: absolute; right: 10px; bottom: 10px; width: 31px; height: 31px; display: grid; place-items: center; background: #f5e9ed; color: var(--admin-accent); border-radius: 5px }
+.iq-note-input button:hover { background: var(--admin-accent); color: white }
+.iq-note [role="status"] { color: var(--admin-success); font-size: 13px }
+.iq-conflict { padding: 14px; margin-top: 10px; background: #faf8f6 }
 .iq-conflict button { margin: 10px 10px 0 0 }
 .iq-source { color: var(--iq-muted); margin-top: 20px; font-size: 12.5px }
-.iq-source strong { color: #394c42; margin-left: 5px; font-weight: 640 }
+.iq-source strong { color: #46373c; margin-left: 5px; font-weight: 640 }
 
 @media (min-width: 960px) and (max-width: 1199px) {
   .iq-filters { gap: 10px }
@@ -157,7 +157,7 @@
   .iq-card:has(.iq-actions) { padding-bottom: calc(116px + env(safe-area-inset-bottom)) }
   .iq-card-top { flex-wrap: wrap; padding: 0 0 12px; font-size: 14px; margin-top: 0; gap: 12px 5px }
   .iq-card .iq-back { display: flex; width: 100%; align-items: center; gap: 14px; font-size: 16px; font-weight: 650;
-    min-height: 62px; color: #23322c; border-bottom: 1px solid var(--admin-line) }
+    min-height: 62px; color: #2a1c20; border-bottom: 1px solid var(--admin-line) }
   .iq-body { padding: 0 }
   .iq-person { display: block; padding-block: 24px 28px }
   .iq-contacts { font-size: 15px }
@@ -186,5 +186,5 @@
 }
 
 .iq-number { font-size: .8rem; color: var(--iq-muted); margin-bottom: 5px; font-variant-numeric: tabular-nums; }
-.iq-interest { display: inline-flex; align-items: center; min-height: 38px; color: var(--admin-green); font-size: .835rem; font-weight: 610; }
+.iq-interest { display: inline-flex; align-items: center; min-height: 38px; color: var(--admin-accent); font-size: .835rem; font-weight: 610; }
 .iq-interest:hover { text-decoration: underline; text-underline-offset: 3px; }

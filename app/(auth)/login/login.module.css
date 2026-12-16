@@ -1,12 +1,12 @@
 .page {
-  --green: #194c3c;
+  --accent: #602438;
   --gutter: clamp(24px, 4vw, 72px);
   display: grid;
   min-height: 100dvh;
   grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
   grid-template-rows: auto 1fr;
-  background: #fafaf7;
-  color: #1a3e34;
+  background: #faf8f6;
+  color: #602438;
 }
 
 .header {
@@ -38,20 +38,20 @@
   line-height: 1.16;
 }
 
-.panel form { color: #212c27; }
+.panel form { color: #2a1c20; }
 
 .input {
   width: 100%;
   min-height: 50px;
   padding: 10px 14px;
-  border: 1px solid #919c94;
+  border: 1px solid #89787d;
   border-radius: 6px;
   background: white;
   font-size: 1rem;
 }
 
 .input[name="password"] { padding-right: 52px; }
-.input:focus { outline: 2px solid var(--green); outline-offset: -1px; }
+.input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 .page :is(a, button):focus-visible { outline: 2px solid #86602b; outline-offset: 3px; }
 
 .reveal {
@@ -61,24 +61,24 @@
   place-items: center;
   width: 44px;
   border-radius: 4px;
-  color: #59645d;
+  color: #65585b;
   cursor: pointer;
 }
 
-.reveal:hover { color: var(--green); background: #f0f3ef; }
+.reveal:hover { color: var(--accent); background: #f6f0ee; }
 
 .submit {
   min-height: 52px;
   margin-top: 8px;
   border-radius: 6px;
-  background: var(--green);
+  background: var(--accent);
   color: white;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
 }
 
-.submit:hover { background: #12392e; }
+.submit:hover { background: #431526; }
 .submit:disabled { opacity: .7; cursor: wait; }
 
 .art {
@@ -102,7 +102,7 @@
   flex-wrap: wrap;
   gap: 2px 12px;
   padding-block: 14px 18px;
-  color: #59645d;
+  color: #65585b;
   font-size: .75rem;
   font-weight: 500;
 }

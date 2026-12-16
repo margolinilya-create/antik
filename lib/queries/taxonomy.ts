@@ -75,7 +75,7 @@ export const listVisibleCategories = cache(async (): Promise<TaxonomyLink[]> => 
     .from("categories")
     .select("slug, name_ru")
     .eq("is_visible", true)
-    .order("sort_order");
+    .order("sort_order").order("slug");
   return must("categories.visible", result) as TaxonomyLink[];
 });
 

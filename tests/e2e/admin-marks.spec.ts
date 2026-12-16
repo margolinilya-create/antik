@@ -49,6 +49,8 @@ async function setFactoryStatus(page: Page, factoryId: string, status: "Опуб
 }
 
 test("справочник марок: фабрика, источник, марка, публикация, клеймо предмета, черновик — 404", async ({ page, request }) => {
+  // В этот сценарий входят ожидание регенерации страницы и удаление тестовых данных.
+  test.setTimeout(60_000);
   const factory = await pickFactory();
   const item = await pickItem();
   page.on("dialog", (d) => d.accept());

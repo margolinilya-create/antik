@@ -239,7 +239,7 @@ export function ImageUploader({ itemId, images, onDirty }: {
             </div>
             <div className="editor-image">
               <Image src={imageUrl(current.storage_path)} alt={current.alt_ru ?? ""} fill sizes="(max-width: 959px) 90vw, 55vw" className="object-contain" />
-              {index === 0 && <span>Обложка</span>}
+              {index === 0 && <span>Обложка каталога</span>}
               <button type="button" aria-label="Увеличить фото" onClick={() => dialog.current?.showModal()}>
                 <Expand size={18} aria-hidden />
               </button>
@@ -254,7 +254,7 @@ export function ImageUploader({ itemId, images, onDirty }: {
             <button type="button" className="editor-link" aria-label="Закрыть фото" onClick={() => dialog.current?.close()}><X size={24} aria-hidden /></button>
           </dialog>
           <div id="image-tools" hidden={!expanded}>
-            <p className="editor-note">Обложка — первое фото. Изменения фотографий сохраняются отдельно. Описание сохраняется при выходе из поля.</p>
+            <p className="editor-note">Первое фото служит обложкой каталога. Изменения фотографий сохраняются отдельно. Описание сохраняется при выходе из поля.</p>
             {images.map((img, i) => (
               <div key={img.id} hidden={index !== i}>
                 <AltField id={img.id} alt={img.alt_ru} n={i + 1} onChange={editAlt} />
@@ -293,7 +293,7 @@ export function ImageUploader({ itemId, images, onDirty }: {
       ) : (
         <button type="button" disabled={busy} className="editor-empty-photo" onClick={() => fileInput.current?.click()}>
           <ImagePlus size={26} strokeWidth={1.5} aria-hidden />
-          Обложка — первое фото. Выберите один или несколько снимков до 25 МБ каждый.
+          Первое фото служит обложкой каталога. Выберите один или несколько снимков до 25 МБ каждый.
         </button>
       )}
       {progress && <p role="status" className="editor-note">Загрузка… {progress}</p>}

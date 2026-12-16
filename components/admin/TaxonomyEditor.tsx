@@ -147,7 +147,7 @@ function TermRow({
                   checked={visible}
                   onChange={(e) => setVisible(e.target.checked)}
                 />
-                Показывать на витрине (главная, подвал)
+                Показывать на витрине (главная, разделы коллекции, подвал)
               </label>
             )}
             <label className="space-y-0.5">

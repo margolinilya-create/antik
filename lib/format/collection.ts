@@ -1,6 +1,6 @@
 import type { ItemDetail } from "@/types/database";
 
-export const FEATURED_SLUG = "marguerites-lalique";
+export const BOWL_SLUG = "marguerites-lalique";
 
 // When the maker has its own line, suppress only an exact trailing attribution.
 export function collectionTitle(title: string, maker?: string | null) {
@@ -10,14 +10,14 @@ export function collectionTitle(title: string, maker?: string | null) {
 
 export function displayTitle(item: ItemDetail) {
   const title = collectionTitle(item.title_ru, item.maker?.name_ru);
-  return item.slug === FEATURED_SLUG && title.startsWith("«") ? `Чаша ${title}` : title;
+  return item.slug === BOWL_SLUG && title.startsWith("«") ? `Чаша ${title}` : title;
 }
 
-// У «Marguerites» вид сверху — второй ракурс. Обложку каталога и порядок в БД сохраняем.
-export function displayImages({ slug, images }: Pick<ItemDetail, "slug" | "images">) {
-  if (slug !== FEATURED_SLUG || images.length < 2) return images;
-  const [cover, overhead, ...rest] = images;
-  return [overhead, cover, ...rest];
+// Меняем только первый ракурс галереи. Фотографии каталога, корзины и OG остаются на месте.
+export function displayImages({ images }: Pick<ItemDetail, "images">, imageId?: string | null) {
+  const index = imageId ? images.findIndex((image) => image.id === imageId) : -1;
+  if (index <= 0) return images;
+  return [images[index], ...images.slice(0, index), ...images.slice(index + 1)];
 }
 
 export function sectionCount(n: number, locative = false) {

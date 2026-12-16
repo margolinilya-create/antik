@@ -5,9 +5,10 @@ import Image from "next/image";
 import { Sparkles, Landmark, KeyRound, ArrowUpRight } from "lucide-react";
 import { Gallery } from "@/components/item/Gallery";
 import { collectionSections, CollectionSections } from "@/components/catalog/CollectionSections";
-import { displayImages, displayTitle, FEATURED_SLUG } from "@/lib/format/collection";
+import { displayImages, displayTitle } from "@/lib/format/collection";
 import { getItemBySlug, searchItems } from "@/lib/queries/items";
 import { formatDating } from "@/lib/format";
+import { showcaseCovers } from "@/lib/queries/showcase";
 import { bestEffort } from "@/lib/queries/result";
 import { listTestimonials, listFeaturedJournalPosts } from "@/lib/queries/content";
 import { listVisibleCategories } from "@/lib/queries/taxonomy";
@@ -35,36 +36,40 @@ const MARKERS = [
 ];
 
 export default async function HomePage() {
-  const [result, testimonials, posts, categories, makers, featuredCandidate] =
+  const [result, testimonials, posts, categories, makers, covers] =
     await Promise.all([
       searchItems({ limit: 8, sort: "newest" }),
       listTestimonials(3),
       listFeaturedJournalPosts(3),
       listVisibleCategories(),
       listBrands(),
-      bestEffort(() => getItemBySlug(FEATURED_SLUG), null),
+      showcaseCovers(),
     ]);
+  const focus = covers.find((cover) => cover.category_slug === null);
+  const featuredCandidate = focus ? await bestEffort(() => getItemBySlug(focus.item_slug), null) : null;
   const spotlightMakers = makers.filter((m) => m.tagline_ru).slice(0, 3);
   const featured = featuredCandidate?.status === "in_stock" && featuredCandidate.images.length > 0
     ? featuredCandidate : null;
   const arrivals = result.items.filter((item) => item.slug !== featured?.slug).slice(0, 6);
-  const sections = await collectionSections(categories, result, true);
+  const sections = await collectionSections(categories, result);
 
   return (
     <div className="home-page">
       {featured ? (
         <section aria-labelledby="featured-title" className="featured">
-          <Gallery images={displayImages(featured)} title={featured.title_ru} feature />
+          <Gallery images={displayImages(featured, focus?.image_id)} title={featured.title_ru} feature />
           <div className="min-w-0">
             <p className="object-credit">
               {featured.maker?.name_ru && <span>{featured.maker.name_ru}</span>}
               {formatDating(featured) && <span>{formatDating(featured)}</span>}
             </p>
             <h1 id="featured-title" className="font-display text-accent">{displayTitle(featured)}</h1>
-            <p className="featured-caption text-muted">
-              <span className="hidden sm:inline">Лепестки маргариток расходятся от центра чаши. На просвет особенно хорошо виден рельеф сатинированного стекла.</span>
-              <span className="sm:hidden">На просвет виден рельеф маргариток на сатинированном стекле.</span>
-            </p>
+            {focus?.caption_ru && (
+              <p className="featured-caption text-muted">
+                <span className="hidden sm:inline">{focus.caption_ru}</span>
+                <span className="sm:hidden">{focus.mobile_caption_ru || focus.caption_ru}</span>
+              </p>
+            )}
             <div className="featured-actions flex flex-wrap items-center gap-x-5 gap-y-1 lg:gap-x-8">
               <Link href={`/item/${featured.slug}`} className="gallery-primary">Рассмотреть предмет <ArrowUpRight size={17} aria-hidden /></Link>
               <Link href="/catalog" className="gallery-text-link">Весь каталог</Link>
@@ -112,7 +117,7 @@ export default async function HomePage() {
       )}
       {sections.length > 0 && <CollectionSections sections={sections} total={result.total} compact />}
 
-      <section className="catalog-arrivals">
+      {(!featured || arrivals.length > 0) && <section className="catalog-arrivals">
         {/* Заголовок сжимается до самого длинного слова; не хватает и этого (320 px) — ссылка уходит строкой ниже. */}
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <div className="min-w-min grow basis-0">
@@ -139,7 +144,7 @@ export default async function HomePage() {
             Каталог пока пуст.
           </p>
         )}
-      </section>
+      </section>}
 
       <section className="grid gap-px border border-line bg-line sm:grid-cols-2">
         <div className="bg-surface p-7 sm:p-10">

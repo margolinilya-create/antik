@@ -23,6 +23,7 @@ export function useUnsavedItem(unsaved: boolean) {
     }
     function submit(event: Event) {
       if (event.target instanceof HTMLFormElement && event.target.getAttribute("id") !== "item-editor-form" &&
+        !event.target.matches("[data-showcase-form]") &&
         (event.target.role !== "search" || event.target.closest(".iq-search"))) leave(event);
     }
     function unload(event: BeforeUnloadEvent) {

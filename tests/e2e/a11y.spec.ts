@@ -134,6 +134,7 @@ const ADMIN_PAGES: [string, string][] = [
   ["/admin/items", "Предметы"],
   ["item-form", "Редактирование предмета"],
   ["/admin/items/new", "Новый предмет"],
+  ["/admin/showcase", "Витрина"],
   ["/admin/taxonomy", "Справочники"],
   ["/admin/inquiries", "Заявки"],
   ["/admin/journal", "Журнал"],

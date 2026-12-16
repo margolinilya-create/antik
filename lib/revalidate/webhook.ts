@@ -44,6 +44,7 @@ const RULES: Record<string, TableRule> = {
       "/brands",
     ],
   },
+  storefront_slots: { prefix: null, paths: ["/", "/sections", "/(storefront)/item/[slug]"] },
   categories: { prefix: "/category/", paths: STOREFRONT },
   eras: { prefix: "/era/", paths: STOREFRONT },
   // Мастер — и коммерческая страница /maker, и фабрика в справочнике /marki.

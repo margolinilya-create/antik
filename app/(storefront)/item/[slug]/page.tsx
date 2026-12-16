@@ -7,7 +7,8 @@ import { ConditionReport } from "@/components/item/ConditionReport";
 import { itemSpecs } from "@/components/item/item-specs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ArrowLeft } from "lucide-react";
-import { displayImages, displayTitle, FEATURED_SLUG } from "@/lib/format/collection";
+import { openingImage } from "@/lib/queries/showcase";
+import { displayImages, displayTitle, BOWL_SLUG } from "@/lib/format/collection";
 import { Gallery } from "@/components/item/Gallery";
 import { BuyButton } from "@/components/item/BuyButton";
 import { StickyItemCta } from "@/components/item/StickyItemCta";
@@ -73,9 +74,10 @@ export default async function ItemPage({
   const item = await getItemBySlug(slug);
   if (!item) notFound();
 
-  const [related, marks] = await Promise.all([
+  const [related, marks, imageId] = await Promise.all([
     listRelatedItems(item.category?.slug ?? null, item.slug, 4),
     listMarksForItem(item.id),
+    openingImage(item.id),
   ]);
 
   // Compact list-row view of this item for favorites / recently-viewed.
@@ -142,7 +144,7 @@ export default async function ItemPage({
       </nav>
 
       <div className="grid items-start gap-3 md:grid-cols-[1.18fr_1fr] md:gap-[5%] lg:gap-[6.5%]">
-        <Gallery key={item.id} images={displayImages(item)} title={item.title_ru} />
+        <Gallery key={item.id} images={displayImages(item, imageId)} title={item.title_ru} />
         <div className="min-w-0 md:pt-3">
           <div className="flex min-h-8 items-center justify-between gap-3">
             <p className="object-credit">
@@ -154,9 +156,9 @@ export default async function ItemPage({
             {displayTitle(item)}
           </h1>
           {item.subtitle_ru && <p className="mt-3 text-muted">{item.subtitle_ru}</p>}
-          {item.slug === FEATURED_SLUG && !item.subtitle_ru && (
+          {item.slug === BOWL_SLUG && !item.subtitle_ru && (
             <p className="mt-5 hidden text-base leading-relaxed text-muted md:block lg:text-lg">
-              Рельеф из маргариток покрывает всю поверхность чаши.{item.images.length === 6 && " На шестом снимке можно рассмотреть подпись."}
+              Рельеф из маргариток покрывает всю поверхность чаши.
             </p>
           )}
           <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line py-3 md:mt-6 md:py-4">

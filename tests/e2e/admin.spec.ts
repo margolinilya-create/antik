@@ -90,7 +90,7 @@ test("фильтр марок на телефоне сбрасывается, п
 test("телефон 390 px: страница не прокручивается вбок, дополнительные разделы доступны через «Ещё»", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await loginAsOwner(page);
-  for (const path of ["/admin", "/admin/items", "/admin/inquiries"]) {
+  for (const path of ["/admin", "/admin/items", "/admin/inquiries", "/admin/showcase"]) {
     await page.goto(path);
     const nav = page.getByRole("navigation", { name: "Основное меню" });
     await expect(nav).toBeVisible();
@@ -105,7 +105,8 @@ test("телефон 390 px: страница не прокручивается 
   const more = page.getByRole("navigation", { name: "Основное меню" }).getByRole("button", { name: "Ещё", exact: true });
   await more.click();
   const dialog = page.getByRole("dialog", { name: "Все разделы" });
-  await expect(dialog.getByRole("link")).toHaveCount(10);
+  await expect(dialog.getByRole("link")).toHaveCount(11);
+  await expect(dialog.getByRole("link", { name: "Витрина" })).toHaveAttribute("href", "/admin/showcase");
   await expect(dialog.getByRole("link", { name: "Интересанты" })).toHaveAttribute("href", "/admin/interests");
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();

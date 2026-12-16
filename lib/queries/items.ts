@@ -152,7 +152,7 @@ export const getItemBySlug = cache(async (slug: string): Promise<ItemDetail | nu
        maker:makers(slug, name_ru, name_en, show_in_store, reference_status),
        materials:item_materials(materials(slug, name_ru)),
        techniques:item_techniques(techniques(slug, name_ru)),
-       images:item_images(storage_path, alt_ru, width, height, blurhash, blur_data_url, sort_order, is_primary)`,
+       images:item_images(id, storage_path, alt_ru, width, height, blurhash, blur_data_url, sort_order, is_primary)`,
     )
     .eq("slug", slug)
     .maybeSingle();
