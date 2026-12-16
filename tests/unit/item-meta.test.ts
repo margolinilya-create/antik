@@ -18,6 +18,8 @@ function item(over: Partial<ItemMetaInput> = {}): ItemMetaInput {
     seo_title: null,
     seo_description: null,
     status: "in_stock",
+    price: null,
+    price_on_request: true,
     condition: null,
     year_made_text: null,
     length_mm: null,
@@ -133,6 +135,19 @@ describe("itemMetaDescription — фикстуры аудита", () => {
 });
 
 describe("itemMetaDescription — правила", () => {
+  it.each([
+    { price: 76543, price_on_request: false, onRequest: false },
+    { price: 76543, price_on_request: true, onRequest: true },
+    { price: null, price_on_request: false, onRequest: true },
+    { price: null, price_on_request: true, onRequest: true },
+  ])("режим цены совпадает с кнопкой без вывода суммы: %j", ({ price, price_on_request, onRequest }) => {
+    const d = itemMetaDescription(item({ price, price_on_request }));
+    expect(d.includes("цена по запросу")).toBe(onRequest);
+    expect(d).toContain("В наличии в галерее RELIQUA");
+    expect(d.replace(/\s/g, "")).not.toContain("76543");
+    expect(d).not.toMatch(BANNED);
+  });
+
   it("seo_description владельца важнее описания; пробелы нормализуются", () => {
     const d = itemMetaDescription(
       item({ seo_description: "  Своё   описание\nвладельца.  ", description_ru: "x".repeat(300) }),

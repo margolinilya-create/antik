@@ -19,6 +19,8 @@ export type ItemMetaInput = Pick<
   | "seo_title"
   | "seo_description"
   | "status"
+  | "price"
+  | "price_on_request"
   | "condition"
   | "year_made_text"
   | "length_mm"
@@ -158,7 +160,10 @@ function factsDescription(item: ItemMetaInput, shortDescription: string): string
   if (item.condition) parts.push(`Состояние: ${conditionLabel[item.condition].toLowerCase()}.`);
   if (shortDescription) parts.push(sentence(shortDescription));
 
-  const statusLine = STATUS_LINE[item.status];
+  // Как на кнопке карточки. Сумму в метаданные не переносим даже при открытой цене.
+  const statusLine = item.status === "in_stock" && !item.price_on_request && item.price != null
+    ? "В наличии в галерее RELIQUA."
+    : STATUS_LINE[item.status];
   if (statusLine) parts.push(statusLine);
 
   // Добор до 120 — только правдой о галерее: запрос фото и подбор есть на сайте.

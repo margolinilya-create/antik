@@ -531,6 +531,19 @@ test.describe("робот поисковика", () => {
   });
 });
 
+for (const bot of ["Googlebot/2.1", "Google-InspectionTool/1.0"]) {
+  test.describe(bot, () => {
+    test.use({ userAgent: `Mozilla/5.0 (compatible; ${bot})`, javaScriptEnabled: false });
+
+    test("каталог без JavaScript отдаёт canonical и og:url в head", async ({ page }) => {
+      await page.goto("/catalog?sort=newest");
+      const expected = new URL("/catalog", page.url()).href;
+      await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute("href", expected);
+      await expect(page.locator('head meta[property="og:url"]')).toHaveAttribute("content", expected);
+    });
+  });
+}
+
 test("подвал показывает регистрационные данные ИП без заглушек", async ({ page }) => {
   await page.goto("/");
   const footer = page.locator("footer");

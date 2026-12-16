@@ -60,6 +60,27 @@ afterEach(() => {
 });
 
 describe("buildProductJsonLd", () => {
+  it("при пустом описании и открытой цене Product не обещает цену по запросу", async () => {
+    const { buildProductJsonLd } = await loadJsonLd(false);
+    const product = buildProductJsonLd(makeItem({
+      description_ru: null, subtitle_ru: null, category: null, condition: null,
+      materials: [], maker: null, year_made_text: null,
+    }));
+    expect(product.description).toContain("В наличии в галерее RELIQUA.");
+    expect(product.description).not.toMatch(/цена по запросу|85\s?000/i);
+    expect(product).not.toHaveProperty("offers");
+  });
+
+  it("для двух фото HEIC в Product попадают обе ссылки на WebP", async () => {
+    const { buildProductJsonLd } = await loadJsonLd(true);
+    const item = makeItem();
+    const images = ["a.heic", "b.HEIC"].map((file) => ({ ...item.images[0], storage_path: `items/x/${file}` }));
+    expect(buildProductJsonLd({ ...item, images }).image).toEqual([
+      "https://example.test/media/w1200/items/x/a.heic/preview.webp",
+      "https://example.test/media/w1200/items/x/b.HEIC/preview.webp",
+    ]);
+  });
+
   it("Product без Offer, цены, sku и releaseDate — даже если у предмета есть цена", async () => {
     const { buildProductJsonLd: build } = await loadJsonLd(false);
     for (const status of ["in_stock", "reserved", "sold"] as const) {

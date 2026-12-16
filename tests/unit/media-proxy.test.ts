@@ -9,6 +9,10 @@ const FILE = "3b98aa00-0000-4000-8000-000000004720.jpg";
 const PATH = `items/${FOLDER}/${FILE}`;
 const SEGMENTS = ["w640", "items", FOLDER, FILE];
 const UPSTREAM = `${BASE}/storage/v1/render/image/public/item-images/${PATH}?width=640&quality=75&resize=contain`;
+const HEIC_SEGMENTS = ["w640", "items", FOLDER, "photo.heic", "preview.webp"];
+const HEIC_URL = `http://site.test/media/${HEIC_SEGMENTS.join("/")}`;
+// Белый пиксель WebP.
+const WEBP = Buffer.from("UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoBAAEAAUAmJaQAA3AA/vz0AAA=", "base64");
 
 const fetchMock = vi.fn();
 
@@ -43,6 +47,29 @@ afterEach(() => {
 });
 
 describe("serveMedia: запрос в Storage", () => {
+  it.each(["*/*", "image/heic", "image/avif,image/webp,*/*"])("HEIC → публичный render WebP для Accept %s", async (accept) => {
+    const serveMedia = await load();
+    fetchMock.mockResolvedValue(upstream(WEBP));
+    const res = await serveMedia(req(HEIC_URL, { accept, authorization: "Bearer x", cookie: "secret" }), HEIC_SEGMENTS);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe(UPSTREAM.replace(FILE, "photo.heic"));
+    expect(Object.fromEntries(new Headers(init.headers))).toEqual({ accept: "image/webp" });
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("image/webp");
+    expect(Buffer.from(await res.arrayBuffer())).toEqual(WEBP);
+  });
+
+  it.each(["image/heic", "image/webp", "image/jpeg"])("оригинал HEIC под MIME %s не выдаётся и не кешируется", async (type) => {
+    const serveMedia = await load();
+    fetchMock.mockResolvedValue(upstream("\0\0\0\x18ftypheic\0\0\0\0heicmif1", { headers: { "content-type": type } }));
+    const res = await serveMedia(req(HEIC_URL), HEIC_SEGMENTS);
+    expect(res.status).toBe(502);
+    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(res.body).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it("адрес — render endpoint своего Storage из проверенных частей; только Accept", async () => {
     const serveMedia = await load();
     fetchMock.mockResolvedValue(upstream(new Uint8Array([1, 2, 3])));
@@ -145,6 +172,8 @@ describe("serveMedia: ответы", () => {
 describe("serveMedia: без запроса в Storage", () => {
   it.each([
     [["w641", "items", FOLDER, FILE]],
+    [["w640", "items", FOLDER, "photo.heic"]],
+    [["w640", "private", FOLDER, "photo.heic", "preview.webp"]],
     [["w640", "secrets", "a", "b.jpg"]],
     [["w640", "items", "a", "b.svg"]],
     [["w640", "items", "a"]],

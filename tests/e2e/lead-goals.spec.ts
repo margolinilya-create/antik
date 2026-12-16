@@ -3,10 +3,14 @@ import { anonClient, loginAsOwner, OWNER } from "./helpers";
 import { isLocalSupabaseUrl, resolveNextEnv } from "./env-guard";
 
 // Никаких внешних уведомлений. В локальном браузере вместо счётчика только список вызовов.
-const cases = [
+const pilot = [
   { path: "/sell", id: "sell", type: "sell", source: "sell", goal: "lead_sell" },
   { path: "/concierge", id: "src", type: "sourcing", source: "concierge", goal: "lead_sourcing" },
-  { path: "/cart", id: "cart", type: "reserve", source: "cart", goal: "lead_cart" },
+  { id: "cart", type: "reserve", source: "cart", goal: "lead_cart", price: null },
+  { id: "cart", type: "reserve", source: "cart", goal: "lead_cart", price: 25000 },
+] as const;
+const cases = [
+  ...pilot,
   { button: "Предложи свою цену", id: "offer", type: "offer", source: "make_offer", goal: "lead_offer" },
   { button: "Запросить фото / видео", id: "media", type: "question", source: "media_request", goal: "lead_media" },
   { button: "Сообщить, если освободится", id: "waitlist", type: "waitlist", source: "waitlist", goal: "lead_waitlist" },
@@ -14,11 +18,19 @@ const cases = [
   { path: "/catalog", id: "news", type: null, source: "footer", goal: "subscribe" },
 ] as const;
 
-test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+test.describe("390 px", () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  for (const form of cases) checkGoal(form, true);
+});
+
+test.describe("1440 px", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+  for (const form of pilot) checkGoal(form, false);
+});
 
 // Удерживаем первый запрос до повторного касания. Затем пропускаем его на
 // настоящий локальный сервер, чтобы проверить и ответ, и число записей в базе.
-async function submitTwice(page: Page, submit: Locator) {
+async function submitTwice(page: Page, submit: Locator, touch: boolean) {
   const gate = Promise.withResolvers<void>();
   const address = page.url();
   let posts = 0;
@@ -30,20 +42,23 @@ async function submitTwice(page: Page, submit: Locator) {
     await route.continue();
   });
   try {
-    await submit.tap();
+    if (touch) await submit.tap();
+    else await submit.click();
     await expect.poll(() => posts).toBe(1);
     await expect(submit).toBeDisabled();
-    // У обычного tap есть автодожидание доступности кнопки.
-    await submit.tap({ force: true });
+    // Повторное нажатие без ожидания, пока кнопка снова станет доступной.
+    if (touch) await submit.tap({ force: true });
+    else await submit.click({ force: true });
   } finally {
     gate.resolve();
   }
   return () => posts;
 }
 
-for (const form of cases) {
+function checkGoal(form: (typeof cases)[number], touch: boolean) {
+  const scenario = form.id === "cart" ? (form.price == null ? "Запросить стоимость" : "Приобрести") : form.source;
   for (const consent of ["all", "necessary"] as const) {
-    test(`${form.goal} · ${form.source} · ${consent} · одна запись и корректный вызов цели`, async ({ page }) => {
+    test(`${form.goal} · ${scenario} · ${consent} · одна запись и корректный вызов цели`, async ({ page }) => {
       const url = resolveNextEnv("NEXT_PUBLIC_SUPABASE_URL");
       if (!url || !isLocalSupabaseUrl(url) || resolveNextEnv("TELEGRAM_BOT_TOKEN") || resolveNextEnv("TELEGRAM_CHAT_ID")) {
         throw new Error("Проверка заявок допускает только локальный Supabase без Telegram");
@@ -68,15 +83,19 @@ for (const form of cases) {
       let inquiryId: string | undefined;
       try {
         if (form.id === "cart" || "button" in form) {
-          // Отдельный предмет для листа ожидания. Статус других предметов не трогаем.
-          const query = form.id === "waitlist"
-            ? db.from("items").insert({ slug: key, title_ru: "Тест листа ожидания", status: "reserved" }).select("id,slug,updated_at")
-            : db.from("items").select("id,slug,updated_at").eq("status", "in_stock").eq("price_on_request", true).limit(1);
+          // В корзине проверяем оба режима цены независимо от состава тестового каталога.
+          const items = db.from("items");
+          const columns = "id,slug,updated_at";
+          const query = form.id === "cart"
+            ? items.insert({ slug: key, title_ru: "Тест корзины", status: "in_stock", price: form.price, price_on_request: form.price == null }).select(columns)
+            : form.id === "waitlist"
+              ? items.insert({ slug: key, title_ru: "Тест листа ожидания", status: "reserved" }).select(columns)
+              : items.select(columns).eq("status", "in_stock").eq("price_on_request", true).limit(1);
           const { data, error } = await query.single();
           if (error || !data) throw new Error("Нет тестового предмета для " + form.id);
           item = data;
           await page.goto(`/item/${data.slug}`);
-          const button = form.id === "cart" ? "Запросить стоимость" : form.button;
+          const button = form.id === "cart" ? scenario : form.button;
           await page.locator("#item-cta").getByRole("button", { name: button, exact: true }).click();
           if (form.id === "cart") await expect(page).toHaveURL(/\/cart$/);
         } else {
@@ -89,17 +108,36 @@ for (const form of cases) {
         if ("button" in form) await target.locator('[name="phone"]').fill("+70000000000");
         else await target.locator('[name="email"]').fill(email);
         const submit = target.locator('button[type="submit"]');
+        const calls = () => page.evaluate(() => JSON.parse(sessionStorage.getItem("test-goals") ?? "[]"));
         await expect(check).not.toBeChecked();
         await submit.click();
         await expect(check).toBeFocused();
         expect(await check.evaluate((el: HTMLInputElement) => el.validity.valueMissing)).toBe(true);
-        await check.check();
-        const posts = consent === "necessary" ? await submitTwice(page, submit) : undefined;
-        if (!posts) await submit.click();
+        if (form.id === "sell" || form.id === "src" || form.id === "cart") {
+          const expectNoLead = async () => {
+            const { data, error } = await db.from("inquiries").select("id").eq("customer_name", key);
+            expect(error).toBeNull();
+            expect(data).toEqual([]);
+            expect(await calls()).toEqual([]);
+          };
+          await expectNoLead();
+          await check.check();
+          // Невалидный телефон проходит нативную проверку, но отклоняется сервером.
+          const phone = target.locator('[name="phone"]');
+          await phone.fill("+7");
+          await submit.click();
+          await expect(phone).toHaveAttribute("aria-invalid", "true");
+          await expect(target.locator('[name="email"]')).toHaveValue(email);
+          await expect(check).toBeChecked();
+          await expectNoLead();
+          await phone.clear();
+        } else {
+          await check.check();
+        }
+        const posts = await submitTwice(page, submit, touch);
         const confirmation = /Заявка (принята|отправлена)|Предложение отправлено|Запрос отправлен|Сообщим, если|Вы подписаны/;
         await expect(page.getByRole("status").filter({ hasText: confirmation })).toBeFocused();
-        if (posts) expect(posts()).toBe(1);
-        const calls = () => page.evaluate(() => JSON.parse(sessionStorage.getItem("test-goals") ?? "[]"));
+        expect(posts()).toBe(1);
         await expect.poll(calls).toEqual(consent === "all" && counter ? [[counter, "reachGoal", form.goal]] : []);
         if (form.id === "news") {
           const { data, error } = await db.from("subscribers").select("source,consent_at").eq("email", email);
@@ -112,7 +150,7 @@ for (const form of cases) {
           expect(rows).toHaveLength(1);
           inquiryId = rows?.[0].id;
           expect(rows?.[0]).toMatchObject({ type: form.type, source: form.source, consent_at: expect.any(String) });
-          if (form.id === "cart") expect(rows?.[0].items_snapshot).toMatchObject([{ slug: item?.slug }]);
+          if (form.id === "cart") expect(rows?.[0].items_snapshot).toMatchObject([{ slug: item?.slug, price: form.price }]);
           if ("button" in form) expect(rows?.[0].item_id).toBe(item?.id);
           if (form.id === "offer") expect(Number(rows?.[0].offer_amount)).toBe(65000);
         }
@@ -130,7 +168,7 @@ for (const form of cases) {
           }
         }
       } finally {
-        if (form.id === "waitlist" && item) {
+        if ((form.id === "cart" || form.id === "waitlist") && item) {
           const { error } = await db.rpc("set_item_status", {
             p_id: item.id, p_status: "archived", p_expected_updated_at: item.updated_at,
           });

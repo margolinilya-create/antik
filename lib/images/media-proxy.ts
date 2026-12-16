@@ -1,7 +1,7 @@
 import "server-only";
 import { env } from "@/lib/env";
 import { logError } from "@/lib/logger";
-import { MEDIA_QUALITY, parseMediaSegments } from "./media";
+import { isHeicSource, MEDIA_QUALITY, parseMediaSegments } from "./media";
 import { IMAGE_BUCKET } from "./storage-url";
 
 /** Сколько ждём трансформацию от Storage. */
@@ -31,10 +31,21 @@ function badGateway(error: unknown, status: number | null, path: string): Respon
   return new Response(null, { status: 502, headers: NO_STORE });
 }
 
+/** Не кешируем HEIC, даже если Storage ошибочно объявил исходные байты WebP. */
+function hasWebpHeader(body: ArrayBuffer): boolean {
+  const bytes = Buffer.from(body);
+  return (
+    bytes.length >= 20 &&
+    bytes.toString("latin1", 0, 4) === "RIFF" &&
+    bytes.readUInt32LE(4) === bytes.length - 8 &&
+    ["WEBPVP8 ", "WEBPVP8L", "WEBPVP8X"].includes(bytes.toString("latin1", 8, 16))
+  );
+}
+
 /**
  * /media/w<ширина>/<путь> → трансформация из своего Storage (resize=contain — без обрезки, §2.3)
  * с заголовками сайта. Адрес в Storage собирается только из проверенных частей; из запроса
- * пересылается лишь Accept (Storage выбирает WebP или исходный формат).
+ * пересылается лишь Accept. Для HEIC запрашиваем строго WebP даже у роботов без Accept.
  */
 export async function serveMedia(request: Request, segments: readonly string[]): Promise<Response> {
   const url = new URL(request.url);
@@ -56,7 +67,8 @@ export async function serveMedia(request: Request, segments: readonly string[]):
   const upstreamUrl = `${base}/storage/v1/render/image/public/${IMAGE_BUCKET}/${storagePath}?${query}`;
 
   const headers = new Headers();
-  const accept = request.headers.get("accept");
+  const heic = isHeicSource(storagePath);
+  const accept = heic ? "image/webp" : request.headers.get("accept");
   if (accept && accept.length <= MAX_ACCEPT) headers.set("Accept", accept);
 
   let upstream: Response;
@@ -81,9 +93,9 @@ export async function serveMedia(request: Request, segments: readonly string[]):
     return badGateway(new Error(`media: Storage ответил ${status}`), status, storagePath);
   }
   const type = (upstream.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
-  if (!IMAGE_TYPES.has(type)) {
+  if (!IMAGE_TYPES.has(type) || (heic && type !== "image/webp")) {
     await upstream.body?.cancel();
-    return badGateway(new Error("media: Storage отдал не картинку"), status, storagePath);
+    return badGateway(new Error("media: неожиданный формат изображения из Storage"), status, storagePath);
   }
 
   let body: ArrayBuffer;
@@ -95,6 +107,9 @@ export async function serveMedia(request: Request, segments: readonly string[]):
   }
   if (body.byteLength < 1 || body.byteLength > MAX_BYTES) {
     return badGateway(new Error(`media: размер ответа Storage ${body.byteLength} байт`), status, storagePath);
+  }
+  if (heic && !hasWebpHeader(body)) {
+    return badGateway(new Error("media: неверный заголовок WebP"), status, storagePath);
   }
 
   return new Response(body, {

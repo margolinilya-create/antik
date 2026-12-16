@@ -171,6 +171,20 @@ describe("sitemap.xml", () => {
     expect(map.get("https://reliqua.test/item/item-2")?.images).toBeUndefined();
   });
 
+  it("у предмета с двумя HEIC карта сайта содержит WebP обоих ракурсов", async () => {
+    state.respond = (c) => {
+      if (kind(c) !== "items" || rangeFrom(c) !== 0) return { data: [], error: null };
+      const images = ["a.heic", "b.HEIC"].map((file, i) => ({
+        storage_path: `items/${ID}/${file}`, sort_order: i, is_primary: i === 0,
+      }));
+      return { data: [{ slug: "test", updated_at: "2026-12-06T10:00:00Z", images }], error: null };
+    };
+    expect((await byUrl()).get("https://reliqua.test/item/test")?.images).toEqual([
+      `https://reliqua.test/media/w1200/items/${ID}/a.heic/preview.webp`,
+      `https://reliqua.test/media/w1200/items/${ID}/b.HEIC/preview.webp`,
+    ]);
+  });
+
   it("даты: статья — updated_at, иначе published_at; лендинг — самый свежий его предмет; статика — без даты", async () => {
     const map = await byUrl();
     expect(map.get("https://reliqua.test/journal/kak-otlichit")?.lastModified).toEqual(new Date("2026-11-02T10:00:00Z"));

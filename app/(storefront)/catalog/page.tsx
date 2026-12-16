@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { searchCatalog, type SearchFilters } from "@/lib/queries/items";
+import { getMakerBySlug } from "@/lib/queries/makers";
 import { ItemCard } from "@/components/catalog/ItemCard";
 import { FacetSidebar } from "@/components/catalog/FacetSidebar";
 import { CatalogFiltersBar } from "@/components/catalog/CatalogFiltersBar";
@@ -11,7 +12,7 @@ import { buildItemListJsonLd } from "@/lib/seo/jsonld";
 import { formatItemCount } from "@/lib/format";
 import { Pagination } from "@/components/ui/Pagination";
 import { countPages, pageHref, parsePage } from "@/lib/pagination";
-import { CATALOG_PAGE_SIZE, catalogMetadata, isBlank, type CatalogSearchParams } from "@/lib/seo/catalog-meta";
+import { CATALOG_PAGE_SIZE, catalogMetadata, isBlank, noindexCatalogMetadata, type CatalogSearchParams } from "@/lib/seo/catalog-meta";
 
 type SearchParams = Promise<CatalogSearchParams>;
 
@@ -57,8 +58,16 @@ export async function generateMetadata({
   searchParams: SearchParams;
 }): Promise<Metadata> {
   const sp = await searchParams;
-  const { total } = await searchCatalog(JSON.stringify(catalogFilters(sp, parsePage(sp.page))));
-  return catalogMetadata(sp, total);
+  const page = parsePage(sp.page);
+  const { total } = await searchCatalog(JSON.stringify(catalogFilters(sp, page)));
+  const meta = catalogMetadata(sp, total);
+  // search_items находит и справочные фабрики, но /maker для них отвечает 308 или 404.
+  // Запрашиваем профиль только при наличии кандидата на canonical.
+  if (typeof sp.maker === "string" && meta.alternates?.canonical) {
+    const maker = await getMakerBySlug(sp.maker);
+    if (!maker?.show_in_store) return noindexCatalogMetadata(page);
+  }
+  return meta;
 }
 
 export default async function CatalogPage({

@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
+import { HTML_LIMITED_BOT_UA_RE } from "next/dist/shared/lib/router/utils/html-bots";
 import { env } from "./lib/env";
 import { vercelNoindexHeaders } from "./lib/seo/robots";
 import { securityHeaders } from "./lib/security-headers";
 
 const nextConfig: NextConfig = {
+  // Опция заменяет список Next целиком. Сохраняем его и добавляем обычный Googlebot,
+  // чтобы canonical динамического каталога также приходил в исходном <head>.
+  htmlLimitedBots: new RegExp(`${HTML_LIMITED_BOT_UA_RE.source}|\\bGooglebot(?![\\w-])`, "i"),
   // Только публичные адреса. Playwright сверяет их с манифестом готовой сборки.
   env: {
     RELIQUA_BUILD_API: env.supabaseUrl,

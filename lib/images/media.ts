@@ -19,6 +19,13 @@ const FOLDER = /^[A-Za-z0-9_-]{1,64}$/;
 const FILE = /^[A-Za-z0-9._-]{1,100}$/;
 const EXTENSION = /\.(jpe?g|png|webp|avif)$/i;
 const WIDTH_SEGMENT = /^w[1-9][0-9]*$/;
+// Отдельный сегмент не пересекается с ключами существующих файлов, включая *.heic.webp.
+const HEIC_PREVIEW = "preview.webp";
+
+/** У старых фото предметов HEIC допустим только как исходник для WebP. */
+export function isHeicSource(storagePath: string): boolean {
+  return storagePath.startsWith("items/") && /\.heic$/i.test(storagePath);
+}
 
 /** Наименьшая разрешённая ширина ≥ запрошенной; 2500 для больших, 32 для ≤ 32 и не чисел. */
 export function mediaWidth(width: number): number {
@@ -36,25 +43,27 @@ export function isMediaStoragePath(path: string): boolean {
   const [top, folder, file] = parts;
   if (!MEDIA_TOPS.has(top)) return false;
   if (!FOLDER.test(folder)) return false;
-  return FILE.test(file) && EXTENSION.test(file) && !file.includes("..");
+  return FILE.test(file) && !file.includes("..") && (EXTENSION.test(file) || isHeicSource(path));
 }
 
 /** /media/w<ширина>/<путь> или null, если путь не фото из bucket. */
 export function mediaPath(storagePath: string, width: number): string | null {
   if (!isMediaStoragePath(storagePath)) return null;
-  return `/media/w${mediaWidth(width)}/${storagePath}`;
+  const suffix = isHeicSource(storagePath) ? `/${HEIC_PREVIEW}` : "";
+  return `/media/w${mediaWidth(width)}/${storagePath}${suffix}`;
 }
 
 /** Сегменты пути route handler → ширина (только точная из списка) и путь в bucket. */
 export function parseMediaSegments(
   segments: readonly string[],
 ): { width: number; storagePath: string } | null {
-  if (segments.length !== 4) return null;
-  const [w, ...rest] = segments;
+  if (segments.length !== 4 && segments.length !== 5) return null;
+  const [w, top, folder, file, preview] = segments;
   if (!WIDTH_SEGMENT.test(w)) return null;
   const width = Number(w.slice(1));
   if (!MEDIA_WIDTHS.includes(width)) return null;
-  const storagePath = rest.join("/");
+  const storagePath = `${top}/${folder}/${file}`;
   if (!isMediaStoragePath(storagePath)) return null;
+  if (preview !== (isHeicSource(storagePath) ? HEIC_PREVIEW : undefined)) return null;
   return { width, storagePath };
 }

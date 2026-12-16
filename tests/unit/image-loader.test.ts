@@ -65,6 +65,15 @@ describe("imageLoader", () => {
     );
   });
 
+  it("HEIC своего Storage на витрине — тот же WebP, что в карте сайта и Product", async () => {
+    const loader = await loaderWithStorage(OWN);
+    const path = FILE.replace(".jpg", ".heic");
+    for (const endpoint of ["object", "render/image"]) {
+      const src = `${OWN}/storage/v1/${endpoint}/public/item-images/${path}`;
+      expect(loader({ src, width: 1200 })).toBe(`/media/w1200/${path}/preview.webp`);
+    }
+  });
+
   it("адрес трансформации своего Storage — тоже /media, параметры отброшены", async () => {
     const loader = await loaderWithStorage(`${OWN}/`);
     expect(

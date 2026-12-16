@@ -27,13 +27,23 @@ export function isBlank(v: string | string[] | undefined): boolean {
   return v === undefined || (typeof v === "string" && v.trim() === "");
 }
 
+function catalogTitle(page: number): string {
+  return page > 1 ? `${TITLE} — страница ${page}` : TITLE;
+}
+
+/** У страницы без индексируемой цели нет ни canonical, ни og:url. */
+export function noindexCatalogMetadata(page: number): Metadata {
+  return pageMeta({ path: null, title: catalogTitle(page), description: DESCRIPTION, robots: NOINDEX });
+}
+
 /**
  * Canonical и robots страницы каталога (CLAUDE.md §8, «Каталог»). Чистая функция: `sp` —
  * searchParams страницы, `total` — сколько предметов нашёл тот же запрос, что рисует страницу.
  *
  * - без фильтров: страница 1 → `/catalog`, страница N ≥ 2 → `/catalog?page=N` («— страница N»);
  * - `sort` и служебные метки (utm_*, yclid…) canonical не меняют;
- * - ровно один из `category` / `era` / `maker` → canonical на лендинг (`sort`, `page` не важны);
+ * - один из `category` / `era` / `maker` → canonical на лендинг. Видимость производителя
+ *   дополнительно проверяет generateMetadata страницы перед выдачей этой ссылки;
  * - фасет без лендинга, любая комбинация фасетов, `q` → `noindex, follow` без canonical;
  * - страница за последней, фасет лендинга без предметов или с кривым slug → `noindex, follow`.
  *
@@ -41,24 +51,20 @@ export function isBlank(v: string | string[] | undefined): boolean {
  */
 export function catalogMetadata(sp: CatalogSearchParams, total: number): Metadata {
   const page = parsePage(sp.page);
-  const title = page > 1 ? `${TITLE} — страница ${page}` : TITLE;
-  // og:url = canonical (pageMeta); у noindex-вариантов canonical нет — нет и og:url.
-  const meta = (path: string | null, robots?: Metadata["robots"]) =>
-    pageMeta({ path, title, description: DESCRIPTION, robots });
-  const noindex = meta(null, { ...NOINDEX });
+  const meta = (path: string) => pageMeta({ path, title: catalogTitle(page), description: DESCRIPTION });
 
   // Пустой фасет без лендинга (`?material=`) ничего не фильтрует — как отсутствующий (страница тоже его
   // не передаёт). Пустой фасет лендинга (`?category=`) — по-прежнему кривой slug → noindex.
   const landing = LANDING_FACETS.filter((k) => sp[k] !== undefined);
   const filtered =
     OTHER_FACETS.some((k) => !isBlank(sp[k])) || BLANK_IS_ABSENT.some((k) => !isBlank(sp[k]));
-  if (filtered || landing.length > 1) return noindex;
-  if (page > countPages(total, CATALOG_PAGE_SIZE)) return noindex;
+  if (filtered || landing.length > 1) return noindexCatalogMetadata(page);
+  if (page > countPages(total, CATALOG_PAGE_SIZE)) return noindexCatalogMetadata(page);
 
   if (landing.length === 1) {
     const key = landing[0];
     const slug = sp[key];
-    if (typeof slug !== "string" || !SLUG.test(slug) || total === 0) return noindex;
+    if (typeof slug !== "string" || !SLUG.test(slug) || total === 0) return noindexCatalogMetadata(page);
     return meta(`/${key}/${slug}`);
   }
 

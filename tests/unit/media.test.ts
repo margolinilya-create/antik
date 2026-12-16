@@ -56,6 +56,8 @@ describe("isMediaStoragePath", () => {
     "marks/6c63a1f0-0000-4000-8000-00000000b42f/commons-1.webp",
     "items/x/a.png",
     "items/x/a.avif",
+    "items/x/a.heic",
+    "items/x/a.HEIC",
   ])("принимает %s", (p) => {
     expect(isMediaStoragePath(p)).toBe(true);
   });
@@ -77,6 +79,8 @@ describe("isMediaStoragePath", () => {
     ["ведущий слэш", "/items/a/b.jpg"],
     ["svg", "items/a/b.svg"],
     ["gif", "items/a/b.gif"],
+    ["HEIC вне предметов", "marks/a/b.heic"],
+    ["HEIC вне предметов", "journal/a/b.heic"],
     ["без расширения", "items/a/b"],
     ["имя из 101 символа", `items/a/${"x".repeat(97)}.jpg`],
     ["папка из 65 символов", `items/${"a".repeat(65)}/b.jpg`],
@@ -95,6 +99,15 @@ describe("mediaPath", () => {
     expect(mediaPath(ITEM, 640)).toBe(`/media/w640/${ITEM}`);
     expect(mediaPath(ITEM, 700)).toBe(`/media/w750/${ITEM}`);
     expect(mediaPath(ITEM, 3840)).toBe(`/media/w2500/${ITEM}`);
+  });
+
+  it("HEIC получает отдельный адрес WebP без коллизий с уже загруженными фото", () => {
+    for (const storagePath of ["items/x/a.HEIC", "items/x/a.heic.webp", "items/x/a.webp"]) {
+      const path = mediaPath(storagePath, 700);
+      const suffix = storagePath.endsWith(".HEIC") ? "/preview.webp" : "";
+      expect(path).toBe(`/media/w750/${storagePath}${suffix}`);
+      expect(parseMediaSegments(path!.split("/").slice(2))).toEqual({ width: 750, storagePath });
+    }
   });
 
   it("не путь медиа — null", () => {
@@ -121,6 +134,11 @@ describe("parseMediaSegments", () => {
     ["заглавная W", ["W640", top, folder, file]],
     ["три сегмента", ["w640", top, file]],
     ["пять сегментов", ["w640", top, folder, "x", file]],
+    ["HEIC без производной", ["w640", top, folder, "a.heic"]],
+    ["HEIC под другим именем", ["w640", top, folder, "a.heic", "other.webp"]],
+    ["HEIC с обходом папки", ["w640", top, "..", "a.heic", "preview.webp"]],
+    ["HEIC в другом разделе", ["w640", "journal", folder, "a.heic", "preview.webp"]],
+    ["лишний суффикс для JPEG", ["w640", top, folder, file, "preview.webp"]],
     ["не путь медиа", ["w640", "items", "a", "b.svg"]],
     ["пусто", []],
   ])("%s → null", (_name, segments) => {
