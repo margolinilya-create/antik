@@ -1,5 +1,7 @@
 # Фаза 3 (0.15.0) — витрина уровня топ-галерей: план реализации
 
+> Исторический план до переезда. Для новой задачи сверяй [текущую сводку](../WORKSTATE.md) и [порядок выпуска на REG.RU](2026-12-16-reg-ru.md). Команды старого размещения здесь сохранены для истории.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use subagent-driven-development (recommended) or executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** карточка предмета и журнал на уровне лучших галерей. Фото открываются во весь экран с зумом и
@@ -1151,7 +1153,7 @@ export function TrackedLink(props: {
 | `1. …` или `1) …` в начале строки | нумерованный список |
 | `> …` в начале строки | цитата |
 | `**жирный**`, `*курсив*` | выделение текста |
-| `[подпись](адрес)` | ссылка |
+| `[подпись](https://example.org/)` | ссылка |
 
 - [ ] **Step 1: Тест разбора** — `tests/unit/rich-text.test.ts`:
 

@@ -1,5 +1,7 @@
 # Справочник марок фарфора — План 1: данные + витрина (ред. 2)
 
+> Исторический план до переезда. Для новой задачи сверяй [текущую сводку](../WORKSTATE.md) и [порядок выпуска на REG.RU](2026-12-16-reg-ru.md). Команды старого размещения здесь сохранены для истории.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 > **Редакция 2 (2026-12-07).** Ред. 1 писалась по ветке, отстававшей от `origin/main` на 165 коммитов. После слияния с `main` (RELIQUA 0.16.6) план приведён к текущим конвенциям (CLAUDE.md §2, §5, §6, §8, §10, §12): миграция `0030`, pgTAP на локальном стеке, `lib/queries/result.ts`, `pageMeta()`, `publicImageUrl`, готовые ссылки в `RichText` (задача про ссылки снята), «галерея» вместо «магазина», цены не выводим, шапку не трогаем.

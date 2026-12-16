@@ -2,8 +2,10 @@
 
 Факты справочника хранятся как JSON-файлы в репозитории. `scripts/build-reference-content.mjs` проверяет их
 валидатором (`scripts/reference-content-lib.mjs`) и собирает идемпотентный SQL в
-`supabase/content/build/reference-content.sql`. Этот SQL применяется к локальной БД (`psql`) и к боевой
-(MCP `execute_sql`) одинаково.
+`supabase/content/build/reference-content.sql`. Проверяй импорт на локальном стенде.
+Для рабочего каталога нужен отдельный согласованный импорт в PostgreSQL на REG.RU
+по [правилам работы с БД](../../docs/plans/2026-12-16-reg-ru.md#изменения-базы-и-служб).
+Старая облачная база в Supabase MCP с рабочей галереей не синхронизируется.
 
 Правила, которые нельзя нарушать (CLAUDE.md §2.4, спека `docs/specs/2026-12-07-porcelain-marks-reference-design.md`):
 
