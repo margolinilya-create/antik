@@ -196,13 +196,29 @@ test("фокус с клавиатуры: бордовая обводка по �
   expect(await email.evaluate((el) => getComputedStyle(el).outlineOffset)).toBe("1px");
 });
 
+test("на главной и в разделах нет счётчиков у названий и у заголовка", async ({ page }) => {
+  for (const viewport of [{ width: 1440, height: 900 }, PHONE]) {
+    await page.setViewportSize(viewport);
+    for (const path of ["/", "/sections"]) {
+      await page.goto(path);
+      const section = page.locator("#collection-sections");
+      await expect(section.locator(".collection-tile").first()).toBeVisible();
+      await expect(section.locator(".collection-heading")).not.toContainText(/\d/);
+      await expect(section.locator(".tile-name").filter({ hasText: /\s\d+$/ })).toHaveCount(0);
+      if (path === "/sections") {
+        await expect(section.getByRole("link", { name: "Весь каталог", exact: true })).toHaveAttribute("href", "/catalog");
+      }
+    }
+  }
+});
+
 test("разделы коллекции на компьютере и телефоне открывают категории и ищут по каталогу", async ({ page }) => {
   for (const viewport of [{ width: 1440, height: 900 }, PHONE]) {
     await page.setViewportSize(viewport);
     await page.goto("/");
     const entry = viewport.width >= 1280
       ? page.locator("header").getByRole("link", { name: "Разделы" })
-      : page.locator("#collection-sections").getByRole("link", { name: /^Все .*раздел/ });
+      : page.locator("#collection-sections").getByRole("link", { name: "Все разделы", exact: true });
     await entry.click();
     await expect(page).toHaveURL(/\/sections$/);
     await expect(page.getByRole("heading", { name: "Коллекция RELIQUA" })).toBeVisible();

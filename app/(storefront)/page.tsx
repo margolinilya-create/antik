@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Sparkles, Landmark, KeyRound, ArrowUpRight } from "lucide-react";
 import { Gallery } from "@/components/item/Gallery";
-import { collectionSections, CollectionSections } from "@/components/catalog/CollectionSections";
+import { CollectionSections } from "@/components/catalog/CollectionSections";
 import { displayImages, displayTitle } from "@/lib/format/collection";
 import { getItemBySlug, searchItems } from "@/lib/queries/items";
 import { formatDating } from "@/lib/format";
@@ -51,7 +51,6 @@ export default async function HomePage() {
   const featured = featuredCandidate?.status === "in_stock" && featuredCandidate.images.length > 0
     ? featuredCandidate : null;
   const arrivals = result.items.filter((item) => item.slug !== featured?.slug).slice(0, 6);
-  const sections = await collectionSections(categories, result);
 
   return (
     <div className="home-page">
@@ -115,7 +114,7 @@ export default async function HomePage() {
         </section>
 
       )}
-      {sections.length > 0 && <CollectionSections sections={sections} total={result.total} compact />}
+      {categories.length > 0 && <CollectionSections categories={categories} covers={covers} compact />}
 
       {(!featured || arrivals.length > 0) && <section className="catalog-arrivals">
         {/* Заголовок сжимается до самого длинного слова; не хватает и этого (320 px) — ссылка уходит строкой ниже. */}

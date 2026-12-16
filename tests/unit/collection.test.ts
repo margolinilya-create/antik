@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { collectionTitle, displayImages, sectionCount } from "@/lib/format/collection";
+import { collectionTitle, displayImages } from "@/lib/format/collection";
 
 describe("подача коллекции", () => {
   it("убирает только повтор имени мастера в конце заголовка", () => {
@@ -17,10 +17,4 @@ describe("подача коллекции", () => {
     expect(displayImages({ images }, "deleted")).toBe(images);
     expect(displayImages({ images: [] }, "top")).toEqual([]);
   });
-  it.each([[1, "1 раздел", "в 1 разделе"], [3, "3 раздела", "в 3 разделах"], [11, "11 разделов", "в 11 разделах"]] as const)(
-    "склоняет число разделов %i", (n, plain, locative) => {
-      expect(sectionCount(n)).toBe(plain);
-      expect(sectionCount(n, true)).toBe(locative);
-    },
-  );
 });

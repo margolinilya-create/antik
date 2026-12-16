@@ -19,9 +19,3 @@ export function displayImages({ images }: Pick<ItemDetail, "images">, imageId?: 
   if (index <= 0) return images;
   return [images[index], ...images.slice(0, index), ...images.slice(index + 1)];
 }
-
-export function sectionCount(n: number, locative = false) {
-  const form = new Intl.PluralRules("ru").select(n);
-  if (locative) return `в ${n} ${form === "one" ? "разделе" : "разделах"}`;
-  return `${n} ${form === "one" ? "раздел" : form === "few" ? "раздела" : "разделов"}`;
-}

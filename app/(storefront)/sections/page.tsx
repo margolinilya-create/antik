@@ -1,5 +1,5 @@
-import { CollectionSections, collectionSections } from "@/components/catalog/CollectionSections";
-import { searchItems } from "@/lib/queries/items";
+import { CollectionSections } from "@/components/catalog/CollectionSections";
+import { showcaseCovers } from "@/lib/queries/showcase";
 import { listVisibleCategories } from "@/lib/queries/taxonomy";
 import { pageMeta } from "@/lib/seo/meta";
 
@@ -12,10 +12,6 @@ export const metadata = pageMeta({
 });
 
 export default async function SectionsPage() {
-  const [categories, result] = await Promise.all([
-    listVisibleCategories(),
-    searchItems({ limit: 8, sort: "newest" }),
-  ]);
-  const sections = await collectionSections(categories, result);
-  return <CollectionSections sections={sections} total={result.total} />;
+  const [categories, covers] = await Promise.all([listVisibleCategories(), showcaseCovers()]);
+  return <CollectionSections categories={categories} covers={covers} />;
 }
