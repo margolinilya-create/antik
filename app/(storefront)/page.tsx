@@ -137,7 +137,7 @@ export default async function HomePage() {
           <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12">
             {arrivals.map((item) => (
               // No priority here: the full-bleed hero is the LCP — let arrivals lazy-load.
-              <ItemCard key={item.id} item={item} />
+              <ItemCard key={item.id} item={item} grid="arrivals" />
             ))}
           </div>
         ) : (

@@ -87,7 +87,7 @@ function unnamedControls(): string[] {
 describe("быстрый статус в списке (C-10, C-08)", () => {
   it.each(["archived", "draft"])("«%s»: спрашивает; «Отмена» — без действия, прежний статус", async (to) => {
     confirmSpy.mockReturnValue(false);
-    render(createElement(ItemStatusQuickSelect, { id: ID, updatedAt: VERSION, slug: "vaza", title: "Ваза", status: "in_stock" }));
+    render(createElement(ItemStatusQuickSelect, { id: ID, updatedAt: VERSION, title: "Ваза", status: "in_stock" }));
     const select = host.querySelector("select")!;
     await choose(select, to);
     expect(confirmSpy).toHaveBeenCalledTimes(1);
@@ -98,14 +98,14 @@ describe("быстрый статус в списке (C-10, C-08)", () => {
   it("«ОК» — статус меняется", async () => {
     confirmSpy.mockReturnValue(true);
     actions.setItemStatus.mockResolvedValue({ ok: true });
-    render(createElement(ItemStatusQuickSelect, { id: ID, updatedAt: VERSION, slug: "vaza", title: "Ваза", status: "in_stock" }));
+    render(createElement(ItemStatusQuickSelect, { id: ID, updatedAt: VERSION, title: "Ваза", status: "in_stock" }));
     await choose(host.querySelector("select")!, "archived");
-    expect(actions.setItemStatus).toHaveBeenCalledWith(ID, "vaza", "archived", VERSION, false);
+    expect(actions.setItemStatus).toHaveBeenCalledWith(ID, "archived", VERSION, false);
   });
 
   it.each(["in_stock", "reserved", "sold"])("публикация из черновика со статусом «%s» требует подтверждения", async (to) => {
     confirmSpy.mockReturnValue(false);
-    render(createElement(ItemStatusQuickSelect, { id: ID, updatedAt: VERSION, slug: "vaza", title: "Ваза", status: "draft" }));
+    render(createElement(ItemStatusQuickSelect, { id: ID, updatedAt: VERSION, title: "Ваза", status: "draft" }));
     await choose(host.querySelector("select")!, to);
     expect(confirmSpy).toHaveBeenCalledWith(expect.stringContaining("Опубликовать"));
     expect(actions.setItemStatus).not.toHaveBeenCalled();
@@ -115,14 +115,14 @@ describe("быстрый статус в списке (C-10, C-08)", () => {
   it.each(["in_stock", "reserved", "sold"])("«%s» у опубликованного предмета — без вопроса", async (to) => {
     actions.setItemStatus.mockResolvedValue({ ok: true });
     const status = to === "in_stock" ? "reserved" : "in_stock";
-    render(createElement(ItemStatusQuickSelect, { id: ID, updatedAt: VERSION, slug: "vaza", title: "Ваза", status }));
+    render(createElement(ItemStatusQuickSelect, { id: ID, updatedAt: VERSION, title: "Ваза", status }));
     await choose(host.querySelector("select")!, to);
     expect(confirmSpy).not.toHaveBeenCalled();
-    expect(actions.setItemStatus).toHaveBeenCalledWith(ID, "vaza", to, VERSION, false);
+    expect(actions.setItemStatus).toHaveBeenCalledWith(ID, to, VERSION, false);
   });
 
   it("у списка есть имя: «Статус: <название>»", () => {
-    render(createElement(ItemStatusQuickSelect, { id: ID, updatedAt: VERSION, slug: "vaza", title: "Ваза", status: "draft" }));
+    render(createElement(ItemStatusQuickSelect, { id: ID, updatedAt: VERSION, title: "Ваза", status: "draft" }));
     expect(host.querySelector("select")!.getAttribute("aria-label")).toBe("Статус: Ваза");
   });
 });

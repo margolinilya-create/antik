@@ -1,4 +1,4 @@
-import type { Confidence, MarkType } from "./types";
+import type { Confidence, MakerKind, MarkType } from "./types";
 
 // Подписи словарей справочника. Ключи совпадают со значениями в БД (0030).
 
@@ -86,7 +86,7 @@ export const SOURCE_RELIABILITY: Record<string, string> = {
   secondary: "Вторичный",
 };
 
-export const MAKER_KINDS: Record<string, string> = {
+export const MAKER_KINDS: Record<MakerKind, string> = {
   tradition: "Традиция",
   factory: "Фабрика",
   decorator: "Мастерская росписи",

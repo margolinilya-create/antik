@@ -54,6 +54,7 @@ async function loaderWithStorage(storageUrl: string) {
 describe("imageLoader", () => {
   afterEach(() => {
     vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
     vi.resetModules();
   });
 
@@ -107,9 +108,12 @@ describe("imageLoader", () => {
 
   it("файл из public/ — через встроенный /_next/image", async () => {
     const loader = await loaderWithStorage(OWN);
+    const parseUrl = vi.fn();
+    vi.stubGlobal("URL", parseUrl);
     expect(loader({ src: "/hero-gallery.jpg", width: 1920, quality: 75 })).toBe(
       "/_next/image?url=%2Fhero-gallery.jpg&w=1920&q=75",
     );
+    expect(parseUrl).not.toHaveBeenCalled();
   });
 
   it.each([

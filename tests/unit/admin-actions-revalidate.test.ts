@@ -106,7 +106,7 @@ describe("IndexNow после правки предмета", () => {
     };
     const { setItemStatus } = await import("@/app/(admin)/admin/actions");
     db.queue.push({ data: "90000000-0000-4000-8000-000000000001", error: null });
-    await setItemStatus("90000000-0000-4000-8000-000000000001", "vaza", status, VERSION);
+    await setItemStatus("90000000-0000-4000-8000-000000000001", status, VERSION);
     // Страница предмета ревалидируется всегда (черновик должен перестать отдаваться).
     expect(revalidated()).toContain("/item/vaza");
     expect(revalidated()).toContain("/maker/kuznetsov");
@@ -147,7 +147,7 @@ describe("revalidateItems — предметы не прочитаны", () => {
       { data: null, error: { code: "08006", message: "connection" } }, // чтение для ревалидации
     );
     const { setItemStatus } = await import("@/app/(admin)/admin/actions");
-    expect(await setItemStatus("90000000-0000-4000-8000-000000000001", "vaza", "sold", VERSION)).toEqual({ ok: true });
+    expect(await setItemStatus("90000000-0000-4000-8000-000000000001", "sold", VERSION)).toEqual({ ok: true });
     expect(revalidatePath).toHaveBeenCalledWith("/(storefront)/item/[slug]", "page");
     expect(revalidatePath).toHaveBeenCalledWith("/admin/items");
   });

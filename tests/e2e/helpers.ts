@@ -63,17 +63,17 @@ export async function loginAsOwner(page: Page): Promise<void> {
   await page.waitForURL((u) => u.pathname === "/admin");
 }
 
-/**
- * Анонимный клиент локального Supabase — для подготовки данных, как это сделал бы
- * посетитель сайта (заявка, подписка). Удалённую БД не трогаем (CLAUDE.md §12).
- */
-export function anonClient(): SupabaseClient {
+function localSupabaseUrl(): string {
   const url = resolveNextEnv("NEXT_PUBLIC_SUPABASE_URL");
+  if (!url || !isLocalSupabaseUrl(url)) throw new Error("Для E2E нужен локальный NEXT_PUBLIC_SUPABASE_URL");
+  return url;
+}
+
+/** Анонимный клиент локального стека для подготовки заявок и подписок. */
+export function anonClient(): SupabaseClient {
+  const url = localSupabaseUrl();
   const key = resolveNextEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY");
-  if (!url || !key) throw new Error("Нет NEXT_PUBLIC_SUPABASE_URL / ANON_KEY локального стека");
-  if (!isLocalSupabaseUrl(url) && process.env.E2E_ALLOW_REMOTE !== "1") {
-    throw new Error(`e2e админки пишут только в локальный Supabase, а не в ${url}`);
-  }
+  if (!key) throw new Error("Нет NEXT_PUBLIC_SUPABASE_ANON_KEY локального стека");
   return createClient(url, key, { auth: { persistSession: false } });
 }
 
@@ -82,11 +82,7 @@ export function anonClient(): SupabaseClient {
  * Фото админка загружает в локальный стек, поэтому база — локальный NEXT_PUBLIC_SUPABASE_URL.
  */
 export function localStorageObjectUrl(storagePath: string): string {
-  const url = resolveNextEnv("NEXT_PUBLIC_SUPABASE_URL");
-  if (!url) throw new Error("Нет NEXT_PUBLIC_SUPABASE_URL локального стека");
-  if (!isLocalSupabaseUrl(url) && process.env.E2E_ALLOW_REMOTE !== "1") {
-    throw new Error(`e2e админки читают только локальный Storage, а не ${url}`);
-  }
+  const url = localSupabaseUrl();
   return `${url.replace(/\/$/, "")}/storage/v1/object/public/item-images/${storagePath}`;
 }
 

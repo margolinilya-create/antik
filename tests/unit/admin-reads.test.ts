@@ -58,6 +58,7 @@ vi.mock("@/lib/supabase/server", () => {
 
 import { QueryError } from "@/lib/queries/result";
 import {
+  getAdminCatalog,
   getDashboardCounts,
   getItemForEdit,
   getTaxonomyFull,
@@ -68,6 +69,7 @@ import {
 } from "@/lib/queries/admin";
 import { getJournalForEdit, listAdminJournal } from "@/lib/queries/admin-journal";
 import { listSubscribers } from "@/lib/queries/admin-subscribers";
+import { listAdminSources } from "@/lib/queries/admin-reference";
 
 const DB_DOWN: Res = { data: null, error: { code: "57014", message: "canceling statement due to statement timeout" } };
 const PAST_END: Res = { data: null, error: { code: "PGRST103", message: "Requested range not satisfiable" }, count: 40 };
@@ -122,7 +124,21 @@ describe("справочники для формы предмета (B5)", () =>
 });
 
 describe("списки админки (B9)", () => {
+  it("ссылки словаря входят в счётчик источника без отдельного запроса", async () => {
+    state.respond = () => ok([
+      { g: [{ count: 1 }] },
+      { m: [{ count: 1 }], f: [{ count: 2 }], c: [{ count: 3 }], g: [{ count: 4 }] },
+    ], 2);
+    const { rows } = await listAdminSources();
+    expect(rows.map((source) => source.uses)).toEqual([1, 10]);
+    expect(state.chains).toHaveLength(1);
+    expect(state.chains[0]).toContainEqual([
+      "select", expect.stringContaining("g:glossary_sources(count)"), { count: "exact" },
+    ]);
+  });
+
   const lists: [string, () => Promise<unknown>][] = [
+    ["listAdminSources", () => listAdminSources()],
     ["listAdminItems", () => listAdminItems()],
     ["listInquiries", () => listInquiries()],
     ["listSubscribers", () => listSubscribers()],
@@ -185,6 +201,49 @@ describe("страницы правки (B10)", () => {
   it("getItemForEdit: не-uuid в адресе — null без запроса к БД", async () => {
     expect(await getItemForEdit("not-a-uuid")).toBeNull();
     expect(state.chains).toHaveLength(0);
+  });
+});
+
+describe("каталог админки: счётчики вкладок", () => {
+  const counts: Record<string, number> = { draft: 2, in_stock: 60, reserved: 1, sold: 4, archived: 3 };
+  const statusOf = (c: Call[]) => c.find(([n, col]) => n === "eq" && col === "status")?.[2] as string | undefined;
+
+  it.each([
+    [{}, 8, 70],
+    [{ status: "sold" }, 7, 4],
+    [{ task: "size" }, 6, 63],
+    [{ task: "photo", status: "in_stock" }, 5, 60],
+    [{ task: "size", status: "archived" }, 5, 0],
+  ] as const)("фильтры %j — %i запросов вместе со справочниками", async (filters, requests, total) => {
+    let started: number | undefined;
+    state.respond = (c) => {
+      started ??= state.chains.length;
+      if (table(c) !== "items") return ok([{ id: ID }]);
+      const status = statusOf(c);
+      return ok([], status ? counts[status] : total);
+    };
+    const result = await getAdminCatalog({ ...filters, q: "Ваза" }, 2);
+    expect(result.total).toBe(total);
+    expect(result.counts).toEqual("task" in filters ? { ...counts, sold: 0, archived: 0 } : counts);
+    expect(result.options).toMatchObject({ categories: [{ id: ID }], makers: [{ id: ID }] });
+    expect(started).toBe(requests);
+    expect(state.chains).toHaveLength(requests);
+    for (const c of state.chains.filter((c) => table(c) === "items")) {
+      expect(c).toContainEqual(["ilike", "title_ru", "%Ваза%"]);
+      if ("task" in filters) expect(["sold", "archived"]).not.toContain(statusOf(c));
+      if (c.some(([n]) => n === "range")) {
+        expect(c).toContainEqual(["range", 50, 99]);
+        expect(statusOf(c)).toBe("status" in filters ? filters.status : undefined);
+      } else {
+        expect(c.find(([n]) => n === "select")?.[2]).toEqual({ count: "exact", head: true });
+        if ("status" in filters) expect(statusOf(c)).not.toBe(filters.status);
+      }
+    }
+  });
+
+  it("ошибка счётчика другой вкладки не подменяется нулём", async () => {
+    state.respond = (c) => statusOf(c) === "reserved" ? DB_DOWN : ok([], 1);
+    await expectQueryError(() => getAdminCatalog({ status: "in_stock" }, 1), "countAdminItems.reserved");
   });
 });
 

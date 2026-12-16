@@ -55,10 +55,16 @@ export const useCart = create<CartState>()(
       // Квота и запрет хранилища не роняют «Приобрести»: корзина живёт в памяти.
       storage: createJSONStorage(() => safeLocalStorage),
       // Испорченное хранилище (items не массив, мусор в списке) не роняет страницу.
-      merge: (persisted, current) =>
-        isRecord(persisted)
-          ? { ...current, items: Array.isArray(persisted.items) ? persisted.items.filter(isCartItem) : [] }
-          : current,
+      merge: (persisted, current) => {
+        if (!isRecord(persisted)) return current;
+        const items = new Map<string, CartItem>();
+        if (Array.isArray(persisted.items)) {
+          for (const item of persisted.items) {
+            if (isCartItem(item) && !items.has(item.slug)) items.set(item.slug, item);
+          }
+        }
+        return { ...current, items: [...items.values()] };
+      },
     },
   ),
 );

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { LayoutGrid, List, Plus } from "lucide-react";
-import { ADMIN_ITEMS_PAGE_SIZE, catalogCounts, getTaxonomyOptions, listAdminItems } from "@/lib/queries/admin";
+import { ADMIN_ITEMS_PAGE_SIZE, getAdminCatalog } from "@/lib/queries/admin";
 import { countPages, pageHref, parsePage } from "@/lib/pagination";
 import { catalogStatuses, catalogTasks, parseCatalogFilters, editItemPath } from "@/lib/admin/catalog";
 import { Pagination } from "@/components/ui/Pagination";
@@ -24,9 +24,7 @@ export default async function AdminItemsPage({ searchParams }: {
   const sp = await searchParams;
   const filters = parseCatalogFilters(sp);
   const page = parsePage(sp.page);
-  const [{ rows, total }, counts, options] = await Promise.all([
-    listAdminItems({ ...filters, page }), catalogCounts(filters), getTaxonomyOptions("catalog"),
-  ]);
+  const { rows, total, counts, options } = await getAdminCatalog(filters, page);
   if (rows.length === 0 && page > 1) redirect(pageHref(base, filters, 1));
   const all = Object.values(counts).reduce((sum, n) => sum + n, 0);
   const here = pageHref(base, filters, page);
@@ -86,7 +84,7 @@ export default async function AdminItemsPage({ searchParams }: {
                     </Link>
                   </td>
                   <td className="admin-item-status" data-state={it.status}>
-                    <ItemStatusQuickSelect id={it.id} slug={it.slug} updatedAt={it.updated_at}
+                    <ItemStatusQuickSelect id={it.id} updatedAt={it.updated_at}
                       title={it.title_ru} status={it.status} />
                   </td>
                   <td className="admin-item-price">

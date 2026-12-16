@@ -2,7 +2,7 @@
 
 import type { ImageLoaderProps } from "next/image";
 import { env } from "@/lib/env";
-import { isMediaStoragePath, mediaPath } from "./media";
+import { mediaPath } from "./media";
 import { IMAGE_BUCKET, storagePathFromUrl, storageRenderUrl } from "./storage-url";
 
 /** Встроенный оптимизатор принимает только качества из images.qualities (по умолчанию [75]). */
@@ -16,19 +16,20 @@ function storageOrigin(): string | null {
   }
 }
 
+const STORAGE_ORIGIN = storageOrigin();
+
 /** Фото своего Storage (bucket item-images, путь фото) → /media/w…/… на домене сайта; иначе null. */
 function ownMediaPath(src: string, width: number): string | null {
-  const origin = storageOrigin();
-  if (!origin) return null;
+  if (!STORAGE_ORIGIN) return null;
   let url: URL;
   try {
     url = new URL(src);
   } catch {
     return null;
   }
-  if (url.origin !== origin) return null;
+  if (url.origin !== STORAGE_ORIGIN) return null;
   const path = storagePathFromUrl(src, IMAGE_BUCKET);
-  return path && isMediaStoragePath(path) ? mediaPath(path, width) : null;
+  return path ? mediaPath(path, width) : null;
 }
 
 /**
@@ -40,10 +41,10 @@ function ownMediaPath(src: string, width: number): string | null {
  * - SVG, blob:, data: и чужие адреса — как есть.
  */
 export default function imageLoader({ src, width, quality }: ImageLoaderProps): string {
-  const media = ownMediaPath(src, width);
-  if (media) return media;
-  const storage = storageRenderUrl(src, width, quality ?? 75);
-  if (storage) return storage;
-  if (!src.startsWith("/") || src.startsWith("//") || src.toLowerCase().endsWith(".svg")) return src;
-  return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=${NEXT_IMAGE_QUALITY}`;
+  // Не разбираем путь из public/ как абсолютный URL для каждой ширины srcset.
+  if (src.startsWith("/")) {
+    if (src.startsWith("//") || src.toLowerCase().endsWith(".svg")) return src;
+    return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=${NEXT_IMAGE_QUALITY}`;
+  }
+  return ownMediaPath(src, width) ?? storageRenderUrl(src, width, quality ?? 75) ?? src;
 }

@@ -26,6 +26,14 @@ describe("cart store", () => {
     expect(useCart.getState().items).toHaveLength(1);
   });
 
+  it("убирает повторы при восстановлении, сохраняет порядок и первый экземпляр", async () => {
+    const other = { ...sample, slug: "other" };
+    const items = [sample, other, { ...sample, title: "Повтор" }];
+    localStorage.setItem("antik-cart", JSON.stringify({ state: { items }, version: 0 }));
+    await useCart.persist.rehydrate();
+    expect(useCart.getState().items).toEqual([sample, other]);
+  });
+
   it("removes an item", () => {
     useCart.getState().add(sample);
     useCart.getState().remove(sample.slug);

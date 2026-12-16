@@ -101,6 +101,7 @@ export interface AdminItemEdit {
 
 export const ADMIN_ITEMS_PAGE_SIZE = 50;
 const ITEM_STATUSES: ItemStatus[] = ["draft", "in_stock", "reserved", "sold", "archived"];
+const TASK_STATUSES: ItemStatus[] = ["draft", "in_stock", "reserved"];
 
 function catalogQuery(
   supabase: Awaited<ReturnType<typeof createClient>>,
@@ -114,7 +115,7 @@ function catalogQuery(
   if (f.status && ITEM_STATUSES.includes(f.status as ItemStatus)) query = query.eq("status", f.status);
   if (f.category && isUuid(f.category)) query = query.eq("category_id", f.category);
   if (f.maker && isUuid(f.maker)) query = query.eq("maker_id", f.maker);
-  if (f.task) query = query.in("status", ["draft", "in_stock", "reserved"]);
+  if (f.task) query = query.in("status", TASK_STATUSES);
   if (f.task === "photo") query = query.is("photo_check", null);
   if (f.task === "size") {
     for (const dimension of ["length_mm", "height_mm", "depth_mm", "width_mm", "diameter_mm"]) {
@@ -131,10 +132,20 @@ export async function countAdminItems(f: CatalogFilters): Promise<number> {
   return mustCount("countAdminItems." + (f.task ?? "") + (f.status ?? ""), await catalogQuery(client, f, true));
 }
 
-export async function catalogCounts(filters: CatalogFilters) {
-  return Object.fromEntries(await Promise.all(catalogStatuses.map(async ([status]) =>
-    [status, await countAdminItems({ ...filters, status })] as const,
-  )));
+/** Выбранная вкладка получает точный итог из списка. Остальные считаются параллельно с ним. */
+export async function getAdminCatalog(filters: CatalogFilters, page: number) {
+  const selected = catalogStatuses.find(([status]) => status === filters.status)?.[0];
+  const allowed = (status: ItemStatus) => !filters.task || TASK_STATUSES.includes(status);
+  const items = selected && !allowed(selected)
+    ? Promise.resolve({ rows: [], total: 0 })
+    : listAdminItems({ ...filters, page });
+  const counts = catalogStatuses.map(async ([status]) => {
+    if (!allowed(status)) return [status, 0] as const;
+    const count = status === selected ? (await items).total : await countAdminItems({ ...filters, status });
+    return [status, count] as const;
+  });
+  const [result, entries, options] = await Promise.all([items, Promise.all(counts), getTaxonomyOptions("catalog")]);
+  return { ...result, counts: Object.fromEntries(entries), options };
 }
 
 export async function listAdminItems(

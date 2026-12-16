@@ -27,13 +27,11 @@ const CONFIRM: Partial<Record<ItemStatus, (title: string) => string>> = {
 
 export function ItemStatusQuickSelect({
   id,
-  slug,
   title,
   status,
   updatedAt,
 }: {
   id: string;
-  slug: string;
   title: string;
   status: ItemStatus;
   updatedAt: string;
@@ -64,7 +62,7 @@ export function ItemStatusQuickSelect({
           }
           start(async () => {
             try {
-              const res = await setItemStatus(id, slug, value, updatedAt, returning);
+              const res = await setItemStatus(id, value, updatedAt, returning);
               setResult(res);
               if (res.error) el.value = status;
               router.refresh();

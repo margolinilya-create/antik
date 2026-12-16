@@ -16,6 +16,8 @@ describe("LIVE_STATUSES", () => {
     "lib/queries/items.ts",
     "lib/queries/taxonomy.ts",
     "lib/queries/makers.ts",
+    "lib/queries/marks.ts",
+    "lib/favorites/refresh.ts",
     "lib/admin/revalidate.ts",
     "lib/admin/public-page.ts",
   ])("%s берёт общий список, без своего литерала", (file) => {

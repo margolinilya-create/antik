@@ -86,6 +86,7 @@ import {
   searchJournalPosts,
 } from "@/lib/queries/content";
 import { categoryBrands, getBrandSlugs, getMakerBySlug, listBrands } from "@/lib/queries/makers";
+import { getFactoryReference } from "@/lib/queries/marks";
 import * as taxonomy from "@/lib/queries/taxonomy";
 import {
   getLandingStats,
@@ -213,6 +214,24 @@ describe("поиск по slug: maybeSingle и мемоизация на зап�
     state.respond = () =>
       ok({ slug: "vaza", category: [{ slug: "farfor", name_ru: "Фарфор" }], era: null, maker: null, materials: [], techniques: [], images: [] });
     expect(await getItemBySlug("vaza")).toMatchObject({ slug: "vaza", category: { slug: "farfor" }, images: [] });
+  });
+});
+
+describe("ссылка со страницы фабрики на профиль бренда", () => {
+  it.each([
+    [true, "История", true],
+    [true, "", true],
+    [true, null, false],
+    [false, "История", false],
+  ])("show_in_store=%s, bio_ru=%s → %s", async (show_in_store, bio_ru, expected) => {
+    state.respond = (chain) => has(chain, "from", "makers")
+      ? ok({ id: "m1", slug: "new-name", show_in_store, bio_ru })
+      : ok([]);
+    const factory = await getFactoryReference("new-name");
+    expect(factory).toMatchObject({ slug: "new-name", has_brand_page: expected });
+    expect(factory).not.toHaveProperty("bio_ru");
+    expect(state.chains.map((chain) => chain[0][1])).toEqual(["makers", "marks"]);
+    expect(state.chains[0]).toContainEqual(["select", expect.stringContaining("bio_ru")]);
   });
 });
 

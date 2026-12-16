@@ -1,4 +1,3 @@
-import { createClient } from "@/lib/supabase/client";
 import { isItemListRow } from "@/lib/client-storage";
 import { orderImages } from "@/lib/images/order";
 import { isLiveStatus, LIVE_STATUSES } from "@/lib/item-status";
@@ -34,6 +33,10 @@ export async function refreshFavorites(
 ): Promise<FavoritesRefreshResult> {
   const requested = [...new Set(slugs)];
   if (requested.length === 0) return { items: [], missingSlugs: [] };
+  // Пустому избранному клиент Supabase не нужен.
+  signal?.throwIfAborted();
+  const { createClient } = await import("@/lib/supabase/client");
+  signal?.throwIfAborted();
   const supabase = createClient();
   const items: ItemListRow[] = [];
 

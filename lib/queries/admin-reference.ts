@@ -297,7 +297,8 @@ export async function listAdminSources(f: { page?: number; q?: string } = {}): P
   let q = supabase
     .from("reference_sources")
     .select(
-      "id, title, author, year, publisher, url, kind, reliability, m:mark_sources(count), f:maker_sources(count), c:clue_sources(count)",
+      "id, title, author, year, publisher, url, kind, reliability, " +
+      "m:mark_sources(count), f:maker_sources(count), c:clue_sources(count), g:glossary_sources(count)",
       { count: "exact" },
     )
     .order("title")
@@ -317,7 +318,7 @@ export async function listAdminSources(f: { page?: number; q?: string } = {}): P
       url: (r.url as string | null) ?? null,
       kind: r.kind as string,
       reliability: r.reliability as string,
-      uses: n(r.m) + n(r.f) + n(r.c),
+      uses: n(r.m) + n(r.f) + n(r.c) + n(r.g),
     })),
   };
 }

@@ -99,7 +99,7 @@ export function CartView() {
       )}
 
       <form {...formProps} className="ym-hide-content space-y-3 border border-line p-5">
-        <input type="hidden" name="snapshot" value={JSON.stringify(items)} />
+        <input type="hidden" name="snapshot" value={JSON.stringify(items.map(({ slug }) => ({ slug })))} />
         <Honeypot id="hp-cart" />
         <h2 className="font-display text-xl">{requestsPrice ? "Запрос стоимости" : "Заявка на приобретение"}</h2>
         <p className="text-sm text-muted">

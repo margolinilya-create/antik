@@ -43,8 +43,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `pnpm exec next start -p ${PORT}`,
-    url: BASE,
+    command: `corepack pnpm exec next start -H 127.0.0.1 -p ${PORT}`,
+    // Проверяем порт без запроса к главной до проверки адресов в globalSetup.
+    port: PORT,
     reuseExistingServer: false,
     timeout: 120_000,
   },

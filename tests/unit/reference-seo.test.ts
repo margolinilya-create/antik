@@ -97,6 +97,7 @@ const factory: FactoryReference = {
   kind: "factory",
   reference_body_ru: null,
   show_in_store: true,
+  has_brand_page: true,
   reference_updated_at: null,
   marks: [],
   relations: [],

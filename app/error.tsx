@@ -12,7 +12,6 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    // Surface to the console (and Sentry, if configured via instrumentation).
     console.error(error);
   }, [error]);
 

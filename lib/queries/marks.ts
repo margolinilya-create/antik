@@ -4,6 +4,7 @@ import { createStaticClient } from "@/lib/supabase/static";
 import { isSupabaseConfigured } from "@/lib/env";
 import { SITEMAP_ROW_LIMIT, fetchAllRows, must, mustMaybe } from "@/lib/queries/result";
 import { orderImages } from "@/lib/images/order";
+import { isLiveStatus, LIVE_STATUSES } from "@/lib/item-status";
 import { mapMarkImages, mapSources, toMarkSummary } from "@/lib/reference/map";
 import { markGuide } from "@/lib/reference/guide";
 import { filtersToRpc, type MarkFilters } from "@/lib/reference/filters";
@@ -25,8 +26,6 @@ import type { ItemListRow } from "@/types/database";
 // Чтения справочника марок (/marki). Публичность решает RLS (0030): аноним видит только
 // опубликованные марки опубликованных фабрик и опубликованные надписи. Конвенция
 // lib/queries/result.ts: без env — пусто; строки нет — null; сбой БД — QueryError.
-
-const LIVE_STATUSES = ["in_stock", "reserved", "sold"];
 
 const MARK_SUMMARY =
   "slug, name_ru, inscription_text, year_from, year_to, period_text, is_approximate, colors, mark_type, confidence, sort_order, " +
@@ -109,7 +108,6 @@ export const listReferenceFactories = cache(
 
 type RelationRow = { relation: FactoryRelation["relation"]; year: number | null; note_ru: string | null; other: Row | null };
 
-/** Фабрика справочника со всеми опубликованными марками. `null` — нет или не опубликована. */
 /** Встроенная 1:1 строка maker_reference_texts: PostgREST отдаёт объект, null или (без FK-подсказки) массив. */
 function bodyOf(embed: unknown): string | null {
   const one = Array.isArray(embed) ? embed[0] : embed;
@@ -117,6 +115,7 @@ function bodyOf(embed: unknown): string | null {
   return typeof body === "string" && body.trim() ? body : null;
 }
 
+/** Фабрика справочника со всеми опубликованными марками. `null` — нет или не опубликована. */
 export const getFactoryReference = cache(
   async (makerSlug: string): Promise<FactoryReference | null> => {
     if (!isSupabaseConfigured) return null;
@@ -124,7 +123,7 @@ export const getFactoryReference = cache(
     const result = await supabase
       .from("makers")
       .select(
-        `id, ${FACTORY_FIELDS}, kind, show_in_store, reference_updated_at, ` +
+        `id, ${FACTORY_FIELDS}, kind, show_in_store, bio_ru, reference_updated_at, ` +
           // История — в своей таблице (RLS: только у опубликованной фабрики), связь 1:1 по maker_id.
           "text:maker_reference_texts(body_ru), " +
           `sources:maker_sources(${SOURCE}), ` +
@@ -173,6 +172,8 @@ export const getFactoryReference = cache(
       kind: row.kind as MakerKind,
       reference_body_ru: bodyOf(row.text),
       show_in_store: row.show_in_store !== false,
+      // Те же условия, что у listBrands, без загрузки всего справочника ради ссылки.
+      has_brand_page: row.show_in_store === true && row.bio_ru != null,
       reference_updated_at: (row.reference_updated_at as string | null) ?? null,
       marks,
       relations,
@@ -236,7 +237,7 @@ export const getMark = cache(
       .sort((a, b) => Number(a.sort_order ?? 0) - Number(b.sort_order ?? 0));
     const itemPhotos = ((row.item_marks as { item: Row | null }[] | null) ?? [])
       .map((im) => im.item)
-      .filter((it): it is Row => !!it && LIVE_STATUSES.includes(String(it.status)))
+      .filter((it): it is Row => !!it && isLiveStatus(it.status))
       .flatMap((it) =>
         ((it.photos as Row[] | null) ?? [])
           .filter((p) => p.shows_mark === true)
@@ -358,7 +359,7 @@ export async function listItemsWithMark(markId: string, limit = 8): Promise<Item
     .order("published_at", { ascending: false })
     .limit(limit * 3);
   const rows = must("marks.items", result) as unknown as ItemCardRow[];
-  const rank = (s: string) => LIVE_STATUSES.indexOf(s);
+  const rank = (s: ItemListRow["status"]) => LIVE_STATUSES.indexOf(s);
   return rows
     .map(
       (r): ItemListRow => ({

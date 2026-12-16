@@ -335,8 +335,22 @@ describe.each(FORMS)("$name", (c) => {
   });
 });
 
-describe("корзина: сумма (B-03, A-02)", () => {
+describe("корзина: отправка и сумма (B-03, A-02)", () => {
   const item = { slug: "vaza", title: "Ваза", price: null, currency: "RUB" as const, price_on_request: true };
+
+  it("передаёт только slug и сохраняет все выбранные предметы при превышении лимита", async () => {
+    const items = Array.from({ length: 51 }, (_, i) => ({ ...item, slug: `vaza-${i}`, image: "/photo.jpg" }));
+    useCart.setState({ items });
+    act(() => root.render(createElement(CartView)));
+    const form = host.querySelector("form")!;
+    fill(form, { customer_name: "Тест", phone: "+70000000000" });
+    h.reply = { error: "В одной заявке может быть не больше 50 предметов." };
+    await submit(form);
+    expect(JSON.parse(String(h.sent[0].snapshot))).toEqual(items.map(({ slug }) => ({ slug })));
+    expect(host.querySelector('[role="alert"]')?.textContent).toContain("50");
+    expect(useCart.getState().items).toEqual(items);
+    expect(control(form, "phone").value).toBe("+70000000000");
+  });
 
   it("все предметы «по запросу» — ни «₽», ни «Ориентировочно»", () => {
     useCart.setState({ items: [item, { ...item, slug: "lev", title: "Лев" }] });

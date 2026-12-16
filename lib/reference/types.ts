@@ -10,7 +10,7 @@ export type MarkType =
   | "decal";
 export type Confidence = "high" | "medium" | "low";
 export type ReferenceStatus = "draft" | "review" | "published";
-export type MakerKind = "factory" | "decorator" | "retailer" | "reign";
+export type MakerKind = "tradition" | "factory" | "decorator" | "retailer" | "reign";
 
 export interface Source {
   id: string;
@@ -110,6 +110,7 @@ export interface FactoryReference extends Omit<FactorySummary, "mark_count"> {
   kind: MakerKind;
   reference_body_ru: string | null;
   show_in_store: boolean;
+  has_brand_page: boolean;
   reference_updated_at: string | null;
   marks: MarkSummary[];
   relations: FactoryRelation[];

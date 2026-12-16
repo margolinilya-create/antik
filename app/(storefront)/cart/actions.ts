@@ -29,10 +29,13 @@ function parseSlugs(raw: unknown): string[] {
   try {
     const arr = JSON.parse(String(raw ?? "[]"));
     if (!Array.isArray(arr)) return [];
-    return arr
-      .map((i) => (i && typeof i.slug === "string" ? i.slug : null))
-      .filter((s): s is string => Boolean(s))
-      .slice(0, MAX_CART);
+    const slugs = new Set<string>();
+    for (const item of arr) {
+      if (typeof item?.slug !== "string" || !item.slug) continue;
+      slugs.add(item.slug);
+      if (slugs.size > MAX_CART) break;
+    }
+    return [...slugs];
   } catch {
     return [];
   }
@@ -61,6 +64,9 @@ export async function submitCartInquiry(
 
   const slugs = parseSlugs(formData.get("snapshot"));
   if (slugs.length === 0) return leadFailure(formData, "Корзина пуста");
+  if (slugs.length > MAX_CART) {
+    return leadFailure(formData, `В одной заявке может быть не больше ${MAX_CART} предметов. Уберите лишние и повторите отправку.`);
+  }
 
   if (!isSupabaseConfigured) {
     return leadFailure(formData, "Сервер не настроен. Подключите Supabase.");

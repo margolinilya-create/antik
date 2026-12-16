@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getFactoryReference, getFactorySlugs } from "@/lib/queries/marks";
-import { getLandingItems } from "@/lib/queries/items";
-import { getRelatedKnowledge, listKnowledgeBrands } from "@/lib/queries/knowledge";
+import { searchItems } from "@/lib/queries/items";
+import { getRelatedKnowledge } from "@/lib/queries/knowledge";
 import { getBrandIdentity } from "@/lib/knowledge/identity";
 import { getBrandEditorial } from "@/lib/knowledge/editorial";
 import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
@@ -92,15 +92,13 @@ export default async function FactoryPage({ params }: { params: Params }) {
   const f = await getFactoryReference((await params).maker);
   if (!f) notFound();
 
-  const [items, brands, related] = await Promise.all([
-    f.show_in_store ? getLandingItems("maker", f.slug) : Promise.resolve({ items: [], total: 0 }),
-    listKnowledgeBrands(),
+  const [{ items }, related] = await Promise.all([
+    f.show_in_store ? searchItems({ maker: f.slug, limit: 4 }) : { items: [] },
     getRelatedKnowledge({ makerSlug: f.slug, makerId: f.id, text: [f.name_ru, f.reference_body_ru].filter(Boolean).join(" ") }),
   ]);
   const country = countryByCode(f.country_code);
   const editorial = getBrandEditorial(f.slug, f.id);
   const identity = getBrandIdentity(f.slug, f.marks, f.id);
-  const brandPage = brands.find((brand) => brand.slug === f.slug && brand.href === "/maker/" + f.slug);
   const questions = faq(f);
   const guide = datedGuide(f);
   const hasHistory = Boolean(f.reference_body_ru?.trim() || editorial?.timeline.length || editorial?.contextualImage);
@@ -111,7 +109,7 @@ export default async function FactoryPage({ params }: { params: Params }) {
     ...(hasHistory ? [{ id: "brand-history", label: "История" }] : []),
     ...(hasSigns ? [{ id: "brand-signs", label: "Знаки" }] : []),
     ...(hasRelated ? [{ id: "brand-related", label: "По теме" }] : []),
-    ...(items.items.length > 0 ? [{ id: "brand-items", label: "Предметы" }] : []),
+    ...(items.length > 0 ? [{ id: "brand-items", label: "Предметы" }] : []),
   ];
   const crumbs: Crumb[] = [
     { name: "Главная", url: "/" },
@@ -143,7 +141,7 @@ export default async function FactoryPage({ params }: { params: Params }) {
           identity={identity}
           intro={editorial?.intro}
         />
-        {brandPage && <Link href={brandPage.href} className="gallery-text-link">О мануфактуре</Link>}
+        {f.has_brand_page && <Link href={"/maker/" + f.slug} className="gallery-text-link">О мануфактуре</Link>}
       </div>
       <BrandSectionNav sections={sections} />
 
@@ -183,14 +181,14 @@ export default async function FactoryPage({ params }: { params: Params }) {
 
       <BrandRelated terms={related.terms} posts={related.posts} />
 
-      {items.items.length > 0 && (
+      {items.length > 0 && (
         <section id="brand-items" aria-labelledby="brand-items-title" className="catalog-section scroll-mt-32">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-line pb-4">
             <h2 id="brand-items-title" className="font-display text-3xl font-medium tracking-tight">Предметы в галерее</h2>
             <Link href={"/catalog?maker=" + encodeURIComponent(f.slug)} className="gallery-text-link">Все предметы мануфактуры</Link>
           </div>
           <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
-            {items.items.slice(0, 4).map((item) => <ItemCard key={item.id} item={item} />)}
+            {items.map((item) => <ItemCard key={item.id} item={item} />)}
           </div>
         </section>
       )}

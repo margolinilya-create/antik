@@ -1,89 +1,75 @@
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+import { parseEnv } from "node:util";
 
-/** Порядок, в котором `next start` берёт .env-файлы: первый найденный побеждает. */
+/** Порядок, в котором next start берёт .env-файлы. Пустое значение тоже переопределяет следующее. */
 const ENV_FILES = [".env.production.local", ".env.local", ".env.production", ".env"];
 const LOCAL_HOSTS = new Set(["127.0.0.1", "localhost", "0.0.0.0", "[::1]"]);
-const REMOTE_SUPABASE = /https:\/\/[a-z0-9-]+\.supabase\.co/g;
+const REMOTE_SUPABASE = /https?:\/\/[a-z0-9-]+\.supabase\.co\b/i;
 
 export function resolveNextEnv(
   key: string,
   cwd: string = process.cwd(),
   env: NodeJS.ProcessEnv = process.env,
 ): string | undefined {
-  if (env[key]) return env[key];
+  if (env[key] !== undefined) return env[key];
   for (const file of ENV_FILES) {
     const p = path.join(cwd, file);
     if (!existsSync(p)) continue;
-    const m = readFileSync(p, "utf8").match(new RegExp(`^\\s*${key}\\s*=\\s*(.*)$`, "m"));
-    if (m) return m[1].trim().replace(/^["']|["']$/g, "");
+    const value = parseEnv(readFileSync(p, "utf8"))[key];
+    if (value !== undefined) return value;
   }
   return undefined;
 }
 
 export function isLocalSupabaseUrl(url: string): boolean {
+  // Next раскрывает ссылки на другие переменные. Для E2E нужен явный адрес.
+  if (url.includes("$")) return false;
   try {
-    return LOCAL_HOSTS.has(new URL(url).hostname);
+    const { protocol, hostname } = new URL(url);
+    return (protocol === "http:" || protocol === "https:") && LOCAL_HOSTS.has(hostname);
   } catch {
     return false;
   }
 }
 
-/** Первый адрес удалённого Supabase, зашитый в собранный `.next`, или null. */
-export function findRemoteSupabaseInBuild(nextDir: string, ignoreOrigins: string[] = []): string | null {
-  // Сканирование всех строк "reliqua.ru" даёт ложные срабатывания на публичных ссылках.
-  // В манифесте API отделён от URL статических картинок и от runtime-окружения.
-  if (existsSync(path.join(nextDir, "BUILD_ID"))) {
-    const file = path.join(nextDir, "required-server-files.json");
-    const api = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")).config?.env?.RELIQUA_BUILD_API : null;
-    if (typeof api !== "string") {
-      throw new Error("E2E остановлены: у сборки нет отметки адреса API. Пересоберите локально.");
-    }
-    if (api && !isLocalSupabaseUrl(api)) return new URL(api).origin;
-  }
-  const stack = [path.join(nextDir, "server"), path.join(nextDir, "static")];
-  while (stack.length > 0) {
-    const dir = stack.pop()!;
-    if (!existsSync(dir)) continue;
-    for (const name of readdirSync(dir)) {
-      const p = path.join(dir, name);
-      if (statSync(p).isDirectory()) {
-        stack.push(p);
-        continue;
-      }
-      if (!name.endsWith(".js")) continue;
-      for (const hit of readFileSync(p, "utf8").match(REMOTE_SUPABASE) ?? []) {
-        if (!ignoreOrigins.includes(hit)) return hit;
-      }
+/** Проверяем адреса и в окружении next start, и в публичных переменных готовой сборки. */
+export function assertSafeE2eTarget(cwd = process.cwd(), env: NodeJS.ProcessEnv = process.env): void {
+  for (const key of ["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_STORAGE_URL"]) {
+    const url = resolveNextEnv(key, cwd, env);
+    if (url && !isLocalSupabaseUrl(url)) {
+      throw new Error(`E2E остановлены. ${key} должен быть пустым или указывать на локальный Supabase.`);
     }
   }
-  return null;
-}
 
-export function assertSafeE2eTarget(opts: {
-  url: string | undefined;
-  buildHit: string | null;
-  allowRemote: boolean;
-}): void {
-  // Даже явный допуск удалённого стенда не распространяется на рабочий домен.
-  for (const address of [opts.url, opts.buildHit]) {
-    if (address && /^https?:\/\/(?:www\.)?reliqua\.ru(?:[.:/?#]|$)/i.test(address)) {
-      throw new Error("E2E остановлены: рабочая база RELIQUA. Пересоберите с локальным API.");
+  // Домен галереи встречается и в обычных ссылках. Адреса API и Storage фиксирует next.config.ts.
+  const nextDir = path.join(cwd, ".next");
+  let markers: Record<string, unknown> | undefined;
+  try {
+    const file = path.join(nextDir, "required-server-files.json");
+    markers = JSON.parse(readFileSync(file, "utf8")).config?.env;
+  } catch {
+    throw new Error("E2E остановлены. Не удалось прочитать манифест сборки. Повторите corepack pnpm build локально.");
+  }
+  for (const key of ["RELIQUA_BUILD_API", "RELIQUA_BUILD_STORAGE"]) {
+    const url = markers?.[key];
+    if (typeof url !== "string") {
+      throw new Error(`E2E остановлены. В сборке нет отметки ${key}. Повторите corepack pnpm build локально.`);
+    }
+    if (url && !isLocalSupabaseUrl(url)) {
+      throw new Error(`E2E остановлены. В сборке ${key} не указывает на локальный Supabase.`);
     }
   }
-  if (opts.allowRemote) return;
-  if (opts.url && !isLocalSupabaseUrl(opts.url)) {
-    throw new Error(
-      `E2E остановлены: приложение смотрит в удалённый Supabase (${opts.url}). ` +
-        "Тесты пишут заявки и подписчиков — запускайте их против локального стека: " +
-        "npx supabase start, ключи из `npx supabase status -o env` в .env.local, затем pnpm build. " +
-        "Осознанный запуск против удалённой БД: E2E_ALLOW_REMOTE=1.",
-    );
-  }
-  if (opts.buildHit) {
-    throw new Error(
-      `E2E остановлены: в сборке .next зашит удалённый Supabase (${opts.buildHit}). ` +
-        "Пересоберите приложение с локальным .env.local: pnpm build.",
-    );
+
+  // Дополнительно исключаем остатки старого облака в клиентском и серверном коде.
+  for (const folder of ["server", "static"]) {
+    const dir = path.join(nextDir, folder);
+    if (!existsSync(dir)) continue;
+    for (const entry of readdirSync(dir, { recursive: true, withFileTypes: true })) {
+      if (!entry.isFile() || !entry.name.endsWith(".js")) continue;
+      if (REMOTE_SUPABASE.test(readFileSync(path.join(entry.parentPath, entry.name), "utf8"))) {
+        throw new Error("E2E остановлены. В сборке найден адрес Supabase Cloud. Пересоберите локально.");
+      }
+    }
   }
 }

@@ -1,4 +1,8 @@
-@import "tailwindcss";
+/* Одинаковый набор классов в рабочей копии и архиве для выпуска. */
+@import "tailwindcss" source(none);
+@source "./";
+@source "../components";
+@source "../lib";
 
 /* =====================================================================
    RELIQUA — light editorial "quiet-luxury" design system
@@ -78,8 +82,7 @@ body {
 }
 .skip-link:focus { transform: translateY(0); }
 
-/* Seven links keep the approved menu design and fit short portrait screens.
-   Overflow is only a fallback for landscape or enlarged system text. */
+/* Компактное меню для невысоких экранов. */
 @media (max-height: 700px) {
   .mobile-menu-nav { padding-block: 0.5rem; }
   .mobile-menu-link { padding-block: 0.75rem; }
@@ -96,13 +99,6 @@ body {
     color-mix(in srgb, var(--color-accent) 45%, transparent),
     transparent
   );
-}
-
-/* Centered short rule used under hero/section eyebrows (RELIQUA reference). */
-.rule-center {
-  height: 1px;
-  width: 4rem;
-  background: color-mix(in srgb, var(--color-accent) 70%, transparent);
 }
 
 /* Animated underline for editorial links. */

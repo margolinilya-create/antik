@@ -64,6 +64,14 @@ afterEach(() => {
 });
 
 describe("избранное: актуальные публичные данные вместо старого снимка", () => {
+  it("не отправляет запрос при отмене во время загрузки клиента", async () => {
+    const controller = new AbortController();
+    const pending = refreshFavorites(["vase"], controller.signal);
+    controller.abort();
+    await expect(pending).rejects.toMatchObject({ name: "AbortError" });
+    expect(db.requests).toHaveLength(0);
+  });
+
   it.each([false, true])("обновляет статус и главное фото; price_on_request=%s скрывает цену в кеше", async (priceOnRequest) => {
     const old = item("vase");
     useFavorites.setState({ items: [old] });

@@ -267,7 +267,6 @@ export async function deleteDraftItem(id: string, version: string): Promise<Acti
 
 export async function setItemStatus(
   id: string,
-  slug: string,
   status: ItemStatus,
   expectedUpdatedAt: string,
   confirmReturn = false,
