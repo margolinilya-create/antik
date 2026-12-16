@@ -176,7 +176,7 @@ test("карточка на телефоне: элемент в фокусе н�
   expect(linkBottom).toBeLessThanOrEqual(panelTop + 1);
 });
 
-test("фокус с клавиатуры: бронзовая обводка по умолчанию, свои стили полей не сломаны", async ({ page }) => {
+test("фокус с клавиатуры: бордовая обводка по умолчанию, свои стили полей не сломаны", async ({ page }) => {
   await page.goto("/");
   // Ссылка шапки без собственного стиля фокуса — берёт общий :focus-visible.
   await page.keyboard.press("Tab");
@@ -185,7 +185,7 @@ test("фокус с клавиатуры: бронзовая обводка по
     return { tag: document.activeElement!.tagName, style: s.outlineStyle, color: s.outlineColor, offset: s.outlineOffset };
   });
   expect(link.tag).toBe("A");
-  expect(link).toMatchObject({ style: "solid", color: "rgb(128, 102, 69)", offset: "2px" });
+  expect(link).toMatchObject({ style: "solid", color: "rgb(96, 36, 56)", offset: "2px" });
   // Поле подписки задаёт focus-visible:outline-offset-1 — утилита перекрывает общий стиль.
   const email = page.locator("#newsletter").getByRole("textbox", { name: "Email для подписки" });
   await expect(email).toBeVisible();
@@ -194,4 +194,29 @@ test("фокус с клавиатуры: бронзовая обводка по
   await page.keyboard.press("Tab");
   await expect(email).toBeFocused();
   expect(await email.evaluate((el) => getComputedStyle(el).outlineOffset)).toBe("1px");
+});
+
+test("разделы коллекции на компьютере и телефоне открывают категории и ищут по каталогу", async ({ page }) => {
+  for (const viewport of [{ width: 1440, height: 900 }, PHONE]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    const entry = viewport.width >= 1280
+      ? page.locator("header").getByRole("link", { name: "Разделы" })
+      : page.locator("#collection-sections").getByRole("link", { name: /^Все .*раздел/ });
+    await entry.click();
+    await expect(page).toHaveURL(/\/sections$/);
+    await expect(page.getByRole("heading", { name: "Коллекция RELIQUA" })).toBeVisible();
+    const tiles = page.locator(".collection-grid a");
+    await expect(tiles.first()).toBeVisible();
+    const category = await tiles.first().getAttribute("href");
+    expect(category).toMatch(/^\/category\//);
+    await tiles.first().click();
+    await expect(page).toHaveURL(new URL(category!, page.url()).href);
+    await page.goBack();
+    const form = page.getByRole("search", { name: "Поиск по каталогу" });
+    await form.getByLabel("Запрос по каталогу").fill("ваза");
+    await form.getByRole("button", { name: "Найти" }).click();
+    await expect(page).toHaveURL(/\/catalog\?q=/);
+    await expect(page.getByLabel("Запрос по каталогу")).toHaveValue("ваза");
+  }
 });

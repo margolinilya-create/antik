@@ -13,7 +13,7 @@ export const webhookSchema = z.object({
 export type DbWebhook = z.infer<typeof webhookSchema>;
 
 /** Витрина: главная, каталог и sitemap устаревают при любой правке её таблиц. */
-const STOREFRONT = ["/", "/catalog", "/sitemap.xml"];
+const STOREFRONT = ["/", "/catalog", "/sections", "/sitemap.xml"];
 /** Справочник марок (/marki) живёт отдельно от каталога: свой хаб, свои шаблоны. */
 const REFERENCE = ["/marki", "/sitemap.xml"];
 const FACTORY = "/(storefront)/marki/[maker]";

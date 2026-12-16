@@ -89,64 +89,64 @@ export default async function CatalogPage({
   if (filters.sort !== str(sp.sort)) flatParams.sort = filters.sort === "newest" ? undefined : filters.sort;
 
   return (
-    <div className="catalog-page space-y-5">
+    <div className="catalog-page catalog-index grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-5 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-x-8 lg:gap-y-8">
       {items.length > 0 && <JsonLd data={buildItemListJsonLd(items)} />}
-      <Breadcrumbs
-        crumbs={[
-          { name: "Главная", url: "/" },
-          { name: "Каталог", url: "/catalog" },
-        ]}
-      />
-      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-4">
-        <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">Каталог</h1>
-        <span className="eyebrow">{formatItemCount(total)}</span>
+      <div className="sr-only focus-within:not-sr-only focus-within:col-span-full">
+        <Breadcrumbs
+          crumbs={[
+            { name: "Главная", url: "/" },
+            { name: "Каталог", url: "/catalog" },
+          ]}
+        />
+      </div>
+      <div className="col-span-full flex flex-wrap items-center justify-between gap-x-5 gap-y-1 lg:col-end-2 lg:row-start-1 lg:w-max lg:items-baseline">
+        <h1 className="font-display text-[clamp(2rem,4.2vw,3.75rem)] leading-tight">Каталог</h1>
+        <span className="text-sm text-muted sm:text-base">{formatItemCount(total)}</span>
       </div>
 
       <CatalogFiltersBar facets={facets} params={flatParams} />
 
-      <div className="flex flex-col gap-3 md:flex-row md:gap-8">
-        <FacetSidebar facets={facets} params={flatParams} total={total} />
+      <FacetSidebar facets={facets} params={flatParams} total={total} />
 
-        <div id="catalog-results" role="region" aria-label="Результаты каталога" tabIndex={-1} className="min-w-0 flex-1 scroll-mt-24">
-          {items.length > 0 ? (
-            <>
-              {/* Карточки — h3: без h2 над сеткой уровень заголовков перескакивал бы. */}
-              <h2 className="sr-only">Предметы</h2>
-              <div className="mb-6 flex items-center justify-end">
-                <SortSelect current={filters.sort ?? "newest"} params={flatParams} hasPublicPrices={facets.price?.min != null} />
-              </div>
-              <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 xl:grid-cols-4">
-                {items.map((item, i) => (
-                  <ItemCard key={item.id} item={item} grid="catalog" eager={i < 4} />
-                ))}
-              </div>
-              {totalPages > 1 && (
-                <Pagination page={page} totalPages={totalPages} basePath="/catalog" params={flatParams} />
-              )}
-            </>
-          ) : beyondLast ? (
-            <div className="border border-dashed border-line bg-surface px-4 py-16 text-center">
-              <p className="text-sm text-muted">На этой странице предметов нет — список короче.</p>
-              <div className="mt-5 text-xs uppercase tracking-[0.16em]">
-                <Link href={pageHref("/catalog", flatParams, 1)} className="link-underline pb-0.5 text-ink">
-                  На первую страницу
-                </Link>
-              </div>
+      <div id="catalog-results" role="region" aria-label="Результаты каталога" tabIndex={-1} className="col-span-full min-w-0 scroll-mt-24 lg:col-start-2">
+        {items.length > 0 ? (
+          <>
+            {/* Карточки — h3: без h2 над сеткой уровень заголовков перескакивал бы. */}
+            <h2 className="sr-only">Предметы</h2>
+            <div className="flex items-center justify-end has-[select]:mb-5">
+              <SortSelect current={filters.sort ?? "newest"} params={flatParams} hasPublicPrices={facets.price?.min != null} />
             </div>
-          ) : (
-            <div className="border border-dashed border-line bg-surface px-4 py-16 text-center">
-              <p className="text-sm text-muted">По вашему запросу ничего не найдено.</p>
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs uppercase tracking-[0.16em]">
-                <Link href="/catalog" className="link-underline pb-0.5 text-ink">
-                  Сбросить фильтры
-                </Link>
-                <Link href="/concierge" className="link-underline pb-0.5 text-accent">
-                  Не нашли нужное? Закажите подбор →
-                </Link>
-              </div>
+            <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-10">
+              {items.map((item, i) => (
+                <ItemCard key={item.id} item={item} grid="catalog" eager={i < 4} />
+              ))}
             </div>
-          )}
-        </div>
+            {totalPages > 1 && (
+              <Pagination page={page} totalPages={totalPages} basePath="/catalog" params={flatParams} />
+            )}
+          </>
+        ) : beyondLast ? (
+          <div className="border border-dashed border-line bg-surface px-4 py-16 text-center">
+            <p className="text-sm text-muted">На этой странице предметов нет — список короче.</p>
+            <div className="mt-5 text-xs uppercase tracking-[0.16em]">
+              <Link href={pageHref("/catalog", flatParams, 1)} className="link-underline pb-0.5 text-ink">
+                На первую страницу
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <div className="border border-dashed border-line bg-surface px-4 py-16 text-center">
+            <p className="text-sm text-muted">По вашему запросу ничего не найдено.</p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs uppercase tracking-[0.16em]">
+              <Link href="/catalog" className="link-underline pb-0.5 text-ink">
+                Сбросить фильтры
+              </Link>
+              <Link href="/concierge" className="link-underline pb-0.5 text-accent">
+                Не нашли нужное? Закажите подбор →
+              </Link>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

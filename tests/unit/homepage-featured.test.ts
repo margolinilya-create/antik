@@ -20,12 +20,12 @@ vi.mock("@/components/marketing/Newsletter", () => ({ Newsletter: () => null }))
 
 import HomePage from "@/app/(storefront)/page";
 
-const featuredSlug = "ispahan-lalique";
+const featuredSlug = "marguerites-lalique";
 const photo: ItemImage = { storage_path: "items/featured.jpg", alt_ru: null, width: 800, height: 1000, blurhash: null };
 const candidate = (overrides: Partial<ItemDetail> = {}): ItemDetail => ({
-  id: "curated-item", slug: featuredSlug, title_ru: "Ispahan", subtitle_ru: null,
+  id: "curated-item", slug: featuredSlug, title_ru: "«Marguerites»", subtitle_ru: null,
   description_ru: null, condition: null, condition_note_ru: null, provenance_ru: null,
-  year_made_text: null, year_made_from: 1952, year_made_to: 1952,
+  year_made_text: null, year_made_from: 1941, year_made_to: 1941,
   length_mm: null, height_mm: 240, width_mm: null, depth_mm: null, diameter_mm: 200, weight_g: null,
   price: null, currency: "RUB", price_on_request: true, status: "in_stock",
   seo_title: null, seo_description: null, updated_at: "2026-01-01T00:00:00Z",
@@ -58,7 +58,7 @@ describe("главная: осознанный выбор предмета в ф
   it("показывает доступный предмет с фото и исключает его из шести новинок", async () => {
     const { featured, arrivals } = await render();
     expect(queries.featured).toHaveBeenCalledWith(featuredSlug);
-    expect(featured?.querySelector("h2")?.textContent).toBe("Ispahan");
+    expect(featured?.querySelector("h1")?.textContent).toBe("Чаша «Marguerites»");
     const action = [...featured!.querySelectorAll<HTMLAnchorElement>("a")].find((link) => link.textContent?.includes("Рассмотреть предмет"));
     expect(action?.getAttribute("href")).toBe(`/item/${featuredSlug}`);
     expect(arrivals).toEqual(arrivalSlugs.filter((slug) => slug !== featuredSlug).slice(0, 6).map((slug) => `/item/${slug}`));

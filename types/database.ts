@@ -71,6 +71,7 @@ export interface ItemImage {
 
 /** Shape returned by the `search_items` RPC for each list row. */
 export interface ItemListRow {
+  year_made_text?: string | null;
   id: string;
   slug: string;
   title_ru: string;

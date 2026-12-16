@@ -462,3 +462,24 @@ describe("журнал: статья с датой публикации в бу�
     }
   });
 });
+
+describe("датировка в каталоге", () => {
+  const page = { ...EMPTY_SEARCH, total: 2, items: [{ id: "a" }, { id: "b", era: "Барокко" }] };
+  it("добавляет даты одним запросом по ID без перестановки результатов", async () => {
+    state.respond = (chain) => has(chain, "from", "items")
+      ? ok([{ id: "b", year_made_text: "около 1700" }, { id: "a", year_made_text: "1941 год" }])
+      : ok(page);
+    const { items } = await searchCatalog("{}");
+    expect(state.chains).toHaveLength(2);
+    expect(state.chains[1]).toContainEqual(["in", "id", ["a", "b"]]);
+    expect(items).toEqual([
+      { id: "a", year_made_text: "1941 год" },
+      { id: "b", era: "Барокко", year_made_text: "около 1700" },
+    ]);
+  });
+
+  it("сохраняет предметы и эпоху при сбое дополнительного запроса", async () => {
+    state.respond = (chain) => has(chain, "from", "items") ? DB_DOWN : ok(page);
+    await expect(searchCatalog("{}")).resolves.toEqual(page);
+  });
+});

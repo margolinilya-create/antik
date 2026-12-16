@@ -4,7 +4,7 @@ import { createStaticClient } from "@/lib/supabase/static";
 import { isSupabaseConfigured } from "@/lib/env";
 import { orderImages } from "@/lib/images/order";
 import { LIVE_STATUSES } from "@/lib/item-status";
-import { SITEMAP_ROW_LIMIT, fetchAllRows, must, mustMaybe } from "@/lib/queries/result";
+import { SITEMAP_ROW_LIMIT, bestEffort, fetchAllRows, must, mustMaybe } from "@/lib/queries/result";
 import type {
   ItemDetail,
   ItemListRow,
@@ -80,7 +80,22 @@ export const getLandingItems = cache(
  * и для страницы. Ключ — JSON фильтров: `cache()` сравнивает аргументы по значению только у примитивов.
  */
 export const searchCatalog = cache(
-  (filtersJson: string): Promise<SearchResult> => searchItems(JSON.parse(filtersJson) as SearchFilters),
+  async (filtersJson: string): Promise<SearchResult> => {
+    const result = await searchItems(JSON.parse(filtersJson) as SearchFilters);
+    if (!result.items.length) return result;
+    // search_items не возвращает датировку. Читаем её одним запросом для всей страницы.
+    // При сбое по-прежнему выводим эпоху из основного ответа.
+    return bestEffort<SearchResult>(async () => {
+      const rows = must("catalog.dating", await createStaticClient().from("items")
+        .select("id, year_made_text")
+        .in("id", result.items.map((item) => item.id)));
+      const dates = new Map(rows.map((row) => [row.id, row.year_made_text]));
+      return {
+        ...result,
+        items: result.items.map((item) => ({ ...item, year_made_text: dates.get(item.id) ?? null })),
+      };
+    }, result);
+  },
 );
 
 export interface SitemapItem {

@@ -66,7 +66,7 @@ export function SearchOverlay({ onOpen }: { onOpen?: () => void }) {
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-controls="site-search"
-        className="flex size-6 items-center justify-center text-muted transition-colors hover:text-ink"
+        className="flex size-11 items-center justify-center text-ink transition-colors hover:text-accent"
       >
         <Search className="size-5" aria-hidden />
       </button>

@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import type { CartItem } from "@/lib/cart/store";
 import { useBuyNow } from "@/lib/hooks/useBuyNow";
 import { WaitlistForm } from "./WaitlistForm";
@@ -49,9 +50,10 @@ export function BuyButton({
     <button
       type="button"
       onClick={buyNow}
-      className="gallery-primary w-full py-4 text-sm"
+      className="gallery-primary w-full justify-between px-4 py-3.5 text-base sm:px-6 sm:py-4"
     >
       {item.price_on_request || item.price == null ? "Запросить стоимость" : "Приобрести"}
+      <ArrowRight size={22} strokeWidth={1.5} aria-hidden />
     </button>
   );
 }

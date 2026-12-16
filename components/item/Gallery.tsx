@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
+import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import Image from "next/image";
 import { imageUrl } from "@/lib/supabase/storage";
 import { reachGoal } from "@/lib/analytics";
@@ -15,7 +16,7 @@ const SIZES = "(max-width: 768px) 100vw, 600px";
  * Фото предмета: лента со scroll-snap (свайп на телефоне), миниатюры, лайтбокс.
  * Фото целиком — object-contain на белом фоне, без рамки и паспарту.
  */
-export function Gallery({ images, title }: { images: ItemImage[]; title: string }) {
+export function Gallery({ images, title, feature = false }: { images: ItemImage[]; title: string; feature?: boolean }) {
   const [active, setActive] = useState(0);
   const [lightbox, setLightbox] = useState<number | null>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -71,8 +72,8 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
   }
 
   return (
-    <div className="min-w-0 space-y-3">
-      <div className="relative bg-white">
+    <div className={feature ? "feature-gallery min-w-0" : "item-gallery min-w-0"}>
+      <div className="gallery-frame relative min-w-0 bg-white">
         <div
           ref={track}
           onScroll={onScroll}
@@ -104,7 +105,7 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
                 tabIndex={i === active ? 0 : -1}
                 onClick={() => openAt(i)}
                 onKeyDown={(e) => onSlideKey(e, i)}
-                className="relative block aspect-square w-full cursor-zoom-in bg-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+                className="gallery-slide relative block w-full cursor-zoom-in bg-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
               >
                 <span className="sr-only">Открыть во весь экран: </span>
                 <Image
@@ -122,14 +123,7 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
             </div>
           ))}
         </div>
-        {n > 1 && (
-          <p
-            aria-hidden
-            className="pointer-events-none absolute bottom-3 right-3 bg-bg/85 px-2 py-1 text-[0.65rem] uppercase tracking-[0.14em] text-muted md:hidden"
-          >
-            {active + 1} / {n}
-          </p>
-        )}
+        {!feature && <Maximize2 size={20} aria-hidden className="pointer-events-none absolute right-1 bottom-2 bg-white/80 text-ink" />}
         {/* Смена фото свайпом, миниатюрой или стрелками озвучивается; пока открыт лайтбокс, говорит его счётчик. */}
         {n > 1 && (
           <p role="status" className="sr-only">
@@ -138,8 +132,19 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
         )}
       </div>
 
-      {n > 1 && (
-        <div className="flex gap-2 overflow-x-auto overscroll-x-contain pb-2 sm:grid sm:grid-cols-5 sm:overflow-visible sm:pb-0">
+      {n > 1 && feature && (
+        <div className="flex items-center justify-center gap-3 text-xs tabular-nums">
+          <button type="button" className="grid size-11 place-items-center" aria-label="Предыдущее фото" onClick={() => show((active + n - 1) % n)}>
+            <ChevronLeft size={19} strokeWidth={1.4} aria-hidden />
+          </button>
+          <span aria-hidden>{active + 1}  /  {n}</span>
+          <button type="button" className="grid size-11 place-items-center" aria-label="Следующее фото" onClick={() => show((active + 1) % n)}>
+            <ChevronRight size={19} strokeWidth={1.4} aria-hidden />
+          </button>
+        </div>
+      )}
+      {n > 1 && !feature && (
+        <div className="gallery-thumbs">
           {images.map((img, i) => (
             <button
               key={img.storage_path}
@@ -147,11 +152,11 @@ export function Gallery({ images, title }: { images: ItemImage[]; title: string 
               onClick={() => show(i)}
               aria-label={`Показать фото ${i + 1} из ${n}`}
               aria-current={i === active ? "true" : undefined}
-              className={`relative aspect-square w-16 shrink-0 overflow-hidden bg-white transition-colors after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:z-10 after:h-px sm:w-full ${
+              className={`relative shrink-0 overflow-hidden bg-white transition-colors after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:z-10 after:h-0.5 ${
                 i === active ? "after:bg-accent" : "after:bg-transparent hover:after:bg-muted"
               }`}
             >
-              <Image src={imageUrl(img.storage_path)} alt="" fill sizes="120px" className="object-contain" />
+              <Image src={imageUrl(img.storage_path)} alt="" fill sizes="80px" className="object-contain" />
             </button>
           ))}
         </div>

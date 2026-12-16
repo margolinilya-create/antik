@@ -15,7 +15,7 @@ const item: ItemListRow = {
 
 describe("ширина фото в сетках витрины", () => {
   it.each([
-    { grid: "catalog", width: 231 },
+    { grid: "catalog", width: 315 },
     { grid: "arrivals", width: 400 },
     { grid: undefined, width: 295 },
   ] as const)("сетка $grid при ширине экрана от 1280 px — $width px", ({ grid, width }) => {

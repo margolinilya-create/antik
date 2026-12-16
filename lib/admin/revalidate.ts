@@ -82,6 +82,7 @@ export async function revalidateItems(
     .in("id", ids);
   revalidatePath("/");
   revalidatePath("/catalog");
+  revalidatePath("/sections");
   revalidatePath("/sitemap.xml");
   revalidatePath("/brands");
   revalidatePath("/collectors");

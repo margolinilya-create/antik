@@ -6,7 +6,8 @@ import { getItemBySlug, getPublishedSlugs } from "@/lib/queries/items";
 import { ConditionReport } from "@/components/item/ConditionReport";
 import { itemSpecs } from "@/components/item/item-specs";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { ArrowLeft } from "lucide-react";
+import { displayImages, displayTitle, FEATURED_SLUG } from "@/lib/format/collection";
 import { Gallery } from "@/components/item/Gallery";
 import { BuyButton } from "@/components/item/BuyButton";
 import { StickyItemCta } from "@/components/item/StickyItemCta";
@@ -25,7 +26,7 @@ import { imageUrl } from "@/lib/supabase/storage";
 import { listRelatedItems } from "@/lib/queries/content";
 import { listMarksForItem } from "@/lib/queries/marks";
 import { MarkCard } from "@/components/reference/MarkCard";
-import { buildProductJsonLd } from "@/lib/seo/jsonld";
+import { buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/seo/jsonld";
 import { itemMetaDescription, itemMetaTitle } from "@/lib/seo/item-meta";
 import type { ItemListRow } from "@/types/database";
 import { formatPrice, statusLabel } from "@/lib/format";
@@ -101,7 +102,9 @@ export default async function ItemPage({
       : null,
   };
 
-  const specs = itemSpecs(item);
+  const properties = itemSpecs(item);
+  const credits = properties.filter((s) => s.credit);
+  const specs = properties.filter((s) => !s.credit);
 
   const cartItem: CartItem = {
     slug: item.slug,
@@ -114,54 +117,55 @@ export default async function ItemPage({
 
   return (
     <>
-    <article className="catalog-page space-y-9 sm:space-y-14">
+    <article className="item-page space-y-9 sm:space-y-14">
       <JsonLd data={buildProductJsonLd(item)} />
-      <Breadcrumbs
-        crumbs={[
-          { name: "Главная", url: "/" },
-          { name: "Каталог", url: "/catalog" },
-          ...(item.category
-            ? [{ name: item.category.name_ru, url: `/category/${item.category.slug}` }]
-            : []),
-          { name: item.title_ru, url: `/item/${item.slug}` },
-        ]}
-      />
+      <JsonLd data={buildBreadcrumbJsonLd([
+        { name: "Главная", url: "/" },
+        { name: "Каталог", url: "/catalog" },
+        ...(item.category ? [{ name: item.category.name_ru, url: `/category/${item.category.slug}` }] : []),
+        { name: item.title_ru, url: `/item/${item.slug}` },
+      ])} />
+      <nav aria-label="Хлебные крошки" className="mb-1 flex min-h-12 items-center gap-3 text-sm text-muted sm:mb-3 sm:mt-4">
+        <Link href="/catalog" className={`items-center gap-2 py-3 hover:text-accent ${item.category ? "hidden sm:flex" : "flex"}`}>
+          <ArrowLeft size={17} aria-hidden /> Каталог
+        </Link>
+        {item.category && (
+          <>
+            <span aria-hidden className="hidden sm:inline">/</span>
+            <Link href={`/category/${item.category.slug}`} className="flex items-center gap-2 py-3 hover:text-accent">
+              <ArrowLeft size={17} aria-hidden className="sm:hidden" />
+              <span className="sm:hidden">К разделу «{item.category.name_ru}»</span>
+              <span className="hidden sm:inline">{item.category.name_ru}</span>
+            </Link>
+          </>
+        )}
+      </nav>
 
-      <div className="grid gap-6 md:grid-cols-2 md:gap-10 lg:gap-16">
-        <Gallery images={item.images} title={item.title_ru} />
-
-        <div className="min-w-0 space-y-5 md:pt-4">
-          <div>
-            {item.category && (
-              <p className="eyebrow mb-3 text-accent">
-                <Link href={`/category/${item.category.slug}`} className="transition-colors hover:text-ink">
-                  {item.category.name_ru}
-                </Link>
-              </p>
-            )}
-            <h1 className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
-              {item.title_ru}
-            </h1>
-            {(item.maker || item.era || item.year_made_text) && (
-              <p className="mt-3 text-sm leading-relaxed text-accent">{[item.maker?.name_ru, item.year_made_text || item.era?.name_ru].filter(Boolean).join(" · ")}</p>
-            )}
-            {item.subtitle_ru && (
-              <p className="mt-3 text-muted">{item.subtitle_ru}</p>
-            )}
-            {item.status === "in_stock" && (
-              <p className="mt-4 inline-flex items-center gap-2 text-xs leading-5 uppercase tracking-[0.08em] text-accent">
-                <span aria-hidden>✦</span> Единственный экземпляр
-              </p>
-            )}
+      <div className="grid items-start gap-3 md:grid-cols-[1.18fr_1fr] md:gap-[5%] lg:gap-[6.5%]">
+        <Gallery key={item.id} images={displayImages(item)} title={item.title_ru} />
+        <div className="min-w-0 md:pt-3">
+          <div className="flex min-h-8 items-center justify-between gap-3">
+            <p className="object-credit">
+              {credits.map((s) => <span key={s.label}><span className="sr-only">{s.label} </span>{s.value}</span>)}
+            </p>
+            <FavoriteButton item={row} variant="inline" />
           </div>
-
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-line py-4 sm:py-5">
-            <span className="font-display text-2xl font-medium tracking-wide text-ink">
+          <h1 className="mt-1 font-display text-[clamp(1.8rem,8vw,2.1rem)] leading-[1.1] text-accent md:mt-3 md:text-[clamp(2rem,3.5vw,3.125rem)]">
+            {displayTitle(item)}
+          </h1>
+          {item.subtitle_ru && <p className="mt-3 text-muted">{item.subtitle_ru}</p>}
+          {item.slug === FEATURED_SLUG && !item.subtitle_ru && (
+            <p className="mt-5 hidden text-base leading-relaxed text-muted md:block lg:text-lg">
+              Рельеф из маргариток покрывает всю поверхность чаши.{item.images.length === 6 && " На шестом снимке можно рассмотреть подпись."}
+            </p>
+          )}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line py-3 md:mt-6 md:py-4">
+            <span className="font-display text-2xl font-medium text-ink lg:text-[1.7rem]">
               {formatPrice(item.price, item.currency, item.price_on_request)}
             </span>
             {item.status === "in_stock" ? (
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.06em] text-muted">
-                <span className="size-1.5 rounded-full bg-green-700" aria-hidden /> В наличии
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink sm:text-sm">
+                <span className="size-1.5 rounded-full bg-[#3c6656]" aria-hidden /> В наличии<span className="sr-only">, единственный экземпляр</span>
               </span>
             ) : (
               <span className="border border-line px-2.5 py-1 text-xs font-medium uppercase tracking-[0.06em] text-accent">
@@ -171,14 +175,14 @@ export default async function ItemPage({
           </div>
 
           {/* CTA hierarchy: one solid primary, secondary actions as quiet links. */}
-          <div id={ITEM_CTA_ID} className="scroll-mt-28 space-y-4">
+          <div id={ITEM_CTA_ID} className="scroll-mt-28 space-y-2">
             <BuyButton status={item.status} item={cartItem} />
             {item.status === "in_stock" && (
-              <p className="text-sm leading-relaxed text-muted">Оставьте заявку, чтобы согласовать стоимость и детали приобретения. Онлайн-оплата не требуется.</p>
+              <p className="text-[0.8125rem] leading-normal text-muted sm:text-sm">Оставьте контакт для ответа галереи. Онлайн-оплата не требуется.</p>
             )}
             {item.status !== "sold" && (
               // Links sit side by side; an opened form takes the full row.
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 lg:justify-start lg:gap-x-6">
                 <MakeOffer slug={item.slug} />
                 <RequestMedia slug={item.slug} />
               </div>
@@ -186,25 +190,25 @@ export default async function ItemPage({
             {item.status !== "sold" && (
               <MessengerButtons title={item.title_ru} path={`/item/${item.slug}`} />
             )}
-            <FavoriteButton item={row} variant="full" />
           </div>
 
-          <TrustBadges />
-
           {specs.length > 0 && (
-            <dl className="divide-y divide-line border border-line bg-surface text-sm">
+            <dl className="mt-3 divide-y divide-line border-y border-line text-sm sm:mt-5 sm:text-base">
               {specs.map((s, i) => (
-                <div key={i} className="flex justify-between gap-4 px-4 py-3">
-                  <dt className="text-xs leading-5 uppercase tracking-[0.04em] text-muted">
+                <div key={i} className="flex justify-between gap-4 py-3 sm:py-4">
+                  <dt className="text-muted">
                     {s.label}
                   </dt>
-                  <dd className="text-right font-medium text-ink">{s.value}</dd>
+                  <dd className="min-w-0 text-right font-medium text-ink [overflow-wrap:anywhere]">{s.value}</dd>
                 </div>
               ))}
             </dl>
           )}
 
-          <ShareButtons url={new URL(`/item/${item.slug}`, site.url).href} title={item.title_ru} />
+          <div className="mt-6 space-y-5">
+            <TrustBadges />
+            <ShareButtons url={new URL(`/item/${item.slug}`, site.url).href} title={item.title_ru} />
+          </div>
         </div>
       </div>
 

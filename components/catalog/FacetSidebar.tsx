@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { SlidersHorizontal, X } from "lucide-react";
 import Link from "next/link";
 import { formatPrice } from "@/lib/format";
 import type { Facets } from "@/types/database";
@@ -25,21 +26,22 @@ function FacetGroup({
   const contentId = `catalog-facet-${facetKey}`;
   if (values.length === 0) return null;
   return (
-    <div className="border-b border-line py-4">
-      <h2 className="mb-2">
+    <div className="border-b border-line py-2">
+      <h2>
         <button
           type="button"
           onClick={() => setExpanded((value) => !value)}
           aria-expanded={expanded}
           aria-controls={contentId}
-          className="flex min-h-11 w-full items-center justify-between gap-3 text-left font-display text-lg font-medium text-ink md:hidden"
+          className="flex min-h-11 w-full items-center justify-between gap-3 text-left font-display text-xl font-medium text-ink lg:text-2xl"
         >
-          <span>{title}</span>
+          {facetKey === "category" ? (
+            <><span className="lg:hidden">{title}</span><span className="hidden lg:inline">Разделы</span></>
+          ) : title}
           <span aria-hidden className="font-sans text-sm text-muted">{expanded ? "−" : "+"}</span>
         </button>
-        <span className="hidden font-display text-lg font-medium text-ink md:block">{title}</span>
       </h2>
-      <ul id={contentId} className={`${expanded ? "block" : "hidden"} space-y-0.5 md:block`}>
+      <ul id={contentId} className={`${expanded ? "block" : "hidden"} py-2`}>
         {values.map((v) => {
           const active = params[facetKey] === v.slug;
           return (
@@ -47,7 +49,7 @@ function FacetGroup({
               <Link
                 href={toggleCatalogFilter(params, facetKey, v.slug)}
                 onClick={onSelect}
-                className={`flex min-h-11 items-center justify-between gap-2 text-sm transition-colors hover:text-accent md:min-h-8 ${
+                className={`flex min-h-11 items-center justify-between gap-2 text-sm transition-colors hover:text-accent lg:min-h-10 ${
                   active ? "font-medium text-accent" : "text-ink/80"
                 }`}
               >
@@ -98,7 +100,7 @@ export function FacetSidebar({
     });
   }
   return (
-    <aside className="w-full shrink-0 md:w-52 lg:w-56">
+    <aside className="contents">
       {/* Mobile: collapse facets behind a toggle so products show first. */}
       <button
         ref={toggleRef}
@@ -106,13 +108,13 @@ export function FacetSidebar({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="catalog-facets"
-        className="flex min-h-12 w-full items-center justify-between border border-line bg-surface px-4 py-3 text-sm font-medium text-ink md:hidden"
+        className="col-start-2 row-start-2 flex min-h-12 items-center justify-center gap-2 border border-muted px-3 text-sm font-medium text-ink hover:text-accent lg:hidden"
       >
-        <span>Фильтры{hasActive ? ` · ${activeKeys.length}` : ""}</span>
-        <span aria-hidden>{open ? "−" : "+"}</span>
+        {open ? <X size={17} aria-hidden /> : <SlidersHorizontal size={17} aria-hidden />}
+        <span>Фильтры{hasActive && <span className="max-[380px]:sr-only"> · {activeKeys.length}</span>}</span>
       </button>
 
-      <div id="catalog-facets" className={`${open ? "block" : "hidden"} md:block`}>
+      <div id="catalog-facets" className={`${open ? "block" : "hidden"} col-span-full border-t border-line lg:col-end-2 lg:block`}>
         {hasActive && (
           <Link
             href="/catalog"
@@ -136,7 +138,7 @@ export function FacetSidebar({
             от {formatPrice(facets.price.min)} до {formatPrice(facets.price.max)}
           </div>
         )}
-        <button type="button" onClick={showResults} className="gallery-primary mt-5 w-full md:hidden">
+        <button type="button" onClick={showResults} className="gallery-primary mt-5 w-full lg:hidden">
           Показать предметы — {total.toLocaleString("ru-RU")}
         </button>
       </div>

@@ -3,6 +3,7 @@ import { conditionLabel, formatDating, formatDimensions, formatWeight } from "@/
 import type { ItemDetail } from "@/types/database";
 
 export interface ItemSpec {
+  credit?: boolean;
   label: string;
   value: React.ReactNode;
 }
@@ -23,10 +24,12 @@ export function itemSpecs(item: ItemDetail): ItemSpec[] {
     : maker?.reference_status === "published" ? `/marki/${maker.slug}` : null;
   return [
     maker && {
+      credit: true,
       label: "Мастер / автор",
       value: makerHref ? <Link href={makerHref} className={LINK}>{maker.name_ru}</Link> : maker.name_ru,
     },
     dating && {
+      credit: true,
       label: "Датировка",
       value: item.era ? <Link href={`/era/${item.era.slug}`} className={LINK}>{dating}</Link> : dating,
     },

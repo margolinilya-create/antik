@@ -42,7 +42,7 @@ export function SortSelect({
     router.push(qs ? `/catalog?${qs}` : "/catalog");
   }
 
-  if (options.length === 1) return <p className="text-sm text-muted">Сначала новые</p>;
+  if (options.length === 1) return <p className="sr-only">Сначала новые</p>;
 
   return (
     <label className="flex flex-wrap items-center gap-2 text-xs tracking-[0.06em] text-muted">

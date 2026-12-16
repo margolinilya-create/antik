@@ -25,7 +25,7 @@ export function FavoriteButton({
         aria-pressed={on}
         className="flex min-h-11 w-full items-center justify-center gap-2 border border-line px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.08em] text-muted transition-colors hover:border-accent hover:text-ink"
       >
-        <Heart className={`size-4 ${on ? "fill-accent text-accent" : ""}`} strokeWidth={1.6} aria-hidden />
+        <Heart className={`size-[19px] ${on ? "fill-accent text-accent" : ""}`} strokeWidth={1.6} aria-hidden />
         {on ? "В избранном" : "В избранное"}
       </button>
     );
@@ -41,10 +41,10 @@ export function FavoriteButton({
       }}
       aria-label={on ? "Убрать из избранного" : "В избранное"}
       aria-pressed={on}
-      className="relative z-20 -mr-2 flex size-11 shrink-0 items-center justify-center bg-transparent text-ink transition-colors hover:text-accent"
+      className="relative z-20 -my-1.5 -mr-2.5 flex size-11 shrink-0 items-center justify-center bg-transparent text-ink transition-colors hover:text-accent"
     >
       <Heart
-        className={`size-4 ${on ? "fill-accent text-accent" : "text-current"}`}
+        className={`size-[19px] ${on ? "fill-accent text-accent" : "text-current"}`}
         strokeWidth={1.6}
         aria-hidden
       />

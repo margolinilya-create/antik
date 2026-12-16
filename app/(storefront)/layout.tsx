@@ -1,3 +1,4 @@
+import "./collection.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { TrustBar } from "@/components/layout/TrustBar";
@@ -20,11 +21,11 @@ export default async function StorefrontLayout({
     <>
       <JsonLd data={buildOrganizationJsonLd(rating)} />
       <a href="#main-content" className="skip-link">Перейти к содержимому</a>
-      <TrustBar />
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1280px] scroll-mt-24 flex-1 px-5 py-10 md:py-14">
         {children}
       </main>
+      <TrustBar />
       <SiteFooter categories={categories} />
       <CookieBanner />
       <Analytics siteHost={new URL(env.siteUrl).host} />

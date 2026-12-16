@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { site } from "@/lib/site";
 import { COLLECTORS_PATH } from "@/lib/knowledge/navigation";
 import { SearchOverlay } from "@/components/search/SearchOverlay";
@@ -10,10 +11,9 @@ import { CartLink } from "./CartLink";
 import { FavoritesLink } from "./FavoritesLink";
 
 const NAV_LEFT = [
-  { href: "/catalog?category=zhivopis", label: "Живопись" },
-  { href: "/catalog?category=ikony", label: "Иконы" },
-  { href: "/catalog?category=farfor", label: "Фарфор" },
   { href: "/catalog", label: "Каталог" },
+  { href: "/sections", label: "Разделы" },
+  { href: "/concierge", label: "Подбор под запрос" },
 ];
 
 const NAV_RIGHT = [
@@ -21,15 +21,24 @@ const NAV_RIGHT = [
   { href: "/about", label: "О нас" },
 ];
 
-const MOBILE_EXTRA = [
-  { href: "/concierge", label: "Подбор под запрос" },
+const MOBILE_LINKS = [
+  NAV_LEFT[0], NAV_LEFT[2],
   { href: "/sell", label: "Предложить антиквариат" },
+  ...NAV_RIGHT,
 ];
 
-const linkCls =
-  "link-underline whitespace-nowrap py-1 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-muted transition-colors hover:text-ink";
-
 export function SiteHeader() {
+  const pathname = usePathname();
+  const navLink = ({ href, label }: { href: string; label: string }) => (
+    <Link
+      key={href}
+      href={href}
+      aria-current={pathname === href ? "page" : undefined}
+      className="flex min-h-11 items-center whitespace-nowrap font-medium underline-offset-8 hover:text-accent aria-[current]:text-accent aria-[current]:underline"
+    >
+      {label}
+    </Link>
+  );
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -56,55 +65,37 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg">
-      <div className="mx-auto grid max-w-[1320px] grid-cols-[auto_1fr_auto] items-center gap-2 px-4 py-3 min-[360px]:gap-3 sm:px-5 xl:grid-cols-3 xl:py-5">
-        {/* Left: mobile burger / desktop category nav */}
-        <div className="flex items-center md:justify-start">
-          <button
-            ref={menuButtonRef}
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Закрыть меню" : "Открыть меню"}
-            aria-expanded={open}
-            aria-controls={open ? "mobile-menu" : undefined}
-            className="flex size-9 -ml-1 items-center justify-center text-ink xl:hidden"
-          >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
-          <nav aria-label="Коллекция" className="hidden items-center gap-4 xl:flex xl:gap-7">
-            {NAV_LEFT.map((n) => (
-              <Link key={n.href} href={n.href} className={linkCls}>
-                {n.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-
-        {/* Center: wordmark */}
+    <header
+      className="sticky top-0 z-40 border-b border-line bg-bg"
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
+      <div className="mx-auto flex h-[62px] max-w-[1280px] items-center gap-2 px-4 sm:px-5 xl:h-[84px] xl:justify-between">
+        <button
+          ref={menuButtonRef}
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-label={open ? "Закрыть меню" : "Открыть меню"}
+          aria-expanded={open}
+          aria-controls={open ? "mobile-menu" : undefined}
+          className="flex size-11 -ml-2 items-center justify-center text-ink xl:hidden"
+        >
+          {open ? <X className="size-5" /> : <Menu className="size-5" />}
+        </button>
         <Link
           href="/"
           onClick={() => setOpen(false)}
           aria-label={`${site.name} — на главную`}
-          className="flex flex-col items-center justify-center leading-none"
+          className="flex min-h-11 items-center font-display text-[clamp(1.13rem,5.7vw,2rem)] tracking-[0.17em] text-accent"
         >
-          <span className="font-display text-[1.35rem] tracking-[0.2em] text-ink sm:text-[1.7rem] sm:tracking-[0.3em]">
-            {site.name}
-          </span>
-          <span className="mt-2 hidden text-[0.55rem] tracking-[0.34em] text-faint sm:block">
-            {site.wordmarkTagline}
-          </span>
+          {site.name}
         </Link>
-
-        {/* Right: desktop nav + utilities */}
-        {/* Значки — поле касания 24 × 24 (WCAG 2.5.8); на экране уже 360 px промежутки меньше — без выхода за край. */}
-        <div className="flex items-center justify-end gap-2 min-[360px]:gap-4 xl:gap-6">
-          <nav aria-label="Галерея" className="hidden items-center gap-4 xl:flex xl:gap-7">
-            {NAV_RIGHT.map((n) => (
-              <Link key={n.href} href={n.href} className={linkCls}>
-                {n.label}
-              </Link>
-            ))}
-          </nav>
+        <div className="hidden gap-8 xl:flex">
+          <nav aria-label="Коллекция" className="flex gap-8">{NAV_LEFT.map(navLink)}</nav>
+          <nav aria-label="Галерея" className="flex gap-8">{NAV_RIGHT.map(navLink)}</nav>
+        </div>
+        <div className="-mr-3 ml-auto flex items-center xl:ml-0 xl:gap-1">
           <SearchOverlay onOpen={() => setOpen(false)} />
           <FavoritesLink onClick={() => setOpen(false)} />
           <CartLink onClick={() => setOpen(false)} />
@@ -113,16 +104,16 @@ export function SiteHeader() {
 
       {/* Mobile menu panel */}
       {open && (
-        <div id="mobile-menu" className="max-h-[calc(100svh-8rem)] overflow-y-auto overscroll-contain border-t border-line bg-bg xl:hidden">
+        <div id="mobile-menu" className="absolute inset-x-0 top-full max-h-[calc(100dvh-64px)] border-b overflow-y-auto overscroll-contain border-t border-line bg-bg xl:hidden">
           <nav aria-label="Меню сайта" className="mobile-menu-nav mx-auto flex max-w-[1320px] flex-col px-5 py-4">
-            {[NAV_LEFT[3], ...MOBILE_EXTRA, ...NAV_RIGHT].map((n) => (
+            {MOBILE_LINKS.map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
                 onClick={() => setOpen(false)}
-                className="mobile-menu-link flex min-h-11 items-center border-b border-line/60 py-4 text-sm uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink"
+                className="mobile-menu-link flex min-h-11 items-center justify-between border-b border-line py-4 text-base text-ink transition-colors hover:text-ink"
               >
-                {n.label}
+                {n.label} <ArrowUpRight size={17} aria-hidden />
               </Link>
             ))}
           </nav>

@@ -1,5 +1,5 @@
 /**
- * Thin site-wide trust strip, shown above the header on every storefront
+ * Thin site-wide trust strip, shown above the footer on every storefront
  * page. Compact echo of the homepage GuaranteesStrip. На телефоне пункты
  * переносятся на вторую строку, а не уезжают за край: прокручиваемую полосу
  * не видно и с клавиатуры до неё не добраться.

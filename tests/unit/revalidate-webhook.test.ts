@@ -24,7 +24,7 @@ describe("pathsForWebhook", () => {
     const paths = pathsForWebhook(upd("items", { slug: "novyj" }, { slug: "staryj" }));
     expect(paths).toEqual(
       expect.arrayContaining([
-        "/", "/catalog", "/sitemap.xml",
+        "/", "/catalog", "/sections", "/sitemap.xml",
         "/item/novyj", "/item/staryj",
         "/(storefront)/category/[slug]", "/(storefront)/era/[slug]", "/(storefront)/maker/[slug]",
       ]),

@@ -42,6 +42,17 @@ const render = (images: ReturnType<typeof img>[]) =>
   act(() => root.render(createElement(Gallery, { images, title: "Ваза" })));
 
 describe("Gallery", () => {
+  it("на главной стрелки листают ракурсы по кругу, озвучивая текущий номер", () => {
+    const images = [img("a"), img("b"), img("c")];
+    act(() => root.render(createElement(Gallery, { images, title: "Чаша", feature: true })));
+    const click = (label: string) => act(() => host.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`)!.click());
+    const status = host.querySelector('[role="status"]')!;
+    click("Предыдущее фото");
+    expect(status.textContent).toBe("Фото 3 из 3");
+    click("Следующее фото");
+    expect(status.textContent).toBe("Фото 1 из 3");
+  });
+
   it("лента слайдов и миниатюры с понятными подписями", () => {
     render([img("a"), img("b"), img("c")]);
     expect(host.querySelectorAll("[data-slide]")).toHaveLength(3);

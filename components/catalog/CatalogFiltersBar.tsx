@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Search, X } from "lucide-react";
+import { CatalogSearch } from "./CatalogSearch";
+import { X } from "lucide-react";
 import { activeCatalogKeys, toggleCatalogFilter, type CatalogFilterKey } from "@/lib/catalog-filters";
 import type { Facets } from "@/types/database";
 
@@ -21,15 +22,13 @@ export function CatalogFiltersBar({ facets, params }: { facets: Facets; params: 
   };
 
   return (
-    <div className="space-y-3">
-      <form action="/catalog" method="get" role="search" aria-label="Поиск по каталогу" className="flex items-stretch border border-line bg-surface">
+    <>
+      <CatalogSearch compact query={params.q}>
         {keys.filter((key) => key !== "q").map((key) => <input key={key} type="hidden" name={key} value={params[key]} />)}
         {params.sort && <input type="hidden" name="sort" value={params.sort} />}
-        <input key={params.q ?? ""} name="q" defaultValue={params.q ?? ""} placeholder="Предмет, мануфактура, эпоха…" aria-label="Запрос по каталогу" className="min-w-0 flex-1 bg-transparent px-3 py-3 text-sm text-ink sm:px-4" />
-        <button type="submit" className="flex min-h-12 min-w-12 items-center justify-center gap-2 border-l border-line px-3 text-sm text-ink hover:bg-elevated sm:px-5"><Search size={18} aria-hidden /><span className="sr-only sm:not-sr-only">Найти</span></button>
-      </form>
+      </CatalogSearch>
       {keys.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2" aria-label="Активные фильтры">
+        <div className="col-span-full flex flex-wrap items-center gap-2" aria-label="Активные фильтры">
           {keys.map((key) => (
             <Link key={key} href={toggleCatalogFilter(params, key, params[key]!)} aria-label={`Убрать фильтр: ${filterLabel(key)}`} className="inline-flex min-h-10 max-w-full items-center gap-2 border border-line bg-surface px-3 py-1.5 text-xs text-ink hover:border-accent">
               <span className="min-w-0 [overflow-wrap:anywhere]">{filterLabel(key)}</span><X size={14} className="shrink-0" aria-hidden />
@@ -38,6 +37,6 @@ export function CatalogFiltersBar({ facets, params }: { facets: Facets; params: 
           <Link href="/catalog" className="gallery-text-link text-xs">Сбросить всё</Link>
         </div>
       )}
-    </div>
+    </>
   );
 }

@@ -465,9 +465,9 @@ test("подвал: ссылки на лендинги разделов с гл�
   for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200);
 
   await page.goto(await firstItemPath(page));
-  const eyebrow = page.locator("main p.eyebrow a[href^='/category/']").first();
-  await expect(eyebrow).toBeVisible();
-  const href = await eyebrow.getAttribute("href");
+  const category = page.getByRole("navigation", { name: "Хлебные крошки" }).locator('a[href^="/category/"]');
+  await expect(category).toBeVisible();
+  const href = await category.getAttribute("href");
   expect((await request.get(href!)).status()).toBe(200);
 });
 
@@ -567,7 +567,7 @@ test("адаптивная шапка и витрина: без выхода з�
         });
         if (name === "home") {
           const collections = page.locator("section").filter({
-            has: page.getByRole("heading", { name: "Разделы коллекции", exact: true }),
+            has: page.getByRole("heading", { name: width === 390 ? "Коллекция" : "Разделы коллекции", exact: true }),
           });
           await collections.screenshot({
             path: testInfo.outputPath(`collections-${width}.png`),
