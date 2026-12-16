@@ -1,0 +1,4 @@
+interface:
+  display_name: "Яндекс Директ для RELIQUA"
+  short_description: "Реклама галереи и анализ заявок в Директе"
+  default_prompt: "Используй $reliqua-direct для подготовки поисковой кампании RELIQUA без запуска."

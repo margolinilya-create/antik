@@ -25,6 +25,7 @@
 | Корзина, запрос цены, уведомление | `app/(storefront)/cart/actions.ts`, `lib/cart/`, `lib/notify.ts` | 9 | `cart-inquiry.test.ts` `notify.test.ts` |
 | Админка и права | `app/(admin)/`, `lib/admin/`, `supabase/migrations/` | 5, 6, 10 | `admin-auth.test.ts` |
 | Поисковая разметка и индексация | `lib/seo/`, `app/sitemap.ts` | 8 | `sitemap.test.ts` |
+| Реклама, Яндекс Директ, стоимость заявок | [Открой навык RELIQUA](.claude/skills/reliqua-direct/SKILL.md) | 2, 9, 16 | `analytics-goals.test.ts`, `attribution.test.ts` |
 | Окружение и локальная база | `lib/env.ts`, `.env.example`, `supabase/` | 11–13 | `e2e-guard.test.ts` |
 
 Для работ по размещению смотри [выпуск и диагностику](docs/plans/2026-12-16-reg-ru.md), для восстановления — [состав резервных копий](docs/RECOVERY.md).

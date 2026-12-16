@@ -6,7 +6,7 @@
 сайте используй [инструкцию REG.RU](docs/plans/2026-12-16-reg-ru.md).
 Порядок обновления справочника — в [регламенте](#регламент-работы-с-этим-файлом).
 
-Текущая версия: **0.36.2** (2026-12-17).
+Текущая версия: **0.36.3** (2026-12-17).
 
 Текущее состояние и следующий шаг — [docs/WORKSTATE.md](docs/WORKSTATE.md).
 Настройка Codex — [docs/CODEX.md](docs/CODEX.md); состав восстановления данных —
@@ -1341,7 +1341,8 @@ Storage сиды не загружают. Используй локальные 
 | Миграция, RPC, RLS, триггер | агент `supabase-migrator` + `supabase-postgres-best-practices`; ревью — `ecc:database-reviewer` |
 | Вёрстка, компоненты, React | `react-best-practices`, `web-design-guidelines`; доступность — `ecc:a11y-architect` |
 | Дизайн-ревью экранов | `design:design-critique` по скриншотам (десктоп + мобильный) |
-| SEO, Яндекс, разметка | агент `seo-ru`; разметка — `searchfit-seo:schema-markup` |
+| SEO, Яндекс Вебмастер, разметка | агент `seo-ru`; разметка — `searchfit-seo:schema-markup` |
+| Директ, объявления, стоимость заявок | [reliqua-direct](.claude/skills/reliqua-direct/SKILL.md) и [отчёты только для чтения](.claude/skills/reliqua-direct/references/reports.md) |
 | Формы и воронка заявок | агент `lead-funnel-qa` (только локальный Supabase) |
 | Безопасность (server actions, RLS, формы) | `vibesec`, `security-threat-model`, `ecc:security-reviewer` |
 | Перед коммитом / мержем | агент `reliqua-guardian` + `verification-before-completion` + `finishing-a-development-branch` |
@@ -1363,6 +1364,10 @@ Storage сиды не загружают. Используй локальные 
 
 Версии проставлены ретроспективно по вехам разработки и не соответствуют
 git-тегам. Номер в `package.json` совпадает с последней записью здесь.
+
+### [0.36.3] — 2026-12-17 · от 48572c5
+
+Добавлен проектный навык для Яндекс Директа. Команда `node --test .claude/skills/reliqua-direct/scripts/report.test.mjs` проверяет чтение целей и расчёт статистики без подключения к Яндексу. Переменные доступа нужны только процессу чтения отчётов. Запуск рекламы требует отдельного решения владельца. Код витрины не менялся.
 
 ### [0.36.2] — 2026-12-17 · от 619e30f
 
