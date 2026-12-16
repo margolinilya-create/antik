@@ -50,7 +50,16 @@ test("Витрина — выбор, конфликт версий, показ �
 test("Обложка раздела — выбор фото и восстановление прежней обложки", async ({ page }) => {
   await loginAsOwner(page);
   await page.goto("/admin/showcase");
-  await page.locator("summary").filter({ hasText: "Фарфор" }).click();
+  await page.setViewportSize({ width: 390, height: 844 });
+  const summary = page.locator("summary").filter({ hasText: "Фарфор" });
+  await summary.click();
+  const placement = await summary.evaluate((row) => {
+    const photo = row.querySelector(".showcase-icon")!.getBoundingClientRect();
+    const title = row.querySelector("strong")!.getBoundingClientRect();
+    const caption = row.querySelector("span:last-of-type")!.getBoundingClientRect();
+    return photo.right <= title.left && title.bottom <= caption.top && title.left === caption.left;
+  });
+  expect(placement).toBe(true);
   const section = page.getByRole("form", { name: "Фарфор" });
   const select = section.getByRole("combobox");
   const previous = await select.inputValue();
