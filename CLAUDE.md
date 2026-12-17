@@ -6,7 +6,7 @@
 сайте используй [инструкцию REG.RU](docs/plans/2026-12-16-reg-ru.md).
 Порядок обновления справочника — в [регламенте](#регламент-работы-с-этим-файлом).
 
-Текущая версия: **0.36.3** (2026-12-17).
+Текущая версия: **0.37.0** (2026-12-17).
 
 Текущее состояние и следующий шаг — [docs/WORKSTATE.md](docs/WORKSTATE.md).
 Настройка Codex — [docs/CODEX.md](docs/CODEX.md); состав восстановления данных —
@@ -139,7 +139,8 @@ app/
     era/[slug]/          SEO-лендинг эпохи
     maker/[slug]/        страница мастера/мануфактуры
     brands/              список брендов
-    search/              поиск по сайту (предметы + журнал)
+    collectors/          вход для коллекционера, signatures/ — подписи художников (§7)
+    search/              поиск по предметам и базе знаний, включая журнал
     cart/                корзина и оформление заявки
     favorites/           избранное (выбор в localStorage, актуальные сведения через публичный RLS-запрос)
     journal/             журнал (+ [slug], opengraph-image)
@@ -190,6 +191,7 @@ components/
              MakerSpotlight, SellForm, SourcingForm, ContactChannels,
              CookieBanner, CookieSettingsButton, ConsentCheckbox, Honeypot (ловушка для ботов)
   journal/   JournalCard, JournalRow, JournalCover
+  knowledge/ KnowledgeNav, SignatureSearch
   reference/ MarkCard, MarkTimeline, TimelineChart, MarkFacts, MarkGallery (увеличение и атрибуция),
              ConfidenceBadge, SourcesList, MarkFinder (GET-форма определителя)
   admin/     ShowcaseEditor, AdminWordmark (общий знак входа и админки), AnalyticsGuard (счётчики витрины не пишут админку и вход),
@@ -215,7 +217,7 @@ lib/
   supabase/  server.ts (RLS), client.ts (браузер),
              static.ts (сборка, таймаут запроса 8 с), storage.ts (URL картинок),
              auth.ts (`ensureAdmin` / `ensureOwner` для actions и route handlers)
-  queries/   items.ts, content.ts, taxonomy.ts, makers.ts, admin.ts, interests.ts, admin-journal.ts,
+  queries/   items.ts, content.ts, taxonomy.ts, makers.ts, knowledge.ts, signatures.ts, admin.ts, interests.ts, admin-journal.ts,
              admin-subscribers.ts, admin-reference.ts (справочник марок в админке); result.ts — «сбой или строки нет» (`must`, `mustMaybe`, `mustPage`,
              `QueryError`, `bestEffort` для необязательных блоков layout) и пейджер `fetchAllRows` (sitemap, выгрузки CSV; читает до пустой страницы,
              ровно `max` строк — полный список, `max + 1` — отказ `ROW_LIMIT`) — §8
@@ -500,6 +502,22 @@ RLS включён везде (RLS-first). Публично читаются т�
   годы и атрибуция сохранены. Повторяемый DML —
   `supabase/content/corrections/2026-12-13-pfeiffer-image-alt.sql`.
 
+### Подписи художников (0.37.0)
+
+- Поиск в `/collectors/signatures` отделён от клейм фабрик. Имена и варианты
+  чтения ищем по отдельности. Инициалы могут дать несколько совпадений.
+  На странице и в результатах поиска указываем, откуда взято чтение.
+  Надпись на другом экземпляре не восполняет пропуски на фотографии.
+- Согласованные записи добавлять в `lib/knowledge/signature-index.ts` при выпуске
+  кода. Нужны проверка специалистом, статус `published`, источник, границы вывода,
+  общий вид и деталь с разрешением на показ и авторством. Не включать в Git
+  неопубликованные данные. Изображения показываем целиком. Подготовку вести
+  по [редакционному плану](docs/plans/2026-12-17-editorial.md).
+- Вход в раздел, обе области поиска и карта сайта используют один список.
+  Карточки ведут к предметам и статьям по текущему адресу. Адреса получаем
+  по ID через публичный клиент, с проверкой статуса предмета и даты публикации
+  статьи. Примеры для тестов находятся в `tests/fixtures/signatures.ts`.
+
 ### Поиск предметов и журнала
 
 Нативный Postgres, без внешнего поискового движка:
@@ -592,6 +610,9 @@ RLS включён везде (RLS-first). Публично читаются т�
   `publicImageUrl`); статья — `updated_at`, иначе `published_at`; лендинг — самая свежая правка его
   опубликованных предметов (`getLandingStats`); статические страницы — без даты. Справочники sitemap
   не читает: лендинг попадает туда только через свои предметы.
+- **Подписи художников.** До первой готовой записи `/collectors/signatures` возвращает
+  404 с `noindex`. После выпуска в карту входит только основной адрес.
+  Варианты с параметрами поиска и выбора записи получают `noindex` без canonical.
 - **Лендинги раздела, эпохи и мастера** (`lib/seo/landing.ts`) индексируются только с ≥ 1 опубликованным
   предметом (`in_stock`, `reserved`, `sold`). Без предметов — 200 (текст и ссылки остаются), `noindex,
   follow`, вне sitemap; адрес вернётся в индекс сам, когда у него появится предмет. Скрытые разделы
@@ -1364,6 +1385,12 @@ Storage сиды не загружают. Используй локальные 
 
 Версии проставлены ретроспективно по вехам разработки и не соответствуют
 git-тегам. Номер в `package.json` совпадает с последней записью здесь.
+
+### [0.37.0] — 2026-12-17 · от e8b673c
+
+Добавлен поиск подписей по имени, фрагменту надписи и роли. Подключены
+«Коллекционеру», поиск по сайту и карта сайта. Список для публикации пуст.
+Маршруты клейм, редактирование журнала и схема БД не менялись.
 
 ### [0.36.3] — 2026-12-17 · от 48572c5
 

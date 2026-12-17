@@ -7,6 +7,8 @@ import { getReferenceSitemapEntries } from "@/lib/queries/marks";
 import { getGlossarySitemapEntries } from "@/lib/queries/glossary";
 import { publicImageUrl } from "@/lib/supabase/storage";
 import { MIN_LANDING_ITEMS } from "@/lib/seo/landing";
+import { publishedSignatures } from "@/lib/knowledge/signature-index";
+import { SIGNATURES_PATH } from "@/lib/knowledge/signatures";
 
 /** Фото предмета в sitemap: обложка и следующие по порядку витрины. */
 const IMAGES_PER_ITEM = 5;
@@ -46,6 +48,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/politika-konfidencialnosti`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/oferta`, changeFrequency: "yearly", priority: 0.3 },
   ];
+
+  if (publishedSignatures.length) {
+    staticPages.push({ url: base + SIGNATURES_PATH, changeFrequency: "monthly", priority: 0.6 });
+  }
 
   const itemPages: MetadataRoute.Sitemap = items.map((i) => {
     const images = i.images

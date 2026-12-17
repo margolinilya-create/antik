@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { COLLECTORS_PATH, KNOWLEDGE_SECTIONS } from "@/lib/knowledge/navigation";
+import { publishedSignatures } from "@/lib/knowledge/signature-index";
+import { SIGNATURES_PATH } from "@/lib/knowledge/signatures";
 import { brandTopicSlugs } from "@/lib/knowledge/topics";
 import { listKnowledgeBrands } from "@/lib/queries/knowledge";
 import { listReferenceFactories } from "@/lib/queries/marks";
@@ -50,14 +52,14 @@ export default async function CollectorsPage() {
         </h1>
         <p className="mt-5 max-w-2xl leading-relaxed text-muted">
           Узнать историю мануфактуры, прочитать клеймо, разобраться в термине или найти статью.
-          Четыре раздела помогают рассмотреть предмет с разных сторон.
+          {publishedSignatures.length > 0 ? "Сравнить подписи художников." : "Четыре раздела помогают рассмотреть предмет с разных сторон."}
         </p>
       </header>
 
       <form action="/search" method="get" role="search" aria-label="Поиск для коллекционера" className="flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-end">
         <input type="hidden" name="scope" value="knowledge" />
         <label className="min-w-0 flex-1 text-sm text-muted">
-          Бренд, клеймо, термин или статья
+          {publishedSignatures.length > 0 ? "Художник, бренд, клеймо, термин или статья" : "Бренд, клеймо, термин или статья"}
           <input
             type="search"
             name="q"
@@ -71,6 +73,13 @@ export default async function CollectorsPage() {
           Найти
         </button>
       </form>
+
+      {publishedSignatures.length > 0 && (
+        <Link href={SIGNATURES_PATH} className="block border-y border-line py-6 hover:text-accent">
+          <h2 className="font-display text-3xl font-medium">Подписи художников <span aria-hidden="true">→</span></h2>
+          <p className="mt-2 text-sm text-muted">Поиск по фамилии, инициалам или части надписи на предмете.</p>
+        </Link>
+      )}
 
       <nav aria-label="Разделы для коллекционера">
         <ul className="grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4">

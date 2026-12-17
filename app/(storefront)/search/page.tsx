@@ -7,6 +7,7 @@ import { ItemCard } from "@/components/catalog/ItemCard";
 import { JournalCard } from "@/components/journal/JournalCard";
 import { MarkCard } from "@/components/reference/MarkCard";
 import { searchKnowledge } from "@/lib/queries/knowledge";
+import { READING_LABELS, SIGNATURE_ROLES, SIGNATURES_PATH } from "@/lib/knowledge/signatures";
 
 export const metadata: Metadata = {
   title: "Поиск по сайту",
@@ -33,11 +34,13 @@ export default async function SearchPage({
         searchJournalPosts(q, 7),
         searchKnowledge(q),
       ])
-    : [{ items: [], total: 0 }, [], { brands: [], terms: [], marks: [], markTotal: 0 }];
+    : [{ items: [], total: 0 }, [], { brands: [], terms: [], marks: [], markTotal: 0, signatures: [] }];
 
   const posts = journalMatches.slice(0, 6);
   const hasMorePosts = journalMatches.length > posts.length;
-  const nothingFound = q && items.length === 0 && posts.length === 0 && knowledge.brands.length === 0 && knowledge.terms.length === 0 && knowledge.marks.length === 0;
+  const { signatures } = knowledge;
+  const nothingFound = q && [items, posts, knowledge.brands, knowledge.terms, knowledge.marks, signatures]
+    .every((rows) => rows.length === 0);
 
   return (
     <div className="catalog-page space-y-8">
@@ -48,6 +51,7 @@ export default async function SearchPage({
         {q && (
           <p className="eyebrow mt-2">
             {!knowledgeOnly && <>Предметов: {total} · </>}Брендов: {knowledge.brands.length} · Клейм: {knowledge.markTotal} · Терминов: {knowledge.terms.length} · Статей: {hasMorePosts ? "больше 6" : posts.length}
+            {signatures.length > 0 && <> · Подписей: {signatures.length}</>}
           </p>
         )}
       </header>
@@ -108,6 +112,27 @@ export default async function SearchPage({
             ))}
           </div>
           {knowledge.brands.length > 9 && <Link href={`/brands?q=${encodeURIComponent(q)}`} className="gallery-text-link mt-5">Все найденные бренды</Link>}
+        </section>
+      )}
+
+      {signatures.length > 0 && (
+        <section aria-labelledby="search-signatures">
+          <h2 id="search-signatures" className="mb-5 font-display text-2xl">Подписи художников</h2>
+          <ul className="divide-y divide-line border-y border-line">
+            {signatures.slice(0, 6).map((entry) => (
+              <li key={entry.id}>
+                <Link href={`${SIGNATURES_PATH}?${new URLSearchParams({ q, entry: entry.id })}#signature-${entry.id}`}
+                  className="block py-4 hover:text-accent [overflow-wrap:anywhere]">
+                  <span className="text-sm text-accent">{READING_LABELS[entry.basis]}</span>
+                  <span className="block font-display text-2xl">{entry.reading}</span>
+                  <span className="text-sm text-muted">{SIGNATURE_ROLES[entry.role]} · {entry.object}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          {signatures.length > 6 && (
+            <Link href={`${SIGNATURES_PATH}?q=${encodeURIComponent(q)}`} className="gallery-text-link mt-5">Все найденные подписи</Link>
+          )}
         </section>
       )}
 

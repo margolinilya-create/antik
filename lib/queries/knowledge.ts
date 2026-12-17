@@ -7,6 +7,8 @@ import { listJournalPosts, type JournalPost } from "./content";
 import { mergeKnowledgeBrands, findKnowledgeBrands, normalizeKnowledgeText, type KnowledgeBrand } from "@/lib/knowledge/brands";
 import { ARTICLE_BRANDS, brandTopicSlugs } from "@/lib/knowledge/topics";
 import { articleContentKey, brandContentKey } from "@/lib/knowledge/keys";
+import { publishedSignatures } from "@/lib/knowledge/signature-index";
+import { findSignatures } from "@/lib/knowledge/signatures";
 import type { GlossaryTermSummary } from "@/lib/reference/glossary";
 
 export type { KnowledgeBrand } from "@/lib/knowledge/brands";
@@ -46,9 +48,13 @@ export async function getBrandsForArticle(slug: string, id?: string): Promise<Kn
 
 export async function searchKnowledge(q: string) {
   const term = q.trim().slice(0, 100);
-  if (!term) return { brands: [], terms: [], marks: [], markTotal: 0 };
+  if (!term) return { brands: [], terms: [], marks: [], markTotal: 0, signatures: [] };
   const [brands, terms, marks] = await Promise.all([
     listKnowledgeBrands(), listGlossaryTerms(term), searchMarks({ q: term, page: 1 }),
   ]);
-  return { brands: findKnowledgeBrands(brands, term), terms, marks: marks.marks.slice(0, 8), markTotal: marks.total };
+  return {
+    brands: findKnowledgeBrands(brands, term), terms,
+    marks: marks.marks.slice(0, 8), markTotal: marks.total,
+    signatures: findSignatures(publishedSignatures, term),
+  };
 }

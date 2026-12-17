@@ -22,6 +22,7 @@
 | Главная, карточки, фотографии | `app/(storefront)/page.tsx`, `components/catalog/ItemCard.tsx`, `components/item/` | 2, 4 | `gallery.test.ts` |
 | Каталог, фильтры, поиск | `app/(storefront)/catalog/`, `lib/queries/items.ts` | 5, 7 | `catalog-meta.test.ts` |
 | Справочник марок | `app/(storefront)/marki/`, `lib/queries/marks.ts` | 5, 8 | `marks-actions.test.ts` |
+| Подписи художников и журнал | [Редакционный план](docs/plans/2026-12-17-editorial.md), `lib/knowledge/signature-index.ts`, `lib/validation/journal.ts` | 2, 7, 8 | `signatures.test.ts`, `signature-page.test.ts`, `signature-links.test.ts`, `journal-form.test.ts` |
 | Корзина, запрос цены, уведомление | `app/(storefront)/cart/actions.ts`, `lib/cart/`, `lib/notify.ts` | 9 | `cart-inquiry.test.ts` `notify.test.ts` |
 | Админка и права | `app/(admin)/`, `lib/admin/`, `supabase/migrations/` | 5, 6, 10 | `admin-auth.test.ts` |
 | Поисковая разметка и индексация | `lib/seo/`, `app/sitemap.ts` | 8 | `sitemap.test.ts` |
