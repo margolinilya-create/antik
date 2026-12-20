@@ -57,6 +57,11 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - name: Offline inquiry delivery and systemd units
+        run: |
+          python3 -IB -m unittest discover -s tests/ops -p 'test_*.py'
+          systemd-analyze verify --man=no scripts/ops/telegram/reliqua-notifier.{service,timer}
+
       - name: Codex setup safety
         run: pnpm test:codex
 
