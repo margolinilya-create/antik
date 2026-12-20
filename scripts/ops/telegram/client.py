@@ -18,20 +18,42 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[2]
 FILES = ("worker.py", "dispatch.sh", "reliqua-notifier.service", "reliqua-notifier.timer")
 TELEGRAM = runpy.run_path(str(HERE / "worker.py"))
-# Фиксированный запрос состояния. Установщик выполняет более строгие проверки перед записью.
+DIAGNOSTICS = """set -eu
+test "$(id -u)" = 0
+test -s /opt/reliqua/release
+grep -qx 'NEXT_PUBLIC_SITE_URL=https://reliqua.ru' /srv/reliqua/current/.env.local
+timeout 12 /usr/bin/python3 -IB - <<'FIREWALL'
+""" + (HERE / "firewall.py").read_text() + """
+FIREWALL
+timeout 55 runuser -u reliqua -- /usr/bin/python3 -IB - <<'NETWORK'
+""" + (HERE / "network.py").read_text() + """
+NETWORK
+"""
+
+# Все поля завершённого запуска читаем одним запросом к systemd.
+TIMER = """set -eu
+systemctl -q is-active reliqua-notifier.timer
+systemctl -q is-enabled reliqua-notifier.timer
+snapshot=$(systemctl show reliqua-notifier.service -p ActiveState -p ExecMainStatus -p Result -p ExecMainExitTimestampMonotonic)
+if grep -qx 'ActiveState=activating' <<<"$snapshot"; then
+    printf 'TIMER_RUNNING\\n'
+    exit 0
+fi
+grep -qx 'ActiveState=inactive' <<<"$snapshot"
+grep -qx 'ExecMainStatus=0' <<<"$snapshot"
+grep -qx 'Result=success' <<<"$snapshot"
+printf 'TIMER_ACTIVE\\nsuccess\\n'
+sed -n 's/^ExecMainExitTimestampMonotonic=//p' <<<"$snapshot"
+"""
+
 STATUS = """set -eu
 test "$(id -u)" = 0
 test -s /opt/reliqua/release
 grep -qx 'NEXT_PUBLIC_SITE_URL=https://reliqua.ru' /srv/reliqua/current/.env.local
 for unit in reliqua nginx docker reliqua-health.timer; do systemctl -q is-active "$unit"; done
 if systemctl -q is-active reliqua-notifier.timer; then
-    systemctl -q is-enabled reliqua-notifier.timer
     /bin/bash /opt/reliqua-notifier/dispatch.sh --probe >/dev/null
-    test "$(systemctl show reliqua-notifier.service -p ActiveState --value)" = inactive
-    test "$(systemctl show reliqua-notifier.service -p ExecMainStatus --value)" = 0
-    printf 'TIMER_ACTIVE\\n'
-    systemctl show reliqua-notifier.service -p Result --value
-    systemctl show reliqua-notifier.service -p ExecMainExitTimestampMonotonic --value
+""" + TIMER + """
     exit 0
 fi
 test ! -e /etc/reliqua-notifier
@@ -46,19 +68,33 @@ SELECT 'DB_OK' FROM public.inquiries WHERE inquiry_no = __CONTROL_NO__ AND type:
   AND (created_at AT TIME ZONE 'Europe/Moscow')::date = DATE '__CONTROL_DAY__' AND id IS NOT NULL;
 COMMIT;
 SQL
-runuser -u reliqua -- /usr/bin/python3 -I - <<'PROBE'
-import http.client, ssl, sqlite3, sys
+timeout 50 runuser -u reliqua -- /usr/bin/python3 -IB - <<'PROBE'
+import sqlite3, sys
 assert sys.version_info >= (3, 9)
-try:
-    c = http.client.HTTPSConnection('api.telegram.org', timeout=9, context=ssl.create_default_context())
-    c.request('GET', '/')
-    if c.getresponse().status not in (200, 301, 302, 307, 308):
-        raise ValueError()
-    print('TELEGRAM_OK')
-except Exception:
-    sys.exit(32)
+""" + (HERE / "probe.py").read_text() + """
 PROBE
 """
+
+NETWORK = {
+    "DNS": "Сервер не смог определить адрес api.telegram.org.",
+    "TCP": "Сервер не смог подключиться к api.telegram.org на порту 443. Проверьте IPv4 и IPv6 через --diagnose.",
+    "TCP_TIMEOUT": "Сервер не дождался соединения с api.telegram.org на порту 443.",
+    "CERT": "Сервер не подтвердил сертификат api.telegram.org. Проверьте часы и доверенные сертификаты VPS.",
+    "TLS": "Сервер подключился к порту 443, но согласование TLS завершилось ошибкой.",
+    "TLS_TIMEOUT": "Соединение установлено, но Telegram не завершил согласование TLS вовремя.",
+    "HTTP": "Соединение TLS установлено, но ответ Telegram прочитать не удалось.",
+    "HTTP_TIMEOUT": "Соединение TLS установлено, но сервер не дождался ответа Telegram.",
+    "TIMEOUT": "Истекло время проверки соединения с Telegram.",
+    "ENV": "На сервере не удалось подготовить проверку TLS.",
+}
+
+
+def network_error(lines):
+    if len(lines) == 2:
+        code = lines[1].decode("ascii", "replace")
+        if code in {"TELEGRAM_" + reason for reason in NETWORK} or re.fullmatch(r"TELEGRAM_HTTP_[1-5][0-9]{2}", code):
+            return code
+    return "TELEGRAM"
 
 
 def site_settings():
@@ -133,13 +169,49 @@ def credentials():
     raise TimeoutError()
 
 
-def status():
-    r = subprocess.run(ssh_args()+["bash -se"], input=with_control(STATUS).encode(), capture_output=True, timeout=45)
+def diagnose():
+    """В журнал допускаются только известные метки. Адреса и правила не выводим."""
+    print("Проверяю исходящие соединения на REG.RU. Токен не нужен.", flush=True)
+    r = subprocess.run(ssh_args()+["bash -se"], input=DIAGNOSTICS.encode(), capture_output=True, timeout=85)
     if r.returncode:
-        return {255: "SSH", 31: "DUPLICATE", 32: "TELEGRAM"}.get(r.returncode, "CHECK"), None
+        return "SSH" if r.returncode == 255 else "CHECK"
+    lines = r.stdout.decode("ascii").splitlines()
+    network = runpy.run_path(str(HERE / "network.py"))
+    labels = ["iptables OUTPUT", "ip6tables OUTPUT", "IPv6 CONFIG"]
+    labels.extend(f"{host} {version}" for host in network["HOSTS"] for version in network["FAMILIES"])
+    allowed = {"OK", "DNS", "NO_ADDRESS", "NON_PUBLIC", "CERT"}
+    allowed.update(f"{stage}_{err}" for stage in ("TCP", "TLS") for err in (*network["ERRORS"].values(), "ERROR"))
+    if len(lines) != len(labels):
+        return "CHECK"
+    for i, (line, label) in enumerate(zip(lines, labels)):
+        name, _, result = line.rpartition(" ")
+        if name != label:
+            return "CHECK"
+        if i < 2:
+            if result not in ("ACCEPT_NO_DROP_FOUND", "DEFAULT_DROP", "POSSIBLE_DROP", "REVIEW", "UNKNOWN"):
+                return "CHECK"
+        elif label == "IPv6 CONFIG":
+            if result not in ("DEFAULT_ROUTE", "NO_GLOBAL_ADDRESS", "NO_DEFAULT_ROUTE", "UNAVAILABLE", "UNKNOWN"):
+                return "CHECK"
+        elif len(result.split("/")) > 2 or not set(result.split("/")) <= allowed:
+            return "CHECK"
+    print("\n".join(lines))
+    return "DIAGNOSED"
+
+
+def status(poll=False):
+    # При ожидании нового запуска повторно не обращаемся к Telegram и к базе.
+    script = TIMER if poll else with_control(STATUS)
+    r = subprocess.run(ssh_args()+["bash -se"], input=script.encode(), capture_output=True, timeout=20 if poll else 90)
     lines = r.stdout.splitlines()
-    if lines == [b"DB_OK", b"TELEGRAM_OK"]:
+    if not poll and r.returncode in (32, 124) and lines[:1] == [b"DB_OK"]:
+        return ("TELEGRAM_TIMEOUT" if r.returncode == 124 else network_error(lines)), None
+    if r.returncode:
+        return {255: "SSH", 31: "DUPLICATE"}.get(r.returncode, "CHECK"), None
+    if not poll and lines == [b"DB_OK", b"TELEGRAM_OK"]:
         return "READY", None
+    if lines == [b"TIMER_RUNNING"]:
+        return "RUNNING", None
     if len(lines) == 3 and lines[:2] == [b"TIMER_ACTIVE", b"success"] and lines[2].isdigit() and int(lines[2]) > 0:
         return "ACTIVE", int(lines[2])
     return "CHECK", None
@@ -159,12 +231,39 @@ def upload(config):
     return "CHECK"
 
 
+def two_completed_runs(stage, stamp):
+    # Можем попасть в середину запуска. Службе даётся до 110 с на завершение.
+    for _ in range(12):
+        if stage != "RUNNING":
+            break
+        time.sleep(10)
+        stage, stamp = status(poll=True)
+    if stage != "ACTIVE" or stamp is None:
+        return False
+    # Следующий запуск начинается через 60 с после окончания предыдущего.
+    for _ in range(18):
+        time.sleep(10)
+        state, new_stamp = status(poll=True)
+        if state == "RUNNING":
+            continue
+        if state != "ACTIVE" or new_stamp is None or new_stamp < stamp:
+            return False
+        if new_stamp > stamp:
+            return True
+    return False
+
+
 def main(args):
+    if args == ["--diagnose"]:
+        return diagnose()
     if args not in (["--check"], ["--install"]):
-        print("Запустите с --check для диагностики или --install для установки.")
+        print("Для проверки сети используйте --diagnose, для проверки службы --check, для установки --install.")
         return "CHECK"
     print("Проверяю службы RELIQUA и подключение к Telegram…", flush=True)
-    stage, _ = status()
+    stage, stamp = status()
+    if stage in ("ACTIVE", "RUNNING"):
+        print("Таймер уже включён. Проверяю два завершённых запуска…", flush=True)
+        return "ACTIVE" if two_completed_runs(stage, stamp) else "CHECK"
     if args == ["--check"] or stage != "READY":
         return stage
     print("Связь есть. После привязки установлю службу, проверю доставку и включу таймер.")
@@ -177,24 +276,17 @@ def main(args):
     if result != "STARTED":
         return result
     print("Telegram принял контрольное сообщение с сервера. Проверяю повторный запуск…", flush=True)
-    first, stamp = status()
-    if first != "ACTIVE":
-        return "CHECK"
-    for _ in range(10):
-        time.sleep(10)
-        state, new_stamp = status()
-        if state == "ACTIVE" and new_stamp > stamp:
-            return "VERIFIED"
-    return "CHECK"
+    return "VERIFIED" if two_completed_runs(*status(poll=True)) else "CHECK"
 
 
 MESSAGES = {
+    "DIAGNOSED": "Проверка сети завершена. Настройки сервера не менялись.",
     "SSH": "Нет соединения по SSH. Проверьте доступ к VPS с этого Mac.",
     "READY": "VPS, Telegram и контрольная запись доступны. Установка не запускалась.",
     "TELEGRAM": "Сервер доступен, но Telegram не отвечает. Установка не запускалась.",
     "DUPLICATE": "На сайте уже есть настройки Telegram. Проверьте дублирующую отправку.",
     "PAIR": "Не удалось подтвердить бота и личный чат. Установка не запускалась.",
-    "ACTIVE": "Таймер уже включён. Последний запуск прошёл успешно.",
+    "ACTIVE": "Таймер включён. Два запуска прошли успешно. Контрольное сообщение повторно не отправлялось.",
     "VERIFIED": "Служба работает. Telegram принял проверку, таймер повторно запустил проверку очереди.",
     "CHECK": "Не удалось подтвердить работу. Оставьте резервные уведомления на Mac.",
 }
@@ -205,9 +297,15 @@ def entry(args):
         result = main(args)
     except (Exception, KeyboardInterrupt):
         result = "CHECK"
-    print(MESSAGES.get(result, "Установка не подтверждена. Этап " + result))
+    reason = result.removeprefix("TELEGRAM_")
+    if reason in NETWORK:
+        print(NETWORK[reason], "Установка не запускалась.")
+    elif re.fullmatch(r"TELEGRAM_HTTP_[1-5][0-9]{2}", result):
+        print(f"api.telegram.org ответил HTTP {result[-3:]}. Установка не запускалась.")
+    else:
+        print(MESSAGES.get(result, "Установка не подтверждена. Этап " + result))
     return result
 
 
 if __name__ == "__main__":
-    sys.exit(0 if entry(sys.argv[1:]) in ("VERIFIED", "READY", "ACTIVE") else 1)
+    sys.exit(0 if entry(sys.argv[1:]) in ("VERIFIED", "READY", "ACTIVE", "DIAGNOSED") else 1)

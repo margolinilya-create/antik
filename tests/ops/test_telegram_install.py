@@ -8,7 +8,7 @@ import shlex
 import subprocess
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 SRC = Path(__file__).resolve().parents[2] / "scripts/ops/telegram"
 CFG = {"bot": "ExampleGalleryBot", "chat": 123, "token": "123456:" + "fake_TEST_" * 4}
@@ -65,17 +65,18 @@ class Client(unittest.TestCase):
 
     def test_status_uses_known_responses_only(self):
         with patch.object(client, "ssh_args", return_value=["fake"]), patch.object(subprocess, "run") as run:
-            for rc, stdout, result in [(255, b"", "SSH"), (32, b"", "TELEGRAM"), (31, b"", "DUPLICATE"),
+            for rc, stdout, result in [(255, b"", "SSH"), (32, b"DB_OK\n", "TELEGRAM"), (31, b"", "DUPLICATE"),
+                                       (32, b"", "CHECK"), (0, b"TIMER_RUNNING\n", "RUNNING"),
                                        (0, b"TELEGRAM_OK\n", "CHECK"), (0, b"DB_OK\nTELEGRAM_OK\n", "READY"),
                                        (0, b"TIMER_ACTIVE\nsuccess\n0\n", "CHECK"),
                                        (0, b"TIMER_ACTIVE\nsuccess\n321\n", "ACTIVE")]:
                 run.return_value.returncode, run.return_value.stdout = rc, stdout
                 self.assertEqual(client.status()[0], result)
 
-    def test_no_install_after_failure_or_existing_timer(self):
+    def test_no_install_after_failure_or_read_only_check(self):
         with patch.object(client, "credentials") as secret, patch.object(client, "upload") as send, \
                 patch.object(client, "status") as status, redirect_stdout(io.StringIO()):
-            for step in ("SSH", "CHECK", "TELEGRAM", "ACTIVE", "DUPLICATE"):
+            for step in ("SSH", "CHECK", "TELEGRAM", "DUPLICATE"):
                 status.return_value = (step, None)
                 self.assertEqual(client.main(["--install"]), step)
             status.return_value = ("READY", None)
@@ -83,12 +84,37 @@ class Client(unittest.TestCase):
             send.assert_not_called()
             secret.assert_not_called()
 
+    def test_existing_timer_needs_two_completed_runs_without_reinstalling(self):
+        running = ("RUNNING", None)
+        first = ("ACTIVE", 7)
+        second = ("ACTIVE", 31)
+        for arg in ("--check", "--install"):
+            for steps in ([first, first, second], [running, first, running, second]):
+                with self.subTest(arg=arg, steps=steps), patch.object(client, "credentials") as secret, \
+                        patch.object(client, "upload") as send, patch.object(client.time, "sleep"), \
+                        patch.object(client, "status", side_effect=steps) as status, redirect_stdout(io.StringIO()):
+                    self.assertEqual(client.main([arg]), "ACTIVE")
+                    self.assertEqual(status.call_args_list, [call()] + [call(poll=True)] * (len(steps) - 1))
+                    secret.assert_not_called()
+                    send.assert_not_called()
+
+    def test_existing_timer_cannot_confirm_stalled_or_regressing_runs(self):
+        running = ("RUNNING", None)
+        first = ("ACTIVE", 7)
+        for steps in ([running] * 40, [first] * 40, [first] + [running] * 40,
+                      [first, ("ACTIVE", 3)], [first, ("CHECK", None)]):
+            with self.subTest(steps=steps), patch.object(client.time, "sleep"), \
+                    patch.object(client, "status", side_effect=steps), redirect_stdout(io.StringIO()):
+                self.assertEqual(client.main(["--check"]), "CHECK")
+
     def test_requires_another_successful_run(self):
         with patch.object(client, "credentials", return_value=CFG), patch.object(client, "upload", return_value="STARTED"), \
                 patch.object(client.time, "sleep"), patch.object(client, "status") as status, redirect_stdout(io.StringIO()):
-            status.side_effect = [("READY", None), ("ACTIVE", 7), ("ACTIVE", 7), ("ACTIVE", 31)]
+            status.side_effect = [("READY", None), ("RUNNING", None), ("ACTIVE", 7),
+                                  ("ACTIVE", 7), ("RUNNING", None), ("ACTIVE", 31)]
             self.assertEqual(client.main(["--install"]), "VERIFIED")
-            status.side_effect = [("READY", None)] + [("ACTIVE", 7)] * 11
+            self.assertEqual(status.call_args_list, [call()] + [call(poll=True)] * 5)
+            status.side_effect = [("READY", None)] + [("ACTIVE", 7)] * 40
             self.assertEqual(client.main(["--install"]), "CHECK")
 
     def test_shell_syntax(self):
