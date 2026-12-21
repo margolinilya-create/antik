@@ -53,15 +53,18 @@ def parse_rows(text):
     return list(rows.items())
 
 
-def read_config():
-    path = Path(os.environ.get("RELIQUA_BOT_CONFIG", str(CONFIG)))
+def read_config_file(path):
     if not path.is_absolute():
         raise ValueError("invalid path")
     with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), "rb") as source:
         mode = os.fstat(source.fileno()).st_mode
         if not stat.S_ISREG(mode) or mode & 0o037:
             raise ValueError("invalid permissions")
-        config = json.load(source)
+        return json.load(source)
+
+
+def read_config():
+    config = read_config_file(Path(os.environ.get("RELIQUA_BOT_CONFIG", str(CONFIG))))
     if not TOKEN.fullmatch(config["token"]) or type(config["chat"]) is not int or config["chat"] <= 0:
         raise ValueError("invalid configuration")
     return config

@@ -12,8 +12,9 @@ import subprocess
 import sys
 import time
 
-NAME = "reliqua-notifier"
-ACCOUNT = "reliqua-notify"
+MAIL = sys.argv[1:] == ["--mail"]
+NAME = "reliqua-mail" if MAIL else "reliqua-notifier"
+ACCOUNT = "reliqua-mail" if MAIL else "reliqua-notify"
 OPT = Path("/opt") / NAME
 ETC = Path("/etc") / NAME
 STATE = Path("/var/lib") / NAME
@@ -21,7 +22,9 @@ UNITS = Path("/etc/systemd/system")
 SERVICE = NAME + ".service"
 TIMER = NAME + ".timer"
 FILES = {"dispatch.sh": OPT, "worker.py": OPT, SERVICE: UNITS, TIMER: UNITS}
-CONFIG = ETC / "bot.json"
+if MAIL:
+    FILES.update({"mail_worker.py": OPT, "mail_transport.py": OPT})
+CONFIG = ETC / ("mail.json" if MAIL else "bot.json")
 
 
 def cmd(*args, timeout=30):
@@ -38,7 +41,7 @@ def check_target():
     app = Path("/srv/reliqua/current/.env.local").read_text().splitlines()
     if "NEXT_PUBLIC_SITE_URL=https://reliqua.ru" not in app or not Path("/opt/reliqua/release").is_file():
         raise ValueError()
-    if any(re.match(r"^\s*(?:export\s+)?TELEGRAM_(BOT_TOKEN|CHAT_ID)\s*=\s*\S", x) for x in app):
+    if not MAIL and any(re.match(r"^\s*(?:export\s+)?TELEGRAM_(BOT_TOKEN|CHAT_ID)\s*=\s*\S", x) for x in app):
         raise ValueError()
     for unit in ("docker", "nginx", "reliqua", "reliqua-health.timer"):
         cmd("systemctl", "is-active", "--quiet", unit)
@@ -59,7 +62,13 @@ def decode(payload):
     config, files = bundle["config"], bundle["files"]
     if set(files) != set(FILES) or not all(isinstance(s, str) and s.strip() for s in files.values()):
         raise ValueError()
-    if (set(config) != {"token", "chat", "bot"}
+    if MAIL:
+        # Почтовый процесс дополнительно проверит формат перед сетевым запросом.
+        if (type(config) is not dict or set(config) not in (
+                {"sender", "recipient", "password"}, {"sender", "recipient", "mode"})
+                or not all(type(v) is str and v.strip() for v in config.values())):
+            raise ValueError()
+    elif (set(config) != {"token", "chat", "bot"}
             or not re.fullmatch(r"[a-zA-Z0-9_]{2,29}bot", config["bot"], re.I) or not isinstance(config["token"], str)
             or not re.fullmatch(r"[0-9]{5,15}:[A-Za-z0-9_-]{25,100}", config["token"])
             or type(config["chat"]) is not int or config["chat"] <= 0):
@@ -123,7 +132,7 @@ def install(config, files):
         stage = "SYSTEMD"
         cmd("systemd-analyze", "verify", str(UNITS/SERVICE), str(UNITS/TIMER))
         cmd("systemctl", "daemon-reload")
-        stage = "TELEGRAM"
+        stage = "MAIL" if MAIL else "TELEGRAM"
         cmd("/bin/bash", str(OPT/"dispatch.sh"), "--probe", timeout=48)
         stage = "TEST"
         cmd("/bin/bash", str(OPT/"dispatch.sh"), "--test", timeout=45)
@@ -167,7 +176,7 @@ def main():
     os.environ.clear()
     os.environ.update(PATH="/usr/sbin:/usr/bin:/sbin:/bin", LANG="C.UTF-8")
     try:
-        with open("/run/reliqua-notifier-install.lock", "a") as lock:
+        with open("/run/" + NAME + "-install.lock", "a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             return install(*decode(sys.stdin.buffer.read(200000)))
     except Exception:
