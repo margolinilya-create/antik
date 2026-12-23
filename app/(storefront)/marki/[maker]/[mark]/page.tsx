@@ -19,7 +19,7 @@ import { RichText } from "@/components/content/RichText";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { buildImageObjectJsonLd, buildMarkJsonLd } from "@/lib/seo/jsonld";
+import { ARTICLE_BODY_ID, buildImageObjectJsonLd, buildMarkJsonLd } from "@/lib/seo/jsonld";
 import { pageMeta } from "@/lib/seo/meta";
 import { isMarkIndexable, markDescription, markTitle } from "@/lib/seo/reference";
 import { neighbors } from "@/lib/reference/map";
@@ -133,29 +133,31 @@ export default async function MarkPage({ params }: { params: Params }) {
         </div>
       </div>
 
-      <Section id="look-title" title="Как выглядит" text={m.description_ru} />
-      <Section id="dating-title" title="Как датировать" text={m.dating_ru} />
+      <div id={ARTICLE_BODY_ID} className="space-y-7 empty:hidden sm:space-y-10">
+        <Section id="look-title" title="Как выглядит" text={m.description_ru} />
+        <Section id="dating-title" title="Как датировать" text={m.dating_ru} />
 
-      {(m.confusions_ru?.trim() || confusable.length > 0) && (
-        <section aria-labelledby="confusions-title" className="space-y-6">
-          <div className="max-w-3xl">
-            <h2 id="confusions-title" className="mb-4 text-2xl font-light tracking-tight">
-              С чем путают
-            </h2>
-            {m.confusions_ru?.trim() && <RichText text={m.confusions_ru} />}
-          </div>
-          {confusable.length > 0 && (
-            <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-              {confusable.map((c) => (
-                <MarkCard key={`${c.maker_slug}/${c.slug}`} mark={c} compact />
-              ))}
+        {(m.confusions_ru?.trim() || confusable.length > 0) && (
+          <section aria-labelledby="confusions-title" className="space-y-6">
+            <div className="max-w-3xl">
+              <h2 id="confusions-title" className="mb-4 text-2xl font-light tracking-tight">
+                С чем путают
+              </h2>
+              {m.confusions_ru?.trim() && <RichText text={m.confusions_ru} />}
             </div>
-          )}
-        </section>
-      )}
+            {confusable.length > 0 && (
+              <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+                {confusable.map((c) => (
+                  <MarkCard key={`${c.maker_slug}/${c.slug}`} mark={c} compact />
+                ))}
+              </div>
+            )}
+          </section>
+        )}
 
-      <Section id="fakes-title" title="Подделки" text={m.fakes_ru} />
-      <Section id="notes-title" title="Примечания" text={m.notes_ru} />
+        <Section id="fakes-title" title="Подделки" text={m.fakes_ru} />
+        <Section id="notes-title" title="Примечания" text={m.notes_ru} />
+      </div>
 
       {m.clues.length > 0 && (
         <section aria-labelledby="clues-title" className="max-w-3xl">

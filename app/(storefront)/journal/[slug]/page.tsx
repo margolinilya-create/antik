@@ -12,7 +12,7 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
 import { RichText } from "@/components/content/RichText";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { buildArticleJsonLd } from "@/lib/seo/jsonld";
+import { ARTICLE_BODY_ID, buildArticleJsonLd } from "@/lib/seo/jsonld";
 import { stripBrand } from "@/lib/seo/title";
 import { JournalCover } from "@/components/journal/JournalCover";
 import { journalTheme, readingMinutes } from "@/lib/journal-art";
@@ -149,7 +149,7 @@ export default async function JournalPostPage({
         )}
       </figure>}
 
-      <div className="max-w-[70ch] text-lg [&_h2]:text-2xl [&_h3]:text-xl [&>div]:text-[1.0625rem] sm:[&>div]:text-lg">
+      <div id={ARTICLE_BODY_ID} className="max-w-[70ch] text-lg [&_h2]:text-2xl [&_h3]:text-xl [&>div]:text-[1.0625rem] sm:[&>div]:text-lg">
         <RichText text={post.body_ru} />
       </div>
       {terms.length > 0 && (

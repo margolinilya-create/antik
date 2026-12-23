@@ -1,3 +1,4 @@
+import { richTextToPlainText } from "@/lib/content/rich-text";
 import { env } from "@/lib/env";
 import { publicImageUrl } from "@/lib/supabase/storage";
 import { JOURNAL_AUTHOR, site } from "@/lib/site";
@@ -249,7 +250,16 @@ export function buildFaqJsonLd(items: { q: string; a: string }[]) {
   };
 }
 
+// Метрика читает text и определяет границы материала по якорю @id.
+export const ARTICLE_BODY_ID = "article-body";
+
+function articleContent(url: string, sections: (string | null)[]) {
+  const articleBody = sections.map(richTextToPlainText).filter(Boolean).join("\n\n");
+  return articleBody ? { "@id": `${url}#${ARTICLE_BODY_ID}`, articleBody, text: articleBody } : {};
+}
+
 export function buildArticleJsonLd(post: {
+  body_ru: string | null;
   slug: string;
   title_ru: string;
   excerpt_ru: string | null;
@@ -266,6 +276,7 @@ export function buildArticleJsonLd(post: {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
+    ...articleContent(url, [post.body_ru]),
     headline: post.title_ru,
     description: post.seo_description ?? post.excerpt_ru ?? undefined,
     ...(cover ? { image: [cover] } : {}),
@@ -291,6 +302,7 @@ export function buildMarkJsonLd(m: MarkDetail) {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
+    ...articleContent(url, [m.description_ru, m.dating_ru, m.confusions_ru, m.fakes_ru, m.notes_ru]),
     headline: markTitle(m),
     description: markDescription(m),
     inLanguage: "ru",

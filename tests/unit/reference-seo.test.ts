@@ -156,6 +156,19 @@ describe("заголовки", () => {
 });
 
 describe("JSON-LD справочника", () => {
+  it("собирает разделы марки по порядку, без карточек и источников", () => {
+    const ld = buildMarkJsonLd({
+      ...mark, description_ru: "**Мечи**", dating_ru: "Дата", confusions_ru: "Сходство",
+      fakes_ru: "Копии", notes_ru: "Примечание",
+    });
+    expect(ld["@id"]).toBe(`${ld.url}#article-body`);
+    expect(ld.articleBody).toBe("Мечи\n\nДата\n\nСходство\n\nКопии\n\nПримечание");
+    expect(ld.text).toBe(ld.articleBody);
+    const empty = buildMarkJsonLd({ ...mark, description_ru: "  " });
+    expect(empty).not.toHaveProperty("articleBody");
+    expect(empty).not.toHaveProperty("text");
+  });
+
   it("марка — Article без Offer", () => {
     const ld = buildMarkJsonLd(mark) as Record<string, unknown>;
     expect(ld["@type"]).toBe("Article");

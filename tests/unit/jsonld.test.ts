@@ -324,6 +324,7 @@ describe("фото в JSON-LD — адреса на домене сайта", ()
   const post = {
     slug: "statya",
     title_ru: "Статья",
+    body_ru: "Текст статьи",
     excerpt_ru: null,
     seo_description: null,
     published_at: "2026-01-01T00:00:00Z",
@@ -374,10 +375,23 @@ describe("buildArticleJsonLd — автор, издатель, страница"
   const post = {
     slug: "statya",
     title_ru: "Статья",
+    body_ru: "Текст статьи",
     excerpt_ru: null,
     seo_description: null,
     published_at: "2026-01-01T00:00:00Z",
   };
+
+  it("передаёт полный текст статьи и якорь для Метрики", async () => {
+    const { buildArticleJsonLd: build } = await loadJsonLd(true);
+    const end = "Длинный абзац. ".repeat(60).trim();
+    const ld = build({
+      ...post, excerpt_ru: "Анонс",
+      body_ru: `## Глава\n\n**См.** [марку](/marki).\n\n- Один\n- Два\n\n> Цитата\n\n${end}`,
+    });
+    expect(ld["@id"]).toBe(`${ld.url}#article-body`);
+    expect(ld.articleBody).toBe(`Глава\n\nСм. марку.\n\nОдин\nДва\n\nЦитата\n\n${end}`);
+    expect(ld.text).toBe(ld.articleBody);
+  });
 
   it("автор — подпись со страницы статьи; издатель — галерея (#gallery); mainEntityOfPage — адрес статьи", async () => {
     const { buildArticleJsonLd: build } = await loadJsonLd(true);

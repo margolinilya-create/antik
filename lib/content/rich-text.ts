@@ -183,3 +183,16 @@ export function safeHref(raw: string): { href: string; external: boolean } | nul
   if (url.protocol === "mailto:" || url.protocol === "tel:") return { href, external: false };
   return null;
 }
+
+function inlineText(nodes: Inline[]): string {
+  return nodes.map((node) => node.type === "text" ? node.text : inlineText(node.children)).join("");
+}
+
+/** Тот же текст, что в RichText, без служебной разметки и адресов ссылок. */
+export function richTextToPlainText(text: string | null): string {
+  return parseRichText(text).map((block) => {
+    if (block.type === "heading") return inlineText(block.children);
+    const lines = block.type === "list" ? block.items : block.lines;
+    return lines.map(inlineText).join("\n");
+  }).join("\n\n").trim();
+}

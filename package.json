@@ -1,6 +1,6 @@
 {
   "name": "antik",
-  "version": "0.44.1",
+  "version": "0.44.2",
   "description": "RELIQUA — антикварная витрина",
   "private": true,
   "packageManager": "pnpm@10.34.10",
