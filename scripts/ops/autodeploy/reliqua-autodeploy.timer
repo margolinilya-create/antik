@@ -1,0 +1,10 @@
+[Unit]
+Description=Check RELIQUA main every five minutes
+
+[Timer]
+OnActiveSec=5min
+OnUnitInactiveSec=5min
+Unit=reliqua-autodeploy.service
+
+[Install]
+WantedBy=timers.target

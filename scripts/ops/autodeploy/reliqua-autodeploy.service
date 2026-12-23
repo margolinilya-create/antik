@@ -1,0 +1,12 @@
+[Unit]
+Description=RELIQUA verified main release
+After=network-online.target reliqua.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/reliqua/autodeploy
+ExecStart=/usr/bin/python3 -IB /opt/reliqua/autodeploy/poll.py
+UMask=0077
+TimeoutStartSec=infinity
+PrivateTmp=yes
