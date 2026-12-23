@@ -13,7 +13,8 @@ from unittest.mock import patch
 
 SRC = Path(__file__).resolve().parents[2] / "scripts/ops/telegram"
 FAKE = {"sender": "demo@reliqua.ru", "recipient": "demo@example.invalid", "password": "Fake_TEST_only"}
-ROW = "12345678-abcd-4123-a000-123456789abc|reserve\nRELIQUA_OK\n"
+CARD = {"number": 17, "items": [{"title": "Ваза | Эмаль\nс росписью", "currency": "RUB", "price": 45000}], "offer": None}
+ROW = "12345678-abcd-4123-a000-123456789abc|reserve|" + json.dumps(CARD, ensure_ascii=False) + "\nRELIQUA_OK\n"
 
 
 def load(name):
@@ -72,6 +73,11 @@ class TestMailService(unittest.TestCase):
         self.assertIn("inquiry_no = 7301", script)
         self.assertIn("/opt/reliqua-mail/mail_worker.py", script)
         self.assertIn("BEGIN READ ONLY", script)
+        self.assertIn("price_on_request", script)
+        self.assertIn("jsonb_typeof", script)
+        for field in ("customer_name", "phone", "telegram", "email", "message_ru", "admin_note", "utm_", "SELECT *"):
+            self.assertNotIn(field, script)
+        self.assertNotIn("items_snapshot", client.service_files()["dispatch.sh"])
         self.assertIn("reliqua-mail.service", files["reliqua-mail.timer"])
         self.assertIn("ReadWritePaths=/var/lib/reliqua-mail", files["reliqua-mail.service"])
         self.assertIn("mail_transport.py", files)
@@ -158,13 +164,25 @@ class TestMailService(unittest.TestCase):
                 self.assertEqual(run([]), 0)
                 self.assertEqual(len(messages), 1)
                 self.assertEqual(run(["--test"]), 0)
-                self.assertEqual(messages[1][1], {"test": True})
+                self.assertEqual(messages[0][1], {"details": CARD})
+                self.assertEqual(messages[1][1], {"test": True, "details": CARD})
                 config.chmod(0o644)
                 with self.assertRaises(ValueError):
                     run([])
             for part in FAKE.values():
                 self.assertNotIn(part, self.output.getvalue())
                 self.assertNotIn(part.encode(), state.read_bytes())
+            self.assertNotIn("Ваза".encode(), state.read_bytes())
+            self.assertNotIn("Ваза", self.output.getvalue())
+
+    def test_details_must_match_one_valid_inquiry(self):
+        parse = load("mail_worker").parse_mail_rows
+        self.assertEqual(parse("RELIQUA_OK\n"), ([], {}))
+        for invalid in (ROW.split("\n")[0], ROW.split("\n")[0] + "\n" + ROW,
+                        ROW.replace("reserve", "unknown"), ROW.replace("12345678", "1234"),
+                        ROW.replace('{"number"', '{"phone": "fake", "number"')):
+            with self.assertRaises(ValueError):
+                parse(invalid)
 
 
 if __name__ == "__main__":

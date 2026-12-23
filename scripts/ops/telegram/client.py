@@ -234,20 +234,26 @@ def status(poll=False, *, mail=False):
     return "CHECK", None
 
 
-def upload(config, *, mail=False):
+def service_files(*, mail=False):
     files = {f: (HERE/f).read_text() for f in FILES}
-    files["dispatch.sh"] = with_control(files["dispatch.sh"], mail=mail)
-    script = "/usr/bin/python3 -I -B -c " + shlex.quote((HERE/"install.py").read_text())
     if mail:
-        runpy.run_path(str(HERE/"mail_transport.py"))["validate_mail"](config)
-        # Только шаблоны units и диспетчера. Исходники Python передаём без изменений.
+        # У почты своя выборка. В Telegram по-прежнему уходят только тип и ссылка.
         files = {mail_unit(name): (body if name.endswith(".py") else mail_unit(body))
                  for name, body in files.items()}
-        files["dispatch.sh"] = files["dispatch.sh"].replace("/worker.py", "/mail_worker.py")
+        files["dispatch.sh"] = (HERE/"mail_dispatch.sh").read_text()
         service = "reliqua-mail.service"
         files[service] = files[service].replace("Telegram inquiry", "Email inquiry")
         for name in ("mail_worker.py", "mail_transport.py"):
             files[name] = (HERE/name).read_text()
+    files["dispatch.sh"] = with_control(files["dispatch.sh"], mail=mail)
+    return files
+
+
+def upload(config, *, mail=False):
+    files = service_files(mail=mail)
+    script = "/usr/bin/python3 -I -B -c " + shlex.quote((HERE/"install.py").read_text())
+    if mail:
+        runpy.run_path(str(HERE/"mail_transport.py"))["validate_mail"](config)
         script += " --mail"
     r = subprocess.run(ssh_args()+[script], capture_output=True, timeout=330,
                        input=json.dumps({"files": files, "config": config}).encode())

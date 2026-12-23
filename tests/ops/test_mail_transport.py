@@ -4,6 +4,7 @@ import contextlib
 from email import policy
 from email.message import EmailMessage
 from email.parser import BytesParser
+from decimal import Decimal
 import io
 from pathlib import Path
 import runpy
@@ -246,6 +247,62 @@ class MailTransport(unittest.TestCase):
         self.assertEqual(message["Subject"], "RELIQUA · Проверка почты с сервера")
         self.assertIn("Проверка почты с сервера", message.get_content())
         self.assertIn(URL, message.get_content())
+
+    def order(self, items, kind="reserve", offer=None, test=False):
+        details = {"number": 123, "items": items, "offer": offer}
+        self.deliver(DIRECT, UID, kind, test=test, details=details)
+        raw = self.mx.send_message.call_args.args[0].as_bytes(policy=policy.SMTP)
+        message = BytesParser(policy=policy.default).parsebytes(raw)
+        self.assertEqual(message["To"], DIRECT["recipient"])
+        self.assertEqual(message["Subject"], "RELIQUA · Проверка почты с сервера" if test
+                         else "RELIQUA · Новая заявка № 123")
+        self.assertIsNone(message["Bcc"])
+        plain, html = [part.get_content() for part in message.iter_parts()]
+        self.assertIn(URL, plain)
+        self.assertIn('href="' + URL + '"', html)
+        self.assertIn("Открыть контакты клиента", html)
+        return plain, html
+
+    def test_cart_totals_escaping_and_contact_boundary(self):
+        plain, html = self.order([
+            {"title": 'А & Б | <img src="x">\r\nВаза', "price": Decimal("245000.10"), "currency": "RUB",
+             "phone": "private_number", "email": "private_address", "url": "https://example.invalid"},
+            {"title": "Скульптура", "price": Decimal("55000.20"), "currency": "RUB"}
+        ])
+        self.assertIn('А & Б | <img src="x"> Ваза — 245 000,10 ₽', plain)
+        self.assertIn('А &amp; Б | &lt;img', html)
+        self.assertNotIn("<img", html)
+        for body in (plain, html):
+            self.assertIn("300 000,30 ₽", body)
+            self.assertIn("Итого по корзине", body)
+            self.assertNotIn("private_", body)
+            self.assertNotIn("example.invalid", body)
+            self.assertNotIn("Тестовый", body)
+
+    def test_only_complete_carts_in_one_currency_have_a_total(self):
+        base = {"title": "Ваза", "price": 350000, "currency": "RUB"}
+        for other, label in ((dict(base, price=None), "Цена по запросу"),
+                             (dict(base, currency="USD"), "350 000 $"),
+                             (dict(base, currency=None), "валюта не указана"),
+                             (None, "Уточнить в карточке")):
+            for body in self.order([base, other]):
+                self.assertIn(label, body)
+                self.assertNotIn("Итого", body)
+
+    def test_offer_is_separate_from_catalogue_price(self):
+        for body in self.order([{"title": "Ваза", "price": 700, "currency": "EUR"}], "offer", 54000):
+            self.assertIn("700 €", body)
+            self.assertIn("Предложение клиента", body)
+            self.assertIn("54 000 ₽", body)
+        for body in self.order(None, "sell"):
+            self.assertIn("Оценка предмета", body)
+            self.assertNotIn("Цена по запросу", body)
+
+    def test_demo_contacts_are_only_in_control_message(self):
+        for body in self.order([{"title": "Ваза", "price": 300000, "currency": "RUB"}], test=True):
+            self.assertIn("вымышленные данные", body)
+            self.assertIn("client@example.invalid", body)
+            self.assertIn("300 000 ₽", body)
 
     def test_rejection_aborts_without_leaking_server_response(self):
         detail = " ".join(CONFIG.values())

@@ -4,8 +4,10 @@ import re as _mail_re
 import smtplib as _mail_smtp
 import ssl as _mail_ssl
 from contextlib import suppress as _mail_suppress
+from decimal import Decimal
 from email.message import EmailMessage as _MailMessage
 from email.utils import formatdate as _mail_date, make_msgid as _mail_id
+from html import escape
 
 
 _MAIL_LABELS = {
@@ -106,7 +108,7 @@ def probe_mail(config):
     _mail_exchange(config)
 
 
-def _mail_message(config, title, body):
+def _mail_message(config, title, body, html=None):
     message = _MailMessage()
     message["From"] = "RELIQUA <" + config["sender"] + ">"
     message["To"] = config["recipient"]
@@ -114,6 +116,8 @@ def _mail_message(config, title, body):
     message["Date"] = _mail_date(usegmt=True)
     message["Message-ID"] = _mail_id(domain=config["sender"].split("@")[1])
     message.set_content(title + "\n" + body, cte="base64")
+    if html:
+        message.add_alternative(html, subtype="html", cte="base64")
     _mail_exchange(config, message)
 
 
@@ -126,10 +130,97 @@ def confirm_mail(config, code):
                   ". Срок действия 10 минут. Если вы не подключали уведомления, проигнорируйте письмо.")
 
 
-def deliver_mail(config, uid, kind, test=False):
+_CURRENCIES = {"RUB": "₽", "USD": "$", "EUR": "€"}
+
+
+def _amount(raw):
+    if type(raw) not in (int, Decimal):
+        return None
+    value = Decimal(raw)
+    if not value.is_finite() or not 0 < value < 10**10 or value.as_tuple().exponent < -2:
+        return None
+    return value
+
+
+def _price(value, currency):
+    if value is None:
+        return "Цена по запросу"
+    digits = f"{value:,.2f}".replace(",", " ").replace(".", ",").removesuffix(",00")
+    return digits + " " + _CURRENCIES.get(currency, "(валюта не указана)")
+
+
+def _item_lines(items):
+    if not isinstance(items, list):
+        return []
+    lines, amounts, currencies = [], [], set()
+    for entry in items[:50]:
+        if not isinstance(entry, dict) or not isinstance(entry.get("title"), str) or not entry["title"].strip():
+            lines.append(("Предмет", "Уточнить в карточке"))
+            continue
+        title = " ".join(entry["title"].split())
+        if len(title) > 240:
+            title = title[:239] + "…"
+        value = _amount(entry.get("price"))
+        currency = entry.get("currency")
+        if not isinstance(currency, str) or currency not in _CURRENCIES:
+            currency = None
+        lines.append((title, _price(value, currency)))
+        if value is not None and currency:
+            amounts.append(value)
+            currencies.add(currency)
+    if len(items) > 50:
+        lines.append(("Остальные предметы", "См. карточку заявки"))
+    elif len(items) > 1 and len(amounts) == len(items) and len(currencies) == 1:
+        lines.append(("Итого по корзине", _price(sum(amounts), currencies.pop())))
+    return lines
+
+
+def _order_content(kind, details, url, test):
+    number = details["number"]
+    if type(number) is not int or not 0 < number < 2**63:
+        raise RuntimeError("mail failed")
+    heading = f'{_MAIL_LABELS[kind]} · № {number}'
+    subject = "RELIQUA · Проверка почты с сервера" if test else f"RELIQUA · Новая заявка № {number}"
+    lines = _item_lines(details.get("items"))
+    offer = _amount(details.get("offer"))
+    if kind == "offer" and offer is not None:
+        lines.append(("Предложение клиента", _price(offer, "RUB")))
+    # Только демонстрация в контрольном письме. Значения из анкеты сюда не попадают.
+    if test:
+        heading = "Тест · " + heading
+        lines.extend([("Пример контактов · вымышленные данные", "Алексей Тестовый"),
+                      ("Телефон", "+7 (000) 000-00-00"), ("Почта", "client@example.invalid"),
+                      ("Telegram", "@demo_client_test")])
+    action = "Открыть контакты клиента"
+    body = "\n".join([heading, *[name + " — " + value for name, value in lines],
+                      "", action, url])
+    # Одноколоночное письмо без внешних изображений. Клиенты без HTML получают тот же текст.
+    rows = "".join(
+        '<tr><td style="border-top:1px solid #e8e1db;padding:16px 0;overflow-wrap:anywhere">'
+        f'<div style="font-size:17px;line-height:24px;color:#292322">{escape(name)}</div>'
+        f'<strong style="font-size:18px;line-height:28px;color:#602438">{escape(value)}</strong>'
+        '</td></tr>' for name, value in lines
+    )
+    html = f"""<!doctype html><html lang="ru"><body style="margin:0;background:#f8f6f3">
+<div style="max-width:520px;margin:0 auto;background:#fff;padding:24px;font-family:Arial,sans-serif">
+<div style="font:21px Georgia,serif;letter-spacing:4px;color:#602438">RELIQUA</div>
+<h1 style="font:normal 25px/32px Georgia,serif;color:#292322;margin:22px 0 16px">{escape(heading)}</h1>
+{('<table role="presentation" width="100%" cellspacing="0" cellpadding="0">' + rows + '</table>') if rows else ''}
+<a href="{escape(url)}" style="display:inline-block;background:#602438;color:#fff;text-decoration:none;
+padding:14px 18px;font-size:16px;line-height:22px;border-radius:6px;margin-top:8px">{action}</a>
+<p style="font-size:13px;color:#665f5a;line-height:19px;margin:14px 0 0">Для просмотра заявки нужен вход в админку RELIQUA.</p>
+</div></body></html>"""
+    return subject, body, html
+
+
+def deliver_mail(config, uid, kind, test=False, details=None):
     validate_mail(config)
     if (type(uid) is not str or not _MAIL_UUID.fullmatch(uid)
             or type(kind) is not str or kind not in _MAIL_LABELS or type(test) is not bool):
         raise RuntimeError("mail failed")
-    title = "RELIQUA · Проверка почты с сервера" if test else "RELIQUA · Новая заявка"
-    _mail_message(config, title, _MAIL_LABELS[kind] + "\n\nhttps://reliqua.ru/admin/inquiries?id=" + uid.lower())
+    url = "https://reliqua.ru/admin/inquiries?id=" + uid.lower()
+    if details is not None:
+        _mail_message(config, *_order_content(kind, details, url, test))
+    else:
+        title = "RELIQUA · Проверка почты с сервера" if test else "RELIQUA · Новая заявка"
+        _mail_message(config, title, _MAIL_LABELS[kind] + "\n\n" + url)

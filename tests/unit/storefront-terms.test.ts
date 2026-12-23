@@ -45,7 +45,9 @@ describe("Условия RELIQUA", () => {
     const text = render(PrivacyPage).querySelector("article")!.textContent.replace(/\s+/g, " ");
     expect(text).toContain("по электронной почте (Gmail) или в Telegram");
     expect(text).toContain("тип обращения и ссылка на карточку заявки, доступную сотрудникам после входа");
-    expect(text).toContain("Имя, контакты, текст сообщения, цена и сведения о выбранном предмете в уведомление не входят");
+    expect(text).toContain("номер заявки, названия выбранных предметов и их цены, если они опубликованы");
+    expect(text).toContain("Если вы предложили свою цену, в письме будет указана и эта сумма");
+    expect(text).toContain("Имя, контакты и текст обращения в уведомления не входят");
     expect(text).toContain("О подписках на рассылку такие уведомления не отправляются");
   });
 
