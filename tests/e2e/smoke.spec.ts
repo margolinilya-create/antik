@@ -426,16 +426,20 @@ test("лендинги: пустой — noindex, follow и вне sitemap; с �
   }
 });
 
-test("sitemap: фото предметов — абсолютные адреса /media на домене сайта, не больше пяти на предмет", async ({ request }) => {
+test("sitemap: фото предметов — абсолютные адреса /media на домене сайта, без дублей и пропуска дальних ракурсов", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
   const urls = xml.split("<url>").slice(1);
   const withImages = urls.filter((u) => u.includes("<image:loc>"));
   expect(withImages.length).toBeGreaterThan(0);
+  let maxPhotos = 0;
   for (const u of withImages) {
     const locs = [...u.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((m) => m[1]);
-    expect(locs.length).toBeLessThanOrEqual(5);
+    maxPhotos = Math.max(maxPhotos, locs.length);
+    expect(new Set(locs).size).toBe(locs.length);
+    expect(locs.length).toBeLessThanOrEqual(1000);
     for (const loc of locs) expect(loc).toMatch(/^https?:\/\/[^/]+\/media\/w1200\/items\//);
   }
+  expect(maxPhotos).toBeGreaterThan(5);
 });
 
 test("каталог: canonical и robots по адресу", async ({ page }) => {
