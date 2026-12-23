@@ -4,13 +4,14 @@ import { JOURNAL_AUTHOR, site } from "@/lib/site";
 import { coverFor } from "@/lib/journal-covers";
 import { messengerLinks } from "@/lib/messengers";
 import { itemMetaDescription } from "@/lib/seo/item-meta";
+import { PRICE_MAX } from "@/lib/validation/item";
 import type { ItemDetail } from "@/types/database";
 import type { FactoryReference, MarkDetail, MarkImage } from "@/lib/reference/types";
 import { GLOSSARY_PATH, type GlossaryTermDetail } from "@/lib/reference/glossary";
 import { markDescription, markTitle } from "@/lib/seo/reference";
 import { markGuide } from "@/lib/reference/guide";
 
-/** Состояние предмета → schema.org itemCondition (на уровне Product: Offer у нас нет). */
+/** Состояние предмета → schema.org itemCondition на уровне Product. */
 function itemCondition(condition: ItemDetail["condition"]): string | undefined {
   if (!condition) return undefined;
   return condition === "restored"
@@ -18,17 +19,28 @@ function itemCondition(condition: ItemDetail["condition"]): string | undefined {
     : "https://schema.org/UsedCondition";
 }
 
-/**
- * Product JSON-LD уникального предмета — **без Offer для любого статуса** (решение владельца: цены нет —
- * нет и Offer; Offer без `price` Google тоже считает ошибкой). Поэтому отчёт Google Search Console
- * «Сниппеты товаров» ожидаемо помечает эти страницы: для расширенного сниппета товара Google нужен
- * `offers`, `review` или `aggregateRating`, а честной формы без цены нет. На ранжирование это не влияет.
- * Статус (в наличии / в резерве / продано) виден на странице. Нет `sku` (у уникальных предметов
- * артикулов нет, §2.2) и `releaseDate` (ждёт дату, а у нас «конец XIX века»); `productionDate` —
- * только точный год (`year_made_from === year_made_to`).
- */
+/** Карточка показывает цену без дробной части. В разметке ничего не округляем. */
+function productOffer(item: ItemDetail, url: string) {
+  const { price, currency } = item;
+  if (
+    item.status !== "in_stock" || item.price_on_request !== false ||
+    price == null || !Number.isSafeInteger(price) || price <= 0 || price > PRICE_MAX ||
+    (currency !== "RUB" && currency !== "USD" && currency !== "EUR")
+  ) return null;
+
+  return {
+    "@type": "Offer",
+    url,
+    price,
+    priceCurrency: currency,
+    availability: "https://schema.org/InStock",
+  };
+}
+
+/** Уникальный предмет без sku. Год изготовления указываем только при точной датировке. */
 export function buildProductJsonLd(item: ItemDetail) {
-  const url = `${env.siteUrl}/item/${item.slug}`;
+  const url = `${env.siteUrl.replace(/\/+$/, "")}/item/${item.slug}`;
+  const offers = productOffer(item, url);
 
   // Фото — с домена сайта (/media): Storage отвечает X-Robots-Tag: none.
   const images = item.images
@@ -58,6 +70,7 @@ export function buildProductJsonLd(item: ItemDetail) {
       ? { brand: brandIdentity(item.maker, item.maker.show_in_store) }
       : {}),
     ...(condition ? { itemCondition: condition } : {}),
+    ...(offers ? { offers } : {}),
     ...(/^\d{4}$/.test(exactYear ?? "") ? { productionDate: exactYear } : {}),
   };
 }
@@ -128,7 +141,7 @@ export function buildOrganizationJsonLd(rating?: {
     description: site.tagline,
     ...(site.phone ? { telephone: site.phone } : {}),
     ...(site.email ? { email: site.email } : {}),
-    // priceRange не указываем: все цены «по запросу», уровень цен не подтверждён (§2.4).
+    // Уровень цен галереи не подтверждён (§2.4).
     ...(site.address
       ? {
           address: {

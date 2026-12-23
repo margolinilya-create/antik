@@ -95,6 +95,22 @@ function checkGoal(form: (typeof cases)[number], touch: boolean) {
           if (error || !data) throw new Error("Нет тестового предмета для " + form.id);
           item = data;
           await page.goto(`/item/${data.slug}`);
+          // Сверяем предложение с видимой ценой на обеих ширинах до перехода в корзину.
+          if (form.id === "cart" || form.id === "waitlist") {
+            const products = (await page.locator('script[type="application/ld+json"]').allTextContents())
+              .map((text) => JSON.parse(text) as Record<string, unknown>)
+              .filter((entry) => entry["@type"] === "Product");
+            expect(products).toHaveLength(1);
+            if (form.id === "cart" && form.price != null) {
+              await expect(page.locator("main")).toContainText(/25\s*000\s*₽/);
+              expect(products[0].offers).toMatchObject({
+                "@type": "Offer", price: form.price, priceCurrency: "RUB",
+                url: products[0].url, availability: "https://schema.org/InStock",
+              });
+            } else {
+              expect(products[0]).not.toHaveProperty("offers");
+            }
+          }
           const button = form.id === "cart" ? scenario : form.button;
           await page.locator("#item-cta").getByRole("button", { name: button, exact: true }).click();
           if (form.id === "cart") await expect(page).toHaveURL(/\/cart$/);

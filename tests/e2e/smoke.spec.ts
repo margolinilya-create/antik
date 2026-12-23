@@ -30,7 +30,7 @@ test("item page has price and valid Product JSON-LD", async ({ page }) => {
   expect(joined).toContain('"BreadcrumbList"');
 });
 
-test("item page: one <title> with the brand once, meta description 120–160, Product without Offer", async ({ page }) => {
+test("item page: one <title> with the brand once, meta description 120–160, Product matches visible availability", async ({ page }) => {
   const path = await firstItemPath(page);
   await page.goto(path);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -55,7 +55,14 @@ test("item page: one <title> with the brand once, meta description 120–160, Pr
     .filter((ld) => ld["@type"] === "Product");
   expect(products).toHaveLength(1);
   const product = products[0];
-  expect(product).not.toHaveProperty("offers");
+  if (await page.locator("#item-cta").getByRole("button", { name: "Приобрести", exact: true }).count()) {
+    expect(product.offers).toMatchObject({
+      "@type": "Offer", url: product.url, availability: "https://schema.org/InStock",
+      price: expect.any(Number), priceCurrency: expect.stringMatching(/^(RUB|USD|EUR)$/),
+    });
+  } else {
+    expect(product).not.toHaveProperty("offers");
+  }
   expect(product).not.toHaveProperty("sku");
   expect(product).not.toHaveProperty("releaseDate");
   expect(String(product.description ?? "").length).toBeGreaterThan(0);

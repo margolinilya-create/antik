@@ -8,6 +8,8 @@ import {
   MIN_REVIEWS_FOR_RATING,
 } from "@/lib/seo/jsonld";
 import { site } from "@/lib/site";
+import { formatPrice } from "@/lib/format";
+import { PRICE_MAX } from "@/lib/validation/item";
 import type { ItemDetail, ItemStatus } from "@/types/database";
 
 function makeItem(over: Partial<ItemDetail> = {}): ItemDetail {
@@ -68,7 +70,7 @@ describe("buildProductJsonLd", () => {
     }));
     expect(product.description).toContain("В наличии в галерее RELIQUA.");
     expect(product.description).not.toMatch(/цена по запросу|85\s?000/i);
-    expect(product).not.toHaveProperty("offers");
+    expect(product).toHaveProperty("offers.price", 85000);
   });
 
   it("для двух фото HEIC в Product попадают обе ссылки на WebP", async () => {
@@ -81,19 +83,47 @@ describe("buildProductJsonLd", () => {
     ]);
   });
 
-  it("Product без Offer, цены, sku и releaseDate — даже если у предмета есть цена", async () => {
+  it.each(["RUB", "EUR", "USD"] as const)("Offer в наличии совпадает с видимой ценой в %s", async (currency) => {
     const { buildProductJsonLd: build } = await loadJsonLd(false);
-    for (const status of ["in_stock", "reserved", "sold"] as const) {
-      for (const over of [{}, { price_on_request: true, price: null }] as Partial<ItemDetail>[]) {
-        const ld = build(makeItem({ status, ...over })) as Record<string, any>;
-        expect(ld["@type"]).toBe("Product");
-        expect(ld).not.toHaveProperty("offers");
-        expect(ld).not.toHaveProperty("price");
-        expect(ld).not.toHaveProperty("sku");
-        expect(ld).not.toHaveProperty("releaseDate");
-        expect(JSON.stringify(ld)).not.toContain("85000");
-        expect(JSON.stringify(ld)).not.toContain("Offer");
-      }
+    const item = makeItem({ currency });
+    const ld = build(item);
+    expect(ld["@type"]).toBe("Product");
+    expect(ld.offers).toEqual({
+      "@type": "Offer", url: "https://example.test/item/test-item",
+      price: 85000, priceCurrency: currency, availability: "https://schema.org/InStock",
+    });
+    expect(formatPrice(ld.offers!.price, ld.offers!.priceCurrency)).toBe(
+      formatPrice(item.price, item.currency, item.price_on_request),
+    );
+    for (const key of ["price", "sku", "releaseDate", "review", "aggregateRating"]) {
+      expect(ld).not.toHaveProperty(key);
+    }
+  });
+
+  it("скрытая сумма и недоступные предметы не попадают в Offer", async () => {
+    const { buildProductJsonLd: build } = await loadJsonLd(false);
+    const hidden = makeItem({ price_on_request: true });
+    expect(formatPrice(hidden.price, hidden.currency, hidden.price_on_request)).toBe("Цена по запросу");
+    for (const item of [
+      hidden, makeItem({ price_on_request: undefined }),
+      ...(["reserved", "sold", "draft", "archived"] as const).map((status) => makeItem({ status })),
+    ]) {
+      const ld = build(item);
+      expect(ld).not.toHaveProperty("offers");
+      expect(JSON.stringify(ld)).not.toMatch(/85000|InStock|priceCurrency/);
+    }
+  });
+
+  it("некорректную цену или валюту не округляет и не заменяет значением по умолчанию", async () => {
+    const { buildProductJsonLd: build } = await loadJsonLd(false);
+    for (const price of [null, undefined, 0, -1, 0.01, 85000.5, NaN, Infinity, PRICE_MAX + 1, "85000"]) {
+      expect(build(makeItem({ price: price as ItemDetail["price"] }))).not.toHaveProperty("offers");
+    }
+    for (const currency of [null, undefined, "", "rub", "XXX"]) {
+      expect(build(makeItem({ currency: currency as ItemDetail["currency"] }))).not.toHaveProperty("offers");
+    }
+    for (const price of [1, PRICE_MAX]) {
+      expect(build(makeItem({ price })).offers?.price).toBe(price);
     }
   });
 
