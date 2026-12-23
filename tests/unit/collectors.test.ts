@@ -20,12 +20,14 @@ function markup(element: React.ReactNode) {
 describe("Коллекционеру", () => {
   it("12 направлений, только 4 открыты, журнал отдельно", () => {
     const host = markup(createElement(Directory, {}));
-    expect(host.querySelectorAll("li")).toHaveLength(12);
+    expect(host.querySelectorAll("nav > div li")).toHaveLength(12);
+    expect(host.querySelectorAll("details li")).toHaveLength(8);
+    expect(host.querySelector("details a")).toBeNull();
     expect(host.querySelectorAll('a[href="/journal"]')).toHaveLength(1);
     expect(Array.from(host.querySelectorAll("li a"), a => a.getAttribute("href"))).toEqual([
       "/marki", "/marki/priznaki", "/brands", "/slovar",
     ]);
-    const planned = [...host.querySelectorAll("li")].filter(li => li.textContent?.includes("В разработке"));
+    const planned = [...host.querySelectorAll("nav > div li")].filter(li => li.textContent?.includes("В разработке"));
     expect(planned).toHaveLength(8);
     expect(planned.every(li => !li.querySelector("a,button,[tabindex]"))).toBe(true);
     expect(markup(createElement(Directory, { quick: true })).innerHTML).not.toContain("Подписи");

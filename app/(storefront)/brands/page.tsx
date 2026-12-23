@@ -1,3 +1,4 @@
+import { Search } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -41,13 +42,16 @@ export default async function BrandsPage({ searchParams }: { searchParams: Searc
   const countries = [...new Set(allBrands.flatMap(b => b.country ? [b.country] : []))].sort((a,b) => a.localeCompare(b, "ru"));
   const brands = (q ? findKnowledgeBrands(allBrands, q) : allBrands).filter(b => !country || b.country === country);
   return (
-    <div className="space-y-7 sm:space-y-10">
-      <div className="space-y-3">
-        <Breadcrumbs crumbs={[
-          { name: "Главная", url: "/" },
-          { name: "Коллекционеру", url: "/collectors" },
-          { name: "Бренды", url: "/brands" },
-        ]} />
+    <div className="max-sm:-mt-10 space-y-4 sm:space-y-10">
+      <div className="sm:space-y-3">
+        <Link href="/collectors" className="flex min-h-[50px] items-center text-[15px] font-semibold text-accent sm:hidden">← Коллекционеру</Link>
+        <div className="max-sm:hidden">
+          <Breadcrumbs crumbs={[
+            { name: "Главная", url: "/" },
+            { name: "Коллекционеру", url: "/collectors" },
+            { name: "Бренды", url: "/brands" },
+          ]} />
+        </div>
         <KnowledgeNav active="brands" />
       </div>
       <BrandHeader title="Бренды и мануфактуры" />
@@ -61,7 +65,8 @@ export default async function BrandsPage({ searchParams }: { searchParams: Searc
           </label>
           <div className="min-w-0">
             <label htmlFor="brand-query" className="mb-2 block text-sm text-muted">Название, страна или город</label>
-            <div className="flex items-stretch border border-line bg-surface">
+            <div className="relative flex items-stretch border border-line bg-surface max-sm:items-center max-sm:bg-bg max-sm:pl-3">
+              <Search aria-hidden="true" size={17} className="shrink-0 text-muted sm:hidden" />
               <input
                 id="brand-query"
                 key={q}
@@ -70,9 +75,10 @@ export default async function BrandsPage({ searchParams }: { searchParams: Searc
                 defaultValue={q}
                 maxLength={100}
                 placeholder="Например: Мейсен, Meissen, Германия"
-                className="min-w-0 flex-1 bg-transparent px-3 py-3 text-base text-ink focus-visible:-outline-offset-2 sm:px-4"
+                className="peer min-w-0 flex-1 bg-transparent px-2 max-sm:placeholder:text-transparent py-3 text-base text-ink focus-visible:-outline-offset-2 sm:px-4"
               />
-              <button type="submit" className="min-h-12 shrink-0 border-l border-line bg-ink px-5 text-sm text-bg hover:bg-accent">Найти</button>
+              <span aria-hidden="true" className="pointer-events-none absolute left-[37px] hidden text-muted max-sm:peer-placeholder-shown:block">Например, Мейсен</span>
+              <button type="submit" className="min-h-12 shrink-0 max-sm:bg-accent max-sm:px-3 max-sm:text-[15px] border-l border-line bg-ink px-5 text-sm text-bg hover:bg-accent">Найти</button>
             </div>
           </div>
         </form>

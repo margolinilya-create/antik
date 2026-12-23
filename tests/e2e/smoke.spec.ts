@@ -650,8 +650,13 @@ test("поиск и направления коллекционера на те�
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/collectors");
   const directory = page.getByRole("navigation", { name: "Разделы для коллекционера" });
+  await expect(directory.getByRole("listitem")).toHaveCount(4);
+  const planned = directory.locator("details");
+  await expect(planned.locator("summary")).toBeInViewport();
+  await planned.locator("summary").click();
   await expect(directory.getByRole("listitem")).toHaveCount(12);
-  await expect(directory.getByText("В разработке", { exact: true })).toHaveCount(8);
+  await expect(planned.getByText("В разработке", { exact: true })).toHaveCount(8);
+  await planned.locator("summary").click();
   await expect(directory.getByRole("link")).toHaveCount(5);
   await page.getByRole("navigation", { name: "Клейма по рисунку" }).getByText("Мечи").click();
   await expect(page).toHaveURL(/motif=crossed_swords#results$/);
@@ -659,4 +664,26 @@ test("поиск и направления коллекционера на те�
   await expect(page.locator('select[name="motif"]')).toHaveValue("crossed_swords");
   await page.goBack();
   await expect(page).toHaveURL(/\/collectors$/);
+});
+
+test("мобильные рубрики и подсказка поиска не меняют крупный экран", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("antik-cookie-consent", "necessary"));
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("/brands");
+  const hint = page.getByText("Например, Мейсен", { exact: true });
+  await expect(hint).toBeVisible();
+  await page.locator("#brand-query").fill("Meissen");
+  await expect(hint).toBeHidden();
+  await page.goto("/journal");
+  const topics = page.locator("main details");
+  await topics.locator("summary").click();
+  await topics.getByRole("link").nth(1).click();
+  await expect(page).toHaveURL(/topic=/);
+  await expect(topics).not.toHaveAttribute("open");
+  await page.setViewportSize({ width: 640, height: 800 });
+  await expect(topics).toBeHidden();
+  await expect(page.getByRole("navigation", { name: "Темы журнала" })).toBeVisible();
+  await page.goto("/collectors");
+  await expect(page.locator("#directions details")).toBeHidden();
+  await expect(page.locator("#directions").getByRole("listitem")).toHaveCount(12);
 });

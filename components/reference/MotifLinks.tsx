@@ -14,7 +14,7 @@ export function MotifLinks({ filters = { page: 1 } }: { filters?: MarkFilters })
       {symbols.map(([key, Icon]) => (
         <Link key={key} href={`/marki${filtersToQuery(filters, { motif: key, page: 1 })}#results`}
           aria-current={filters.motif === key ? "true" : undefined}
-          className="flex flex-col items-center gap-3 border-line text-center text-xs hover:text-accent hover:underline aria-current:underline sm:border-l sm:text-sm sm:first:border-0">
+          className="flex flex-col items-center gap-3 border-line text-center text-sm hover:text-accent hover:underline aria-current:underline sm:border-l sm:text-sm sm:first:border-0">
           {Icon ? <Icon aria-hidden="true" className="size-10 text-[#304e76]" strokeWidth={1} /> :
             <svg aria-hidden="true" className="size-10 text-[#304e76]" viewBox="0 0 44 44" stroke="currentColor" fill="none">
               <path d="M5 36h12m10 0h12M7 36 22 6l15 30M13 25h18M7 10h8l8 24 8-24h7M11 10v26M34 10v26" />

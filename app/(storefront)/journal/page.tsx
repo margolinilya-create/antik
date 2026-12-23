@@ -1,3 +1,4 @@
+import { Search } from "lucide-react";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo/meta";
 import { journalTheme } from "@/lib/journal-art";
@@ -37,31 +38,46 @@ export default async function JournalPage({ searchParams }: Props) {
   const other = posts.filter(p => p !== lead);
   const illustrated = other.filter(hasCover);
   const text = other.filter(p => !hasCover(p));
+  const topicLinks = [["", "Все статьи"], ...topics].map(([key, label]) => (
+    <Link key={key} href={key ? `/journal?topic=${key}${q ? "&q=" + encodeURIComponent(q) : ""}` : "/journal"}
+      aria-current={key === topic && (key || !q) ? "page" : undefined}
+      className="flex min-h-11 items-center hover:underline aria-current:font-semibold aria-current:text-accent">{label}</Link>
+  ));
   return (
-    <div className="space-y-7 sm:space-y-10">
-      <div className="space-y-3">
-        <Breadcrumbs crumbs={[
-          { name: "Главная", url: "/" }, { name: "Коллекционеру", url: "/collectors" },
-          { name: "Журнал", url: "/journal" },
-        ]} />
+    <div className="max-sm:-mt-10 space-y-4 sm:space-y-10">
+      <div className="sm:space-y-3">
+        <Link href="/collectors" className="flex min-h-[50px] items-center text-[15px] font-semibold text-accent sm:hidden">← Коллекционеру</Link>
+        <div className="max-sm:hidden">
+          <Breadcrumbs crumbs={[
+            { name: "Главная", url: "/" }, { name: "Коллекционеру", url: "/collectors" },
+            { name: "Журнал", url: "/journal" },
+          ]} />
+        </div>
         <KnowledgeNav active="journal" />
       </div>
       <header>
-        <div className="flex flex-wrap items-end justify-between gap-5">
-          <h1 className="font-display text-5xl sm:text-6xl">Журнал</h1>
-          <form action="/journal" role="search" aria-label="Поиск по журналу" className="flex w-full border-b border-ink sm:w-96">
+        <div className="flex flex-wrap items-end justify-between gap-4 sm:gap-5">
+          <h1 className="font-display text-[34px] max-sm:leading-tight sm:text-6xl">Журнал</h1>
+          <form action="/journal" role="search" aria-label="Поиск по журналу" className="flex w-full max-sm:items-center max-sm:border max-sm:border-line max-sm:pl-3 sm:border-b sm:border-ink sm:w-96">
             {topic && <input type="hidden" name="topic" value={topic} />}
+            <Search aria-hidden="true" size={17} className="shrink-0 text-muted sm:hidden" />
             <input key={q} type="search" name="q" maxLength={100} defaultValue={q} aria-label="Заголовок или анонс" placeholder="Поиск по журналу" className="min-w-0 flex-1 px-2" />
-            <button type="submit" className="min-h-11 px-3 text-accent">Найти</button>
+            <button type="submit" className="min-h-11 px-3 text-accent max-sm:min-h-12 max-sm:bg-accent max-sm:text-[15px] max-sm:text-onaccent">Найти</button>
           </form>
         </div>
-        <nav aria-label="Темы журнала" className="mt-5 flex flex-wrap gap-x-6 border-t border-line text-sm">
-          {[["", "Все статьи"], ...topics].map(([key, label]) => (
-            <Link key={key} href={key ? `/journal?topic=${key}${q ? "&q=" + encodeURIComponent(q) : ""}` : "/journal"}
-              aria-current={key === topic && (key || !q) ? "page" : undefined}
-              className="flex min-h-11 items-center hover:underline aria-current:font-semibold aria-current:text-accent">{label}</Link>
-          ))}
+        <nav aria-label="Темы журнала" className="mt-5 hidden sm:flex flex-wrap gap-x-6 border-t border-line text-sm">
+          {topicLinks}
         </nav>
+        <div className="mt-2 flex items-start justify-between gap-3 sm:hidden">
+          <details key={topic + ":" + q} className="group min-w-0 flex-1">
+            <summary className="flex min-h-11 cursor-pointer items-center gap-2 font-semibold text-accent">
+              {topics.get(topic) ?? "Все рубрики"}
+              <span aria-hidden="true" className="size-2 -translate-y-0.5 rotate-45 border-r-2 border-b-2 group-open:rotate-225" />
+            </summary>
+            <nav aria-label="Рубрики журнала" className="divide-y divide-line">{topicLinks}</nav>
+          </details>
+          <span className="flex min-h-11 items-center text-sm text-muted">Статей · {posts.length}</span>
+        </div>
       </header>
       {lead ? <Feature post={lead} priority /> : <p>{all.length ? "Совпадений нет. Измените запрос или выберите другую тему." : "Статьи готовятся к публикации."}</p>}
       {illustrated.length > 0 && (

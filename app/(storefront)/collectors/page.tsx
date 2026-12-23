@@ -43,14 +43,16 @@ export default async function CollectorsPage() {
   const glossary = [...selected, ...terms.filter(t => !preferred.includes(t.slug))].slice(0, 3);
 
   return (
-    <div className="space-y-10 sm:space-y-14">
+    <div className="-mt-5 space-y-5 sm:mt-0 sm:space-y-14">
       <JsonLd data={buildBreadcrumbJsonLd([{ name: "Главная", url: "/" }, { name: "Коллекционеру", url: COLLECTORS_PATH }])} />
-      <header className="grid grid-cols-1 items-center gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
-        <div>
-          <p className="eyebrow text-accent">Галерея антиквариата</p>
-          <h1 className="mt-3 font-display text-[clamp(2rem,9vw,4.7rem)] leading-tight tracking-tight lg:text-[5.2vw] xl:text-7xl">Коллекционеру</h1>
-          <p className="mt-4 max-w-md text-pretty leading-relaxed text-muted sm:text-lg">Клейма фарфора, история мануфактур и словарь коллекционера.</p>
-          <form action="/search" method="get" role="search" aria-label="Поиск для коллекционера" className="mt-6 flex items-center gap-2 border border-line pl-3 sm:gap-4">
+      <header className="grid grid-cols-[1fr_auto] items-center gap-x-1 gap-y-4 sm:grid-cols-1 sm:gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
+        <div className="max-sm:contents">
+          <div className="sm:contents">
+            <p className="eyebrow text-accent max-sm:text-[clamp(9px,2.8vw,11px)]!">Галерея антиквариата</p>
+            <h1 className="mt-2 font-display max-sm:text-[min(8.15vw,39px)] max-sm:leading-[1.1] sm:mt-3 text-[clamp(2rem,9vw,4.7rem)] leading-tight tracking-tight lg:text-[5.2vw] xl:text-7xl">Коллекционеру</h1>
+            <p className="mt-2 max-w-md text-pretty text-sm leading-snug text-muted sm:mt-4 sm:text-lg sm:leading-relaxed">Клейма фарфора, история мануфактур и словарь<span className="max-sm:hidden"> коллекционера</span>.</p>
+          </div>
+          <form action="/search" method="get" role="search" aria-label="Поиск для коллекционера" className="max-sm:col-span-2 sm:mt-6 flex items-center gap-2 border border-line pl-3 sm:gap-4">
             <Search aria-hidden="true" size={19} className="shrink-0 text-muted" />
             <input type="hidden" name="scope" value="knowledge" />
             <input type="search" name="q" maxLength={100} required aria-label="Бренд, клеймо, термин или статья"
@@ -60,16 +62,19 @@ export default async function CollectorsPage() {
           <Directory quick />
         </div>
         {item?.image ? (
-          <Link href={`/item/${item.slug}`} className="min-w-0 text-center text-sm text-muted hover:text-accent [overflow-wrap:anywhere]">
+          <Link href={`/item/${item.slug}`} className="max-sm:col-start-2 max-sm:row-start-1 max-sm:w-[min(29vw,140px)] min-w-0 text-center text-sm text-muted hover:text-accent [overflow-wrap:anywhere]">
             <Image src={imageUrl(item.image.storage_path, { width: 1200 })} width={600} height={440}
-              sizes="(min-width:1024px) 540px, 90vw" loading="eager" fetchPriority="high"
-              alt={item.image.alt_ru || item.title_ru} className="mb-3 h-56 w-full bg-white object-contain sm:h-80 lg:h-96" />
-            {item.title_ru} ↗
+              sizes="(min-width:1024px) 540px, (min-width:640px) 90vw, 29vw" loading="eager" fetchPriority="high"
+              alt={item.image.alt_ru || item.title_ru} className="sm:mb-3 h-auto w-full max-sm:aspect-[1/1.05] bg-white object-contain sm:h-80 lg:h-96" />
+            <span className="max-sm:hidden">{item.title_ru} ↗</span>
           </Link>
         ) : object && (
-          <figure className="text-center">
-            <Image src={object.src} width={600} height={600} alt={object.alt} className="mx-auto h-56 w-auto object-contain sm:h-80" />
-            <figcaption className="mt-2 text-xs text-muted"><a href={object.sourceUrl} className="inline-flex min-h-11 items-center underline">{object.caption}</a></figcaption>
+          <figure className="text-center max-sm:col-start-2 max-sm:row-start-1 max-sm:w-[min(29vw,140px)]">
+            <Image src={object.src} width={600} height={600} alt={object.alt} className="mx-auto h-auto w-full object-contain sm:h-80 sm:w-auto" />
+            <figcaption className="sm:mt-2 text-xs text-muted"><a href={object.sourceUrl} className="inline-flex min-h-11 items-center underline">
+              <span className="sm:hidden">The Met · CC0</span>
+              <span className="max-sm:hidden">{object.caption}</span>
+            </a></figcaption>
           </figure>
         )}
       </header>
