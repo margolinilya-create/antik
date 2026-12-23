@@ -7,6 +7,8 @@ export function TrackedLink(props: {
   href: string;
   goal: Goal;
   params?: GoalParams;
+  title?: string;
+  onFollow?: () => void;
   className?: string;
   children: ReactNode;
 }) {
@@ -14,8 +16,12 @@ export function TrackedLink(props: {
   return (
     <a
       href={props.href}
+      title={props.title}
       className={props.className}
-      onClick={() => reachGoal(props.goal, props.params)}
+      onClick={() => {
+        reachGoal(props.goal, props.params);
+        props.onFollow?.();
+      }}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       {props.children}

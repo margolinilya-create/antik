@@ -4,6 +4,13 @@ import { messengerLinks } from "@/lib/messengers";
 import { PLACEHOLDER_MARKERS } from "../../scripts/launch-markers.mjs";
 
 describe("contactLinks", () => {
+  it("адрес и номер галереи совпадают с получателями письма и звонка", () => {
+    expect(contactLinks()).toEqual(expect.arrayContaining([
+      { kind: "phone", label: "+7 (951) 680-45-02", href: "tel:+79516804502" },
+      { kind: "email", label: "reliqua.art@gmail.com", href: "mailto:reliqua.art@gmail.com" },
+    ]));
+  });
+
   it("возвращает только заполненные каналы", () => {
     for (const c of contactLinks()) {
       expect(c.href).toMatch(/^(tel:|mailto:|https:\/\/)/);

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { registrationLabel, site } from "@/lib/site";
 import { COLLECTORS_PATH, KNOWLEDGE_SECTIONS } from "@/lib/knowledge/navigation";
 import { FooterNewsletter } from "@/components/layout/FooterNewsletter";
-import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { ContactChannels } from "@/components/marketing/ContactChannels";
 import { CookieSettingsButton } from "@/components/marketing/CookieSettingsButton";
 import type { TaxonomyLink } from "@/lib/queries/taxonomy";
 import { isLegalStub } from "@/scripts/launch-markers.mjs";
@@ -49,7 +49,7 @@ export function SiteFooter({ categories = [] }: { categories?: TaxonomyLink[] })
   ];
   return (
     <footer className="mt-28 border-t border-line">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-12 px-5 py-16 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-x-6 gap-y-12 px-5 py-16 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[minmax(14rem,1.5fr)_repeat(3,minmax(0,1fr))_minmax(17rem,2fr)] xl:gap-x-10">
         <div>
           <p className="font-display text-xl tracking-[0.3em] text-ink">
             {site.name}
@@ -59,18 +59,9 @@ export function SiteFooter({ categories = [] }: { categories?: TaxonomyLink[] })
           </p>
           <div className="gold-rule my-4 max-w-[100px]" />
           <p className="text-sm leading-relaxed text-muted">{site.tagline}.</p>
-          {(site.phone || site.email || site.address || site.hours) && (
-            <ul className="mt-5 space-y-1.5 text-sm text-muted">
-              {site.phone && site.phoneHref && (
-                <li>
-                  <TrackedLink href={site.phoneHref} goal="phone_click" className="hover:text-ink">{site.phone}</TrackedLink>
-                </li>
-              )}
-              {site.email && site.emailHref && (
-                <li>
-                  <TrackedLink href={site.emailHref} goal="email_click" className="hover:text-ink">{site.email}</TrackedLink>
-                </li>
-              )}
+          <ContactChannels variant="list" className="mt-4 max-w-64 text-sm" />
+          {(site.address || site.hours) && (
+            <ul className="mt-2 space-y-1.5 text-sm text-muted">
               {site.address && <li>{site.address.city}, {site.address.street}</li>}
               {site.hours && <li className="text-faint">{site.hours}</li>}
             </ul>
@@ -95,7 +86,7 @@ export function SiteFooter({ categories = [] }: { categories?: TaxonomyLink[] })
         ))}
 
         {/* Форме подписки — двойная ширина, чтобы поле почты не сжималось между колонками. */}
-        <div className="sm:col-span-2">
+        <div className="sm:col-span-2 lg:col-span-1">
           <p className="eyebrow">Новые поступления</p>
           <p className="mt-4 mb-3 text-sm text-muted">
             Подпишитесь — сообщим о новинках первыми.

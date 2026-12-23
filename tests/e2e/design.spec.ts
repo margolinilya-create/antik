@@ -154,6 +154,44 @@ test("шапка: у навигаций разные подписи — чита
   await expect(page.getByRole("navigation", { name: "Галерея" })).toBeVisible();
 });
 
+test("контакты галереи доступны в шапке, меню, разделе о галерее и подвале", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (value: string) => { document.body.dataset.copied = value; } },
+    });
+  });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/about");
+  const header = page.getByRole("banner");
+  const main = page.getByRole("main");
+  const footer = page.getByRole("contentinfo");
+  const menu = page.locator("#mobile-menu");
+  const contacts = [
+    { href: "tel:+79516804502", text: "+7 (951) 680-45-02", copy: "Скопировать номер телефона" },
+    { href: "mailto:reliqua.art@gmail.com", text: "reliqua.art@gmail.com", copy: "Скопировать адрес электронной почты" },
+  ];
+  for (const { href, text } of contacts) {
+    const icon = header.locator(`a[href="${href}"]`);
+    await expect(icon.locator("svg")).toBeVisible();
+    await expect(icon).toHaveAttribute("title", text);
+    await expect(icon).toHaveCSS("width", "44px");
+    await expect(icon).toHaveCSS("height", "44px");
+  }
+  await page.setViewportSize({ width: 320, height: 568 });
+  for (const section of [main, footer, menu]) {
+    if (section === menu) await page.getByRole("button", { name: "Открыть меню" }).click();
+    for (const { href, text, copy } of contacts) {
+      const link = section.locator(`a[href="${href}"]`);
+      await expect(link).toBeVisible();
+      await expect(link).toContainText(text);
+      await section.getByRole("button", { name: copy }).click();
+      await expect(page.locator("body")).toHaveAttribute("data-copied", href.split(":")[1]);
+    }
+  }
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Открыть меню" })).toBeFocused();
+});
+
 test("карточка на телефоне: элемент в фокусе не прячется под липкой панелью", async ({ page }) => {
   await page.setViewportSize(PHONE);
   await page.goto(await firstItemPath(page));

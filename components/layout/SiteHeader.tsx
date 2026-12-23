@@ -7,6 +7,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { site } from "@/lib/site";
 import { COLLECTORS_PATH } from "@/lib/knowledge/navigation";
 import { SearchOverlay } from "@/components/search/SearchOverlay";
+import { ContactChannels, ContactIcons } from "@/components/marketing/ContactChannels";
 import { CartLink } from "./CartLink";
 import { FavoritesLink } from "./FavoritesLink";
 
@@ -96,6 +97,7 @@ export function SiteHeader() {
           <nav aria-label="Галерея" className="flex gap-8">{NAV_RIGHT.map(navLink)}</nav>
         </div>
         <div className="-mr-3 ml-auto flex items-center xl:ml-0 xl:gap-1">
+          <ContactIcons />
           <SearchOverlay onOpen={() => setOpen(false)} />
           <FavoritesLink onClick={() => setOpen(false)} />
           <CartLink onClick={() => setOpen(false)} />
@@ -117,6 +119,11 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
+          <ContactChannels
+            variant="list"
+            className="grid gap-x-8 bg-surface px-5 py-3 sm:grid-cols-2"
+            onFollow={() => setOpen(false)}
+          />
         </div>
       )}
     </header>

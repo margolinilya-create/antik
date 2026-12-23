@@ -248,14 +248,26 @@ describe("buildOrganizationJsonLd", () => {
     }
   });
 
-  it("без телефона, почты и адреса в разметке нет telephone, email, address, contactPoint, sameAs", () => {
-    const org = buildOrganizationJsonLd() as Record<string, any>;
-    expect(org.telephone).toBeUndefined();
-    expect(org.email).toBeUndefined();
-    expect(org.address).toBeUndefined();
-    expect(org.contactPoint).toBeUndefined();
-    expect(org.sameAs).toBeUndefined();
-    expect(JSON.stringify(org)).not.toContain("null");
+  it("галерея и её контакт для покупателей показывают те же телефон и почту, что и витрина", () => {
+    const contact = { telephone: site.phone, email: site.email };
+    const org = buildOrganizationJsonLd();
+    expect(org).toMatchObject({ ...contact, contactPoint: { ...contact, contactType: "sales" } });
+    expect(org).not.toHaveProperty("address");
+    expect(org).not.toHaveProperty("sameAs");
+  });
+
+  it("без телефона и почты не добавляет пустой контакт в разметку", () => {
+    const saved = { phone: site.phone, email: site.email };
+    try {
+      Object.assign(site, { phone: null, email: null });
+      const org = buildOrganizationJsonLd();
+      expect(org).not.toHaveProperty("telephone");
+      expect(org).not.toHaveProperty("email");
+      expect(org).not.toHaveProperty("contactPoint");
+      expect(JSON.stringify(org)).not.toContain("null");
+    } finally {
+      Object.assign(site, saved);
+    }
   });
 
   it("без priceRange: все цены «по запросу», уровень цен владелец не подтверждал (§2.4)", () => {

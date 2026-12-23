@@ -44,10 +44,10 @@ export const site: Site = {
   },
   tagline: "Антиквариат с гарантией подлинности",
   // Заполняет владелец; null — не показываем (CLAUDE.md §2.4: никаких выдуманных контактов).
-  phone: null,
-  phoneHref: null,
-  email: null,
-  emailHref: null,
+  phone: "+7 (951) 680-45-02",
+  phoneHref: "tel:+79516804502",
+  email: "reliqua.art@gmail.com",
+  emailHref: "mailto:reliqua.art@gmail.com",
   // Мессенджеры: имя в Telegram, номер WhatsApp, ссылка на профиль MAX. Набор выбирает владелец.
   channels: { telegram: null, whatsapp: null, max: null },
   address: null,
