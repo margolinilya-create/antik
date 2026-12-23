@@ -26,8 +26,14 @@
 Даты основного варианта короны не переносить на оттиск с Germany. Для льва
 со строками Bavaria и Germany два справочника расходятся в годах. Обе версии
 даны в тексте, границы шкалы оставлены пустыми. Хоэнберг учитывать отдельно.
-Далее искать иллюстрированные варианты со строкой US Zone и знаком
-художественного отдела. Различать датировку конкретного экземпляра и клейма.
+Вторая партия опубликована 23 декабря. Добавлены четыре схемы клейм Зельба.
+
+- [LHR в круге, Bavaria](https://reliqua.ru/marki/hutschenreuther-selb/lhr-v-kruge-bavaria)
+- [Лев LHS, Selb Bavaria, Abteilung für Kunst](https://reliqua.ru/marki/hutschenreuther-selb/lev-lhs-selb-bavaria-abteilung-fuer-kunst)
+- [Germany, Abteilung für Kunst, US Zone](https://reliqua.ru/marki/hutschenreuther-selb/germany-abteilung-fuer-kunst-us-zone)
+- [Лев LHS, Bavaria Germany, US Zone](https://reliqua.ru/marki/hutschenreuther-selb/lev-lhs-bavaria-germany-us-zone)
+
+Различать датировку конкретного экземпляра и клейма.
 
 Подписи художников и разборы в журнале остаются в очереди. Серебро и замеры
 частотности отложены до отдельной задачи. Материалы хранятся вне публичного Git.
