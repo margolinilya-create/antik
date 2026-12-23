@@ -200,7 +200,7 @@ def _order_content(kind, details, url, test):
     html = f"""<!doctype html><html lang="ru"><body style="margin:0;background:#f8f6f3">
 <div style="max-width:520px;margin:0 auto;background:#fff;padding:24px;font-family:Arial,sans-serif">
 <div style="font:21px Georgia,serif;letter-spacing:4px;color:#602438">RELIQUA</div>
-<h1 style="font:normal 25px/32px Georgia,serif;color:#292322;margin:22px 0 16px">{escape(heading)}</h1>
+<h1 style="font:normal 19px/26px Georgia,serif;color:#292322;margin:18px 0 14px">{escape(heading)}</h1>
 {('<table role="presentation" width="100%" cellspacing="0" cellpadding="0">' + rows + '</table>') if rows else ''}
 <a href="{escape(url)}" style="display:inline-block;background:#602438;color:#fff;text-decoration:none;
 padding:14px 18px;font-size:16px;line-height:22px;border-radius:6px;margin-top:8px">{action}</a>
