@@ -99,6 +99,7 @@ export const searchCatalog = cache(
 );
 
 export interface SitemapItem {
+  status: ItemListRow["status"];
   slug: string;
   updated_at: string;
   /** Пути фото в bucket в порядке витрины (обложка первой). */
@@ -106,6 +107,7 @@ export interface SitemapItem {
 }
 
 type SitemapItemRow = {
+  status: ItemListRow["status"];
   slug: string;
   updated_at: string;
   images: { storage_path: string; sort_order: number | null; is_primary: boolean | null }[] | null;
@@ -120,7 +122,7 @@ export async function getSitemapItems(): Promise<SitemapItem[]> {
     (from, to) =>
       supabase
         .from("items")
-        .select("slug, updated_at, images:item_images(storage_path, sort_order, is_primary)")
+        .select("slug, updated_at, status, images:item_images(storage_path, sort_order, is_primary)")
         .in("status", LIVE_STATUSES)
         .order("slug")
         .range(from, to),
@@ -128,6 +130,7 @@ export async function getSitemapItems(): Promise<SitemapItem[]> {
   );
   return rows.map((r) => ({
     slug: r.slug,
+    status: r.status,
     updated_at: r.updated_at,
     images: orderImages(r.images ?? []).map((i) => i.storage_path),
   }));

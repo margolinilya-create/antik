@@ -1,3 +1,4 @@
+import { visibleSelections, selectionPath } from "@/lib/seo/selections";
 import type { MetadataRoute } from "next";
 import { env } from "@/lib/env";
 import { getSitemapItems } from "@/lib/queries/items";
@@ -11,7 +12,7 @@ import { publishedSignatures } from "@/lib/knowledge/signature-index";
 import { SIGNATURES_PATH } from "@/lib/knowledge/signatures";
 
 /** Фото предмета в sitemap: обложка и следующие по порядку витрины. */
-const IMAGES_PER_ITEM = 5;
+const IMAGES_PER_ITEM = 1000;
 
 /**
  * sitemap.xml. Лендинг раздела, эпохи или мастера — только с опубликованными предметами (у
@@ -53,8 +54,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     staticPages.push({ url: base + SIGNATURES_PATH, changeFrequency: "monthly", priority: 0.6 });
   }
 
+  const available = items.filter((item) => item.status === "in_stock" && item.images.length > 0);
+  for (const group of visibleSelections(available)) {
+    staticPages.push({ url: base + selectionPath(group), changeFrequency: "daily", priority: 0.7 });
+  }
+
   const itemPages: MetadataRoute.Sitemap = items.map((i) => {
-    const images = i.images
+    const images = [...new Set(i.images)]
       .map((path) => publicImageUrl(path))
       .filter((url): url is string => url !== null)
       .slice(0, IMAGES_PER_ITEM);

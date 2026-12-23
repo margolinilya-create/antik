@@ -47,7 +47,7 @@ const kind = (c: Call[]) =>
   table(c) === "items" ? (select(c).includes("item_images") ? "items" : "landings") : table(c);
 
 const ID = "0f8fad5b-d9cb-469f-a165-70867728950e";
-/** Семь фото вперемешку: в sitemap — пять, обложка (первая по sort_order) первой. */
+/** Семь фото вперемешку: в sitemap — все, обложка (первая по sort_order) первой. */
 const IMAGES = [4, 2, 6, 0, 5, 1, 3].map((n) => ({
   storage_path: `items/${ID}/photo-${n}.webp`,
   sort_order: n,
@@ -158,17 +158,31 @@ describe("sitemap.xml", () => {
     expect(landings?.find(([n]) => n === "in")).toEqual(["in", "status", ["in_stock", "reserved", "sold"]]);
   });
 
-  it("фото предмета: до пяти, абсолютные адреса /media на домене сайта, обложка первой", async () => {
+  it("фото предмета: все ракурсы, абсолютные адреса /media на домене сайта, обложка первой", async () => {
     const map = await byUrl();
     const images = map.get("https://reliqua.test/item/item-0")?.images ?? [];
-    expect(images).toHaveLength(5);
+    expect(images).toHaveLength(7);
     expect(images[0]).toBe(`https://reliqua.test/media/w1200/items/${ID}/photo-0.webp`);
-    expect(images).toEqual([0, 1, 2, 3, 4].map((n) => `https://reliqua.test/media/w1200/items/${ID}/photo-${n}.webp`));
+    expect(images).toEqual([0, 1, 2, 3, 4, 5, 6].map((n) => `https://reliqua.test/media/w1200/items/${ID}/photo-${n}.webp`));
     expect(map.get("https://reliqua.test/item/item-1")?.images).toEqual([
       `https://reliqua.test/media/w1200/items/${ID}/photo-0.webp`,
     ]);
     // Без фото — без пустого списка.
     expect(map.get("https://reliqua.test/item/item-2")?.images).toBeUndefined();
+  });
+
+  it("подборка видна только с двумя доступными предметами с фото", async () => {
+    const rows = ["ispahan-lalique", "lalique-martinets"].map((slug) => ({
+      slug, status: "in_stock", updated_at: "2026-12-01", images: IMAGES,
+    }));
+    state.respond = (c) => ({ data: kind(c) === "items" && rangeFrom(c) === 0 ? rows : [], error: null });
+    const url = "https://reliqua.test/podborki/vazy-lalique";
+    expect((await byUrl()).has(url)).toBe(true);
+    rows[1].status = "reserved";
+    expect((await byUrl()).has(url)).toBe(false);
+    rows[1].status = "in_stock";
+    rows[1].images = [];
+    expect((await byUrl()).has(url)).toBe(false);
   });
 
   it("у предмета с двумя HEIC карта сайта содержит WebP обоих ракурсов", async () => {
