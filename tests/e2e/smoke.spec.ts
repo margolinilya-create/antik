@@ -644,3 +644,19 @@ test("каталог: поиск и удаление активного филь
   await page.getByRole("link", { name: `Убрать фильтр: Поиск: ${term}` }).click();
   await expect(page).toHaveURL(/\/catalog$/);
 });
+
+test("поиск и направления коллекционера на телефоне", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("antik-cookie-consent", "necessary"));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/collectors");
+  const directory = page.getByRole("navigation", { name: "Разделы для коллекционера" });
+  await expect(directory.getByRole("listitem")).toHaveCount(12);
+  await expect(directory.getByText("В разработке", { exact: true })).toHaveCount(8);
+  await expect(directory.getByRole("link")).toHaveCount(5);
+  await page.getByRole("navigation", { name: "Клейма по рисунку" }).getByText("Мечи").click();
+  await expect(page).toHaveURL(/motif=crossed_swords#results$/);
+  await expect(page.locator("#results-title")).toBeInViewport();
+  await expect(page.locator('select[name="motif"]')).toHaveValue("crossed_swords");
+  await page.goBack();
+  await expect(page).toHaveURL(/\/collectors$/);
+});

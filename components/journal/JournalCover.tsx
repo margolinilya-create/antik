@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { imageUrl } from "@/lib/supabase/storage";
 import { coverFor } from "@/lib/journal-covers";
-import { journalTheme } from "@/lib/journal-art";
+
 
 interface CoverPost {
   slug: string;
@@ -13,7 +13,7 @@ interface CoverPost {
  * Article cover photo. Resolution order:
  *   1. real uploaded photo (`cover_path`, Supabase) — future-proof override
  *   2. curated editorial photo (`public/journal/<slug>.jpg`)
- *   3. quiet tinted fallback with just the rubric label (no letters/art)
+ *   3. text-only layout when there is no illustration
  */
 export function JournalCover({
   post,
@@ -38,7 +38,7 @@ export function JournalCover({
           alt=""
           fill
           sizes={sizes}
-          priority={priority}
+          {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
           // Contain (never crop): the full object stays visible on a calm mat.
           className="object-contain"
         />
@@ -46,20 +46,5 @@ export function JournalCover({
     );
   }
 
-  // Fallback: no image available — a calm tinted panel with the rubric only.
-  const theme = journalTheme(post);
-  return (
-    <div
-      className={`relative flex items-center justify-center overflow-hidden ${className}`}
-      style={{ backgroundColor: theme.ground }}
-      aria-hidden
-    >
-      <span
-        className="text-[0.7rem] font-medium uppercase tracking-[0.24em]"
-        style={{ color: theme.ink }}
-      >
-        {theme.label}
-      </span>
-    </div>
-  );
+  return null;
 }

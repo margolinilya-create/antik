@@ -1,86 +1,88 @@
-import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMeta } from "@/lib/seo/meta";
-import {
-  listJournalPosts,
-  listFeaturedJournalPosts,
-} from "@/lib/queries/content";
+import { journalTheme } from "@/lib/journal-art";
+import { hasCover } from "@/lib/journal-covers";
+import { normalizeKnowledgeText } from "@/lib/knowledge/brands";
+import { listJournalPosts } from "@/lib/queries/content";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
 import { JournalRow } from "@/components/journal/JournalRow";
+import { JournalCard } from "@/components/journal/JournalCard";
+import { Feature, featuredStory } from "@/components/journal/Feature";
 
-export const revalidate = 3600;
+type Props = { searchParams: Promise<{ topic?: string; q?: string }> };
 
-export const metadata: Metadata = pageMeta({
-  path: "/journal",
-  title: "Журнал — гиды коллекционеру",
-  description:
-    "Журнал об антиквариате: как отличить подлинник, гиды по самоварам, фарфору, клеймам и атрибуции. Знания для коллекционеров.",
-});
+export async function generateMetadata({ searchParams }: Props) {
+  const { topic, q } = await searchParams;
+  return pageMeta({
+    path: topic || q ? null : "/journal",
+    title: "Журнал — гиды коллекционеру",
+    description: "История предметов, атрибуция, клейма и уход за антиквариатом. Статьи и практические руководства галереи RELIQUA.",
+    ...(topic || q ? { robots: { index: false, follow: true } } : {}),
+  });
+}
 
-export default async function JournalPage() {
-  const [featured, posts] = await Promise.all([
-    listFeaturedJournalPosts(3),
-    listJournalPosts(24),
-  ]);
-
-  const featuredSlugs = new Set(featured.map((p) => p.slug));
-  const rest = posts.filter((p) => !featuredSlugs.has(p.slug));
-
+export default async function JournalPage({ searchParams }: Props) {
+  const [all, params] = await Promise.all([listJournalPosts(1000), searchParams]);
+  const topics = new Map(all.map(post => {
+    const { key, label } = journalTheme(post);
+    return [key, label];
+  }));
+  const topic = params.topic && topics.has(params.topic) ? params.topic : "";
+  const q = typeof params.q === "string" ? params.q.trim().slice(0, 100) : "";
+  const needle = normalizeKnowledgeText(q);
+  const posts = all.filter(post => (!topic || topic === journalTheme(post).key)
+    && normalizeKnowledgeText([post.title_ru, post.excerpt_ru].join(" ")).includes(needle));
+  const lead = featuredStory(posts);
+  const other = posts.filter(p => p !== lead);
+  const illustrated = other.filter(hasCover);
+  const text = other.filter(p => !hasCover(p));
   return (
-    <div className="space-y-12">
-      <div className="space-y-5">
-        <Breadcrumbs
-          crumbs={[
-            { name: "Главная", url: "/" },
-            { name: "Коллекционеру", url: "/collectors" },
-            { name: "Журнал", url: "/journal" },
-          ]}
-        />
+    <div className="space-y-7 sm:space-y-10">
+      <div className="space-y-3">
+        <Breadcrumbs crumbs={[
+          { name: "Главная", url: "/" }, { name: "Коллекционеру", url: "/collectors" },
+          { name: "Журнал", url: "/journal" },
+        ]} />
         <KnowledgeNav active="journal" />
       </div>
-
-      <header className="max-w-2xl">
-        <p className="eyebrow text-accent">Журнал</p>
-        <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
-          Гиды коллекционеру
-        </h1>
-        <p className="mt-5 leading-relaxed text-muted">
-          Как отличить подлинник, на что смотреть при покупке, как читать клейма
-          и атрибутировать предметы.
-        </p>
+      <header>
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <h1 className="font-display text-5xl sm:text-6xl">Журнал</h1>
+          <form action="/journal" role="search" aria-label="Поиск по журналу" className="flex w-full border-b border-ink sm:w-96">
+            {topic && <input type="hidden" name="topic" value={topic} />}
+            <input key={q} type="search" name="q" maxLength={100} defaultValue={q} aria-label="Заголовок или анонс" placeholder="Поиск по журналу" className="min-w-0 flex-1 px-2" />
+            <button type="submit" className="min-h-11 px-3 text-accent">Найти</button>
+          </form>
+        </div>
+        <nav aria-label="Темы журнала" className="mt-5 flex flex-wrap gap-x-6 border-t border-line text-sm">
+          {[["", "Все статьи"], ...topics].map(([key, label]) => (
+            <Link key={key} href={key ? `/journal?topic=${key}${q ? "&q=" + encodeURIComponent(q) : ""}` : "/journal"}
+              aria-current={key === topic && (key || !q) ? "page" : undefined}
+              className="flex min-h-11 items-center hover:underline aria-current:font-semibold aria-current:text-accent">{label}</Link>
+          ))}
+        </nav>
       </header>
-
-      {/* Топ журнала — editorial rows */}
-      {featured.length > 0 && (
+      {lead ? <Feature post={lead} priority /> : <p>{all.length ? "Совпадений нет. Измените запрос или выберите другую тему." : "Статьи готовятся к публикации."}</p>}
+      {illustrated.length > 0 && (
         <section>
-          <div className="mb-2 flex items-center gap-6">
-            <p className="eyebrow text-accent">Топ журнала</p>
-            <div className="gold-rule flex-1" />
+          <h2 className="mb-6 font-display text-3xl sm:text-4xl">Иллюстрированные статьи</h2>
+          <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {illustrated.map(post => <JournalCard key={post.slug} post={post} />)}
           </div>
-          {featured.map((p, i) => (
-            <JournalRow key={p.slug} post={p} index={i} priority={i === 0} />
-          ))}
         </section>
       )}
-
-      {/* Все статьи */}
-      {rest.length > 0 && (
+      {text.length > 0 && (
         <section>
-          <div className="mb-2 flex items-center gap-6">
-            <p className="eyebrow">Все статьи</p>
-            <div className="gold-rule flex-1" />
-          </div>
-          {rest.map((p, i) => (
-            <JournalRow key={p.slug} post={p} index={featured.length + i} />
-          ))}
+          <h2 className="mb-6 font-display text-3xl sm:text-4xl">Чтение</h2>
+          {text.map(post => <JournalRow key={post.slug} post={post} />)}
         </section>
       )}
-
-      {featured.length === 0 && rest.length === 0 && (
-        <p className="border border-dashed border-line px-4 py-16 text-center text-sm text-muted">
-          Статьи скоро появятся.
-        </p>
-      )}
+      <Link href="/marki" className="block bg-accent p-8 text-onaccent sm:p-14">
+        <span className="text-xs uppercase tracking-widest">Справочник</span>
+        <h2 className="mt-3 font-display text-3xl sm:text-4xl">Клейма фарфора</h2>
+        <span className="mt-5 inline-block border-b">Открыть определитель →</span>
+      </Link>
     </div>
   );
 }

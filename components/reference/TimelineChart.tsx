@@ -135,7 +135,7 @@ export function TimelineChart({ maker, rows, span, hasUndated }: Props) {
               ) : count === 0 && !onlyMatches ? (
                 "За этот год клейм в справочнике нет"
               ) : (
-                <label className="flex min-h-9 cursor-pointer items-center gap-2">
+                <label className="flex min-h-11 cursor-pointer items-center gap-2">
                   <input type="checkbox" checked={onlyMatches} onChange={(e) => setSelection({ year, onlyMatches: e.target.checked })}
                     className="size-4 accent-accent" />
                   Только совпадения ({count})
@@ -175,7 +175,7 @@ export function TimelineChart({ maker, rows, span, hasUndated }: Props) {
               <Link href={row.href} prefetch={false} onNavigate={remember} className={styles.row} data-match={selected || undefined}>
                 <span className="flex min-w-0 items-center gap-3">
                   {row.image && (
-                    <Image src={row.image} alt="" width={44} height={44} sizes="44px" className="size-11 shrink-0 bg-white object-contain" />
+                    <Image src={row.image} alt="" width={56} height={56} sizes="56px" className="size-14 shrink-0 bg-white object-contain" />
                   )}
                   <span className="min-w-0 flex-1 text-sm leading-5 [overflow-wrap:anywhere]">
                     <span className="mb-0.5 flex items-center gap-2 text-sm font-semibold tabular-nums text-accent">

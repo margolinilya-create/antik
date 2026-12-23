@@ -4,15 +4,16 @@ import { COLORS, MARK_TYPES, MOTIFS } from "@/lib/reference/vocab";
 import { filtersToQuery, type MarkFilters } from "@/lib/reference/filters";
 
 const field =
-  "mt-1 w-full border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-accent";
+  "mt-1 min-h-11 w-full min-w-0 border border-line bg-surface px-3 py-2 text-base text-ink focus:border-accent";
 
 /** Определитель: обычная GET-форма на /marki — работает без JS, адрес выдачи можно сохранить. */
 export function MarkFinder({ filters }: { filters: MarkFilters }) {
   // При смене URL React иначе оставляет предыдущий выбор в неконтролируемых select.
   const query = filtersToQuery(filters);
   return (
-    <form key={query} action="/marki" method="get" role="search" aria-label="Определитель марок" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <label className="text-sm text-muted sm:col-span-2 lg:col-span-3">
+    <form key={query} action="/marki#results" method="get" role="search" aria-label="Определитель марок" className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+      {filters.maker && <input type="hidden" name="maker" value={filters.maker} />}
+      <label className="col-span-2 min-w-0 text-sm text-muted lg:col-span-3">
         Надпись, фабрика или описание марки
         <input
           type="search"
@@ -23,7 +24,7 @@ export function MarkFinder({ filters }: { filters: MarkFilters }) {
           className={field}
         />
       </label>
-      <label className="text-sm text-muted">
+      <label className="flex min-w-0 flex-col justify-end text-sm text-muted">
         Страна
         <select name="country" defaultValue={filters.country ?? ""} className={field}>
           <option value="">Любая</option>
@@ -34,7 +35,7 @@ export function MarkFinder({ filters }: { filters: MarkFilters }) {
           ))}
         </select>
       </label>
-      <label className="text-sm text-muted">
+      <label className="flex min-w-0 flex-col justify-end text-sm text-muted">
         Цвет марки
         <select name="color" defaultValue={filters.color ?? ""} className={field}>
           <option value="">Любой</option>
@@ -45,7 +46,7 @@ export function MarkFinder({ filters }: { filters: MarkFilters }) {
           ))}
         </select>
       </label>
-      <label className="text-sm text-muted">
+      <label className="flex min-w-0 flex-col justify-end text-sm text-muted">
         Что изображено
         <select name="motif" defaultValue={filters.motif ?? ""} className={field}>
           <option value="">Что угодно</option>
@@ -56,7 +57,7 @@ export function MarkFinder({ filters }: { filters: MarkFilters }) {
           ))}
         </select>
       </label>
-      <label className="text-sm text-muted">
+      <label className="flex min-w-0 flex-col justify-end text-sm text-muted">
         Как нанесена
         <select name="type" defaultValue={filters.type ?? ""} className={field}>
           <option value="">Любой способ</option>
@@ -67,7 +68,7 @@ export function MarkFinder({ filters }: { filters: MarkFilters }) {
           ))}
         </select>
       </label>
-      <label className="text-sm text-muted">
+      <label className="flex min-w-0 flex-col justify-end text-sm text-muted">
         Год (если известен примерно)
         <input
           type="number"
@@ -79,17 +80,17 @@ export function MarkFinder({ filters }: { filters: MarkFilters }) {
           className={field}
         />
       </label>
-      <div className="flex items-end gap-4">
+      <div className="col-span-2 flex flex-wrap items-end gap-x-4 lg:col-span-1">
         <button
           type="submit"
-          className="bg-ink px-6 py-2.5 text-sm uppercase tracking-[0.14em] text-bg transition-colors hover:bg-accent"
+          className="min-h-11 bg-accent px-4 py-2.5 text-sm text-bg transition-colors hover:bg-ink"
         >
           Найти марку
         </button>
         {query ? (
-          <Link href="/marki" className="pb-2 text-sm text-muted link-underline">Сбросить</Link>
+          <Link href="/marki" className="inline-flex min-h-11 items-center text-sm text-muted link-underline">Сбросить</Link>
         ) : (
-          <button type="reset" className="pb-2 text-sm text-muted link-underline">Сбросить</button>
+          <button type="reset" className="inline-flex min-h-11 items-center text-sm text-muted link-underline">Сбросить</button>
         )}
       </div>
     </form>

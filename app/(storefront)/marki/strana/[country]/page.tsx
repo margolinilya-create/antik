@@ -48,11 +48,11 @@ export default async function CountryPage({ params }: { params: Params }) {
   const { country, factories } = data;
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-7 sm:space-y-10">
       <JsonLd
         data={buildLinkListJsonLd(factories.map((f) => ({ url: `/marki/${f.slug}`, name: f.name_ru })))}
       />
-      <div className="space-y-5">
+      <div className="space-y-3">
         <Breadcrumbs
           crumbs={[
             { name: "Главная", url: "/" },
@@ -77,13 +77,13 @@ export default async function CountryPage({ params }: { params: Params }) {
           {factories.map((f) => (
             <li key={f.slug} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4">
               <div>
-                <Link href={`/marki/${f.slug}`} className="font-display text-lg text-ink hover:text-accent">
+                <Link href={`/marki/${f.slug}`} className="inline-flex min-h-11 items-center font-display text-lg text-ink hover:text-accent">
                   {f.name_ru}
                 </Link>
-                {f.name_original && <span className="ml-2 text-sm text-muted">{f.name_original}</span>}
+                {f.name_original && f.name_original.trim().toLowerCase() !== f.name_ru.trim().toLowerCase() && <span className="ml-2 text-sm text-muted">{f.name_original}</span>}
               </div>
               <span className="text-sm text-faint">
-                {[f.city, formatYears(f.active_from, f.active_to), f.mark_count > 0 ? `марок: ${f.mark_count}` : null]
+                {[f.city, f.active_from || f.active_to ? formatYears(f.active_from, f.active_to) : null, f.mark_count > 0 ? `марок: ${f.mark_count}` : null]
                   .filter(Boolean)
                   .join(" · ")}
               </span>

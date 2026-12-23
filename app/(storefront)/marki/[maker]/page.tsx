@@ -101,8 +101,8 @@ export default async function FactoryPage({ params }: { params: Params }) {
   const identity = getBrandIdentity(f.slug, f.marks, f.id);
   const questions = faq(f);
   const guide = datedGuide(f);
-  const hasHistory = Boolean(f.reference_body_ru?.trim() || editorial?.timeline.length || editorial?.contextualImage);
-  const hasSigns = Boolean(identity || editorial?.symbolHistory);
+  const hasHistory = !f.has_brand_page && Boolean(f.reference_body_ru?.trim() || editorial?.timeline.length || editorial?.contextualImage);
+  const hasSigns = !f.has_brand_page && Boolean(identity || editorial?.symbolHistory);
   const hasRelated = related.terms.length > 0 || related.posts.length > 0;
   const sections: BrandSectionLink[] = [
     ...(f.marks.length > 0 ? [{ id: "brand-marks", label: "Клейма" }] : []),
@@ -129,19 +129,17 @@ export default async function FactoryPage({ params }: { params: Params }) {
         })))} />
       )}
       {questions.length > 0 && <JsonLd data={buildFaqJsonLd(questions)} />}
-      <div className="space-y-5">
+      <div className="space-y-3">
         <Breadcrumbs crumbs={crumbs} />
         <KnowledgeNav active="marks" />
       </div>
       <div className="space-y-4">
         <BrandHeader
           title={guide?.title ?? "Клейма: " + f.name_ru}
-          originalName={f.name_original}
-          meta={[guide && f.name_ru, country?.name_ru, f.city, formatYears(f.active_from, f.active_to)].filter((value): value is string => Boolean(value))}
-          identity={identity}
-          intro={editorial?.intro}
+          originalName={f.name_original === f.name_ru ? null : f.name_original}
+          meta={[guide && f.name_ru, country?.name_ru, f.city, f.active_from || f.active_to ? formatYears(f.active_from, f.active_to) : null].filter((value): value is string => Boolean(value))}
         />
-        {f.has_brand_page && <Link href={"/maker/" + f.slug} className="gallery-text-link">О мануфактуре</Link>}
+        {f.has_brand_page && <Link href={"/maker/" + f.slug} className="gallery-text-link">История и знаки мануфактуры →</Link>}
       </div>
       <BrandSectionNav sections={sections} />
 
@@ -160,8 +158,8 @@ export default async function FactoryPage({ params }: { params: Params }) {
       ) : <p className="text-base leading-relaxed text-muted">Клейма этой мануфактуры ещё не опубликованы.</p>}
 
       <MarkServices />
-      <BrandHistory body={f.reference_body_ru} editorial={editorial} marks={f.marks} />
-      <BrandIdentity identity={identity} symbolHistory={editorial?.symbolHistory} />
+      {hasHistory && <BrandHistory body={f.reference_body_ru} editorial={editorial} marks={f.marks} />}
+      {hasSigns && <BrandIdentity identity={identity} symbolHistory={editorial?.symbolHistory} />}
 
       {f.relations.length > 0 && (
         <section aria-labelledby="relations-title" className="max-w-3xl">

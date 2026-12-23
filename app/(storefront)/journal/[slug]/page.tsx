@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ShareButtons } from "@/components/item/ShareButtons";
 import { JOURNAL_AUTHOR, site } from "@/lib/site";
 import { getJournalPost, getJournalSlugs } from "@/lib/queries/content";
+import { listGlossaryTerms } from "@/lib/queries/glossary";
+import { mentionedTerms } from "@/lib/knowledge/related";
 import { getBrandsForArticle } from "@/lib/queries/knowledge";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
@@ -62,7 +64,8 @@ export default async function JournalPostPage({
   const { slug } = await params;
   const post = await getJournalPost(slug);
   if (!post) notFound();
-  const brands = await getBrandsForArticle(slug, post.id);
+  const [brands, glossary] = await Promise.all([getBrandsForArticle(slug, post.id), listGlossaryTerms()]);
+  const terms = mentionedTerms(glossary, [post.title_ru, post.excerpt_ru, post.body_ru].join(" ")).slice(0, 5);
 
   const theme = journalTheme(post);
   const minutes = readingMinutes(post.body_ru);
@@ -111,7 +114,7 @@ export default async function JournalPostPage({
         </div>
       </header>
 
-      <figure className="space-y-2">
+      {(credit || post.cover_path) && <figure className="space-y-2">
         <JournalCover
           post={post}
           priority
@@ -119,7 +122,7 @@ export default async function JournalPostPage({
           className="aspect-[16/9] w-full"
         />
         {credit && (
-          <figcaption className="text-[0.7rem] leading-relaxed text-faint">
+          <figcaption className="text-xs leading-relaxed text-faint">
             Иллюстрация: {credit.author} ·{" "}
             {credit.licenseUrl ? (
               <a
@@ -144,9 +147,19 @@ export default async function JournalPostPage({
             </a>
           </figcaption>
         )}
-      </figure>
+      </figure>}
 
-      <RichText text={post.body_ru} />
+      <div className="max-w-[70ch] text-lg [&_h2]:text-2xl [&_h3]:text-xl [&>div]:text-[1.0625rem] sm:[&>div]:text-lg">
+        <RichText text={post.body_ru} />
+      </div>
+      {terms.length > 0 && (
+        <section className="border-t border-line pt-6">
+          <h2 className="font-display text-2xl">Термины в статье</h2>
+          <div className="mt-2 flex flex-wrap gap-x-6">
+            {terms.map(t => <Link className="inline-flex min-h-11 items-center text-accent underline underline-offset-4" key={t.slug} href={`/slovar/${t.slug}`}>{t.term_ru}</Link>)}
+          </div>
+        </section>
+      )}
 
       {brands.length > 0 && (
         <section aria-labelledby="article-brands-title" className="border-t border-line pt-8">
@@ -154,7 +167,7 @@ export default async function JournalPostPage({
           <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
             {brands.map((brand) => (
               <li key={brand.slug}>
-                <Link href={brand.href} className="inline-flex min-h-6 items-center text-sm text-ink link-underline">{brand.name_ru}</Link>
+                <Link href={brand.href} className="inline-flex min-h-11 items-center text-sm text-ink link-underline">{brand.name_ru}</Link>
               </li>
             ))}
           </ul>

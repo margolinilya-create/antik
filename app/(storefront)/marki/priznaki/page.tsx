@@ -23,13 +23,13 @@ export function generateMetadata(): Metadata {
 export default async function CluesPage() {
   const clues = await listDatingClues();
   return (
-    <div className="space-y-12">
+    <div className="space-y-7 sm:space-y-10">
       {clues.length > 0 && (
         <JsonLd
           data={buildLinkListJsonLd(clues.map((c) => ({ url: `/marki/priznaki/${c.slug}`, name: c.phrase })))}
         />
       )}
-      <div className="space-y-5">
+      <div className="space-y-3">
         <Breadcrumbs
           crumbs={[
             { name: "Главная", url: "/" },
@@ -54,7 +54,7 @@ export default async function CluesPage() {
         <ul className="divide-y divide-line border-y border-line">
           {clues.map((c) => (
             <li key={c.slug} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-4">
-              <Link href={`/marki/priznaki/${c.slug}`} className="font-display text-lg text-ink hover:text-accent">
+              <Link href={`/marki/priznaki/${c.slug}`} className="inline-flex min-h-11 items-center font-display text-lg text-ink hover:text-accent">
                 «{c.phrase}»
               </Link>
               <span className="flex items-center gap-3 text-sm text-faint">
@@ -66,7 +66,7 @@ export default async function CluesPage() {
         </ul>
       ) : (
         <p className="border border-dashed border-line px-4 py-12 text-center text-sm text-muted">
-          Раздел наполняется: первые надписи появятся в ближайшее время.
+          Надписей пока нет.
         </p>
       )}
     </div>

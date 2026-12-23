@@ -1,0 +1,25 @@
+import Link from "next/link";
+import { journalTheme } from "@/lib/journal-art";
+import { hasCover } from "@/lib/journal-covers";
+import type { JournalPost } from "@/lib/queries/content";
+import { JournalCover } from "./JournalCover";
+
+export function featuredStory(posts: JournalPost[]) {
+  return posts.find(p => p.is_featured && hasCover(p)) ?? posts.find(hasCover) ?? posts[0];
+}
+
+export function Feature({ post, priority = false }: { post: JournalPost; priority?: boolean }) {
+  return (
+    <article className="bg-[#171415] text-white">
+      <Link href={`/journal/${post.slug}`} className={`group grid items-center gap-8 p-6 sm:p-10 lg:p-14 ${hasCover(post) ? "md:grid-cols-2" : ""}`}>
+        <div className="min-w-0">
+          <p className="text-xs uppercase tracking-widest text-[#ebcfb1]">Журнал　/　{journalTheme(post).label}</p>
+          <h2 className="mt-5 font-display text-3xl leading-tight text-balance [overflow-wrap:anywhere] sm:text-4xl xl:text-5xl">{post.title_ru}</h2>
+          {post.excerpt_ru && <p className="mt-5 max-w-lg leading-relaxed text-white/85">{post.excerpt_ru}</p>}
+          <span className="mt-6 inline-block border-b border-current pb-1 text-sm text-[#ebcfb1] group-hover:text-white">Читать статью →</span>
+        </div>
+        <JournalCover post={post} priority={priority} sizes="(min-width: 1280px) 540px, (min-width: 768px) 42vw, 90vw" className="h-64 sm:h-80 lg:h-96" />
+      </Link>
+    </article>
+  );
+}

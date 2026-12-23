@@ -81,12 +81,12 @@ export default async function MarkPage({ params }: { params: Params }) {
   const imageLd = m.images.map(buildImageObjectJsonLd).filter((x) => x !== null);
 
   return (
-    <article className="space-y-14">
+    <article className="space-y-7 sm:space-y-10">
       <JsonLd data={buildMarkJsonLd(m)} />
       {imageLd.map((ld, i) => (
         <JsonLd key={i} data={ld} />
       ))}
-      <div className="space-y-5">
+      <div className="space-y-3">
         <Breadcrumbs
           crumbs={[
             { name: "Главная", url: "/" },
@@ -100,11 +100,11 @@ export default async function MarkPage({ params }: { params: Params }) {
       </div>
 
       <header className="max-w-3xl">
-        <p className="eyebrow text-accent">
+        <p className="text-sm text-accent">
           <Link href={`/marki/${m.maker_slug}`} className="hover:text-ink">
-            Марка {m.maker_name_ru}
+            {m.maker_name_ru}
           </Link>
-          {", "}
+          {" · "}
           {years}
         </p>
         <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-5xl">

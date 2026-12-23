@@ -77,7 +77,7 @@ export default async function MakerPage({ params }: { params: Promise<{ slug: st
     <div className="space-y-10 sm:space-y-14">
       <JsonLd data={buildBrandJsonLd(maker)} />
       {items.length > 0 && <JsonLd data={buildItemListJsonLd(items)} />}
-      <div className="space-y-5">
+      <div className="space-y-3">
         <Breadcrumbs crumbs={[
           { name: "Главная", url: "/" },
           { name: "Коллекционеру", url: "/collectors" },
@@ -91,7 +91,6 @@ export default async function MakerPage({ params }: { params: Promise<{ slug: st
         originalName={maker.name_en || reference?.name_original}
         meta={[maker.country, reference?.city, maker.founded].filter((value): value is string => Boolean(value))}
         intro={editorial?.intro || maker.tagline_ru}
-        identity={identity}
       />
       <BrandSectionNav sections={sections} />
       <BrandHistory body={historyBody} editorial={editorial} marks={reference?.marks} />

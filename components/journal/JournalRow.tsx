@@ -1,77 +1,23 @@
 import Link from "next/link";
-import { JournalCover } from "./JournalCover";
 import { journalTheme } from "@/lib/journal-art";
 import type { JournalPost } from "@/lib/queries/content";
 
-function formatDate(value: string | null): string | null {
-  if (!value) return null;
-  return new Date(value).toLocaleDateString("ru-RU", {
-    year: "numeric",
-    month: "long",
-  });
-}
-
-/**
- * Editorial article row: full-bleed photo (kept whole — object-contain) on one
- * side, text on the other; image side alternates by row index. The photo sits
- * on the page background, so contain-margins are invisible (no letterbox bands).
- */
-export function JournalRow({
-  post,
-  index = 0,
-  priority = false,
-}: {
-  post: JournalPost;
-  index?: number;
-  priority?: boolean;
-}) {
-  const theme = journalTheme(post);
-  const date = formatDate(post.published_at);
-  const imageRight = index % 2 === 1;
-
+export function JournalRow({ post }: { post: JournalPost }) {
   return (
-    <article className="grid items-center gap-7 border-t border-line py-10 first:border-t-0 md:grid-cols-2 md:gap-12 md:py-14">
-      <Link
-        href={`/journal/${post.slug}`}
-        aria-label={post.title_ru}
-        className={`group block ${imageRight ? "md:order-2" : ""}`}
-      >
-        <JournalCover
-          post={post}
-          priority={priority}
-          sizes="(min-width: 768px) 46vw, 100vw"
-          className="h-64 w-full sm:h-80 lg:h-[26rem]"
-        />
-      </Link>
-
-      <div className={`min-w-0 ${imageRight ? "md:order-1" : ""}`}>
-        <p className="eyebrow text-accent">{theme.label}</p>
-        <h2 className="mt-4 font-display text-2xl font-medium leading-tight tracking-tight text-balance [overflow-wrap:anywhere] sm:text-3xl">
-          <Link
-            href={`/journal/${post.slug}`}
-            className="transition-colors hover:text-accent"
-          >
-            {post.title_ru}
-          </Link>
-        </h2>
-        {post.excerpt_ru && (
-          <p className="mt-4 leading-relaxed text-muted">{post.excerpt_ru}</p>
-        )}
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <Link
-            href={`/journal/${post.slug}`}
-            className="gallery-text-link"
-          >
-            Читать →
-          </Link>
-          {date && (
-            <span className="text-xs leading-5 uppercase tracking-[0.06em] text-faint">
-              {date}
-            </span>
-          )}
+    <article className="border-t border-line">
+      <Link href={`/journal/${post.slug}`} className="group flex items-center justify-between gap-5 py-5">
+        <div className="min-w-0">
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
+            <span className="eyebrow text-accent">{journalTheme(post).label}</span>
+            {post.published_at && <time className="text-xs text-muted" dateTime={post.published_at}>
+              {new Date(post.published_at).toLocaleDateString("ru-RU", { month: "long", year: "numeric", timeZone: "Europe/Moscow" })}
+            </time>}
+          </div>
+          <h3 className="mt-2 font-display text-xl text-balance [overflow-wrap:anywhere] group-hover:text-accent sm:text-2xl">{post.title_ru}</h3>
+          {post.excerpt_ru && <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">{post.excerpt_ru}</p>}
         </div>
-      </div>
+        <span aria-hidden="true" className="text-xl text-accent">→</span>
+      </Link>
     </article>
   );
 }
-

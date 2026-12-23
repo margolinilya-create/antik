@@ -46,8 +46,8 @@ export default async function CluePage({ params }: { params: Params }) {
   if (!c) notFound();
 
   return (
-    <article className="space-y-12">
-      <div className="space-y-5">
+    <article className="space-y-7 sm:space-y-10">
+      <div className="space-y-3">
         <Breadcrumbs
           crumbs={[
             { name: "Главная", url: "/" },

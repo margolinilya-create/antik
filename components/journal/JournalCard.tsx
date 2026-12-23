@@ -11,7 +11,7 @@ function formatDate(value: string | null): string | null {
   });
 }
 
-/** Standard article card with a themed cover, avatar and rubric. */
+/** Article preview with an optional photograph. */
 export function JournalCard({
   post,
   priority = false,

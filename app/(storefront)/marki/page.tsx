@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { listReferenceFactories, searchMarks } from "@/lib/queries/marks";
 import { MarkCard } from "@/components/reference/MarkCard";
+import { MotifLinks } from "@/components/reference/MotifLinks";
 import { MarkFinder } from "@/components/reference/MarkFinder";
 import { MarkServices } from "@/components/reference/MarkServices";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -53,8 +54,8 @@ export default async function MarksHubPage({ searchParams }: { searchParams: Sea
   const pages = Math.max(1, Math.ceil(results.total / PAGE_SIZE));
 
   return (
-    <div className="space-y-14">
-      <div className="space-y-5">
+    <div className="space-y-7 sm:space-y-10">
+      <div className="space-y-3">
         <Breadcrumbs
           crumbs={[
             { name: "Главная", url: "/" },
@@ -66,32 +67,20 @@ export default async function MarksHubPage({ searchParams }: { searchParams: Sea
       </div>
 
       <header className="max-w-3xl">
-        <p className="eyebrow text-accent">Справочник</p>
-        <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight sm:text-6xl">
+        <h1 className="font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
           Справочник марок фарфора
         </h1>
-        <div className="mt-6 space-y-4 text-[1.02rem] leading-relaxed text-muted">
-          <p>
-            Марка на донце — главный ключ к датировке фарфора. Здесь собраны марки фабрик с годами
-            использования, надписями в оригинале и переводе, признаками, по которым одну марку
-            отличают от другой, и источниками каждого факта.
-          </p>
-          <p>
-            У каждой датировки указана достоверность: высокая — два независимых источника сходятся,
-            средняя — один надёжный источник, низкая — источники расходятся или вторичны.
-          </p>
-        </div>
+        <Link href="/marki/priznaki" className="gallery-text-link mt-3">Датирующие надписи →</Link>
       </header>
 
-      <section aria-labelledby="finder-title" className="border border-line bg-surface/60 p-5 sm:p-8">
-        <h2 id="finder-title" className="mb-5 text-2xl font-light tracking-tight">
-          Определитель
-        </h2>
+      <section aria-labelledby="finder-title">
+        <h2 id="finder-title" className="sr-only">Определитель</h2>
         <MarkFinder filters={filters} />
+        {!active && <div className="mt-7"><MotifLinks /></div>}
       </section>
 
       {active ? (
-        <section aria-labelledby="results-title">
+        <section id="results" className="scroll-mt-28" aria-labelledby="results-title">
           <div className="mb-8 flex items-end justify-between border-b border-line pb-4">
             <h2 id="results-title" className="text-2xl font-light tracking-tight">
               Найденные марки
@@ -112,7 +101,7 @@ export default async function MarksHubPage({ searchParams }: { searchParams: Sea
           {pages > 1 && (
             <nav aria-label="Страницы выдачи" className="mt-10 flex justify-between text-sm">
               {filters.page > 1 ? (
-                <Link href={`/marki${filtersToQuery(filters, { page: filters.page - 1 })}`} className="link-underline">
+                <Link href={`/marki${filtersToQuery(filters, { page: filters.page - 1 })}#results`} className="link-underline">
                   ← Назад
                 </Link>
               ) : (
@@ -122,7 +111,7 @@ export default async function MarksHubPage({ searchParams }: { searchParams: Sea
                 {filters.page} из {pages}
               </span>
               {filters.page < pages ? (
-                <Link href={`/marki${filtersToQuery(filters, { page: filters.page + 1 })}`} className="link-underline">
+                <Link href={`/marki${filtersToQuery(filters, { page: filters.page + 1 })}#results`} className="link-underline">
                   Дальше →
                 </Link>
               ) : (
@@ -132,7 +121,7 @@ export default async function MarksHubPage({ searchParams }: { searchParams: Sea
           )}
         </section>
       ) : factories.length > 0 ? (
-        <section aria-labelledby="countries-title" className="space-y-12">
+        <section aria-labelledby="countries-title" className="space-y-7 sm:space-y-10">
           <h2 id="countries-title" className="sr-only">
             Фабрики по странам
           </h2>
@@ -140,22 +129,21 @@ export default async function MarksHubPage({ searchParams }: { searchParams: Sea
             <div key={slug || "other"}>
               <h3 className="border-b border-line pb-3 font-display text-2xl font-medium">
                 {country ? (
-                  <Link href={`/marki/strana/${country.slug}`} className="hover:text-accent">
+                  <Link href={`/marki/strana/${country.slug}`} className="inline-flex min-h-11 items-center hover:text-accent">
                     {country.name_ru}
                   </Link>
                 ) : (
                   "Другие страны"
                 )}
               </h3>
-              <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="mt-4 grid gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
                 {list.map((f) => (
                   <li key={f.slug}>
-                    <Link href={`/marki/${f.slug}`} className="text-ink hover:text-accent">
+                    <Link href={`/marki/${f.slug}`} className="inline-flex min-h-11 items-center text-ink hover:text-accent">
                       {f.name_ru}
                     </Link>
                     <span className="ml-2 text-sm text-faint">
-                      {formatYears(f.active_from, f.active_to)}
-                      {f.mark_count > 0 && ` · марок: ${f.mark_count}`}
+                      {[f.active_from || f.active_to ? formatYears(f.active_from, f.active_to) : null, f.mark_count ? "марок: " + f.mark_count : null].filter(Boolean).join(" · ")}
                     </span>
                   </li>
                 ))}
@@ -165,21 +153,15 @@ export default async function MarksHubPage({ searchParams }: { searchParams: Sea
         </section>
       ) : (
         <p className="border border-dashed border-line px-4 py-12 text-center text-sm text-muted">
-          Справочник наполняется: первые фабрики появятся в ближайшее время.
+          Опубликованных фабрик пока нет.
         </p>
       )}
 
+      <details className="border-y border-line py-3">
+        <summary className="cursor-pointer py-3 font-medium">Как оценить достоверность датировки</summary>
+        <p className="max-w-2xl pb-3 leading-relaxed text-muted">Высокая — два независимых источника сходятся, средняя — один надёжный источник, низкая — источники расходятся или вторичны. Сверяйте марку с формой, декором и материалом предмета.</p>
+      </details>
       <MarkServices />
-      <section>
-        <h2 className="text-2xl font-light tracking-tight">Датирующие надписи</h2>
-        <p className="mt-3 max-w-2xl text-muted">
-          «Made in Germany», «Bavaria», «West Germany» и другие надписи рядом с маркой сужают
-          датировку предмета, даже если сама марка неизвестна.
-        </p>
-        <Link href="/marki/priznaki" className="mt-4 inline-block text-accent link-underline pb-0.5">
-          Все датирующие надписи →
-        </Link>
-      </section>
     </div>
   );
 }

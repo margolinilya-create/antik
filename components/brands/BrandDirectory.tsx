@@ -1,53 +1,36 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { KnowledgeBrand } from "@/lib/knowledge/brands";
 import { formatItemCount } from "@/lib/format";
-import { BrandSource } from "./BrandSource";
+import { groupByLetter } from "@/lib/reference/glossary";
+import { Alphabet } from "@/components/knowledge/Alphabet";
 
 export function BrandDirectory({ brands }: { brands: KnowledgeBrand[] }) {
-  const columns = brands.length === 1 ? "max-w-lg" : brands.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
-
+  const groups = groupByLetter(brands.map(b => ({ term_ru: b.name_ru, brand: b })));
   return (
-    <div className={"grid gap-px border border-line bg-bg " + columns}>
-      {brands.map((brand) => (
-        <article key={brand.slug} className="group relative flex min-w-0 flex-col bg-bg p-6 outline outline-1 outline-line transition-colors hover:bg-surface sm:p-7">
-          <h2 className="font-display text-2xl font-medium leading-snug tracking-tight [overflow-wrap:anywhere] group-hover:text-accent">
-            <Link href={brand.href} className="after:absolute after:inset-0 after:z-10">{brand.name_ru}</Link>
-          </h2>
-          <p className="mt-3 text-sm leading-6 text-muted">
-            {[...new Set([brand.country, brand.city, brand.founded].filter(Boolean))].join(" · ")}
-          </p>
-          {brand.name_original && brand.name_original !== brand.name_ru && <p className="mt-1 text-xs leading-5 text-muted">{brand.name_original}</p>}
-          {brand.identity && (
-            <figure className="mt-4">
-              <Image
-                src={brand.identity.src}
-                alt={brand.identity.alt}
-                width={brand.identity.width}
-                height={brand.identity.height}
-                sizes="128px"
-                className={"h-auto max-h-14 w-auto max-w-32 object-contain" + (brand.identity.needsDarkBackground ? " bg-ink p-2" : "")}
-              />
-              <figcaption className="mt-2 text-xs leading-5 text-muted">
-                <p>{brand.identity.caption}</p>
-                {brand.identity.credit && <p>{brand.identity.credit}</p>}
-                <BrandSource href={brand.identity.sourceUrl} label="Источник изображения" className="relative z-20" />
-              </figcaption>
-            </figure>
-          )}
-          {brand.tagline_ru && <p className="mt-4 text-base leading-relaxed text-muted">{brand.tagline_ru}</p>}
-          <div className="mt-auto pt-5">
-            {(brand.item_count > 0 || brand.mark_count > 0) && (
-              <p className="mb-2 text-xs leading-5 text-muted">
-                {[brand.mark_count > 0 ? "Клейм: " + brand.mark_count : "", brand.item_count > 0 ? formatItemCount(brand.item_count) + " в коллекции" : ""].filter(Boolean).join(" · ")}
-              </p>
-            )}
-            <span className="inline-flex min-h-11 items-center text-sm font-medium underline decoration-line underline-offset-4">
-              {brand.href.startsWith("/marki/") ? "История и клейма" : "История бренда"}
-            </span>
+    <>
+      <Alphabet groups={groups} />
+      {groups.map(({ letter, terms }, index) => (
+        <section key={letter} id={`bukva-${index}`} className="grid scroll-mt-28 gap-4 border-t border-line pt-5 md:grid-cols-[5rem_1fr]">
+          <h2 className="font-display text-4xl text-accent">{letter}</h2>
+          <div className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+            {terms.map(({ brand: b }) => (
+              <article key={b.slug} className="min-w-0">
+                <h3 className="font-display text-2xl leading-tight">
+                  <Link href={b.href} className="inline-flex min-h-11 items-center hover:text-accent hover:underline">{b.name_ru}</Link>
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted">
+                  {[...new Set([b.name_original?.trim().toLowerCase() !== b.name_ru.trim().toLowerCase() && b.name_original,
+                    b.country, b.city, b.founded].filter(Boolean))].join(" · ")}
+                </p>
+                <div className="flex flex-wrap items-center gap-x-6 text-sm">
+                  {b.mark_count > 0 && <Link href={`/marki/${b.slug}#brand-marks`} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">Клейм: {b.mark_count}</Link>}
+                  {b.item_count > 0 && <Link href={`/catalog?maker=${encodeURIComponent(b.slug)}`} className="inline-flex min-h-11 items-center hover:underline">{formatItemCount(b.item_count)} в коллекции</Link>}
+                </div>
+              </article>
+            ))}
           </div>
-        </article>
+        </section>
       ))}
-    </div>
+    </>
   );
 }

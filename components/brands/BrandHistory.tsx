@@ -22,7 +22,7 @@ export function BrandHistory({
   return (
     <section id="brand-history" aria-labelledby="brand-history-title" className="scroll-mt-32 space-y-8">
       <div>
-        <p className="eyebrow text-accent">История</p>
+        {editorial?.historyTitle && <p className="eyebrow text-accent">История</p>}
         <h2 id="brand-history-title" className="mt-3 font-display text-3xl font-medium tracking-tight sm:text-4xl">
           {editorial?.historyTitle || "История"}
         </h2>

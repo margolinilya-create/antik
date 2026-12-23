@@ -1,12 +1,4 @@
-/**
- * Branded illustration system for journal posts.
- *
- * The catalogue has no editorial cover photography, so each article gets a
- * deterministic, on-brand generated cover + avatar derived from its topic.
- * When a real photo is later uploaded to `cover_path`, the cover component
- * prefers it automatically — this is purely the fallback art.
- */
-
+/** Рубрики журнала и оформление превью в социальных сетях. */
 export interface JournalTheme {
   key: string;
   /** Human rubric label shown on the cover / avatar chip. */
@@ -31,7 +23,7 @@ const THEMES = {
 /** Pick a theme from the post slug (topic keywords), with a sane default. */
 export function journalTheme(post: { slug: string }): JournalTheme {
   const s = post.slug.toLowerCase();
-  if (/(farfor|lfz|dulevo)/.test(s)) return THEMES.farfor;
+  if (/(farfor|lfz|dulevo|mintons|wedgwood|derby|royal-copenhagen)/.test(s)) return THEMES.farfor;
   if (/ikon/.test(s)) return THEMES.ikony;
   if (/(serebr|kleym)/.test(s)) return THEMES.serebro;
   if (/samovar/.test(s)) return THEMES.samovary;

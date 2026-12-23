@@ -5,7 +5,7 @@ import { firstItemPath, firstJournalPath, loginAsOwner, scrollPastItemCta } from
 // Automated WCAG 2 A/AA scan of key pages. Fails on serious/critical issues.
 // Item and journal pages are resolved from live lists — slugs are live data.
 // Юридические страницы: ссылки в тексте подчёркнуты (axe link-in-text-block, A-04).
-const PAGES = ["/", "/sections", "/catalog", "item", "journal", "/sell", "/concierge", "/faq", "/oferta", "/politika-konfidencialnosti", "/collectors", "/brands", "/maker/meissen", "/marki/meissen", "/slovar"];
+const PAGES = ["/", "/sections", "/catalog", "item", "journal", "/sell", "/concierge", "/faq", "/oferta", "/politika-konfidencialnosti", "/collectors", "/journal", "/brands", "/maker/meissen", "/marki/meissen", "/slovar"];
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
@@ -89,7 +89,7 @@ for (const path of ["/", "/catalog", "/category/farfor", "/search?q=фарфор
 }
 
 // A-01: на 320 px ничего не уходит за правый край (body с overflow-x: hidden иначе просто обрезал бы).
-for (const path of ["/", "/sections", "/catalog", "item", "/collectors", "/brands", "/maker/meissen", "/marki/meissen", "/slovar"]) {
+for (const path of ["/", "/sections", "/catalog", "item", "/collectors", "/journal", "/brands", "/maker/meissen", "/marki/meissen", "/slovar"]) {
   test(`320 px: нет горизонтального выхода за край ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 });
     await open(page, path);
@@ -107,7 +107,7 @@ for (const path of ["/", "/sections", "/catalog", "item", "/collectors", "/brand
     });
     expect(overflow.out).toEqual([]);
     expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.width);
-    if (["/collectors", "/brands", "/maker/meissen"].includes(path)) {
+    if (["/collectors", "/journal", "/brands", "/maker/meissen"].includes(path)) {
       const name = "knowledge-mobile-" + path.replaceAll("/", "-");
       await page.screenshot({ path: test.info().outputPath(name + ".png"), fullPage: true });
       await page.screenshot({ path: test.info().outputPath(name + "-viewport.png") });

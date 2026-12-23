@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
-import { COLLECTORS_PATH, KNOWLEDGE_SECTIONS } from "@/lib/knowledge/navigation";
-import { publishedSignatures } from "@/lib/knowledge/signature-index";
-import { SIGNATURES_PATH } from "@/lib/knowledge/signatures";
+import { Search } from "lucide-react";
+import { Directory } from "@/components/knowledge/Directory";
+import { Feature, featuredStory } from "@/components/journal/Feature";
+import { MotifLinks } from "@/components/reference/MotifLinks";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
+import { COLLECTORS_PATH } from "@/lib/knowledge/navigation";
+import { getBrandEditorial } from "@/lib/knowledge/editorial";
 import { brandTopicSlugs } from "@/lib/knowledge/topics";
-import { listKnowledgeBrands } from "@/lib/queries/knowledge";
-import { listReferenceFactories } from "@/lib/queries/marks";
+import { getMark } from "@/lib/queries/marks";
+import { searchItems } from "@/lib/queries/items";
 import { listGlossaryTerms } from "@/lib/queries/glossary";
 import { listJournalPosts } from "@/lib/queries/content";
+import { imageUrl } from "@/lib/supabase/storage";
 import { pageMeta } from "@/lib/seo/meta";
 
 export const revalidate = 3600;
@@ -17,157 +22,97 @@ export const revalidate = 3600;
 export const metadata: Metadata = pageMeta({
   path: COLLECTORS_PATH,
   title: "Коллекционеру — бренды, клейма, словарь и журнал",
-  description:
-    "Истории мануфактур, определитель клейм, словарь материалов и техник, статьи об антиквариате. Найдите нужный раздел или начните с общего поиска.",
+  description: "Истории мануфактур, определитель клейм, словарь материалов и техник, статьи об антиквариате.",
 });
 
 export default async function CollectorsPage() {
-  const [brands, factories, terms, posts] = await Promise.all([
-    listKnowledgeBrands(),
-    listReferenceFactories(),
+  const [{ items }, mark, terms, posts] = await Promise.all([
+    searchItems({ maker: "meissen", limit: 12 }),
+    getMark("meissen", "rannie-mechi-1722-1763"),
     listGlossaryTerms(),
-    listJournalPosts(6),
+    listJournalPosts(1000),
   ]);
-  const spotlight = brands.find((brand) => brand.editorial_key === "meissen");
-  const markCount = factories.reduce((total, factory) => total + factory.mark_count, 0);
-  const counts: Partial<Record<(typeof KNOWLEDGE_SECTIONS)[number]["id"], string>> = {
-    ...(brands.length > 0 ? { brands: `Брендов и мануфактур: ${brands.length}` } : {}),
-    ...(markCount > 0 ? { marks: `Клейм: ${markCount}` } : {}),
-    ...(terms.length > 0 ? { glossary: `Терминов: ${terms.length}` } : {}),
-  };
-  const selectedTerms = brandTopicSlugs(spotlight?.editorial_key).terms
-    .map((slug) => terms.find((term) => term.slug === slug))
-    .filter((term) => term !== undefined)
-    .slice(0, 4);
-  const termsToShow = selectedTerms.length > 0 ? selectedTerms : terms.slice(0, 4);
+  const item = items.find(i => i.image && /трясогузки/i.test(i.title_ru)) ?? items.find(i => i.image);
+  const object = getBrandEditorial("meissen")?.contextualImage;
+  // This mark also has photographs from other collections. Only pair the same accession.
+  const detail = mark?.images.find(photo => photo.alt_ru?.includes("1974.356.488"));
+  const lead = featuredStory(posts);
+  const guides = posts.filter(p => p !== lead).slice(0, 3);
+  const preferred = brandTopicSlugs("meissen").terms;
+  const selected = preferred.map(slug => terms.find(t => t.slug === slug)).filter(t => t !== undefined);
+  const glossary = [...selected, ...terms.filter(t => !preferred.includes(t.slug))].slice(0, 3);
 
   return (
-    <div className="space-y-12 sm:space-y-16">
-      <Breadcrumbs crumbs={[{ name: "Главная", url: "/" }, { name: "Коллекционеру", url: COLLECTORS_PATH }]} />
-
-      <header className="max-w-3xl">
-        <p className="eyebrow text-accent">Знания об антиквариате</p>
-        <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight sm:text-6xl">
-          Коллекционеру
-        </h1>
-        <p className="mt-5 max-w-2xl leading-relaxed text-muted">
-          Узнать историю мануфактуры, прочитать клеймо, разобраться в термине или найти статью.
-          {publishedSignatures.length > 0 ? "Сравнить подписи художников." : "Четыре раздела помогают рассмотреть предмет с разных сторон."}
-        </p>
+    <div className="space-y-10 sm:space-y-14">
+      <JsonLd data={buildBreadcrumbJsonLd([{ name: "Главная", url: "/" }, { name: "Коллекционеру", url: COLLECTORS_PATH }])} />
+      <header className="grid grid-cols-1 items-center gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
+        <div>
+          <p className="eyebrow text-accent">Галерея антиквариата</p>
+          <h1 className="mt-3 font-display text-[clamp(2rem,9vw,4.7rem)] leading-tight tracking-tight lg:text-[5.2vw] xl:text-7xl">Коллекционеру</h1>
+          <p className="mt-4 max-w-md text-pretty leading-relaxed text-muted sm:text-lg">Клейма фарфора, история мануфактур и словарь коллекционера.</p>
+          <form action="/search" method="get" role="search" aria-label="Поиск для коллекционера" className="mt-6 flex items-center gap-2 border border-line pl-3 sm:gap-4">
+            <Search aria-hidden="true" size={19} className="shrink-0 text-muted" />
+            <input type="hidden" name="scope" value="knowledge" />
+            <input type="search" name="q" maxLength={100} required aria-label="Бренд, клеймо, термин или статья"
+              placeholder="Поиск по разделу" className="min-h-11 min-w-0 flex-1 text-base" />
+            <button type="submit" className="min-h-12 bg-accent px-4 text-sm text-onaccent hover:bg-ink sm:px-8">Найти</button>
+          </form>
+          <Directory quick />
+        </div>
+        {item?.image ? (
+          <Link href={`/item/${item.slug}`} className="min-w-0 text-center text-sm text-muted hover:text-accent [overflow-wrap:anywhere]">
+            <Image src={imageUrl(item.image.storage_path, { width: 1200 })} width={600} height={440}
+              sizes="(min-width:1024px) 540px, 90vw" loading="eager" fetchPriority="high"
+              alt={item.image.alt_ru || item.title_ru} className="mb-3 h-56 w-full bg-white object-contain sm:h-80 lg:h-96" />
+            {item.title_ru} ↗
+          </Link>
+        ) : object && (
+          <figure className="text-center">
+            <Image src={object.src} width={600} height={600} alt={object.alt} className="mx-auto h-56 w-auto object-contain sm:h-80" />
+            <figcaption className="mt-2 text-xs text-muted"><a href={object.sourceUrl} className="inline-flex min-h-11 items-center underline">{object.caption}</a></figcaption>
+          </figure>
+        )}
       </header>
-
-      <form action="/search" method="get" role="search" aria-label="Поиск для коллекционера" className="flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-end">
-        <input type="hidden" name="scope" value="knowledge" />
-        <label className="min-w-0 flex-1 text-sm text-muted">
-          {publishedSignatures.length > 0 ? "Художник, бренд, клеймо, термин или статья" : "Бренд, клеймо, термин или статья"}
-          <input
-            type="search"
-            name="q"
-            maxLength={100}
-            required
-            placeholder="Например: Мейсен, мечи, кобальт"
-            className="mt-2 min-h-11 w-full border border-line bg-surface px-3 py-2.5 text-base text-ink focus:border-accent"
-          />
-        </label>
-        <button type="submit" className="min-h-11 bg-ink px-7 py-3 text-sm text-bg transition-colors hover:bg-accent">
-          Найти
-        </button>
-      </form>
-
-      {publishedSignatures.length > 0 && (
-        <Link href={SIGNATURES_PATH} className="block border-y border-line py-6 hover:text-accent">
-          <h2 className="font-display text-3xl font-medium">Подписи художников <span aria-hidden="true">→</span></h2>
-          <p className="mt-2 text-sm text-muted">Поиск по фамилии, инициалам или части надписи на предмете.</p>
-        </Link>
-      )}
-
-      <nav aria-label="Разделы для коллекционера">
-        <ul className="grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4">
-          {KNOWLEDGE_SECTIONS.map((section) => (
-            <li key={section.id} className="min-w-0 bg-bg">
-              <Link href={section.href} className="relative flex h-full flex-col p-4 transition-colors hover:bg-surface focus-visible:z-10 sm:p-6">
-                <h2 className="font-display text-2xl font-medium text-ink sm:text-3xl">{section.label}</h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{section.description}</p>
-                <span className="mt-auto pt-6 text-xs text-faint">{counts[section.id] ?? "Открыть раздел"} <span aria-hidden="true">↗</span></span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      {spotlight && (
-        <section aria-labelledby="spotlight-title" className="grid gap-8 border-y border-line py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:items-center">
-          {spotlight.identity && (
-            <figure className="min-w-0 max-w-xs space-y-3">
-              <Image
-                src={spotlight.identity.src}
-                alt={spotlight.identity.alt}
-                width={spotlight.identity.width}
-                height={spotlight.identity.height}
-                sizes="(min-width: 768px) 320px, 85vw"
-                className="h-16 w-full object-contain object-left"
-              />
-              <figcaption className="text-xs leading-relaxed text-faint">
-                {spotlight.identity.caption}.{" "}
-                <a href={spotlight.identity.sourceUrl} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-ink">
-                  {spotlight.identity.sourceTitle}
-                </a>
-              </figcaption>
-            </figure>
-          )}
-          <div className="min-w-0">
-            <p className="eyebrow text-accent">Мануфактура в фокусе</p>
-            <h2 id="spotlight-title" className="mt-3 font-display text-3xl font-medium text-ink sm:text-4xl">{spotlight.name_ru}</h2>
-            {[spotlight.country, spotlight.city, spotlight.founded].some(Boolean) && (
-              <p className="mt-3 text-sm text-muted">{[spotlight.country, spotlight.city, spotlight.founded].filter(Boolean).join(" · ")}</p>
-            )}
-            {spotlight.tagline_ru && <p className="mt-4 max-w-xl leading-relaxed text-muted">{spotlight.tagline_ru}</p>}
-            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-              <Link href={spotlight.href} className="inline-flex min-h-6 items-center link-underline text-ink">История мануфактуры <span aria-hidden="true" className="ml-1">→</span></Link>
-              {spotlight.has_reference && (
-                <Link href={`/marki/${spotlight.slug}`} className="inline-flex min-h-6 items-center link-underline text-muted">Клейма мануфактуры <span aria-hidden="true" className="ml-1">→</span></Link>
-              )}
-            </div>
+      <Directory />
+      <section>
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-display text-2xl sm:text-4xl">Что на клейме?</h2>
+          <Link href="/marki" className="gallery-text-link">Определитель →</Link>
+        </div>
+        <MotifLinks />
+      </section>
+      {object && mark && detail && (
+        <section className="grid grid-cols-[1.4fr_1fr] items-center gap-5 bg-surface p-5 lg:grid-cols-[1.4fr_0.85fr_1.5fr] lg:gap-12 lg:p-10">
+          <Image src={object.src} alt={object.alt} width={600} height={600} sizes="(min-width:1024px) 400px, 50vw" className="w-full object-contain" />
+          <Image src={imageUrl(detail.storage_path, { width: 500 })} alt={detail.alt_ru || mark.name_ru} width={400} height={400} className="aspect-square w-full object-contain" />
+          <div className="col-span-2 lg:col-span-1">
+            <p className="eyebrow text-accent">Мейсен · Германия</p>
+            <h2 className="mt-4 font-display text-3xl sm:text-4xl">Как читать клеймо</h2>
+            <p className="my-4 leading-relaxed text-muted">На донце сосуда в форме персика видны синие скрещённые мечи. Сравните их с более поздними марками Мейсена.</p>
+            <Link href={`/marki/${mark.maker_slug}/${mark.slug}`} className="gallery-text-link">Рассмотреть клеймо →</Link>
+            <p className="mt-5 text-xs leading-relaxed text-muted"><a className="underline" href={object.sourceUrl}>{object.caption}</a> {detail.author} {detail.license}</p>
           </div>
         </section>
       )}
-
-      {(termsToShow.length > 0 || posts.length > 0) && (
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          {termsToShow.length > 0 && (
-            <section aria-labelledby="terms-title">
-              <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-4">
-                <h2 id="terms-title" className="font-display text-2xl font-medium">Термины коллекционера</h2>
-                <Link href="/slovar" className="text-sm text-muted link-underline">Весь словарь</Link>
-              </div>
-              <ul className="divide-y divide-line">
-                {termsToShow.map((term) => (
-                  <li key={term.slug} className="py-5">
-                    <Link href={`/slovar/${term.slug}`} className="font-display text-xl text-ink hover:text-accent">{term.term_ru}</Link>
-                    {term.short_def_ru && <p className="mt-2 text-sm leading-relaxed text-muted">{term.short_def_ru}</p>}
-                  </li>
-                ))}
-              </ul>
+      {(glossary.length > 0 || guides.length > 0) && (
+        <div className="grid gap-10 md:grid-cols-2 lg:gap-20">
+          {[
+            { title: "Словарь", href: "/slovar", rows: glossary.map(t => ({ slug: t.slug, name: t.term_ru, text: t.short_def_ru })) },
+            { title: "Из журнала", href: "/journal", rows: guides.map(p => ({ slug: p.slug, name: p.title_ru, text: p.excerpt_ru })) },
+          ].map(({ title, href, rows }) => rows.length > 0 && (
+            <section key={href}>
+              <h2 className="mb-6 font-display text-3xl"><Link href={href}>{title} →</Link></h2>
+              {rows.map(row => (
+                <Link key={row.slug} href={href + "/" + row.slug} className="block border-t border-line py-5 hover:text-accent">
+                  <h3 className="font-display text-xl">{row.name}</h3>
+                  {row.text && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{row.text}</p>}
+                </Link>
+              ))}
             </section>
-          )}
-          {posts.length > 0 && (
-            <section aria-labelledby="journal-title">
-              <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-4">
-                <h2 id="journal-title" className="font-display text-2xl font-medium">Из журнала</h2>
-                <Link href="/journal" className="text-sm text-muted link-underline">Все статьи</Link>
-              </div>
-              <ul className="divide-y divide-line">
-                {posts.slice(0, 3).map((post) => (
-                  <li key={post.slug} className="py-5">
-                    <Link href={`/journal/${post.slug}`} className="font-display text-xl leading-snug text-ink hover:text-accent">{post.title_ru}</Link>
-                    {post.excerpt_ru && <p className="mt-2 text-sm leading-relaxed text-muted">{post.excerpt_ru}</p>}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+          ))}
         </div>
       )}
+      {lead && <Feature post={lead} />}
     </div>
   );
 }

@@ -103,5 +103,9 @@ const COVERS: Record<string, JournalCoverMeta> = {
 };
 
 export function coverFor(slug: string): JournalCoverMeta | null {
-  return COVERS[slug] ?? null;
+  return Object.hasOwn(COVERS, slug) ? COVERS[slug] : null;
+}
+
+export function hasCover(post: { slug: string; cover_path: string | null }) {
+  return Boolean(post.cover_path || coverFor(post.slug));
 }

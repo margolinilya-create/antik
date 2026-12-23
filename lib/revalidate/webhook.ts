@@ -77,15 +77,15 @@ const RULES: Record<string, TableRule> = {
 
 // Published records also appear in the shared knowledge hub and related-reading blocks.
 const KNOWLEDGE_DEPENDENCIES: Record<string, string[]> = {
-  items: ["/collectors"],
+  items: ["/collectors", TERM],
   makers: ["/collectors", "/(storefront)/maker/[slug]", "/(storefront)/journal/[slug]"],
-  marks: ["/collectors", "/brands"],
-  mark_images: ["/collectors", "/brands", "/(storefront)/maker/[slug]"],
+  marks: ["/collectors", "/brands", TERM],
+  mark_images: ["/collectors", "/brands", TERM, "/(storefront)/maker/[slug]"],
   maker_reference_texts: ["/collectors", "/(storefront)/maker/[slug]"],
   maker_sources: ["/collectors", "/(storefront)/maker/[slug]"],
   maker_relations: ["/collectors", "/(storefront)/maker/[slug]"],
   reference_sources: ["/(storefront)/maker/[slug]"],
-  glossary_terms: ["/collectors", "/(storefront)/maker/[slug]", FACTORY],
+  glossary_terms: ["/collectors", "/(storefront)/journal/[slug]", "/(storefront)/maker/[slug]", FACTORY],
   journal_posts: ["/collectors", "/(storefront)/maker/[slug]", FACTORY],
 };
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
