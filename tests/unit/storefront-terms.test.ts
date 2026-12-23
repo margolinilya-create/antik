@@ -41,6 +41,14 @@ describe("Условия RELIQUA", () => {
     }
   });
 
+  it("политика описывает каналы уведомлений, закрытую ссылку и исключение подписок", () => {
+    const text = render(PrivacyPage).querySelector("article")!.textContent.replace(/\s+/g, " ");
+    expect(text).toContain("по электронной почте (Gmail) или в Telegram");
+    expect(text).toContain("тип обращения и ссылка на карточку заявки, доступную сотрудникам после входа");
+    expect(text).toContain("Имя, контакты, текст сообщения, цена и сведения о выбранном предмете в уведомление не входят");
+    expect(text).toContain("О подписках на рассылку такие уведомления не отправляются");
+  });
+
   it("заявка открывает обсуждение, условия покупки согласуют отдельно", () => {
     const text = render(OfferPage).textContent;
     expect(text).toContain("не закрепляет предмет");
