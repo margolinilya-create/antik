@@ -91,6 +91,45 @@ describe("updateTaxonomyTerm — лендинг справочника", () => {
 });
 
 describe("IndexNow после правки предмета", () => {
+  it("после массовой правки сообщает об общих страницах один раз", async () => {
+    const item = {
+      status: "in_stock",
+      category: { slug: "farfor" },
+      era: [{ slug: "modern" }],
+      maker: { slug: "meissen", show_in_store: true },
+    };
+    db.queue.push({
+      data: [
+        { ...item, slug: "vaza" },
+        { ...item, slug: "chasha", status: "sold", maker: [item.maker] },
+      ],
+      error: null,
+    });
+    const { revalidateItems } = await import("@/lib/admin/revalidate");
+    const { createClient } = await import("@/lib/supabase/server");
+    await revalidateItems(await createClient(), [M1, X1]);
+    expect(pingIndexNow).toHaveBeenCalledTimes(1);
+    expect(pinged().sort()).toEqual([
+      "/", "/catalog", "/item/vaza", "/item/chasha", "/category/farfor", "/era/modern", "/maker/meissen",
+    ].sort());
+    expect(Math.max(...revalidatePath.mock.invocationCallOrder)).toBeLessThan(pingIndexNow.mock.invocationCallOrder[0]);
+  });
+
+  it("скрытые и неподтверждённые мастера попадают только в сброс кеша", async () => {
+    db.queue.push({
+      data: [
+        { slug: "vaza", status: "in_stock", maker: { slug: "hidden", show_in_store: false } },
+        { slug: "chasha", status: "reserved", maker: [{ slug: "unknown" }] },
+      ],
+      error: null,
+    });
+    const { revalidateItems } = await import("@/lib/admin/revalidate");
+    const { createClient } = await import("@/lib/supabase/server");
+    await revalidateItems(await createClient(), [M1, X1]);
+    expect(revalidated()).toEqual(expect.arrayContaining(["/maker/hidden", "/maker/unknown"]));
+    expect(pinged()).toEqual(["/", "/catalog", "/item/vaza", "/item/chasha"]);
+  });
+
   it.each([
     ["draft", false],
     // Архив отвечает 308 на раздел: IndexNow сообщает и о перенаправленных адресах (E-24).
@@ -100,7 +139,10 @@ describe("IndexNow после правки предмета", () => {
     ["sold", true],
   ] as const)("статус %s → адрес предмета в пинге: %s", async (status, pingItem) => {
     db.result = {
-      data: [{ slug: "vaza", status, category: { slug: "farfor" }, era: null, maker: { slug: "kuznetsov" } }],
+      data: [{
+        slug: "vaza", status, category: { slug: "farfor" }, era: null,
+        maker: { slug: "kuznetsov", show_in_store: true },
+      }],
       error: null,
       count: 1,
     };
@@ -111,6 +153,9 @@ describe("IndexNow после правки предмета", () => {
     expect(revalidated()).toContain("/item/vaza");
     expect(revalidated()).toContain("/maker/kuznetsov");
     expect(pinged().includes("/item/vaza")).toBe(pingItem);
+    const live = status !== "archived" && status !== "draft";
+    expect(pinged().includes("/category/farfor")).toBe(live);
+    expect(pinged().includes("/maker/kuznetsov")).toBe(live);
   });
 });
 
@@ -184,6 +229,24 @@ describe("IndexNow: старый адрес предмета при смене s
     return fd;
   };
   const row = (slug: string, status: string) => ({ slug, status, category: { slug: "farfor" }, era: null, maker: null });
+
+  it("при правке цены и привязок уведомляет о новых страницах, прежним сбрасывает кеш", async () => {
+    const fd = form();
+    fd.delete("price_on_request");
+    fd.set("price", "15000");
+    fd.set("status", "in_stock");
+    fd.set("category_id", X1);
+    fd.set("maker_id", M1);
+    db.queue.push(
+      { data: { ...row("vaza", "in_stock"), category: { slug: "steklo" }, maker: { slug: "old" } }, error: null },
+      { data: ITEM, error: null },
+      { data: [{ ...row("vaza", "in_stock"), maker: { slug: "meissen", show_in_store: true } }], error: null },
+    );
+    const { saveItem } = await import("@/app/(admin)/admin/actions");
+    expect(await saveItem({}, fd)).toEqual({ ok: true });
+    expect(revalidated()).toEqual(expect.arrayContaining(["/maker/old", "/category/steklo"]));
+    expect(pinged()).toEqual(["/", "/catalog", "/item/vaza", "/category/farfor", "/maker/meissen"]);
+  });
 
   it.each(["in_stock", "reserved", "sold", "archived"])(
     "опубликованный (%s) переименован — в пинге и новый адрес, и старый (теперь 308)",

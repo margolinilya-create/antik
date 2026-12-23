@@ -130,6 +130,12 @@ describe("страницы витрины: og:url совпадает с canonica
 describe("тексты описаний без неверных утверждений (E-09)", () => {
   const len = (s: unknown) => String(s ?? "").length;
 
+  it("главная не распространяет режим «цена по запросу» на всю коллекцию", async () => {
+    const { metadata } = await import("@/app/(storefront)/page");
+    expect(metadata.description).not.toMatch(/цен[аы]\s+(?:только\s+)?по\s+запросу/i);
+    expect(og(metadata)?.description).toBe(metadata.description);
+  });
+
   it("главная: без скрытых разделов (самовары, монеты), 120–160 символов", async () => {
     const { metadata } = await import("@/app/(storefront)/page");
     const d = String(metadata.description);

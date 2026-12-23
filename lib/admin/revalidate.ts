@@ -6,22 +6,19 @@ import { logError } from "@/lib/logger";
 import { errorCode } from "@/lib/log-code";
 import type { createClient } from "@/lib/supabase/server";
 import { LIVE_STATUSES } from "@/lib/item-status";
+import { MIN_LANDING_ITEMS } from "@/lib/seo/landing";
 import type { ItemStatus } from "@/types/database";
 
 export type SupabaseServer = Awaited<ReturnType<typeof createClient>>;
 
-type Slug = { slug: string } | { slug: string }[] | null;
+type Term = { slug: string; show_in_store?: boolean };
+type Slug = Term | Term[] | null;
 interface ItemRevalidateRow {
   slug: string;
   status: ItemStatus;
   category: Slug;
   era: Slug;
   maker: Slug;
-}
-
-function slugOf(v: Slug | undefined): string | null {
-  if (!v) return null;
-  return (Array.isArray(v) ? v[0]?.slug : v.slug) ?? null;
 }
 
 /**
@@ -68,7 +65,7 @@ export function itemIndexNowPaths(
 /**
  * Все публичные страницы, где видны эти предметы: главная, каталог, sitemap, /brands (мастера
  * с предметами идут первыми), карточки, лендинги раздела / эпохи / мастера. IndexNow — одним
- * пингом, адреса — `itemIndexNowPaths` (черновик отвечает 404 и в пинг не попадает).
+ * пингом для карточек и подтверждённых публичных лендингов после сохранения.
  */
 export async function revalidateItems(
   supabase: SupabaseServer,
@@ -78,7 +75,7 @@ export async function revalidateItems(
   if (ids.length === 0) return;
   const { data, error } = await supabase
     .from("items")
-    .select("slug, status, category:categories(slug), era:eras(slug), maker:makers(slug)")
+    .select("slug, status, category:categories(slug), era:eras(slug), maker:makers(slug, show_in_store)")
     .in("id", ids);
   revalidatePath("/");
   revalidatePath("/catalog");
@@ -95,22 +92,29 @@ export async function revalidateItems(
   }
   const rows = (data as ItemRevalidateRow[] | null) ?? [];
   const paths = new Set<string>();
-  const add = (r: { slug: string; category?: Slug; era?: Slug; maker?: Slug }) => {
+  const landings = new Set<string>();
+  const add = (r: ItemBefore, current: boolean) => {
     paths.add(`/item/${r.slug}`);
-    const category = slugOf(r.category);
-    const era = slugOf(r.era);
-    const maker = slugOf(r.maker);
-    if (category) paths.add(`/category/${category}`);
-    if (era) paths.add(`/era/${era}`);
-    if (maker) paths.add(`/maker/${maker}`);
+    for (const kind of ["category", "era", "maker"] as const) {
+      const link = r[kind];
+      const term = Array.isArray(link) ? link[0] : link;
+      if (!term?.slug) continue;
+      const path = `/${kind}/${term.slug}`;
+      paths.add(path);
+      // Текущий опубликованный предмет подтверждает порог sitemap. Прежняя связь
+      // этого не гарантирует: после переноса лендинг может стать пустым (noindex).
+      if (!current || !LIVE_STATUSES.includes(r.status) || MIN_LANDING_ITEMS > 1) continue;
+      if (kind === "maker" && term.show_in_store !== true) continue;
+      landings.add(path);
+    }
   };
-  for (const r of rows) add(r);
+  for (const r of rows) add(r, true);
   // Старый адрес после смены slug отдавал бы закешированную страницу (200, HIT), пока proxy не
   // обновит карту редиректов (до 5 мин); лендинг, откуда предмет ушёл, — до плановой ISR (C-13).
-  if (before) add(before);
+  if (before) add(before, false);
   for (const p of paths) revalidatePath(p);
   const items = itemIndexNowPaths(rows, before);
-  after(() => pingIndexNow(["/", "/catalog", ...items]));
+  after(() => pingIndexNow(["/", "/catalog", ...items, ...landings]));
 }
 
 export async function revalidateItem(
