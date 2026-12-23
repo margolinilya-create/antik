@@ -19,6 +19,9 @@ import { IMAGE_BUCKET } from "@/lib/images/storage-url";
 import { logError } from "@/lib/logger";
 import { errorCode } from "@/lib/log-code";
 import { commonsFileTitle, downloadCommonsImage, fetchCommonsFile } from "@/lib/reference/commons";
+import { DIAGRAM_ALT_MAX, MAX_DIAGRAM_BYTES, diagramCaption, isDiagramSource } from "@/lib/reference/diagram";
+import { readDiagramPng } from "@/lib/reference/diagram-png";
+import { markGuide } from "@/lib/reference/guide";
 import { markImageMetaSchema, markSchema, sourceLinkSchema } from "@/lib/validation/reference";
 import { slugFromTitle, SLUG_ERROR } from "@/lib/validation/slug";
 import type { ActionState } from "@/app/(admin)/admin/actions";
@@ -313,6 +316,7 @@ export async function addMarkImage(
   if (typeof storagePath !== "string" || !storagePath.startsWith(`marks/${markId}/`) || storagePath.includes("..")) {
     return { error: "Недопустимый путь файла" };
   }
+  if (markGuide(storagePath)) return { error: "Для схемы используйте форму «Редакционная схема»." };
   const parsed = markImageMetaSchema.safeParse(meta);
   if (!parsed.success) return invalid(parsed.error.issues);
   const session = await adminSession();
@@ -346,13 +350,91 @@ async function insertMarkImage(
       ...meta,
       width: dim(size?.width),
       height: dim(size?.height),
-      sort_order: count ?? 0,
+      // В search_marks превью берётся по sort_order. Оставляем первенство снимкам, в том числе будущим.
+      sort_order: (markGuide(storagePath) ? 1_000_000 : 0) + (count ?? 0),
     })
     .select("id")
     .single();
   if (error) return failed(scope, error);
   revalidateMark(ctx);
   return { ok: true };
+}
+
+/** В отличие от фото, схему сохраняем без сжатия и переименования в браузере. */
+export async function addMarkDiagram(markId: string, fd: FormData): Promise<ActionState> {
+  const scope = "addMarkDiagram";
+  if (!isUuid(markId)) return NOT_FOUND;
+  const session = await adminSession();
+  if (!session) return NO_ACCESS;
+  if (!(fd instanceof FormData)) return { error: "Проверьте поля формы." };
+  const field = (name: string, message: string) => invalid([{ path: [name], message }]);
+  const kind = str(fd, "kind");
+  if (kind !== "diagram" && kind !== "reading") return field("kind", "Выберите вид схемы.");
+  if (str(fd, "confirmed") !== "on") return field("confirmed", "Подтвердите подпись на изображении.");
+  const alt = diagramCaption(kind, str(fd, "alt_ru"));
+  if (!alt) return field("alt_ru", `Опишите признаки клейма без подписи вида, до ${DIAGRAM_ALT_MAX} символов.`);
+  const sourceId = str(fd, "source_id");
+  const missingSource = field("source_id", "Выберите привязанный к этому клейму источник с адресом HTTPS.");
+  if (!isUuid(sourceId)) return missingSource;
+  const file = fd.get("file");
+  if (!(file instanceof File) || fd.getAll("file").length !== 1 || file.size > MAX_DIAGRAM_BYTES) {
+    return field("file", `Выберите один PNG до ${MAX_DIAGRAM_BYTES / 1024} КБ.`);
+  }
+
+  const { supabase } = session;
+  const r = await markContext(supabase, markId, scope);
+  if (!r.ok) return r.state;
+  const link = await supabase
+    .from("mark_sources")
+    .select("source:reference_sources(url)")
+    .eq("mark_id", markId)
+    .eq("source_id", sourceId)
+    .maybeSingle();
+  if (link.error) return readFailed(scope, link.error);
+  const url = one<{ url: string | null }>(link.data?.source)?.url ?? null;
+  if (!isDiagramSource(url)) return missingSource;
+  const meta = markImageMetaSchema.safeParse({
+    source: "own_upload", alt_ru: alt, author: "RELIQUA", source_page_url: url,
+  });
+  if (!meta.success) return invalid(meta.error.issues);
+
+  const png = await readDiagramPng(file);
+  if (!png) return field("file", "Нужен PNG без метаданных и чересстрочности, 8 бит RGB или RGBA, стороны 256–4096 пикселей.");
+  const pathFor = (type: string) => `marks/${markId.toLowerCase()}/reliqua-${type}-${png.hash}.png`;
+  const path = pathFor(kind);
+  const existing = await supabase
+    .from("mark_images")
+    .select("id")
+    .eq("mark_id", markId)
+    .in("storage_path", [pathFor("diagram"), pathFor("reading")])
+    .limit(1)
+    .maybeSingle();
+  if (existing.error) return readFailed(scope, existing.error);
+  if (existing.data) return field("file", "Этот файл уже добавлен к клейму.");
+  const { error } = await supabase.storage
+    .from(IMAGE_BUCKET)
+    .upload(path, png.bytes, { contentType: "image/png", cacheControl: "31536000", upsert: false });
+  if (error) {
+    logError("addMarkDiagram upload failed", { scope, code: errorCode(error) });
+    return field("file", "Хранилище не приняло файл. Проверьте, не загружен ли он ранее.");
+  }
+
+  const result = await insertMarkImage(supabase, markId, r.ctx, path, meta.data, png, scope);
+  if (result.ok) return result;
+  // При потере ответа запись могла сохраниться. Удаляем лишь свой новый файл без привязки.
+  const check = await supabase.from("mark_images").select("id").eq("storage_path", path).limit(1).maybeSingle();
+  if (check.error) {
+    logError("addMarkDiagram check failed", { scope, code: errorCode(check.error) });
+    return { error: "Не удалось проверить сохранение схемы. Обновите страницу перед повторной загрузкой." };
+  }
+  if (check.data) {
+    revalidateMark(r.ctx);
+    return { ok: true };
+  }
+  if (!(await removeStorageFiles(supabase, [path], scope))) {
+    return { error: "Схема не добавлена. Удалить файл из хранилища не удалось, сбой записан в журнал." };
+  }
+  return result;
 }
 
 /**
@@ -414,7 +496,25 @@ export async function updateMarkImage(id: string, meta: unknown): Promise<Action
   if (!parsed.success) return invalid(parsed.error.issues);
   const session = await adminSession();
   if (!session) return NO_ACCESS;
-  const { data, error } = await session.supabase.from("mark_images").update(parsed.data).eq("id", id).select("mark_id");
+  const { supabase } = session;
+  const image = await supabase.from("mark_images").select("storage_path").eq("id", id).maybeSingle();
+  if (image.error) return readFailed("updateMarkImage", image.error);
+  if (!image.data) return PHOTO_NOT_FOUND;
+  const path = image.data.storage_path as string;
+  let changes: Partial<typeof parsed.data> = parsed.data;
+  if (markGuide(path)) {
+    // У схем редактируем только описание. Источник, автор и вид привязаны к оригиналу.
+    const kind = path.includes("/reliqua-reading-") ? "reading" : "diagram";
+    const alt = diagramCaption(kind, parsed.data.alt_ru ?? "");
+    if (!alt) return invalid([{ path: ["alt_ru"], message: "Опишите признаки клейма, сохранив вид схемы." }]);
+    changes = { alt_ru: alt };
+  }
+  const { data, error } = await supabase
+    .from("mark_images")
+    .update(changes)
+    .eq("id", id)
+    .eq("storage_path", path)
+    .select("mark_id");
   if (error) return failed("updateMarkImage", error);
   const markId = (data as { mark_id: string }[] | null)?.[0]?.mark_id;
   if (!markId) return PHOTO_NOT_FOUND;

@@ -98,6 +98,7 @@ export async function listAdminMarks(f: MarkListFilters = {}): Promise<PageResul
 export interface AdminSourceLink {
   source_id: string;
   title: string;
+  url: string | null;
   author: string | null;
   year: number | null;
   locator: string | null;
@@ -165,6 +166,7 @@ export function toSourceLinks(v: unknown): AdminSourceLink[] {
       return {
         source_id: s.id as string,
         title: s.title as string,
+        url: (s.url as string | null) ?? null,
         author: (s.author as string | null) ?? null,
         year: (s.year as number | null) ?? null,
         locator: (l.locator as string | null) ?? null,
@@ -175,7 +177,7 @@ export function toSourceLinks(v: unknown): AdminSourceLink[] {
     .sort((a, b) => a.title.localeCompare(b.title, "ru"));
 }
 
-const SOURCE_EMBED = "locator, supports, source:reference_sources(id, title, author, year)";
+const SOURCE_EMBED = "locator, supports, source:reference_sources(id, title, url, author, year)";
 
 export async function getMarkForEdit(id: string): Promise<AdminMark | null> {
   if (!isSupabaseConfigured) return null;

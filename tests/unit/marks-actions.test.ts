@@ -1,4 +1,6 @@
+import { createHash } from "node:crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { pngFixture } from "./diagram-png-fixture";
 
 const revalidatePath = vi.hoisted(() => vi.fn());
 const pingIndexNow = vi.hoisted(() => vi.fn());
@@ -22,7 +24,7 @@ const MAKER = "a1000000-0000-4000-8000-000000000001";
 const calls = vi.hoisted(() => [] as [string, unknown[]][]);
 const queue = vi.hoisted(() => [] as { data?: unknown; error?: unknown; count?: number | null }[]);
 const removed = vi.hoisted(() => [] as string[][]);
-const uploaded = vi.hoisted(() => [] as { path: string; opts: unknown }[]);
+const uploaded = vi.hoisted(() => [] as { path: string; opts: unknown; bytes: unknown }[]);
 const uploadError = vi.hoisted(() => ({ value: null as unknown }));
 const commons = vi.hoisted(() => ({ file: null as unknown, download: null as unknown }));
 vi.mock("@/lib/reference/commons", async (orig) => ({
@@ -53,8 +55,8 @@ vi.mock("@/lib/supabase/server", () => {
       storage: {
         from: () => ({
           remove: async (paths: string[]) => (removed.push(paths), { data: paths.map((name) => ({ name })), error: null }),
-          upload: async (path: string, _bytes: unknown, opts: unknown) => (
-            uploaded.push({ path, opts }), { data: uploadError.value ? null : { path }, error: uploadError.value }
+          upload: async (path: string, bytes: unknown, opts: unknown) => (
+            uploaded.push({ path, opts, bytes }), { data: uploadError.value ? null : { path }, error: uploadError.value }
           ),
         }),
       },
@@ -62,7 +64,9 @@ vi.mock("@/lib/supabase/server", () => {
   };
 });
 
-import { addMarkImage, deleteMark, importCommonsImage, publishMark, saveMark } from "@/app/(admin)/admin/marks/actions";
+import {
+  addMarkDiagram, addMarkImage, deleteMark, importCommonsImage, publishMark, saveMark, updateMarkImage,
+} from "@/app/(admin)/admin/marks/actions";
 
 const form = (fields: Record<string, string | string[]>) => {
   const fd = new FormData();
@@ -223,6 +227,119 @@ describe("addMarkImage (Review Focus 3)", () => {
       width: 800,
       height: 600,
     });
+  });
+});
+
+describe("addMarkDiagram", () => {
+  const sourceId = "d1000000-0000-4000-8000-000000000001";
+  const url = "https://museum.example/collection/1";
+  const source = { data: { source: { url } } };
+  const bytes = pngFixture();
+  const hash = createHash("sha256").update(bytes).digest("hex").slice(0, 12);
+  const path = `marks/${ID}/reliqua-diagram-${hash}.png`;
+  const input = (values: Record<string, string> = {}) => {
+    const fd = form({
+      kind: "diagram", alt_ru: "Скрещённые мечи", confirmed: "on", source_id: sourceId,
+      source_page_url: "https://other.example/", storage_path: "items/1/photo.webp", ...values,
+    });
+    fd.set("file", new File([bytes], "other.png", { type: "image/png" }));
+    return fd;
+  };
+
+  it.each([["diagram", "Схема клейма"], ["reading", "По описанию"]])(
+    "пишет оригинал %s по хешу без замены, с подписью и проверенным источником",
+    async (kind, label) => {
+      queue.push({ data: { ...BEFORE.data, status: "published" } }, source, {}, { count: 2 }, { data: { id: "img" } });
+      expect(await addMarkDiagram(ID, input({ kind }))).toEqual({ ok: true });
+      const expected = path.replace("diagram", kind);
+      expect(uploaded).toEqual([{ path: expected, bytes, opts: { contentType: "image/png", upsert: false, cacheControl: "31536000" } }]);
+      expect(calls).toContainEqual(["from", ["mark_sources"]]);
+      expect(calls).toContainEqual(["eq", ["source_id", sourceId]]);
+      expect(calls).toContainEqual(["eq", ["mark_id", ID]]);
+      expect(written("insert")).toMatchObject({
+        mark_id: ID, source: "own_upload", storage_path: expected, width: 300, height: 256,
+        author: "RELIQUA", alt_ru: `${label} · RELIQUA — Скрещённые мечи`, source_page_url: url,
+      });
+      expect(written("insert")?.sort_order).toBeGreaterThan(2);
+      expect(called("update") || called("delete")).toBe(false);
+      expect(removed).toEqual([]);
+      expect(revalidatePath).toHaveBeenCalledWith("/marki/meissen/mechi");
+      expect(revalidatePath).toHaveBeenCalledWith("/marki/meissen");
+    },
+  );
+
+  it("доступ и идентификатор проверяются до обращения к базе", async () => {
+    expect(await addMarkDiagram("нет", input())).toHaveProperty("error");
+    auth.denied = true;
+    expect(await addMarkDiagram(ID, input())).toEqual({ error: "Нет доступа" });
+    expect(calls).toEqual([]);
+    expect(uploaded).toEqual([]);
+  });
+
+  it.each([
+    ["kind", "photo"], ["alt_ru", "  "], ["alt_ru", "По описанию · RELIQUA — Надпись"],
+    ["alt_ru", "а".repeat(276)], ["confirmed", "yes"], ["source_id", "x"],
+  ])("проверяет поле %s", async (key, value) => {
+    expect((await addMarkDiagram(ID, input({ [key]: value }))).fieldErrors?.[key]).toBeTruthy();
+    expect(calls).toEqual([]);
+    expect(uploaded).toEqual([]);
+  });
+
+  it.each([null, "http://museum.example", "https://user:pass@museum.example", "https:///museum.example", "https://mu seum.example"])(
+    "у марки нет связи либо источник непригоден (%s)", async (bad) => {
+      queue.push(BEFORE, { data: bad ? { source: { url: bad } } : null });
+      expect((await addMarkDiagram(ID, input())).fieldErrors?.source_id).toBeTruthy();
+      expect(uploaded).toEqual([]);
+    },
+  );
+
+  it("тип и расширение сами по себе не подтверждают PNG", async () => {
+    queue.push(BEFORE, source);
+    const fd = input();
+    fd.set("file", new File(["<svg/>"], "fake.png", { type: "image/png" }));
+    expect((await addMarkDiagram(ID, fd)).fieldErrors?.file).toBeTruthy();
+    expect(uploaded).toEqual([]);
+  });
+
+  it("проверяет повторы обоих видов, при отказе хранилища старый файл не удаляет", async () => {
+    queue.push(BEFORE, source, { data: { id: "img" } });
+    expect((await addMarkDiagram(ID, input())).fieldErrors?.file).toBeTruthy();
+    expect(calls).toContainEqual(["in", ["storage_path", [path, path.replace("diagram", "reading")]]]);
+    expect(uploaded).toEqual([]);
+    queue.push(BEFORE, source, {});
+    uploadError.value = { statusCode: "409", message: "duplicate" };
+    expect((await addMarkDiagram(ID, input())).error).toBeTruthy();
+    expect(removed).toEqual([]);
+    expect(called("insert")).toBe(false);
+  });
+
+  it("при отказе базы удаляет только свой файл, при потере ответа сохраняет привязанный", async () => {
+    const denied = { error: { code: "42501" } };
+    queue.push(BEFORE, source, {}, { count: 2 }, denied, {});
+    expect((await addMarkDiagram(ID, input())).error).toBeTruthy();
+    expect(removed).toEqual([[path]]);
+    expect(revalidatePath).not.toHaveBeenCalled();
+    queue.push(BEFORE, source, {}, { count: 2 }, denied, { data: { id: "img" } });
+    expect(await addMarkDiagram(ID, input())).toEqual({ ok: true });
+    expect(removed).toEqual([[path]]);
+    expect(revalidatePath).toHaveBeenCalled();
+  });
+
+  it("обход обычной формой запрещён, при правке схемы обновляется только описание", async () => {
+    const alt_ru = "Схема клейма · RELIQUA — Мечи";
+    const meta = { source: "own_upload", author: "Другой", source_page_url: "https://other.example", alt_ru };
+    expect(await addMarkImage(ID, path, meta)).toHaveProperty("error");
+    expect(calls).toEqual([]);
+    queue.push({ data: { storage_path: path } }, { data: [{ mark_id: ID }] }, BEFORE);
+    expect(await updateMarkImage(ID, meta)).toEqual({ ok: true });
+    expect(written("update")).toEqual({ alt_ru });
+  });
+
+  it("обычное фото по-прежнему допускает правку авторства и ссылки", async () => {
+    const meta = { source: "own_upload", author: "Автор", source_page_url: url };
+    queue.push({ data: { storage_path: `marks/${ID}/photo.webp` } }, { data: [{ mark_id: ID }] }, BEFORE);
+    expect(await updateMarkImage(ID, meta)).toEqual({ ok: true });
+    expect(written("update")).toMatchObject(meta);
   });
 });
 

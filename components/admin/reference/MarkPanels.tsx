@@ -1,12 +1,14 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { markGuide } from "@/lib/reference/guide";
+import { DIAGRAM_ALT_MAX, MAX_DIAGRAM_BYTES, isDiagramSource } from "@/lib/reference/diagram";
 import {
   addMarkClue,
+  addMarkDiagram,
   addMarkImage,
   importCommonsImage,
   addMarkNote,
@@ -24,9 +26,9 @@ import { prepareImage, UploadError } from "@/lib/images/prepare";
 import { browserCodec } from "@/lib/images/browser-codec";
 import { registerUpload, uploadPrepared } from "@/lib/images/upload";
 import { COMMONS_LICENSES, REFERENCE_STATUSES } from "@/lib/reference/vocab";
-import type { AdminMark, AdminMarkImage } from "@/lib/queries/admin-reference";
+import type { AdminMark, AdminMarkImage, AdminSourceLink } from "@/lib/queries/admin-reference";
 import type { ActionState } from "@/app/(admin)/admin/actions";
-import { ActionButton, Field, buttonCls, ghostCls, inputCls, invalidProps } from "./form-kit";
+import { ActionButton, Field, FormStatus, buttonCls, ghostCls, inputCls, invalidProps, useAdminForm } from "./form-kit";
 
 // --- Публикация ---------------------------------------------------------------------------
 
@@ -175,6 +177,110 @@ export function MarkNotes({ mark }: { mark: AdminMark }) {
   );
 }
 
+// --- Редакционная схема --------------------------------------------------------------------
+
+const diagramLimit = `PNG до ${MAX_DIAGRAM_BYTES / 1024} КБ`;
+
+function diagramFileError(file: FormDataEntryValue | null) {
+  if (!(file instanceof File) || !file.size || file.type !== "image/png") return "Выберите файл PNG.";
+  if (file.size > MAX_DIAGRAM_BYTES) return `Подходит ${diagramLimit}.`;
+}
+
+export function MarkDiagramUpload({ markId, sources }: { markId: string; sources: AdminSourceLink[] }) {
+  const options = sources.filter((s) => isDiagramSource(s.url));
+  const [sourceId, setSourceId] = useState("");
+  const source = options.find((s) => s.source_id === sourceId) ?? (options.length === 1 ? options[0] : null);
+  const [kind, setKind] = useState("diagram");
+  const label = kind === "diagram" ? "Схема клейма" : "По описанию";
+  const [preview, setPreview] = useState("");
+  const [formKey, setFormKey] = useState(0);
+  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
+  const { state, pending, formRef, onSubmit, errors } = useAdminForm(async (_, fd) => {
+    // Проверяем размер до отправки, чтобы лимит Server Action не прервал загрузку без пояснения.
+    const error = diagramFileError(fd.get("file"));
+    if (error) return { error, fieldErrors: { file: error } };
+    try {
+      const result = await addMarkDiagram(markId, fd);
+      if (result.ok) {
+        setFormKey((key) => key + 1);
+        setPreview("");
+        setKind("diagram");
+        setSourceId("");
+      }
+      return result;
+    } catch {
+      return { error: "Не удалось подтвердить загрузку. Проверьте список изображений перед повторной отправкой." };
+    }
+  });
+  // Ответ может прийти до окончания перехода, пока поле ещё закрыто для фокуса.
+  useEffect(() => {
+    if (!pending && errors) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [pending, errors, formRef]);
+
+  if (!options.length) {
+    return (
+      <p className="text-sm text-stone-600">
+        Сначала привяжите к клейму источник с адресом https:// в разделе «Источники» выше.
+      </p>
+    );
+  }
+
+  return (
+    <form key={formKey} ref={formRef} onSubmit={onSubmit}>
+      <fieldset disabled={pending} className="min-w-0 space-y-3">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Field label="Подпись на схеме" name="kind" errors={errors}
+            hint={kind === "diagram" ? "По образцу видно расположение деталей." : "Известны только признаки из описания."}>
+            <select name="kind" value={kind} onChange={(e) => setKind(e.target.value)} className={inputCls} {...invalidProps(errors, "kind")}>
+              <option value="diagram">Схема клейма</option>
+              <option value="reading">По описанию</option>
+            </select>
+          </Field>
+          <div className="min-w-0">
+            <Field label="Источник для сверки" name="source_id" errors={errors}>
+              <select name="source_id" required value={source?.source_id ?? ""} onChange={(e) => setSourceId(e.target.value)}
+                className={inputCls} {...invalidProps(errors, "source_id")}>
+                <option value="">Выберите источник</option>
+                {options.map((s) => (
+                  <option key={s.source_id} value={s.source_id}>{s.title}{s.locator ? ` · ${s.locator}` : ""}</option>
+                ))}
+              </select>
+            </Field>
+            {source?.url && (
+              <a href={source.url} target="_blank" rel="noopener noreferrer" className="mt-1 block break-all text-xs text-stone-600 underline">
+                {source.url} ↗
+              </a>
+            )}
+          </div>
+        </div>
+        <Field label="Файл схемы" name="file" errors={errors}
+          hint={`${diagramLimit}. Каждая сторона от 256 до 4096 пикселей. RGB или RGBA, 8 бит, без чересстрочной развёртки, EXIF и текстовых метаданных.`}>
+          <input type="file" name="file" required accept="image/png" className="w-full text-sm" {...invalidProps(errors, "file")}
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              setPreview(file && !diagramFileError(file) ? URL.createObjectURL(file) : "");
+            }} />
+        </Field>
+        {preview && (
+          <div className="relative h-64 rounded-md border border-stone-200">
+            <Image src={preview} alt="Предпросмотр схемы клейма" fill unoptimized className="object-contain" />
+          </div>
+        )}
+        <Field label="Описание схемы (alt)" name="alt_ru" errors={errors}
+          hint={`Опишите признаки клейма. Подпись «${label} · RELIQUA» добавится автоматически.`}>
+          <input name="alt_ru" required maxLength={DIAGRAM_ALT_MAX} className={inputCls} {...invalidProps(errors, "alt_ru")} />
+        </Field>
+        <label className="flex items-start gap-2 text-sm text-stone-700">
+          <input key={`${kind}-${preview}-${source?.source_id}`} name="confirmed" type="checkbox" required className="mt-1" {...invalidProps(errors, "confirmed")} />
+          Подтверждаю, что схему создала RELIQUA и на изображении видна подпись «{label}».
+        </label>
+        {errors?.confirmed && <p id="confirmed-error" className="text-sm text-red-700">{errors.confirmed}</p>}
+        <FormStatus state={state} pending={pending} label="Загрузить схему" />
+      </fieldset>
+    </form>
+  );
+}
+
 // --- Фото марки -----------------------------------------------------------------------------
 
 type Meta = Record<"source" | "alt_ru" | "author" | "license" | "license_url" | "source_page_url", string>;
@@ -191,6 +297,33 @@ function MetaFields({ image, errors, prefix }: { image?: AdminMarkImage; errors?
   const [source, setSource] = useState(image?.source ?? "own_upload");
   const guide = image && markGuide(image.storage_path);
   const id = (n: string) => `${prefix}-${n}`;
+  if (image && guide) {
+    const caption = `${guide.label} · RELIQUA`;
+    const alt = image.alt_ru ?? "";
+    return (
+      <div className="space-y-2">
+        <p className="text-sm text-stone-700">
+          {caption}
+          {isDiagramSource(image.source_page_url) && (
+            <a href={image.source_page_url} target="_blank" rel="noopener noreferrer" className="ml-3 underline">
+              Источник для сверки ↗
+            </a>
+          )}
+        </p>
+        <input type="hidden" name="source" value="own_upload" />
+        <Field label="Описание схемы (alt)" name="alt_ru" errors={errors}>
+          <input
+            key={alt}
+            name="alt_ru"
+            defaultValue={alt.startsWith(`${caption} — `) ? alt.slice(caption.length + 3) : alt}
+            maxLength={DIAGRAM_ALT_MAX}
+            className={inputCls}
+            {...invalidProps(errors, "alt_ru")}
+          />
+        </Field>
+      </div>
+    );
+  }
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <Field label="Источник изображения" name="source" errors={errors}>
@@ -201,7 +334,7 @@ function MetaFields({ image, errors, prefix }: { image?: AdminMarkImage; errors?
           onChange={(e) => setSource(e.target.value as AdminMarkImage["source"])}
           className={inputCls}
         >
-          <option value="own_upload">{guide ? `${guide.label} · RELIQUA` : "Своё фото (с предмета галереи)"}</option>
+          <option value="own_upload">Своё фото (с предмета галереи)</option>
           <option value="commons">Wikimedia Commons</option>
           <option value="museum">Музейная коллекция</option>
           <option value="book">Рисунок из старой книги (общественное достояние)</option>
@@ -210,14 +343,6 @@ function MetaFields({ image, errors, prefix }: { image?: AdminMarkImage; errors?
       <Field label="Описание изображения (alt)" name="alt_ru" errors={errors}>
         <input name="alt_ru" defaultValue={image?.alt_ru ?? ""} className={inputCls} {...invalidProps(errors, "alt_ru")} />
       </Field>
-      {source === "own_upload" && guide && (
-        <>
-          <input type="hidden" name="author" value={image?.source === "own_upload" ? image.author ?? "" : ""} />
-          <Field label="Источник для сверки" name="source_page_url" errors={errors}>
-            <input name="source_page_url" defaultValue={image?.source === "own_upload" ? image.source_page_url ?? "" : ""} className={inputCls} {...invalidProps(errors, "source_page_url")} />
-          </Field>
-        </>
-      )}
       {source !== "own_upload" && (
         <>
           <Field label={source === "book" ? "Автор, книга, год, страница" : source === "museum" ? "Музей и авторство снимка" : "Автор"} name="author" errors={errors}>
@@ -279,7 +404,7 @@ function ImageRow({ image }: { image: AdminMarkImage }) {
           <button type="submit" disabled={pending} className={ghostCls}>
             {pending ? "Сохранение…" : "Сохранить подпись"}
           </button>
-          <ActionButton run={() => deleteMarkImage(image.id)} confirmText="Удалить фото? Файл будет удалён." className="text-sm text-red-600">
+          <ActionButton run={() => deleteMarkImage(image.id)} confirmText="Удалить изображение? Файл будет удалён." className="text-sm text-red-600">
             Удалить
           </ActionButton>
           {state.ok && !pending && <span className="text-sm text-green-700" role="status">Сохранено</span>}

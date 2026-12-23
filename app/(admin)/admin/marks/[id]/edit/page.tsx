@@ -11,7 +11,7 @@ import {
 } from "@/lib/queries/admin-reference";
 import { addMarkSource, removeMarkSource } from "@/app/(admin)/admin/marks/actions";
 import { MarkForm } from "@/components/admin/reference/MarkForm";
-import { MarkClues, MarkImages, MarkNotes, MarkPublish } from "@/components/admin/reference/MarkPanels";
+import { MarkClues, MarkDiagramUpload, MarkImages, MarkNotes, MarkPublish } from "@/components/admin/reference/MarkPanels";
 import { SourceLinks } from "@/components/admin/reference/SourceLinks";
 
 export const dynamic = "force-dynamic";
@@ -54,8 +54,11 @@ export default async function EditMarkPage({ params }: { params: Promise<{ id: s
       <Section title="Источники">
         <SourceLinks ownerId={mark.id} links={mark.sources} options={sources} add={addMarkSource} remove={removeMarkSource} />
       </Section>
-      <Section title="Фото">
+      <Section title="Фото и схемы">
         <MarkImages mark={mark} />
+      </Section>
+      <Section title="Добавить схему RELIQUA">
+        <MarkDiagramUpload markId={mark.id} sources={mark.sources} />
       </Section>
       <Section title="Датирующие надписи">
         <MarkClues mark={mark} options={clues} />
