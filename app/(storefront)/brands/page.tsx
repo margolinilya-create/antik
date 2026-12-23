@@ -52,14 +52,14 @@ export default async function BrandsPage({ searchParams }: { searchParams: Searc
       </div>
       <BrandHeader title="Бренды и мануфактуры" />
       <section aria-label="Поиск мануфактуры" className="max-w-3xl">
-        <form action="/brands" method="get" role="search" aria-label="Поиск по брендам" className="grid gap-3 sm:grid-cols-[12rem_1fr]">
-          <label className="text-sm text-muted">Страна
+        <form action="/brands" method="get" role="search" aria-label="Поиск по брендам" className="grid grid-cols-1 gap-3 sm:grid-cols-[12rem_minmax(0,1fr)]">
+          <label className="min-w-0 text-sm text-muted">Страна
             <select key={country} name="country" defaultValue={country} className="mt-2 block h-[50px] w-full border border-line bg-surface px-3 text-base text-ink">
               <option value="">Все страны</option>
               {countries.map(c => <option key={c}>{c}</option>)}
             </select>
           </label>
-          <div>
+          <div className="min-w-0">
             <label htmlFor="brand-query" className="mb-2 block text-sm text-muted">Название, страна или город</label>
             <div className="flex items-stretch border border-line bg-surface">
               <input
