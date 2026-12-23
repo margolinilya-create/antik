@@ -185,13 +185,9 @@ def _order_content(kind, details, url, test):
     offer = _amount(details.get("offer"))
     if kind == "offer" and offer is not None:
         lines.append(("Предложение клиента", _price(offer, "RUB")))
-    # Только демонстрация в контрольном письме. Значения из анкеты сюда не попадают.
     if test:
         heading = "Тест · " + heading
-        lines.extend([("Пример контактов · вымышленные данные", "Алексей Тестовый"),
-                      ("Телефон", "+7 (000) 000-00-00"), ("Почта", "client@example.invalid"),
-                      ("Telegram", "@demo_client_test")])
-    action = "Открыть контакты клиента"
+    action = "Открыть заявку"
     body = "\n".join([heading, *[name + " — " + value for name, value in lines],
                       "", action, url])
     # Одноколоночное письмо без внешних изображений. Клиенты без HTML получают тот же текст.

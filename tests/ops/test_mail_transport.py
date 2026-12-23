@@ -260,7 +260,8 @@ class MailTransport(unittest.TestCase):
         plain, html = [part.get_content() for part in message.iter_parts()]
         self.assertIn(URL, plain)
         self.assertIn('href="' + URL + '"', html)
-        self.assertIn("Открыть контакты клиента", html)
+        for body in (plain, html):
+            self.assertIn("Открыть заявку", body)
         return plain, html
 
     def test_cart_totals_escaping_and_contact_boundary(self):
@@ -298,11 +299,17 @@ class MailTransport(unittest.TestCase):
             self.assertIn("Оценка предмета", body)
             self.assertNotIn("Цена по запросу", body)
 
-    def test_demo_contacts_are_only_in_control_message(self):
-        for body in self.order([{"title": "Ваза", "price": 300000, "currency": "RUB"}], test=True):
-            self.assertIn("вымышленные данные", body)
-            self.assertIn("client@example.invalid", body)
-            self.assertIn("300 000 ₽", body)
+    def test_control_and_regular_mail_exclude_contact_blocks(self):
+        items = [{"title": "Ваза", "price": 300000, "currency": "RUB"}]
+        for test in (False, True):
+            with self.subTest(test=test):
+                plain, html = self.order(items, test=test)
+                for body in (plain, html):
+                    self.assertIn("Ваза", body)
+                    self.assertIn("300 000 ₽", body)
+                    self.assertEqual("Тест · " in body, test)
+                    self.assertNotRegex(body, r"(?i)контакт|телефон|telegram|почта|тестовый|@|\+7\s*\(")
+                self.assertEqual(html.count("<tr>"), 1)
 
     def test_rejection_aborts_without_leaking_server_response(self):
         detail = " ".join(CONFIG.values())
