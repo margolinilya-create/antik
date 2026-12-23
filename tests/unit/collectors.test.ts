@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { generateMetadata } from "@/app/(storefront)/journal/page";
 import { Directory } from "@/components/knowledge/Directory";
 import { MotifLinks } from "@/components/reference/MotifLinks";
+import { journalTopics } from "@/lib/journal-art";
 import { JournalCover } from "@/components/journal/JournalCover";
 import { rankMatches } from "@/lib/knowledge/rank";
 import { mentionedTerms } from "@/lib/knowledge/related";
@@ -48,6 +49,16 @@ describe("Коллекционеру", () => {
     const terms = [{ term_ru: names[1], slug: "kobalt", term_original: null, short_def_ru: null }];
     expect(mentionedTerms(terms, "Кобальт, фарфор")).toEqual(terms);
     expect(mentionedTerms(terms, "Кобальтовый декор")).toEqual([]);
+  });
+
+  it("рубрики сохраняют редакционный порядок при перестановке статей", () => {
+    const posts = ["samovar", "ikon", "farfor", "gzhel", "steklo", "farfor-2", "serebro", "provenans", "foto"]
+      .map(slug => ({ slug }));
+    const expected = ["Экспертиза", "Фарфор", "Провенанс", "Гжель", "Стекло", "Иконы", "Серебро", "Самовары"];
+    expect([...journalTopics(posts).values()]).toEqual(expected);
+    expect([...journalTopics([...posts].reverse()).values()]).toEqual(expected);
+    expect([...journalTopics(posts.slice(0, 2)).keys()]).toEqual(["ikony", "samovary"]);
+    expect(journalTopics([]).size).toBe(0);
   });
 
   it("поиск и рубрики журнала не создают дубликаты в индексе", async () => {

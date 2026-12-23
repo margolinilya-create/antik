@@ -248,6 +248,21 @@ describe("searchItems — RPC search_items", () => {
 });
 
 describe("запасные запросы — только на пустой результат, не на ошибку", () => {
+  it("журнал: при равных датах сортировка по уникальному адресу до ограничения выборки", async () => {
+    state.respond = () => ok([]);
+    await listJournalPosts(4);
+    await listFeaturedJournalPosts(4);
+    await searchJournalPosts("ваза", 4);
+    expect(state.chains).toHaveLength(5);
+    for (const chain of state.chains) {
+      expect(chain.filter(([op]) => op === "order" || op === "limit")).toEqual([
+        ["order", "published_at", { ascending: false }],
+        ["order", "slug", { ascending: true }],
+        ["limit", 4],
+      ]);
+    }
+  });
+
   it("listFeaturedJournalPosts: «в топе» упал — исключение, без запроса последних", async () => {
     state.respond = () => DB_DOWN;
     await expect(listFeaturedJournalPosts()).rejects.toBeInstanceOf(QueryError);

@@ -91,6 +91,7 @@ export async function listJournalPosts(limit = 12): Promise<JournalPost[]> {
     .not("published_at", "is", null)
     .lte("published_at", publishedBefore())
     .order("published_at", { ascending: false })
+    .order("slug", { ascending: true })
     .limit(limit);
   return must("journal.list", result) as JournalPost[];
 }
@@ -110,6 +111,7 @@ export async function listFeaturedJournalPosts(limit = 3): Promise<JournalPost[]
     .lte("published_at", publishedBefore())
     .eq("is_featured", true)
     .order("published_at", { ascending: false })
+    .order("slug", { ascending: true })
     .limit(limit);
   const featured = must("journal.featured", result) as JournalPost[];
   if (featured.length > 0) return featured;
@@ -140,6 +142,7 @@ export async function searchJournalPosts(
     .lte("published_at", publishedBefore())
     .textSearch("search_tsv", term, { type: "websearch", config: "russian" })
     .order("published_at", { ascending: false })
+    .order("slug", { ascending: true })
     .limit(limit);
   const hits = must("journal.search", fts) as JournalPost[];
   if (hits.length > 0) return hits;
@@ -153,6 +156,7 @@ export async function searchJournalPosts(
     .lte("published_at", publishedBefore())
     .ilike("title_ru", pattern)
     .order("published_at", { ascending: false })
+    .order("slug", { ascending: true })
     .limit(limit);
   return must("journal.searchTitle", fuzzy) as JournalPost[];
 }

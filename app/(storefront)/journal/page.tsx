@@ -1,7 +1,7 @@
 import { Search } from "lucide-react";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo/meta";
-import { journalTheme } from "@/lib/journal-art";
+import { journalTheme, journalTopics } from "@/lib/journal-art";
 import { hasCover } from "@/lib/journal-covers";
 import { normalizeKnowledgeText } from "@/lib/knowledge/brands";
 import { listJournalPosts } from "@/lib/queries/content";
@@ -25,10 +25,7 @@ export async function generateMetadata({ searchParams }: Props) {
 
 export default async function JournalPage({ searchParams }: Props) {
   const [all, params] = await Promise.all([listJournalPosts(1000), searchParams]);
-  const topics = new Map(all.map(post => {
-    const { key, label } = journalTheme(post);
-    return [key, label];
-  }));
+  const topics = journalTopics(all);
   const topic = params.topic && topics.has(params.topic) ? params.topic : "";
   const q = typeof params.q === "string" ? params.q.trim().slice(0, 100) : "";
   const needle = normalizeKnowledgeText(q);
