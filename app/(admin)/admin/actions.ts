@@ -1,5 +1,7 @@
 "use server";
 
+import { sameReceipts } from "@/lib/admin/qualified-lead";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
@@ -520,6 +522,15 @@ export async function updateInquiryNote(
     return { error: "Обновите заявку перед сохранением заметки." };
   }
   const supabase = await createClient();
+  const before = await supabase.from("inquiries").select("admin_note, updated_at").eq("id", id).maybeSingle();
+  if (before.error) {
+    if (unexpected(before.error)) logError("updateInquiryNote failed", { scope: "updateInquiryNote", code: errorCode(before.error) });
+    return { error: "Не удалось сохранить заметку" };
+  }
+  if (!before.data) return { error: INQUIRY_NOT_FOUND };
+  if (Date.parse(before.data.updated_at) === Date.parse(expectedUpdatedAt) && !sameReceipts(before.data.admin_note, note)) {
+    return { error: "Оставьте служебную строку Метрики без изменений." };
+  }
   const { error, data: changed } = await supabase.rpc("edit_inquiry", {
     p_id: id, p_note: note.trim() || null, p_expected_updated_at: expectedUpdatedAt,
   } satisfies EditInquiryArgs);

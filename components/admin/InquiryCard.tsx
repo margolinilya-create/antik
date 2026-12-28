@@ -6,6 +6,8 @@ import { imageUrl } from "@/lib/supabase/storage";
 import { describeAttribution } from "@/lib/attribution";
 import { itemHasPublicPage } from "@/lib/admin/public-page";
 import { INQUIRY_TYPE_LABEL, inquirySourceLabel } from "@/lib/admin/labels";
+import { qualificationState } from "@/lib/admin/qualified-lead";
+import { QualifiedLead } from "./QualifiedLead";
 import { InquiryStatusSelect } from "./InquiryStatusSelect";
 import { InquiryContacts } from "./InquiryContacts";
 import { InquiryNote } from "./InquiryNote";
@@ -61,14 +63,52 @@ function missingItems(q: AdminInquiry): string[] {
   return missing;
 }
 
+function InquirySource({ source, attribution: entry }: Pick<AdminInquiry, "source" | "attribution">) {
+  const form = inquirySourceLabel(source);
+  const saved = entry?.ts && Number.isFinite(Date.parse(entry.ts)) ? formatDateTimeMsk(entry.ts) : null;
+  const fields = [
+    ["Время записи", saved && saved + " МСК"],
+    ["Страница входа", entry?.landing],
+    ["Домен перехода", entry?.ref],
+    ["Источник (utm_source)", entry?.utm_source],
+    ["Канал (utm_medium)", entry?.utm_medium],
+    ["Кампания (utm_campaign)", entry?.utm_campaign],
+    ["Метка объявления (utm_content)", entry?.utm_content],
+    ["Ключевая фраза (utm_term)", entry?.utm_term],
+  ].filter(([, value]) => value?.trim());
+  const yandex = Boolean(entry?.yclid?.trim());
+  const google = Boolean(entry?.gclid?.trim());
+  const referral = [entry?.ref, entry?.utm_source, entry?.utm_medium, entry?.utm_campaign].some((value) => value?.trim());
+  const summary = referral ? describeAttribution(entry) : yandex || google ? "есть метка клика" : "источник неизвестен";
+  return (
+    <div className="iq-source">
+      <p>Форма <strong>{form ?? "не указана"}</strong></p>
+      {fields.length > 0 || yandex || google ? (
+        <details>
+          <summary>Первый переход · <strong>{summary}</strong></summary>
+          <dl>
+            {fields.map(([label, value]) => (
+              <div key={label}><dt>{label}</dt><dd><bdi>{value}</bdi></dd></div>
+            ))}
+            <div><dt>Метка Яндекса (yclid)</dt><dd>{yandex ? "есть" : "не сохранена"}</dd></div>
+            {google && <div><dt>Метка Google (gclid)</dt><dd>есть</dd></div>}
+          </dl>
+          <p>Браузер хранит источник первого перехода до 90 дней. Зачёт конверсии проверяйте в Метрике и Директе.</p>
+        </details>
+      ) : <p>Первый переход не зафиксирован</p>}
+    </div>
+  );
+}
+
 export function InquiryCard({
-  q, linkedItemsFailed, listHref = "/admin/inquiries", selfHref = "/admin/inquiries?id=" + q.id,
-}: { q: AdminInquiry; linkedItemsFailed: boolean; listHref?: string; selfHref?: string }) {
-  const source = inquirySourceLabel(q.source);
+  q, linkedItemsFailed, owner = false, listHref = "/admin/inquiries", selfHref = "/admin/inquiries?id=" + q.id,
+}: { q: AdminInquiry; linkedItemsFailed: boolean; owner?: boolean; listHref?: string; selfHref?: string }) {
+  const state = owner && q.source === "cart" && q.type === "reserve" ? qualificationState(q, new Date().getTime()) : null;
+  const visit = state && state !== "unverified" && q.attribution?.visit_yclid?.trim() && q.attribution.visit_at;
+  const auto = Boolean(process.env.METRICA_OFFLINE_TOKEN);
   const interest = new URLSearchParams({ add: "1", inquiry: q.id });
   const interestItem = q.item_id ?? (q.linked_items.length === 1 ? q.linked_items[0].id : null);
   if (interestItem) interest.set("item", interestItem);
-  const attribution = describeAttribution(q.attribution);
   const snapshot = q.items_snapshot;
   const currencies = new Set(snapshot?.filter((item) => item.price != null).map((item) => item.currency));
   const hasItems = Boolean(q.item_id || snapshot?.length || q.invalid_snapshot || q.linked_items.length);
@@ -115,8 +155,16 @@ export function InquiryCard({
         )}
 
         <InquiryNote id={q.id} note={q.admin_note} updatedAt={q.updated_at} />
-        {(source || attribution) && (
-          <p className="iq-source">Источник <strong>{source}</strong>{source && attribution && " · "}{attribution}</p>
+        <InquirySource source={q.source} attribution={q.attribution} />
+        {state && (
+          <div className="iq-qualification">
+            <h3>Подтверждение заявки для Метрики</h3>
+            {visit && Number.isFinite(Date.parse(visit)) && (
+              <p>Визит с заявкой · метка Яндекса записана {formatDateTimeMsk(visit)} МСК</p>
+            )}
+            <QualifiedLead key={`${q.id}:${q.updated_at}:${state}:${auto}`}
+              id={q.id} version={q.updated_at} state={state} auto={auto} />
+          </div>
         )}
       </div>
     </article>

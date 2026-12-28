@@ -96,7 +96,7 @@ export default async function AdminInquiriesPage({
         {!rows.length && <p className="iq-empty">{Object.values(params).some(Boolean) ? "Нет заявок с такими фильтрами." : "Заявок пока нет."}</p>}
         <Pagination tone="admin" basePath="/admin/inquiries" params={params} page={page} totalPages={countPages(total, INQUIRIES_PAGE_SIZE)} />
       </InquiryFilters>
-      {inquiry && <InquiryCard key={inquiry.id} q={inquiry} linkedItemsFailed={failed} listHref={listHref}
+      {inquiry && <InquiryCard key={inquiry.id} q={inquiry} owner={admin.role === "owner"} linkedItemsFailed={failed} listHref={listHref}
         selfHref={inboxHref(params, page, inquiry.id)} />}
       {id && !inquiry && <div className="iq-empty">Заявка не найдена. <Link href={listHref} className="underline">Назад к заявкам</Link></div>}
     </div>

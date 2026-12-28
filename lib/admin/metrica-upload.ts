@@ -1,0 +1,75 @@
+import "server-only";
+import { createHash } from "node:crypto";
+import { z } from "zod";
+import { isUuid } from "@/lib/admin/ids";
+
+const GOAL = "lead_cart_qualified";
+const PAGE_SIZE = 1000;
+const singleRow = /^Yclid,Target,DateTime\r?\n\d{1,40},lead_cart_qualified,([1-9]\d{9})(?:\r?\n)?$/;
+
+// https://yandex.ru/dev/metrika/ru/management/openapi/offline_conversions/upload_1
+const upload = z.object({
+  id: z.int().positive(),
+  comment: z.string().nullable(),
+  type: z.literal("BASIC"),
+  client_id_type: z.enum(["YCLID", "USER_ID", "CLIENT_ID"]),
+  source_quantity: z.int().nonnegative(),
+  line_quantity: z.int().nonnegative(),
+  status: z.enum(["PREPARED", "UPLOADED", "PROCESSED", "LINKAGE_FAILURE"]),
+});
+const list = z.object({ uploadings: z.array(upload).max(PAGE_SIZE) });
+
+function accepted(item: z.infer<typeof upload>, comment: string): boolean {
+  return item.comment === comment && item.client_id_type === "YCLID" &&
+    item.source_quantity === 1 && item.line_quantity === 1 &&
+    (item.status === "UPLOADED" || item.status === "PROCESSED");
+}
+
+/**
+ * Вызывается после атомарной фиксации попытки для заявки в БД.
+ * true — Метрика приняла файл. Привязка к визиту и зачёт в Директе проверяются отдельно.
+ * false включает неизвестный результат запроса. Повторять POST автоматически нельзя.
+ */
+export async function uploadQualification(csv: string, inquiryId: string): Promise<boolean> {
+  const token = process.env.METRICA_OFFLINE_TOKEN?.trim();
+  const counter = process.env.NEXT_PUBLIC_YANDEX_METRICA_ID;
+  const row = singleRow.exec(csv);
+  if (!token || !counter || !/^[1-9]\d*$/.test(counter) || !isUuid(inquiryId) ||
+      !row || Number(row[1]) * 1000 > Date.now()) return false;
+
+  const base = `https://api-metrika.yandex.net/management/v1/counter/${counter}/offline_conversions`;
+  const comment = "Reliqua" + createHash("sha256").update(`${inquiryId.toLowerCase()}:${GOAL}`).digest("hex");
+  const options: RequestInit = {
+    headers: { Authorization: `OAuth ${token}` },
+    cache: "no-store",
+    redirect: "error",
+    signal: AbortSignal.timeout(10_000),
+  };
+  try {
+    // Включая ранее подготовленные и отклонённые загрузки. На совпадении POST исключён.
+    const seen = new Set<number>();
+    for (let offset = 0; ; offset += PAGE_SIZE) {
+      const url = `${base}/uploadings?type=BASIC&limit=${PAGE_SIZE}&offset=${offset}`;
+      const response = await fetch(url, { ...options, method: "GET" });
+      if (response.status !== 200) return false;
+      const { uploadings } = list.parse(await response.json());
+      const previous = uploadings.find((item) => item.comment === comment);
+      if (previous) return accepted(previous, comment);
+      // Не продолжаем при повторившейся странице или смещении истории во время обхода.
+      for (const item of uploadings) {
+        if (seen.has(item.id)) return false;
+        seen.add(item.id);
+      }
+      if (uploadings.length < PAGE_SIZE) break;
+    }
+
+    const body = new FormData();
+    body.append("file", new Blob([csv], { type: "text/csv;charset=utf-8" }), "qualification.csv");
+    const response = await fetch(`${base}/upload?type=BASIC&comment=${comment}`, { ...options, method: "POST", body });
+    if (response.status !== 200) return false;
+    const { uploading } = z.object({ uploading: upload }).parse(await response.json());
+    return accepted(uploading, comment);
+  } catch {
+    return false;
+  }
+}

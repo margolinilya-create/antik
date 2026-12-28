@@ -18,6 +18,8 @@ export type Attribution = {
   ref?: string;
   landing?: string;
   ts?: string;
+  visit_yclid?: string;
+  visit_at?: string;
 };
 
 /** Строка без U+0000 и одиночных суррогатов: иначе jsonb в Postgres её отвергнет. */
@@ -69,5 +71,66 @@ export function describeAttribution(a: Attribution | null): string | null {
   if (!a || typeof a !== "object") return null;
   const utm = [a.utm_source, a.utm_medium, a.utm_campaign].map(str).filter((v) => v !== null);
   if (utm.length) return utm.join(" / ");
+  // Наличие метки не подтверждает оплаченный клик или конверсию.
+  if (str(a.yclid) || str(a.gclid)) {
+    const tags = [str(a.yclid) && "yclid", str(a.gclid) && "gclid"].filter(Boolean);
+    return `Метки ${tags.join(", ")} → ${str(a.landing) ?? "/"}`;
+  }
   return `${str(a.ref) ?? "прямой заход"} → ${str(a.landing) ?? "/"}`;
+}
+
+/**
+ * Контекст одного документа витрины. Только исходные рекламные параметры,
+ * никогда не данные из 90-дневной cookie. Не объединяем разные кампании.
+ */
+export function metricaEntryTags(entry: URL): string {
+  if (entry.searchParams.has("ysclid") || entry.searchParams.has("_openstat")) return "";
+  const tags = new URLSearchParams();
+  for (const k of KEYS) {
+    if (k === "gclid") continue;
+    const values = entry.searchParams.getAll(k);
+    if (values.length > 1) return "";
+    const v = values[0];
+    if (v && v.length <= 200 && isJsonbSafe(v)) tags.set(k, v);
+  }
+  return tags.toString();
+}
+
+/** Только первый просмотр, без подмены текущего пути и без нового события. */
+export function metricaFirstUrl(current: URL, tags: string): string | undefined {
+  if (!tags || KEYS.some((key) => current.searchParams.has(key)) ||
+      current.searchParams.has("ysclid") || current.searchParams.has("_openstat")) return;
+  const url = new URL(current.href);
+  new URLSearchParams(tags).forEach((value, key) => url.searchParams.set(key, value));
+  return url.href;
+}
+
+export const VISIT_MS = 30 * 60_000;
+
+export function freshVisit(click: string | undefined, at: number, now: number): boolean {
+  return typeof click === "string" && /^[1-9]\d{0,19}$/.test(click)
+    && now >= at && now - at < VISIT_MS;
+}
+
+/** Клик текущего документа, отдельно от первого источника. Смешанные каналы пропускаем. */
+export function paidVisit(url: URL, at: number, now: number) {
+  const params = url.searchParams;
+  const click = params.get("yclid") ?? undefined;
+  if (!click || !freshVisit(click, at, now) || !metricaEntryTags(url)
+      || params.has("gclid") || params.has("ysclid") || params.has("_openstat")
+      || params.get("utm_source") !== "yandex" || params.get("utm_medium") !== "cpc"
+      || params.get("utm_campaign") !== "search_items") return null;
+  return { visit_yclid: click, visit_at: new Date(at).toISOString() };
+}
+
+/** Поля из формы не определяют источник первого перехода и не могут заблокировать заявку. */
+export function withVisit(entry: Attribution | null, form: FormData, now: number): Attribution | null {
+  if (!entry) return null;
+  const click = form.get("visit_yclid");
+  const stamp = form.get("visit_at");
+  if (typeof click !== "string" || typeof stamp !== "string" || stamp.length !== 24) return entry;
+  const at = Date.parse(stamp);
+  if (!freshVisit(click, at, now) || new Date(at).toISOString() !== stamp) return entry;
+  const result = { ...entry, visit_yclid: click, visit_at: stamp };
+  return new TextEncoder().encode(JSON.stringify(result)).length <= 1800 ? result : entry;
 }

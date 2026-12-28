@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
-import { useConsent } from "@/lib/consent";
+import { useEffect, useState } from "react";
+import { metricaEntryTags } from "@/lib/attribution";
+import { readConsent, useConsent } from "@/lib/consent";
 import { reloadPage } from "@/lib/reload";
 import { clearAnalyticsStorage } from "@/lib/analytics-cookies";
 import { YandexMetrica } from "./YandexMetrica";
@@ -42,6 +43,14 @@ let countersLoaded = false;
  */
 export function Analytics({ siteHost }: { siteHost: string }) {
   const consent = useConsent();
+  // В памяти этой вкладки до решения. Возвращение по другой ссылке не
+  // переносит прошлую рекламу. Отклонённое согласие сбрасывает снимок.
+  const [entry, setEntry] = useState(() => {
+    if (!HAS_YM || typeof window === "undefined" || readConsent() !== null ||
+        !analyticsAllowed(siteHost, window.location.host)) return null;
+    return { tags: metricaEntryTags(new URL(window.location.href)), at: Date.now() };
+  });
+  if (entry && consent === "necessary") setEntry(null);
   const on =
     consent === "all" &&
     (HAS_YM || HAS_GA) &&
@@ -68,7 +77,7 @@ export function Analytics({ siteHost }: { siteHost: string }) {
   if (!on) return null;
   return (
     <>
-      {HAS_YM && <YandexMetrica id={YM_ID} />}
+      {HAS_YM && <YandexMetrica id={YM_ID} entry={entry} />}
       {HAS_GA && <GoogleAnalytics id={GA_ID} />}
     </>
   );

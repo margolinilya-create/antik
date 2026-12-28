@@ -1,5 +1,6 @@
 "use server";
 
+import { withVisit } from "@/lib/attribution";
 import { inquirySchema } from "@/lib/validation/inquiry";
 import { notifyNewInquiry } from "@/lib/notify";
 import { insertWithAttribution, readAttribution } from "@/lib/attribution-server";
@@ -107,7 +108,7 @@ export async function submitCartInquiry(
     price: r.price_on_request ? null : r.price,
   }));
 
-  const attribution = await readAttribution();
+  const attribution = withVisit(await readAttribution(), formData, Date.now());
   const currencies = new Set(snapshot.filter((item) => item.price != null).map((item) => item.currency));
   const total = currencies.size === 1 ? snapshot.reduce((sum, i) => sum + (i.price ?? 0), 0) : null;
   const { error } = await insertWithAttribution(

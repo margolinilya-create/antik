@@ -3,6 +3,7 @@
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import { LEAD_LIMITS, type LeadField, type LeadState, type LeadTextField } from "@/lib/lead-form";
 import { useGoalOnSuccess, type Goal } from "@/lib/analytics";
+import { attachCurrentVisit } from "@/lib/current-visit";
 import { isHoneypotFilled } from "@/lib/honeypot";
 
 type LeadAction = (prev: LeadState, formData: FormData) => Promise<LeadState>;
@@ -54,6 +55,7 @@ export function useLeadForm(action: LeadAction, formId: string, goal: FormGoal) 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
+    if (goal === "lead_cart") attachCurrentVisit(formData);
     setEligible(!isHoneypotFilled(formData));
     startTransition(() => formAction(formData));
   };

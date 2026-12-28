@@ -367,6 +367,15 @@ describe("updateInquiryNote", () => {
     expect(tables).toEqual([]);
   });
 
+  it("нельзя удалить отметку подтверждения или вписать её в обычную заметку", async () => {
+    const receipt = "[Метрика lead_cart_qualified · CSV подготовлен · 2026-10-10T10:00:00.000Z]";
+    for (const [current, note] of [[receipt, "без отметки"], ["комментарий", receipt]]) {
+      db.byTable.inquiries = { data: { admin_note: current, updated_at: VERSION }, error: null };
+      expect((await updateInquiryNote(ID, note, VERSION)).error).toContain("служебную строку");
+    }
+    expect(calls.some(([method]) => method === "rpc")).toBe(false);
+  });
+
   it("ошибка — прежний текст, в лог только scope и code", async () => {
     db.byTable.inquiries = { data: null, error: SERVER };
     expect(await updateInquiryNote(ID, "заметка", VERSION)).toEqual({ error: "Не удалось сохранить заметку" });

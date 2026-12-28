@@ -9,6 +9,7 @@ vi.mock("@/components/admin/InquiryStatusSelect", () => ({
   InquiryStatusSelect: (p: { soldHere?: boolean }) => createElement("i", { "data-status": "", "data-sold": String(Boolean(p.soldHere)) }),
 }));
 vi.mock("@/components/admin/InquiryNote", () => ({ InquiryNote: () => null }));
+vi.mock("@/app/(admin)/admin/inquiries/qualify", () => ({ qualifyInquiry: vi.fn() }));
 vi.mock("@/components/admin/InquiryReservation", () => ({
   InquiryReservation: (p: { items: { sold_here?: boolean }[] }) =>
     createElement("i", { "data-reservation": "", "data-sold": p.items.map((i) => String(i.sold_here)).join(",") }),
@@ -77,9 +78,98 @@ describe("карточка заявки — слова (C-17)", () => {
   });
 });
 
+describe("источник заявки", () => {
+  it("разделяет форму, первый переход и время записи меток по Москве", () => {
+    const h = html({ attribution: {
+      ts: "2026-01-02T03:04:05.000Z", landing: "/item/probe", ref: "yandex.ru",
+      utm_source: "yandex", utm_medium: "cpc", utm_campaign: "test",
+      utm_content: "test_ad", utm_term: "купить вазу", yclid: "hidden-yandex-id", gclid: "hidden-google-id",
+    } });
+    expect(h).toContain("Форма <strong>корзина</strong>");
+    expect(h).toContain("Первый переход · <strong>yandex / cpc / test</strong>");
+    expect(h).toContain("до 90 дней");
+    expect(h).toContain("Время записи");
+    expect(h).toContain("06:04:05 МСК");
+    expect(h).toContain("/item/probe");
+    expect(h).toContain("yandex.ru");
+    expect(h).toContain("test_ad");
+    expect(h).toContain("купить вазу");
+    expect(h).toContain("Метка Яндекса (yclid)</dt><dd>есть");
+    expect(h).toContain("Метка Google (gclid)</dt><dd>есть");
+    expect(h).not.toMatch(/hidden-yandex-id|hidden-google-id|конверсия засчитана/i);
+  });
+
+  it("при пустой атрибуции не подменяет источник формой или прямым заходом", () => {
+    for (const attribution of [null, {}, { yclid: "  ", ts: "bad" }]) {
+      const h = html({ attribution });
+      expect(h).toContain("Первый переход не зафиксирован");
+      expect(h).not.toMatch(/<details|прямой заход|Invalid Date/);
+    }
+  });
+
+  it("различает переход без метки клика и отсутствие сведений о визите", () => {
+    const h = html({ attribution: { ts: "bad", landing: "/catalog", ref: "example.org" } });
+    expect(h).toContain("example.org → /catalog");
+    expect(h).toContain("Метка Яндекса (yclid)</dt><dd>не сохранена");
+    expect(h).not.toMatch(/Время записи|Invalid Date|utm_term/);
+  });
+
+  it("отмечает метки клика даже без UTM и скрывает их значения", () => {
+    for (const key of ["yclid", "gclid"]) {
+      const h = html({ attribution: { [key]: "private-click-id", landing: "/catalog" } });
+      expect(h).toContain(`(${key})</dt><dd>есть`);
+      expect(h).not.toMatch(/private-click-id|прямой заход/);
+    }
+  });
+
+  it("не объявляет посещение прямым, если сохранился только путь", () => {
+    const h = html({ attribution: { landing: "/item/probe" } });
+    expect(h).toContain("источник неизвестен");
+    expect(h).toContain("/item/probe");
+    expect(h).not.toContain("прямой заход");
+  });
+});
+
 describe("подписи типов", () => {
   it("корзина (reserve) — «Приобрести»", () => {
     expect(INQUIRY_TYPE_LABEL.reserve).toBe("Приобрести");
+  });
+});
+
+describe("подтверждение заявки для Метрики", () => {
+  const render = (over: Partial<AdminInquiry>, owner = true) => renderToStaticMarkup(
+    createElement(InquiryCard, { q: { ...base, ...over }, owner, linkedItemsFailed: false }),
+  );
+  const title = "Подтверждение заявки для Метрики";
+
+  it("доступно владельцу только для заявок из корзины", () => {
+    expect(html({})).not.toContain(title);
+    expect(render({}, false)).not.toContain(title);
+    expect(render({ type: "offer" })).not.toContain(title);
+    expect(render({ source: "make_offer" })).not.toContain(title);
+    expect(render({})).toContain(title);
+  });
+
+  it("не выдаёт старую метку за подтверждение текущего визита", () => {
+    const h = render({ status: "in_progress", attribution: { yclid: "77777777" } });
+    expect(h).toContain("переход из рекламы не подтверждён");
+    expect(h).not.toMatch(/77777777|метка Яндекса записана|Подтвердить и/);
+  });
+
+  it("показывает владельцу время записи метки текущего визита отдельно от первой", () => {
+    const q = { attribution: {
+      ts: "2026-12-01T04:05:06Z", visit_at: "2026-12-07T09:58:01Z", visit_yclid: "1234567890123456789",
+    } };
+    vi.useFakeTimers({ now: Date.parse("2026-12-07T12:00:00Z") });
+    try {
+      const h = render(q);
+      expect(h).toContain("07:05:06 МСК");
+      expect(h).toContain("12:58:01 МСК");
+      expect(h).not.toContain(q.attribution.visit_yclid);
+      expect(render(q, false)).not.toContain("12:58:01 МСК");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

@@ -49,6 +49,7 @@ const str = z.string().optional();
 const storedAttributionSchema = z.object({
   utm_source: str, utm_medium: str, utm_campaign: str, utm_content: str, utm_term: str,
   yclid: str, gclid: str, ref: str, landing: str, ts: str,
+  visit_yclid: str, visit_at: str,
 });
 
 export function parseStoredAttribution(v: unknown): Attribution | null {
