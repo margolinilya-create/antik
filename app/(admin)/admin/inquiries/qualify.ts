@@ -31,7 +31,7 @@ export async function qualifyInquiry(id: string, version: string, mode: "csv" | 
       return at ? { csv: qualificationCsv(q.attribution.visit_yclid, at) } : refresh;
     }
     const send = mode === "send";
-    if (status !== "ready" || send !== Boolean(metricaToken())) return refresh;
+    if (status !== "ready" || send !== Boolean(await metricaToken())) return refresh;
     const seconds = Math.floor(now / 1000);
     const csv = qualificationCsv(q.attribution.visit_yclid, seconds);
     const db = await createClient();

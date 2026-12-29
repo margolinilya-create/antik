@@ -26,7 +26,7 @@ function accepted(item: z.infer<typeof upload>, comment: string): boolean {
     (item.status === "UPLOADED" || item.status === "PROCESSED");
 }
 
-function metricaConnection(token = metricaToken()) {
+function metricaConnection(token: string | undefined) {
   const counter = process.env.NEXT_PUBLIC_YANDEX_METRICA_ID;
   if (!token || !counter || !/^[1-9]\d*$/.test(counter)) return null;
   const base = `https://api-metrika.yandex.net/management/v1/counter/${counter}/offline_conversions`;
@@ -41,7 +41,7 @@ function metricaConnection(token = metricaToken()) {
 
 /** Проверяет чтение истории. Данные заявок и ответы Яндекса из функции не выходят. */
 export async function checkMetricaHistory(): Promise<string> {
-  return (await probeMetricaHistory(metricaToken())).message;
+  return (await probeMetricaHistory(await metricaToken())).message;
 }
 
 export async function probeMetricaHistory(token: string | undefined) {
@@ -67,7 +67,7 @@ export async function probeMetricaHistory(token: string | undefined) {
  * false включает неизвестный результат запроса. Повторять POST автоматически нельзя.
  */
 export async function uploadQualification(csv: string, inquiryId: string): Promise<boolean> {
-  const connection = metricaConnection();
+  const connection = metricaConnection(await metricaToken());
   const row = singleRow.exec(csv);
   if (!connection || !isUuid(inquiryId) || !row || Number(row[1]) * 1000 > Date.now()) return false;
   const { base, options } = connection;

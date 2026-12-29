@@ -9,6 +9,7 @@ vi.mock("@/components/admin/InquiryStatusSelect", () => ({
   InquiryStatusSelect: (p: { soldHere?: boolean }) => createElement("i", { "data-status": "", "data-sold": String(Boolean(p.soldHere)) }),
 }));
 vi.mock("@/components/admin/InquiryNote", () => ({ InquiryNote: () => null }));
+vi.mock("@/lib/admin/metrica-store", () => ({ canConnectMetrica: () => false }));
 vi.mock("@/app/(admin)/admin/inquiries/qualify", () => ({ qualifyInquiry: vi.fn() }));
 vi.mock("@/components/admin/InquiryReservation", () => ({
   InquiryReservation: (p: { items: { sold_here?: boolean }[] }) =>
@@ -137,8 +138,8 @@ describe("подписи типов", () => {
 });
 
 describe("подтверждение заявки для Метрики", () => {
-  const render = (over: Partial<AdminInquiry>, owner = true) => renderToStaticMarkup(
-    createElement(InquiryCard, { q: { ...base, ...over }, owner, linkedItemsFailed: false }),
+  const render = (over: Partial<AdminInquiry>, owner = true, metricaAuto = false) => renderToStaticMarkup(
+    createElement(InquiryCard, { q: { ...base, ...over }, owner, metricaAuto, linkedItemsFailed: false }),
   );
   const title = "Подтверждение заявки для Метрики";
 
@@ -150,18 +151,11 @@ describe("подтверждение заявки для Метрики", () => 
     expect(render({})).toContain(title);
   });
 
-  it("режим передачи показан только владельцу, сам токен и история не выводятся", () => {
-    try {
-      vi.stubEnv("METRICA_OFFLINE_TOKEN", "");
-      expect(render({})).toContain("Передача через CSV вручную");
-      expect(render({}, false)).not.toContain("Передача через CSV");
-      vi.stubEnv("METRICA_OFFLINE_TOKEN", "private-test-value");
-      expect(render({})).toContain("Проверить доступ к Метрике");
-      expect(render({})).not.toContain("private-test-value");
-      expect(render({}, false)).not.toContain("Проверить доступ к Метрике");
-    } finally {
-      vi.unstubAllEnvs();
-    }
+  it("режим передачи определяется флагом страницы и показан только владельцу", () => {
+    expect(render({})).toContain("Передача через CSV вручную");
+    expect(render({}, false)).not.toContain("Передача через CSV");
+    expect(render({}, true, true)).toContain("Проверить доступ к Метрике");
+    expect(render({}, false, true)).not.toContain("Проверить доступ к Метрике");
   });
 
   it("не выдаёт старую метку за подтверждение текущего визита", () => {

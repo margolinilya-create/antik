@@ -36,11 +36,11 @@ beforeEach(() => {
   browser.clear();
   mock.owner.mockResolvedValue({ id: "owner-a" });
   mock.cookies.mockResolvedValue(jar);
-  mock.available.mockReturnValue(true);
+  mock.available.mockResolvedValue(true);
   mock.create.mockReturnValue({ url, verifier });
   mock.exchange.mockResolvedValue(credentials);
   mock.probe.mockResolvedValue({ ok: true });
-  mock.store.mockReturnValue(true);
+  mock.store.mockResolvedValue(true);
 });
 
 afterEach(() => {
@@ -81,8 +81,12 @@ it("отсекает неверный ClientID и недоступное хра�
     expect((await beginMetricaConnection(id)).error).toContain("ClientID");
   }
   expect(mock.available).not.toHaveBeenCalled();
-  mock.available.mockReturnValue(false);
-  expect((await begin()).error).toMatch(/каталог/);
+  mock.available.mockResolvedValue(false);
+  expect(await begin()).toEqual({ error: "Серверу недоступно защищённое хранилище для токена. Авторизация не начата." });
+  mock.available.mockRejectedValueOnce(new Error(credentials.token));
+  const failure = await begin();
+  expect(failure.error).toBeTruthy();
+  expect(failure.error).not.toContain(credentials.token);
   expect(mock.create).not.toHaveBeenCalled();
   expect(mock.cookies).not.toHaveBeenCalled();
   expect(mock.store).not.toHaveBeenCalled();
@@ -149,7 +153,7 @@ it("при отказе обмена или записи не сообщает �
   expect(mock.probe).not.toHaveBeenCalled();
   expect(mock.store).not.toHaveBeenCalled();
   await begin();
-  mock.store.mockReturnValue(false);
+  mock.store.mockResolvedValue(false);
   expect(await finish()).toEqual({ error: expect.stringMatching(/сохранить/) });
   expect(mock.refresh).not.toHaveBeenCalled();
 });
@@ -157,7 +161,7 @@ it("при отказе обмена или записи не сообщает �
 it("исключения обмена, GET и записи не раскрывают код, verifier или токен", async () => {
   for (const step of [mock.exchange, mock.probe, mock.store]) {
     await begin();
-    step.mockImplementationOnce(() => { throw new Error([code, verifier, credentials.token].join(" ")); });
+    step.mockRejectedValueOnce(new Error([code, verifier, credentials.token].join(" ")));
     const result = await finish();
     expect(result).toEqual({ error: expect.any(String) });
     for (const value of [code, verifier, credentials.token]) expect(result.error).not.toContain(value);

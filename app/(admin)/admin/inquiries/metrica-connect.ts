@@ -19,8 +19,8 @@ export async function beginMetricaConnection(clientId: string): Promise<{ url?: 
   const owner = await ensureOwner().catch(() => null);
   if (!owner) return denied;
   if (typeof clientId !== "string" || !/^[a-f0-9]{32}$/i.test(clientId)) return { error: "Проверьте ClientID." };
-  if (!canStoreMetricaToken()) return { error: "Серверу недоступен закрытый каталог для токена. Авторизация не начата." };
   try {
+    if (!(await canStoreMetricaToken())) return { error: "Серверу недоступно защищённое хранилище для токена. Авторизация не начата." };
     const { verifier, url } = createMetricaAuthorization(clientId);
     const browser = randomBytes(32).toString("hex");
     (await cookies()).set(cookie, browser, { httpOnly: true, secure: true, sameSite: "strict", path: "/", maxAge: ttl });
@@ -43,7 +43,7 @@ export async function finishMetricaConnection(code: string): Promise<{ ok?: bool
     if (!value) return { error: "Яндекс не подтвердил обмен кода. Проверьте приложение и начните заново." };
     const access = await probeMetricaHistory(value.token);
     if (!access.ok) return { error: access.message + " Новый токен не сохранён." };
-    if (!storeMetricaToken(value)) return { error: "Не удалось сохранить и проверить подключение на сервере." };
+    if (!(await storeMetricaToken(value))) return { error: "Не удалось сохранить и проверить подключение на сервере." };
     revalidatePath("/admin/inquiries");
     return { ok: true };
   } catch { return restart; }

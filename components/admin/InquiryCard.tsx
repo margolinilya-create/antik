@@ -7,7 +7,7 @@ import { describeAttribution } from "@/lib/attribution";
 import { itemHasPublicPage } from "@/lib/admin/public-page";
 import { INQUIRY_TYPE_LABEL, inquirySourceLabel } from "@/lib/admin/labels";
 import { qualificationState } from "@/lib/admin/qualified-lead";
-import { canConnectMetrica, metricaToken } from "@/lib/admin/metrica-store";
+import { canConnectMetrica } from "@/lib/admin/metrica-store";
 import { MetricaAccess } from "./MetricaAccess";
 import { QualifiedLead } from "./QualifiedLead";
 import { InquiryStatusSelect } from "./InquiryStatusSelect";
@@ -103,11 +103,10 @@ function InquirySource({ source, attribution: entry }: Pick<AdminInquiry, "sourc
 }
 
 export function InquiryCard({
-  q, linkedItemsFailed, owner = false, listHref = "/admin/inquiries", selfHref = "/admin/inquiries?id=" + q.id,
-}: { q: AdminInquiry; linkedItemsFailed: boolean; owner?: boolean; listHref?: string; selfHref?: string }) {
+  q, linkedItemsFailed, owner = false, metricaAuto: auto = false, listHref = "/admin/inquiries", selfHref = "/admin/inquiries?id=" + q.id,
+}: { q: AdminInquiry; linkedItemsFailed: boolean; owner?: boolean; metricaAuto?: boolean; listHref?: string; selfHref?: string }) {
   const state = owner && q.source === "cart" && q.type === "reserve" ? qualificationState(q, new Date().getTime()) : null;
   const visit = state && state !== "unverified" && q.attribution?.visit_yclid?.trim() && q.attribution.visit_at;
-  const auto = Boolean(state && metricaToken());
   const interest = new URLSearchParams({ add: "1", inquiry: q.id });
   const interestItem = q.item_id ?? (q.linked_items.length === 1 ? q.linked_items[0].id : null);
   if (interestItem) interest.set("item", interestItem);

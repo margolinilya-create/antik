@@ -10,6 +10,7 @@ import { Pagination } from "@/components/ui/Pagination";
 import { InquiryFilters } from "@/components/admin/InquiryFilters";
 import { INQUIRY_STATUS_LABEL, INQUIRY_TYPE_LABEL } from "@/lib/admin/labels";
 import { InquiryCard } from "@/components/admin/InquiryCard";
+import { metricaToken } from "@/lib/admin/metrica-store";
 import { inboxHref, inquiryParams } from "@/lib/admin/inquiry-filters";
 import { inquiryQuery } from "@/lib/admin/inquiry-search";
 import { formatDateMsk, formatDateTimeMsk } from "@/lib/format";
@@ -51,6 +52,8 @@ export default async function AdminInquiriesPage({
   const selected = id ? rows.find((q) => q.id === id) : rows[0];
   const outside = id && !selected ? await getInquiry(id) : null;
   const inquiry = selected ?? outside?.inquiry;
+  const owner = admin.role === "owner";
+  const metricaAuto = owner && inquiry?.source === "cart" && inquiry.type === "reserve" && Boolean(await metricaToken());
   const failed = outside?.failed ?? linkedItemsFailed;
   const now = new Date();
   const today = formatDateMsk(now);
@@ -60,7 +63,7 @@ export default async function AdminInquiriesPage({
     <div className="iq-inbox" data-open={Boolean(id)}>
       <div className="admin-heading">
         <h1>Заявки <span>{total}</span></h1>
-        {admin.role === "owner" && (
+        {owner && (
           <a className="iq-export" href={pageHref("/admin/inquiries/export", params, 1)} download aria-label="Скачать CSV" title="Скачать CSV">
             <Download size={17} /><span>Скачать CSV</span>
           </a>
@@ -96,7 +99,7 @@ export default async function AdminInquiriesPage({
         {!rows.length && <p className="iq-empty">{Object.values(params).some(Boolean) ? "Нет заявок с такими фильтрами." : "Заявок пока нет."}</p>}
         <Pagination tone="admin" basePath="/admin/inquiries" params={params} page={page} totalPages={countPages(total, INQUIRIES_PAGE_SIZE)} />
       </InquiryFilters>
-      {inquiry && <InquiryCard key={inquiry.id} q={inquiry} owner={admin.role === "owner"} linkedItemsFailed={failed} listHref={listHref}
+      {inquiry && <InquiryCard key={inquiry.id} q={inquiry} owner={owner} metricaAuto={metricaAuto} linkedItemsFailed={failed} listHref={listHref}
         selfHref={inboxHref(params, page, inquiry.id)} />}
       {id && !inquiry && <div className="iq-empty">Заявка не найдена. <Link href={listHref} className="underline">Назад к заявкам</Link></div>}
     </div>

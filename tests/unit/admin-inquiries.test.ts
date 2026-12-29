@@ -4,6 +4,9 @@ import { renderToString } from "react-dom/server";
 import { QueryError } from "@/lib/queries/result";
 
 const logError = vi.hoisted(() => vi.fn());
+const metricaToken = vi.hoisted(() => vi.fn());
+const adminPageGuard = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/admin/metrica-store", () => ({ metricaToken, canConnectMetrica: () => true }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn() }) }));
 vi.mock("@/lib/logger", () => ({ logError }));
 vi.mock("@/lib/env", () => ({ isSupabaseConfigured: true, env: { siteUrl: "https://reliqua.ru" } }));
@@ -36,7 +39,7 @@ vi.mock("@/components/admin/InquiryReservation", () => ({
 vi.mock("@/components/admin/InquiryNote", () => ({ InquiryNote: () => null }));
 vi.mock("@/lib/supabase/auth", () => ({
   getAdminUser: async () => ({ id: "u1", email: null, role: "owner", full_name: null }),
-  adminPageGuard: async () => ({ id: "u1", email: null, role: "owner", full_name: null }),
+  adminPageGuard,
 }));
 vi.mock("next/link", () => ({
   default: (p: { href: string; children?: unknown }) => createElement("a", { href: p.href }, p.children as never),
@@ -77,9 +80,39 @@ const hostile = [
 
 beforeEach(() => {
   logError.mockClear();
+  adminPageGuard.mockReset().mockResolvedValue({ id: "u1", email: null, role: "owner", full_name: null });
+  metricaToken.mockReset().mockResolvedValue(undefined);
   reservationProps.length = 0;
   db.result = { data: null, error: null };
   db.rpc = { data: [], error: null };
+});
+
+describe("инбокс заявок: доступ к Метрике", () => {
+  const render = async () => {
+    const { default: Page } = await import("@/app/(admin)/admin/inquiries/page");
+    return renderToString(await Page({ searchParams: Promise.resolve({}) }));
+  };
+
+  it("не читает токен для менеджера, без заявки и при выборе другой формы", async () => {
+    adminPageGuard.mockResolvedValueOnce({ id: "u2", role: "manager" });
+    for (const data of [[row({})], [], [row({ type: "offer" })], [row({ source: "other" }), row({ id: "q2" })]]) {
+      db.result = { data, error: null };
+      expect(await render()).not.toContain("Подключить Метрику");
+    }
+    expect(metricaToken).not.toHaveBeenCalled();
+  });
+
+  it("для владельца проверяет токен выбранной корзинной заявки и передаёт только режим", async () => {
+    db.result = { data: [row({})], error: null };
+    const csv = await render();
+    expect(csv).toContain("Передача через CSV вручную");
+    expect(csv).toContain("Подключить Метрику");
+    metricaToken.mockResolvedValueOnce("private-test-value");
+    const api = await render();
+    expect(api).toContain("Проверить доступ к Метрике");
+    expect(api).not.toContain("private-test-value");
+    expect(metricaToken).toHaveBeenCalledTimes(2);
+  });
 });
 
 describe("инбокс заявок: битые jsonb от анонима", () => {

@@ -1,187 +1,167 @@
-import fs from "node:fs";
-import { tmpdir } from "node:os";
-import { join, relative } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { canConnectMetrica, canStoreMetricaToken, metricaToken, storeMetricaToken } from "@/lib/admin/metrica-store";
 
-const box = vi.hoisted(() => ({
-  home: "/home/reliqua-tests", root: "", uid: 12001, fileUid: 12001, dirUid: 12001, failRename: false,
+const mock = vi.hoisted(() => ({
+  owner: vi.fn(), client: vi.fn(), getUser: vi.fn(), updateUser: vi.fn(), fetch: vi.fn(),
 }));
-
-vi.mock("node:os", async (importOriginal) => ({
-  ...await importOriginal<typeof import("node:os")>(),
-  homedir: () => box.home,
-  userInfo: () => ({ homedir: box.home }),
-}));
-
-vi.mock("node:fs", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("node:fs")>();
-  // Все пути приложения, включая запасной каталог, проверяем до обращения к диску.
-  function local(path: string) {
-    const sub = relative(box.home, path);
-    if (!box.root || sub.startsWith("..") || !path.startsWith("/")) throw new Error("Вне тестового каталога");
-    return join(box.root, sub);
-  }
-  return {
-    ...actual,
-    realpathSync: (path: string) => {
-      local(path);
-      return path;
-    },
-    lstatSync: (path: string) => Object.assign(actual.lstatSync(local(path)), {
-      uid: path === box.home ? box.uid : box.dirUid,
-    }),
-    fstatSync: (fd: number) => Object.assign(actual.fstatSync(fd), { uid: box.fileUid }),
-    mkdirSync: (path: string, options: { mode: number }) => actual.mkdirSync(local(path), options),
-    openSync: (path: string, flags: string | number, mode?: number) => actual.openSync(local(path), flags, mode),
-    renameSync: (from: string, to: string) => {
-      if (box.failRename) throw new Error("Ошибка переименования");
-      actual.renameSync(local(from), local(to));
-    },
-    unlinkSync: (path: string) => actual.unlinkSync(local(path)),
-  };
-});
+vi.mock("@/lib/supabase/auth", () => ({ ensureOwner: mock.owner }));
+vi.mock("@/lib/supabase/server", () => ({ createClient: mock.client }));
 
 const now = 1_800_000_000_000;
 const value = { token: "fake_token_for_storage_tests_only", expiresAt: now + 60_000 };
-const dir = () => join(box.root, ".reliqua-metrica");
-const file = () => join(dir(), "offline-v1.enc");
+const ownerId = "a0000000-0000-4000-8000-000000000001";
+const otherId = "a0000000-0000-4000-8000-000000000002";
+const field = "reliqua_metrica_v1";
+let metadata: Record<string, unknown>;
+
+function user(id = ownerId) {
+  return { id, user_metadata: { ...metadata } };
+}
 
 beforeEach(() => {
-  box.root = fs.mkdtempSync(join(tmpdir(), "reliqua-metrica-"));
-  fs.chmodSync(box.root, 0o700);
-  box.fileUid = box.dirUid = box.uid;
-  box.failRename = false;
-  vi.spyOn(process, "getuid").mockReturnValue(box.uid);
+  vi.resetAllMocks();
+  vi.stubGlobal("fetch", mock.fetch);
   vi.spyOn(Date, "now").mockReturnValue(now);
   vi.stubEnv("RELIQUA_ENV", "production");
   vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://reliqua.ru");
+  vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://reliqua.ru");
   vi.stubEnv("NEXT_PUBLIC_YANDEX_METRICA_ID", "123456");
   vi.stubEnv("RELIQUA_INTAKE_KEY", "ab".repeat(32));
   vi.stubEnv("METRICA_OFFLINE_TOKEN", undefined);
+  metadata = { language: "ru" };
+  mock.owner.mockResolvedValue({ id: ownerId, role: "owner" });
+  mock.client.mockResolvedValue({ auth: { getUser: mock.getUser, updateUser: mock.updateUser } });
+  mock.getUser.mockImplementation(async () => ({ data: { user: user() }, error: null }));
+  mock.updateUser.mockImplementation(async ({ data }) => {
+    metadata = { ...metadata, ...data };
+    return { data: { user: user() }, error: null };
+  });
 });
 
 afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllEnvs();
-  fs.rmSync(box.root, { recursive: true, force: true });
-  box.root = "";
+  vi.unstubAllGlobals();
+  expect(mock.fetch).not.toHaveBeenCalled();
 });
 
-describe("Серверное хранилище Метрики", () => {
-  it("проверяет запись без остаточных файлов и меняет шифротекст при каждой записи", () => {
+describe("Хранилище Метрики в Auth владельца", () => {
+  it("обновляет только зашифрованное поле, перепроверяет чтением и меняет шифротекст при каждой записи", async () => {
     expect(canConnectMetrica()).toBe(true);
-    expect(metricaToken()).toBeUndefined();
-    expect(canStoreMetricaToken()).toBe(true);
-    expect(fs.readdirSync(dir())).toEqual([]);
-    expect(fs.statSync(dir()).mode & 0o777).toBe(0o700);
-    expect(storeMetricaToken(value)).toBe(true);
-    expect(fs.statSync(file()).mode & 0o777).toBe(0o600);
-    const first = fs.readFileSync(file());
-    expect(first.includes(value.token)).toBe(false);
-    expect(first.includes(String(value.expiresAt))).toBe(false);
-    expect(storeMetricaToken(value)).toBe(true);
-    expect(fs.readFileSync(file()).equals(first)).toBe(false);
-    expect(canStoreMetricaToken()).toBe(true);
-    expect(fs.readdirSync(dir())).toEqual(["offline-v1.enc"]);
-    expect(metricaToken()).toBe(value.token);
+    expect(await metricaToken()).toBeUndefined();
+    expect(await canStoreMetricaToken()).toBe(true);
+    expect(mock.updateUser).not.toHaveBeenCalled();
+    mock.getUser.mockClear();
+    expect(await storeMetricaToken(value)).toBe(true);
+    expect(mock.getUser).toHaveBeenCalledBefore(mock.updateUser);
+    expect(mock.getUser.mock.invocationCallOrder.at(-1)).toBeGreaterThan(mock.updateUser.mock.invocationCallOrder[0]);
+    const first = metadata[field];
+    expect(first).toEqual(expect.any(String));
+    expect(mock.updateUser).toHaveBeenCalledExactlyOnceWith({ data: { [field]: first } });
+    expect(metadata.language).toBe("ru");
+    expect(first).not.toContain(value.token);
+    expect(first).not.toContain(String(value.expiresAt));
+    expect(Buffer.from(String(first), "base64url").includes(value.token)).toBe(false);
+    expect(await storeMetricaToken(value)).toBe(true);
+    expect(metadata[field]).not.toEqual(first);
+    expect(await metricaToken()).toBe(value.token);
   });
 
-  it("не принимает повреждение записи, подмену ключа или счётчика", () => {
-    expect(storeMetricaToken(value)).toBe(true);
-    const original = fs.readFileSync(file());
-    for (const index of [0, 16, 28, original.length - 1]) {
-      const damaged = Buffer.from(original);
-      damaged[index] ^= 1;
-      fs.writeFileSync(file(), damaged);
-      expect(metricaToken()).toBeUndefined();
-    }
-    for (const invalid of [Buffer.alloc(10), Buffer.alloc(4097), Buffer.from(JSON.stringify(value))]) {
-      fs.writeFileSync(file(), invalid);
-      expect(metricaToken()).toBeUndefined();
-    }
-    fs.writeFileSync(file(), original);
+  it("не выдаёт токен при переносе записи в другой аккаунт, смене ключа или счётчика", async () => {
+    expect(await storeMetricaToken(value)).toBe(true);
+    mock.owner.mockResolvedValueOnce({ id: otherId, role: "owner" });
+    mock.getUser.mockResolvedValueOnce({ data: { user: user(otherId) }, error: null });
+    expect(await metricaToken()).toBeUndefined();
     vi.stubEnv("RELIQUA_INTAKE_KEY", "cd".repeat(32));
-    expect(metricaToken()).toBeUndefined();
+    expect(await metricaToken()).toBeUndefined();
     vi.stubEnv("RELIQUA_INTAKE_KEY", "ab".repeat(32));
     vi.stubEnv("NEXT_PUBLIC_YANDEX_METRICA_ID", "123457");
-    expect(metricaToken()).toBeUndefined();
+    expect(await metricaToken()).toBeUndefined();
+    vi.stubEnv("NEXT_PUBLIC_YANDEX_METRICA_ID", "123456");
+    expect(await metricaToken()).toBe(value.token);
   });
 
-  it("отклоняет неверные данные и не выдаёт токен с момента истечения срока", () => {
+  it("отвергает повреждённый контейнер и открытые данные в метаданных", async () => {
+    expect(await storeMetricaToken(value)).toBe(true);
+    const original = String(metadata[field]);
+    for (const index of [0, Math.floor(original.length / 2), original.length - 4]) {
+      metadata[field] = original.slice(0, index) + (original[index] === "A" ? "B" : "A") + original.slice(index + 1);
+      expect(await metricaToken()).toBeUndefined();
+    }
+    for (const invalid of ["", null, value, JSON.stringify(value), value.token, "a".repeat(10_000)]) {
+      metadata[field] = invalid;
+      expect(await metricaToken()).toBeUndefined();
+    }
+    expect(mock.updateUser).toHaveBeenCalledTimes(1);
+  });
+
+  it("отклоняет неверные данные и не выдаёт токен с момента истечения срока", async () => {
     for (const invalid of [
       { token: "short" }, { token: value.token + "\n" }, { token: "x".repeat(2049) },
       { expiresAt: now }, { expiresAt: now - 1 }, { expiresAt: now + 0.1 },
-    ]) expect(storeMetricaToken({ ...value, ...invalid })).toBe(false);
-    expect(fs.readdirSync(box.root)).toEqual([]);
-    expect(storeMetricaToken(value)).toBe(true);
+    ]) expect(await storeMetricaToken({ ...value, ...invalid })).toBe(false);
+    expect(mock.updateUser).not.toHaveBeenCalled();
+    expect(await storeMetricaToken(value)).toBe(true);
     vi.mocked(Date.now).mockReturnValue(value.expiresAt - 1);
-    expect(metricaToken()).toBe(value.token);
+    expect(await metricaToken()).toBe(value.token);
     vi.mocked(Date.now).mockReturnValue(value.expiresAt);
-    expect(metricaToken()).toBeUndefined();
+    expect(await metricaToken()).toBeUndefined();
   });
 
   it.each([
     ["RELIQUA_ENV", "preview"], ["NEXT_PUBLIC_SITE_URL", "https://example.test"],
+    ["NEXT_PUBLIC_SUPABASE_URL", "https://reliqua.ru.example.test"],
     ["NEXT_PUBLIC_YANDEX_METRICA_ID", "0"], ["RELIQUA_INTAKE_KEY", "ab".repeat(31)],
-  ])("не создаёт хранилище при неверном %s", (key, setting) => {
+  ])("не обращается к Auth при неверном %s", async (key, setting) => {
     vi.stubEnv(key, setting);
     expect(canConnectMetrica()).toBe(false);
-    expect(canStoreMetricaToken()).toBe(false);
-    expect(storeMetricaToken(value)).toBe(false);
-    expect(metricaToken()).toBeUndefined();
-    expect(fs.readdirSync(box.root)).toEqual([]);
+    expect(await canStoreMetricaToken()).toBe(false);
+    expect(await storeMetricaToken(value)).toBe(false);
+    expect(await metricaToken()).toBeUndefined();
+    expect(mock.client).not.toHaveBeenCalled();
+    expect(mock.owner).not.toHaveBeenCalled();
   });
 
-  it("сохраняет приоритет настроенного вручную токена", () => {
-    expect(storeMetricaToken(value)).toBe(true);
+  it("использует настроенный вручную токен без доступа к Auth", async () => {
+    expect(await storeMetricaToken(value)).toBe(true);
+    vi.clearAllMocks();
     vi.stubEnv("METRICA_OFFLINE_TOKEN", " manual-test-token ");
     expect(canConnectMetrica()).toBe(false);
-    expect(storeMetricaToken(value)).toBe(false);
-    expect(metricaToken()).toBe("manual-test-token");
+    expect(await canStoreMetricaToken()).toBe(false);
+    expect(await storeMetricaToken(value)).toBe(false);
+    expect(await metricaToken()).toBe("manual-test-token");
+    expect(mock.client).not.toHaveBeenCalled();
+    expect(mock.owner).not.toHaveBeenCalled();
   });
 
-  it("отказывает root, при небезопасных правах каталогов и чужом владельце", () => {
-    expect(storeMetricaToken(value)).toBe(true);
-    function denied() {
-      expect(canStoreMetricaToken()).toBe(false);
-      expect(storeMetricaToken(value)).toBe(false);
-      expect(metricaToken()).toBeUndefined();
-    }
-    vi.mocked(process.getuid!).mockReturnValue(0);
-    denied();
-    vi.mocked(process.getuid!).mockReturnValue(box.uid);
-    fs.chmodSync(box.root, 0o770);
-    denied();
-    fs.chmodSync(box.root, 0o700);
-    fs.chmodSync(dir(), 0o750);
-    denied();
-    fs.chmodSync(dir(), 0o700);
-    box.dirUid = box.uid + 1;
-    denied();
-    box.dirUid = box.uid;
-    box.fileUid = box.uid + 1;
-    denied();
-  });
+  it.each(["owner", "manager", "client", "getUser", "signed-out", "error", "mismatch"])(
+    "не читает и не перезаписывает при отказе доступа или сбое %s", async (failure) => {
+      expect(await storeMetricaToken(value)).toBe(true);
+      mock.updateUser.mockClear();
+      if (failure === "owner") mock.owner.mockRejectedValue(new Error("Нет прав"));
+      if (failure === "manager") mock.owner.mockResolvedValue({ id: ownerId, role: "manager" });
+      if (failure === "client") mock.client.mockRejectedValue(new Error("Недоступно"));
+      if (failure === "getUser") mock.getUser.mockRejectedValue(new Error("Нет соединения"));
+      if (failure === "signed-out") mock.getUser.mockResolvedValue({ data: { user: null }, error: null });
+      if (failure === "error") mock.getUser.mockResolvedValue({ data: { user: user() }, error: new Error() });
+      if (failure === "mismatch") mock.getUser.mockResolvedValue({ data: { user: user(otherId) }, error: null });
+      expect(await canStoreMetricaToken()).toBe(false);
+      expect(await metricaToken()).toBeUndefined();
+      expect(await storeMetricaToken(value)).toBe(false);
+      expect(mock.updateUser).not.toHaveBeenCalled();
+    },
+  );
 
-  it("не читает файл с лишними правами, дополнительной жёсткой ссылкой или через симлинк", () => {
-    expect(storeMetricaToken(value)).toBe(true);
-    fs.chmodSync(file(), 0o640);
-    expect(metricaToken()).toBeUndefined();
-    fs.chmodSync(file(), 0o600);
-    const linked = join(box.root, "linked");
-    fs.linkSync(file(), linked);
-    expect(metricaToken()).toBeUndefined();
-    fs.unlinkSync(file());
-    fs.symlinkSync(linked, file());
-    expect(metricaToken()).toBeUndefined();
-  });
-
-  it("после сбоя замены удаляет временный файл и сохраняет старый токен", () => {
-    expect(storeMetricaToken(value)).toBe(true);
-    box.failRename = true;
-    expect(storeMetricaToken({ ...value, token: value.token + "_new" })).toBe(false);
-    expect(fs.readdirSync(dir())).toEqual(["offline-v1.enc"]);
-    expect(metricaToken()).toBe(value.token);
+  it("не подтверждает отказ Auth, сетевой сбой или запись, отсутствующую при повторном чтении", async () => {
+    mock.updateUser.mockResolvedValueOnce({ data: { user: null }, error: new Error("Отказ") });
+    expect(await storeMetricaToken(value)).toBe(false);
+    mock.updateUser.mockRejectedValueOnce(new Error("Сбой"));
+    expect(await storeMetricaToken(value)).toBe(false);
+    mock.updateUser.mockImplementationOnce(async ({ data }) => ({
+      data: { user: { ...user(), user_metadata: data } }, error: null,
+    }));
+    expect(await storeMetricaToken(value)).toBe(false);
+    expect(mock.updateUser).toHaveBeenCalledTimes(3);
+    expect(await metricaToken()).toBeUndefined();
   });
 });
