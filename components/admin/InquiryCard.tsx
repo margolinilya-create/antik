@@ -7,6 +7,7 @@ import { describeAttribution } from "@/lib/attribution";
 import { itemHasPublicPage } from "@/lib/admin/public-page";
 import { INQUIRY_TYPE_LABEL, inquirySourceLabel } from "@/lib/admin/labels";
 import { qualificationState } from "@/lib/admin/qualified-lead";
+import { MetricaAccess } from "./MetricaAccess";
 import { QualifiedLead } from "./QualifiedLead";
 import { InquiryStatusSelect } from "./InquiryStatusSelect";
 import { InquiryContacts } from "./InquiryContacts";
@@ -105,7 +106,7 @@ export function InquiryCard({
 }: { q: AdminInquiry; linkedItemsFailed: boolean; owner?: boolean; listHref?: string; selfHref?: string }) {
   const state = owner && q.source === "cart" && q.type === "reserve" ? qualificationState(q, new Date().getTime()) : null;
   const visit = state && state !== "unverified" && q.attribution?.visit_yclid?.trim() && q.attribution.visit_at;
-  const auto = Boolean(process.env.METRICA_OFFLINE_TOKEN);
+  const auto = Boolean(process.env.METRICA_OFFLINE_TOKEN?.trim());
   const interest = new URLSearchParams({ add: "1", inquiry: q.id });
   const interestItem = q.item_id ?? (q.linked_items.length === 1 ? q.linked_items[0].id : null);
   if (interestItem) interest.set("item", interestItem);
@@ -162,6 +163,7 @@ export function InquiryCard({
             {visit && Number.isFinite(Date.parse(visit)) && (
               <p>Визит с заявкой · метка Яндекса записана {formatDateTimeMsk(visit)} МСК</p>
             )}
+            <MetricaAccess auto={auto} />
             <QualifiedLead key={`${q.id}:${q.updated_at}:${state}:${auto}`}
               id={q.id} version={q.updated_at} state={state} auto={auto} />
           </div>

@@ -150,6 +150,20 @@ describe("подтверждение заявки для Метрики", () => 
     expect(render({})).toContain(title);
   });
 
+  it("режим передачи показан только владельцу, сам токен и история не выводятся", () => {
+    try {
+      vi.stubEnv("METRICA_OFFLINE_TOKEN", "");
+      expect(render({})).toContain("Передача через CSV вручную");
+      expect(render({}, false)).not.toContain("Передача через CSV");
+      vi.stubEnv("METRICA_OFFLINE_TOKEN", "private-test-value");
+      expect(render({})).toContain("Проверить доступ к Метрике");
+      expect(render({})).not.toContain("private-test-value");
+      expect(render({}, false)).not.toContain("Проверить доступ к Метрике");
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it("не выдаёт старую метку за подтверждение текущего визита", () => {
     const h = render({ status: "in_progress", attribution: { yclid: "77777777" } });
     expect(h).toContain("переход из рекламы не подтверждён");

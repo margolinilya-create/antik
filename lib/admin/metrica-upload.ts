@@ -25,26 +25,49 @@ function accepted(item: z.infer<typeof upload>, comment: string): boolean {
     (item.status === "UPLOADED" || item.status === "PROCESSED");
 }
 
-/**
- * Вызывается после атомарной фиксации попытки для заявки в БД.
- * true — Метрика приняла файл. Привязка к визиту и зачёт в Директе проверяются отдельно.
- * false включает неизвестный результат запроса. Повторять POST автоматически нельзя.
- */
-export async function uploadQualification(csv: string, inquiryId: string): Promise<boolean> {
+function metricaConnection() {
   const token = process.env.METRICA_OFFLINE_TOKEN?.trim();
   const counter = process.env.NEXT_PUBLIC_YANDEX_METRICA_ID;
-  const row = singleRow.exec(csv);
-  if (!token || !counter || !/^[1-9]\d*$/.test(counter) || !isUuid(inquiryId) ||
-      !row || Number(row[1]) * 1000 > Date.now()) return false;
-
+  if (!token || !counter || !/^[1-9]\d*$/.test(counter)) return null;
   const base = `https://api-metrika.yandex.net/management/v1/counter/${counter}/offline_conversions`;
-  const comment = "Reliqua" + createHash("sha256").update(`${inquiryId.toLowerCase()}:${GOAL}`).digest("hex");
   const options: RequestInit = {
     headers: { Authorization: `OAuth ${token}` },
     cache: "no-store",
     redirect: "error",
     signal: AbortSignal.timeout(10_000),
   };
+  return { base, options };
+}
+
+/** Проверяет чтение истории. Данные заявок и ответы Яндекса из функции не выходят. */
+export async function checkMetricaHistory(): Promise<string> {
+  const connection = metricaConnection();
+  if (!connection) return "Не настроен токен или счётчик Метрики.";
+  const { base, options } = connection;
+  try {
+    const response = await fetch(`${base}/uploadings?type=BASIC&limit=1&offset=0`, { ...options, method: "GET" });
+    if (response.status === 401) return "Метрика отклонила токен. Проверьте срок его действия.";
+    if (response.status === 403) return "Нет доступа к истории загрузок. Проверьте права на счётчик.";
+    if (response.status === 200 && list.safeParse(await response.json()).success) {
+      return "История загрузок доступна. Возможность отправки можно проверить при подтверждении реальной заявки.";
+    }
+  } catch {
+    // Не выводим причину сетевого сбоя или тело ответа в журнал и в интерфейс.
+  }
+  return "Проверить историю загрузок не удалось. Попробуйте позже.";
+}
+
+/**
+ * Вызывается после атомарной фиксации попытки для заявки в БД.
+ * true — Метрика приняла файл. Привязка к визиту и зачёт в Директе проверяются отдельно.
+ * false включает неизвестный результат запроса. Повторять POST автоматически нельзя.
+ */
+export async function uploadQualification(csv: string, inquiryId: string): Promise<boolean> {
+  const connection = metricaConnection();
+  const row = singleRow.exec(csv);
+  if (!connection || !isUuid(inquiryId) || !row || Number(row[1]) * 1000 > Date.now()) return false;
+  const { base, options } = connection;
+  const comment = "Reliqua" + createHash("sha256").update(`${inquiryId.toLowerCase()}:${GOAL}`).digest("hex");
   try {
     // Включая ранее подготовленные и отклонённые загрузки. На совпадении POST исключён.
     const seen = new Set<number>();

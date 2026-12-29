@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getInquiry } from "@/lib/queries/admin";
 import { isUuid } from "@/lib/admin/ids";
 import { preparedTime, qualificationCsv, qualificationState, receiptLine } from "@/lib/admin/qualified-lead";
-import { uploadQualification } from "@/lib/admin/metrica-upload";
+import { checkMetricaHistory, uploadQualification } from "@/lib/admin/metrica-upload";
 
 type Result = { error?: string; csv?: string; sent?: boolean };
 const refresh = { error: "Обновите заявку и проверьте её статус и отметку Метрики." };
@@ -30,7 +30,7 @@ export async function qualifyInquiry(id: string, version: string, mode: "csv" | 
       return at ? { csv: qualificationCsv(q.attribution.visit_yclid, at) } : refresh;
     }
     const send = mode === "send";
-    if (status !== "ready" || send !== Boolean(process.env.METRICA_OFFLINE_TOKEN)) return refresh;
+    if (status !== "ready" || send !== Boolean(process.env.METRICA_OFFLINE_TOKEN?.trim())) return refresh;
     const seconds = Math.floor(now / 1000);
     const csv = qualificationCsv(q.attribution.visit_yclid, seconds);
     const db = await createClient();
@@ -53,4 +53,14 @@ export async function qualifyInquiry(id: string, version: string, mode: "csv" | 
   } finally {
     if (locked) revalidatePath("/admin/inquiries");
   }
+}
+
+/** Отдельное действие только для владельца, без заявки и без записи в базу. */
+export async function checkQualificationAccess(): Promise<string> {
+  try {
+    await ensureOwner();
+  } catch {
+    return "Доступно только владельцу";
+  }
+  return checkMetricaHistory();
 }

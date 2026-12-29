@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { freshVisit, paidVisit, withVisit } from "@/lib/attribution";
 import { qualificationState, sameReceipts, receiptLine } from "@/lib/admin/qualified-lead";
-import { qualifyInquiry } from "@/app/(admin)/admin/inquiries/qualify";
+import { checkQualificationAccess, qualifyInquiry } from "@/app/(admin)/admin/inquiries/qualify";
 
-const mock = vi.hoisted(() => ({ owner: vi.fn(), get: vi.fn(), edit: vi.fn(), upload: vi.fn() }));
+const mock = vi.hoisted(() => ({ owner: vi.fn(), get: vi.fn(), edit: vi.fn(), upload: vi.fn(), check: vi.fn() }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("@/lib/supabase/auth", () => ({ ensureOwner: mock.owner }));
 vi.mock("@/lib/queries/admin", () => ({ getInquiry: mock.get }));
 vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({ rpc: mock.edit }) }));
-vi.mock("@/lib/admin/metrica-upload", () => ({ uploadQualification: mock.upload }));
+vi.mock("@/lib/admin/metrica-upload", () => ({ uploadQualification: mock.upload, checkMetricaHistory: mock.check }));
 
 const start = Date.parse("2026-10-10T10:00:00Z");
 const now = start + 900_000;
@@ -116,4 +116,16 @@ it("при неизвестном ответе блокирует и повто�
   vi.stubEnv("METRICA_OFFLINE_TOKEN", "");
   expect((await run("csv")).error).toBeTruthy();
   expect(mock.upload).toHaveBeenCalledTimes(1);
+});
+
+it("проверка доступа не читает заявку и не вызывает отправку", async () => {
+  mock.owner.mockRejectedValueOnce(new Error());
+  expect(await checkQualificationAccess()).toContain("только владельцу");
+  expect(mock.check).not.toHaveBeenCalled();
+  mock.check.mockResolvedValueOnce("Доступ есть");
+  expect(await checkQualificationAccess()).toBe("Доступ есть");
+  expect(mock.check).toHaveBeenCalledTimes(1);
+  expect(mock.get).not.toHaveBeenCalled();
+  expect(mock.edit).not.toHaveBeenCalled();
+  expect(mock.upload).not.toHaveBeenCalled();
 });

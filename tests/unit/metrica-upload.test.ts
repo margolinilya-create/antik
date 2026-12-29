@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { uploadQualification } from "@/lib/admin/metrica-upload";
+import { checkMetricaHistory, uploadQualification } from "@/lib/admin/metrica-upload";
 
 const request = vi.fn<typeof fetch>();
 const inquiry = "a0000000-0000-4000-8000-000000000001";
@@ -121,6 +121,35 @@ describe("Проверенная заявка в Метрике", () => {
     vi.stubEnv("NEXT_PUBLIC_YANDEX_METRICA_ID", "12345");
     vi.stubEnv("METRICA_OFFLINE_TOKEN", undefined);
     expect(await uploadQualification(csv, inquiry)).toBe(false);
+    expect(request).not.toHaveBeenCalled();
+  });
+});
+
+describe("Диагностика подключения Метрики", () => {
+  it("делает только один GET и не выдаёт содержимое истории", async () => {
+    request.mockResolvedValueOnce(Response.json({ uploadings: [uploading] }));
+    const message = await checkMetricaHistory();
+    expect(message).toContain("История загрузок доступна");
+    expect(message).not.toContain(comment);
+    expect(message).not.toContain("test-token");
+    expect(request).toHaveBeenCalledExactlyOnceWith(api + "/uploadings?type=BASIC&limit=1&offset=0",
+      expect.objectContaining({ method: "GET", redirect: "error", cache: "no-store" }));
+    expect(request.mock.calls[0][1]?.body).toBeUndefined();
+  });
+
+  it.each([[401, "отклонила токен"], [403, "Нет доступа"], [200, "не удалось"], [500, "не удалось"]] as const)(
+    "безопасная обработка ответа %i", async (status, fragment) => {
+      request.mockResolvedValueOnce(Response.json({ secret: "service-value" }, { status }));
+      const message = await checkMetricaHistory();
+      expect(message).toContain(fragment);
+      expect(message).not.toContain("service-value");
+      expect(request).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it("не отправляет запрос без токена", async () => {
+    vi.stubEnv("METRICA_OFFLINE_TOKEN", " ");
+    expect(await checkMetricaHistory()).toContain("Не настроен");
     expect(request).not.toHaveBeenCalled();
   });
 });
