@@ -144,9 +144,15 @@
 .iq-qualification h3 { font-weight: 660 }
 .iq-qualification p:not([role="alert"]) { color: var(--iq-muted) }
 .iq-qualification p:empty { display: none }
-.iq-qualification label { display: flex; align-items: flex-start; gap: 10px; padding-block: 4px; cursor: pointer }
-.iq-qualification input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--admin-accent) }
+.iq-qualification > label { display: flex; align-items: flex-start; gap: 10px; padding-block: 4px; cursor: pointer }
+.iq-qualification input[type="checkbox"] { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--admin-accent) }
 .iq-qualification button { white-space: normal; text-align: center }
+.iq-connect { width: 100%; min-width: 0 }
+.iq-connect summary { color: var(--admin-accent); font-weight: 630; padding-block: 10px }
+.iq-connect form { display: grid; gap: 12px; justify-items: start; padding: 14px; background: var(--admin-soft); border-radius: 6px }
+.iq-connect label { display: grid; gap: 6px; width: min(100%, 390px); min-width: 0 }
+.iq-connect input { min-width: 0; width: 100%; padding: 9px; font-size: 16px; border: 1px solid var(--iq-border); border-radius: 6px; background: white }
+.iq-connect a, .iq-connect button[type="button"] { color: var(--admin-accent); text-decoration: underline; text-underline-offset: 3px }
 
 @media (min-width: 960px) and (max-width: 1199px) {
   .iq-filters { gap: 10px }

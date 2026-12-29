@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { z } from "zod";
+import { metricaToken } from "@/lib/admin/metrica-store";
 import { isUuid } from "@/lib/admin/ids";
 
 const GOAL = "lead_cart_qualified";
@@ -25,8 +26,7 @@ function accepted(item: z.infer<typeof upload>, comment: string): boolean {
     (item.status === "UPLOADED" || item.status === "PROCESSED");
 }
 
-function metricaConnection() {
-  const token = process.env.METRICA_OFFLINE_TOKEN?.trim();
+function metricaConnection(token = metricaToken()) {
   const counter = process.env.NEXT_PUBLIC_YANDEX_METRICA_ID;
   if (!token || !counter || !/^[1-9]\d*$/.test(counter)) return null;
   const base = `https://api-metrika.yandex.net/management/v1/counter/${counter}/offline_conversions`;
@@ -41,20 +41,24 @@ function metricaConnection() {
 
 /** Проверяет чтение истории. Данные заявок и ответы Яндекса из функции не выходят. */
 export async function checkMetricaHistory(): Promise<string> {
-  const connection = metricaConnection();
-  if (!connection) return "Не настроен токен или счётчик Метрики.";
+  return (await probeMetricaHistory(metricaToken())).message;
+}
+
+export async function probeMetricaHistory(token: string | undefined) {
+  const connection = metricaConnection(token);
+  if (!connection) return { ok: false, message: "Не настроен токен или счётчик Метрики." };
   const { base, options } = connection;
   try {
     const response = await fetch(`${base}/uploadings?type=BASIC&limit=1&offset=0`, { ...options, method: "GET" });
-    if (response.status === 401) return "Метрика отклонила токен. Проверьте срок его действия.";
-    if (response.status === 403) return "Нет доступа к истории загрузок. Проверьте права на счётчик.";
+    if (response.status === 401) return { ok: false, message: "Метрика отклонила токен. Проверьте срок его действия." };
+    if (response.status === 403) return { ok: false, message: "Нет доступа к истории загрузок. Проверьте права на счётчик." };
     if (response.status === 200 && list.safeParse(await response.json()).success) {
-      return "История загрузок доступна. Возможность отправки можно проверить при подтверждении реальной заявки.";
+      return { ok: true, message: "История загрузок доступна. Возможность отправки можно проверить при подтверждении реальной заявки." };
     }
   } catch {
     // Не выводим причину сетевого сбоя или тело ответа в журнал и в интерфейс.
   }
-  return "Проверить историю загрузок не удалось. Попробуйте позже.";
+  return { ok: false, message: "Проверить историю загрузок не удалось. Попробуйте позже." };
 }
 
 /**

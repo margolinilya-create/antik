@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getInquiry } from "@/lib/queries/admin";
 import { isUuid } from "@/lib/admin/ids";
 import { preparedTime, qualificationCsv, qualificationState, receiptLine } from "@/lib/admin/qualified-lead";
+import { metricaToken } from "@/lib/admin/metrica-store";
 import { checkMetricaHistory, uploadQualification } from "@/lib/admin/metrica-upload";
 
 type Result = { error?: string; csv?: string; sent?: boolean };
@@ -30,7 +31,7 @@ export async function qualifyInquiry(id: string, version: string, mode: "csv" | 
       return at ? { csv: qualificationCsv(q.attribution.visit_yclid, at) } : refresh;
     }
     const send = mode === "send";
-    if (status !== "ready" || send !== Boolean(process.env.METRICA_OFFLINE_TOKEN?.trim())) return refresh;
+    if (status !== "ready" || send !== Boolean(metricaToken())) return refresh;
     const seconds = Math.floor(now / 1000);
     const csv = qualificationCsv(q.attribution.visit_yclid, seconds);
     const db = await createClient();
