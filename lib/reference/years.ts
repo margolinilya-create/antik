@@ -23,6 +23,23 @@ export function formatYears(
 export type Span = { min: number; max: number };
 type Years = { year_from: number | null; year_to: number | null };
 
+type FactoryYears = { active_from: number | null; active_to: number | null };
+
+/**
+ * Только границы подбора, не датировка оттиска. Синхронно с search_marks (0043).
+ * Не отсекаем документированные периоды предшественников и преемников.
+ * Если единственная известная дата вне жизни фабрики, сохраняем саму дату.
+ */
+export function selectionYears({ year_from, year_to }: Years, factory?: FactoryYears): Years {
+  if (year_from == null && year_to != null && factory?.active_from != null) {
+    return { year_from: Math.min(factory.active_from, year_to), year_to };
+  }
+  if (year_to == null && year_from != null && factory?.active_to != null) {
+    return { year_from, year_to: Math.max(factory.active_to, year_from) };
+  }
+  return { year_from, year_to };
+}
+
 const currentYear = () => new Date().getFullYear();
 
 export function timelineSpan(marks: Years[], now: number = currentYear()): Span | null {

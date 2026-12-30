@@ -8,7 +8,7 @@ import { Lightbox } from "@/components/item/Lightbox";
 import { imageUrl } from "@/lib/supabase/storage";
 import { mediaPath } from "@/lib/images/media";
 import type { MarkImage } from "@/lib/reference/types";
-import { markGuide } from "@/lib/reference/guide";
+import { isDrawing, markGuide } from "@/lib/reference/guide";
 
 type Slide = MarkImage & { localSrc?: string };
 
@@ -30,7 +30,7 @@ function Credit({ image }: { image: Slide }) {
   if (image.source === "commons" || image.source === "book" || image.source === "museum") {
     return (
       <>
-        {image.source === "book" ? "Рисунок: " : "Фото: "}
+        {isDrawing(image.source, image.alt_ru) ? "Рисунок · " : "Фото · "}
         {image.author ?? "автор не указан"}
         {image.license && (
           <>

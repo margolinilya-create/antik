@@ -132,6 +132,11 @@ export function TimelineChart({ maker, rows, span, cards }: Props) {
           {year === null ? 'Клейм ' + count : `${year} год · ${count} из ${rows.length}`}
         </span>
       </figcaption>
+      {rows.some(r => r.bar.openStart || r.bar.openEnd) && (
+        <p className="mb-4 text-sm leading-relaxed text-muted">
+          На бледном конце полосы точная дата неизвестна. Для подбора учитываем известные годы работы фабрики.
+        </p>
+      )}
       {multiple && (
         <div className={styles.controls}>
           <div className="min-w-0">

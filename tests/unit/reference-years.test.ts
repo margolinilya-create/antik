@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { barPosition, formatYears, isActiveInYear, timelineSpan, yearPosition, yearTicks } from "@/lib/reference/years";
+import { barPosition, formatYears, isActiveInYear, selectionYears, timelineSpan, yearPosition, yearTicks } from "@/lib/reference/years";
 
 describe("formatYears", () => {
   it("закрытый и открытые интервалы", () => {
@@ -94,5 +94,24 @@ describe("isActiveInYear", () => {
     expect(isActiveInYear(null, 1891, 1850)).toBe(true);
     expect(isActiveInYear(null, null, 1900)).toBe(false);
     expect(isActiveInYear(1889, 1917, 1920)).toBe(false);
+  });
+});
+
+describe("selectionYears", () => {
+  const factory = { active_from: 1802, active_to: 2010 };
+  it("ограничивает только отсутствующий край и не создаёт даты из пустого периода", () => {
+    expect(selectionYears({ year_from: null, year_to: 1894 }, factory)).toEqual({ year_from: 1802, year_to: 1894 });
+    expect(selectionYears({ year_from: 1894, year_to: null }, factory)).toEqual({ year_from: 1894, year_to: 2010 });
+    for (const dates of [
+      { year_from: null, year_to: null },
+      { year_from: 1751, year_to: 1757 },
+      { year_from: 2012, year_to: 2020 },
+    ]) expect(selectionYears(dates, factory)).toEqual(dates);
+  });
+  it("не переворачивает период и не подменяет неизвестный год закрытия", () => {
+    expect(selectionYears({ year_from: null, year_to: 1757 }, factory)).toEqual({ year_from: 1757, year_to: 1757 });
+    expect(selectionYears({ year_from: 2012, year_to: null }, factory)).toEqual({ year_from: 2012, year_to: 2012 });
+    const dates = { year_from: 1962, year_to: null };
+    expect(selectionYears(dates, { ...factory, active_to: null })).toEqual(dates);
   });
 });

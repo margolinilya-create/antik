@@ -33,7 +33,7 @@ import type { ItemListRow } from "@/types/database";
 
 const MARK_SUMMARY =
   "slug, name_ru, inscription_text, year_from, year_to, period_text, is_approximate, colors, mark_type, confidence, sort_order, " +
-  "maker:makers!inner(slug, name_ru, country_code), images:mark_images(storage_path, source, sort_order)";
+  "maker:makers!inner(slug, name_ru, country_code), images:mark_images(storage_path, source, alt_ru, sort_order)";
 
 const SOURCE = "locator, supports, source:reference_sources(id, title, author, year, publisher, url, kind, reliability)";
 
@@ -331,9 +331,15 @@ async function runMarkSearch(filters: MarkFilters) {
   // RPC возвращает путь, но не происхождение. Один запрос для всей страницы выдачи.
   const paths = marks.flatMap(m => m.image_path && !markGuide(m.image_path) ? [m.image_path] : []);
   if (paths.length) {
-    const { data: sources } = await supabase.from("mark_images").select("storage_path, source").in("storage_path", paths);
-    const byPath = new Map((sources ?? []).map(row => [row.storage_path, row.source]));
-    for (const mark of marks) if (mark.image_path) mark.image_source = byPath.get(mark.image_path);
+    const { data: sources } = await supabase.from("mark_images").select("storage_path, source, alt_ru").in("storage_path", paths);
+    const byPath = new Map((sources ?? []).map(row => [row.storage_path, row]));
+    for (const mark of marks) {
+      const image = mark.image_path && byPath.get(mark.image_path);
+      if (image) {
+        mark.image_source = image.source;
+        mark.image_alt = image.alt_ru ?? undefined;
+      }
+    }
   }
   return { marks, total: data?.total ?? 0 };
 }

@@ -23,7 +23,7 @@ import { pageMeta } from "@/lib/seo/meta";
 import { datedGuide, factoryTitle } from "@/lib/seo/reference";
 import { truncateMeta } from "@/lib/seo/item-meta";
 import { countryByCode } from "@/lib/reference/countries";
-import { formatYears, isActiveInYear, timelineSpan } from "@/lib/reference/years";
+import { formatYears, isActiveInYear, selectionYears, timelineSpan } from "@/lib/reference/years";
 import { formatDateMsk } from "@/lib/format";
 import type { FactoryReference, FactoryRelation } from "@/lib/reference/types";
 
@@ -62,7 +62,8 @@ function describe(f: FactoryReference): string {
 /** Для примера берём реальное пересечение периодов из опубликованных записей. */
 function faq(f: FactoryReference) {
   if (f.marks.length === 0) return [];
-  const span = timelineSpan(f.marks);
+  const ranges = f.marks.map(m => selectionYears(m, f));
+  const span = timelineSpan(ranges);
   const questions = [{
     q: "Как определить период по клейму?",
     a: "Сравните надпись, рисунок и цвет клейма на предмете с примерами в справочнике. Откройте похожее клеймо и проверьте признаки датировки и источники." +
@@ -71,7 +72,7 @@ function faq(f: FactoryReference) {
   const starts = new Set(f.marks.map((m) => m.year_from).filter((year) => year != null));
   const overlap = Array.from(starts, (year) => ({
     year,
-    count: f.marks.filter((m) => isActiveInYear(m.year_from, m.year_to, year)).length,
+    count: ranges.filter((m) => isActiveInYear(m.year_from, m.year_to, year)).length,
   })).sort((a, b) => b.count - a.count)[0];
   if (overlap && overlap.count > 1) {
     questions.push({
@@ -144,7 +145,7 @@ export default async function FactoryPage({ params }: { params: Params }) {
       {f.marks.length > 0 ? (
         <section id="brand-marks" aria-labelledby="brand-marks-title" className="scroll-mt-32 space-y-8">
           <h2 className="sr-only" id="brand-marks-title">Клейма мануфактуры</h2>
-          <MarkTimeline marks={f.marks} />
+          <MarkTimeline marks={f.marks} factory={{ active_from: f.active_from, active_to: f.active_to }} />
         </section>
       ) : <p className="text-base leading-relaxed text-muted">Клейма этой мануфактуры ещё не опубликованы.</p>}
 

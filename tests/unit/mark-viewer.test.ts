@@ -53,6 +53,27 @@ const typeYear = (value: string) => act(() => {
 });
 
 describe("Хронология марок", () => {
+  it("на шкале учитывает годы фабрики без изменения подписей", () => {
+    const marks = [mark("old", 1751, 1757), mark("until", null, 1894), mark("since", 1894, null), mark("new", 2014, 2016)];
+    act(() => root.render(createElement(MarkTimeline, { marks, factory: { active_from: 1802, active_to: 2010 } })));
+    expect(host.querySelector('ol a[href$="/until"]')?.textContent).toContain("до 1894");
+    expect(host.querySelector('ol a[href$="/since"]')?.textContent).toContain("с 1894");
+    for (const [year, count] of [[1757, 1], [1801, 0], [1802, 1], [1894, 2], [2010, 1], [2011, 0], [2015, 1]]) {
+      typeYear(String(year));
+      expect(host.querySelectorAll("[data-match]")).toHaveLength(count);
+    }
+  });
+
+  it("отличает прорисовку из внешнего источника от фотографии во всех видах", () => {
+    const image = { source: "commons", storage_path: "marks/demo/outline.png", alt_ru: "Прорисовка клейма со звездой", author: "Автор" };
+    const summary = toMarkSummary({ slug: "star", maker: { slug: "test" }, year_from: 1864, year_to: 1872, images: [image] })!;
+    act(() => root.render(createElement(MarkTimeline, { marks: [summary] })));
+    expect(host.querySelector("ol li")?.textContent).toContain("Рисунок");
+    expect(host.querySelector("#compare-marks")?.textContent).toContain("Рисунок");
+    act(() => root.render(createElement(MarkGallery, { images: mapMarkImages([image], []), title: "Знак" })));
+    expect(host.querySelector("figcaption")?.textContent).toContain("Рисунок · Автор");
+  });
+
   it("оставляет ссылки на датированные клейма и выделяет оба периода в пограничный год", () => {
     const marks = [mark("early", 1864, 1889), mark("late", 1889, 1917), mark("unknown", null, null)];
     act(() => root.render(createElement(MarkTimeline, { marks })));

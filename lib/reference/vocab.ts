@@ -42,6 +42,7 @@ export const MOTIFS: Record<string, string> = {
   beehive: "Улей",
   anchor: "Якорь",
   star: "Звезда",
+  sun: "Солнце",
   lion: "Лев",
   wreath: "Венок",
   cross: "Крест",

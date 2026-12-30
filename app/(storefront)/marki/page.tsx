@@ -74,6 +74,11 @@ export default async function MarksHubPage({ searchParams }: { searchParams: Sea
         <section className="k-result-list" aria-labelledby="results-title">
           <h2 className="sr-only">Найденные марки</h2>
           {results.explanation && <p className="mb-5 text-sm text-muted">Клейма по запросу «{results.explanation}»</p>}
+          {filters.year != null && results.marks.some(m => m.year_from == null || m.year_to == null) && (
+            <p className="max-w-2xl text-sm leading-relaxed text-muted">
+              Для клейм с пометкой «с» или «до» совпадение предварительное. Известна только одна граница периода.
+            </p>
+          )}
           {results.marks.length > 0 ? (
             <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
               {results.marks.map((m) => (

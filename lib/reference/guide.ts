@@ -8,10 +8,15 @@ export function markGuide(path: string | null) {
     : { label: "По описанию", note: "Показаны только известные признаки. Точный вид оттиска не подтверждён." };
 }
 
-export function illustrationLabel(mark: { image_path: string | null; image_source?: string }) {
+/** Хранилище и тип иллюстрации различаются. Музей или Commons может дать и прорисовку. */
+export function isDrawing(source?: string, alt?: string | null) {
+  return source === "book" || /^\s*(прорисовка|рисунок)(?:\s|[.,:·–—-]|$)/iu.test(alt ?? "");
+}
+
+export function illustrationLabel(mark: { image_path: string | null; image_source?: string; image_alt?: string }) {
   const guide = markGuide(mark.image_path);
   if (guide) return guide.label === "Схема клейма" ? "Схема" : guide.label;
-  if (mark.image_source === "book") return "Рисунок";
+  if (isDrawing(mark.image_source, mark.image_alt)) return "Рисунок";
   if (["commons", "museum", "item"].includes(mark.image_source ?? "")) return "Фото";
   return "";
 }

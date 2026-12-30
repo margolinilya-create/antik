@@ -53,6 +53,7 @@ export interface MarkSummary {
   confidence: Confidence;
   image_path: string | null;
   image_source?: string;
+  image_alt?: string;
 }
 
 export interface ClueSummary {
