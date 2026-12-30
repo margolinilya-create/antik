@@ -18,7 +18,7 @@ export function MarkCard({ mark, compact = false }: { mark: MarkSummary; compact
   return (
     <Link
       href={`/marki/${mark.maker_slug}/${mark.slug}`}
-      aria-label={mark.name_ru}
+      aria-label={[mark.name_ru, mark.maker_name_ru, years, illustrationLabel(mark)].filter(Boolean).join(" · ")}
       className={`group relative min-w-0 ${compact ? "flex items-center gap-4" : "block k-card"}`}
     >
       <div
@@ -51,7 +51,7 @@ export function MarkCard({ mark, compact = false }: { mark: MarkSummary; compact
           {mark.name_ru}
         </h3>
         {compact && <p className="mt-1 text-[0.8125rem] leading-5 text-muted [overflow-wrap:anywhere]">
-          {years}{guide && <span className="block text-xs text-accent">{guide.label}</span>}
+          {years}{illustrationLabel(mark) && <span className="block text-xs text-accent">{illustrationLabel(mark)}</span>}
         </p>}
       </div>
     </Link>

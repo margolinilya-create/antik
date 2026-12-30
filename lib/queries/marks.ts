@@ -12,6 +12,7 @@ import { resolveMarkQuery, withoutMarkWord } from "@/lib/knowledge/search";
 import { countMarkFacets, type FacetRow } from "@/lib/reference/facets";
 import { filtersToRpc, type MarkFilters } from "@/lib/reference/filters";
 import { countryByCode } from "@/lib/reference/countries";
+import { hasReviewedHistory, historyMetadata } from "@/lib/seo/history";
 import { isClueIndexable, isMarkIndexable } from "@/lib/seo/reference";
 import type {
   ClueDetail,
@@ -500,7 +501,7 @@ type SitemapMarkRow = {
   status: ReferenceStatus;
   updated_at: string;
   description_ru: string | null;
-  maker: { slug: string; country_code: string | null; reference_updated_at: string | null } | null;
+  maker: { id: string; slug: string; country_code: string | null; reference_updated_at: string | null } | null;
   sources: { source_id: string }[] | null;
   images: { storage_path: string; sort_order: number | null }[] | null;
 };
@@ -522,7 +523,7 @@ export async function getReferenceSitemapEntries(): Promise<ReferenceSitemapEntr
           .from("marks")
           .select(
             "slug, status, updated_at, description_ru, " +
-              "maker:makers!inner(slug, country_code, reference_updated_at), " +
+              "maker:makers!inner(id, slug, country_code, reference_updated_at), " +
               "sources:mark_sources(source_id), images:mark_images(storage_path, sort_order)",
           )
           .order("id")
@@ -541,11 +542,13 @@ export async function getReferenceSitemapEntries(): Promise<ReferenceSitemapEntr
     ),
   ]);
 
+  const histories = new Set<string>();
   const factories = new Map<string, string | null>();
   const countries = new Map<string, string | null>();
   const entries: ReferenceSitemapEntry[] = [];
   for (const m of marks) {
     if (!m.maker) continue;
+    if (hasReviewedHistory(m.maker.id)) histories.add(m.maker.slug);
     const factoryDate = later(factories.get(m.maker.slug) ?? m.maker.reference_updated_at, m.updated_at);
     factories.set(m.maker.slug, factoryDate);
     const country = countryByCode(m.maker.country_code);
@@ -564,6 +567,13 @@ export async function getReferenceSitemapEntries(): Promise<ReferenceSitemapEntr
           .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
           .map((i) => i.storage_path),
       });
+    }
+  }
+  // Запрашиваем только проверенную подборку. Тот же допуск, что у /maker.
+  const reviewed = await Promise.all([...histories].map(slug => getFactoryReference(slug)));
+  for (const factory of reviewed) {
+    if (factory && historyMetadata(factory)) {
+      entries.push({ path: "/maker/" + factory.slug, lastModified: factories.get(factory.slug) ?? null, images: [] });
     }
   }
   for (const [slug, date] of countries) {

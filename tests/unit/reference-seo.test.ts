@@ -1,3 +1,4 @@
+import { historyMetadata } from "@/lib/seo/history";
 import { describe, it, expect, vi } from "vitest";
 
 vi.mock("@/lib/supabase/storage", () => ({
@@ -119,7 +120,15 @@ describe("isMarkIndexable", () => {
 describe("заголовки", () => {
   it("марка: seo_title без бренда или из фактов", () => {
     expect(markTitle({ ...mark, seo_title: "X — RELIQUA" })).toBe("X");
-    expect(markTitle(mark)).toBe("Марка Meissen 1924–1934: Мечи с точкой");
+    expect(markTitle(mark)).toBe("Клеймо Meissen · Мечи с точкой · 1924–1934");
+  });
+
+  it("без числовых дат сохраняет оговорку и не придумывает период", () => {
+    const undated = { ...mark, year_from: null, year_to: null, period_text: "Пример 1945–1949 годов" };
+    expect(markTitle(undated)).toContain("Пример 1945–1949 годов");
+    expect(markDescription(undated)).toContain("Пример 1945–1949 годов");
+    expect(markTitle({ ...undated, period_text: null })).not.toMatch(/годы не установлены|1945/);
+    expect(markTitle({ ...undated, period_text: "после другой марки, годы не установлены" })).toMatch(/после другой марки$/);
   });
 
   it("фабрика, страна, надпись", () => {
@@ -232,5 +241,21 @@ describe("JSON-LD справочника", () => {
       itemListElement: { url: string }[];
     };
     expect(ld.itemListElement[0].url).toBe(`${site.url}/marki/meissen`);
+  });
+});
+
+describe("Индексация проверенных историй", () => {
+  it("допускает только пять проверенных профилей по идентификатору и при наличии материала", () => {
+    const reviewed = ["lfz", "gardner", "kuznetsov", "dulevo", "popov"];
+    for (const [id, key] of Object.entries(BRAND_CONTENT_KEYS)) {
+      const entry = { ...factory, id, slug: "renamed", marks: [mark], sources: [source], reference_body_ru: "История ".repeat(80) };
+      expect(Boolean(historyMetadata(entry))).toBe(reviewed.includes(key));
+      expect(historyMetadata({ ...entry, has_brand_page: false })).toBeUndefined();
+      expect(historyMetadata({ ...entry, sources: [] })).toBeUndefined();
+      expect(historyMetadata({ ...entry, reference_body_ru: "Коротко" })).toBeUndefined();
+      expect(historyMetadata({ ...entry, marks: [] })).toBeUndefined();
+      const other = { ...entry, id: "new", slug: "lfz" };
+      expect(historyMetadata(other)).toBeUndefined();
+    }
   });
 });

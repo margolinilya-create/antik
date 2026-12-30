@@ -13,7 +13,6 @@ import { BrandIdentity } from "@/components/brands/BrandIdentity";
 import { BrandRelated } from "@/components/brands/BrandRelated";
 import { BrandSource } from "@/components/brands/BrandSource";
 import { ItemCard } from "@/components/catalog/ItemCard";
-import { MarkCard } from "@/components/reference/MarkCard";
 import { MarkTimeline } from "@/components/reference/MarkTimeline";
 import { MarkServices } from "@/components/reference/MarkServices";
 import { SourcesList } from "@/components/reference/SourcesList";
@@ -51,11 +50,13 @@ function describe(f: FactoryReference): string {
   if (guide) return truncateMeta(guide.hint);
   const country = countryByCode(f.country_code);
   const plain = (f.reference_body_ru ?? "").replace(/^#+\s.*$/gm, "").replace(/[*_>#[\]()]/g, "");
+  const original = f.name_original?.trim();
+  const secondary = original && !f.name_ru.toLowerCase().includes(original.toLowerCase());
   const lead = [
-    `Марки фарфора ${f.name_ru}${f.name_original ? ` (${f.name_original})` : ""}`,
-    [f.city, country?.name_ru, formatYears(f.active_from, f.active_to)].filter(Boolean).join(", "),
-  ].join(" — ");
-  return truncateMeta(`${lead}. ${plain || "Годы использования марок, надписи, датировка и источники."}`);
+    `${f.name_ru}${secondary ? ` (${original})` : ""}`,
+    [f.city, country?.name_ru, f.active_from || f.active_to ? formatYears(f.active_from, f.active_to) : null].filter(Boolean).join(", "),
+  ].filter(Boolean).join(" — ");
+  return truncateMeta(`${lead}. Клейма, надписи и признаки датировки. ${plain}`);
 }
 
 /** Для примера берём реальное пересечение периодов из опубликованных записей. */
@@ -144,10 +145,6 @@ export default async function FactoryPage({ params }: { params: Params }) {
         <section id="brand-marks" aria-labelledby="brand-marks-title" className="scroll-mt-32 space-y-8">
           <h2 className="sr-only" id="brand-marks-title">Клейма мануфактуры</h2>
           <MarkTimeline marks={f.marks} />
-          <h2>Сравнить клейма</h2>
-          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-4">
-            {f.marks.map((mark) => <MarkCard key={mark.slug} mark={mark} />)}
-          </div>
         </section>
       ) : <p className="text-base leading-relaxed text-muted">Клейма этой мануфактуры ещё не опубликованы.</p>}
 

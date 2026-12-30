@@ -103,6 +103,27 @@ describe("Хронология марок", () => {
     expect(host.querySelectorAll("li[hidden]")).toHaveLength(0);
   });
 
+  it("шкала и сравнение показывают один набор и подписывают вид иллюстрации", () => {
+    const marks = [
+      { ...mark("early", 1750, 1800), image_source: "book", image_path: "marks/early.jpg" },
+      mark("late", 1801, 1910), mark("unknown", null, null),
+    ];
+    act(() => root.render(createElement(MarkTimeline, { marks })));
+    const grid = () => Array.from(host.querySelectorAll("#compare-marks a")).map(a => a.getAttribute("href"));
+    expect(host.querySelector("ol li")?.textContent).toContain("Рисунок");
+    expect(grid()).toHaveLength(3);
+    typeYear("1800");
+    expect(host.querySelectorAll(".k-coincidence")).toHaveLength(1);
+    click('[type="checkbox"]');
+    expect(grid()).toEqual(["/marki/factory/early"]);
+    typeYear("1801");
+    expect(grid()).toEqual(["/marki/factory/late"]);
+    act(() => Array.from(host.querySelectorAll("button")).find(b => b.textContent === "XVIII век")!.click());
+    expect(grid()).toEqual(["/marki/factory/early"]);
+    act(() => Array.from(host.querySelectorAll("button")).find(b => b.textContent === "Все годы")!.click());
+    expect(grid()).toHaveLength(3);
+  });
+
   it("нет ползунка для одного года, нет шкалы без дат", () => {
     act(() => root.render(createElement(MarkTimeline, { marks: [mark("only", 1937, 1937)] })));
     expect(host.querySelector("ol a")?.textContent).toContain("1937");

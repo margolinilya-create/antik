@@ -96,7 +96,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   // Справочник марок: страны, фабрики, индексируемые марки и надписи (отбор — в запросе).
-  const referencePages: MetadataRoute.Sitemap = reference.map((r) => {
+  const referencePages: MetadataRoute.Sitemap = reference.filter(r => {
+    if (!r.path.startsWith("/maker/")) return true;
+    const stat = landings.maker.get(r.path.slice("/maker/".length));
+    return !stat || stat.count < MIN_LANDING_ITEMS;
+  }).map((r) => {
     const images = r.images
       .map((path) => publicImageUrl(path))
       .filter((url): url is string => url !== null)

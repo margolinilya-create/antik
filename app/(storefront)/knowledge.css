@@ -89,7 +89,7 @@
   .k-page .k-nav { justify-content: space-between; min-height: 2.94rem; font-size: .82rem; }
   .k-links, .k-reading > .k-contents { display: none; }
   .k-nav .k-menu, .k-neighbors { display: flex; color: var(--color-muted); gap: .3rem; }
-  .k-neighbors a { width: 2.25rem; justify-content: center; color: var(--color-accent); }
+  .k-neighbors a { width: 2.75rem; justify-content: center; color: var(--color-accent); }
   .k-reading { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 }
 @media (max-width: 51.25rem) {
@@ -172,6 +172,10 @@
 .k-factory-head .k-label { min-height: 1.35rem; padding-right: 14rem; }
 .k-factory-page #brand-marks { margin-top: 1.85rem; }
 .k-centuries { display: flex; align-items: center; justify-content: space-between; border-block: 1px solid var(--color-line); }
+.k-compare-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .9rem; font-weight: 600; color: var(--color-accent); }
+.k-coincidence { display: inline-flex; gap: .35rem; align-items: center; margin-top: .5rem; color: var(--color-accent); font-size: .82rem; font-weight: 650; }
+.k-coincidence svg { flex-shrink: 0; }
+.k-comparison-item:has(.k-coincidence) .k-card > div:first-child { outline: 1px solid var(--color-accent); outline-offset: -1px; }
 .k-centuries div { display: flex; gap: 1.65rem; flex-wrap: wrap; font-size: .9375rem; }
 .k-centuries button { min-height: 3.2rem; cursor: pointer; }
 .k-centuries [aria-pressed=true], .k-tabs [aria-current] { color: var(--color-accent); font-weight: 700; box-shadow: inset 0 -2px currentColor; }
@@ -203,7 +207,7 @@
   .k-motifs h2 { font-size: 1.55rem; }
   .k-motifs nav { padding-block: 1.45rem; }
   .k-motifs a { font-size: .8rem; gap: .4rem; padding-inline: 1px; border: 0; }
-  .k-motifs a span span { font-size: .63rem; }
+  .k-motifs a span span { font-size: .7rem; }
   .k-filters { flex-wrap: wrap; gap: .5rem; }
   .k-fields { grid-template-columns: repeat(2,minmax(0,1fr)); flex-basis: 100%; gap: .5rem; }
   .k-fields :is(input,select) { font-size: .825rem; min-height: 2.8rem; }
@@ -264,8 +268,8 @@
 .k-alpha { position: sticky; z-index: 10; top: 5.25rem; background: white; scroll-margin-top: 6rem; }
 .k-alpha a, .k-tabs a, .k-more summary { min-height: 3.25rem; display: flex; align-items: center; justify-content: center; min-width: 1.65rem; }
 .k-alpha button, .k-more { display: none; }
-.k-alpha a:first-child, .k-index:target h2 { font-weight: 700; color: var(--color-accent); }
-.k-alpha a:first-child, .k-alpha a:hover { box-shadow: inset 0 -2px var(--color-accent); }
+.k-alpha a[aria-current], .k-index:target h2 { font-weight: 700; color: var(--color-accent); }
+.k-alpha a[aria-current], .k-alpha a:hover { box-shadow: inset 0 -2px var(--color-accent); }
 .k-tabs + .k-alpha { border-top: 0; }
 .k-tabs { font-size: .91rem; }
 .k-directory { margin-top: 2.5rem; grid-template-columns: minmax(0,1fr) 26.5%; align-items: start; }
@@ -383,8 +387,19 @@
   .k-page .k-tabs { column-gap: 1.25rem; }
   .k-alpha a, .k-tabs a { min-height: 2.8rem; }
   .k-alpha button, .k-more { display: flex; order: 2; margin-left: auto; min-height: 2.8rem; align-items: center; gap: .25rem; color: var(--color-accent); font-size: .77rem; }
-  .k-alpha[data-expanded=true] { position: static; }
-  .k-alpha[data-expanded=false] a:nth-of-type(n+7), .k-tabs:has(details:not([open])) a:nth-of-type(n+3):not([aria-current]) { display: none; }
+  .k-page .k-alpha { gap: 0; align-items: center; }
+  .k-page .k-alpha a { min-width: 2.75rem; }
+  .k-alpha[data-expanded=true] { max-height: 55svh; overflow-y: auto; box-shadow: 0 8px 14px #2c191509; }
+  .k-alpha[data-expanded=false] a:nth-of-type(n+5):not([aria-current]),
+  .k-alpha[data-expanded=false]:has(a[aria-current]:nth-of-type(n+5)) a:nth-of-type(4) { display: none; }
+  .k-page .k-search input[type=search], .k-fields input, .k-fields select, .k-page .k-country-select { font-size: 1rem; }
+  .k-page .k-entries a, .k-page .k-search-body nav a { min-height: 2.75rem; }
+  .k-page .k-entries article > div a { margin-top: 0; }
+  .k-page .k-facts summary, .k-page .k-facts dd > a { display: flex; align-items: center; gap: .3rem; min-height: 2.75rem; margin-block: -.65rem; }
+  .k-page .k-facts details[open] summary { margin-bottom: .2rem; }
+  .k-facts summary svg { flex: none; }
+  .k-nav .k-menu, .k-neighbors { flex-shrink: 0; }
+  .k-tabs:has(details:not([open])) a:nth-of-type(n+3):not([aria-current]) { display: none; }
   .k-tabs:has(details:not([open])):has(a[aria-current]:nth-of-type(n+3)) a:nth-of-type(2) { display: none; }
   .k-more summary { min-height: 2.8rem; }
   .k-brands-page .k-search input::placeholder { color: transparent; }
@@ -412,5 +427,5 @@
 @media (width < 23rem) {
   .k-brands-page .k-search input:placeholder-shown + span { font-size: .8rem; }
   .k-rubrics > div > a:nth-child(n+3) { display: none; }
-  .k-alpha a { min-width: 1.44rem; }
+  .k-page .k-nav { gap: .4rem; }
 }

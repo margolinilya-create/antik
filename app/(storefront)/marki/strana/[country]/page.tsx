@@ -3,7 +3,11 @@ import { FactorySample } from "@/components/reference/FactorySample";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { listReferenceFactories } from "@/lib/queries/marks";
+import { articlesForMark } from "@/lib/queries/knowledge";
+import { MarkCard } from "@/components/reference/MarkCard";
+import { ReadingLinks } from "@/components/knowledge/ReadingLinks";
+import { truncateMeta } from "@/lib/seo/item-meta";
+import { getFactoryReference, listReferenceFactories } from "@/lib/queries/marks";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -37,10 +41,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!data) return { title: "Страна не найдена", robots: { index: false, follow: false } };
   const { country, factories } = data;
   const names = factories.slice(0, 5).map((f) => f.name_ru).join(", ");
+  const single = factories.length === 1 ? factories[0] : null;
+  const period = single && (single.active_from || single.active_to)
+    ? " (" + formatYears(single.active_from, single.active_to) + ")" : "";
   return pageMeta({
     path: `/marki/strana/${country.slug}`,
     title: countryTitle(country),
-    description: `Марки и клейма ${country.adjective_gen} фарфора: ${names}. Годы использования марок, надписи и признаки датировки с источниками.`,
+    description: truncateMeta(`Клейма ${country.adjective_gen} фарфора. ${names}${period}. Сравните рисунок знака и надписи с примерами, проверьте датировку по источникам.`),
   });
 }
 
@@ -49,6 +56,8 @@ export default async function CountryPage({ params }: { params: Params }) {
   if (!data) notFound();
   const { country, factories } = data;
 
+  const single = factories.length === 1 ? await getFactoryReference(factories[0].slug) : null;
+  const posts = single?.marks.length === 1 ? await articlesForMark(single.slug + "/" + single.marks[0].slug) : [];
   return (
     <div className="k-page k-country-page">
       <JsonLd
@@ -84,6 +93,15 @@ export default async function CountryPage({ params }: { params: Params }) {
           </Link>
         ))}
       </section>
+      {!!single?.marks.length && (
+        <section>
+          <h2>Клейма фабрики</h2>
+          <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+            {single.marks.map(mark => <MarkCard key={mark.slug} mark={mark} />)}
+          </div>
+        </section>
+      )}
+      <ReadingLinks posts={posts} />
     </div>
   );
 }

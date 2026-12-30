@@ -3,6 +3,8 @@ import { BrandImage } from "@/components/brands/BrandImage";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
+import { hasReviewedHistory, historyMetadata } from "@/lib/seo/history";
+import { pageMeta } from "@/lib/seo/meta";
 import { getMakerBySlug, getBrandSlugs } from "@/lib/queries/makers";
 import { getLandingItems } from "@/lib/queries/items";
 import { getFactoryReference } from "@/lib/queries/marks";
@@ -43,6 +45,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!maker) return { title: "Бренд не найден", robots: { index: false, follow: false } };
   if (!maker.show_in_store) await leaveStore(slug);
   const { total } = await getLandingItems("maker", slug);
+  if (!total && hasReviewedHistory(maker.id)) {
+    const history = historyMetadata(await getFactoryReference(slug));
+    if (history) return pageMeta({ path: "/maker/" + slug, ...history });
+  }
   return landingMetadata("maker", slug, maker, total);
 }
 

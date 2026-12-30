@@ -23,7 +23,7 @@ type Props = {
 };
 
 // Только для перехода в этой вкладке. Прямая ссылка всегда открывает обычную навигацию.
-let origin: (Destination & { target: string }) | undefined;
+let origin: (Destination & { target: string; depth: number }) | undefined;
 
 export function KnowledgeNav({ active, back, children }: Props) {
   const path = usePathname();
@@ -38,11 +38,14 @@ export function KnowledgeNav({ active, back, children }: Props) {
       if (!link || link.origin !== location.origin || !link.closest(".k-page") || link.closest(".k-nav")) return;
       const isResults = path === "/marki" && location.search;
       const index = sections.find(([, url]) => url === path);
-      if ((!isResults && !index && path !== "/search") || link.pathname === path) return;
+      const timeline = !!link.closest("#brand-marks") && link.pathname.startsWith(path + "/");
+      const country = path.startsWith("/marki/strana/");
+      if ((!timeline && !country && !index && path !== "/search") || link.pathname === path || link.target === "_blank") return;
       origin = {
         href: path + location.search + location.hash,
         target: link.pathname,
-        label: isResults ? "К результатам" : index?.[2] ?? "К поиску",
+        depth: history.length,
+        label: timeline ? "К клеймам" : country ? "К фабрикам" : isResults ? "К результатам" : index?.[2] ?? "К поиску",
       };
     }
     document.addEventListener("click", remember, true);
@@ -51,7 +54,14 @@ export function KnowledgeNav({ active, back, children }: Props) {
 
   return (
     <nav aria-label="Разделы для коллекционера" className="k-nav">
-      <Link href={parent.href} className="k-back"><ArrowLeft size={17} aria-hidden />{parent.label}</Link>
+      <Link href={parent.href} className="k-back" onNavigate={event => {
+        // Возвращаем именно запись списка вместе с позицией, годом и фильтрами.
+        // У прямой ссылки и после переходов по оглавлению остаётся обычный href.
+        if (from && from.target === location.pathname && history.length === from.depth + 1) {
+          event.preventDefault();
+          history.back();
+        }
+      }}><ArrowLeft size={17} aria-hidden />{parent.label}</Link>
       {children || (
         <button popoverTarget="collector-links" className="k-menu">
           Все разделы <ChevronDown size={16} aria-hidden />

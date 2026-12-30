@@ -1,3 +1,4 @@
+import { markLabel } from "./mark-labels";
 import { truncateMeta } from "@/lib/seo/item-meta";
 import { stripBrand } from "@/lib/seo/title";
 import { formatYears } from "@/lib/reference/years";
@@ -27,22 +28,29 @@ export function isClueIndexable(c: Pick<ClueDetail, "explanation_ru" | "sources"
   return (c.explanation_ru?.trim().length ?? 0) >= MIN_DESCRIPTION_CHARS && c.sources.length > 0;
 }
 
-const years = (m: Pick<MarkDetail, "year_from" | "year_to" | "is_approximate">) =>
-  formatYears(m.year_from, m.year_to, { approximate: m.is_approximate });
+type MarkTitleData = Pick<MarkDetail, "name_ru" | "maker_name_ru" | "seo_title" | "year_from" | "year_to" | "is_approximate" | "period_text">;
 
-export function markTitle(
-  m: Pick<MarkDetail, "seo_title" | "maker_name_ru" | "name_ru" | "year_from" | "year_to" | "is_approximate">,
-): string {
+// Словесные границы не переводим в точные годы. Дата примера относится только к нему.
+function period(m: MarkTitleData) {
+  if (m.year_from != null || m.year_to != null) {
+    return formatYears(m.year_from, m.year_to, { approximate: m.is_approximate });
+  }
+  return (m.period_text ?? "").trim().replace(/(?:^|,\s*)(?:годы не установлены|не датирована)$/iu, "");
+}
+
+export function markTitle(m: MarkTitleData): string {
   const own = m.seo_title?.trim();
   if (own) return stripBrand(own);
-  return `Марка ${m.maker_name_ru} ${years(m)}: ${m.name_ru}`;
+  const title = [markLabel(m.maker_name_ru, m.name_ru), period(m)].filter(Boolean).join(" · ");
+  return title.length <= 83 && !/клеймо/iu.test(title) ? "Клеймо " + title : title;
 }
 
 export function markDescription(m: MarkDetail): string {
   const own = m.seo_description?.trim();
   if (own) return truncateMeta(own);
-  const parts = [`${m.name_ru} — марка ${m.maker_name_ru}, ${years(m)}.`];
-  if (m.inscription_text) parts.push(`Надпись «${m.inscription_text}».`);
+  const date = period(m);
+  const parts = [`${m.name_ru} — ${m.maker_name_ru}${date ? ", " + date : ""}.`];
+  if (m.inscription_text && !m.name_ru.includes(m.inscription_text)) parts.push(`Надпись «${m.inscription_text}».`);
   const look = [
     m.mark_type ? MARK_TYPES[m.mark_type] : null,
     ...m.colors.filter((c) => Object.hasOwn(COLORS, c)).map((c) => COLORS[c].ru),
