@@ -80,8 +80,8 @@ test("journal article title carries the brand exactly once", async ({ page }) =>
 
 test("brands index includes storefront brands and reference factories without duplicates", async ({ page }) => {
   await page.goto("/brands");
-  await expect(page.getByRole("heading", { name: "Бренды и мануфактуры", exact: true })).toBeVisible();
-  const links = await page.locator('a[href^="/maker/"]').count();
+  await expect(page.getByRole("heading", { name: "Мануфактуры и мастера", exact: true })).toBeVisible();
+  const links = await page.locator('main article a[href^="/maker/"]').count();
   expect(links).toBe(20);
   await expect(page.locator('main a[href="/marki/kpm"]')).toBeVisible();
   await expect(page.locator('main a[href="/maker/meissen"]')).toHaveCount(1);
@@ -144,8 +144,8 @@ test("определитель марок очищает все поля до и
   await form.getByRole("button", { name: "Сбросить" }).click();
   await expectEmpty();
   await fill();
-  await form.getByRole("button", { name: "Найти марку" }).click();
-  await expect(page.getByRole("heading", { name: "Найденные марки" })).toBeVisible();
+  await form.getByRole("button", { name: "Показать клейма" }).click();
+  await expect(page.getByRole("heading", { name: /Корона/, level: 1 })).toBeVisible();
   expect(Object.fromEntries(new URL(page.url()).searchParams))
     .toMatchObject({ q: "Bavaria", ...options, year: "1900" });
   await form.getByRole("link", { name: "Сбросить" }).click();

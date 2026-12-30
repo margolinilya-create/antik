@@ -39,11 +39,12 @@ function Ticks({ span, select }: { span: Span; select: (year: number) => void })
   ));
 }
 
-type Selection = { year: number | null; onlyMatches: boolean };
+type Selection = { century?: number; year: number | null; onlyMatches: boolean };
 const allYears: Selection = { year: null, onlyMatches: false };
 
 function previousSelection(maker: string, span: Span): Selection {
   const saved = window.history.state?.reliquaTimeline;
+  if (saved?.maker === maker && Number.isInteger(saved.century)) return { ...allYears, century: saved.century };
   if (saved?.maker !== maker || !Number.isInteger(saved.year) || saved.year < span.min || saved.year > span.max) {
     return allYears;
   }
@@ -56,13 +57,13 @@ export function TimelineChart({ maker, rows, span, hasUndated }: Props) {
   const mounted = useMounted();
   const [selection, setSelection] = useState<Selection | null>(null);
   const [draft, setDraft] = useState<string | null>(null);
-  const { year, onlyMatches } = selection ?? (mounted ? previousSelection(maker, span) : allYears);
+  const { year, onlyMatches, century } = selection ?? (mounted ? previousSelection(maker, span) : allYears);
   // Запоминаем выбор в текущей записи истории только при переходе из строки.
   // Возврат через «Назад» восстановит фильтр, у прямой ссылки будет полная шкала.
   const remember = () => {
     const state = window.history.state;
-    if (year === null && !state?.reliquaTimeline) return;
-    const reliquaTimeline = year === null ? null : { maker, year, onlyMatches };
+    if (year === null && !century && !state?.reliquaTimeline) return;
+    const reliquaTimeline = century ? { maker, century } : year === null ? null : { maker, year, onlyMatches };
     window.history.replaceState({ ...state, reliquaTimeline }, "");
   };
   const select = (value: number | null) => {
@@ -73,18 +74,31 @@ export function TimelineChart({ maker, rows, span, hasUndated }: Props) {
     if (year === null) select(delta < 0 ? span.max : span.min);
     else select(Math.min(span.max, Math.max(span.min, year + delta)));
   };
-  const matches = (row: Row) => year === null || isActiveInYear(row.from, row.to, year);
+  // XVIII век — 1701–1800. Границы интервала включительны.
+  const overlaps = (row: Row, end: number) => (row.from ?? span.min) <= end && (row.to ?? span.max) > end - 100;
+  const centuries = ["XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"]
+    .map((label, i) => ({ label, end: (15 + i) * 100 }))
+    .filter(c => rows.some(row => overlaps(row, c.end)));
+  const matches = (row: Row) => century ? overlaps(row, century) : year === null || isActiveInYear(row.from, row.to, year);
   const count = rows.filter(matches).length;
   const ticks = yearTicks(span, 8);
   const invalid = draft !== null && draft.length === 4 && (+draft < span.min || +draft > span.max);
   const multiple = span.min !== span.max;
 
   return (
-    <figure className="border border-line bg-surface px-4 sm:px-6" aria-label="Хронология марок">
-      <figcaption className="flex flex-wrap items-baseline justify-between gap-2 pt-5">
-        <span className="eyebrow">Хронология марок</span>
+    <figure aria-label="Хронология марок">
+      <figcaption className="k-centuries">
+        <div>
+          <button type="button" onClick={() => select(null)} aria-pressed={!century && year === null}>Все годы</button>
+          {centuries.length > 1 && centuries.map(c => (
+            <button type="button" key={c.end} aria-pressed={century === c.end}
+              onClick={() => { setDraft(null); setSelection({ ...allYears, century: c.end }); }}>
+              {c.label} век
+            </button>
+          ))}
+        </div>
         <span role="status" className="text-sm tabular-nums text-muted">
-          {year === null ? `На шкале — ${rows.length}` : `${year} год · ${count} из ${rows.length}`}
+          {year === null ? 'Клейм ' + count : `${year} год · ${count} из ${rows.length}`}
         </span>
       </figcaption>
       {multiple && (
@@ -122,16 +136,12 @@ export function TimelineChart({ maker, rows, span, hasUndated }: Props) {
                 <button type="button" aria-label="На год позже" disabled={year === span.max}
                   onClick={() => changeYear(1)} className={styles.step}><Plus size={16} /></button>
               </div>
-              <button type="button" onClick={() => select(null)} disabled={year === null && draft === null}
-                className="min-h-11 cursor-pointer text-sm text-accent underline underline-offset-4 disabled:cursor-default disabled:text-muted disabled:no-underline">
-                Все годы
-              </button>
             </div>
             <div className="flex min-h-9 items-center text-xs text-muted">
               {invalid ? (
                 <span role="alert">Укажите год от {span.min} до {span.max}</span>
               ) : year === null ? (
-                "Введите год или передвиньте ползунок"
+                "Выберите год для проверки"
               ) : count === 0 && !onlyMatches ? (
                 "За этот год клейм в справочнике нет"
               ) : (
@@ -171,25 +181,25 @@ export function TimelineChart({ maker, rows, span, hasUndated }: Props) {
           const { openStart, openEnd, leftPct, widthPct } = row.bar;
           const selected = year !== null && active;
           return (
-            <li key={row.href} hidden={onlyMatches && !active}>
+            <li key={row.href} hidden={!!(century || onlyMatches) && !active}>
               <Link href={row.href} prefetch={false} onNavigate={remember} className={styles.row} data-match={selected || undefined}>
                 <span className="flex min-w-0 items-center gap-3">
                   {row.image && (
-                    <Image src={row.image} alt="" width={56} height={56} sizes="56px" className="size-14 shrink-0 bg-white object-contain" />
+                    <Image src={row.image} alt="" width={80} height={80} sizes="80px" className="size-[72px] sm:size-20 shrink-0 bg-white object-contain" />
                   )}
                   <span className="min-w-0 flex-1 text-sm leading-5 [overflow-wrap:anywhere]">
                     <span className="mb-0.5 flex items-center gap-2 text-sm font-semibold tabular-nums text-accent">
                       {row.years}
                       {selected && <><Check size={16} /><span className="sr-only">Включает {year} год</span></>}
                     </span>
-                    {row.name}
+                    <span className="k-display text-lg sm:text-[22px]">{row.name}</span>
                   </span>
                   <ChevronRight className="shrink-0 text-muted" size={16} />
                 </span>
                 {multiple && (
                   <span className={styles.track} aria-hidden="true">
                     {ticks.map((tick) => <span key={tick} className={styles.gridLine} style={{ left: yearPosition(span, tick) }} />)}
-                    <span className="relative block h-2.5 w-full bg-elevated">
+                    <span className="relative block h-2.5 w-full">
                       <span
                         className={widthPct === 0 ? styles.point : styles.bar}
                         style={{

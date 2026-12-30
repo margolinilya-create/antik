@@ -142,6 +142,7 @@ export function toMarkSummary(input: unknown): MarkSummary | null {
     confidence: CONFIDENCES.includes(r.confidence as MarkSummary["confidence"])
       ? (r.confidence as MarkSummary["confidence"])
       : "low",
+    ...(firstImage?.source ? { image_source: String(firstImage.source) } : {}),
     image_path: firstImage ? str(firstImage.storage_path) : str(r.image_path),
   };
 }

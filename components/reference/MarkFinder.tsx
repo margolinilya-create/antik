@@ -1,91 +1,74 @@
 import Link from "next/link";
+import { ArrowRight, Search, SlidersHorizontal, X } from "lucide-react";
 import type { FacetCounts } from "@/lib/reference/facets";
 import { COUNTRIES } from "@/lib/reference/countries";
 import { COLORS, MARK_TYPES, MOTIFS } from "@/lib/reference/vocab";
 import { filtersToQuery, type MarkFilters } from "@/lib/reference/filters";
+import { MotifLinks } from "./MotifLinks";
 
-const field =
-  "mt-1 min-h-11 w-full min-w-0 border border-line bg-surface px-3 py-2 text-base text-ink focus:border-accent";
+type Props = { filters: MarkFilters; counts: FacetCounts; total?: number; results?: boolean };
 
-/** Определитель: обычная GET-форма на /marki — работает без JS, адрес выдачи можно сохранить. */
-export function MarkFinder({ filters, counts }: { filters: MarkFilters; counts: FacetCounts }) {
-  // Старый адрес с пустым фильтром должен показывать, что именно выбрано.
-  function option(field: keyof FacetCounts, key: string, label: string) {
-    const count = counts[field].get(key) ?? 0;
-    if (!count && filters[field] !== key) return null;
-    return <option key={key} value={key}>{label} ({count})</option>;
+export function MarkFinder({ filters, counts, total = 0, results = false }: Props) {
+  function field(name: keyof FacetCounts, title: string, values: [string, string][]) {
+    return (
+      <select aria-label={title} name={name} defaultValue={filters[name] ?? ""}>
+        <option value="">{title}</option>
+        {values.map(([value, label]) => {
+          const count = counts[name].get(value) ?? 0;
+          if (!count && filters[name] !== value) return null;
+          return <option key={value} value={value}>{label} ({count})</option>;
+        })}
+      </select>
+    );
   }
-
-  // При смене URL React иначе оставляет предыдущий выбор в неконтролируемых select.
   const query = filtersToQuery(filters);
   return (
-    <form key={query} action="/marki#results" method="get" role="search" aria-label="Определитель марок" className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+    <form key={query} action="/marki#results" method="get" role="search" aria-label="Определитель марок"
+      className={results ? "k-finder k-results" : "k-finder"}>
       {filters.maker && <input type="hidden" name="maker" value={filters.maker} />}
-      <label className="col-span-2 min-w-0 text-sm text-muted lg:col-span-3">
-        Надпись, фабрика или описание марки
-        <input
-          type="search"
-          name="q"
-          defaultValue={filters.q ?? ""}
-          maxLength={100}
-          placeholder="Например: Kuznetsov, Bavaria, мечи"
-          className={field}
-        />
-      </label>
-      {query && <p className="col-span-2 text-xs text-muted lg:col-span-3">В скобках указано число клейм во всём справочнике.</p>}
-      <label className="flex min-w-0 flex-col justify-end text-sm text-muted">
-        Страна
-        <select name="country" defaultValue={filters.country ?? ""} className={field}>
-          <option value="">Любая</option>
-          {COUNTRIES.map(c => option("country", c.slug, c.name_ru))}
-        </select>
-      </label>
-      <label className="flex min-w-0 flex-col justify-end text-sm text-muted">
-        Цвет марки
-        <select name="color" defaultValue={filters.color ?? ""} className={field}>
-          <option value="">Любой</option>
-          {Object.entries(COLORS).map(([k, v]) => option("color", k, v.ru))}
-        </select>
-      </label>
-      <label className="flex min-w-0 flex-col justify-end text-sm text-muted">
-        Что изображено
-        <select name="motif" defaultValue={filters.motif ?? ""} className={field}>
-          <option value="">Что угодно</option>
-          {Object.entries(MOTIFS).map(([k, v]) => option("motif", k, v))}
-        </select>
-      </label>
-      <label className="flex min-w-0 flex-col justify-end text-sm text-muted">
-        Как нанесена
-        <select name="type" defaultValue={filters.type ?? ""} className={field}>
-          <option value="">Любой способ</option>
-          {Object.entries(MARK_TYPES).map(([k, v]) => option("type", k, v))}
-        </select>
-      </label>
-      <label className="flex min-w-0 flex-col justify-end text-sm text-muted">
-        Год (если известен примерно)
-        <input
-          type="number"
-          name="year"
-          inputMode="numeric"
-          min={1500}
-          max={2100}
-          defaultValue={filters.year ?? ""}
-          className={field}
-        />
-      </label>
-      <div className="col-span-2 flex flex-wrap items-end gap-x-4 lg:col-span-1">
-        <button
-          type="submit"
-          className="min-h-11 bg-accent px-4 py-2.5 text-sm text-bg transition-colors hover:bg-ink"
-        >
-          Найти марку
-        </button>
-        {query ? (
-          <Link href="/marki" className="inline-flex min-h-11 items-center text-sm text-muted link-underline">Сбросить</Link>
-        ) : (
-          <button type="reset" className="inline-flex min-h-11 items-center text-sm text-muted link-underline">Сбросить</button>
-        )}
+      <input type="hidden" name="all" value="1" />
+      <div className="k-intro">
+        <div>
+          {results ? <Link className="k-return" href="/marki">← Определитель клейм</Link> :
+            <p className="k-label">Справочник · Клейм {total}</p>}
+          <h1 id="results-title">
+            {filters.motif ? MOTIFS[filters.motif] : "Клейма фарфора"}
+            {results && <sup className="k-count">{total}</sup>}
+          </h1>
+        </div>
+        <div>
+          <div className="k-search">
+            <Search size={19} aria-hidden />
+            <input type="search" aria-label="Надпись, фабрика или описание марки" name="q" defaultValue={filters.q ?? ""}
+              maxLength={100} placeholder="Фабрика или надпись" />
+            <button type="submit">Найти</button>
+          </div>
+          {!results && <p className="mt-2 text-sm text-muted">Например, <Link className="underline" href="/marki?q=Meissen">Meissen</Link>, <Link className="underline" href="/marki?q=ЛФЗ">ЛФЗ</Link> или <Link className="underline" href="/marki?q=KPM">KPM</Link></p>}
+        </div>
       </div>
+      {!results && counts.motif.size > 0 && (
+        <div className="k-motifs">
+          <h2>Что на клейме?</h2>
+          <MotifLinks counts={counts.motif} />
+        </div>
+      )}
+      <div className="k-filters">
+        {results && <details className="k-toggle">
+          <summary><SlidersHorizontal size={16} aria-hidden /> Фильтры</summary>
+        </details>}
+        <div className="k-fields">
+          {field("country", "Страна", COUNTRIES.map(c => [c.slug, c.name_ru]))}
+          {field("color", "Цвет", Object.entries(COLORS).map(([k, v]) => [k, v.ru]))}
+          {field("type", "Нанесение", Object.entries(MARK_TYPES))}
+          {field("motif", "Рисунок", Object.entries(MOTIFS))}
+          <input type="number" aria-label="Год" placeholder="Год" name="year" inputMode="numeric"
+            min={1500} max={2100} defaultValue={filters.year ?? ""} />
+          <button type="submit" className="gallery-primary">{results ? "Применить" : "Показать клейма"} <ArrowRight size={18} aria-hidden /></button>
+        </div>
+        {results ? <Link href="/marki" className="k-reset">Сбросить <X size={15} aria-hidden /></Link> :
+          <button type="reset" className="k-reset">Сбросить</button>}
+      </div>
+      {results && <p className="k-hint">Числа в фильтрах указаны для всего справочника.</p>}
     </form>
   );
 }

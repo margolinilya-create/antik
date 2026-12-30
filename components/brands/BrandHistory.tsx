@@ -7,9 +7,11 @@ import { BrandSource } from "./BrandSource";
 
 export function BrandHistory({
   body,
+  exampleInHeader = false,
   editorial,
   marks = [],
 }: {
+  exampleInHeader?: boolean;
   body?: string | null;
   editorial?: BrandEditorial | null;
   marks?: MarkSummary[];
@@ -46,7 +48,8 @@ export function BrandHistory({
           <div className="max-w-3xl py-5"><RichText text={text} /></div>
         </details>
       ) : <div className="max-w-3xl"><RichText text={text} /></div>)}
-      {example && (
+      {example && exampleInHeader && <p className="max-w-3xl leading-relaxed">{example.description}</p>}
+      {example && !exampleInHeader && (
         <div className="grid items-start gap-7 border-t border-line pt-8 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] md:gap-10">
           <BrandImage image={example} title={example.title} kindLabel="Музейная иллюстрация" mediaClassName="min-h-52" />
           <div className="max-w-2xl">

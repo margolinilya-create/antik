@@ -27,7 +27,7 @@ async function canonicalOf(page: Page): Promise<string | null> {
 test("/slovar — 200, H1, canonical на себя, индексируется", async ({ page }) => {
   const res = await page.goto("/slovar");
   expect(res?.status()).toBe(200);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Словарь фарфора");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Словарь коллекционера");
   expect(new URL((await canonicalOf(page)) ?? "", "http://x").pathname).toBe("/slovar");
   expect((await robotsOf(page)).some((c) => c.includes("noindex"))).toBe(false);
   await expect(page.getByRole("search", { name: "Поиск по словарю" })).toBeVisible();

@@ -7,3 +7,11 @@ export function markGuide(path: string | null) {
     ? { label: "Схема клейма", note: "Показано расположение основных деталей. Цвет и пропорции условны." }
     : { label: "По описанию", note: "Показаны только известные признаки. Точный вид оттиска не подтверждён." };
 }
+
+export function illustrationLabel(mark: { image_path: string | null; image_source?: string }) {
+  const guide = markGuide(mark.image_path);
+  if (guide) return guide.label === "Схема клейма" ? "Схема" : guide.label;
+  if (mark.image_source === "book") return "Рисунок";
+  if (["commons", "museum", "item"].includes(mark.image_source ?? "")) return "Фото";
+  return "";
+}

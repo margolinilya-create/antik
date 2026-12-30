@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getDatingClue, getMarkFacets, listReferenceFactories, searchMarks } from "@/lib/queries/marks";
 import { MarkCard } from "@/components/reference/MarkCard";
-import { MotifLinks } from "@/components/reference/MotifLinks";
+import { FactorySample } from "@/components/reference/FactorySample";
+import { ArrowRight } from "lucide-react";
 import { MarkFinder } from "@/components/reference/MarkFinder";
 import { MarkServices } from "@/components/reference/MarkServices";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
 import { pageMeta } from "@/lib/seo/meta";
 import { countryByCode } from "@/lib/reference/countries";
-import { formatYears } from "@/lib/reference/years";
 import {
   filtersToQuery,
   hasActiveFilters,
@@ -26,8 +26,9 @@ const DESCRIPTION =
 
 /** Выдача определителя (любой фильтр или страница > 1) — noindex, follow без canonical (§8). */
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
-  const filters = parseMarkFilters(await searchParams);
-  if (hasActiveFilters(filters)) {
+  const params = await searchParams;
+  const filters = parseMarkFilters(params);
+  if (hasActiveFilters(filters) || params.all === "1") {
     return pageMeta({ path: null, title: TITLE, description: DESCRIPTION, robots: { index: false, follow: true } });
   }
   return pageMeta({ path: "/marki", title: TITLE, description: DESCRIPTION });
@@ -45,50 +46,33 @@ function groupByCountry(factories: FactorySummary[]) {
 }
 
 export default async function MarksHubPage({ searchParams }: { searchParams: SearchParams }) {
-  const filters = parseMarkFilters(await searchParams);
-  const active = hasActiveFilters(filters);
+  const params = await searchParams;
+  const filters = parseMarkFilters(params);
+  const active = hasActiveFilters(filters) || params.all === "1";
   const [factories, results, facets, sovietClue] = await Promise.all([
     active ? Promise.resolve([]) : listReferenceFactories(),
     active ? searchMarks(filters) : { marks: [], total: 0, explanation: undefined },
     getMarkFacets(),
     filters.country === "sssr" ? getDatingClue("made-in-ussr") : null,
   ]);
+  const total = active ? results.total : factories.reduce((n, f) => n + f.mark_count, 0);
+  const resultsHref = (page: number) => "/marki" + (filtersToQuery(filters, { page }) || "?all=1") + "#results";
   const pages = Math.max(1, Math.ceil(results.total / PAGE_SIZE));
 
   return (
-    <div className="space-y-7 sm:space-y-10">
-      <div className="space-y-3">
-        <Breadcrumbs
+    <div className="k-page k-finder-page scroll-mt-24" id="results">
+      <Breadcrumbs structuredOnly
           crumbs={[
             { name: "Главная", url: "/" },
             { name: "Коллекционеру", url: "/collectors" },
             { name: "Клейма", url: "/marki" },
           ]}
         />
-        <KnowledgeNav active="marks" />
-      </div>
-
-      <header className="max-w-3xl">
-        <h1 className="font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
-          Справочник марок фарфора
-        </h1>
-        <Link href="/marki/priznaki" className="gallery-text-link mt-3">Датирующие надписи →</Link>
-      </header>
-
-      <section aria-labelledby="finder-title">
-        <h2 id="finder-title" className="sr-only">Определитель</h2>
-        <MarkFinder filters={filters} counts={facets} />
-        {!active && <div className="mt-7"><MotifLinks counts={facets.motif} /></div>}
-      </section>
-
+      <KnowledgeNav active="marks" back={active ? { href: "/marki", label: "Определитель" } : undefined} />
+      <MarkFinder filters={filters} counts={facets} results={active} total={total} />
       {active ? (
-        <section id="results" className="scroll-mt-28" aria-labelledby="results-title">
-          <div className="mb-8 flex items-end justify-between border-b border-line pb-4">
-            <h2 id="results-title" className="text-2xl font-light tracking-tight">
-              Найденные марки
-            </h2>
-            <span className="eyebrow">{results.total}</span>
-          </div>
+        <section className="k-result-list" aria-labelledby="results-title">
+          <h2 className="sr-only">Найденные марки</h2>
           {results.explanation && <p className="mb-5 text-sm text-muted">Клейма по запросу «{results.explanation}»</p>}
           {results.marks.length > 0 ? (
             <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
@@ -100,7 +84,7 @@ export default async function MarksHubPage({ searchParams }: { searchParams: Sea
             <div className="space-y-3 border border-dashed border-line px-4 py-8 text-center text-sm text-muted">
               <p>{results.total ? "На этой странице больше нет клейм." : "По выбранным признакам клейм не найдено."}</p>
               {sovietClue && <Link href={`/marki/priznaki/${sovietClue.slug}`} className="gallery-text-link">Как датировать надпись Made in USSR →</Link>}
-              <p><Link className="gallery-text-link" href={results.total ? "/marki" + filtersToQuery(filters, { page: 1 }) + "#results" : "/marki"}>
+              <p><Link className="gallery-text-link" href={results.total ? resultsHref(1) : "/marki"}>
                 {results.total ? "К первой странице" : "Сбросить условия поиска"}
               </Link></p>
             </div>
@@ -108,7 +92,7 @@ export default async function MarksHubPage({ searchParams }: { searchParams: Sea
           {pages > 1 && (
             <nav aria-label="Страницы выдачи" className="mt-10 flex justify-between text-sm">
               {filters.page > 1 ? (
-                <Link href={`/marki${filtersToQuery(filters, { page: filters.page - 1 })}#results`} className="link-underline">
+                <Link href={resultsHref(filters.page - 1)} className="link-underline">
                   ← Назад
                 </Link>
               ) : (
@@ -118,7 +102,7 @@ export default async function MarksHubPage({ searchParams }: { searchParams: Sea
                 {filters.page} из {pages}
               </span>
               {filters.page < pages ? (
-                <Link href={`/marki${filtersToQuery(filters, { page: filters.page + 1 })}#results`} className="link-underline">
+                <Link href={resultsHref(filters.page + 1)} className="link-underline">
                   Дальше →
                 </Link>
               ) : (
@@ -128,36 +112,32 @@ export default async function MarksHubPage({ searchParams }: { searchParams: Sea
           )}
         </section>
       ) : factories.length > 0 ? (
-        <section aria-labelledby="countries-title" className="space-y-7 sm:space-y-10">
-          <h2 id="countries-title" className="sr-only">
-            Фабрики по странам
-          </h2>
-          {groupByCountry(factories).map(({ country, slug, list }) => (
-            <div key={slug || "other"}>
-              <h3 className="border-b border-line pb-3 font-display text-2xl font-medium">
-                {country ? (
-                  <Link href={`/marki/strana/${country.slug}`} className="inline-flex min-h-11 items-center hover:text-accent">
-                    {country.name_ru}
-                  </Link>
-                ) : (
-                  "Другие страны"
-                )}
-              </h3>
-              <ul className="mt-4 grid gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
-                {list.map((f) => (
-                  <li key={f.slug}>
-                    <Link href={`/marki/${f.slug}`} className="inline-flex min-h-11 items-center text-ink hover:text-accent">
-                      {f.name_ru}
-                    </Link>
-                    <span className="ml-2 text-sm text-faint">
-                      {[f.active_from || f.active_to ? formatYears(f.active_from, f.active_to) : null, f.mark_count ? "марок: " + f.mark_count : null].filter(Boolean).join(" · ")}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+        <div className="k-pair k-section">
+          <section>
+            <h2>По странам</h2>
+            <div className="k-countries">
+              {groupByCountry(factories).map(({ country, slug, list }) => country && (
+                <Link key={slug} href={"/marki/strana/" + slug}>
+                  <span>{country.name_ru} <sup className="k-count">{list.reduce((n, f) => n + f.mark_count, 0)}</sup></span>
+                  <ArrowRight size={18} aria-hidden />
+                </Link>
+              ))}
             </div>
-          ))}
-        </section>
+            <Link href="/marki/priznaki" className="gallery-text-link mt-6">Датирующие надписи <ArrowRight size={18} aria-hidden /></Link>
+          </section>
+          <section>
+            <div className="flex items-center justify-between"><h2>По фабрикам</h2><Link href="/brands" className="gallery-text-link">Все <ArrowRight size={17} aria-hidden /></Link></div>
+            <div className="k-factories">
+              {[...factories].sort((a, b) => Number(b.slug === "meissen") - Number(a.slug === "meissen") || b.mark_count - a.mark_count).slice(0, 4).map(f => (
+                <Link key={f.slug} href={"/marki/" + f.slug}>
+                  <FactorySample factory={f} small />
+                  <span>{f.name_ru}<small>{countryByCode(f.country_code)?.name_ru} · Клейм {f.mark_count}</small></span>
+                  <ArrowRight size={18} aria-hidden />
+                </Link>
+              ))}
+            </div>
+          </section>
+        </div>
       ) : (
         <p className="border border-dashed border-line px-4 py-12 text-center text-sm text-muted">
           Опубликованных фабрик пока нет.

@@ -27,7 +27,7 @@ async function canonicalOf(page: Page): Promise<string | null> {
 test("/marki — 200, H1, canonical на себя, индексируется", async ({ page }) => {
   const res = await page.goto("/marki");
   expect(res?.status()).toBe(200);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Справочник марок фарфора");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Клейма фарфора");
   expect(new URL((await canonicalOf(page)) ?? "", "http://x").pathname).toBe("/marki");
   expect((await robotsOf(page)).some((c) => c.includes("noindex"))).toBe(false);
   await expect(page.getByRole("search", { name: "Определитель марок" })).toBeVisible();
@@ -97,3 +97,16 @@ for (const [factory, history] of [["meissen", "/maker/meissen"], ["kpm", "/marki
     await expect(page.locator("#brand-history-title")).toBeInViewport();
   });
 }
+
+test("выдача всех клейм сохраняет режим при возврате на первую страницу", async ({ page }) => {
+  await page.goto("/marki");
+  await page.getByRole("button", { name: "Показать клейма" }).click();
+  await expect(page.locator(".k-result-list")).toBeVisible();
+  expect(new URL(page.url()).searchParams.get("all")).toBe("1");
+  await page.goto("/marki?page=100");
+  const first = page.getByRole("link", { name: "К первой странице" });
+  await expect(first).toHaveAttribute("href", "/marki?all=1#results");
+  await first.click();
+  await expect(page.locator(".k-result-list")).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+});

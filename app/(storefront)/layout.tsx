@@ -1,4 +1,5 @@
 import "./collection.css";
+import "./knowledge.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { TrustBar } from "@/components/layout/TrustBar";

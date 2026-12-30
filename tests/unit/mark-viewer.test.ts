@@ -73,6 +73,21 @@ describe("Хронология марок", () => {
     expect(host.querySelectorAll("[data-match], [hidden], [type=checkbox]")).toHaveLength(0);
   });
 
+  it("учитывает границы веков и возвращает все годы", () => {
+    const marks = [mark("first", 1799, 1800), mark("both", 1800, 1801), mark("last", 1801, 1802)];
+    act(() => root.render(createElement(MarkTimeline, { marks })));
+    const choose = (label: string) => act(() => {
+      Array.from(host.querySelectorAll("button")).find(b => b.textContent === label)!.click();
+    });
+    const shown = () => Array.from(host.querySelectorAll("li:not([hidden]) a")).map(a => a.getAttribute("href")?.split("/").pop());
+    choose("XVIII век");
+    expect(shown()).toEqual(["first", "both"]);
+    choose("XIX век");
+    expect(shown()).toEqual(["both", "last"]);
+    choose("Все годы");
+    expect(shown()).toHaveLength(3);
+  });
+
   it("отличает ошибку ввода от промежутка без совпадений", () => {
     const marks = [mark("early", 1872, 1889), mark("late", 1894, 1917)];
     act(() => root.render(createElement(MarkTimeline, { marks })));
@@ -131,6 +146,18 @@ describe("Просмотр клейма", () => {
       expect(caption.querySelector('a[href="' + source + '"]')?.textContent).toBe("страница музея");
       expect(caption.textContent).not.toContain("Фото из собрания RELIQUA");
     }
+  });
+
+  it("миниатюра меняет изображение, ссылку и подпись одновременно", () => {
+    const images = mapMarkImages([
+      { storage_path: "marks/demo/first.png", source: "book", author: "Автор А" },
+      { storage_path: "marks/demo/next.png", source: "book", author: "Автор Б" },
+    ], []);
+    act(() => root.render(createElement(MarkGallery, { images, title: "Знак" })));
+    click("figcaption a:nth-child(2)");
+    expect(host.querySelector("figure > a")?.getAttribute("href")).toBe("/media/w1200/marks/demo/next.png");
+    expect(host.querySelector("figcaption")?.textContent).toContain("Автор Б");
+    expect(host.querySelector("figcaption")?.textContent).not.toContain("Автор А");
   });
 
   it("ссылки работают без скриптов, в диалоге меняются подписи, зум и фокус", () => {

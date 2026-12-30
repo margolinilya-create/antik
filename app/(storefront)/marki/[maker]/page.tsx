@@ -7,7 +7,6 @@ import { getRelatedKnowledge } from "@/lib/queries/knowledge";
 import { getBrandIdentity } from "@/lib/knowledge/identity";
 import { getBrandEditorial } from "@/lib/knowledge/editorial";
 import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
-import { BrandHeader } from "@/components/brands/BrandHeader";
 import { BrandSectionNav, type BrandSectionLink } from "@/components/brands/BrandSectionNav";
 import { BrandHistory } from "@/components/brands/BrandHistory";
 import { BrandIdentity } from "@/components/brands/BrandIdentity";
@@ -120,7 +119,7 @@ export default async function FactoryPage({ params }: { params: Params }) {
   ];
 
   return (
-    <div className="space-y-10 sm:space-y-14">
+    <div className="k-page k-factory-page">
       <JsonLd data={buildFactoryJsonLd(f)} />
       {f.marks.length > 0 && (
         <JsonLd data={buildLinkListJsonLd(f.marks.map((mark) => ({
@@ -129,34 +128,30 @@ export default async function FactoryPage({ params }: { params: Params }) {
         })))} />
       )}
       {questions.length > 0 && <JsonLd data={buildFaqJsonLd(questions)} />}
-      <div className="space-y-3">
-        <Breadcrumbs crumbs={crumbs} />
-        <KnowledgeNav active="marks" />
-      </div>
-      <div className="space-y-4">
-        <BrandHeader
-          title={guide?.title ?? "Клейма: " + f.name_ru}
-          originalName={f.name_original === f.name_ru ? null : f.name_original}
-          meta={[guide && f.name_ru, country?.name_ru, f.city, f.active_from || f.active_to ? formatYears(f.active_from, f.active_to) : null].filter((value): value is string => Boolean(value))}
-        />
-        {f.has_brand_page && <Link href={"/maker/" + f.slug} className="gallery-text-link">История и знаки мануфактуры →</Link>}
-      </div>
-      <BrandSectionNav sections={sections} />
+      <Breadcrumbs structuredOnly crumbs={crumbs} />
+      <KnowledgeNav active="marks" back={{ href: "/marki", label: "Клейма" }} />
+      <header className="k-factory-head">
+        <div className="k-label">
+          {country && <Link href={"/marki/strana/" + country.slug}>{country.name_ru}</Link>}
+          {[f.city, f.active_from || f.active_to ? formatYears(f.active_from, f.active_to) : null].filter(Boolean).join(" · ")}
+        </div>
+        <h1>{f.slug === "meissen" ? "Клейма Meissen по годам" : guide?.title ?? "Клейма " + f.name_ru}</h1>
+        {guide ? <p className="k-lead">{guide.hint}</p> : f.name_original && f.name_original !== f.name_ru && <p className="k-lead">{f.name_original}</p>}
+        {f.has_brand_page && <Link href={"/maker/" + f.slug} className="gallery-text-link">История мануфактуры →</Link>}
+      </header>
 
       {f.marks.length > 0 ? (
         <section id="brand-marks" aria-labelledby="brand-marks-title" className="scroll-mt-32 space-y-8">
-          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-line pb-4">
-            <h2 id="brand-marks-title" className="font-display text-3xl font-medium tracking-tight sm:text-4xl">Клейма мануфактуры</h2>
-            <span className="text-sm text-muted">{f.marks.length}</span>
-          </div>
-          {guide && <p className="max-w-3xl leading-relaxed text-muted">{guide.hint}</p>}
+          <h2 className="sr-only" id="brand-marks-title">Клейма мануфактуры</h2>
           <MarkTimeline marks={f.marks} />
+          <h2>Сравнить клейма</h2>
           <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-4">
             {f.marks.map((mark) => <MarkCard key={mark.slug} mark={mark} />)}
           </div>
         </section>
       ) : <p className="text-base leading-relaxed text-muted">Клейма этой мануфактуры ещё не опубликованы.</p>}
 
+      <BrandSectionNav sections={sections} />
       <MarkServices />
       {hasHistory && <BrandHistory body={f.reference_body_ru} editorial={editorial} marks={f.marks} />}
       {hasSigns && <BrandIdentity identity={identity} symbolHistory={editorial?.symbolHistory} />}

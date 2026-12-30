@@ -1,3 +1,6 @@
+import { DirectorySearch } from "@/components/knowledge/DirectorySearch";
+import Image from "next/image";
+import { coverFor } from "@/lib/journal-covers";
 import { glossaryTopics, inGlossaryTopic } from "@/lib/knowledge/glossary";
 import { Alphabet } from "@/components/knowledge/Alphabet";
 import type { Metadata } from "next";
@@ -38,72 +41,53 @@ export default async function GlossaryPage({ searchParams }: { searchParams: Sea
   const topic = topics.find(t => t.key === params.topic);
   const terms = topic ? matches.filter(t => inGlossaryTopic(topic, t.slug)) : matches;
   const groups = groupByLetter(terms);
+  const example = terms.find(t => t.slug === "kobalt");
+  const cover = coverFor("staraya-gzhel-kak-otlichit");
 
   return (
-    <div className="space-y-7 sm:space-y-10">
+    <div className="k-page k-terms-page">
       {!q && !topic && terms.length > 0 && (
         <JsonLd
           data={buildLinkListJsonLd(terms.map((t) => ({ url: `${GLOSSARY_PATH}/${t.slug}`, name: t.term_ru })))}
         />
       )}
-      <div className="space-y-3">
-        <Breadcrumbs
+      <Breadcrumbs structuredOnly
           crumbs={[
             { name: "Главная", url: "/" },
             { name: "Коллекционеру", url: "/collectors" },
             { name: "Словарь", url: GLOSSARY_PATH },
           ]}
         />
-        <KnowledgeNav active="glossary" />
-      </div>
-      <header className="max-w-3xl">
-        <h1 className="font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">Словарь фарфора</h1>
+      <KnowledgeNav active="glossary" />
+      <header className="k-intro">
+        <div>
+          <p className="k-label">Терминов · {terms.length}</p>
+          <h1>Словарь коллекционера</h1>
+        </div>
+        <DirectorySearch path={GLOSSARY_PATH} query={q} label="Поиск по словарю" hint="Найти термин" />
       </header>
 
-      <form action={GLOSSARY_PATH} method="get" role="search" aria-label="Поиск по словарю" className="flex max-w-xl flex-wrap items-end gap-4">
-        <label className="min-w-40 flex-1 text-sm text-muted">
-          Термин или его часть
-          <input
-            type="search"
-            name="q"
-            defaultValue={q}
-            maxLength={100}
-            placeholder="Например, кобальт"
-            className="mt-1 w-full border border-line bg-surface px-3 py-2 text-base text-ink focus:border-accent"
-          />
-        </label>
-        <button
-          type="submit"
-          className="min-h-11 bg-ink px-6 py-2.5 text-sm uppercase tracking-[0.14em] text-bg transition-colors hover:bg-accent"
-        >
-          Найти
-        </button>
-        {q && (
-          <Link href={GLOSSARY_PATH} className="pb-2 text-sm text-muted link-underline">
-            Сбросить
-          </Link>
-        )}
-      </form>
-
       {!q && topics.length > 0 && (
-        <nav aria-label="Темы словаря" className="flex flex-wrap gap-x-6 text-sm">
-          {[{ name: "Все термины", key: "" }, ...topics].map(t => (
+        <nav aria-label="Темы словаря" className="k-tabs">
+          <details className="k-more"><summary>Ещё ↓</summary></details>
+          {[{ name: "Все темы", key: "" }, ...topics].map(t => (
             <Link key={t.key} href={t.key ? "/slovar?topic=" + t.key : GLOSSARY_PATH}
               aria-current={(topic?.key ?? "") === t.key ? "page" : undefined}
               className="inline-flex min-h-11 items-center hover:underline aria-current:font-semibold aria-current:text-accent">{t.name}</Link>
           ))}
         </nav>
       )}
-      {!q && <Alphabet groups={groups} />}
+      {!q && <Alphabet groups={groups.map(g => ({ letter: g.letter }))} />}
 
       {groups.length > 0 ? (
-        <div className="space-y-10">
+        <div className="k-directory">
+        <div>
           {groups.map((g, i) => (
-            <section key={g.letter} id={`bukva-${i}`} aria-labelledby={`bukva-${i}-title`} className="scroll-mt-28">
+            <section key={g.letter} id={`bukva-${i}`} aria-labelledby={`bukva-${i}-title`} className="k-index">
               <h2 id={`bukva-${i}-title`} className="mb-4 border-b border-line pb-2 font-display text-2xl text-ink">
                 {g.letter}
               </h2>
-              <ul className="grid gap-x-10 gap-y-5 sm:grid-cols-2">
+              <ul className="k-entries">
                 {g.terms.map((t) => (
                   <li key={t.slug}>
                     <Link href={`${GLOSSARY_PATH}/${t.slug}`} className="inline-flex min-h-11 items-center font-display text-xl text-ink hover:text-accent">
@@ -116,6 +100,17 @@ export default async function GlossaryPage({ searchParams }: { searchParams: Sea
               </ul>
             </section>
           ))}
+        </div>
+        {example && cover && (
+          <aside className="k-feature">
+            <p className="k-label">Термин</p>
+            <Image src={cover.src} alt="Гжель. Синяя роспись по белому фарфору" width={260} height={260} />
+            <p className="text-xs"><a href={cover.sourceUrl}>{cover.author}</a> · <a href={cover.licenseUrl}>{cover.license}</a></p>
+            <h2>Кобальт</h2>
+            <p>{example.short_def_ru}</p>
+            <Link href={GLOSSARY_PATH + "/" + example.slug} className="gallery-text-link">Читать определение →</Link>
+          </aside>
+        )}
         </div>
       ) : (
         <p className="border border-dashed border-line px-4 py-12 text-center text-sm text-muted">

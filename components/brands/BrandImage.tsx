@@ -87,7 +87,7 @@ export function BrandImage({
             className="h-auto max-h-72 w-auto max-w-full object-contain"
           />
           <span aria-hidden className="absolute bottom-3 right-3 inline-flex min-h-11 items-center gap-2 border border-line bg-bg px-3 text-sm">
-            <ZoomIn size={17} /> Увеличить
+            <ZoomIn size={17} /> <span>Увеличить</span>
           </span>
         </button>
         <figcaption className="mt-3 text-xs leading-5 text-muted">{attribution}</figcaption>

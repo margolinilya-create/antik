@@ -1,28 +1,75 @@
-import Link from "next/link";
-import {
-  KNOWLEDGE_SECTIONS,
-  type KnowledgeSection,
-} from "@/lib/knowledge/navigation";
+"use client";
 
-/** Общая навигация разделов знаний; active обозначает раздел, включая его вложенные страницы. */
-export function KnowledgeNav({ active }: { active?: KnowledgeSection }) {
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ArrowLeft, ChevronDown, Search } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { KnowledgeSection } from "@/lib/knowledge/navigation";
+
+const sections = [
+  ["marks", "/marki", "Клейма"],
+  ["clues", "/marki/priznaki", "Надписи"],
+  ["brands", "/brands", "Мануфактуры"],
+  ["glossary", "/slovar", "Словарь"],
+  ["journal", "/journal", "Журнал"],
+] as const;
+const search = "/search?scope=knowledge";
+const hub = { href: "/collectors", label: "Коллекционеру" };
+type Destination = { href: string; label: string };
+type Props = {
+  active: KnowledgeSection | "clues" | "search";
+  back?: Destination;
+  children?: ReactNode;
+};
+
+// Только для перехода в этой вкладке. Прямая ссылка всегда открывает обычную навигацию.
+let origin: (Destination & { target: string }) | undefined;
+
+export function KnowledgeNav({ active, back, children }: Props) {
+  const path = usePathname();
+  const menu = useRef<HTMLDivElement>(null);
+  const [from] = useState(() => origin?.target === path ? origin : null);
+  const parent = from ?? back ?? hub;
+  useEffect(() => {
+    origin = undefined;
+    function remember(event: MouseEvent) {
+      if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey || event.button) return;
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      if (!link || link.origin !== location.origin || !link.closest(".k-page") || link.closest(".k-nav")) return;
+      const isResults = path === "/marki" && location.search;
+      const index = sections.find(([, url]) => url === path);
+      if ((!isResults && !index && path !== "/search") || link.pathname === path) return;
+      origin = {
+        href: path + location.search + location.hash,
+        target: link.pathname,
+        label: isResults ? "К результатам" : index?.[2] ?? "К поиску",
+      };
+    }
+    document.addEventListener("click", remember, true);
+    return () => document.removeEventListener("click", remember, true);
+  }, [path]);
+
   return (
-    <nav aria-label="Разделы для коллекционера" className="space-y-3">
-      <ul className="flex justify-between sm:grid sm:grid-cols-4 border-y border-line">
-        {KNOWLEDGE_SECTIONS.map((section) => (
-          <li key={section.id} className="min-w-0">
-            <Link
-              href={section.href}
-              aria-current={active === section.id ? "location" : undefined}
-              className={`relative flex min-h-12 sm:min-h-11 items-center justify-center px-0.5 text-center text-[15px] max-[361px]:text-sm sm:text-sm transition-colors hover:bg-surface hover:text-ink focus-visible:z-10 ${
-                active === section.id ? "border-b-2 border-accent font-semibold text-accent" : "bg-bg text-muted"
-              }`}
-            >
-              {section.label}
-            </Link>
-          </li>
+    <nav aria-label="Разделы для коллекционера" className="k-nav">
+      <Link href={parent.href} className="k-back"><ArrowLeft size={17} aria-hidden />{parent.label}</Link>
+      {children || (
+        <button popoverTarget="collector-links" className="k-menu">
+          Все разделы <ChevronDown size={16} aria-hidden />
+        </button>
+      )}
+      <div id="collector-links" className="k-popup" ref={menu} popover="auto">
+        {[hub, ...sections.map(([, href, label]) => ({ href, label })), { href: search, label: "Поиск по разделу" }].map(item => (
+          <Link key={item.href} href={item.href} onClick={() => menu.current?.hidePopover?.()}>{item.label}</Link>
         ))}
-      </ul>
+      </div>
+      <div className="k-links">
+        {sections.map(([key, href, label]) => (
+          <Link key={key} href={href} aria-current={key === active ? "location" : undefined}>{label}</Link>
+        ))}
+        <Link href={search} aria-current={active === "search" ? "location" : undefined}>
+          <Search size={16} aria-hidden />Поиск по разделу
+        </Link>
+      </div>
     </nav>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
+import type { BrandImageData } from "@/components/brands/BrandImage";
 import { ZoomIn } from "lucide-react";
 import { Lightbox } from "@/components/item/Lightbox";
 import { imageUrl } from "@/lib/supabase/storage";
@@ -9,7 +10,9 @@ import { mediaPath } from "@/lib/images/media";
 import type { MarkImage } from "@/lib/reference/types";
 import { markGuide } from "@/lib/reference/guide";
 
-function Credit({ image }: { image: MarkImage }) {
+type Slide = MarkImage & { localSrc?: string };
+
+function Credit({ image }: { image: Slide }) {
   const guide = image.source === "own_upload" && markGuide(image.storage_path);
   if (guide) {
     return (
@@ -56,15 +59,24 @@ function Credit({ image }: { image: MarkImage }) {
 }
 
 /** Полный файл доступен и без JS. Подпись и ссылки на источник остаются видны при увеличении. */
-export function MarkGallery({ images, title }: { images: MarkImage[]; title: string }) {
+export function MarkGallery({ images, title, museum }: { images: MarkImage[]; title: string; museum?: BrandImageData }) {
+  const slides: Slide[] = [...images];
+  if (museum && slides.length) {
+    slides.splice(1, 0, {
+      source: "museum", storage_path: museum.src, localSrc: museum.src, alt_ru: museum.alt,
+      width: museum.width, height: museum.height, source_page_url: museum.sourceUrl,
+      author: museum.caption, license: museum.credit ?? null, license_url: museum.licenseUrl ?? null,
+    });
+  }
+  const [selected, setSelected] = useState(0);
+  const image = slides[selected];
+  const full = (slide: Slide) => slide.localSrc ?? mediaPath(slide.storage_path, 1200) ?? imageUrl(slide.storage_path);
   const [index, setIndex] = useState<number | null>(null);
   const trigger = useRef<HTMLAnchorElement | null>(null);
   return (
     <>
-      {images.map((image, i) => (
-        <figure key={image.storage_path}>
-          <a
-            href={mediaPath(image.storage_path, 1200) ?? imageUrl(image.storage_path)}
+      <figure className="k-plate">
+          <a href={full(image)}
             aria-label={`Увеличить клеймо · ${image.alt_ru ?? title}`}
             aria-haspopup="dialog"
             onClick={(event) => {
@@ -72,34 +84,48 @@ export function MarkGallery({ images, title }: { images: MarkImage[]; title: str
                 typeof HTMLDialogElement === "undefined" || !HTMLDialogElement.prototype.showModal) return;
               event.preventDefault();
               trigger.current = event.currentTarget;
-              setIndex(i);
+              setIndex(selected);
             }}
-            className="group block cursor-zoom-in bg-surface"
+            className="k-zoom"
           >
-            <span className="relative block aspect-square">
+            <span className="absolute inset-3 sm:inset-5">
               <Image
-                src={imageUrl(image.storage_path, { width: 900 })}
+                src={image.localSrc ?? imageUrl(image.storage_path, { width: 900 })}
                 alt={image.alt_ru ?? title}
                 fill
-                {...(i === 0 ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
+                {...(selected === 0 ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
                 sizes="(max-width: 768px) 100vw, 540px"
-                className="object-contain p-4"
+                className="object-contain"
               />
             </span>
-            <span className="flex min-h-11 items-center justify-center gap-2 border-t border-line text-sm group-hover:text-accent">
-              <ZoomIn size={17} aria-hidden /> Увеличить
-            </span>
+            <span className="k-magnify"><ZoomIn size={20} aria-hidden /></span>
           </a>
-          <figcaption className="mt-2 text-xs leading-5 text-faint"><Credit image={image} /></figcaption>
-        </figure>
-      ))}
+          <figcaption className="k-caption">
+            {slides.length > 1 && (
+              <span className="k-thumbs">
+                {slides.map((slide, i) => (
+                  <a key={slide.storage_path} href={full(slide)} aria-label={slide.alt_ru || "Изображение " + (i + 1)}
+                    aria-current={selected === i ? "true" : undefined}
+                    onClick={event => {
+                      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+                      event.preventDefault();
+                      setSelected(i);
+                    }}>
+                    <Image src={slide.localSrc ?? imageUrl(slide.storage_path, { width: 128 })} alt="" fill sizes="64px" className="object-contain p-1" />
+                  </a>
+                ))}
+              </span>
+            )}
+            <span><Credit image={image} /></span>
+          </figcaption>
+      </figure>
       <Lightbox
         kind="Клеймо"
         title={title}
-        images={images}
-        captions={images.map(image => <Credit key={image.storage_path} image={image} />)}
+        images={slides}
+        captions={slides.map(slide => <Credit key={slide.storage_path} image={slide} />)}
         index={index}
-        onIndexChange={setIndex}
+        onIndexChange={i => { setSelected(i); setIndex(i); }}
         onClose={() => {
           setIndex(null);
           trigger.current?.focus({ preventScroll: true });

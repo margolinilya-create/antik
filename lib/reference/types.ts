@@ -52,6 +52,7 @@ export interface MarkSummary {
   mark_type: MarkType | null;
   confidence: Confidence;
   image_path: string | null;
+  image_source?: string;
 }
 
 export interface ClueSummary {
@@ -95,6 +96,7 @@ export interface FactorySummary {
   mark_count: number;
   /** First actual illustration from the published mark set; never a fabricated logo. */
   identity_mark?: MarkSummary | null;
+  sample_mark?: MarkSummary | null;
 }
 
 export interface FactoryRelation {

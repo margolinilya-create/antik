@@ -1,33 +1,33 @@
-import { ConfidenceBadge } from "./ConfidenceBadge";
-import { formatYears } from "@/lib/reference/years";
-import { COLORS, MARK_TYPES, MOTIFS } from "@/lib/reference/vocab";
+import { Info } from "lucide-react";
+
+import { COLORS, MARK_TYPES, MOTIFS, CONFIDENCE } from "@/lib/reference/vocab";
 import type { MarkDetail } from "@/lib/reference/types";
 
 /** Таблица фактов марки. Пустые строки не выводятся — никаких «нет данных». */
 export function MarkFacts({ mark }: { mark: MarkDetail }) {
   const colors = mark.colors.filter((c) => Object.hasOwn(COLORS, c)).map((c) => COLORS[c].ru);
   const motifs = mark.motifs.filter((m) => Object.hasOwn(MOTIFS, m)).map((m) => MOTIFS[m]);
-  const rows: [string, React.ReactNode][] = [
-    [
-      "Годы",
-      formatYears(mark.year_from, mark.year_to, {
-        approximate: mark.is_approximate,
-        periodText: mark.period_text,
-      }),
-    ],
-    ["Фабрика", mark.maker_name_ru],
-  ];
-  if (mark.mark_type) rows.push(["Тип", MARK_TYPES[mark.mark_type]]);
-  if (colors.length) rows.push(["Цвет", colors.join(", ")]);
-  if (motifs.length) rows.push(["Изображение", motifs.join(", ")]);
+  const confidence = CONFIDENCE[mark.confidence];
+  const rows: [string, React.ReactNode][] = [];
+  if (mark.mark_type) rows.push(["Нанесение", MARK_TYPES[mark.mark_type]]);
+  if (mark.placement_ru) {
+    const [first, ...rest] = mark.placement_ru.split(/(?<=\.)\s+(?=[А-ЯЁA-Z])/u);
+    rows.push(["Где искать", rest.length ? (
+      <details key="where"><summary>{first} <Info size={15} aria-hidden /></summary>{rest.join(" ")}</details>
+    ) : first]);
+  }
+  if (colors.length) rows.push(["Цвет", <span key="color">
+    {colors.length === 1 && <i className="k-swatch" style={{ backgroundColor: COLORS[mark.colors[0]]?.swatch }} />}
+    {colors.join(", ")}
+  </span>]);
+  if (motifs.length && !motifs.every(name => mark.name_ru.toLowerCase().includes(name.toLowerCase()))) rows.push(["Рисунок", motifs.join(", ")]);
   if (mark.inscription_text) rows.push(["Надпись", <span key="i" lang="und">{mark.inscription_text}</span>]);
   if (mark.inscription_translation_ru) rows.push(["Перевод", mark.inscription_translation_ru]);
   if (mark.inscription_translit) rows.push(["Транслитерация", mark.inscription_translit]);
-  if (mark.placement_ru) rows.push(["Где ставилась", mark.placement_ru]);
-  rows.push(["Датировка", <ConfidenceBadge key="c" level={mark.confidence} />]);
+  rows.push(["Достоверность", <details key="c"><summary>{confidence.label} <Info size={15} aria-hidden /></summary>{confidence.hint}</details>]);
 
   return (
-    <dl className="divide-y divide-line border-y border-line">
+    <dl className="k-facts">
       {rows.map(([term, value]) => (
         <div key={term} className="grid grid-cols-[minmax(0,38%)_minmax(0,1fr)] gap-3 py-3 text-sm [overflow-wrap:anywhere] sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] sm:gap-4">
           <dt className="text-faint">{term}</dt>

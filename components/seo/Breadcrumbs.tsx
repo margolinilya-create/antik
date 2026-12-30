@@ -8,7 +8,8 @@ export interface Crumb {
 }
 
 /** Visual breadcrumb trail + matching BreadcrumbList structured data. */
-export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
+export function Breadcrumbs({ crumbs, structuredOnly = false }: { crumbs: Crumb[]; structuredOnly?: boolean }) {
+  if (structuredOnly) return <JsonLd data={buildBreadcrumbJsonLd(crumbs)} />;
   return (
     <nav aria-label="Хлебные крошки" className="text-[0.72rem] uppercase tracking-[0.14em] text-faint">
       <JsonLd data={buildBreadcrumbJsonLd(crumbs)} />

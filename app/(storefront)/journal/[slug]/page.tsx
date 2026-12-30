@@ -85,10 +85,9 @@ export default async function JournalPostPage({
   const credit = post.cover_path ? null : coverFor(slug);
 
   return (
-    <article className="mx-auto max-w-3xl space-y-8">
+    <article className="k-page k-article-page">
       <JsonLd data={buildArticleJsonLd(post)} />
-      <div className="space-y-5">
-        <Breadcrumbs
+      <Breadcrumbs structuredOnly
           crumbs={[
             { name: "Главная", url: "/" },
             { name: "Коллекционеру", url: "/collectors" },
@@ -96,11 +95,11 @@ export default async function JournalPostPage({
             { name: post.title_ru, url: `/journal/${slug}` },
           ]}
         />
-        <KnowledgeNav active="journal" />
-      </div>
+      <KnowledgeNav active="journal" back={{ href: "/journal", label: "Журнал" }} />
 
+      <div className={credit || post.cover_path ? "k-profile k-story" : "k-story k-essay"}>
       <header>
-        <p className="eyebrow text-accent">{theme.label}</p>
+        <p className="k-label">Журнал · {theme.label}</p>
         <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
           {post.title_ru}
         </h1>
@@ -111,9 +110,9 @@ export default async function JournalPostPage({
         )}
 
         {/* Byline: source, date, reading time */}
-        <div className="mt-7 border-y border-line py-4 text-sm">
+        <div className="k-byline">
           <p className="font-medium text-ink">{JOURNAL_AUTHOR}</p>
-          <p className="text-[0.72rem] uppercase tracking-[0.12em] text-faint">
+          <p className="text-muted">
             {post.published_at &&
               new Date(post.published_at).toLocaleDateString("ru-RU", {
                 year: "numeric",
@@ -131,7 +130,7 @@ export default async function JournalPostPage({
           post={post}
           priority
           sizes="(min-width: 768px) 768px, 100vw"
-          className="aspect-[16/9] w-full"
+          className="aspect-[1.47] w-full"
         />
         {credit && (
           <figcaption className="text-xs leading-relaxed text-faint">
@@ -161,9 +160,10 @@ export default async function JournalPostPage({
         )}
       </figure>}
 
-      <div id={ARTICLE_BODY_ID} className="max-w-[70ch] text-lg [&_h2]:text-2xl [&_h3]:text-xl [&>div]:text-[1.0625rem] sm:[&>div]:text-lg">
-        <RichText text={post.body_ru} />
       </div>
+      <div className="k-reading">
+        <RichText text={post.body_ru} readingId={ARTICLE_BODY_ID} />
+        <aside>
       {examples.length > 0 && (
         <section className="space-y-4 border-t border-line pt-6">
           <h2 className="font-display text-2xl">Клеймо в справочнике</h2>
@@ -192,9 +192,11 @@ export default async function JournalPostPage({
         </section>
       )}
 
+        </aside>
+      </div>
       <ReadingLinks posts={more} heading="Читать дальше" />
 
-      <footer className="flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
+      <footer className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
         <Link href="/journal" className="text-xs uppercase tracking-[0.16em] text-accent link-underline pb-0.5">
           ← Все статьи
         </Link>

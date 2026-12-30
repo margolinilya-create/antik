@@ -1,3 +1,5 @@
+import { ArrowRight } from "lucide-react";
+import { BrandImage } from "@/components/brands/BrandImage";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
@@ -6,14 +8,13 @@ import { getLandingItems } from "@/lib/queries/items";
 import { getFactoryReference } from "@/lib/queries/marks";
 import { getRelatedKnowledge } from "@/lib/queries/knowledge";
 import { getBrandIdentity } from "@/lib/knowledge/identity";
-import { getBrandEditorial } from "@/lib/knowledge/editorial";
+import { resolveEditorialMarkHref, getBrandEditorial } from "@/lib/knowledge/editorial";
 import { ItemCard } from "@/components/catalog/ItemCard";
 import { MarkCard } from "@/components/reference/MarkCard";
 import { SourcesList } from "@/components/reference/SourcesList";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
-import { BrandHeader } from "@/components/brands/BrandHeader";
 import { BrandSectionNav, type BrandSectionLink } from "@/components/brands/BrandSectionNav";
 import { BrandHistory } from "@/components/brands/BrandHistory";
 import { BrandIdentity } from "@/components/brands/BrandIdentity";
@@ -71,29 +72,39 @@ export default async function MakerPage({ params }: { params: Promise<{ slug: st
     ...(hasRelated ? [{ id: "brand-related", label: "По теме" }] : []),
     ...(items.length > 0 ? [{ id: "brand-items", label: "Предметы" }] : []),
   ];
+  const example = editorial?.contextualImage;
+  const exampleHref = resolveEditorialMarkHref(example?.markHref, reference?.marks ?? []);
+  const original = maker.name_en || reference?.name_original;
   const catalogHref = "/catalog?maker=" + encodeURIComponent(slug);
 
   return (
-    <div className="space-y-10 sm:space-y-14">
+    <div className="k-page k-maker-page">
       <JsonLd data={buildBrandJsonLd(maker)} />
       {items.length > 0 && <JsonLd data={buildItemListJsonLd(items)} />}
-      <div className="space-y-3">
-        <Breadcrumbs crumbs={[
+      <Breadcrumbs structuredOnly crumbs={[
           { name: "Главная", url: "/" },
           { name: "Коллекционеру", url: "/collectors" },
           { name: "Бренды", url: "/brands" },
           { name: maker.name_ru, url: "/maker/" + slug },
         ]} />
-        <KnowledgeNav active="brands" />
+      <KnowledgeNav active="brands" back={{ href: "/brands", label: "Мануфактуры" }} />
+      <div className={example ? "k-profile" : "max-w-4xl"}>
+        <header>
+          <p className="k-label">{[maker.country, reference?.city, maker.founded].filter(Boolean).join(" · ")}</p>
+          <h1>{maker.name_ru}</h1>
+          {original && original.toLowerCase() !== maker.name_ru.toLowerCase() && <p className="k-year">{original}</p>}
+          {(editorial?.intro || maker.tagline_ru) && <p className="k-lead">{editorial?.intro || maker.tagline_ru}</p>}
+          {reference && hasMarks && (
+            <div className="k-actions">
+              <Link href={"/marki/" + reference.slug} className="gallery-primary">Клейма по годам <ArrowRight size={19} aria-hidden /></Link>
+              {exampleHref && <Link className="gallery-text-link" href={exampleHref}>Клеймо на предмете <ArrowRight size={18} aria-hidden /></Link>}
+            </div>
+          )}
+        </header>
+        {example && <BrandImage image={example} title={example.title} kindLabel="Музейная иллюстрация" mediaClassName="k-portrait" />}
       </div>
-      <BrandHeader
-        title={maker.name_ru}
-        originalName={maker.name_en || reference?.name_original}
-        meta={[maker.country, reference?.city, maker.founded].filter((value): value is string => Boolean(value))}
-        intro={editorial?.intro || maker.tagline_ru}
-      />
+      <BrandHistory body={historyBody} editorial={editorial} marks={reference?.marks} exampleInHeader={!!example} />
       <BrandSectionNav sections={sections} />
-      <BrandHistory body={historyBody} editorial={editorial} marks={reference?.marks} />
       <BrandIdentity identity={identity} symbolHistory={editorial?.symbolHistory} />
 
       {reference && hasMarks && (

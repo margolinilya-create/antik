@@ -1,3 +1,5 @@
+import { ArrowRight } from "lucide-react";
+import { FactorySample } from "@/components/reference/FactorySample";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -48,12 +50,11 @@ export default async function CountryPage({ params }: { params: Params }) {
   const { country, factories } = data;
 
   return (
-    <div className="space-y-7 sm:space-y-10">
+    <div className="k-page k-country-page">
       <JsonLd
         data={buildLinkListJsonLd(factories.map((f) => ({ url: `/marki/${f.slug}`, name: f.name_ru })))}
       />
-      <div className="space-y-3">
-        <Breadcrumbs
+      <Breadcrumbs structuredOnly
           crumbs={[
             { name: "Главная", url: "/" },
             { name: "Коллекционеру", url: "/collectors" },
@@ -61,35 +62,27 @@ export default async function CountryPage({ params }: { params: Params }) {
             { name: country.name_ru, url: `/marki/strana/${country.slug}` },
           ]}
         />
-        <KnowledgeNav active="marks" />
-      </div>
-      <header className="max-w-3xl">
-        <p className="eyebrow text-accent">Справочник марок · {country.name_ru}</p>
-        <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
-          Клейма {country.adjective_gen} фарфора
-        </h1>
+      <KnowledgeNav active="marks" back={{ href: "/marki", label: "Клейма" }} />
+      <header className="k-country">
+        <p className="k-label">Клейма фарфора · {country.name_ru}</p>
+        <h1>Клейма {country.adjective_gen} фарфора</h1>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+          <p>Фабрик {factories.length} · Клейм {factories.reduce((n, f) => n + f.mark_count, 0)}</p>
+          <Link className="gallery-text-link" href={"/marki?country=" + country.slug}>Все клейма <ArrowRight size={18} aria-hidden /></Link>
+        </div>
       </header>
-      <section aria-labelledby="factories-title">
-        <h2 id="factories-title" className="border-b border-line pb-4 text-2xl font-light tracking-tight">
-          Фабрики
-        </h2>
-        <ul className="divide-y divide-line">
-          {factories.map((f) => (
-            <li key={f.slug} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4">
-              <div>
-                <Link href={`/marki/${f.slug}`} className="inline-flex min-h-11 items-center font-display text-lg text-ink hover:text-accent">
-                  {f.name_ru}
-                </Link>
-                {f.name_original && f.name_original.trim().toLowerCase() !== f.name_ru.trim().toLowerCase() && <span className="ml-2 text-sm text-muted">{f.name_original}</span>}
-              </div>
-              <span className="text-sm text-faint">
-                {[f.city, f.active_from || f.active_to ? formatYears(f.active_from, f.active_to) : null, f.mark_count > 0 ? `марок: ${f.mark_count}` : null]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </span>
-            </li>
-          ))}
-        </ul>
+      <section aria-label="Фабрики" className="k-country-grid">
+        {[...factories].sort((a, b) => Number(b.slug === "meissen") - Number(a.slug === "meissen") || Number(!!b.identity_mark) - Number(!!a.identity_mark)).map(f => (
+          <Link key={f.slug} href={"/marki/" + f.slug}>
+            <FactorySample factory={f} />
+            <div>
+              <h2>{f.name_ru} <ArrowRight size={19} aria-hidden /></h2>
+              {f.name_original && f.name_original.toLowerCase() !== f.name_ru.toLowerCase() && <p>{f.name_original}</p>}
+              <p>{[f.city, f.active_from || f.active_to ? formatYears(f.active_from, f.active_to) : null,
+                f.mark_count ? "Клейм " + f.mark_count : null].filter(Boolean).join(" · ")}</p>
+            </div>
+          </Link>
+        ))}
       </section>
     </div>
   );

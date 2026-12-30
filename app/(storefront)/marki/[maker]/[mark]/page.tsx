@@ -1,3 +1,5 @@
+import { ArrowRight, ChevronLeft, ChevronRight, Swords } from "lucide-react";
+import { countryByCode } from "@/lib/reference/countries";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -80,17 +82,22 @@ export default async function MarkPage({ params }: { params: Params }) {
   const editorial = factory && getBrandEditorial(factory.slug, factory.id);
   const hasHistory = factory?.has_brand_page || factory?.reference_body_ru?.trim() || editorial?.timeline.length || editorial?.contextualImage;
   const makerPath = `/marki/${m.maker_slug}`;
-  const years = formatYears(m.year_from, m.year_to, { approximate: m.is_approximate, periodText: m.period_text });
+  const years = formatYears(m.year_from, m.year_to, { approximate: m.is_approximate, periodText: m.year_from || m.year_to ? null : m.period_text });
+  const example = editorial?.contextualImage;
+  const museum = example && example.markHref === makerPath + "/" + m.slug &&
+    m.images.some(image => image.alt_ru?.includes("1974.356.488")) && example.caption.includes("1974.356.488")
+    ? example : undefined;
+  const position = factory?.marks.findIndex(entry => entry.slug === m.slug) ?? -1;
+  const country = countryByCode(m.country_code);
   const imageLd = m.images.map(buildImageObjectJsonLd).filter((x) => x !== null);
 
   return (
-    <article className="space-y-7 sm:space-y-10">
+    <article className="k-page k-mark-page">
       <JsonLd data={buildMarkJsonLd(m)} />
       {imageLd.map((ld, i) => (
         <JsonLd key={i} data={ld} />
       ))}
-      <div className="space-y-3">
-        <Breadcrumbs
+      <Breadcrumbs structuredOnly
           crumbs={[
             { name: "Главная", url: "/" },
             { name: "Коллекционеру", url: "/collectors" },
@@ -99,45 +106,55 @@ export default async function MarkPage({ params }: { params: Params }) {
             { name: m.name_ru, url: `/marki/${m.maker_slug}/${m.slug}` },
           ]}
         />
-        <KnowledgeNav active="marks" />
-      </div>
-
-      <header className="max-w-3xl">
-        <p className="text-sm text-accent">
-          <Link href={`/marki/${m.maker_slug}`} className="hover:text-ink">
-            {m.maker_name_ru}
-          </Link>
-          {" · "}
-          {years}
-        </p>
-        <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-5xl">
-          {m.name_ru}
-        </h1>
-      </header>
-
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-        <div className="space-y-6">
-          {m.images.length > 0 ? (
-            <MarkGallery images={m.images} title={`${m.name_ru} — ${m.maker_name_ru}`} />
-          ) : (
-            <p className="flex aspect-square items-center justify-center bg-surface px-6 text-center text-sm text-muted">
-              Фото марки готовится. Если у вас есть предмет с этой маркой, его фото поможет справочнику.
-            </p>
-          )}
+      <KnowledgeNav active="marks" back={{ href: makerPath, label: m.maker_slug === "meissen" ? "Клейма Meissen" : "Клейма фабрики" }}>
+        {factory && position >= 0 && factory.marks.length > 1 && (
+          <span className="k-neighbors">
+            {prev && <Link href={makerPath + "/" + prev.slug} aria-label="Предыдущее клеймо"><ChevronLeft size={17} /></Link>}
+            {position + 1} / {factory.marks.length}
+            {next && <Link href={makerPath + "/" + next.slug} aria-label="Следующее клеймо"><ChevronRight size={17} /></Link>}
+          </span>
+        )}
+      </KnowledgeNav>
+      <div className="k-specimen">
+        <header>
+          <div className="k-label">
+            {m.motifs.includes("crossed_swords") && <Swords size={29} strokeWidth={1.2} aria-hidden />}
+            <Link href={makerPath}>{m.maker_slug === "meissen" ? "Meissen" : m.maker_name_ru}</Link>
+            {country && <Link href={"/marki/strana/" + country.slug}>· {country.name_ru}</Link>}
+          </div>
+          <h1>{m.name_ru}</h1>
+          <p className="k-year">{years}</p>
+        </header>
+        <div className="k-images">
+          {m.images.length ? (
+            <MarkGallery key={m.id} images={m.images} title={m.name_ru + " — " + m.maker_name_ru} museum={museum} />
+          ) : <p className="bg-surface p-8 text-muted">Фото клейма готовится.</p>}
         </div>
-        <div className="min-w-0">
+        <div className="k-data">
+          {museum && <p className="k-lead">Мечи нарисованы от руки кобальтом под глазурью. Между клинками нет точки или звезды.</p>}
           <MarkFacts mark={m} />
           {factory && (
-            <nav aria-label="О мануфактуре" className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
-              <Link href={makerPath + "#brand-marks"} className="gallery-text-link">Все клейма по годам</Link>
-              {hasHistory && <Link href={(factory?.has_brand_page ? `/maker/${m.maker_slug}` : makerPath) + "#brand-history"} className="gallery-text-link">История мануфактуры</Link>}
+            <nav aria-label="О мануфактуре" className="k-actions">
+              <Link href={makerPath + "#brand-marks"} className="gallery-primary">
+                Клейма {museum ? "Meissen " : ""}по годам <ArrowRight size={19} aria-hidden />
+              </Link>
+              {hasHistory && <Link href={(factory.has_brand_page ? "/maker/" + m.maker_slug : makerPath) + "#brand-history"} className="gallery-text-link">История мануфактуры <ArrowRight size={18} aria-hidden /></Link>}
             </nav>
           )}
         </div>
       </div>
-
+      <div className="k-reading">
+        <nav className="k-contents" aria-label="На странице">
+          <p className="k-label">На странице</p>
+          {m.description_ru?.trim() && <a href="#look-title">Как выглядит</a>}
+          {m.dating_ru?.trim() && <a href="#dating-title">Как датировать</a>}
+          {(m.confusions_ru?.trim() || confusable.length > 0) && <a href="#confusions-title">С чем путают</a>}
+          {m.fakes_ru?.trim() && <a href="#fakes-title">Подделки</a>}
+          {m.notes_ru?.trim() && <a href="#notes-title">Примечания</a>}
+        </nav>
       <div id={ARTICLE_BODY_ID} className="space-y-7 empty:hidden sm:space-y-10">
         <Section id="look-title" title="Как выглядит" text={m.description_ru} />
+        {m.period_text && (m.year_from || m.year_to) && <p className="text-muted">{formatYears(m.year_from, m.year_to, { periodText: m.period_text, approximate: m.is_approximate })}</p>}
         <Section id="dating-title" title="Как датировать" text={m.dating_ru} />
 
         {(m.confusions_ru?.trim() || confusable.length > 0) && (
@@ -149,7 +166,7 @@ export default async function MarkPage({ params }: { params: Params }) {
               {m.confusions_ru?.trim() && <RichText text={m.confusions_ru} />}
             </div>
             {confusable.length > 0 && (
-              <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2">
                 {confusable.map((c) => (
                   <MarkCard key={`${c.maker_slug}/${c.slug}`} mark={c} compact />
                 ))}
@@ -162,6 +179,7 @@ export default async function MarkPage({ params }: { params: Params }) {
         <Section id="notes-title" title="Примечания" text={m.notes_ru} />
       </div>
 
+      <aside className="space-y-6">
       {m.clues.length > 0 && (
         <section aria-labelledby="clues-title" className="max-w-3xl">
           <h2 id="clues-title" className="mb-4 text-2xl font-light tracking-tight">
@@ -181,6 +199,15 @@ export default async function MarkPage({ params }: { params: Params }) {
       )}
 
       <ReadingLinks posts={posts} />
+      {factory && (
+        <div className="k-contents">
+          <p className="k-label">По теме</p>
+          <Link href={makerPath}>{m.maker_name_ru}</Link>
+          {country && <Link href={"/marki/strana/" + country.slug}>Клейма {country.adjective_gen} фарфора</Link>}
+        </div>
+      )}
+      </aside>
+      </div>
 
       {(prev || next) && (
         <nav aria-label="Другие марки фабрики" className="flex flex-col justify-between gap-4 border-y border-line py-5 text-sm [overflow-wrap:anywhere] min-[360px]:flex-row min-[360px]:gap-6 [&>a]:min-w-0">

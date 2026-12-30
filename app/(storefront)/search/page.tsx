@@ -1,3 +1,9 @@
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
+import { imageUrl } from "@/lib/supabase/storage";
+import { formatYears } from "@/lib/reference/years";
+import { getBrandEditorial } from "@/lib/knowledge/editorial";
 import { factoryName } from "@/lib/knowledge/search";
 import { rankMatches } from "@/lib/knowledge/rank";
 import type { Metadata } from "next";
@@ -51,6 +57,81 @@ export default async function SearchPage({
   const { signatures } = knowledge;
   const nothingFound = q && [items, posts, clues.rows, knowledge.brands, knowledge.terms, knowledge.marks, signatures]
     .every((rows) => rows.length === 0);
+
+  if (knowledgeOnly) {
+    const encoded = encodeURIComponent(q);
+    const factories = knowledge.brands.filter(b => b.has_reference && b.href.startsWith("/maker/"));
+    const groups = [
+      { id: "brands", label: "Мануфактуры", exact: brands.exact, rows: knowledge.brands.map(b => ({
+        title: b.name_ru, href: b.href, image: getBrandEditorial(b.editorial_key)?.contextualImage?.src ?? b.identity?.src,
+        text: [b.name_original, b.country, b.city, b.founded].filter(Boolean).join(" · "),
+      })) },
+      { id: "factories", label: "Клейма фабрик", exact: false, rows: factories.map(b => ({
+        title: "Клейма " + (b.name_original || b.name_ru) + " по годам", href: "/marki/" + b.slug,
+        text: "Клейм " + b.mark_count, image: knowledge.marks.find(m => m.maker_slug === b.slug && m.image_path)?.image_path,
+      })) },
+      { id: "marks", label: "Клейма", exact: marks.exact, total: knowledge.markTotal,
+        more: "/marki?q=" + encoded + "#results", rows: knowledge.marks.slice(0, 8).map(m => ({
+          title: m.name_ru, href: "/marki/" + m.maker_slug + "/" + m.slug, image: m.image_path,
+          text: m.maker_name_ru + " · " + formatYears(m.year_from, m.year_to, { approximate: m.is_approximate, periodText: m.period_text }),
+        })) },
+      { id: "terms", label: "Словарь", exact: terms.exact, rows: knowledge.terms.map(t => ({
+        title: t.term_ru, href: "/slovar/" + t.slug, text: t.short_def_ru,
+      })) },
+      { id: "clues", label: "Надписи", exact: clues.exact, rows: clues.rows.map(c => ({
+        title: c.phrase, href: "/marki/priznaki/" + c.slug, text: formatYears(c.year_from, c.year_to),
+      })) },
+      { id: "journal", label: "Журнал", exact: journal.exact, rows: journal.rows.map(p => ({
+        title: p.title_ru, href: "/journal/" + p.slug, text: p.excerpt_ru,
+      })) },
+      { id: "signatures", label: "Подписи художников", exact: false, rows: signatures.map(e => ({
+        title: e.reading, href: SIGNATURES_PATH + "?" + new URLSearchParams({ q, entry: e.id }) + "#signature-" + e.id, text: e.object,
+      })) },
+    ].filter(g => g.rows.length).sort((a, b) => Number(b.exact) - Number(a.exact));
+    return (
+      <div className="k-page k-search-page">
+        <KnowledgeNav active="search" />
+        <header className="k-intro">
+          <div><p className="k-label">Коллекционеру</p><h1>Поиск по разделу</h1></div>
+          <form action="/search" method="get" role="search" aria-label="Поиск по разделу" className="k-search">
+            <input type="hidden" name="scope" value="knowledge" />
+            <Search size={18} aria-hidden />
+            <input key={q} type="search" name="q" defaultValue={q} aria-label="Поисковый запрос" maxLength={100} placeholder="Что вы ищете?" />
+            <button type="submit">Найти</button>
+          </form>
+        </header>
+        <div className="k-search-body">
+          <nav aria-label="Результаты по разделам">
+            {q && <p className="k-label">Найдено · {groups.reduce((n, g) => n + (g.total ?? g.rows.length), 0)}</p>}
+            {signatures.length > 0 && <p role="status" className="text-sm text-muted">Подписей: {signatures.length} · Клейм: {knowledge.markTotal}</p>}
+            {groups.map(g => <a key={g.id} href={"#search-" + g.id}>{g.label}<sup className="k-count">{g.total ?? g.rows.length}</sup></a>)}
+            <Link href={"/search?q=" + encoded} className="gallery-text-link">Искать по всему сайту</Link>
+          </nav>
+          <div>
+            {!q && <section><h2>Попробуйте найти</h2>{["Мейсен", "Кобальт", "Spode", "Гарднер"].map(term => (
+              <Link key={term} className="k-hit" href={"/search?scope=knowledge&q=" + encodeURIComponent(term)}>{term}<ArrowRight size={17} aria-hidden /></Link>
+            ))}</section>}
+            {nothingFound && <p>Ничего не найдено. Попробуйте другое написание или часть названия.</p>}
+            {groups.map(g => (
+              <section key={g.id}>
+                <h2 id={"search-" + g.id}>{g.label}<sup className="k-count">{g.total ?? g.rows.length}</sup></h2>
+                {g.rows.map(row => {
+                  const src = "image" in row ? row.image : null;
+                  return <Link key={row.href} href={row.href} className="k-hit">
+                    {src && <Image src={src.startsWith("/") || src.startsWith("https://") ? src : imageUrl(src, { width: 200 })}
+                      width={86} height={86} alt="" className="object-contain" />}
+                    <div><h3>{row.title}</h3>{row.text && <p>{row.text}</p>}</div>
+                    <ArrowRight size={18} aria-hidden />
+                  </Link>;
+                })}
+                {g.more && g.total > g.rows.length && <Link className="gallery-text-link" href={g.more}>Все найденные клейма →</Link>}
+              </section>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const sections = [
     { exact: brands.exact, content: knowledge.brands.length > 0 && (
@@ -164,18 +245,17 @@ export default async function SearchPage({
     <div className="catalog-page space-y-8">
       <header>
         <h1 className="[overflow-wrap:anywhere] font-display text-3xl font-medium tracking-tight">
-          {q ? `Результаты поиска: «${q}»` : knowledgeOnly ? "Поиск для коллекционера" : "Поиск по сайту"}
+          {q ? `Результаты поиска: «${q}»` : "Поиск по сайту"}
         </h1>
         {q && (
           <p className="eyebrow mt-2">
-            {!knowledgeOnly && <>Предметов: {total} · </>}Брендов: {knowledge.brands.length} · Клейм: {knowledge.markTotal}{clues.rows.length > 0 && <> · Надписей: {clues.rows.length}</>} · Терминов: {knowledge.terms.length} · Статей: {hasMorePosts ? "больше 6" : posts.length}
+            Предметов: {total} · Брендов: {knowledge.brands.length} · Клейм: {knowledge.markTotal}{clues.rows.length > 0 && <> · Надписей: {clues.rows.length}</>} · Терминов: {knowledge.terms.length} · Статей: {hasMorePosts ? "больше 6" : posts.length}
             {signatures.length > 0 && <> · Подписей: {signatures.length}</>}
           </p>
         )}
       </header>
 
       <form action="/search" method="get" role="search" aria-label="Поиск по сайту" className="flex items-stretch border border-line bg-surface">
-        {knowledgeOnly && <input type="hidden" name="scope" value="knowledge" />}
         <input
           key={q}
           type="search"
@@ -184,7 +264,7 @@ export default async function SearchPage({
           autoComplete="off"
           aria-label="Поисковый запрос"
           maxLength={100}
-          placeholder={knowledgeOnly ? "Например: Мейсен, кобальт, клеймо…" : "Предмет, бренд, клеймо, термин…"}
+          placeholder="Предмет, бренд, клеймо, термин…"
           className="min-w-0 flex-1 bg-transparent px-3 py-3 text-base text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:px-4"
         />
         <button type="submit" className="flex min-h-12 items-center justify-center gap-2 border-l border-line px-3 text-sm text-ink hover:bg-elevated sm:px-5">
@@ -194,14 +274,14 @@ export default async function SearchPage({
       </form>
 
       <nav aria-label="Область поиска" className="flex flex-wrap gap-2 text-sm">
-        <Link href={`/search${q ? `?q=${encodeURIComponent(q)}` : ""}`} aria-current={!knowledgeOnly ? "page" : undefined} className={`inline-flex min-h-11 items-center border px-4 transition-colors ${!knowledgeOnly ? "border-ink bg-ink text-bg" : "border-line hover:border-accent hover:text-accent"}`}>Весь сайт</Link>
-        <Link href={`/search?scope=knowledge${q ? `&q=${encodeURIComponent(q)}` : ""}`} aria-current={knowledgeOnly ? "page" : undefined} className={`inline-flex min-h-11 items-center border px-4 transition-colors ${knowledgeOnly ? "border-ink bg-ink text-bg" : "border-line hover:border-accent hover:text-accent"}`}>Коллекционеру</Link>
+        <Link href={`/search${q ? `?q=${encodeURIComponent(q)}` : ""}`} aria-current="page" className="inline-flex min-h-11 items-center border border-ink bg-ink px-4 text-bg">Весь сайт</Link>
+        <Link href={`/search?scope=knowledge${q ? `&q=${encodeURIComponent(q)}` : ""}`} className="inline-flex min-h-11 items-center border border-line px-4 hover:border-accent hover:text-accent">Коллекционеру</Link>
         <Link href="/collectors" className="inline-flex min-h-11 items-center px-3 text-accent hover:underline">Все разделы знаний →</Link>
       </nav>
 
       {!q && (
         <p className="border border-dashed border-line bg-surface px-4 py-16 text-center text-sm text-muted">
-          {knowledgeOnly ? "Введите название бренда, клеймо или термин — найдём материалы в справочниках и журнале." : "Введите запрос — найдём предметы, бренды, клейма, термины и статьи."}
+          Введите запрос — найдём предметы, бренды, клейма, термины и статьи.
         </p>
       )}
 

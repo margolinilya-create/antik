@@ -26,7 +26,7 @@ export function Lightbox({
   captions,
   kind = "Фото",
 }: {
-  images: Pick<ItemImage, "storage_path" | "alt_ru">[];
+  images: (Pick<ItemImage, "storage_path" | "alt_ru"> & { localSrc?: string })[];
   title: string;
   index: number | null;
   onIndexChange: (i: number) => void;
@@ -178,7 +178,7 @@ export function Lightbox({
             <div className={zoom ? "relative h-[250%] w-[250%]" : "relative h-full w-full"}>
               <Image
                 key={current.storage_path}
-                src={imageUrl(current.storage_path)}
+                src={current.localSrc ?? imageUrl(current.storage_path)}
                 alt={current.alt_ru ?? `${title} — ${noun} ${i + 1}`}
                 fill
                 loading="eager"

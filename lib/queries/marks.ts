@@ -32,7 +32,7 @@ import type { ItemListRow } from "@/types/database";
 
 const MARK_SUMMARY =
   "slug, name_ru, inscription_text, year_from, year_to, period_text, is_approximate, colors, mark_type, confidence, sort_order, " +
-  "maker:makers!inner(slug, name_ru, country_code), images:mark_images(storage_path, sort_order)";
+  "maker:makers!inner(slug, name_ru, country_code), images:mark_images(storage_path, source, sort_order)";
 
 const SOURCE = "locator, supports, source:reference_sources(id, title, author, year, publisher, url, kind, reliability)";
 
@@ -102,11 +102,13 @@ export const listReferenceFactories = cache(
       ),
     ]);
     const counts = new Map<string, number>();
+    const samples = new Map<string, MarkSummary>();
     const identities = new Map<string, MarkSummary>();
     for (const m of marks) {
       const makerId = String(m.maker_id);
       counts.set(makerId, (counts.get(makerId) ?? 0) + 1);
       const summary = toMarkSummary(m);
+      if (summary?.image_path && !samples.has(makerId)) samples.set(makerId, summary);
       if (summary?.image_path && !markGuide(summary.image_path) && !identities.has(makerId)) identities.set(makerId, summary);
     }
     return factories.map((f) => ({
@@ -119,6 +121,7 @@ export const listReferenceFactories = cache(
       active_from: (f.active_from as number | null) ?? null,
       active_to: (f.active_to as number | null) ?? null,
       mark_count: counts.get(String(f.id)) ?? 0,
+      sample_mark: samples.get(String(f.id)) ?? null,
       identity_mark: identities.get(String(f.id)) ?? null,
     }));
   },
@@ -324,6 +327,13 @@ async function runMarkSearch(filters: MarkFilters) {
       });
     })
     .filter((m): m is MarkSummary => m !== null);
+  // RPC возвращает путь, но не происхождение. Один запрос для всей страницы выдачи.
+  const paths = marks.flatMap(m => m.image_path && !markGuide(m.image_path) ? [m.image_path] : []);
+  if (paths.length) {
+    const { data: sources } = await supabase.from("mark_images").select("storage_path, source").in("storage_path", paths);
+    const byPath = new Map((sources ?? []).map(row => [row.storage_path, row.source]));
+    for (const mark of marks) if (mark.image_path) mark.image_source = byPath.get(mark.image_path);
+  }
   return { marks, total: data?.total ?? 0 };
 }
 

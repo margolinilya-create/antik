@@ -1,7 +1,9 @@
+import Link from "next/link";
+import { ArrowRight, Hourglass, Info } from "lucide-react";
+import { CONFIDENCE } from "@/lib/reference/vocab";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getClueSlugs, getDatingClue } from "@/lib/queries/marks";
-import { ConfidenceBadge } from "@/components/reference/ConfidenceBadge";
 import { MarkCard } from "@/components/reference/MarkCard";
 import { SourcesList } from "@/components/reference/SourcesList";
 import { RichText } from "@/components/content/RichText";
@@ -45,10 +47,11 @@ export default async function CluePage({ params }: { params: Params }) {
   const c = await getDatingClue((await params).slug);
   if (!c) notFound();
 
+  const [sample, ...more] = c.marks;
+  const confidence = CONFIDENCE[c.confidence];
   return (
-    <article className="space-y-7 sm:space-y-10">
-      <div className="space-y-3">
-        <Breadcrumbs
+    <article className="k-page k-clue-page">
+      <Breadcrumbs structuredOnly
           crumbs={[
             { name: "Главная", url: "/" },
             { name: "Коллекционеру", url: "/collectors" },
@@ -57,39 +60,39 @@ export default async function CluePage({ params }: { params: Params }) {
             { name: c.phrase, url: `/marki/priznaki/${c.slug}` },
           ]}
         />
-        <KnowledgeNav active="marks" />
+      <KnowledgeNav active="clues" back={{ href: "/marki/priznaki", label: "Надписи" }} />
+      <div className={sample ? "k-profile" : "max-w-3xl"}>
+        <header>
+          <p className="k-label"><Hourglass size={24} strokeWidth={1.3} aria-hidden /> Датирующая надпись</p>
+          <h1>{c.phrase}</h1>
+          <p className="k-lead">Период для надписи и годы применения конкретного клейма могут различаться. Сверьте остальные детали знака.</p>
+          <dl className="k-facts">
+            <div><dt>Период</dt><dd>{formatYears(c.year_from, c.year_to)}</dd></div>
+            <div><dt>Достоверность</dt><dd><details>
+              <summary>{confidence.label} <Info size={15} aria-hidden /></summary>{confidence.hint}
+            </details></dd></div>
+          </dl>
+          <Link className="gallery-text-link mt-4" href="/marki/priznaki">Все надписи <ArrowRight size={17} aria-hidden /></Link>
+        </header>
+        {sample && <aside className="k-feature k-example">
+          <p className="k-label">Клеймо с надписью</p>
+          <MarkCard mark={sample} />
+        </aside>}
       </div>
-      <header className="max-w-3xl">
-        <p className="eyebrow text-accent">Датирующая надпись</p>
-        <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
-          «{c.phrase}»
-        </h1>
-        <p className="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted">
-          {formatYears(c.year_from, c.year_to)}
-          <ConfidenceBadge level={c.confidence} />
-        </p>
-      </header>
-
       {c.explanation_ru?.trim() && (
-        <section className="max-w-3xl">
+        <section className="k-explanation">
+          <h2>Как читать надпись</h2>
           <RichText text={c.explanation_ru} />
         </section>
       )}
-
-      {c.marks.length > 0 && (
-        <section aria-labelledby="marks-title">
-          <h2 id="marks-title" className="mb-8 border-b border-line pb-4 text-2xl font-light tracking-tight">
-            Марки с этой надписью
-          </h2>
-          <p className="mb-5 max-w-3xl text-sm text-muted">Период для надписи и годы применения конкретного клейма могут различаться. Сверьте остальные детали знака.</p>
-          <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
-            {c.marks.map((m) => (
-              <MarkCard key={`${m.maker_slug}/${m.slug}`} mark={m} />
-            ))}
+      {more.length > 0 && (
+        <section>
+          <h2 className="mb-6">Другие клейма с этой надписью</h2>
+          <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
+            {more.map(m => <MarkCard key={m.maker_slug + "/" + m.slug} mark={m} />)}
           </div>
         </section>
       )}
-
       <SourcesList sources={c.sources} />
     </article>
   );

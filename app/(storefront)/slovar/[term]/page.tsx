@@ -1,3 +1,6 @@
+import { ArrowDown } from "lucide-react";
+import { BrandImage } from "@/components/brands/BrandImage";
+import { coverFor } from "@/lib/journal-covers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,7 +9,7 @@ import { articlesForTerm } from "@/lib/queries/knowledge";
 import { ReadingLinks } from "@/components/knowledge/ReadingLinks";
 import { MarkCard } from "@/components/reference/MarkCard";
 import { searchMarks } from "@/lib/queries/marks";
-import { relatedTerms } from "@/lib/knowledge/glossary";
+import { glossaryTopics, inGlossaryTopic, relatedTerms } from "@/lib/knowledge/glossary";
 import { SourcesList } from "@/components/reference/SourcesList";
 import { RichText } from "@/components/content/RichText";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -49,14 +52,15 @@ export default async function GlossaryTermPage({ params }: { params: Params }) {
   ]);
   const related = relatedTerms(terms, t.slug, [t.short_def_ru, t.body_ru].join(" "));
   const examples = marks.filter(m => m.image_path).slice(0, 4);
+  const topic = glossaryTopics.find(group => inGlossaryTopic(group, t.slug));
+  const photo = t.slug === "kobalt" ? coverFor("staraya-gzhel-kak-otlichit") : null;
   const body = t.body_ru?.trim();
   const definition = t.short_def_ru?.trim();
 
   return (
-    <article className="space-y-7 sm:space-y-10">
+    <article className="k-page k-term-page">
       <JsonLd data={buildDefinedTermJsonLd(t)} />
-      <div className="space-y-3">
-        <Breadcrumbs
+      <Breadcrumbs structuredOnly
           crumbs={[
             { name: "Главная", url: "/" },
             { name: "Коллекционеру", url: "/collectors" },
@@ -64,21 +68,33 @@ export default async function GlossaryTermPage({ params }: { params: Params }) {
             { name: t.term_ru, url: `${GLOSSARY_PATH}/${t.slug}` },
           ]}
         />
-        <KnowledgeNav active="glossary" />
+      <KnowledgeNav active="glossary" back={{ href: "/slovar", label: "Словарь" }} />
+      <div className={photo ? "k-profile" : "max-w-4xl"}>
+        <header>
+          <div className="k-label">Словарь {topic && <Link href={"/slovar?topic=" + topic.key}>· {topic.name}</Link>}</div>
+          <h1>{t.term_ru}</h1>
+          {t.term_original && <p className="mt-3 text-muted">{t.term_original}</p>}
+          {definition && !body?.startsWith(definition) && <p className="k-lead">{definition}</p>}
+          {examples.length > 0 && <a className="gallery-text-link mt-4" href="#examples">Примеры клейм <ArrowDown size={18} aria-hidden /></a>}
+        </header>
+        {photo && <BrandImage kindLabel="Роспись" title="Гжель" mediaClassName="k-portrait" image={{
+          src: photo.src, width: 600, height: 800, alt: "Гжель. Синяя роспись по белому фарфору",
+          caption: "Гжель · " + photo.author + " · " + photo.license,
+          sourceTitle: "Wikimedia Commons", sourceUrl: photo.sourceUrl, licenseUrl: photo.licenseUrl,
+        }} />}
       </div>
-      <header className="max-w-3xl">
-        <h1 className="font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
-          {t.term_ru}
-        </h1>
-        {t.term_original && <p className="mt-3 text-sm text-faint">{t.term_original}</p>}
-        {definition && !body?.startsWith(definition) && <p className="mt-5 border-l-2 border-accent pl-5 text-lg leading-relaxed text-ink">{definition}</p>}
-      </header>
-
-      {t.body_ru?.trim() && (
-        <section className="max-w-3xl">
-          <RichText text={t.body_ru} />
-        </section>
-      )}
+      <div className="k-reading">
+        {body ? <RichText text={body} readingId="term-body" /> : <div className="col-span-2" />}
+        <aside>
+          {related.length > 0 && (
+            <section className="k-contents">
+              <h2 className="k-label">Связанные термины</h2>
+              {related.map(term => <Link key={term.slug} href={"/slovar/" + term.slug}>{term.term_ru} →</Link>)}
+            </section>
+          )}
+          <ReadingLinks posts={posts} />
+        </aside>
+      </div>
 
       {(t.material || t.technique) && (
         <p className="flex max-w-3xl flex-wrap items-center gap-3 text-sm text-muted">
@@ -92,26 +108,13 @@ export default async function GlossaryTermPage({ params }: { params: Params }) {
       )}
 
       {examples.length > 0 && (
-        <section>
+        <section id="examples" className="scroll-mt-28">
           <h2 className="mb-6 font-display text-2xl">Кобальтовые клейма</h2>
           <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
             {examples.map(mark => <MarkCard key={mark.maker_slug + "/" + mark.slug} mark={mark} />)}
           </div>
         </section>
       )}
-      {related.length > 0 && (
-        <section className="max-w-3xl border-t border-line pt-6">
-          <h2 className="font-display text-2xl">Связанные термины</h2>
-          <ul className="mt-2 flex flex-wrap gap-x-6">
-            {related.map(term => (
-              <li key={term.slug}>
-                <Link className="gallery-text-link inline-flex min-h-11 items-center" href={`/slovar/${term.slug}`}>{term.term_ru}</Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      <ReadingLinks posts={posts} />
       <SourcesList sources={t.sources} />
 
       <p>

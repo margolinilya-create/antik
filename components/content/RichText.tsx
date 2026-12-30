@@ -53,17 +53,33 @@ function renderLines(lines: Inline[][]): ReactNode[] {
  * Редакционный текст (журнал, лендинги категорий и эпох). Разбор — lib/content/rich-text.ts;
  * здесь только React-элементы, HTML из базы в страницу не попадает.
  */
-export function RichText({ text, className = "" }: { text: string | null | undefined; className?: string }) {
+export function RichText({ text, className = "", readingId }: {
+  text: string | null | undefined;
+  className?: string;
+  readingId?: string;
+}) {
   const blocks = parseRichText(text);
   if (blocks.length === 0) return null;
 
+  const headers = readingId ? blocks.flatMap((block, i) =>
+    block.type === "heading" && block.level === 2 ? [{ i, children: block.children }] : []) : [];
+  function headingText(nodes: Inline[]): string {
+    return nodes.map(n => n.type === "text" ? n.text : headingText(n.children)).join("");
+  }
   return (
-    <div className={`space-y-5 text-[1.02rem] leading-[1.85] text-ink/85 ${className}`}>
+    <>
+    {readingId && (headers.length ? (
+      <nav className="k-contents" aria-label="На странице">
+        <p className="k-label">На странице</p>
+        {headers.map(h => <a key={h.i} href={"#" + readingId + "-" + h.i}>{headingText(h.children)}</a>)}
+      </nav>
+    ) : <div className="k-contents" />)}
+    <div id={readingId} className={`space-y-5 text-[1.02rem] leading-[1.85] text-ink/85 ${className}`}>
       {blocks.map((block, i) => {
         switch (block.type) {
           case "heading":
             return block.level === 2 ? (
-              <h2 key={i} className="pt-2 font-display text-xl font-medium tracking-tight text-ink">
+              <h2 key={i} id={readingId ? readingId + "-" + i : undefined} className="pt-2 font-display text-xl font-medium tracking-tight text-ink">
                 {renderInline(block.children)}
               </h2>
             ) : (
@@ -98,5 +114,6 @@ export function RichText({ text, className = "" }: { text: string | null | undef
         }
       })}
     </div>
+    </>
   );
 }
