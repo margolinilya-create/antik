@@ -32,6 +32,17 @@ export function KnowledgeNav({ active, back, children }: Props) {
   const parent = from ?? back ?? hub;
   useEffect(() => {
     origin = undefined;
+    // У обычной ссылки на букву или раздел браузер создаёт запись без
+    // состояния маршрута. Сохраняем его для возврата к списку из карточки.
+    const pageState = history.state;
+    const position = pageState?.reliquaPosition;
+    let frame = 0;
+    if (position?.href === location.href && Number.isFinite(position.y)) {
+      // Высота списка меняется, когда шкала восстанавливает фильтр.
+      frame = requestAnimationFrame(() => {
+        if (position.href === location.href) window.scrollTo({ top: position.y, behavior: "instant" });
+      });
+    }
     function remember(event: MouseEvent) {
       if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey || event.button) return;
       const link = event.target instanceof Element ? event.target.closest("a") : null;
@@ -41,6 +52,10 @@ export function KnowledgeNav({ active, back, children }: Props) {
       const timeline = !!link.closest("#brand-marks") && link.pathname.startsWith(path + "/");
       const country = path.startsWith("/marki/strana/");
       if ((!timeline && !country && !index && path !== "/search") || link.pathname === path || link.target === "_blank") return;
+      history.replaceState({
+        ...(history.state ?? pageState),
+        reliquaPosition: { href: location.href, y: window.scrollY },
+      }, "");
       origin = {
         href: path + location.search + location.hash,
         target: link.pathname,
@@ -49,7 +64,10 @@ export function KnowledgeNav({ active, back, children }: Props) {
       };
     }
     document.addEventListener("click", remember, true);
-    return () => document.removeEventListener("click", remember, true);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("click", remember, true);
+    };
   }, [path]);
 
   return (

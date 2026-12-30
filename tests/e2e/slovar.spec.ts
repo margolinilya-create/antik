@@ -109,6 +109,18 @@ test("термин в админке: черновик → публикация 
 
   await page.goto("/slovar");
   await expect(page.getByRole("link", { name: term })).toBeVisible();
+  // Как при выборе буквы, обычный якорь создаёт отдельную запись истории.
+  // Проверяем содержимое после возврата, поскольку URL мог измениться сам.
+  await page.waitForLoadState("networkidle");
+  await page.evaluate(() => { location.hash = "main-content"; });
+  await page.getByRole("link", { name: term }).first().click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(term);
+  const back = page.locator(".k-back");
+  await expect(back).toHaveAttribute("href", "/slovar#main-content");
+  await back.click();
+  await expect(page).toHaveURL(/\/slovar#main-content$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Словарь коллекционера");
+  await expect(page.getByRole("link", { name: term })).toBeVisible();
 
   await page.goto(editUrl);
   await page.getByRole("button", { name: "В черновик" }).click();
