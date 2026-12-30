@@ -10,7 +10,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { COLLECTORS_PATH } from "@/lib/knowledge/navigation";
 import { getBrandEditorial } from "@/lib/knowledge/editorial";
 import { brandTopicSlugs } from "@/lib/knowledge/topics";
-import { getMark } from "@/lib/queries/marks";
+import { getMark, getMarkFacets } from "@/lib/queries/marks";
 import { searchItems } from "@/lib/queries/items";
 import { listGlossaryTerms } from "@/lib/queries/glossary";
 import { listJournalPosts } from "@/lib/queries/content";
@@ -26,11 +26,12 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default async function CollectorsPage() {
-  const [{ items }, mark, terms, posts] = await Promise.all([
+  const [{ items }, mark, terms, posts, facets] = await Promise.all([
     searchItems({ maker: "meissen", limit: 12 }),
     getMark("meissen", "rannie-mechi-1722-1763"),
     listGlossaryTerms(),
     listJournalPosts(1000),
+    getMarkFacets(),
   ]);
   const item = items.find(i => i.image && /трясогузки/i.test(i.title_ru)) ?? items.find(i => i.image);
   const object = getBrandEditorial("meissen")?.contextualImage;
@@ -79,13 +80,13 @@ export default async function CollectorsPage() {
         )}
       </header>
       <Directory />
-      <section>
+      {facets.motif.size > 0 && <section>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-2xl sm:text-4xl">Что на клейме?</h2>
           <Link href="/marki" className="gallery-text-link">Определитель →</Link>
         </div>
-        <MotifLinks />
-      </section>
+        <MotifLinks counts={facets.motif} />
+      </section>}
       {object && mark && detail && (
         <section className="grid grid-cols-[1.4fr_1fr] items-center gap-5 bg-surface p-5 lg:grid-cols-[1.4fr_0.85fr_1.5fr] lg:gap-12 lg:p-10">
           <Image src={object.src} alt={object.alt} width={600} height={600} sizes="(min-width:1024px) 400px, 50vw" className="w-full object-contain" />

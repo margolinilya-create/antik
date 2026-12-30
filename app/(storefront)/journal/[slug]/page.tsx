@@ -7,7 +7,12 @@ import { JOURNAL_AUTHOR, site } from "@/lib/site";
 import { getJournalPost, getJournalSlugs } from "@/lib/queries/content";
 import { listGlossaryTerms } from "@/lib/queries/glossary";
 import { mentionedTerms } from "@/lib/knowledge/related";
-import { getBrandsForArticle } from "@/lib/queries/knowledge";
+import { articleMarks, articleTerms, furtherReading } from "@/lib/knowledge/connections";
+import { articleContentKey } from "@/lib/knowledge/keys";
+import { publishedMarkExamples } from "@/lib/queries/marks";
+import { MarkCard } from "@/components/reference/MarkCard";
+import { ReadingLinks } from "@/components/knowledge/ReadingLinks";
+import { getBrandsForArticle, publishedReading } from "@/lib/queries/knowledge";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
 import { RichText } from "@/components/content/RichText";
@@ -64,8 +69,15 @@ export default async function JournalPostPage({
   const { slug } = await params;
   const post = await getJournalPost(slug);
   if (!post) notFound();
-  const [brands, glossary] = await Promise.all([getBrandsForArticle(slug, post.id), listGlossaryTerms()]);
-  const terms = mentionedTerms(glossary, [post.title_ru, post.excerpt_ru, post.body_ru].join(" ")).slice(0, 5);
+  const key = articleContentKey(post);
+  const mark = articleMarks.get(key);
+  const [brands, glossary, examples, more] = await Promise.all([
+    getBrandsForArticle(slug, post.id), listGlossaryTerms(),
+    publishedMarkExamples(mark ? [mark] : []), publishedReading(furtherReading(key)),
+  ]);
+  const curated = articleTerms.get(key) ?? [];
+  const mentioned = mentionedTerms(glossary, [post.title_ru, post.excerpt_ru, post.body_ru].join(" "));
+  const terms = [...new Set([...glossary.filter(t => curated.includes(t.slug)), ...mentioned])].slice(0, 5);
 
   const theme = journalTheme(post);
   const minutes = readingMinutes(post.body_ru);
@@ -152,9 +164,15 @@ export default async function JournalPostPage({
       <div id={ARTICLE_BODY_ID} className="max-w-[70ch] text-lg [&_h2]:text-2xl [&_h3]:text-xl [&>div]:text-[1.0625rem] sm:[&>div]:text-lg">
         <RichText text={post.body_ru} />
       </div>
+      {examples.length > 0 && (
+        <section className="space-y-4 border-t border-line pt-6">
+          <h2 className="font-display text-2xl">Клеймо в справочнике</h2>
+          <div className="max-w-64"><MarkCard mark={examples[0]} /></div>
+        </section>
+      )}
       {terms.length > 0 && (
         <section className="border-t border-line pt-6">
-          <h2 className="font-display text-2xl">Термины в статье</h2>
+          <h2 className="font-display text-2xl">Термины по теме</h2>
           <div className="mt-2 flex flex-wrap gap-x-6">
             {terms.map(t => <Link className="inline-flex min-h-11 items-center text-accent underline underline-offset-4" key={t.slug} href={`/slovar/${t.slug}`}>{t.term_ru}</Link>)}
           </div>
@@ -173,6 +191,8 @@ export default async function JournalPostPage({
           </ul>
         </section>
       )}
+
+      <ReadingLinks posts={more} heading="Читать дальше" />
 
       <footer className="flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
         <Link href="/journal" className="text-xs uppercase tracking-[0.16em] text-accent link-underline pb-0.5">

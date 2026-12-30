@@ -13,6 +13,8 @@ import { ConfidenceBadge } from "@/components/reference/ConfidenceBadge";
 import { MarkCard } from "@/components/reference/MarkCard";
 import { MarkFacts } from "@/components/reference/MarkFacts";
 import { MarkGallery } from "@/components/reference/MarkGallery";
+import { articlesForMark } from "@/lib/queries/knowledge";
+import { ReadingLinks } from "@/components/knowledge/ReadingLinks";
 import { getBrandEditorial } from "@/lib/knowledge/editorial";
 import { SourcesList } from "@/components/reference/SourcesList";
 import { RichText } from "@/components/content/RichText";
@@ -68,14 +70,15 @@ export default async function MarkPage({ params }: { params: Params }) {
   const m = await getMark(maker, mark);
   if (!m) notFound();
 
-  const [factory, confusable, items] = await Promise.all([
+  const [posts, factory, confusable, items] = await Promise.all([
+    articlesForMark(m.maker_slug + "/" + m.slug),
     getFactoryReference(m.maker_slug),
     listConfusableMarks(m),
     listItemsWithMark(m.id),
   ]);
   const { prev, next } = neighbors(factory?.marks ?? [], m.slug);
   const editorial = factory && getBrandEditorial(factory.slug, factory.id);
-  const hasHistory = factory?.reference_body_ru?.trim() || editorial?.timeline.length || editorial?.contextualImage;
+  const hasHistory = factory?.has_brand_page || factory?.reference_body_ru?.trim() || editorial?.timeline.length || editorial?.contextualImage;
   const makerPath = `/marki/${m.maker_slug}`;
   const years = formatYears(m.year_from, m.year_to, { approximate: m.is_approximate, periodText: m.period_text });
   const imageLd = m.images.map(buildImageObjectJsonLd).filter((x) => x !== null);
@@ -127,7 +130,7 @@ export default async function MarkPage({ params }: { params: Params }) {
           {factory && (
             <nav aria-label="О мануфактуре" className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
               <Link href={makerPath + "#brand-marks"} className="gallery-text-link">Все клейма по годам</Link>
-              {hasHistory && <Link href={makerPath + "#brand-history"} className="gallery-text-link">История мануфактуры</Link>}
+              {hasHistory && <Link href={(factory?.has_brand_page ? `/maker/${m.maker_slug}` : makerPath) + "#brand-history"} className="gallery-text-link">История мануфактуры</Link>}
             </nav>
           )}
         </div>
@@ -177,8 +180,10 @@ export default async function MarkPage({ params }: { params: Params }) {
         </section>
       )}
 
+      <ReadingLinks posts={posts} />
+
       {(prev || next) && (
-        <nav aria-label="Другие марки фабрики" className="flex justify-between gap-6 border-y border-line py-5 text-sm">
+        <nav aria-label="Другие марки фабрики" className="flex flex-col justify-between gap-4 border-y border-line py-5 text-sm [overflow-wrap:anywhere] min-[360px]:flex-row min-[360px]:gap-6 [&>a]:min-w-0">
           {prev ? (
             <Link href={`/marki/${m.maker_slug}/${prev.slug}`} className="link-underline">
               ← {prev.name_ru} <span className="text-faint">({formatYears(prev.year_from, prev.year_to)})</span>

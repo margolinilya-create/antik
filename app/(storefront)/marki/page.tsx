@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { listReferenceFactories, searchMarks } from "@/lib/queries/marks";
+import { getDatingClue, getMarkFacets, listReferenceFactories, searchMarks } from "@/lib/queries/marks";
 import { MarkCard } from "@/components/reference/MarkCard";
 import { MotifLinks } from "@/components/reference/MotifLinks";
 import { MarkFinder } from "@/components/reference/MarkFinder";
@@ -47,9 +47,11 @@ function groupByCountry(factories: FactorySummary[]) {
 export default async function MarksHubPage({ searchParams }: { searchParams: SearchParams }) {
   const filters = parseMarkFilters(await searchParams);
   const active = hasActiveFilters(filters);
-  const [factories, results] = await Promise.all([
+  const [factories, results, facets, sovietClue] = await Promise.all([
     active ? Promise.resolve([]) : listReferenceFactories(),
-    active ? searchMarks(filters) : Promise.resolve({ marks: [], total: 0 }),
+    active ? searchMarks(filters) : { marks: [], total: 0, explanation: undefined },
+    getMarkFacets(),
+    filters.country === "sssr" ? getDatingClue("made-in-ussr") : null,
   ]);
   const pages = Math.max(1, Math.ceil(results.total / PAGE_SIZE));
 
@@ -75,8 +77,8 @@ export default async function MarksHubPage({ searchParams }: { searchParams: Sea
 
       <section aria-labelledby="finder-title">
         <h2 id="finder-title" className="sr-only">Определитель</h2>
-        <MarkFinder filters={filters} />
-        {!active && <div className="mt-7"><MotifLinks /></div>}
+        <MarkFinder filters={filters} counts={facets} />
+        {!active && <div className="mt-7"><MotifLinks counts={facets.motif} /></div>}
       </section>
 
       {active ? (
@@ -87,6 +89,7 @@ export default async function MarksHubPage({ searchParams }: { searchParams: Sea
             </h2>
             <span className="eyebrow">{results.total}</span>
           </div>
+          {results.explanation && <p className="mb-5 text-sm text-muted">Клейма по запросу «{results.explanation}»</p>}
           {results.marks.length > 0 ? (
             <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
               {results.marks.map((m) => (
@@ -94,9 +97,13 @@ export default async function MarksHubPage({ searchParams }: { searchParams: Sea
               ))}
             </div>
           ) : (
-            <p className="border border-dashed border-line px-4 py-12 text-center text-sm text-muted">
-              Ничего не найдено. Попробуйте написать надпись латиницей или убрать фильтр цвета.
-            </p>
+            <div className="space-y-3 border border-dashed border-line px-4 py-8 text-center text-sm text-muted">
+              <p>{results.total ? "На этой странице больше нет клейм." : "По выбранным признакам клейм не найдено."}</p>
+              {sovietClue && <Link href={`/marki/priznaki/${sovietClue.slug}`} className="gallery-text-link">Как датировать надпись Made in USSR →</Link>}
+              <p><Link className="gallery-text-link" href={results.total ? "/marki" + filtersToQuery(filters, { page: 1 }) + "#results" : "/marki"}>
+                {results.total ? "К первой странице" : "Сбросить условия поиска"}
+              </Link></p>
+            </div>
           )}
           {pages > 1 && (
             <nav aria-label="Страницы выдачи" className="mt-10 flex justify-between text-sm">

@@ -49,6 +49,8 @@ export function markPaths(p: {
       moved && old,
       ...countries(p.countrySlugs),
       CLUE_TEMPLATE,
+      "/(storefront)/journal/[slug]",
+      GLOSSARY_TEMPLATE,
       ITEM_TEMPLATE,
       MAKER_TEMPLATE,
       "/admin/marks",
@@ -70,7 +72,7 @@ export function glossaryPaths(p: { slug: string; oldSlug?: string | null; publis
   const current = `/slovar/${p.slug}`;
   const old = p.oldSlug && p.oldSlug !== p.slug ? `/slovar/${p.oldSlug}` : null;
   return {
-    revalidate: uniq(["/slovar", current, old, "/sitemap.xml", "/collectors", MAKER_TEMPLATE, FACTORY_TEMPLATE, "/admin/glossary"]),
+    revalidate: uniq(["/slovar", current, old, "/sitemap.xml", "/collectors", MAKER_TEMPLATE, FACTORY_TEMPLATE, GLOSSARY_TEMPLATE, "/(storefront)/journal/[slug]", "/admin/glossary"]),
     ping: p.published ? uniq([current, "/slovar", old]) : [],
   };
 }
@@ -89,6 +91,7 @@ export function factoryPaths(p: { slug: string; countrySlugs: readonly string[];
       "/(storefront)/journal/[slug]",
       ...countries(p.countrySlugs),
       MARK_TEMPLATE,
+      CLUE_TEMPLATE,
       "/admin/factories",
     ]),
     ping: p.published ? uniq([`/marki/${p.slug}`]) : [],
@@ -103,7 +106,7 @@ export function makerTermPaths(slugs: readonly (string | null | undefined)[]): R
   return {
     revalidate: uniq([
       "/marki", "/collectors", "/brands", "/(storefront)/journal/[slug]",
-      ...slugs.map((s) => s && `/marki/${s}`), MARK_TEMPLATE, COUNTRY_TEMPLATE, CATEGORY_TEMPLATE, ITEM_TEMPLATE,
+      ...slugs.map((s) => s && `/marki/${s}`), MARK_TEMPLATE, CLUE_TEMPLATE, COUNTRY_TEMPLATE, CATEGORY_TEMPLATE, ITEM_TEMPLATE,
     ]),
     ping: [],
   };

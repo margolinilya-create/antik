@@ -1,5 +1,5 @@
-/** Editorial links refer to existing records; public queries remove hidden/unpublished targets. */
-const PORCELAIN = ["lfz", "dulevo", "gardner", "kuznetsov", "popov", "meissen", "sevres", "kpm", "gzhel", "baranovka", "batenin", "gorodnitsa", "konakovo", "kornilov", "korosten", "miklashevsky", "pesochnoe", "polonne", "riga", "safronov", "verbilki", "yusupov-arkhangelskoe"];
+import { articleMarks } from "./connections";
+
 const SILVER = ["faberge", "ovchinnikov", "sazikov", "khlebnikov", "grachev", "bolin"];
 
 export const ARTICLE_BRANDS: Record<string, readonly string[]> = {
@@ -9,12 +9,16 @@ export const ARTICLE_BRANDS: Record<string, readonly string[]> = {
   "kleyma-na-russkom-serebre": SILVER,
   "modern-steklo-galle-podlinnik": ["galle"],
   "samovary-istoriya-i-vybor": ["batashev"],
+  "farfor-rosenthal-podpis-fritz": ["rosenthal"],
 };
 
 export function brandTopicSlugs(makerSlug?: string): { terms: string[]; posts: string[] } {
-  const specificPosts = Object.entries(ARTICLE_BRANDS).filter(([, brands]) => makerSlug && brands.includes(makerSlug)).map(([slug]) => slug);
-  if (makerSlug && PORCELAIN.includes(makerSlug)) {
-    return { terms: makerSlug === "meissen" ? ["kobalt", "biskvit", "podglazurnaya-rospis", "shinuazri"] : ["farfor", "biskvit", "podglazurnaya-rospis", "kobalt"], posts: [...specificPosts, "kak-otlichit-podlinnyy-antikvariat", "kak-uhazhivat-za-antikvariatom"] };
+  const posts = Object.entries(ARTICLE_BRANDS)
+    .filter(([, brands]) => makerSlug && brands.includes(makerSlug)).map(([slug]) => slug);
+  // В самих статьях уже есть ссылки на эти фабрики.
+  for (const [article, path] of articleMarks) {
+    if (path.split("/")[0] === makerSlug) posts.push(article);
   }
-  return { terms: [], posts: [...specificPosts, "provenans-pochemu-vazhna-istoriya", "kak-uhazhivat-za-antikvariatom"] };
+  const terms = makerSlug === "meissen" ? ["kobalt", "biskvit", "podglazurnaya-rospis", "shinuazri"] : [];
+  return { terms, posts };
 }

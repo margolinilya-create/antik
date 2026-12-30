@@ -81,6 +81,7 @@ export default async function CluePage({ params }: { params: Params }) {
           <h2 id="marks-title" className="mb-8 border-b border-line pb-4 text-2xl font-light tracking-tight">
             Марки с этой надписью
           </h2>
+          <p className="mb-5 max-w-3xl text-sm text-muted">Период для надписи и годы применения конкретного клейма могут различаться. Сверьте остальные детали знака.</p>
           <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
             {c.marks.map((m) => (
               <MarkCard key={`${m.maker_slug}/${m.slug}`} mark={m} />

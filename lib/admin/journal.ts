@@ -24,7 +24,11 @@ export function journalPaths(p: {
     (s) => `/journal/${s}`,
   );
   return {
-    revalidate: ["/journal", "/", "/sitemap.xml", "/collectors", "/(storefront)/maker/[slug]", "/(storefront)/marki/[maker]", ...pages],
+    revalidate: [
+      "/journal", "/", "/sitemap.xml", "/collectors", "/(storefront)/maker/[slug]",
+      "/(storefront)/marki/[maker]", "/(storefront)/marki/[maker]/[mark]",
+      "/(storefront)/journal/[slug]", "/(storefront)/slovar/[term]", ...pages,
+    ],
     ping: ["/journal", ...pages],
   };
 }

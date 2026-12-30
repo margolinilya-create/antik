@@ -87,3 +87,13 @@ for (const path of ["/marki", "/marki/priznaki"]) {
     ).toEqual([]);
   });
 }
+
+for (const [factory, history] of [["meissen", "/maker/meissen"], ["kpm", "/marki/kpm"]]) {
+  test(`история со страницы клейма ${factory}`, async ({ page }) => {
+    await page.goto(`/marki/${factory}/e2e-${factory}-mark`);
+    const link = page.getByRole("link", { name: "История мануфактуры", exact: true });
+    await expect(link).toHaveAttribute("href", history + "#brand-history");
+    await link.click();
+    await expect(page.locator("#brand-history-title")).toBeInViewport();
+  });
+}

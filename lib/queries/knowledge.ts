@@ -1,4 +1,5 @@
 import "server-only";
+import { articleMarks, articleTerms } from "@/lib/knowledge/connections";
 import { mentionedTerms } from "@/lib/knowledge/related";
 import { cache } from "react";
 import { listBrands } from "./makers";
@@ -23,15 +24,29 @@ export const listKnowledgeBrands = cache(async (): Promise<KnowledgeBrand[]> => 
 const knowledgeTerms = cache(() => listGlossaryTerms());
 const knowledgePosts = cache(() => listJournalPosts(1000));
 
+export async function publishedReading(keys: string[], limit = 2): Promise<JournalPost[]> {
+  if (!keys.length) return [];
+  const posts = new Map((await knowledgePosts()).map(post => [articleContentKey(post), post]));
+  return [...new Set(keys)].map(key => posts.get(key)).filter((p): p is JournalPost => !!p).slice(0, limit);
+}
+
+export function articlesForMark(path: string) {
+  return publishedReading([...articleMarks].filter(([, mark]) => mark === path).map(([key]) => key));
+}
+
+export function articlesForTerm(slug: string) {
+  return publishedReading([...articleTerms].filter(([, terms]) => terms.includes(slug)).map(([key]) => key));
+}
+
 /** Existing SQL/RLS queries decide which terms and articles may be linked. */
 export async function getRelatedKnowledge({ makerSlug, makerId, text = "" }: { makerSlug?: string; makerId?: string; text?: string }): Promise<{ terms: GlossaryTermSummary[]; posts: JournalPost[] }> {
-  const [terms, posts] = await Promise.all([knowledgeTerms(), knowledgePosts()]);
   const curated = brandTopicSlugs(brandContentKey({ id: makerId, slug: makerSlug ?? "" }));
+  const [terms, posts] = await Promise.all([knowledgeTerms(), publishedReading(curated.posts, 3)]);
   const matched = mentionedTerms(terms, text).map(t => t.slug);
   const termSlugs = [...new Set([...curated.terms, ...matched])];
   return {
     terms: termSlugs.map((slug) => terms.find((t) => t.slug === slug)).filter((t): t is GlossaryTermSummary => Boolean(t)).slice(0, 4),
-    posts: curated.posts.map((slug) => posts.find((p) => articleContentKey(p) === slug)).filter((p): p is JournalPost => Boolean(p)).slice(0, 3),
+    posts,
   };
 }
 
@@ -53,7 +68,7 @@ export async function searchKnowledge(q: string) {
   return {
     clues: clues.filter(c => needle && normalizeKnowledgeText(c.phrase).includes(needle)),
     brands: findKnowledgeBrands(brands, term), terms,
-    marks: marks.marks, markTotal: marks.total,
+    marks: marks.marks, markTotal: marks.total, markExplanation: marks.explanation,
     signatures: findSignatures(publishedSignatures, term),
   };
 }

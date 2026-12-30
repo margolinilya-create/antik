@@ -1,3 +1,4 @@
+import { factoryName } from "@/lib/knowledge/search";
 import { rankMatches } from "@/lib/knowledge/rank";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -28,11 +29,13 @@ export default async function SearchPage({
 
   // Предметы и журнал ищутся независимо — одна пустая половина не должна
   // задерживать вторую.
+  const canonicalName = factoryName(q)?.label;
   const [{ items, total }, journalMatches, result] = q
     ? await Promise.all([
         knowledgeOnly ? Promise.resolve({ items: [], total: 0 }) : searchItems({ q, sort: "relevance", limit: 48 }),
         // Rank matches before cutting the visible preview to six articles.
-        searchJournalPosts(q, 32),
+        searchJournalPosts(q, 32).then(matches => matches.length || !canonicalName || canonicalName === q
+          ? matches : searchJournalPosts(canonicalName, 32)),
         searchKnowledge(q),
       ])
     : [{ items: [], total: 0 }, [], { brands: [], clues: [], terms: [], marks: [], markTotal: 0, signatures: [] }];
@@ -89,6 +92,9 @@ export default async function SearchPage({
     { exact: marks.exact, content: knowledge.marks.length > 0 && (
         <section key="marks" aria-labelledby="search-marks">
           <h2 id="search-marks" className="mb-5 font-display text-2xl">Клейма на предметах</h2>
+          {"markExplanation" in result && result.markExplanation && (
+            <p className="mb-4 text-sm text-muted">Клейма по запросу «{result.markExplanation}»</p>
+          )}
           <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4">
             {knowledge.marks.slice(0, 8).map((mark) => <MarkCard key={`${mark.maker_slug}/${mark.slug}`} mark={mark} />)}
           </div>

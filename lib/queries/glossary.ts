@@ -4,7 +4,7 @@ import { createStaticClient } from "@/lib/supabase/static";
 import { isSupabaseConfigured } from "@/lib/env";
 import { SITEMAP_ROW_LIMIT, fetchAllRows, must, mustMaybe } from "@/lib/queries/result";
 import { mapSources } from "@/lib/reference/map";
-import { orIlike } from "@/lib/admin/search";
+import { normalizeKnowledgeText } from "@/lib/knowledge/search";
 import {
   isTermIndexable,
   type GlossaryTermDetail,
@@ -40,11 +40,12 @@ const summary = (r: Row): GlossaryTermSummary => ({
 export async function listGlossaryTerms(q?: string): Promise<GlossaryTermSummary[]> {
   if (!isSupabaseConfigured) return [];
   const supabase = createStaticClient();
-  let query = supabase.from("glossary_terms").select(SUMMARY);
-  const filter = orIlike(["term_ru", "term_original", "short_def_ru"], q);
-  if (filter) query = query.or(filter);
-  const result = await query.order("term_ru").order("id").limit(1000);
-  return (must("glossary.list", result) as Row[]).map(summary);
+  const result = await supabase.from("glossary_terms").select(SUMMARY).order("term_ru").order("id").limit(1000);
+  const terms = (must("glossary.list", result) as Row[]).map(summary);
+  if (!q) return terms;
+  const needle = normalizeKnowledgeText(q);
+  return needle ? terms.filter(term => [term.term_ru, term.term_original, term.short_def_ru]
+    .some(field => field && normalizeKnowledgeText(field).includes(needle))) : [];
 }
 
 export const getGlossaryTerm = cache(async (slug: string): Promise<GlossaryTermDetail | null> => {

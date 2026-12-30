@@ -1,9 +1,12 @@
+import { factoryName, normalizeKnowledgeText, withoutMarkWord } from "./search";
 import type { BrandListItem } from "@/lib/queries/makers";
 import type { FactorySummary } from "@/lib/reference/types";
 import { countryByCode } from "@/lib/reference/countries";
 import { formatYears } from "@/lib/reference/years";
 import { getBrandIdentity, type BrandIdentity } from "./identity";
 import { brandContentKey } from "./keys";
+
+export { normalizeKnowledgeText };
 
 export interface KnowledgeBrand {
   slug: string;
@@ -54,15 +57,13 @@ export function mergeKnowledgeBrands(brands: BrandListItem[], factories: Factory
   return [...merged.values()].sort((a, b) => a.name_ru.localeCompare(b.name_ru, "ru"));
 }
 
-export function normalizeKnowledgeText(text: string): string {
-  return text.toLocaleLowerCase("ru").normalize("NFD").replace(/\p{M}/gu, "").replace(/ё/g, "е").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-}
-
 /** Query tokens must all match; original names and slugs support Latin searches. */
 export function findKnowledgeBrands(brands: KnowledgeBrand[], q: string): KnowledgeBrand[] {
-  const tokens = normalizeKnowledgeText(q).split(/\s+/).filter(Boolean);
+  const known = factoryName(q);
+  const tokens = normalizeKnowledgeText(withoutMarkWord(q)).split(/\s+/).filter(Boolean);
   if (tokens.length === 0) return [];
   return brands.filter((b) => {
+    if (known?.key === b.editorial_key) return true;
     const text = normalizeKnowledgeText([b.name_ru, b.name_original, b.slug, b.country, b.city, b.tagline_ru].filter(Boolean).join(" "));
     return tokens.every((token) => text.includes(token));
   });

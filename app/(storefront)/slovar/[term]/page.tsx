@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getGlossarySlugs, getGlossaryTerm } from "@/lib/queries/glossary";
-import { searchItems } from "@/lib/queries/items";
-import { ItemCard } from "@/components/catalog/ItemCard";
+import { getGlossarySlugs, getGlossaryTerm, listGlossaryTerms } from "@/lib/queries/glossary";
+import { articlesForTerm } from "@/lib/queries/knowledge";
+import { ReadingLinks } from "@/components/knowledge/ReadingLinks";
 import { MarkCard } from "@/components/reference/MarkCard";
 import { searchMarks } from "@/lib/queries/marks";
-import { headword } from "@/lib/knowledge/related";
+import { relatedTerms } from "@/lib/knowledge/glossary";
 import { SourcesList } from "@/components/reference/SourcesList";
 import { RichText } from "@/components/content/RichText";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -43,10 +43,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function GlossaryTermPage({ params }: { params: Params }) {
   const t = await getGlossaryTerm((await params).term);
   if (!t) notFound();
-  const [{ items }, { marks }] = await Promise.all([
-    t.material ? searchItems({ material: t.material.slug, limit: 4 }) : { items: [] },
+  const [terms, posts, { marks }] = await Promise.all([
+    listGlossaryTerms(), articlesForTerm(t.slug),
     t.slug === "kobalt" ? searchMarks({ page: 1, color: "cobalt" }) : { marks: [] },
   ]);
+  const related = relatedTerms(terms, t.slug, [t.short_def_ru, t.body_ru].join(" "));
   const examples = marks.filter(m => m.image_path).slice(0, 4);
   const body = t.body_ru?.trim();
   const definition = t.short_def_ru?.trim();
@@ -80,15 +81,11 @@ export default async function GlossaryTermPage({ params }: { params: Params }) {
       )}
 
       {(t.material || t.technique) && (
-        <p className="max-w-3xl text-sm text-muted">
+        <p className="flex max-w-3xl flex-wrap items-center gap-3 text-sm text-muted">
           {t.material && (
-            <>
-              Предметы галереи из этого материала:{" "}
-              <Link href={`/catalog?material=${t.material.slug}`} className="link-underline text-ink">
-                {t.material.name_ru}
-              </Link>
-              .{" "}
-            </>
+            <Link href={`/catalog?material=${t.material.slug}`} className="gallery-text-link">
+              {t.material.name_ru} в каталоге →
+            </Link>
           )}
           {t.technique && <>Техника в описаниях предметов: {t.technique.name_ru}.</>}
         </p>
@@ -102,15 +99,19 @@ export default async function GlossaryTermPage({ params }: { params: Params }) {
           </div>
         </section>
       )}
-      {items.length > 0 && (
-        <section>
-          <h2 className="mb-6 font-display text-2xl">Примеры из галереи</h2>
-          <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
-            {items.map(item => <ItemCard key={item.id} item={item} />)}
-          </div>
+      {related.length > 0 && (
+        <section className="max-w-3xl border-t border-line pt-6">
+          <h2 className="font-display text-2xl">Связанные термины</h2>
+          <ul className="mt-2 flex flex-wrap gap-x-6">
+            {related.map(term => (
+              <li key={term.slug}>
+                <Link className="gallery-text-link inline-flex min-h-11 items-center" href={`/slovar/${term.slug}`}>{term.term_ru}</Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
-      <Link href={`/search?scope=knowledge&q=${encodeURIComponent(headword(t.term_ru))}`} className="gallery-text-link">Другие материалы по теме →</Link>
+      <ReadingLinks posts={posts} />
       <SourcesList sources={t.sources} />
 
       <p>

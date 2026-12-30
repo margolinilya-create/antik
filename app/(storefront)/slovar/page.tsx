@@ -1,3 +1,4 @@
+import { glossaryTopics, inGlossaryTopic } from "@/lib/knowledge/glossary";
 import { Alphabet } from "@/components/knowledge/Alphabet";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -33,13 +34,9 @@ export default async function GlossaryPage({ searchParams }: { searchParams: Sea
   const params = await searchParams;
   const q = queryOf(params);
   const matches = await listGlossaryTerms(q || undefined);
-  const topics = [
-    { name: "Материалы", key: "materials", pattern: /фарфор|бисквит|каолин|масса|фаянс|шамот|керамика/i },
-    { name: "Роспись и декор", key: "decor", pattern: /роспис|декор|кобальт|эмал|золоч|люстр|деколь|глазур|шинуазри/i },
-    { name: "Маркировка", key: "marks", pattern: /клейм|марк[аи]|штамп|монограмм|оттиск|подпис/i },
-  ].filter(t => matches.some(m => t.pattern.test(m.term_ru)));
+  const topics = glossaryTopics.filter(t => matches.some(m => inGlossaryTopic(t, m.slug)));
   const topic = topics.find(t => t.key === params.topic);
-  const terms = topic ? matches.filter(t => topic.pattern.test(t.term_ru)) : matches;
+  const terms = topic ? matches.filter(t => inGlossaryTopic(topic, t.slug)) : matches;
   const groups = groupByLetter(terms);
 
   return (
@@ -71,7 +68,7 @@ export default async function GlossaryPage({ searchParams }: { searchParams: Sea
             name="q"
             defaultValue={q}
             maxLength={100}
-            placeholder="Например: бисквит, кобальт, люстр"
+            placeholder="Например, кобальт"
             className="mt-1 w-full border border-line bg-surface px-3 py-2 text-base text-ink focus:border-accent"
           />
         </label>

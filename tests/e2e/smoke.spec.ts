@@ -658,10 +658,13 @@ test("поиск и направления коллекционера на те�
   await expect(planned.getByText("В разработке", { exact: true })).toHaveCount(8);
   await planned.locator("summary").click();
   await expect(directory.getByRole("link")).toHaveCount(5);
-  await page.getByRole("navigation", { name: "Клейма по рисунку" }).getByText("Мечи").click();
+  const motifs = page.getByRole("navigation", { name: "Клейма по рисунку" });
+  await expect(motifs.getByText("Якорь")).toHaveCount(0);
+  await motifs.getByText("Мечи").click();
   await expect(page).toHaveURL(/motif=crossed_swords#results$/);
   await expect(page.locator("#results-title")).toBeInViewport();
   await expect(page.locator('select[name="motif"]')).toHaveValue("crossed_swords");
+  await expect(page.locator('#results a[href="/marki/meissen/e2e-meissen-mark"]')).toBeVisible();
   await page.goBack();
   await expect(page).toHaveURL(/\/collectors$/);
 });

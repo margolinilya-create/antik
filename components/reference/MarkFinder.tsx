@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { FacetCounts } from "@/lib/reference/facets";
 import { COUNTRIES } from "@/lib/reference/countries";
 import { COLORS, MARK_TYPES, MOTIFS } from "@/lib/reference/vocab";
 import { filtersToQuery, type MarkFilters } from "@/lib/reference/filters";
@@ -7,7 +8,14 @@ const field =
   "mt-1 min-h-11 w-full min-w-0 border border-line bg-surface px-3 py-2 text-base text-ink focus:border-accent";
 
 /** Определитель: обычная GET-форма на /marki — работает без JS, адрес выдачи можно сохранить. */
-export function MarkFinder({ filters }: { filters: MarkFilters }) {
+export function MarkFinder({ filters, counts }: { filters: MarkFilters; counts: FacetCounts }) {
+  // Старый адрес с пустым фильтром должен показывать, что именно выбрано.
+  function option(field: keyof FacetCounts, key: string, label: string) {
+    const count = counts[field].get(key) ?? 0;
+    if (!count && filters[field] !== key) return null;
+    return <option key={key} value={key}>{label} ({count})</option>;
+  }
+
   // При смене URL React иначе оставляет предыдущий выбор в неконтролируемых select.
   const query = filtersToQuery(filters);
   return (
@@ -24,48 +32,33 @@ export function MarkFinder({ filters }: { filters: MarkFilters }) {
           className={field}
         />
       </label>
+      {query && <p className="col-span-2 text-xs text-muted lg:col-span-3">В скобках указано число клейм во всём справочнике.</p>}
       <label className="flex min-w-0 flex-col justify-end text-sm text-muted">
         Страна
         <select name="country" defaultValue={filters.country ?? ""} className={field}>
           <option value="">Любая</option>
-          {COUNTRIES.map((c) => (
-            <option key={c.slug} value={c.slug}>
-              {c.name_ru}
-            </option>
-          ))}
+          {COUNTRIES.map(c => option("country", c.slug, c.name_ru))}
         </select>
       </label>
       <label className="flex min-w-0 flex-col justify-end text-sm text-muted">
         Цвет марки
         <select name="color" defaultValue={filters.color ?? ""} className={field}>
           <option value="">Любой</option>
-          {Object.entries(COLORS).map(([k, v]) => (
-            <option key={k} value={k}>
-              {v.ru}
-            </option>
-          ))}
+          {Object.entries(COLORS).map(([k, v]) => option("color", k, v.ru))}
         </select>
       </label>
       <label className="flex min-w-0 flex-col justify-end text-sm text-muted">
         Что изображено
         <select name="motif" defaultValue={filters.motif ?? ""} className={field}>
           <option value="">Что угодно</option>
-          {Object.entries(MOTIFS).map(([k, v]) => (
-            <option key={k} value={k}>
-              {v}
-            </option>
-          ))}
+          {Object.entries(MOTIFS).map(([k, v]) => option("motif", k, v))}
         </select>
       </label>
       <label className="flex min-w-0 flex-col justify-end text-sm text-muted">
         Как нанесена
         <select name="type" defaultValue={filters.type ?? ""} className={field}>
           <option value="">Любой способ</option>
-          {Object.entries(MARK_TYPES).map(([k, v]) => (
-            <option key={k} value={k}>
-              {v}
-            </option>
-          ))}
+          {Object.entries(MARK_TYPES).map(([k, v]) => option("type", k, v))}
         </select>
       </label>
       <label className="flex min-w-0 flex-col justify-end text-sm text-muted">

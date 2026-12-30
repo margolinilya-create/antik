@@ -3,7 +3,7 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/seo/meta";
 import { journalTheme, journalTopics } from "@/lib/journal-art";
 import { hasCover } from "@/lib/journal-covers";
-import { normalizeKnowledgeText } from "@/lib/knowledge/brands";
+import { factoryName, normalizeKnowledgeText } from "@/lib/knowledge/search";
 import { listJournalPosts } from "@/lib/queries/content";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { KnowledgeNav } from "@/components/knowledge/KnowledgeNav";
@@ -28,9 +28,12 @@ export default async function JournalPage({ searchParams }: Props) {
   const topics = journalTopics(all);
   const topic = params.topic && topics.has(params.topic) ? params.topic : "";
   const q = typeof params.q === "string" ? params.q.trim().slice(0, 100) : "";
-  const needle = normalizeKnowledgeText(q);
-  const posts = all.filter(post => (!topic || topic === journalTheme(post).key)
-    && normalizeKnowledgeText([post.title_ru, post.excerpt_ru].join(" ")).includes(needle));
+  const needles = [q, factoryName(q)?.label ?? q].map(normalizeKnowledgeText);
+  const posts = all.filter(post => {
+    if (topic && topic !== journalTheme(post).key) return false;
+    const text = normalizeKnowledgeText([post.title_ru, post.excerpt_ru].join(" "));
+    return needles.some(needle => text.includes(needle));
+  });
   const lead = featuredStory(posts);
   const other = posts.filter(p => p !== lead);
   const illustrated = other.filter(hasCover);

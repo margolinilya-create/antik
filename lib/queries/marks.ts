@@ -7,6 +7,9 @@ import { orderImages } from "@/lib/images/order";
 import { isLiveStatus, LIVE_STATUSES } from "@/lib/item-status";
 import { mapMarkImages, mapSources, toMarkSummary } from "@/lib/reference/map";
 import { markGuide } from "@/lib/reference/guide";
+import { clueMarks, cluesForMark } from "@/lib/knowledge/connections";
+import { resolveMarkQuery, withoutMarkWord } from "@/lib/knowledge/search";
+import { countMarkFacets, type FacetRow } from "@/lib/reference/facets";
 import { filtersToRpc, type MarkFilters } from "@/lib/reference/filters";
 import { countryByCode } from "@/lib/reference/countries";
 import { isClueIndexable, isMarkIndexable } from "@/lib/seo/reference";
@@ -53,6 +56,21 @@ const clueSummary = (r: Row): ClueSummary => ({
   year_from: (r.year_from as number | null) ?? null,
   year_to: (r.year_to as number | null) ?? null,
   confidence: (r.confidence as ClueSummary["confidence"]) ?? "low",
+});
+
+/** Те же ограничения публикации, что у search_marks, без ограничения первой страницей. */
+export const getMarkFacets = cache(async () => {
+  if (!isSupabaseConfigured) return countMarkFacets([]);
+  const db = createStaticClient();
+  const rows = await fetchAllRows<FacetRow>(
+    "marks.facets",
+    (from, to) => db.from("marks")
+      .select("colors, motifs, mark_type, maker:makers!inner(country_code)")
+      .eq("status", "published").eq("maker.reference_status", "published")
+      .order("id").range(from, to),
+    SITEMAP_ROW_LIMIT,
+  );
+  return countMarkFacets(rows);
 });
 
 // --- Фабрики ------------------------------------------------------------------
@@ -248,6 +266,8 @@ export const getMark = cache(
       .map((c) => c.clue)
       .filter((c): c is Row => !!c)
       .map(clueSummary);
+    const extra = cluesForMark(makerSlug + "/" + markSlug).filter(slug => !clues.some(c => c.slug === slug));
+    if (extra.length) clues.push(...(await listDatingClues()).filter(c => extra.includes(c.slug)));
 
     return {
       ...summary,
@@ -277,7 +297,20 @@ export const getMark = cache(
 /** Определитель: RPC search_marks (только опубликованное). */
 export async function searchMarks(
   filters: MarkFilters,
-): Promise<{ marks: MarkSummary[]; total: number }> {
+): Promise<{ marks: MarkSummary[]; total: number; explanation?: string }> {
+  const resolved = resolveMarkQuery(filters);
+  const hits = await runMarkSearch(resolved.filters);
+  if (hits.total) return { ...hits, explanation: resolved.explanation };
+  // Поиск по надписи сохраняется, даже если у фабрики нет опубликованного справочника.
+  const short = withoutMarkWord(filters.q ?? "");
+  if (filters.q && short && short !== resolved.filters.q) {
+    const retry = await runMarkSearch({ ...filters, q: short });
+    if (retry.total) return { ...retry, explanation: short !== filters.q ? short : undefined };
+  }
+  return hits;
+}
+
+async function runMarkSearch(filters: MarkFilters) {
   if (!isSupabaseConfigured) return { marks: [], total: 0 };
   const supabase = createStaticClient();
   const result = await supabase.rpc("search_marks", { filters: filtersToRpc(filters) });
@@ -394,6 +427,16 @@ export async function listDatingClues(): Promise<ClueSummary[]> {
   return (must("marks.clues", result) as Row[]).map(clueSummary);
 }
 
+/** Проверяем обе части адреса. Совпадения slug на другой фабрике недостаточно. */
+export async function publishedMarkExamples(paths: string[]): Promise<MarkSummary[]> {
+  if (!paths.length || !isSupabaseConfigured) return [];
+  const result = await createStaticClient().from("marks").select(MARK_SUMMARY)
+    .eq("status", "published").eq("maker.reference_status", "published")
+    .in("slug", paths.map(path => path.split("/")[1]));
+  const marks = summaries(must("marks.examples", result));
+  return marks.filter(mark => paths.includes(mark.maker_slug + "/" + mark.slug));
+}
+
 export const getDatingClue = cache(async (slug: string): Promise<ClueDetail | null> => {
   if (!isSupabaseConfigured) return null;
   const supabase = createStaticClient();
@@ -407,6 +450,10 @@ export const getDatingClue = cache(async (slug: string): Promise<ClueDetail | nu
     .maybeSingle();
   const row = mustMaybe("marks.clue", result) as Row | null;
   if (!row) return null;
+  const marks = summaries(((row.marks as { mark: unknown }[] | null) ?? []).map(m => m.mark));
+  const existing = new Set(marks.map(mark => mark.maker_slug + "/" + mark.slug));
+  const extra = (clueMarks.get(slug) ?? []).filter(path => !existing.has(path));
+  marks.push(...await publishedMarkExamples(extra));
   return {
     ...clueSummary(row),
     explanation_ru: (row.explanation_ru as string | null) ?? null,
@@ -414,7 +461,7 @@ export const getDatingClue = cache(async (slug: string): Promise<ClueDetail | nu
     seo_description: (row.seo_description as string | null) ?? null,
     updated_at: String(row.updated_at),
     sources: mapSources(row.sources),
-    marks: summaries(((row.marks as { mark: unknown }[] | null) ?? []).map((m) => m.mark)),
+    marks,
   };
 });
 
