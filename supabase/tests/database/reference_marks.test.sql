@@ -82,7 +82,8 @@ select is(
   search_marks('{"q":"meisen","maker":"zz-test"}')->'marks'->0->>'slug', 'pub-mark',
   'опечатка в надписи находит марку (pg_trgm)');
 select is(
-  (search_marks('{"year":"абв","limit":"x","color":"blue"}')->>'total')::int, 1,
+  -- Другие тестовые фабрики тоже могут выпускать синие марки.
+  (search_marks('{"maker":"zz-test","year":"абв","limit":"x","color":"blue"}')->>'total')::int, 1,
   'мусор в числовых полях игнорируется');
 select is(
   (search_marks('{"q":"100%_"}')->>'total')::int, 0,
