@@ -103,7 +103,7 @@
   .k-year { font-size: 1.35rem; margin-top: .55rem; }
   .k-lead, .k-reading #article-body p { font-size: 1rem; line-height: 1.6; }
   .k-lead { margin-top: .9rem; }
-  .k-intro, .k-profile, .k-specimen, .k-pair, .k-directory { grid-template-columns: minmax(0, 1fr); }
+  .k-intro, .k-profile, .k-specimen, .k-pair { grid-template-columns: minmax(0, 1fr); }
   .k-intro { margin-bottom: 1.45rem; }
   .k-actions { gap: .5rem; margin-top: 1.2rem; }
   .k-actions .gallery-primary { width: 100%; min-height: 3rem; }
@@ -178,7 +178,7 @@
 .k-page nav[aria-label="На этой странице"] { display: flex; flex-wrap: wrap; gap: 0 1.5rem; border-inline: none; background: none; }
 .k-page nav[aria-label="На этой странице"] a { flex: none; padding-inline: 0; }
 .k-portrait { padding: 0; background: transparent; }
-.k-portrait img { max-height: 31rem; }
+.k-portrait img { width: 100%; max-height: 31rem; }
 .k-portrait span span { display: none; }
 .k-profile figcaption { text-align: center; }
 .k-profile .k-lead { max-width: 33rem; }
@@ -342,7 +342,8 @@
 @media (width < 80rem) { .k-alpha { top: 4.5rem; } }
 @media (width < 48rem) { .k-alpha { top: 3.93rem; } }
 @media (max-width: 51.25rem) {
-  .k-directory { margin-top: 1.55rem; }
+  .k-directory { margin-top: 1.55rem; grid-template-columns: minmax(0, 1fr); }
+  .k-directory > .k-feature { display: none; }
   .k-directory:not(:has(aside)) { width: 100%; }
   .k-index { grid-template-columns: 12% minmax(0,1fr); scroll-margin-top: 8rem; }
   .k-index > h2 { font-size: 2rem; }

@@ -107,6 +107,12 @@ for (const path of ["/", "/sections", "/catalog", "item", "/collectors", "/journ
     });
     expect(overflow.out).toEqual([]);
     expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.width);
+    if (path === "/brands") {
+      const directory = page.locator(".k-directory");
+      await expect(directory.locator(":scope > .k-feature")).toBeHidden();
+      const available = await directory.evaluate(el => el.clientWidth);
+      expect(await directory.locator(":scope > div").first().evaluate(el => el.clientWidth)).toBe(available);
+    }
     if (["/collectors", "/journal", "/brands", "/maker/meissen"].includes(path)) {
       const name = "knowledge-mobile-" + path.replaceAll("/", "-");
       await page.screenshot({ path: test.info().outputPath(name + ".png"), fullPage: true });
